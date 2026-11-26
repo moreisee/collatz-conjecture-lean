@@ -45,3 +45,8 @@ public import Collatz.TaoTheorem11
 public import Collatz.Barriers
 public import Collatz.TagSystem
 public import Collatz.CounterexampleMaps
+
+-- Record Krasikov–Lagarias ReachesOne Lower Bounds & Effective Stopping-Time Equality
+public import Collatz.StoppingTimeEquality
+public import Collatz.KrasikovLagarias
+public import Collatz.KrasikovCert

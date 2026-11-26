@@ -5,3 +5,6 @@ __pycache__/
 experiments/sieve
 experiments/check_sigma
 experiments/verify_demol
+experiments/kl_compressed
+experiments/kl_export
+experiments/kl_power

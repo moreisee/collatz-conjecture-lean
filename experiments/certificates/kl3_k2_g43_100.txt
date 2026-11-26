@@ -1,0 +1,2 @@
+# COMPRESSED_KL K=2 N=3 g_num=43 g_den=100 p_lam=613 q_lam=455 p_a=84 q_a=53 W4=5509 W34=8836 W32=11904 Wlhs=10000 c_min=100 c_max=183 min_slack=6657
+183 100 173

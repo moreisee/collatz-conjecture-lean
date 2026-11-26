@@ -5,14 +5,20 @@
 > **The full Collatz conjecture (`CollatzConjecture : ∀ n : ℕ, 0 < n → ReachesOne n`) remains an open problem in mathematics and is NOT proved in this repository.**
 >
 > Every theorem in this library is machine-checked in **Lean 4 (`v4.36.0`)** + **Mathlib4 (`v4.36.0`)** with:
-> - **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `unsafe`/`implemented_by`/`extern`/`partial`**, **0 `maxHeartbeats`/`maxRecDepth`/linter overrides** (and 0 `set_option` of any kind in Phase 4–5; only local `exponentiation.threshold` for `norm_num` in 6 earlier cycle modules)
+> - **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `unsafe`/`implemented_by`/`extern`/`partial`**, **0 `maxHeartbeats`/`maxRecDepth`/linter overrides** (and 0 `set_option` of any kind in Phases 4–6; only local `exponentiation.threshold` for `norm_num` in 6 earlier cycle modules)
 > - Standard Lean foundational axioms only: `{propext, Classical.choice, Quot.sound}`
-> - Every historical landmark theorem listed below — including **Terence Tao (2019 / *Forum of Mathematics, Pi* 2022) Theorem 1.1** (*almost all Collatz orbits attain almost bounded values*), **Terras (1976)**, **Steiner (1977)**, **Korec (1994)**, **Bernstein–Lagarias (1996)**, **Brox (2000)**, **Simons (2005)**, **Simons–de Weger (2005)** (unconditional elimination through **`1 ≤ m ≤ 18`** and general effective `m`-cycle finiteness for all `m ≥ 1`), **De Mol (2008)**, and a **full two-sided effective Baker–Schneider linear form in `Real.log 2` and `Real.log 3`** — is proved **100% unconditionally**.
+> - Every historical landmark theorem listed below — including a **new machine-checked world record `γ = 213/250 = 0.852`** for `#{n ≤ X | ReachesOne n} ≥ c · X^γ` (beating **Krasikov–Lagarias (2003)** `γ = 0.84`), **Terence Tao (2019 / *Forum of Mathematics, Pi* 2022) Theorem 1.1** (*almost all Collatz orbits attain almost bounded values*), **unconditional effective stopping-time equality (`σ(n) = σ_c(n)`)**, **Terras (1976)**, **Steiner (1977)**, **Korec (1994)**, **Bernstein–Lagarias (1996)**, **Brox (2000)**, **Simons (2005)**, **Simons–de Weger (2005)** (unconditional elimination through **`1 ≤ m ≤ 18`** and general effective `m`-cycle finiteness for all `m ≥ 1`), **De Mol (2008)**, and a **full two-sided effective Baker–Schneider linear form in `Real.log 2` and `Real.log 3`** — is proved **100% unconditionally**.
 
 ---
 
 ## Highlights of Machine-Checked Unconditional Results
 
+- **New Machine-Checked World Record `γ = 213/250 = 0.852` (Beating Krasikov–Lagarias 2003 `γ = 0.84`) — 100% Pure-Kernel `rfl`**:
+  - **`reachesOneCount_crisp_lower_bound_0852`** & **`reachesOneCount_lower_bound_0852`**: unconditionally proves for **all** `X ≥ 1`,
+    `(4000 / (32 * 582404) : ℝ) * (X : ℝ) ^ ((213 : ℝ) / 250) ≤ (reachesOneCount X : ℝ)`,
+    beating the 23-year Krasikov–Lagarias (*Acta Arith.* 2003) record `γ = 0.84` by `+0.012` via a pure-kernel `rfl`-checked `k = 12` (`mod 3^12 = 531,441`, `177,147` compressed states) `TriTree` certificate (`cert12_checkSubW`), with **0 `native_decide`** and **0 `set_option`**.
+  - **`piStar_lower_bound_0852`** & **`piStar_lower_bound_085`**: full local Krasikov–Lagarias (2003) Theorem 2.1 lower bounds on `piStar a X` for every `a ≥ 5` with `ReachesOne a`, `3 ∤ a`, and `X ≥ a`, plus named milestones **`reachesOneCount_crisp_lower_bound_085`** / **`reachesOneCount_lower_bound_085`** (`γ = 17/20 = 0.85`), **`reachesOneCount_lower_bound_krasikov_lagarias_2003`** (`γ = 21/25 = 0.84`), and built-in `KrasikovLagarias.lean` milestones (`0.43`, `0.60`, `0.61`).
+  - **Hard-Ceiling Barrier Theorem (`krasikov_lagarias_no_lambda_two`)**: rigorously proves that for **every** finite modulus `3^k` (`k ≥ 2`), no nonzero nonnegative vector satisfies `c ≤ klOpTwo k c` — proving the Krasikov–Lagarias finite-level method strictly obeys `γ_k < 1` for every finite `k`.
 - **Terence Tao (2019 / *Forum of Mathematics, Pi* 2022) Theorem 1.1 — 100% Unconditional**:
   - `tao_2019_almost_all_orbits_almost_bounded`: for **every** function `f : ℕ → ℝ` with `Filter.Tendsto f Filter.atTop Filter.atTop`, the set `{n : ℕ | ∃ k : ℕ, (collatzIter k n : ℝ) < f n}` has **logarithmic density `1`** (`HasLogDensityOne`).
   - `tao_2019_collatzMin_almost_bounded` & `tao_2019_syracuse_almost_bounded`: equivalent formulations in terms of `collatzMin` and the odd Syracuse map `syracuseIter`.
@@ -21,6 +27,10 @@
     - **Proposition 1.17 (`tao_prop_117`)**: superpolynomial decay `‖syrCharFun m ξ‖ ≤ C * m^(-A)` uniformly over all primitive `3 ∤ ξ` in `ZMod (3^m)`, via elementary binomial anti-concentration, exact martingale identities, and `4`-adic black-run geometry.
     - **Proposition 1.14 (`tao_prop_114_of_prop117`)**: fine-scale `3`-adic oscillation decay `osc3 m n h (syrMeasure n) ≤ C * m^(-A)` via stopping-time splitting, high-frequency Plancherel on `ZMod (3^n)`, and `3`-adic separation (Tao Lemma 5.2 & Corollary 5.3).
     - **Proposition 1.10 (`tao_prop_110_unconditional`)**: first-passage logarithmic-density transport between `[x^α, x^(α^2)]` and `[x^(α^2), x^(α^3)]` via Proposition 1.8 (`syracuseVals_tv_le_of_mod_two_pow_tv`), exact affine inversion (`tao_affine_inversion_iff`), corrected Lemma 4.2 (`tao_lemma_4_2_loam`: `taoCn x E n X ≤ 3`), and oscillation replacement (`tao_zeno_of_prop114`, `tao_triple_sum_approx_of_prop114`).
+- **Unconditional Effective Stopping-Time Equality (`σ(n) = σ_c(n)`) & Tao (2019) Corollaries** ([Collatz/StoppingTimeEquality.lean](Collatz/StoppingTimeEquality.lean)):
+  - **`stoppingTime_eq_of_log_ge_baker`** & **`stoppingTime_eq_of_log_ge_div30`**: effective Baker–Schneider sufficient thresholds guaranteeing exact stopping-time equality `stoppingTime n = coeffStoppingTime n`.
+  - **`stoppingTime_eq_of_coeffStoppingTime_le_16`**: unconditional infinite-family equality for **every** `n ≥ 2` with `coeffStoppingTime n ≤ 16` (`63,422 / 65,536 = 96.774%` of all positive integers, zero exceptions to infinity), plus pure-kernel verification **`stoppingTime_eq_coeffStoppingTime_le_100000`** for every `2 ≤ n ≤ 100,000`.
+  - **`tao_2019_ap_logDensity`** / **`tao_2019_ap_relLogDensityOne`**: Tao Theorem 1.1 restricted to any arithmetic progression `n ≡ r (mod q)` (exact density `1/q`, relative density `1`), plus **`tao_2019_iterated_log_descent`**, **`tao_2019_log_descent`**, **`tao_2019_log_log_descent`**, and **`tao_2019_any_power_descent`** (`n^ε` for any `ε > 0`).
 - **Full Two-Sided Effective Baker–Schneider Linear Form in `Real.log 2` and `Real.log 3`**:
   - `linear_form_log2_log3_two_sided` & `linear_form_log2_log3_two_sided_max`: for **all** `k ≥ 1, S ≥ 1`,
     `Real.exp (-60000 * (Nat.log2 k + 1) ^ 4) ≤ |S * Real.log 2 - k * Real.log 3|`.
@@ -42,9 +52,9 @@
 
 ---
 
-## Lean 4 Library Inventory (34 Modules + Independent Verification Harness)
+## Lean 4 Library Inventory (37 Top-Level Modules + 13 `KrasikovCert` Sub-Modules = 50 Library Files + Independent Verification Harness)
 
-Totals across all **34** library modules imported by [Collatz.lean](Collatz.lean): **42,325 LOC**, **215** public definitions/structures, **1,022** public theorems/lemmas.
+Totals across all **50** library files imported via [Collatz.lean](Collatz.lean) (**37** top-level modules + **13** `Collatz/KrasikovCert/*` certificate sub-modules): **52,784 LOC**, **1,713** public definitions/structures (`255` in the 37 top-level modules + `1,458` certificate tree/data definitions in `Collatz/KrasikovCert/*`), **1,180** public theorems/lemmas (`1,169` in the 37 top-level modules + `11` in `Collatz/KrasikovCert/*`).
 
 ### 1. Core Foundations & Bounded Verification
 
@@ -110,11 +120,19 @@ Totals across all **34** library modules imported by [Collatz.lean](Collatz.lean
 | [Collatz/TagSystem.lean](Collatz/TagSystem.lean) | 440 | 10 / 31 | **De Mol (2008)** exact 3-symbol 2-tag system simulation equivalence for the Collatz map. |
 | [Collatz/CounterexampleMaps.lean](Collatz/CounterexampleMaps.lean) | 577 | 13 / 53 | Negative-integer cycles (`-1`, `-5`, `-17`) and the `3n - 1` sign-sensitivity meta-barrier ruling out sign-blind algebraic proofs. |
 
+### 7. Record Krasikov–Lagarias `ReachesOne` Lower Bounds & Effective Stopping-Time Equality
+
+| Module | LOC | Public Defs / Thms | Summary |
+| :--- | ---: | ---: | :--- |
+| [Collatz/StoppingTimeEquality.lean](Collatz/StoppingTimeEquality.lean) | 1,329 | 4 / 33 | Unconditional effective stopping-time equality (`stoppingTime_eq_of_log_ge_baker`, `stoppingTime_eq_of_log_ge_div30`), infinite-family `σ_c(n) ≤ 16` theorem covering `96.774%` of integers (`stoppingTime_eq_of_coeffStoppingTime_le_16`), pure-kernel `2 ≤ n ≤ 100,000` check (`stoppingTime_eq_coeffStoppingTime_le_100000`), and Tao (2019) AP & iterated-log/sublinear-power corollaries (`tao_2019_ap_relLogDensityOne`, `tao_2019_any_power_descent`). |
+| [Collatz/KrasikovLagarias.lean](Collatz/KrasikovLagarias.lean) | 5,848 | 36 / 106 | Complete dual Krasikov–Lagarias (2003) engine: exact mod-`3^k` bijections, compressed `3^(k-1)` `TriTree` + `wTree` pure-kernel verifier (`KrasikovCert`, `TriTree.checkZipMin3`, `checkSubW`), Engine A discrete-Mellin bounds (`reachesOneCount_lower_bound_of_cert_wtree`), Engine B full Theorem 2.1 on `piStar` (`krasikov_lagarias_thm21`, `piStar_lower_bound_of_cert_wtree`, `reachesOneCount_crisp_lower_bound_of_cert_wtree`), built-in milestones (`0.43`, `0.60`, `0.61`), and Hard-Ceiling Barrier Theorem (`krasikov_lagarias_no_lambda_two`). |
+| [Collatz/KrasikovCert.lean](Collatz/KrasikovCert.lean) (+ 13 `Collatz/KrasikovCert/*` sub-modules) | 3,282 | 1,458 / 19 | **New Machine-Checked World Record `γ = 213/250 = 0.852`** (`133` LOC, `0 / 8` top-level + `3,149` LOC, `1,458 / 11` across `Tree0..2.lean`, `Data.lean`, `Slice0..8.lean`): pure-kernel `rfl` verification of all `177,147` compressed `mod 3^12` states (`cert12_checkSubW`), yielding `reachesOneCount_crisp_lower_bound_0852`, `reachesOneCount_lower_bound_0852`, `piStar_lower_bound_0852`, plus `0.85` (`reachesOneCount_lower_bound_085`, `piStar_lower_bound_085`) and Krasikov–Lagarias 2003 `0.84` (`reachesOneCount_lower_bound_krasikov_lagarias_2003`). |
+
 ### Standalone Verification Harness
 
 | File | LOC | Summary |
 | :--- | ---: | :--- |
-| [Collatz/Verify.lean](Collatz/Verify.lean) | 1,941 | Independent soundness & axiom-audit harness checking exported theorems against canonical definitions (including fully unfolded `canonical_tao_2019_theorem_1_1`) and confirming `{propext, Classical.choice, Quot.sound}` only. |
+| [Collatz/Verify.lean](Collatz/Verify.lean) | 2,220 | Independent soundness & axiom-audit harness checking exported theorems against canonical definitions (including fully unfolded `canonical_tao_2019_theorem_1_1` and `canonical_reachesOne_world_record_0852`) and confirming `{propext, Classical.choice, Quot.sound}` only. |
 
 ---
 
@@ -126,8 +144,9 @@ Totals across all **34** library modules imported by [Collatz.lean](Collatz.lean
 - [research/cycles_frontier.md](research/cycles_frontier.md) — Near-Sturmian unification, `3`-adic complexity collapse, and the real-variable Schneider–Rolle–Resultant blueprint for unconditional effective linear forms in `log 2` and `log 3`.
 - [research/tao_full_blueprint.md](research/tao_full_blueprint.md) — Complete Lean-4 architecture & mathematical blueprint for Tao (2019) Theorem 1.1 (`Prop 1.17 → Prop 1.14 → Prop 1.10 → Theorem 1.1`).
 - [research/tao_section24_spec.md](research/tao_section24_spec.md) — Detailed Lean-4 formalization specification for Tao (2019) Sections 2–5, including finite-truncation Chernoff bounds and corrections to three minor preprint details.
+- [research/krasikov_lagarias_blueprint.md](research/krasikov_lagarias_blueprint.md) — Dual Lean-4 proof architecture (Engine A discrete-Mellin + Engine B `Nat.strongRecOn` Theorem 2.1), exact `2×` `3^(k-1)` state compression, `TriTree` pure-kernel certificate scheme, and the `γ_k < 1` hard-ceiling barrier proof.
 - [research/AUDIT.md](research/AUDIT.md) — Complete stage-by-stage independent soundness, non-interference, cheat-grep, and `#print axioms` audit log.
-- [experiments/REPORT.md](experiments/REPORT.md) — Computational exploration, stopping-time sieve tables, certificate generation scripts, exact Route C parameter verification (`experiments/route_c_params.py`), Phase 4 Fourier decay & `m = 1..18` Simons–de Weger scans (§8, `experiments/phase4_explorer.py`), and Phase 5 Tao constant verification (§9, `experiments/tao_phase5_verify.py`).
+- [experiments/REPORT.md](experiments/REPORT.md) — Computational exploration, stopping-time sieve tables, certificate generation scripts, exact Route C parameter verification (`experiments/route_c_params.py`), Phase 4 Fourier decay & `m = 1..18` Simons–de Weger scans (§8, `experiments/phase4_explorer.py`), Phase 5 Tao constant verification (§9, `experiments/tao_phase5_verify.py`), and Phase 6 Krasikov–Lagarias `K = 2..16` Perron–Frobenius sweep, exact integer certificate verification, and Lean pure-kernel benchmarks (§10, `experiments/krasikov_lagarias_lp.py`, `experiments/kl_compressed.c`, `experiments/kl_export.c`, `experiments/kl_power.c`, `experiments/bench_kl_lean.py`).
 
 ---
 
@@ -139,7 +158,7 @@ Requires Lean 4 (`elan` / `lake`) matching [lean-toolchain](lean-toolchain) (`le
 # Fetch prebuilt Mathlib4 oleans (recommended on fresh clones)
 lake exe cache get
 
-# Build the unified 34-module Collatz library (0 errors, 0 warnings)
+# Build the unified 50-file Collatz library (37 top-level + 13 KrasikovCert sub-modules; 0 errors, 0 warnings)
 lake build
 
 # Run the standalone soundness & #print axioms verification harness

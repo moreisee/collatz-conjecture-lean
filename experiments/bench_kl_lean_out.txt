@@ -1,0 +1,7 @@
+=== Pure-Kernel Lean 4.36.0 `rfl` TriTree Benchmark (ZERO native_decide, default heartbeats) ===
+  K=9  (0.81,  N=6,561)    | direct | chunk=243 | chunks=ALL     | gen=0.00s | lean= 14.72s | PASS (100% FULL pure rfl!)
+  K=9  (0.81,  N=6,561)    | wTree  | chunk=243 | chunks=ALL     | gen=0.00s | lean= 10.22s | PASS (100% FULL pure rfl!)
+  K=9  (0.81,  N=6,561)    | wTree  | chunk=729 | chunks=ALL     | gen=0.00s | lean= 10.58s | PASS (100% FULL pure rfl!)
+  K=10 (0.829, N=19,683)   | wTree  | chunk=243 | chunks=ALL     | gen=0.01s | lean= 31.49s | PASS (100% FULL pure rfl!)
+  K=11 (0.84,  N=59,049)   | wTree  | chunk=243 | chunks=ALL     | gen=0.01s | lean=101.74s | PASS (100% FULL pure rfl!)
+  K=12 (0.85,  sample10)   | wTree  | chunk=243 | chunks=10/729  | gen=0.04s | lean= 25.25s | PASS (pure rfl! est full=1840.82s)
