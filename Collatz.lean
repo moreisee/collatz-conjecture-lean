@@ -7,3 +7,4 @@ public import Collatz.BoundedCheck
 public import Collatz.Terras
 public import Collatz.Density
 public import Collatz.Barriers
+public import Collatz.TwoAdic
