@@ -50,3 +50,27 @@ public import Collatz.CounterexampleMaps
 public import Collatz.StoppingTimeEquality
 public import Collatz.KrasikovLagarias
 public import Collatz.KrasikovCert
+
+-- Divergence Trichotomy, Universal Basins & Krasikov–Tao Operator Duality
+public import Collatz.TaoDivergence
+public import Collatz.TaoCycleBounds
+public import Collatz.UniversalBasin
+public import Collatz.KrasikovOperator
+public import Collatz.KrasikovTaoDuality
+
+-- Rhin (1987) Effective Irrationality Measure (κ = 13.3) & Post-Rhin Cycle Exclusions
+public import Collatz.ChebyshevLcm
+public import Collatz.CycleAmplitudeComplexity
+public import Collatz.RhinIntegral
+public import Collatz.RhinLog23
+public import Collatz.CycleAmplitudeStrip
+public import Collatz.PostRhinMCycles
+public import Collatz.PostRhinComplexityEntropy
+
+-- Unconditional Tao Remark 1.16 Natural Density, Weak-L² Pushforward & Superpolynomial Savings
+public import Collatz.TaoProp117Theta
+public import Collatz.TaoSumCondMixing
+public import Collatz.TaoNaturalDensityCore
+public import Collatz.TaoNaturalDensity
+public import Collatz.TaoWeakL2Pushforward
+public import Collatz.TaoQuantNaturalDensity
