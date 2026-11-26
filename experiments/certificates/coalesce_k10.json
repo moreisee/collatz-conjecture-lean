@@ -1,0 +1,530 @@
+{
+  "max_k": 10,
+  "use_coal": true,
+  "modulus": 1024,
+  "surviving_count": 46,
+  "surviving_density": 0.044921875,
+  "surviving_residues": [
+    27,
+    31,
+    47,
+    71,
+    91,
+    103,
+    111,
+    127,
+    155,
+    159,
+    167,
+    191,
+    231,
+    239,
+    251,
+    283,
+    303,
+    327,
+    359,
+    415,
+    447,
+    495,
+    511,
+    543,
+    559,
+    603,
+    623,
+    639,
+    667,
+    671,
+    679,
+    703,
+    743,
+    751,
+    763,
+    767,
+    795,
+    839,
+    859,
+    871,
+    927,
+    935,
+    959,
+    1007,
+    1019,
+    1023
+  ],
+  "eliminated_rules_count": 28,
+  "eliminated_rules": [
+    {
+      "type": "drop",
+      "k": 1,
+      "r": 0,
+      "o": 0,
+      "b": 0,
+      "q0": 1,
+      "parity_vec": "0",
+      "std_steps": 1
+    },
+    {
+      "type": "drop",
+      "k": 2,
+      "r": 1,
+      "o": 1,
+      "b": 1,
+      "q0": 1,
+      "parity_vec": "10",
+      "std_steps": 3
+    },
+    {
+      "type": "drop",
+      "k": 4,
+      "r": 3,
+      "o": 2,
+      "b": 2,
+      "q0": 0,
+      "parity_vec": "1100",
+      "std_steps": 6
+    },
+    {
+      "type": "drop",
+      "k": 5,
+      "r": 11,
+      "o": 3,
+      "b": 10,
+      "q0": 0,
+      "parity_vec": "11010",
+      "std_steps": 8
+    },
+    {
+      "type": "drop",
+      "k": 5,
+      "r": 23,
+      "o": 3,
+      "b": 20,
+      "q0": 0,
+      "parity_vec": "11100",
+      "std_steps": 8
+    },
+    {
+      "type": "coalesce",
+      "k": 6,
+      "r": 15,
+      "o": 4,
+      "b": 20,
+      "q0": 0,
+      "parity_vec": "111100",
+      "std_steps_n": 10,
+      "witness": {
+        "p": 1,
+        "e": 0,
+        "u": 1,
+        "A_prime": 54,
+        "B_prime": 13,
+        "q0": 0,
+        "fwd_ops": "O"
+      },
+      "std_steps_m": 2
+    },
+    {
+      "type": "drop",
+      "k": 7,
+      "r": 59,
+      "o": 4,
+      "b": 38,
+      "q0": 0,
+      "parity_vec": "1101100",
+      "std_steps": 11
+    },
+    {
+      "type": "drop",
+      "k": 7,
+      "r": 7,
+      "o": 4,
+      "b": 5,
+      "q0": 0,
+      "parity_vec": "1110100",
+      "std_steps": 11
+    },
+    {
+      "type": "coalesce",
+      "k": 7,
+      "r": 95,
+      "o": 5,
+      "b": 182,
+      "q0": 0,
+      "parity_vec": "1111100",
+      "std_steps_n": 12,
+      "witness": {
+        "p": 4,
+        "e": 1,
+        "u": 5,
+        "A_prime": 96,
+        "B_prime": 71,
+        "q0": 0,
+        "fwd_ops": "OOOEO"
+      },
+      "std_steps_m": 9
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 219,
+      "o": 5,
+      "b": 209,
+      "q0": 0,
+      "parity_vec": "11011100",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 123,
+      "o": 5,
+      "b": 118,
+      "q0": 0,
+      "parity_vec": "11011010",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 199,
+      "o": 5,
+      "b": 190,
+      "q0": 0,
+      "parity_vec": "11101010",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 39,
+      "o": 5,
+      "b": 38,
+      "q0": 0,
+      "parity_vec": "11101100",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 175,
+      "o": 5,
+      "b": 167,
+      "q0": 0,
+      "parity_vec": "11110100",
+      "std_steps": 13
+    },
+    {
+      "type": "coalesce",
+      "k": 8,
+      "r": 63,
+      "o": 6,
+      "b": 182,
+      "q0": 0,
+      "parity_vec": "11111100",
+      "std_steps_n": 14,
+      "witness": {
+        "p": 5,
+        "e": 1,
+        "u": 6,
+        "A_prime": 192,
+        "B_prime": 47,
+        "q0": 0,
+        "fwd_ops": "OOOOEO"
+      },
+      "std_steps_m": 11
+    },
+    {
+      "type": "coalesce",
+      "k": 9,
+      "r": 411,
+      "o": 6,
+      "b": 587,
+      "q0": 0,
+      "parity_vec": "110111100",
+      "std_steps_n": 15,
+      "witness": {
+        "p": 1,
+        "e": 0,
+        "u": 1,
+        "A_prime": 486,
+        "B_prime": 391,
+        "q0": 0,
+        "fwd_ops": "O"
+      },
+      "std_steps_m": 2
+    },
+    {
+      "type": "coalesce",
+      "k": 9,
+      "r": 487,
+      "o": 6,
+      "b": 695,
+      "q0": 0,
+      "parity_vec": "111011100",
+      "std_steps_n": 15,
+      "witness": {
+        "p": 1,
+        "e": 0,
+        "u": 1,
+        "A_prime": 486,
+        "B_prime": 463,
+        "q0": 0,
+        "fwd_ops": "O"
+      },
+      "std_steps_m": 2
+    },
+    {
+      "type": "coalesce",
+      "k": 9,
+      "r": 367,
+      "o": 6,
+      "b": 524,
+      "q0": 0,
+      "parity_vec": "111101100",
+      "std_steps_n": 15,
+      "witness": {
+        "p": 1,
+        "e": 0,
+        "u": 1,
+        "A_prime": 486,
+        "B_prime": 349,
+        "q0": 0,
+        "fwd_ops": "O"
+      },
+      "std_steps_m": 2
+    },
+    {
+      "type": "coalesce",
+      "k": 9,
+      "r": 287,
+      "o": 6,
+      "b": 410,
+      "q0": 0,
+      "parity_vec": "111110100",
+      "std_steps_n": 15,
+      "witness": {
+        "p": 1,
+        "e": 0,
+        "u": 1,
+        "A_prime": 486,
+        "B_prime": 273,
+        "q0": 0,
+        "fwd_ops": "O"
+      },
+      "std_steps_m": 2
+    },
+    {
+      "type": "coalesce",
+      "k": 9,
+      "r": 383,
+      "o": 7,
+      "b": 1640,
+      "q0": 0,
+      "parity_vec": "111111100",
+      "std_steps_n": 16,
+      "witness": {
+        "p": 6,
+        "e": 1,
+        "u": 7,
+        "A_prime": 384,
+        "B_prime": 287,
+        "q0": 0,
+        "fwd_ops": "OOOOOEO"
+      },
+      "std_steps_m": 13
+    },
+    {
+      "type": "coalesce",
+      "k": 10,
+      "r": 539,
+      "o": 7,
+      "b": 1154,
+      "q0": 0,
+      "parity_vec": "1101111100",
+      "std_steps_n": 17,
+      "witness": {
+        "p": 4,
+        "e": 1,
+        "u": 5,
+        "A_prime": 864,
+        "B_prime": 455,
+        "q0": 0,
+        "fwd_ops": "OOOEO"
+      },
+      "std_steps_m": 9
+    },
+    {
+      "type": "drop",
+      "k": 10,
+      "r": 347,
+      "o": 6,
+      "b": 248,
+      "q0": 0,
+      "parity_vec": "1101110100",
+      "std_steps": 16
+    },
+    {
+      "type": "drop",
+      "k": 10,
+      "r": 507,
+      "o": 6,
+      "b": 362,
+      "q0": 0,
+      "parity_vec": "1101101100",
+      "std_steps": 16
+    },
+    {
+      "type": "drop",
+      "k": 10,
+      "r": 583,
+      "o": 6,
+      "b": 416,
+      "q0": 0,
+      "parity_vec": "1110101100",
+      "std_steps": 16
+    },
+    {
+      "type": "drop",
+      "k": 10,
+      "r": 423,
+      "o": 6,
+      "b": 302,
+      "q0": 0,
+      "parity_vec": "1110110100",
+      "std_steps": 16
+    },
+    {
+      "type": "coalesce",
+      "k": 10,
+      "r": 615,
+      "o": 7,
+      "b": 1316,
+      "q0": 0,
+      "parity_vec": "1110111100",
+      "std_steps_n": 17,
+      "witness": {
+        "p": 4,
+        "e": 1,
+        "u": 5,
+        "A_prime": 864,
+        "B_prime": 519,
+        "q0": 0,
+        "fwd_ops": "OOOEO"
+      },
+      "std_steps_m": 9
+    },
+    {
+      "type": "drop",
+      "k": 10,
+      "r": 815,
+      "o": 6,
+      "b": 581,
+      "q0": 0,
+      "parity_vec": "1111010100",
+      "std_steps": 16
+    },
+    {
+      "type": "coalesce",
+      "k": 10,
+      "r": 255,
+      "o": 8,
+      "b": 1640,
+      "q0": 0,
+      "parity_vec": "1111111100",
+      "std_steps_n": 18,
+      "witness": {
+        "p": 7,
+        "e": 1,
+        "u": 8,
+        "A_prime": 768,
+        "B_prime": 191,
+        "q0": 0,
+        "fwd_ops": "OOOOOOEO"
+      },
+      "std_steps_m": 15
+    }
+  ],
+  "level_stats": [
+    {
+      "k": 1,
+      "modulus": 2,
+      "surviving": 1,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.5
+    },
+    {
+      "k": 2,
+      "modulus": 4,
+      "surviving": 1,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.25
+    },
+    {
+      "k": 3,
+      "modulus": 8,
+      "surviving": 2,
+      "elim_drop": 0,
+      "elim_coal": 0,
+      "density": 0.25
+    },
+    {
+      "k": 4,
+      "modulus": 16,
+      "surviving": 3,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.1875
+    },
+    {
+      "k": 5,
+      "modulus": 32,
+      "surviving": 4,
+      "elim_drop": 2,
+      "elim_coal": 0,
+      "density": 0.125
+    },
+    {
+      "k": 6,
+      "modulus": 64,
+      "surviving": 7,
+      "elim_drop": 0,
+      "elim_coal": 1,
+      "density": 0.109375
+    },
+    {
+      "k": 7,
+      "modulus": 128,
+      "surviving": 11,
+      "elim_drop": 2,
+      "elim_coal": 1,
+      "density": 0.0859375
+    },
+    {
+      "k": 8,
+      "modulus": 256,
+      "surviving": 16,
+      "elim_drop": 5,
+      "elim_coal": 1,
+      "density": 0.0625
+    },
+    {
+      "k": 9,
+      "modulus": 512,
+      "surviving": 27,
+      "elim_drop": 0,
+      "elim_coal": 5,
+      "density": 0.052734375
+    },
+    {
+      "k": 10,
+      "modulus": 1024,
+      "surviving": 46,
+      "elim_drop": 5,
+      "elim_coal": 3,
+      "density": 0.044921875
+    }
+  ]
+}

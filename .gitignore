@@ -1,2 +1,7 @@
 .lake/
 .DS_Store
+__pycache__/
+*.pyc
+experiments/sieve
+experiments/check_sigma
+experiments/verify_demol

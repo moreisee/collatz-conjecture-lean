@@ -1,0 +1,49 @@
+====================================================================================================
+1A. EXACT MINIMAL-COUNTEREXAMPLE INVERSE-TREE RULES MOD 3^a (a = 1..6)
+====================================================================================================
+a=1 (mod   3): surv=  2/  3 (0.666667), new_rules=1, max_q0_new=0
+    NEW RULE: n = 3q + 2 (q >= 0, threshold n >= 2): m' = 2q + (1), compIter 1 m' = n, word=1, c=1
+a=2 (mod   9): surv=  5/  9 (0.555556), new_rules=1, max_q0_new=0
+    NEW RULE: n = 9q + 4 (q >= 0, threshold n >= 4): m' = 8q + (3), compIter 3 m' = n, word=110, c=5
+a=3 (mod  27): surv= 15/ 27 (0.555556), new_rules=0, max_q0_new=0
+a=4 (mod  81): surv= 44/ 81 (0.543210), new_rules=1, max_q0_new=0
+    NEW RULE: n = 81q + 10 (q >= 0, threshold n >= 10): m' = 64q + (7), compIter 6 m' = n, word=111010, c=73
+a=5 (mod 243): surv=132/243 (0.543210), new_rules=0, max_q0_new=0
+a=6 (mod 729): surv=394/729 (0.540466), new_rules=2, max_q0_new=0
+    NEW RULE: n = 729q + 433 (q >= 0, threshold n >= 433): m' = 512q + (303), compIter 9 m' = n, word=111101010, c=809
+    NEW RULE: n = 729q + 604 (q >= 0, threshold n >= 604): m' = 512q + (423), compIter 9 m' = n, word=111011010, c=881
+
+====================================================================================================
+1B. SMALL PRIMES p in {5, 7, 11, 13}: ALGEBRAIC NO-GO & EMPIRICAL CHECK
+====================================================================================================
+Algebraic theorem: Since gcd(p, 6) = 1, for any affine family n = 2^k * 3^a * p * q + r,
+comparing q-coefficients in compIter u (A' q + B') = compIter j (2^k 3^a p q + r) forces
+p | A', so A'/(2^k 3^a p) = 2^{u-k} 3^{m_v - m_w - a} is INDEPENDENT of p, and parity/3-adic
+integrality conditions depend ONLY on r mod 2^k and r mod 3^{m_w}. Hence primes p >= 5 yield
+ZERO extra affine coalescence/drop rules beyond mod 2^k * 3^a!
+
+Empirical check: Distribution of surviving minimal-counterexample candidates (surviving
+k=12 + mod-9 sieve AND having stopping time > 50, for n <= 500,000) modulo p in {5, 7, 11, 13}:
+  Sample size (k12+mod9 survivors with sigma(n) >= 50, n <= 500k): 770
+  mod  5: counts = [145, 169, 160, 151, 145] (expected 154.0, min/exp=0.942, max/exp=1.097)
+  mod  7: counts = [116, 103, 127, 112, 103, 105, 104] (expected 110.0, min/exp=0.936, max/exp=1.155)
+  mod 11: counts = [66, 72, 76, 81, 67, 67, 65, 68, 74, 67, 67] (expected 70.0, min/exp=0.929, max/exp=1.157)
+  mod 13: counts = [58, 58, 58, 50, 60, 62, 57, 68, 51, 61, 71, 61, 55] (expected 59.2, min/exp=0.844, max/exp=1.199)
+
+====================================================================================================
+2. DE MOL (2008) 3-SYMBOL 2-TAG SYSTEM VERIFICATION (a->bc, b->a, c->aaa; n = 1..10000)
+====================================================================================================
+  2a. Single macro-step EXACT string simulation verified for ALL 1 <= n <= 500 in 0.01s:
+      - Even n = 2k >= 2:   a^(2k)   --[2k steps]-->   a^k       = a^(compStep (2k)),   all intermediate len >= 2
+      - Odd  n = 2k+1 >= 3: a^(2k+1) --[2k+2 steps]--> a^(3k+2)  = a^(compStep (2k+1)), all intermediate len >= 2
+      - Base n = 1:         a^1 halts immediately (len 1 < 2).
+      Exact end-to-end trace n= 1: compSteps= 0, exact tagSteps=0, final word='a'
+      Exact end-to-end trace n= 2: compSteps= 1, exact tagSteps=2, final word='a'
+      Exact end-to-end trace n= 3: compSteps= 5, exact tagSteps=24, final word='a'
+      Exact end-to-end trace n= 5: compSteps= 4, exact tagSteps=20, final word='a'
+      Exact end-to-end trace n= 7: compSteps=11, exact tagSteps=128, final word='a'
+      Exact end-to-end trace n=27: compSteps=70, exact tagSteps=40,656, final word='a'
+  2b. Exact Python deque end-to-end halting verified for ALL 1 <= n <= 200 (incl. n=27) in 0.08s!
+2c. EXACT symbol-by-symbol C 2-tag simulation verified for ALL 1 <= n <= 10,000:
+      0 failures! Every a^n halts at exact word 'a' with exact step count sum(x_j + x_j%2).
+      Total tag steps simulated = 2583933556 | max tag steps = 102371600 (at n=9663) | max word len = 13557212 (elapsed 1.50s)

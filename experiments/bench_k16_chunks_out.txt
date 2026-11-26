@@ -1,0 +1,5 @@
+=== Pure-Kernel Lean 4.36.0 `rfl` Benchmark (sieveTreeK16 + advancePow2 depth=8) ===
+  k16+mod9  (1 chunk)      | chunks=1 | covers N=  131,072 | time= 11.19s (11.19s/chunk) | PASS (pure rfl!)
+  k16+mod81 (1 chunk)      | chunks=1 | covers N=  131,072 | time= 11.03s (11.03s/chunk) | PASS (pure rfl!)
+  k16+mod9  (5 chunks)     | chunks=5 | covers N=  655,360 | time= 37.04s ( 7.41s/chunk) | PASS (pure rfl!)
+  k16+mod9  (7 chunks)     | chunks=7 | covers N=  917,504 | time= 50.21s ( 7.17s/chunk) | PASS (pure rfl!)

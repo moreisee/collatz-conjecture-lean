@@ -1,0 +1,65 @@
+============================================================================================
+CHECK 1: PRIMITIVE NECKLACES MOD PRIME FACTORS p | (2^S - 3^k), k = 5..14, S = ceil(k log2 3)
+============================================================================================
+Note: Divisibility p | W(A) is invariant under cyclic rotation of the gap tuple (a_0,...,a_{k-1}),
+because rotating shifts W(A') == 3 * 2^{-a_0} * W(A) (mod 2^S - 3^k) and gcd(p, 6) = 1.
+
+k= 5, S= 8: D = 13 = 13 | prim_necklaces = 7 | D|W hits = 0
+    p =         13: hits =      0 / 7  (obs=0.000000, 1/p=0.076923, obs/exp=0.000, E[hits]=0.54)
+k= 6, S=10: D = 295 = 5 * 59 | prim_necklaces = 20 | D|W hits = 0
+    p =          5: hits =      6 / 20  (obs=0.300000, 1/p=0.200000, obs/exp=1.500, E[hits]=4.00)
+    p =         59: hits =      0 / 20  (obs=0.000000, 1/p=0.016949, obs/exp=0.000, E[hits]=0.34)
+k= 7, S=12: D = 1,909 = 23 * 83 | prim_necklaces = 66 | D|W hits = 0
+    p =         23: hits =      2 / 66  (obs=0.030303, 1/p=0.043478, obs/exp=0.697, E[hits]=2.87)
+    p =         83: hits =      0 / 66  (obs=0.000000, 1/p=0.012048, obs/exp=0.000, E[hits]=0.80)
+k= 8, S=13: D = 1,631 = 7 * 233 | prim_necklaces = 99 | D|W hits = 0
+    p =          7: hits =     15 / 99  (obs=0.151515, 1/p=0.142857, obs/exp=1.061, E[hits]=14.14)
+    p =        233: hits =      0 / 99  (obs=0.000000, 1/p=0.004292, obs/exp=0.000, E[hits]=0.42)
+k= 9, S=15: D = 13,085 = 5 * 2617 | prim_necklaces = 333 | D|W hits = 0
+    p =          5: hits =     56 / 333  (obs=0.168168, 1/p=0.200000, obs/exp=0.841, E[hits]=66.60)
+    p =      2,617: hits =      0 / 333  (obs=0.000000, 1/p=0.000382, obs/exp=0.000, E[hits]=0.13)
+k=10, S=16: D = 6,487 = 13 * 499 | prim_necklaces = 497 | D|W hits = 0
+    p =         13: hits =     41 / 497  (obs=0.082495, 1/p=0.076923, obs/exp=1.072, E[hits]=38.23)
+    p =        499: hits =      0 / 497  (obs=0.000000, 1/p=0.002004, obs/exp=0.000, E[hits]=1.00)
+k=11, S=18: D = 84,997 = 11 * 7727 | prim_necklaces = 1,768 | D|W hits = 0
+    p =         11: hits =    162 / 1,768  (obs=0.091629, 1/p=0.090909, obs/exp=1.008, E[hits]=160.73)
+    p =      7,727: hits =      0 / 1,768  (obs=0.000000, 1/p=0.000129, obs/exp=0.000, E[hits]=0.23)
+k=12, S=20: D = 517,135 = 5 * 59 * 1753 | prim_necklaces = 6,288 | D|W hits = 0
+    p =          5: hits =  1,332 / 6,288  (obs=0.211832, 1/p=0.200000, obs/exp=1.059, E[hits]=1257.60)
+    p =         59: hits =    109 / 6,288  (obs=0.017335, 1/p=0.016949, obs/exp=1.023, E[hits]=106.58)
+    p =      1,753: hits =      2 / 6,288  (obs=0.000318, 1/p=0.000570, obs/exp=0.558, E[hits]=3.59)
+k=13, S=21: D = 502,829 = 502829 | prim_necklaces = 9,690 | D|W hits = 0
+    p =    502,829: hits =      0 / 9,690  (obs=0.000000, 1/p=0.000002, obs/exp=0.000, E[hits]=0.02)
+k=14, S=23: D = 3,605,639 = 79 * 45641 | prim_necklaces = 35,530 | D|W hits = 0
+    p =         79: hits =    453 / 35,530  (obs=0.012750, 1/p=0.012658, obs/exp=1.007, E[hits]=449.75)
+    p =     45,641: hits =      2 / 35,530  (obs=0.000056, 1/p=0.000022, obs/exp=2.569, E[hits]=0.78)
+
+============================================================================================
+CHECK 2: EXACT INTEGER THRESHOLDS FOR FAREY-SANDWICH ELIMINATION
+============================================================================================
+(p=  8, q=  5):
+  (a) Uniform bound (3N+1)^q < 2^p N^q:  exact smallest N = 32  (smallest coprime-to-6 >= N: 35)
+  (b) Distinct coprime-to-6 bound:       exact smallest N = 26  (N-1 = 25 fails; first m_0 = 29, last m_{q-1} = 41)
+      (Note: checking all n < 26 suffices -> eliminates any cycle with S/k >= 8/5 and min element n_0 >= 26!)
+(p= 65, q= 41):
+  (a) Uniform bound (3N+1)^q < 2^p N^q:  exact smallest N = 1193  (smallest coprime-to-6 >= N: 1193)
+  (b) Distinct coprime-to-6 bound:       exact smallest N = 1134  (N-1 = 1133 fails; first m_0 = 1135, last m_{q-1} = 1255)
+      (Note: checking all n < 1134 suffices -> eliminates any cycle with S/k >= 65/41 and min element n_0 >= 1134!)
+(p=485, q=306):
+  (a) Uniform bound (3N+1)^q < 2^p N^q:  exact smallest N = 99781  (smallest coprime-to-6 >= N: 99781)
+  (b) Distinct coprime-to-6 bound:       exact smallest N = 99324  (N-1 = 99323 fails; first m_0 = 99325, last m_{q-1} = 100241)
+      (Note: checking all n < 99324 suffices -> eliminates any cycle with S/k >= 485/306 and min element n_0 >= 99324!)
+
+============================================================================================
+CHECK 3: EXACT INTEGER STEINER 1-CYCLE CHECK FOR 2 <= m <= 50000
+============================================================================================
+Checking whether ANY 2 <= m <= 50000 and l >= 1 satisfies 2^l * (2^m - 1) < 3^m < 2^{m+l}
+(equivalently 2^{m+l} - 3^m < 2^l, where m+l = floor(m*log_2 3) + 1 is the unique candidate S).
+Verified ALL 2 <= m <= 50000 in exact integer arithmetic in 0.10s.
+Solutions found: 0 ([])
+Closest near-miss in [2, 50000]: m = 3, l = 2, S = 5, log_2((2^S - 3^m) / 2^l) = +0.3219 bits (i.e., 2^S - 3^m is 1.250x larger than 2^l!).
+Values at upper convergents in [2, 50000]:
+  m =     5, l =     3, S =     8: bitlen(2^S-3^m) =     4 vs l =     3, log2((2^S-3^m)/2^l) = +0.70 bits
+  m =    41, l =    24, S =    65: bitlen(2^S-3^m) =    59 vs l =    24, log2((2^S-3^m)/2^l) = +34.54 bits
+  m =   306, l =   179, S =   485: bitlen(2^S-3^m) =   476 vs l =   179, log2((2^S-3^m)/2^l) = +296.07 bits
+  m = 15601, l =  9126, S = 24727: bitlen(2^S-3^m) = 24712 vs l =  9126, log2((2^S-3^m)/2^l) = +15585.25 bits

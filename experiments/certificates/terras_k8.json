@@ -1,0 +1,247 @@
+{
+  "max_k": 8,
+  "use_coal": false,
+  "modulus": 256,
+  "surviving_count": 19,
+  "surviving_density": 0.07421875,
+  "surviving_residues": [
+    27,
+    31,
+    47,
+    63,
+    71,
+    91,
+    103,
+    111,
+    127,
+    155,
+    159,
+    167,
+    191,
+    207,
+    223,
+    231,
+    239,
+    251,
+    255
+  ],
+  "eliminated_rules_count": 15,
+  "eliminated_rules": [
+    {
+      "type": "drop",
+      "k": 1,
+      "r": 0,
+      "o": 0,
+      "b": 0,
+      "q0": 1,
+      "parity_vec": "0",
+      "std_steps": 1
+    },
+    {
+      "type": "drop",
+      "k": 2,
+      "r": 1,
+      "o": 1,
+      "b": 1,
+      "q0": 1,
+      "parity_vec": "10",
+      "std_steps": 3
+    },
+    {
+      "type": "drop",
+      "k": 4,
+      "r": 3,
+      "o": 2,
+      "b": 2,
+      "q0": 0,
+      "parity_vec": "1100",
+      "std_steps": 6
+    },
+    {
+      "type": "drop",
+      "k": 5,
+      "r": 11,
+      "o": 3,
+      "b": 10,
+      "q0": 0,
+      "parity_vec": "11010",
+      "std_steps": 8
+    },
+    {
+      "type": "drop",
+      "k": 5,
+      "r": 23,
+      "o": 3,
+      "b": 20,
+      "q0": 0,
+      "parity_vec": "11100",
+      "std_steps": 8
+    },
+    {
+      "type": "drop",
+      "k": 7,
+      "r": 59,
+      "o": 4,
+      "b": 38,
+      "q0": 0,
+      "parity_vec": "1101100",
+      "std_steps": 11
+    },
+    {
+      "type": "drop",
+      "k": 7,
+      "r": 7,
+      "o": 4,
+      "b": 5,
+      "q0": 0,
+      "parity_vec": "1110100",
+      "std_steps": 11
+    },
+    {
+      "type": "drop",
+      "k": 7,
+      "r": 15,
+      "o": 4,
+      "b": 10,
+      "q0": 0,
+      "parity_vec": "1111000",
+      "std_steps": 11
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 219,
+      "o": 5,
+      "b": 209,
+      "q0": 0,
+      "parity_vec": "11011100",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 123,
+      "o": 5,
+      "b": 118,
+      "q0": 0,
+      "parity_vec": "11011010",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 199,
+      "o": 5,
+      "b": 190,
+      "q0": 0,
+      "parity_vec": "11101010",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 39,
+      "o": 5,
+      "b": 38,
+      "q0": 0,
+      "parity_vec": "11101100",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 79,
+      "o": 5,
+      "b": 76,
+      "q0": 0,
+      "parity_vec": "11110010",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 175,
+      "o": 5,
+      "b": 167,
+      "q0": 0,
+      "parity_vec": "11110100",
+      "std_steps": 13
+    },
+    {
+      "type": "drop",
+      "k": 8,
+      "r": 95,
+      "o": 5,
+      "b": 91,
+      "q0": 0,
+      "parity_vec": "11111000",
+      "std_steps": 13
+    }
+  ],
+  "level_stats": [
+    {
+      "k": 1,
+      "modulus": 2,
+      "surviving": 1,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.5
+    },
+    {
+      "k": 2,
+      "modulus": 4,
+      "surviving": 1,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.25
+    },
+    {
+      "k": 3,
+      "modulus": 8,
+      "surviving": 2,
+      "elim_drop": 0,
+      "elim_coal": 0,
+      "density": 0.25
+    },
+    {
+      "k": 4,
+      "modulus": 16,
+      "surviving": 3,
+      "elim_drop": 1,
+      "elim_coal": 0,
+      "density": 0.1875
+    },
+    {
+      "k": 5,
+      "modulus": 32,
+      "surviving": 4,
+      "elim_drop": 2,
+      "elim_coal": 0,
+      "density": 0.125
+    },
+    {
+      "k": 6,
+      "modulus": 64,
+      "surviving": 8,
+      "elim_drop": 0,
+      "elim_coal": 0,
+      "density": 0.125
+    },
+    {
+      "k": 7,
+      "modulus": 128,
+      "surviving": 13,
+      "elim_drop": 3,
+      "elim_coal": 0,
+      "density": 0.1015625
+    },
+    {
+      "k": 8,
+      "modulus": 256,
+      "surviving": 19,
+      "elim_drop": 7,
+      "elim_coal": 0,
+      "density": 0.07421875
+    }
+  ]
+}

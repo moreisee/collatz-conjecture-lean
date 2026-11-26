@@ -1,0 +1,8 @@
+     Sieve |    Covers N |   Blocks | Fuel | Lean rfl time | Status
+---------------------------------------------------------------------------
+k=12+mod9  |     131,072 | 2^5 = 32 |  140 |        12.13s | PASS (pure rfl!)
+k=14+mod9  |     131,072 | 2^3 =  8 |  140 |        10.52s | PASS (pure rfl!)
+k=16+mod9  |     131,072 | 2^1 =  2 |  140 |         8.78s | PASS (pure rfl!)
+k=14+mod9  |     524,288 | 2^5 = 32 |  175 |        11.72s | FAIL: <stdin>:637:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has b
+k=16+mod9  |     524,288 | 2^3 =  8 |  175 |        11.78s | FAIL: <stdin>:1945:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has 
+k=16+mod9  |   1,048,576 | 2^4 = 16 |  180 |        11.26s | FAIL: <stdin>:1945:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has 

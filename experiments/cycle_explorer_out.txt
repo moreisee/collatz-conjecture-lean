@@ -1,0 +1,138 @@
+=====================================================================================
+1. SMALL-k CYCLE EQUATION ANALYSIS (n_0 >= 3, primitive positive odd cycles)
+=====================================================================================
+For a nontrivial cycle with min odd element n_0 >= N_min:
+  3^k < 2^S < (3 + 1/N_min)^k
+
+  k | min S (2^S>3^k) |   Feasible S (n0>=3) |  Min N_min to kill k purely by size
+-------------------------------------------------------------------------------------
+  1 |               2 |                   [] | KILLED AT n0>=3!
+  2 |               4 |                   [] | KILLED AT n0>=3!
+  3 |               5 |                  [5] | n0 >= 7 (all S=[5] killed)
+  4 |               7 |                   [] | KILLED AT n0>=3!
+  5 |               8 |                  [8] | n0 >= 33 (all S=[8] killed)
+  6 |              10 |                 [10] | n0 >= 7 (all S=[10] killed)
+  7 |              12 |                 [12] | n0 >= 5 (all S=[12] killed)
+  8 |              13 |                 [13] | n0 >= 13 (all S=[13] killed)
+  9 |              15 |                 [15] | n0 >= 7 (all S=[15] killed)
+ 10 |              16 |             [16, 17] | n0 >= 33 (all S=[16, 17] killed)
+ 11 |              18 |             [18, 19] | n0 >= 11 (all S=[18, 19] killed)
+ 12 |              20 |                 [20] | n0 >= 7 (all S=[20] killed)
+ 13 |              21 |             [21, 22] | n0 >= 17 (all S=[21, 22] killed)
+ 14 |              23 |             [23, 24] | n0 >= 9 (all S=[23, 24] killed)
+ 15 |              24 |         [24, 25, 26] | n0 >= 33 (all S=[24, 25, 26] killed)
+ 16 |              26 |             [26, 27] | n0 >= 13 (all S=[26, 27] killed)
+ 17 |              27 |         [27, 28, 29] | n0 >= 147 (all S=[27, 28, 29] killed)
+ 18 |              29 |         [29, 30, 31] | n0 >= 19 (all S=[29, 30, 31] killed)
+ 19 |              31 |         [31, 32, 33] | n0 >= 11 (all S=[31, 32, 33] killed)
+ 20 |              32 |         [32, 33, 34] | n0 >= 33 (all S=[32, 33, 34] killed)
+ 21 |              34 |         [34, 35, 36] | n0 >= 15 (all S=[34, 35, 36] killed)
+ 22 |              35 |     [35, 36, 37, 38] | n0 >= 81 (all S=[35, 36, 37, 38] killed)
+ 23 |              37 |         [37, 38, 39] | n0 >= 21 (all S=[37, 38, 39] killed)
+ 24 |              39 |         [39, 40, 41] | n0 >= 13 (all S=[39, 40, 41] killed)
+ 25 |              40 |     [40, 41, 42, 43] | n0 >= 33 (all S=[40, 41, 42, 43] killed)
+
+--- Exhaustive Enumeration of All C(S-1, k-1) Exponent Vectors (k = 1..12, n0 >= 3) ---
+k= 1: NO feasible S for n_0 >= 3! (Unconditionally excluded by 3^k < 2^S < (10/3)^k)
+k= 2: NO feasible S for n_0 >= 3! (Unconditionally excluded by 3^k < 2^S < (10/3)^k)
+k= 3, S= 5: D=2^5-3^3=5 (5), vecs=6, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=5: 0/6 (0.0000 vs 1/p=0.2000)
+k= 4: NO feasible S for n_0 >= 3! (Unconditionally excluded by 3^k < 2^S < (10/3)^k)
+k= 5, S= 8: D=2^8-3^5=13 (13), vecs=35, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=13: 0/35 (0.0000 vs 1/p=0.0769)
+k= 6, S=10: D=2^10-3^6=295 (5 * 59), vecs=126, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=5: 36/126 (0.2857 vs 1/p=0.2000), p=59: 6/126 (0.0476 vs 1/p=0.0169)
+k= 7, S=12: D=2^12-3^7=1909 (23 * 83), vecs=462, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=23: 14/462 (0.0303 vs 1/p=0.0435), p=83: 0/462 (0.0000 vs 1/p=0.0120)
+k= 8, S=13: D=2^13-3^8=1631 (7 * 233), vecs=792, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=7: 120/792 (0.1515 vs 1/p=0.1429), p=233: 0/792 (0.0000 vs 1/p=0.0043)
+k= 9, S=15: D=2^15-3^9=13085 (5 * 2617), vecs=3003, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=5: 504/3003 (0.1678 vs 1/p=0.2000), p=2617: 6/3003 (0.0020 vs 1/p=0.0004)
+k=10, S=16: D=2^16-3^10=6487 (13 * 499), vecs=5005, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=13: 410/5005 (0.0819 vs 1/p=0.0769), p=499: 35/5005 (0.0070 vs 1/p=0.0020)
+k=10, S=17: D=2^17-3^10=72023 (7 * 10289), vecs=11440, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=7: 1660/11440 (0.1451 vs 1/p=0.1429), p=10289: 0/11440 (0.0000 vs 1/p=0.0001)
+k=11, S=18: D=2^18-3^11=84997 (11 * 7727), vecs=19448, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=11: 1782/19448 (0.0916 vs 1/p=0.0909), p=7727: 0/19448 (0.0000 vs 1/p=0.0001)
+k=11, S=19: D=2^19-3^11=347141 (347141), vecs=43758, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=347141: 0/43758 (0.0000 vs 1/p=0.0000)
+k=12, S=20: D=2^20-3^12=517135 (5 * 59 * 1753), vecs=75582, D|C hits=0, valid n0>=3 cycles=0
+        prime hits: p=5: 16020/75582 (0.2120 vs 1/p=0.2000), p=59: 1314/75582 (0.0174 vs 1/p=0.0169), p=1753: 150/75582 (0.0020 vs 1/p=0.0006)
+
+--- Comparison: Negative Integer Cycles (2^S < 3^k, D = 2^S - 3^k < 0) for k = 1..8 ---
+  NEGATIVE CYCLE: k=1, S=1, 2^S-3^k=-1, A=(0,), orbit=[-1]
+  NEGATIVE CYCLE: k=2, S=3, 2^S-3^k=-1, A=(0, 2), orbit=[-7, -5]
+  NEGATIVE CYCLE: k=7, S=11, 2^S-3^k=-139, A=(0, 4, 5, 6, 7, 9, 10), orbit=[-91, -17, -25, -37, -55, -41, -61]
+
+=====================================================================================
+2. CONTINUED FRACTION CONVERGENTS OF log_2(3) & ELIAHOU/HERCHER CYCLE BOUNDS
+=====================================================================================
+CF(log_2 3) = [1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55, 1, 4, 3, 1, 1, 15, 1, 9, 2, 5]
+
+idx |  a_i |        S = p_i |        k = q_i |   S - k*log2(3) | Max n_0 = floor(k/(3*delta)) | Side
+---------------------------------------------------------------------------------------------------------
+  0 |    1 |              1 |              1 |   -5.849625e-01 |        (negative cycle side) | lower (2^S < 3^k)
+  1 |    1 |              2 |              1 |   +4.150375e-01 |                     1.159e+0 | UPPER (2^S > 3^k)
+  2 |    1 |              3 |              2 |   -1.699250e-01 |        (negative cycle side) | lower (2^S < 3^k)
+  3 |    2 |              8 |              5 |   +7.518750e-02 |                     3.198e+1 | UPPER (2^S > 3^k)
+  4 |    2 |             19 |             12 |   -1.955001e-02 |        (negative cycle side) | lower (2^S < 3^k)
+  5 |    3 |             65 |             41 |   +1.653747e-02 |                     1.192e+3 | UPPER (2^S > 3^k)
+  6 |    1 |             84 |             53 |   -3.012538e-03 |        (negative cycle side) | lower (2^S < 3^k)
+  7 |    5 |            485 |            306 |   +1.474779e-03 |                     9.978e+4 | UPPER (2^S > 3^k)
+  8 |    2 |           1054 |            665 |   -6.297957e-05 |        (negative cycle side) | lower (2^S < 3^k)
+  9 |   23 |          24727 |          15601 |   +2.624924e-05 |                     2.858e+8 | UPPER (2^S > 3^k)
+ 10 |    2 |          50508 |          31867 |   -1.048108e-05 |        (negative cycle side) | lower (2^S < 3^k)
+ 11 |    2 |         125743 |          79335 |   +5.287074e-06 |                     7.216e+9 | UPPER (2^S > 3^k)
+ 12 |    1 |         176251 |         111202 |   -5.194010e-06 |        (negative cycle side) | lower (2^S < 3^k)
+ 13 |    1 |         301994 |         190537 |   +9.306465e-08 |                    9.846e+11 | UPPER (2^S > 3^k)
+ 14 |   55 |       16785921 |       10590737 |   -7.545370e-08 |        (negative cycle side) | lower (2^S < 3^k)
+ 15 |    1 |       17087915 |       10781274 |   +1.761095e-08 |                    2.944e+14 | UPPER (2^S > 3^k)
+ 16 |    4 |       85137581 |       53715833 |   -5.009887e-09 |        (negative cycle side) | lower (2^S < 3^k)
+ 17 |    3 |      272500658 |      171928773 |   +2.581293e-09 |                    3.203e+16 | UPPER (2^S > 3^k)
+ 18 |    1 |      357638239 |      225644606 |   -2.428593e-09 |        (negative cycle side) | lower (2^S < 3^k)
+ 19 |    1 |      630138897 |      397573379 |   +1.526999e-10 |                    1.252e+18 | UPPER (2^S > 3^k)
+ 20 |   15 |     9809721694 |     6189245291 |   -1.380953e-10 |        (negative cycle side) | lower (2^S < 3^k)
+ 21 |    1 |    10439860591 |     6586818670 |   +1.460458e-11 |                    2.169e+20 | UPPER (2^S > 3^k)
+
+--- Exact Cycle-Length Lower Bounds Given Verification Threshold N_ver ---
+If every n <= N_ver reaches 1, then any nontrivial cycle has n_0 > N_ver, forcing
+  0 < S/k - log_2(3) < log_2(1 + 1/(3*N_ver)).
+By exact CF semiconvergent theory, the minimum possible (k, S, total=S+k) is:
+         N_ver | eps = log2(1+1/3N) |  Min odd steps k |   Min halvings S |  Min total len S+k
+--------------------------------------------------------------------------------------------
+          10^2 |       4.800986e-03 |               17 |               27 |                 44
+          10^4 |       4.808903e-05 |              200 |              317 |                517
+          10^6 |       4.808983e-07 |            2,966 |            4,701 |              7,667
+          10^9 |       4.808983e-10 |           47,468 |           75,235 |            122,703
+          2^40 |       4.373745e-13 |       10,781,274 |       17,087,915 |         27,869,189
+          2^60 |       4.171128e-19 |      397,573,379 |      630,138,897 |      1,027,712,276
+ 2^68 (Barina) |       1.629347e-21 |   72,057,431,991 |  114,208,327,604 |    186,265,759,595
+   2^71 (2025) |       2.036684e-22 |   72,057,431,991 |  114,208,327,604 |    186,265,759,595
+
+=====================================================================================
+3. STEINER 1-CYCLE (CIRCUIT) DIOPHANTINE ANALYSIS (k = 1..5000)
+=====================================================================================
+A 1-cycle (all k odd steps followed by all S-k even steps) satisfies:
+  n_0 = (3^k - 2^k) / (2^S - 3^k),  with 2^S > 3^k and n_0 >= 1.
+Necessary size condition for n_0 >= 1:  3^k < 2^S <= 2*3^k - 2^k  (so S = floor(k*log2(3)) + 1).
+
+Exact integer solutions to (2^S - 3^k) | (3^k - 2^k) for k = 1..5000: [(1, 2, 1)]
+Top 12 convergent spikes where floor((3^k - 2^k)/(2^S - 3^k)) is largest:
+      k |     S |   floor(n_0) |  dist_to_int
+   4961 |  7863 |         1394 | 1.388196e-01
+   4296 |  6809 |         1314 | 2.546775e-01
+   3631 |  5755 |         1243 | 3.297715e-01
+   2966 |  4701 |         1179 | 2.702825e-01
+   2301 |  3647 |         1121 | 4.859712e-01
+   1636 |  2593 |         1069 | 9.782949e-02
+    971 |  1539 |         1021 | 3.836974e-01
+    306 |   485 |          977 | 2.552275e-01
+   4602 |  7294 |          560 | 4.930970e-01
+   3937 |  6240 |          547 | 8.298958e-02
+   3272 |  5186 |          534 | 2.990316e-01
+   2607 |  4132 |          522 | 9.836899e-02
+
+Steiner's exact 3-line reduction: n_0 = t*2^k - 1  =>  t * (2^S - 3^k) = 2^{S-k} - 1!
+Hence 2^S - 3^k <= 2^{S-k} - 1, forcing 0 < S - k*log_2(3) < 1 / (ln(2) * (2^k - 1))!
+Checking ALL k = 1..5000 for 2^S - 3^k <= 2^{S-k} - 1:
+ALL (k, S) with 1 <= k <= 5000 satisfying 2^S - 3^k <= 2^(S-k) - 1: [(1, 2, 1, 1)]

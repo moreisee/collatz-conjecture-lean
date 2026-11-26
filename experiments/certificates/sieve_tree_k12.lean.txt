@@ -1,0 +1,220 @@
+-- Auto-generated & 100%-verified SieveTree certificate for mod 2^12 = 4096
+-- Leaves: 200 (drop=25, coalesce=31, survive=144), total nodes=399, maxThreshold=4, density=144/4096 (0.035156)
+-- Surviving residues mod 4096 (144): [27, 31, 47, 71, 91, 103, 111, 127, 159, 167, 191, 239, 251, 303, 327, 415, 447, 495, 511, 559]...
+
+def sieveTreeK12 : SieveTree :=
+  .split
+  (.drop 1 1)
+  (.split
+    (.drop 2 1)
+    (.split
+      (.split
+        (.drop 4 0)
+        (.split
+          (.drop 5 0)
+          (.split
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.coalesce 10 5 27 455 0))
+                  (.split
+                    (.split (.coalesce 11 6 27 239 0) (.split .survive .survive))
+                    (.split
+                      (.split (.coalesce 12 7 27 671 0) .survive)
+                      (.split .survive .survive))))
+                (.split
+                  (.split
+                    (.split (.coalesce 11 1 729 111 0) (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.coalesce 9 1 243 391 0)))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive (.coalesce 12 4 243 3003 0)))
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 1159 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split .survive (.drop 12 0))
+                      (.split .survive .survive))))
+                (.drop 8 0)))
+            (.split
+              (.drop 7 0)
+              (.split
+                (.drop 8 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split (.coalesce 12 4 243 1211 0) .survive))
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 1273 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split (.drop 12 0) .survive)
+                      (.split .survive .survive)))))))))
+      (.split
+        (.split
+          (.split
+            (.split
+              (.drop 7 0)
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive (.drop 12 0)))
+                    (.drop 10 0))
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive (.coalesce 12 4 243 3227 0)))
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 1327 0))))
+                (.drop 8 0)))
+            (.split
+              (.split
+                (.drop 8 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split (.coalesce 12 4 243 1131 0) .survive))
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 1213 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split (.drop 12 0) .survive)
+                      (.split .survive .survive)))))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.coalesce 10 5 27 519 0))
+                  (.split
+                    (.split (.coalesce 11 6 27 303 0) (.split .survive .survive))
+                    (.split
+                      (.split .survive (.coalesce 12 7 27 2463 0))
+                      (.split .survive .survive))))
+                (.split
+                  (.split
+                    (.split (.coalesce 11 1 729 165 0) (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.coalesce 9 1 243 463 0)))))
+          (.drop 5 0))
+        (.split
+          (.split
+            (.coalesce 6 1 27 13 0)
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 763 0))
+                    (.split
+                      (.split .survive (.coalesce 12 4 243 2475 0))
+                      (.split .survive .survive)))
+                  (.split
+                    (.split
+                      (.split .survive (.drop 12 0))
+                      (.split .survive .survive))
+                    (.drop 10 0)))
+                (.drop 8 0))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split (.split .survive .survive) (.coalesce 11 1 729 1173 0)))
+                  (.coalesce 9 1 243 349 0))
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split (.drop 12 0) .survive)))))))
+          (.split
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split (.coalesce 11 1 729 387 0) (.split .survive .survive)))
+                  (.coalesce 9 1 243 273 0))
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive (.drop 12 0))
+                      (.split .survive .survive)))))
+              (.coalesce 7 5 3 71 0))
+            (.split
+              (.split
+                (.coalesce 8 6 3 47 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive (.drop 12 0))
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive))
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.coalesce 9 7 3 287 0))
+                (.split
+                  (.split
+                    (.coalesce 10 8 3 191 0)
+                    (.split
+                      (.split .survive .survive)
+                      (.split .survive .survive)))
+                  (.split
+                    (.split (.split .survive .survive) (.coalesce 11 9 3 1151 0))
+                    (.split
+                      (.split (.coalesce 12 10 3 767 0) .survive)
+                      (.split .survive .survive)))))))))))

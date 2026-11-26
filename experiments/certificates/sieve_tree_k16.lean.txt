@@ -1,0 +1,1908 @@
+-- Auto-generated & 100%-verified SieveTree certificate for mod 2^16 = 65536
+-- Leaves: 1824 (drop=341, coalesce=120, survive=1363), total nodes=3647, maxThreshold=4, density=1363/65536 (0.020798)
+-- Surviving residues mod 65536 (1363): [27, 31, 47, 71, 91, 103, 111, 159, 239, 327, 447, 495, 511, 639, 667, 671, 703, 743, 751, 763]...
+
+def sieveTreeK16 : SieveTree :=
+  .split
+  (.drop 1 1)
+  (.split
+    (.drop 2 1)
+    (.split
+      (.split
+        (.drop 4 0)
+        (.split
+          (.drop 5 0)
+          (.split
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 3303 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))))))
+                    (.coalesce 10 5 27 455 0))
+                  (.split
+                    (.split
+                      (.coalesce 11 6 27 239 0)
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.coalesce 12 7 27 671 0)
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.coalesce 16 11 27 29183 0))
+                              (.split .survive .survive))
+                            (.split (.split .survive .survive) (.coalesce 15 10 27 22271 0)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 9 27 11903 0)))
+                        (.split
+                          (.coalesce 13 8 27 3263 0)
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))))
+                (.split
+                  (.split
+                    (.split
+                      (.coalesce 11 1 729 111 0)
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 12427 0)))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 12837 0))))))
+                  (.coalesce 9 1 243 391 0)))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.coalesce 13 5 243 3975 0))
+                        (.split
+                          (.split
+                            (.coalesce 14 6 243 2031 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.coalesce 15 7 243 5919 0) (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.coalesce 16 8 243 60351 0))))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 7455 0))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.coalesce 12 4 243 3003 0)))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 7045 0))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.drop 13 0)))
+                      (.coalesce 11 1 729 1159 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))
+                          (.drop 13 0))
+                        (.drop 12 0))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.coalesce 16 6 729 2799 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.split .survive .survive) (.coalesce 15 5 729 20295 0)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 12991 0)))))))
+                (.drop 8 0)))
+            (.split
+              (.drop 7 0)
+              (.split
+                (.drop 8 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.coalesce 14 6 243 239 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.coalesce 15 7 243 4127 0) (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.coalesce 16 8 243 58559 0)))))
+                        (.split
+                          (.coalesce 13 5 243 2183 0)
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))))
+                      (.split
+                        (.coalesce 12 4 243 1211 0)
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 5943 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 5533 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))
+                      (.coalesce 11 1 729 1273 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split
+                        (.drop 12 0)
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.coalesce 16 6 729 1455 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.split .survive .survive) (.coalesce 15 5 729 18951 0)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 11479 0)))
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))))))))))))
+      (.split
+        (.split
+          (.split
+            (.split
+              (.drop 7 0)
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 6619 0))
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 5 729 14631 0))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.coalesce 16 6 729 20463 0) .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.drop 13 0)))
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.drop 13 0))
+                        (.drop 12 0)))
+                    (.drop 10 0))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.coalesce 13 5 243 4199 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 6 243 10031 0))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.coalesce 16 8 243 21695 0) .survive))
+                            (.split (.split .survive .survive) (.coalesce 15 7 243 29471 0)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 1083 0)
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.coalesce 12 4 243 3227 0)))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 673 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))
+                          (.drop 13 0)))
+                      (.coalesce 11 1 729 1327 0))))
+                (.drop 8 0)))
+            (.split
+              (.split
+                (.drop 8 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.coalesce 15 7 243 159 0) (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.coalesce 16 8 243 23487 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 6 243 11823 0)))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.coalesce 13 5 243 5991 0)))
+                      (.split
+                        (.coalesce 12 4 243 1131 0)
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 2595 0)
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))))
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 2185 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))
+                      (.coalesce 11 1 729 1213 0)))
+                  (.split
+                    (.drop 10 0)
+                    (.split
+                      (.split
+                        (.drop 12 0)
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.drop 13 0)))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 8131 0))
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 5 729 15975 0))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.coalesce 16 6 729 21807 0) .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.drop 13 0)))))))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 11565 0))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))
+                    (.coalesce 10 5 27 519 0))
+                  (.split
+                    (.split
+                      (.coalesce 11 6 27 303 0)
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.coalesce 12 7 27 2463 0))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.coalesce 13 8 27 5055 0))
+                        (.split
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 10 27 17151 0))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.coalesce 16 11 27 51711 0))))
+                          (.split
+                            (.coalesce 14 9 27 6783 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))))
+                (.split
+                  (.split
+                    (.split
+                      (.coalesce 11 1 729 165 0)
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 7567 0))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.drop 13 0))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 7977 0))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))
+                          (.drop 13 0)))))
+                  (.coalesce 9 1 243 463 0)))))
+          (.drop 5 0))
+        (.split
+          (.split
+            (.coalesce 6 1 27 13 0)
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 3319 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))))
+                      (.coalesce 11 1 729 763 0))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 3729 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.coalesce 12 4 243 2475 0))
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 7 243 17055 0))
+                            (.split
+                              (.split .survive (.coalesce 16 8 243 40383 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 6 243 13167 0)))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))
+                          (.coalesce 13 5 243 7335 0)))))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.drop 12 0))
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 9265 0))
+                          (.split
+                            (.split (.coalesce 15 5 729 5319 0) (.split .survive .survive))
+                            (.split
+                              (.split .survive (.coalesce 16 6 729 34479 0))
+                              (.split .survive .survive))))))
+                    (.drop 10 0)))
+                (.drop 8 0))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 9111 0))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 8701 0))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.coalesce 11 1 729 1173 0)))
+                  (.coalesce 9 1 243 349 0))
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 6753 0))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 6343 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))))))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 12699 0)))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.coalesce 16 6 729 37167 0)))
+                            (.split (.coalesce 15 5 729 8007 0) (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 12289 0))))
+                      (.split
+                        (.drop 12 0)
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))))))))))
+          (.split
+            (.split
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 9867 0)))
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))))
+                    (.split
+                      (.coalesce 11 1 729 387 0)
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 9457 0))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))))
+                  (.coalesce 9 1 243 273 0))
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 7509 0))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.coalesce 14 1 6561 7099 0))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.drop 13 0)))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))))))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 333 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive)))
+                          (.drop 13 0)))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0)))
+                          (.drop 13 0))
+                        (.drop 12 0))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.coalesce 16 6 729 14511 0) .survive))
+                            (.split (.coalesce 15 5 729 8679 0) (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 13045 0))))))))
+              (.coalesce 7 5 3 71 0))
+            (.split
+              (.split
+                (.coalesce 8 6 3 47 0)
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))))
+                        (.drop 12 0))
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.coalesce 14 1 6561 9175 0))
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 5 729 16903 0))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.coalesce 16 6 729 46063 0)))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.split .survive (.drop 16 0)) (.drop 15 0))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split (.split (.drop 16 0) .survive) (.drop 15 0))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.coalesce 14 1 6561 9585 0))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 3639 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0))))))
+                      (.split
+                        (.split
+                          (.drop 13 0)
+                          (.split
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive))
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 3229 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))))))))
+              (.split
+                (.split
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.drop 13 0))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 5023 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split (.drop 15 0) (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0))))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))))
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive (.drop 16 0)))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.coalesce 14 1 6561 5433 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))))
+                  (.coalesce 9 7 3 287 0))
+                (.split
+                  (.split
+                    (.coalesce 10 8 3 191 0)
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.coalesce 14 1 6561 2255 0)
+                            (.split
+                              (.split .survive (.drop 16 0))
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split (.drop 16 0) .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split (.drop 16 0) .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))))
+                  (.split
+                    (.split
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split (.coalesce 15 2 6561 10251 0) (.split .survive .survive))))
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.coalesce 11 9 3 1151 0))
+                    (.split
+                      (.split
+                        (.coalesce 12 10 3 767 0)
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))))
+                      (.split
+                        (.split
+                          (.split
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive))
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.coalesce 13 11 3 4607 0))
+                        (.split
+                          (.split
+                            (.coalesce 14 12 3 3071 0)
+                            (.split
+                              (.split .survive .survive)
+                              (.split .survive .survive)))
+                          (.split
+                            (.split (.split .survive .survive) (.coalesce 15 13 3 18431 0))
+                            (.split
+                              (.split (.coalesce 16 14 3 12287 0) .survive)
+                              (.split .survive .survive)))))))))))))))
