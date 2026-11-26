@@ -294,6 +294,155 @@
   - Repo-wide cheat grep across `Collatz.lean` and all 26 `Collatz/*.lean` files for `sorry|admit|\baxiom\b|\bunsafe\b|implemented_by|@\[extern|\bextern\b|\bpartial\b|native_decide|ofReduceBool|ofReduceNat`: **0 code hits** (only 1 docstring comment at `Collatz/Verify.lean:35`).
   - Programmatic `#print axioms` check on `lake env lean Collatz/Verify.lean` across all **532** audited definitions & theorems: **`Checked 532 lines. Violations: []`** — 100% strictly within `{propext, Classical.choice, Quot.sound}` (0 `sorryAx`, 0 `Lean.ofReduceBool`, 0 custom axioms).
 
+### 20. `Collatz/TaoReduction.lean` (Phase 4 — Tao Cutoff Reduction, Exact Factor-2 Syracuse Reduction & 3-Adic Pushforward) — **PASS**
+
+- **Non-interference check**: Commit `ee191fb` adds only `Collatz/TaoReduction.lean` (imports `Collatz.LogDensity` + Mathlib only; 0 prior library files touched; 0 name collisions in `Collatz.Verify`).
+- **Soundness audit**:
+  - **Upper logarithmic density & Tao's master cutoff reduction**: `logRatio` bounded in `[0, 1]`, `upperLogDensity` bounded in `[0, 1]`, monotone, finitely subadditive (`upperLogDensity_or_le`, `upperLogDensity_union_le`), exact zero characterization (`upperLogDensity_eq_zero_iff`), vanishing on bounded/finite sets, and exact **`tao_reduction_to_constant_cutoff`** / **`tao_reduction_to_collatzMin_cutoff`** (exact `HasLogDensityOne {n | ∃ k, (collatzIter k n : ℝ) < f n}` for EVERY diverging `f : ℕ → ℝ`).
+  - **Exact odd/Syracuse reduction**: `forall_collatzIter_ge_iff_syracuseIter` (`∀ k, M ≤ collatzIter k n ↔ ∀ j, M ≤ syracuseIter j (stripTwos n)` for all `1 ≤ n`), exact finite-`N` fiberwise decomposition `logWeight_eq_sum_pow_two_odd`, pointwise bound `logWeight_collatz_ge_le_two_mul_syracuse`, `upperLogDensity_collatz_le_syracuse`, **exact factor-`2` equality `upperLogDensity_collatz_eq_two_mul_syracuse`**, and combined **`tao_reduction_to_syracuse_cutoff`**.
+  - **Exact logarithmic equidistribution & finite-horizon pushforward to `syrMeasure m`**: `logDensity_mod_eq` (`1 / q` for every `0 < q, r < q`), `logDensity_odd` (`1 / 2`), exact `2`-adic cylinder theorem `exists_unique_mod_of_syracuseVals` & `logDensity_syracuseVals` (`(1 / 2) * 2^(-as.sum)`), Euler periodicity `inv2ModThreePow_pow_syrPeriod`, exact finite-truncation kernel factorization `sum_bounded_tuples_eq_syrKernel`, and exact limiting residue distributions **`syracuseIter_mod_three_pow_logDensity`** (`→ (1 / 2) * syrMeasure m r`) and **`syracuseIter_mod_three_pow_cond_logDensity`** (`→ syrMeasure m r`) for every `1 ≤ m ≤ k` and `r : ZMod (3^m)`.
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoReduction Collatz.Verify` succeeded (0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **576** audited defs/theorems in `Collatz/Verify.lean` (including all **44** public defs/theorems of `Collatz/TaoReduction.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 21. `Collatz/DeepMCycles.lean` (Phase 4 — Full Two-Sided Effective Baker-Type Linear Form & Unconditional `m ≤ 15` Cycles) — **PASS**
+
+- **Non-interference check**: Imports only `DeepCycleBound`, `LinearFormLog`, `MCycleFiniteness`, `RealInterpDet`, `ZeroEstimate` + Mathlib; 0 existing files modified; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit**:
+  - **Full two-sided unconditional effective Baker-type linear form**: reverse-side real-variable Schneider–Rolle–Resultant determinant bound `schneider_det_abs_le_rev` for `2^S < 3^k` (via `abs_exp_sub_one_le_two_mul` and column-telescoping `abs_det_sub_le_of_col_perturbation`), `linear_form_log2_log3_rev_effective` (`2^43 ≤ k`, coprime), 2-step reverse CF push `cf_rev_gap_gt_inv_two_pow_25_of_lt_16266` & `cf_rev_push_to_3e24_of_pow_div30` to `3.47 × 10^24`, `linear_form_log2_log3_rev_unconditional` (`971 ≤ k`), `linear_form_log2_log3_rev_baker_unconditional` (`1 ≤ k`), combined **`linear_form_log2_log3_two_sided`** (`∀ k S ≥ 1, exp(-60000 * (Nat.log2 k + 1)^4) ≤ |S * log 2 - k * log 3|`), `linear_form_log2_log3_two_sided_max`, `linear_form_log2_log3_two_sided_div30`, and **`abs_two_pow_sub_three_pow_lower_bound`** (`min (2^S) (3^k) * exp(-60000 * (Nat.log2 k + 1)^4) ≤ |2^S - 3^k|`).
+  - **Sharp real-log Simons–de Weger elimination for ALL `1 ≤ m ≤ 15`**: exact real-logarithm chaining inequality **`mCycle_sharp_real_log_height`** (`C.K * (log 3 - log 2) ≤ ((log 3 / log 2)^m - 1) * log (C.x i₀ + 1)`), universal bounds `mCycle_K_ge_2966` & `mCycle_min_ge_917505` from `DeepCycleBound`, sharp gap `mCycle_log_gap_lt_m_div_min`, unified 5-step unimodular Farey push (`2,966 → 14,936 → 47,468 → 190,537 → 10,781,274 → 3.47 × 10^24`) + `linear_form_log2_log3_baker_unconditional` proving **`no_nontrivial_mCycle_le_15_unconditional`** (plus named corollaries `no_nontrivial_sevenCycle_unconditional` .. `no_nontrivial_fifteenCycle_unconditional`) and **`sixteenCycle_K_ge_47468`**.
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoReduction Collatz.DeepMCycles Collatz.Verify` succeeded (5577 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **602** audited defs/theorems in `Collatz/Verify.lean` (including all **26** public theorems of `Collatz/DeepMCycles.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 22. `Collatz/TaoFourier.lean` (Phase 4 — 3-Adic DFT, Exact 2-Term Functional Equation & Unconditional Polynomial Fourier Decay) — **PASS**
+
+- **Non-interference check**: Imports only `Collatz.LogDensity` + Mathlib; 0 existing files modified; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit**:
+  - **Discrete Fourier analysis on `ZMod (3^m)`**: `e3`, `dft3`, `syrCharFun`, `projThree`, exact character laws (`e3_zero`, `e3_norm`, `e3_add`, `e3_conj`, `e3_three_mul`, `e3_ne_one_of_ne_zero`), orthogonality (`sum_e3_eq`), Fourier inversion (`dft3_inversion`), and Plancherel/Parseval (`dft3_plancherel`).
+  - **Exact projection compatibility & 2-term functional equations**: Euler periodicity `two_pow_syrPeriod` / `inv2ModThreePow_pow_syrPeriod_eq_one`, triple weight collapse `syrMeasure_proj_eq`, scale compatibility `syrCharFun_three_mul`, finite geometric Markov recurrence `syrCharFun_functional_eq`, **exact 2-term functional equation `syrCharFun_two_mul`** (`syrCharFun m (2 * ξ) = (1/2) * syrCharFun m ξ + (1/2) * e3 m ξ * syrCharFun m (3 * ξ)` for all `m, ξ`, zero truncation error), and exact 2-step cosine-contraction inequality `syrCharFun_four_mul` / `norm_syrCharFun_four_mul_le`.
+  - **Exact `m = 1` spectrum & uniform strict contraction**: `norm_syrCharFun_one` (`‖syrCharFun 1 ξ‖ = 1 / √3`), `syrMaxPrim_one`, exact monotonicity `syrMaxPrim_succ_le` / `syrMaxPrim_antitone`, and uniform strict contraction `norm_syrCharFun_le_inv_sqrt_three` / `norm_syrCharFun_lt_one` (`‖syrCharFun m ξ‖ ≤ 1 / √3 < 1` for all `m ≥ 1, ξ ≠ 0`).
+  - **Unconditional quantitative polynomial Fourier decay**: good-angle contraction `norm_syrCharFun_good_angle` (`gamma20 = (1 + cos(π/20))/2 < 1`), exact integer small-angle rigidity `smallAngle_rigidity_step` (`u = 4 * u'` in `ℤ`), pure-rational Chernoff bound `badProb_le` (`(21/20)^(2d) * (10/11)^g`), stopping-tree induction `syrCharFun_tree_bound`, **`syrMaxPrim_block_contraction`** (`syrMaxPrim (10 * m) ≤ gamma20 * syrMaxPrim m + (11/10) * (93/100)^m`), `syrMaxPrim_pow_ten_decay`, **`syrMaxPrim_tendsto_zero`** (`syrMaxPrim m → 0`), and **`syrMaxPrim_poly_decay`** (`∃ C > 0, c > 0, ∀ m ≥ 1, ∀ ξ, ¬ (3 ∣ ξ) → ‖syrCharFun m ξ‖ ≤ C * m^(-c)`).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoFourier Collatz.Verify` succeeded (5581 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **665** audited defs/theorems in `Collatz/Verify.lean` (including all **63** public defs/theorems of `Collatz/TaoFourier.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 23. `Collatz/DeepMCycles.lean` Section 4 (`#105` — Sharp Arc-Partition Order Statistics & Unconditional `1 ≤ m ≤ 18` Cycles) — **PASS**
+
+- **Non-interference check**: All 26 Stage-21 audited theorems in Sections 1–3 preserved verbatim; zero other files modified; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit (6 new public theorems, 32 total in `DeepMCycles.lean`)**:
+  - **`mCycle_log_gap_lt_sum_inv`**: exact per-element gap `C.S * Real.log 2 - C.K * Real.log 3 < ∑ i : Fin m, 1 / (C.x i : ℝ)` (summing per-block logarithmic inequalities + `nextIdx` bijectivity).
+  - **`mCycle_arc_partition_height`**: sharp subset arc-partition height bound `C.K * (Real.log 3 - Real.log 2) ≤ ((S.card - 1) * (β - 1) + (β ^ (m - S.card + 1) - 1)) * Real.log X_cap` for every nonempty `S : Finset (Fin m)` with `∀ i ∈ S, C.x i + 1 ≤ X_cap` (via cyclic rotation, `orderEmbOfFin` arc sorting, `mCycle_arc_height_aux`, and superadditivity `sum_beta_pow_sub_one_le`).
+  - **`no_nontrivial_mCycle_le_18_unconditional`**: unified 6-step unimodular Farey bootstrap (`2,966 → 15,601 → 47,468 → 79,335 → 190,537 → 10,781,274 → 3.47 × 10^24`) via `Finset.filter` single-threshold order statistics (`mCycle_small_card_lt`, `mCycle_rat_gap_of_small_card`) + `Log23CF.cf_step_to_3e24` + `linear_form_log2_log3_baker_unconditional` eliminating EVERY nontrivial `m`-cycle for ALL `1 ≤ m ≤ 18` simultaneously (hitting the exact mathematical frontier `M_max = 18` at `N = 917,504`), plus named corollaries **`no_nontrivial_sixteenCycle_unconditional`**, **`no_nontrivial_seventeenCycle_unconditional`**, and **`no_nontrivial_eighteenCycle_unconditional`**.
+- **Zero-cheat audit**:
+  - `lake build Collatz.DeepMCycles Collatz.Verify` succeeded (5581 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **671** audited defs/theorems in `Collatz/Verify.lean` (including all **32** public theorems of `Collatz/DeepMCycles.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 24. `Collatz/TaoSection2.lean` (Phase 5 — Pure-`ℕ` Affine Form, AP Bounds & Complete Section 2 Reduction `Prop110 → Tao Theorem 1.1`) — **PASS**
+
+- **Non-interference check**: Imports only `Collatz.TaoReduction` + Mathlib; zero prior files touched; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit (10 public defs + 29 public theorems = 39 items)**:
+  - **§4.1 Exact pure-`ℕ` Syracuse affine form & Tao Lemma 2.1**: `syrAffineConst`, `syracuseIter_affine_eq`, `syrAffineConst_lt`, `syrAffineConst_le`, `syrAffineConst_odd`, `syrAffineConst_mod_three_pow`, and **`syracuseVals_eq_iff_affine`** (exact biconditional for odd `n, m` and positive valuation list `as`).
+  - **§4.2 Log-odd probabilities & integral-test AP bounds**: `logOddSet`, `logOddSum`, `logOddProb`, `sum_inv_ap_Icc_le`, sharp **`sum_inv_ap_Icc_ge_sharp`** (`- 1 / a`, incorporating `#112` Note 1), `sum_inv_ap_Icc_ge`, `logOddSum_approx_sharp` (`≤ 1 / a`), `logOddSum_approx`, `logOddSum_pos_of_ge_four`, and **`logOddProb_mod_two_pow_tv`** (`≤ 6 * 2^n' / (a * Real.log (b / a))` for `a ≥ 4, b ≥ 2a, n' ≥ 1, 2^n' ≤ a/4`).
+  - **§§4.3–4.4 Complete Tao Section 2 reduction (`Prop110Bound → Theorem 1.7 → Theorem 1.1`)**: `taoAlpha = 1001/1000`, `reachesLe`, `firstPassageTime`, `firstPassageLoc`, explicit Lean parameter `Prop110Bound` (never an axiom), `taoGoodBlockProb`, exact `2 * C` one-step recursion **`B_step`**, geometric scale telescoping **`tao_block_tail_of_prop110`**, interval covering **`tao_theorem_1_7_of_prop110`**, and **`tao_2019_of_prop110`** (`Prop110Bound → ∀ f → +∞, HasLogDensityOne {n | ∃ k, (collatzIter k n : ℝ) < f n}` directly on canonical `collatzIter`).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoSection2 Collatz.Verify` succeeded (5583 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **710** audited defs/theorems in `Collatz/Verify.lean` (including all **39** public defs/theorems of `Collatz/TaoSection2.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 25. `Collatz/TaoProp114.lean` (Phase 5 — Tao Section 5 Fine-Scale Mixing `Prop 1.17 → Prop 1.14` & Finite Chernoff Toolkit) — **PASS**
+
+- **Non-interference check**: Commit `b13615d` adds only `Collatz/TaoProp114.lean` and `research/tao_section24_spec.md` (imports only `Collatz.TaoReduction` + `Collatz.TaoFourier` + Mathlib; zero prior files touched; 0 name collisions in `Collatz.Verify`).
+- **Soundness audit (9 public defs + 55 public theorems = 64 items)**:
+  - **Canonical interfaces & `3`-adic oscillation API**: `Prop117Decay`, `projThreePow`, `avg3`, `osc3`, `Prop114Decay`, exact fiber cardinality `card_projThreePow_fiber`, iterated projection compatibility `syrMeasure_projThreePow_eq`, `syrCharFun_three_pow_mul`, subadditive telescoping `osc3_syrMeasure_telescope`, exact fiber-average DFT `dft3_avg3`, and high-frequency Plancherel bound **`osc3_sq_le_high_freq_dft3`**.
+  - **Elementary finite-truncation Chernoff toolkit**: `geomTupleWeight`, `tupleSliceSum`, `sum_geom_fin_le`, `geomTrunc_mgf_le`, pure-rational tilt `geomTrunc_upper_three_halves` (`≤ (2/3)^L * 3^d`) & `geomTrunc_upper_three_mul` (`≤ (8/9)^d`), two-sided Chernoff **`geomTrunc_two_sided_chernoff`** and marginal slice bound **`geomTrunc_slice_chernoff`** (`≤ 2 (exp(-λ²/(12d)) + exp(-λ/6))`).
+  - **Exact finite-truncation bridge & `3`-adic offset separation (Tao Lemma 5.2 & Cor. 5.3)**: `syrPrefixMod`, `syrPrefixMod_eq_syrWalkMod_rev`, `sum_geomTupleWeight_eq_syrMeasure`, `sum_geomTupleWeight_e3_eq_syrCharFun`, pure-`ℕ` `syrIntOffset`, `syrIntOffset_odd`, **`syrIntOffset_injective`** (Lemma 5.2), `syrIntOffset_cast_eq`, **`syrIntOffset_lt_three_pow`** (Cor. 5.3 with `29/10` shift), and `syrPrefixMod_inj_of_good`.
+  - **Master fine-scale mixing theorem**: `tao_prop_114_close_regime` (`9 * n ≤ 10 * m`) + strong-induction `10 * m / 9` telescoping → **`tao_prop_114_of_prop117 : Prop117Decay → Prop114Decay`** (all `1 ≤ m ≤ n`, explicit Lean parameter `Prop117Decay`, never an axiom).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoProp114 Collatz.Verify` succeeded (5585 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **774** audited defs/theorems in `Collatz/Verify.lean` (including all **64** public defs/theorems of `Collatz/TaoProp114.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 26. `Collatz/TaoProp117.lean` (Phase 5 — Unconditional Tao Proposition 1.17 Super-Polynomial Fourier Decay & Discharged Proposition 1.14) — **PASS**
+
+- **Non-interference check**: Imports only `Collatz.TaoFourier` + Mathlib; zero prior files touched; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit (14 public defs + 72 public theorems = 86 items)**:
+  - **Elementary binomial anti-concentration & tail bounds**: `binomProb`, `binomProb_half_ge` (`≥ 1/2`), unimodality `binomProb_antitone_right`, zero-Stirling central peak **`binomProb_central_sq_le`** (`≤ 1 / (3t + 1)`) → `binomProb_central_le_inv_sqrt`, spaced anti-concentration **`sum_binomProb_spaced_le`** (`≤ 2B/√(t+1) + 2B/W`), exact 1-step Pascal shift `sum_binomProb_succ`, Vandermonde convolution `sum_binomProb_add`, `sum_binomProb_tail_eq_badProb`, and 9th-power Chernoff `badProb_pow_nine_le`.
+  - **2-step walk & exact martingale identity**: `freqDrop`, `valDrop`, `isWhiteDrop`, 1D binomial unrolling `valDrop_le_binom_sum`, `Fin P → Fin 3` walk unrolling **`valDrop_le_walk_sum`**, exact martingale identity **`sum_pathWeight_mul_martingaleWeight`** (`E[gamma20^(-N_white) * pathCost] = 1`), **`sum_pathCost_le_gamma_pow_add`**, and Vandermonde marginal `sum_binom_pathWeight_totalDrop`.
+  - **Exact integer black-run geometry**: `exists_pow_four_mul_not_dvd`, `black_width_bound` (`5d < 4m`), `exit_white_of_drop_le`, deterministic rigidity `black_run_rigidity` (`4^(W-1) ∣ u`), same-witness thickness `deepBlack_same_witness_gap`, distinct-witness vertical separation `deepBlack_diff_witness_sep`, and interval density `deepBlack_interval_card_le`.
+  - **Three-case weighted-max contraction & unconditional `tao_prop_117`**: `syrWeightedMax`, `case1_white_contraction`, `case2_small_black_contraction`, `exists_case3_large_black_threshold`, yielding **`tao_prop_117 : Prop117Decay`** (100% unconditional, zero `MeasureTheory`, zero Stirling/`Real.log`/`Real.exp`), which immediately discharges `TaoProp114.tao_prop_114_of_prop117` to give **100% unconditional Tao (2019) Proposition 1.14 (`Prop114Decay`)**!
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoProp117 Collatz.Verify` succeeded (5587 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **860** audited defs/theorems in `Collatz/Verify.lean` (including all **86** public defs/theorems of `Collatz/TaoProp117.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 27. `Collatz/TaoProp108.lean` (Phase 5 — Tao Section 3 Prop 1.8, Good-Tube Chernoff & Section 4 First-Passage Bounds) — **PASS**
+
+- **Non-interference check**: Imports only `Collatz.TaoProp114` + `Collatz.TaoSection2` + Mathlib; zero prior files touched; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit (2 public defs + 16 public theorems = 18 items)**:
+  - **Tao Section 3 (Proposition 1.8)**: `geomTruncProb`, exact finite-truncation TV bound **`syracuseVals_tv_le_of_mod_two_pow_tv`** (`≤ 2 * D + 2 * (8/9)^n + n * (1/2)^P` for any odd-supported weight `w` on a `Finset ℕ`, `n ≥ 1, n' ≥ 3n, P ≥ n'`, any `Q`), and instantiation **`logOddProb_syracuseVals_tv`** via `TaoSection2.logOddProb_mod_two_pow_tv`.
+  - **Good-tube event & Chernoff tail**: `goodTube`, `syracuseVals_{take,drop,add}`, `goodTube_prefix`, and uniform **`logOddProb_not_goodTube`** (`≤ C * (Real.log x)^(-1/5)` for all `x ≥ exp(10^20)`, `y ∈ [x^taoAlpha, x^(taoAlpha^2)]`, `n' ≤ ⌊log x / (10 log 2)⌋₊`).
+  - **Section 4 first-passage failure, boundary strip & mid-window equivalences**: `syracuseIter_n0_le_of_goodTube`, **`tao_prop_110_fail`** (first two clauses of `Prop110Bound`), **`logOddProb_firstPassageTime_not_mem_Iy`** (incorporating `#107` Fix 3), `mem_Iy_bounds`, **`goodTube_firstPassage_implies_mid_window`**, and **`mid_window_goodTube_implies_firstPassage`** (incorporating `#112` Note 3 verbatim).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoProp108 Collatz.Verify` succeeded (5589 jobs; 0 errors, 0 warnings, 0 `set_option` overrides).
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - `#print axioms` across all **878** audited defs/theorems in `Collatz/Verify.lean` (including all **18** public defs/theorems of `Collatz/TaoProp108.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 28. `Collatz/TaoLemma42.lean` (Phase 5 — Tao Section 4 Affine Inversion, Corrected Lemma 4.2 & Triple-Sum Approximation) — **PASS**
+
+- **Non-interference check**: Commit `4b92417` adds only `Collatz/TaoLemma42.lean` (importing `Collatz.TaoProp114`, `Collatz.TaoSection2`, and Mathlib); zero prior files touched; 0 name collisions in `Collatz.Verify`.
+- **Soundness audit (8 public defs + 27 public theorems = 35 items)**:
+  - **Canonical Section 4 parameters & sets**: `taoN0`, `taoM0`, `taoIy`, `taoEPrime`, `taoCn`, `taoZ`, `taoS4Threshold = Real.exp (10^30)`, `taoGoodTuples`, plus quantitative bounds `s4_log_hierarchy`, `taoM0_bounds`, `taoN0_bounds`, `s4_y_log_bounds`, `taoIy_mem_bounds`, `taoIy_card_approx`, `taoEPrime_mem_bounds` — matching `TaoProp108` verbatim.
+  - **Exact affine inversion & relative weight approximation**: **`tao_affine_inversion_iff`** (exact unique `N ∈ logOddSet y (y^α)` iff `(M : ZMod (3^k)) = syrWalkMod k as 0`) and **`tao_inversion_weight_approx`** (relative `6 * x^(-1/2)` comparison against `((1/2)^as.sum * 3^k / M) / (((α - 1)/2) * log y)`).
+  - **Corrected Tao Lemma 4.2 (`loam`)**: **`tao_lemma_4_2_loam`** (`taoCn x E n X ≤ 3` uniformly for all `x ≥ taoS4Threshold`, `y ∈ [x^α, x^(α^2)]`, `n ∈ taoIy x y`, `E : ℕ → Prop`, `X : ZMod (3^(n - taoM0 x))`, implementing both `#107` Fix 1 and `#112` Note 1 cleanly via CRT + exact `∑ (a+1)/2^(a+1) ≤ 2` + rational `r = 3/2` tilt), yielding uniform `0 ≤ taoZ x E ≤ 3` (`taoZ_nonneg`, `taoZ_le_three`).
+  - **Lossless good-tube truncation & `Prop 1.14` oscillation replacement**: `goodTube_entry_lt_syrPeriod`, **`exists_unique_taoGoodTuples`**, exact scale-`m₀` average identity **`sum_taoCn_mul_avg3_eq_taoZ`**, **`tao_zeno_of_prop114`**, and Section 4 Master Triple-Sum Approximation **`tao_triple_sum_approx_of_prop114`** (`|triple_sum - (2 / Real.log (4 / 3)) * taoZ x E| ≤ C * (Real.log x)^(-1/5)`), which already snaps unconditionally into `TaoProp114.tao_prop_114_of_prop117 TaoProp117.tao_prop_117` (confirmed directly in `Collatz/Verify.lean`).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoLemma42 Collatz.Verify` (5593 jobs) and `lake env lean Collatz/TaoLemma42.lean` succeeded with **0 errors, 0 warnings, and 0 `set_option` overrides**.
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat|set_option`: **0 hits**.
+  - `#print axioms` across all **913** audited defs/theorems in `Collatz/Verify.lean` (including all **35** public defs/theorems of `Collatz/TaoLemma42.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 29. `Collatz/TaoTheorem11.lean` (Phase 5 Capstone — 100% Unconditional Terence Tao 2019 / 2022 Theorem 1.1) — **PASS**
+
+- **Non-interference check**: Adds only `Collatz/TaoTheorem11.lean` (importing `Collatz.TaoProp117`, `Collatz.TaoProp114`, `Collatz.TaoSection2`, `Collatz.TaoProp108`, `Collatz.TaoLemma42`, and Mathlib); zero prior files touched; 0 name collisions in `Collatz.Verify`.
+- **Canonical statement audit (fully unfolded, zero custom wrappers)**:
+  - Verified directly in `Collatz/Verify.lean` (`CollatzAudit.canonical_tao_2019_theorem_1_1`) that `tao_2019_almost_all_orbits_almost_bounded` is **definitionally identical** (with zero custom definitions left unfolded!) to the raw Lean/Mathlib statement of Terence Tao (2019 / *Forum of Mathematics, Pi* 2022) Theorem 1.1:
+    ```lean
+    ∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop →
+      Filter.Tendsto
+        (fun N : ℕ =>
+          (∑ n ∈ (Finset.Icc 1 N).filter
+            (fun n => ∃ k : ℕ, (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) < f n),
+            (1 : ℝ) / (n : ℝ)) /
+          (∑ n ∈ Finset.Icc 1 N, (1 : ℝ) / (n : ℝ)))
+        Filter.atTop (nhds 1)
+    ```
+  - No hidden hypotheses, no weakened quantifiers, no `MeasureTheory` black boxes, no definitional tricks.
+- **Soundness audit (9 public theorems + `canonical_tao_2019_theorem_1_1` = 10 items)**:
+  - **Triple-sum disjointness & Proposition 1.10**: `tao_triple_sum_event_sandwich` establishes exact pairwise disjointness across `(n ∈ taoIy x y, t ∈ taoGoodTuples x (n - taoM0 x), M ∈ taoEPrime x E)` on `logOddSet y (y^taoAlpha)` via `mid_window_goodTube_implies_firstPassage` and `syracuseVals_eq_iff_affine`, sandwiches `P_good ≤ S_tri ≤ E ∘ firstPassageLoc x` via `goodTube_firstPassage_implies_mid_window` + `exists_unique_taoGoodTuples`, combines with `tao_triple_sum_approx_of_prop114`, and cancels the `y`-independent `(2 / Real.log (4 / 3)) * taoZ x E` between `y = x^α` and `y = x^(α^2)` to prove **`tao_prop_110_of_prop114 : Prop114Decay → Prop110Bound`**.
+  - **100% Unconditional Capstone Theorems**:
+    - **`tao_prop_110_unconditional : Prop110Bound`** (snaps in `tao_prop_114_of_prop117 tao_prop_117`, discharging `TaoSection2.Prop110Bound` unconditionally!).
+    - **`tao_theorem_1_7_unconditional`** & **`tao_theorem_1_7_collatz_unconditional`**: quantitative `O((Real.log N₀)^(-1/5))` upper logarithmic density decay for both odd Syracuse orbits and all standard Collatz orbits.
+    - **`tao_2019_almost_all_orbits_almost_bounded`**, **`tao_2019_collatzMin_almost_bounded`**, and **`tao_2019_syracuse_almost_bounded`**: full unconditional Tao (2019 / 2022) Theorem 1.1 in `collatzIter`, `collatzMin`, and odd-`syracuseIter` forms (plus clean conditional pipelines `tao_2019_of_prop114` and `tao_2019_of_prop117`).
+- **Zero-cheat audit**:
+  - `lake build Collatz.TaoTheorem11 Collatz.Verify` (5595 jobs) and `lake env lean Collatz/TaoTheorem11.lean` succeeded with **0 errors, 0 warnings, and 0 `set_option` overrides**.
+  - Grep for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat|set_option`: **0 hits**.
+  - `#print axioms` across all **923** audited defs/theorems in `Collatz/Verify.lean` (including `CollatzAudit.canonical_tao_2019_theorem_1_1` and all **9** public theorems of `Collatz/TaoTheorem11.lean`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`).
+
+### 30. Unified 34-Module Repository Integration (`Collatz.lean` + `README.md`, commits `7e8ec1b` & `a32db00`) — **PASS**
+
+- **Non-interference check**: Commits `7e8ec1b` and `a32db00` did not touch `Collatz/Verify.lean` or `research/AUDIT.md`.
+- **Unified module inventory & `README.md` audit**:
+  - Verified programmatically that `Collatz.lean` `public import`s **all 34** library modules in `Collatz/` verbatim (every `.lean` file in `Collatz/` except standalone `Collatz/Verify.lean`), totaling **42,325 LOC**, **215** public definitions/structures/inductives, and **1,022** public theorems/lemmas (plus `1,941`-LOC standalone `Collatz/Verify.lean`).
+  - Verified `README.md` preserves the explicit top epistemic banner stating that full `CollatzConjecture` remains open and is NOT proved, accurately states the scope of `set_option` (0 `maxHeartbeats`/`maxRecDepth`/linter overrides; 0 `set_option` of any kind in Phase 4–5; only local `exponentiation.threshold` for `norm_num` in 6 earlier Phase 1–3 cycle modules), and matches every cited Lean declaration name verbatim (0 mismatched identifiers).
+- **Repository-wide build, zero-cheat & `#print axioms` audit**:
+  - `lake build` (5,596 jobs) and `lake build Collatz Collatz.Verify` (5,598 jobs) succeeded with **0 errors, 0 warnings, and 0 name collisions**.
+  - Comment-stripped code-only cheat grep across all **35** library `.lean` files (`Collatz.lean` + all 34 modules in `Collatz/`) for `sorry|admit|axiom|unsafe|implemented_by|extern|partial|native_decide|ofReduceBool|ofReduceNat`: **0 hits**.
+  - Programmatic `#print axioms` across all **923** audited definitions and theorems in `Collatz/Verify.lean` (including `CollatzAudit.canonical_CollatzConjecture` with 0 axioms and `CollatzAudit.canonical_tao_2019_theorem_1_1` with `[propext, Classical.choice, Quot.sound]`): **0 violations** (strictly within `{propext, Classical.choice, Quot.sound}`, 0 `sorryAx`, 0 `Lean.ofReduceBool`, 0 custom axioms).
+
 ---
 
 ## Mathematical Rigor Audits of Research Reports
@@ -338,6 +487,28 @@
   2. **Counterexample vector (line 97 & `NearSturmianCycles.lean:1595`)**: Fixed to `[0, 1, 3, 4, 6, 8, 10, 11]` and rebuilt cleanly.
   3. **Theorem name (line 338)**: Fixed to `no_mSpaced_cycle_le_eight`.
 
+### E. `research/tao_full_blueprint.md` (`@strategy-descent`) — **PASS** *(with 1 non-blocking Phase 5 precision note)*
+
+- **Epistemic integrity**: Explicitly notes that Tao (2019) Theorem 1.1 does **not** prove full `CollatzConjecture`, accurately separates completed/verified Phase 4 layers (`TaoReduction.lean`, `TaoFourier.lean`) from the remaining Phase 5 work (`TaoProp117.lean`, `TaoSkewTransfer.lean`, ~1,900–2,200 LOC), and accurately diagnoses the singularity of $\mu_m$ ($\sum_{3 \nmid \xi} |\hat{\mu}_m(\xi)|^2 \to 0.4685$).
+- **Independent mathematical & numerical verification**:
+  - Independently recomputed $M(m)$ and $\sum_{3 \nmid \xi} |\hat{\mu}_m(\xi)|^2$ for $m \in \{1, 2, 4, 6\}$ in Python: every entry (`0.577350 / 0.6667`, `0.377924 / 0.4762`, `0.176999 / 0.4642`, `0.096106 / 0.4662`) matches verbatim.
+  - All Phase 4 Lean 4 theorems outlined in Section 6 are unconditionally formalized and verified in `Collatz/TaoFourier.lean`.
+- **Non-blocking Phase 5 precision note**: In Section 4.1 (line 164), for finite-step $\theta$-twisted $F_{n, \theta}(\xi) := \mathbb{E}[e_m(\xi W_n) e(\theta A_n)]$, the exact 2-term recurrence is $F_{n, \theta}(2\xi) = \frac{e(\theta)}{2} F_{n, \theta}(\xi) + \frac{e(\theta)}{2} e_m(\xi) F_{n-1, \theta}(3\xi)$ (with index $n - 1$, not $n$, on the second term when $\theta \ne 0$, since $W_m \bmod 3^{m-1}$ is independent of $a_1$ so $F_{m, \theta}(3\xi) = \mathbb{E}[e(\theta a_1)] F_{m-1, \theta}(\pi(\xi))$). This actually simplifies Phase 5's induction on $n$ directly.
+
+### F. `research/tao_section24_spec.md` (`@lean-setup`, `#107` / `#109`) — **PASS** *(with 3 non-blocking Lean formalization precision notes)*
+
+- **Mathematical & numerical verification (independently checked in Python)**:
+  - **Preprint fixes (§2)**: All 3 fixes vs. `collatz.tex` are mathematically valid and necessary:
+    1. Lemma 4.2 (`loam`): keeping `2^{-|a|} (a_{m₀} + 1)` sums to `3` uniformly in `m₀` (fixing the preprint's diverging `(√2 + 1)^{m₀}` slip).
+    2. Section 5 Corollary 5.3: doubling the stopping shift to `2 C_A^2 log n` gives net coefficient `-1.99 log 2 + (log 2)^2 / (2 log(4/3)) = -0.5443 < 0` (fixing the preprint's `+0.149 > 0` Young's inequality slip).
+    3. Section 4 boundary strip: multiplicative `[y · exp(C L^{0.8}), y^α · exp(-C L^{0.8})]` gives exact complement weight `O(L^{-0.2})`.
+  - **Section 3 (`TaoProp114.lean`)**: Exact finite-truncation Chernoff exponents (`-lam^2/(12 d)` & `-lam/6`, verified to `< 0` residual on `[0, 1/2]`), `syrPrefixMod` / `syrWalkMod_rev` / `syrIntOffset` / split-DFT factorization identities, `osc3_sq_le_high_freq_dft3`, `osc3_syrMeasure_telescope`, and `10 * m / 9` telescoping (`m ≥ 18`, ratio `≤ 18/19`) all verified 100% airtight.
+  - **Section 4 (`TaoSection2.lean` & `TaoProp110.lean`)**: `syrAffineConst`, Lemma 2.1 (`syracuseVals_eq_iff_affine`), Proposition 1.8 finite-truncation TV bound (`2 D + 2 (8/9)^n + n / 2^P`), `goodTube` (`L^{0.6}`) ≪ `E'` (`L^{0.7}`) ≪ `I_y` strip (`L^{0.8}`) hierarchy, `Prop114Decay → Prop110Bound`, and Section 2 `B_step` / telescoping / interval-covering reduction to `TaoReduction.tao_reduction_to_syracuse_cutoff` all verified 100% airtight.
+- **3 Non-blocking Lean formalization precision notes**:
+  1. **Lemma 4.2 boundary term (line 57)**: When `2^{|a|} > x^{0.5}`, `M₀ = M_min ≈ x^{0.99}` while `2^{|a|} ≤ x^{1.02}`, so `1 / M₀ ≤ x^{0.12} 2^{-|a|}` (not `O(1) 2^{-|a|}` as written on line 57); the `r = 3/2` Chernoff tilt still closes cleanly with `x^{0.12 + 0.0115 - 0.2925} = x^{-0.161} ≤ 1`. Also derive `M_lo(a) = (3/2) 2^{|a| - a_{m₀}} x / 3^{m₀}` directly from `Syr^{m₀ - 1}(M) > x` + `syrAffineConst(a_{1..m₀-1}) ≤ 3^{m₀-1} 2^{|a| - a_{m₀}}` so `M_hi(a) / M_lo(a) ≤ 2^{a_{m₀}}` holds unconditionally even for huge `a_{m₀}`.
+  2. **§4.2 `sum_inv_ap_Icc_ge` & `logOddProb_mod_two_pow_tv` (lines 237–241)**: Prove `sum_inv_ap_Icc_ge` with the sharper `- 1 / a` (immediate from `n_0 < a + q ⇒ (1/q) log(n_0 / a) < 1 / a`) and `|logOddSum a b - (1/2) log(b/a)| ≤ 1 / a`, so the denominator `(1/2) log(b/a) - 1/a ≥ (1/3) log(b/a)` holds for all `a ≥ 8` (`q = 2^{n'} ≥ 2, q ≤ a/4`); the looser `3 / a` bound fails at `a = 8, b = 16`.
+  3. **§4.3 `tao_prop_110_approx_formula` reverse inclusion (lines 278–283)**: Choose `X₀` large enough that `(1/2) (4/3)^{m₀} exp(-L^{0.7}) 2^{-2 L^{0.6}} > 1`; this guarantees `Syr^j(N) > x` for all `0 ≤ j < n - m₀`, hence `firstPassageTime x N = n`, disjointness of triples `(n, a, M)`, and the clean sandwich `A_good ⊆ A_sum ⊆ A_full`.
+
 ---
 
 ## Classification of Results
@@ -368,20 +539,35 @@
 - `Collatz/RealInterpDet.lean`: Route C Step 2 — real-variable Hadamard determinant inequality (`abs_det_le_prod_col_norm`), Chebyshev–Vandermonde bound (`abs_det_vandermonde_chebyshev_bound`), exact Newton–Rolle divided-difference factorization (`det_eval_eq_vandermonde_mul_divDiff`, `exists_divDiff_eq_iteratedDeriv_div_factorial`), Leibniz bound, column-telescoping perturbation (`abs_det_sub_le_of_col_perturbation`), and combined 2-copy Schneider determinant bound (`schneider_det_abs_le`).
 - `Collatz/LinearFormLog.lean`: Route C Step 4 — **100% unconditional** effective Baker-type linear forms in `Real.log 2` & `Real.log 3` (`linear_form_log2_log3_effective`, `linear_form_log2_log3_unconditional`, **`linear_form_log2_log3_baker_unconditional`** for all `k ≥ 1`, `subexpLogBoundNat_proved`), and **100% unconditional** proofs of **Steiner's Theorem (1977)** (`steiner_theorem_unconditional`), **all `m`-spaced Sturmian cycles (`m ≥ 1`)** (`no_mSpaced_sturmian_cycle_unconditional`), and **Simons–de Weger `2..6`-cycles** (`no_nontrivial_{two..six}Cycle_unconditional`, `no_nontrivial_mCycle_le_six_unconditional`).
 - `Collatz/MCycleFiniteness.lean`: **100% unconditional** Brox (2000) / Simons–de Weger (2005) effective finiteness of all `m`-cycles for EVERY `m ≥ 1`: computable `mCycleMaxK m`, `mCycleMaxX m`, `mCycle_K_le_maxK`, `mCycle_S_lt_two_mul_K`, `mCycle_x_le_maxX`, `mCycle_K_effective_bound`, `nontrivial_mCycle_set_finite`, `mCycle_set_finite`, and `nontrivial_mCycle_tuples_finite`.
+- `Collatz/TaoReduction.lean`: **100% unconditional** Tao (2019) cutoff reduction (`tao_reduction_to_constant_cutoff`, `tao_reduction_to_collatzMin_cutoff`), exact factor-`2` odd/Syracuse reduction (`forall_collatzIter_ge_iff_syracuseIter`, `upperLogDensity_collatz_eq_two_mul_syracuse`, `tao_reduction_to_syracuse_cutoff`), exact arithmetic-progression equidistribution (`logDensity_mod_eq`), exact `2`-adic Syracuse valuation cylinder law (`exists_unique_mod_of_syracuseVals`, `logDensity_syracuseVals`), and exact finite-horizon logarithmic pushforward to Tao's `3`-adic limiting measure `syrMeasure m` (`syracuseIter_mod_three_pow_logDensity`, `syracuseIter_mod_three_pow_cond_logDensity`).
+- `Collatz/DeepMCycles.lean`: **100% unconditional** full two-sided effective Baker-type linear form in `Real.log 2` & `Real.log 3` for ALL `k ≥ 1, S ≥ 1` (`linear_form_log2_log3_two_sided`, `linear_form_log2_log3_two_sided_max`, `abs_two_pow_sub_three_pow_lower_bound`), sharp real-log Simons–de Weger height & subset arc-partition bounds (`mCycle_sharp_real_log_height`, `mCycle_log_gap_lt_sum_inv`, `mCycle_arc_partition_height`), and **unconditional elimination of ALL nontrivial Simons–de Weger `m`-cycles for `1 ≤ m ≤ 18`** (`no_nontrivial_mCycle_le_18_unconditional`, plus named corollaries for `m = 7..18`).
+- `Collatz/TaoFourier.lean`: **100% unconditional** `ZMod (3^m)` DFT (`dft3_inversion`, `dft3_plancherel`), exact projection compatibility (`syrMeasure_proj_eq`, `syrCharFun_three_mul`), exact 2-term functional equation (`syrCharFun_two_mul`) & 2-step cosine-contraction inequality (`norm_syrCharFun_four_mul_le`), exact `m = 1` norm `1 / √3` & uniform contraction `≤ 1 / √3 < 1` for all `m ≥ 1, ξ ≠ 0`, and **unconditional quantitative polynomial Fourier decay** (`syrMaxPrim_block_contraction`, `syrMaxPrim_tendsto_zero`, `syrMaxPrim_poly_decay`).
+- `Collatz/TaoSection2.lean`: **100% unconditional** pure-`ℕ` Syracuse affine form & Tao Lemma 2.1 (`syracuseIter_affine_eq`, `syrAffineConst_mod_three_pow`, `syracuseVals_eq_iff_affine`), sharp integral-test logarithmic AP bounds & mod-`2^n'` TV bound (`sum_inv_ap_Icc_le`, `sum_inv_ap_Icc_ge_sharp`, `logOddProb_mod_two_pow_tv`), and complete Section 2 reduction (`B_step`, `tao_block_tail_of_prop110`, `tao_theorem_1_7_of_prop110`, `tao_2019_of_prop110` from explicit `Prop110Bound` parameter).
+- `Collatz/TaoProp114.lean`: **100% unconditional** `3`-adic oscillation / high-frequency Plancherel API (`osc3_syrMeasure_telescope`, `osc3_sq_le_high_freq_dft3`), finite-truncation Chernoff toolkit (`geomTrunc_upper_three_mul`, `geomTrunc_two_sided_chernoff`, `geomTrunc_slice_chernoff`), Tao Lemma 5.2 & Corollary 5.3 (`syrIntOffset_injective`, `syrIntOffset_lt_three_pow`, `syrPrefixMod_inj_of_good`), and complete Tao Section 5 reduction (`tao_prop_114_of_prop117 : Prop117Decay → Prop114Decay`, now **discharged unconditionally** via `TaoProp117.tao_prop_117`).
+- `Collatz/TaoProp117.lean`: **100% unconditional** Tao (2019) Proposition 1.17 super-polynomial Fourier decay (**`tao_prop_117 : Prop117Decay`**) via zero-Stirling binomial anti-concentration (`binomProb_central_sq_le`, `sum_binomProb_spaced_le`), exact martingale identity (`sum_pathWeight_mul_martingaleWeight`, `sum_pathCost_le_gamma_pow_add`), exact `4`-adic black-run geometry (`black_run_rigidity`, `deepBlack_interval_card_le`), and three-case `syrWeightedMax` contraction — simultaneously discharging **Tao (2019) Proposition 1.14 (`Prop114Decay`)** unconditionally.
+- `Collatz/TaoProp108.lean`: **100% unconditional** Tao (2019) Section 3 Proposition 1.8 finite-truncation TV bound (`syracuseVals_tv_le_of_mod_two_pow_tv`, `logOddProb_syracuseVals_tv`), uniform good-tube Chernoff tail (`logOddProb_not_goodTube`), Section 4 failure & boundary-strip bounds (`tao_prop_110_fail`, `logOddProb_firstPassageTime_not_mem_Iy`), and deterministic two-way mid-window first-passage equivalences (`goodTube_firstPassage_implies_mid_window`, `mid_window_goodTube_implies_firstPassage`).
+- `Collatz/TaoLemma42.lean`: **100% unconditional** Tao (2019) Section 4 affine inversion (`tao_affine_inversion_iff`, `tao_inversion_weight_approx`), corrected Tao Lemma 4.2 (`tao_lemma_4_2_loam : taoCn x E n X ≤ 3`, `taoZ_le_three`), lossless good-tube truncation (`goodTube_entry_lt_syrPeriod`, `exists_unique_taoGoodTuples`), exact `avg3` identity (`sum_taoCn_mul_avg3_eq_taoZ`), and Section 4 oscillation replacement & triple-sum approximation (`tao_zeno_of_prop114`, `tao_triple_sum_approx_of_prop114` — **discharged unconditionally** via `TaoProp114.tao_prop_114_of_prop117 TaoProp117.tao_prop_117`).
+- `Collatz/TaoTheorem11.lean`: **100% unconditional Terence Tao (2019 / *Forum of Mathematics, Pi* 2022) Theorem 1.1** (`tao_2019_almost_all_orbits_almost_bounded`, `tao_2019_collatzMin_almost_bounded`, `tao_2019_syracuse_almost_bounded`), quantitative Theorem 1.7 (`tao_theorem_1_7_unconditional`, `tao_theorem_1_7_collatz_unconditional`), and Proposition 1.10 (`tao_prop_110_unconditional`, `tao_prop_110_of_prop114`) — verified definitionally identical to the raw unfolded Lean/Mathlib statement in `CollatzAudit.canonical_tao_2019_theorem_1_1` with strictly `[propext, Classical.choice, Quot.sound]`.
 
 ### Conditional Theorems (Lean 4 Verified — All Discharged Unconditionally)
 - `Collatz/FareyCycles.lean`: `farey_971_of_reachesOne_le_99781` (explicit hypothesis `∀ x, 0 < x → x < 99781 → ReachesOne x`, never an axiom → `k ≥ 971, S ≥ 1539, L ≥ 2510`; **discharged unconditionally** in `FastBoundedCheck.lean`).
 - `Collatz/Steiner.lean`: `steiner_theorem_of_rhin` + `rhinLogBoundNat_of_real` (explicit `RhinLogBoundNat` parameter, never an axiom → unique Steiner 1-cycle is `(1, 1, 1)`; **discharged unconditionally** as `steiner_theorem_unconditional` in `LinearFormLog.lean`).
 - `Collatz/MCycles.lean`: `no_nontrivial_twoCycle_of_rhin`, `no_nontrivial_threeCycle_of_rhin`, `no_nontrivial_fourCycle_of_rhin`, `no_nontrivial_fiveCycle_of_rhin`, and `no_nontrivial_sixCycle_of_rhin` (explicit `RhinLogBoundNat` parameter, never an axiom → no nontrivial `m`-cycles for `m ∈ {2, 3, 4, 5, 6}`; **discharged unconditionally** as `no_nontrivial_{two..six}Cycle_unconditional` / `no_nontrivial_mCycle_le_six_unconditional` in `LinearFormLog.lean`).
 - `Collatz/NearSturmianCycles.lean`: `no_mSpaced_cycle_of_rhin` (`RhinLogBoundNat`) and `no_large_steiner_of_subexp` / `no_large_mSpaced_cycle_of_subexp` (`SubexpLogBoundNat k₀`, never an axiom; **discharged unconditionally** as `no_mSpaced_sturmian_cycle_unconditional` & `subexpLogBoundNat_proved` in `LinearFormLog.lean`).
+- `Collatz/TaoSection2.lean`: `tao_block_tail_of_prop110`, `tao_theorem_1_7_of_prop110`, `tao_2019_of_prop110` (explicit `Prop110Bound` parameter, never an axiom; **discharged unconditionally** as `tao_theorem_1_7_unconditional` and `tao_2019_almost_all_orbits_almost_bounded` in `TaoTheorem11.lean`).
+- `Collatz/TaoProp114.lean`: `tao_prop_114_close_regime`, `tao_prop_114_of_prop117` (explicit `Prop117Decay` parameter, never an axiom; **discharged unconditionally** via `TaoProp117.tao_prop_117`).
+- `Collatz/TaoLemma42.lean`: `tao_zeno_of_prop114`, `tao_triple_sum_approx_of_prop114` (explicit `Prop114Decay` parameter, never an axiom; **discharged unconditionally** via `TaoProp114.tao_prop_114_of_prop117 TaoProp117.tao_prop_117`).
+- `Collatz/TaoTheorem11.lean`: `tao_prop_110_of_prop114`, `tao_2019_of_prop114`, `tao_2019_of_prop117` (explicit `Prop114Decay` / `Prop117Decay` parameters, never axioms; **discharged unconditionally** in the same module via `TaoProp117.tao_prop_117`).
 
 ### Mathematical Research Audits
 - `research/descent_analysis.md`: **PASS** (zero gaps, zero errors across all 4 blueprints and barrier proofs).
 - `research/cycles_analysis.md`: **PASS** (zero soundness gaps across all 4 blueprints; 3 minor prose/helper notes logged).
 - `research/tao_analysis.md`: **PASS** (all formulas, constants, and barrier analyses independently verified; all Lean blueprints unconditionally proved in `Collatz/LogDensity.lean`).
 - `research/cycles_frontier.md`: **PASS** (all proofs & corrected 2-copy Route C table rows verified after `#71`).
+- `research/tao_full_blueprint.md`: **PASS** (epistemic honesty & Fourier table verified; 1 non-blocking Phase 5 precision note on the finite-step $\theta$-twisted 2-term recurrence index $n-1$).
+- `research/tao_section24_spec.md`: **PASS** (all 3 preprint fixes and Sections 3–4 verified in Python; 3 non-blocking Lean formalization precision notes logged).
 
 ### Unresolved Mathematical Barriers (Open — NOT Proved)
 - **Full `CollatzConjecture` (`∀ n > 0, ReachesOne n`)**: Remains open and unproved.
 - **No Divergent Orbits**: Measure-1 / density-1 methods (Terras, Korec, Tao) have a Haar-measure-0 Cantor blind spot and share the exact same mod-$2^k$ parity-vector statistics with the disproved $3n - 1$ map (`CounterexampleMaps.lean`); periodic Lyapunov functions and pure mod-$2^k$ coalescence sieves are provably impossible (`Barriers.lean`, `MinimalCounterexample.lean`).
-- **No Arbitrary-`m` Nontrivial Cycles**: While every fixed `m ≥ 1` admits only finitely many `m`-cycles (`MCycleFiniteness.lean`) and `1 ≤ m ≤ 6` plus all `m`-spaced Sturmian cycles are unconditionally ruled out (`LinearFormLog.lean`), eliminating arbitrary nontrivial cycles across all `m` simultaneously hits the collapse of the Simons–de Weger height exponent $\theta_m$ and exponential subset-sum avoidance barriers (`research/cycles_analysis.md`, `research/cycles_frontier.md`).
+- **No Arbitrary-`m` Nontrivial Cycles**: While every fixed `m ≥ 1` admits only finitely many `m`-cycles (`MCycleFiniteness.lean`) and `1 ≤ m ≤ 18` plus all `m`-spaced Sturmian cycles are unconditionally ruled out (`LinearFormLog.lean`, `DeepMCycles.lean`), eliminating arbitrary nontrivial cycles across all `m` simultaneously hits the collapse of the Simons–de Weger height exponent $\theta_m$ and exponential subset-sum avoidance barriers (`research/cycles_analysis.md`, `research/cycles_frontier.md`).

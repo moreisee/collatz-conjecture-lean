@@ -23,6 +23,15 @@ import Collatz.Log23CF
 import Collatz.RealInterpDet
 import Collatz.LinearFormLog
 import Collatz.MCycleFiniteness
+import Collatz.TaoReduction
+import Collatz.DeepMCycles
+import Collatz.TaoFourier
+import Collatz.TaoSection2
+import Collatz.TaoProp114
+import Collatz.TaoProp117
+import Collatz.TaoProp108
+import Collatz.TaoLemma42
+import Collatz.TaoTheorem11
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -1281,5 +1290,652 @@ example : ∀ m : ℕ, Set.Finite {t : (Fin m → ℕ) × (Fin m → ℕ) × (Fi
 #print axioms nontrivial_mCycle_set_finite
 #print axioms mCycle_set_finite
 #print axioms nontrivial_mCycle_tuples_finite
+
+/-! ## 31. Signature Confirmation & Axiom Audit (`Collatz.TaoReduction` — Tao Cutoff, Syracuse & 3-Adic Pushforward) -/
+
+example : ∀ (A : ℕ → Prop), upperLogDensity A = 0 ↔ HasLogDensityZero A :=
+  upperLogDensity_eq_zero_iff
+
+example : (∀ ε > 0, ∃ M : ℕ, upperLogDensity (fun n => ∀ k : ℕ, M ≤ collatzIter k n) < ε) →
+    ∀ {f : ℕ → ℝ}, Filter.Tendsto f Filter.atTop Filter.atTop →
+      HasLogDensityOne (fun n => ∃ k : ℕ, (collatzIter k n : ℝ) < f n) :=
+  fun hcut {_} hf => tao_reduction_to_constant_cutoff hcut hf
+
+example : ∀ M : ℕ,
+    upperLogDensity (fun n => ∀ k : ℕ, M ≤ collatzIter k n) =
+      2 * upperLogDensity (fun n => Odd n ∧ ∀ k : ℕ, M ≤ syracuseIter k n) :=
+  upperLogDensity_collatz_eq_two_mul_syracuse
+
+example : (∀ ε > 0, ∃ M : ℕ,
+      upperLogDensity (fun n => Odd n ∧ ∀ k : ℕ, M ≤ syracuseIter k n) < ε) →
+    ∀ {f : ℕ → ℝ}, Filter.Tendsto f Filter.atTop Filter.atTop →
+      HasLogDensityOne (fun n => ∃ k : ℕ, (collatzIter k n : ℝ) < f n) :=
+  fun hcut {_} hf => tao_reduction_to_syracuse_cutoff hcut hf
+
+example : ∀ {q r : ℕ}, 0 < q → r < q →
+    Filter.Tendsto (fun N : ℕ => logWeight (fun n => n % q = r) N / harmonicSum N)
+      Filter.atTop (nhds (1 / (q : ℝ))) :=
+  fun hq hr => logDensity_mod_eq hq hr
+
+example : ∀ {m k : ℕ}, 1 ≤ m → m ≤ k → ∀ r : ZMod (3 ^ m),
+    Filter.Tendsto
+      (fun N : ℕ =>
+        logWeight (fun n => Odd n ∧ (syracuseIter k n : ZMod (3 ^ m)) = r) N / harmonicSum N)
+      Filter.atTop (nhds ((1 / 2 : ℝ) * syrMeasure m r)) :=
+  fun hm hk r => syracuseIter_mod_three_pow_logDensity hm hk r
+
+example : ∀ {m k : ℕ}, 1 ≤ m → m ≤ k → ∀ r : ZMod (3 ^ m),
+    Filter.Tendsto
+      (fun N : ℕ =>
+        logWeight (fun n => Odd n ∧ (syracuseIter k n : ZMod (3 ^ m)) = r) N / logWeight Odd N)
+      Filter.atTop (nhds (syrMeasure m r)) :=
+  fun hm hk r => syracuseIter_mod_three_pow_cond_logDensity hm hk r
+
+#print axioms logRatio
+#print axioms upperLogDensity
+#print axioms collatzMin
+#print axioms logRatio_nonneg
+#print axioms logRatio_le_one
+#print axioms logRatio_isBoundedUnder_le
+#print axioms logRatio_isCoboundedUnder_le
+#print axioms upperLogDensity_nonneg
+#print axioms upperLogDensity_le_one
+#print axioms upperLogDensity_le_of_eventually
+#print axioms eventually_logRatio_lt_of_upperLogDensity_lt
+#print axioms upperLogDensity_mono
+#print axioms logWeight_or_le
+#print axioms logRatio_or_le
+#print axioms upperLogDensity_or_le
+#print axioms upperLogDensity_union_le
+#print axioms upperLogDensity_eq_zero_iff
+#print axioms upperLogDensity_eq_of_tendsto
+#print axioms hasLogDensityZero_of_bddAbove
+#print axioms hasLogDensityZero_finite
+#print axioms upperLogDensity_finite
+#print axioms upperLogDensity_mono_eventually
+#print axioms le_collatzMin_iff
+#print axioms collatzMin_lt_iff
+#print axioms tao_reduction_to_constant_cutoff
+#print axioms tao_reduction_to_collatzMin_cutoff
+#print axioms forall_collatzIter_ge_iff_syracuseIter
+#print axioms logWeight_eq_sum_pow_two_odd
+#print axioms logWeight_collatz_ge_le_two_mul_syracuse
+#print axioms upperLogDensity_collatz_le_syracuse
+#print axioms upperLogDensity_collatz_eq_two_mul_syracuse
+#print axioms tao_reduction_to_syracuse_cutoff
+#print axioms logDensity_mod_eq
+#print axioms logDensity_odd
+#print axioms syracuseVal_pos_of_odd
+#print axioms syracuseVals_pos_of_odd
+#print axioms syracuseVals_length
+#print axioms exists_unique_mod_of_syracuseVals
+#print axioms logDensity_syracuseVals
+#print axioms inv2ModThreePow_pow_syrPeriod
+#print axioms syrMod_add_mul_syrPeriod
+#print axioms sum_bounded_tuples_eq_syrKernel
+#print axioms syracuseIter_mod_three_pow_logDensity
+#print axioms syracuseIter_mod_three_pow_cond_logDensity
+
+/-! ## 32. Signature Confirmation & Axiom Audit (`Collatz.DeepMCycles` — Two-Sided Baker & Unconditional `m ≤ 15` Cycles) -/
+
+example : ∀ {k S : ℕ}, 1 ≤ k → 1 ≤ S →
+    Real.exp (-(60000 : ℝ) * ((Nat.log2 k + 1 : ℕ) : ℝ) ^ 4) ≤
+      |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  fun hk hS => linear_form_log2_log3_two_sided hk hS
+
+example : ∀ {k S : ℕ}, 1 ≤ k → 1 ≤ S →
+    Real.exp (-(60000 : ℝ) * ((Nat.log2 (max k S) + 1 : ℕ) : ℝ) ^ 4) ≤
+      |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  fun hk hS => linear_form_log2_log3_two_sided_max hk hS
+
+example : ∀ {k S : ℕ}, 1 ≤ k → 1 ≤ S →
+    min ((2 : ℝ) ^ S) ((3 : ℝ) ^ k) * Real.exp (-(60000 : ℝ) * ((Nat.log2 k + 1 : ℕ) : ℝ) ^ 4) ≤
+      |(2 : ℝ) ^ S - (3 : ℝ) ^ k| :=
+  fun hk hS => abs_two_pow_sub_three_pow_lower_bound hk hS
+
+example : ∀ {m : ℕ} (C : MCycle m) (i₀ : Fin m),
+    (C.K : ℝ) * (Real.log 3 - Real.log 2) ≤
+      ((Real.log 3 / Real.log 2) ^ m - 1) * Real.log ((C.x i₀ + 1 : ℕ) : ℝ) :=
+  fun C i₀ => mCycle_sharp_real_log_height C i₀
+
+example : ∀ {m : ℕ}, m ≤ 15 → ∀ (C : MCycle m), 1 < C.x ⟨0, C.hm⟩ → False :=
+  fun hm15 C hnt => no_nontrivial_mCycle_le_15_unconditional hm15 C hnt
+
+example : ∀ (C : MCycle 16), 1 < C.x ⟨0, C.hm⟩ → 47468 ≤ C.K :=
+  sixteenCycle_K_ge_47468
+
+example : ∀ {m : ℕ} (C : MCycle m),
+    (C.S : ℝ) * Real.log 2 - (C.K : ℝ) * Real.log 3 < ∑ i : Fin m, (1 : ℝ) / (C.x i : ℝ) :=
+  fun C => mCycle_log_gap_lt_sum_inv C
+
+example : ∀ {m : ℕ}, m ≤ 18 → ∀ (C : MCycle m), 1 < C.x ⟨0, C.hm⟩ → False :=
+  fun hm18 C hnt => no_nontrivial_mCycle_le_18_unconditional hm18 C hnt
+
+#print axioms schneider_det_abs_le_rev
+#print axioms linear_form_log2_log3_rev_effective
+#print axioms linear_form_log2_log3_rev_coprime_tail
+#print axioms cf_rev_gap_gt_inv_two_pow_25_of_lt_16266
+#print axioms cf_rev_push_to_3e24_of_pow_div30
+#print axioms linear_form_log2_log3_rev_unconditional
+#print axioms linear_form_log2_log3_rev_baker_unconditional
+#print axioms linear_form_log2_log3_two_sided
+#print axioms linear_form_log2_log3_two_sided_max
+#print axioms linear_form_log2_log3_two_sided_div30
+#print axioms abs_two_pow_sub_three_pow_lower_bound
+#print axioms mCycle_sharp_real_log_height
+#print axioms mCycle_K_ge_2966
+#print axioms mCycle_min_ge_917505
+#print axioms mCycle_log_gap_lt_m_div_min
+#print axioms no_nontrivial_mCycle_le_15_unconditional
+#print axioms no_nontrivial_sevenCycle_unconditional
+#print axioms no_nontrivial_eightCycle_unconditional
+#print axioms no_nontrivial_nineCycle_unconditional
+#print axioms no_nontrivial_tenCycle_unconditional
+#print axioms no_nontrivial_elevenCycle_unconditional
+#print axioms no_nontrivial_twelveCycle_unconditional
+#print axioms no_nontrivial_thirteenCycle_unconditional
+#print axioms no_nontrivial_fourteenCycle_unconditional
+#print axioms no_nontrivial_fifteenCycle_unconditional
+#print axioms sixteenCycle_K_ge_47468
+#print axioms mCycle_log_gap_lt_sum_inv
+#print axioms mCycle_arc_partition_height
+#print axioms no_nontrivial_mCycle_le_18_unconditional
+#print axioms no_nontrivial_sixteenCycle_unconditional
+#print axioms no_nontrivial_seventeenCycle_unconditional
+#print axioms no_nontrivial_eighteenCycle_unconditional
+
+/-! ## 33. Signature Confirmation & Axiom Audit (`Collatz.TaoFourier` — 3-Adic DFT, Exact 2-Term Functional Eq & Unconditional Polynomial Fourier Decay) -/
+
+example : ∀ (m : ℕ) (f : ZMod (3 ^ m) → ℂ) (x : ZMod (3 ^ m)),
+    f x = (((3 ^ m : ℕ) : ℂ)⁻¹) * ∑ ξ : ZMod (3 ^ m), dft3 m f ξ * e3 m (-(ξ * x)) :=
+  dft3_inversion
+
+example : ∀ (m : ℕ) (f : ZMod (3 ^ m) → ℂ),
+    ∑ ξ : ZMod (3 ^ m), ‖dft3 m f ξ‖ ^ 2 =
+      ((3 ^ m : ℕ) : ℝ) * ∑ x : ZMod (3 ^ m), ‖f x‖ ^ 2 :=
+  dft3_plancherel
+
+example : ∀ (m : ℕ) (ξ : ZMod (3 ^ m)),
+    syrCharFun m (2 * ξ) =
+      (1 / 2 : ℂ) * syrCharFun m ξ + (1 / 2 : ℂ) * e3 m ξ * syrCharFun m (3 * ξ) :=
+  syrCharFun_two_mul
+
+example : ∀ (ξ : ZMod 3), ξ ≠ 0 → ‖syrCharFun 1 ξ‖ = 1 / Real.sqrt 3 :=
+  norm_syrCharFun_one
+
+example : ∀ {m : ℕ}, 1 ≤ m → ∀ ξ : ZMod (3 ^ m), ξ ≠ 0 → ‖syrCharFun m ξ‖ ≤ 1 / Real.sqrt 3 :=
+  fun hm ξ hξ => norm_syrCharFun_le_inv_sqrt_three hm ξ hξ
+
+example : ∀ {m : ℕ}, 1 ≤ m →
+    syrMaxPrim (10 * m) ≤ gamma20 * syrMaxPrim m + (11 / 10 : ℝ) * (93 / 100 : ℝ) ^ m :=
+  fun hm => syrMaxPrim_block_contraction hm
+
+example : Filter.Tendsto syrMaxPrim Filter.atTop (nhds 0) :=
+  syrMaxPrim_tendsto_zero
+
+example : ∃ C : ℝ, 0 < C ∧ ∃ c : ℝ, 0 < c ∧
+    ∀ {m : ℕ}, 1 ≤ m → ∀ ξ : ZMod (3 ^ m), ¬ ((3 : ZMod (3 ^ m)) ∣ ξ) →
+      ‖syrCharFun m ξ‖ ≤ C * (m : ℝ) ^ (-c) :=
+  syrMaxPrim_poly_decay
+
+#print axioms e3
+#print axioms dft3
+#print axioms syrCharFun
+#print axioms projThree
+#print axioms e3_eq_exp_ofReal
+#print axioms e3_zero
+#print axioms e3_norm
+#print axioms e3_natCast
+#print axioms e3_add
+#print axioms e3_neg
+#print axioms e3_conj
+#print axioms e3_sub
+#print axioms e3_three_mul
+#print axioms e3_ne_one_of_ne_zero
+#print axioms sum_e3_eq
+#print axioms dft3_inversion
+#print axioms dft3_plancherel
+#print axioms two_pow_syrPeriod
+#print axioms inv2ModThreePow_pow_syrPeriod_eq_one
+#print axioms projThree_inv2
+#print axioms projThree_syrMod
+#print axioms syrMeasure_proj_eq
+#print axioms syrCharFun_zero
+#print axioms norm_syrCharFun_le_one
+#print axioms syrCharFun_three_mul
+#print axioms syrCharFun_functional_eq
+#print axioms syrCharFun_two_mul
+#print axioms syrCharFun_four_mul
+#print axioms norm_add_e3_two_mul
+#print axioms norm_syrCharFun_four_mul_le
+#print axioms syrMaxPrim
+#print axioms not_three_dvd_iff
+#print axioms not_three_dvd_mul_inv2
+#print axioms not_three_dvd_projThree
+#print axioms norm_syrCharFun_le_syrMaxPrim
+#print axioms syrMaxPrim_le_iff
+#print axioms syrMaxPrim_nonneg
+#print axioms syrMaxPrim_le_one
+#print axioms norm_syrCharFun_one
+#print axioms syrMaxPrim_one
+#print axioms syrMaxPrim_succ_le
+#print axioms syrMaxPrim_antitone
+#print axioms norm_syrCharFun_le_inv_sqrt_three
+#print axioms norm_syrCharFun_lt_one
+#print axioms gamma20
+#print axioms isSmallAngle
+#print axioms badProb
+#print axioms gamma20_pos
+#print axioms gamma20_lt_one
+#print axioms badProb_le
+#print axioms abs_cos_le_of_not_isSmallAngle
+#print axioms norm_syrCharFun_good_angle
+#print axioms smallAngle_rigidity_step
+#print axioms syrCharFun_tree_bound
+#print axioms syrMaxPrim_block_contraction
+#print axioms rhoDecay
+#print axioms rhoDecay_pos
+#print axioms rhoDecay_lt_one
+#print axioms gamma20_lt_rhoDecay
+#print axioms ninetyThree_lt_rhoDecay
+#print axioms syrMaxPrim_pow_ten_decay
+#print axioms syrMaxPrim_tendsto_zero
+#print axioms syrMaxPrim_poly_decay
+
+/-! ## 34. Signature Confirmation & Axiom Audit (`Collatz.TaoSection2` — Pure-ℕ Affine Form, AP Bounds & `Prop110 → Tao Theorem 1.1`) -/
+
+example : ∀ (k n : ℕ),
+    2 ^ (syracuseVals k n).sum * syracuseIter k n =
+      3 ^ k * n + syrAffineConst (syracuseVals k n) :=
+  syracuseIter_affine_eq
+
+example : ∀ {n m : ℕ}, Odd n → Odd m → ∀ (as : List ℕ), (∀ a ∈ as, 1 ≤ a) →
+    ((syracuseVals as.length n = as ∧ syracuseIter as.length n = m) ↔
+      2 ^ as.sum * m = 3 ^ as.length * n + syrAffineConst as) :=
+  fun hn hm as hpos => syracuseVals_eq_iff_affine hn hm as hpos
+
+example : ∀ {a b : ℝ} {n' : ℕ}, 4 ≤ a → 2 * a ≤ b → 1 ≤ n' → ((2 ^ n' : ℕ) : ℝ) ≤ a / 4 →
+    ∑ r ∈ (Finset.range (2 ^ n')).filter Odd,
+      |logOddProb a b (fun n => n % 2 ^ n' = r) - (2 : ℝ) ^ (-((n' : ℤ) - 1))| ≤
+      6 * ((2 ^ n' : ℕ) : ℝ) / (a * Real.log (b / a)) :=
+  fun ha hab hn' hq => logOddProb_mod_two_pow_tv ha hab hn' hq
+
+example : Prop110Bound →
+    ∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop →
+      HasLogDensityOne (fun n => ∃ k : ℕ, (collatzIter k n : ℝ) < f n) :=
+  tao_2019_of_prop110
+
+#print axioms syrAffineConst
+#print axioms syracuseIter_affine_eq
+#print axioms syrAffineConst_lt
+#print axioms syrAffineConst_le
+#print axioms syrAffineConst_odd
+#print axioms syrAffineConst_mod_three_pow
+#print axioms syracuseVals_eq_iff_affine
+#print axioms logOddSet
+#print axioms logOddSum
+#print axioms logOddProb
+#print axioms logOddSum_nonneg
+#print axioms logOddProb_nonneg
+#print axioms logOddProb_le_one
+#print axioms logOddProb_mono
+#print axioms logOddProb_add_compl
+#print axioms logOddProb_or_le
+#print axioms sum_inv_ap_Icc_le
+#print axioms sum_inv_ap_Icc_ge_sharp
+#print axioms sum_inv_ap_Icc_ge
+#print axioms logOddSum_approx_sharp
+#print axioms logOddSum_approx
+#print axioms logOddSum_pos_of_ge_four
+#print axioms logOddProb_mod_two_pow_tv
+#print axioms taoAlpha
+#print axioms reachesLe
+#print axioms firstPassageTime
+#print axioms firstPassageLoc
+#print axioms Prop110Bound
+#print axioms taoGoodBlockProb
+#print axioms taoAlpha_gt_one
+#print axioms taoAlpha_pos
+#print axioms firstPassageLoc_eq_syracuseIter
+#print axioms firstPassageLoc_le
+#print axioms firstPassageTime_anti
+#print axioms reachesLe_and_eventually_le_mono
+#print axioms B_step
+#print axioms tao_block_tail_of_prop110
+#print axioms tao_theorem_1_7_of_prop110
+#print axioms tao_2019_of_prop110
+
+/-! ## 35. Signature Confirmation & Axiom Audit (`Collatz.TaoProp114` — Tao Section 5 `Prop 1.17 → Prop 1.14`) -/
+
+section TaoProp114Audit
+open scoped Classical
+
+example : ∀ {m n : ℕ} (h : m ≤ n) (f : ZMod (3 ^ n) → ℝ),
+    (osc3 m n h f) ^ 2 ≤
+      ∑ ξ ∈ Finset.univ.filter (fun ξ : ZMod (3 ^ n) => ¬ ((3 : ZMod (3 ^ n)) ^ (n - m) ∣ ξ)),
+        ‖dft3 n (fun Y => (f Y : ℂ)) ξ‖ ^ 2 :=
+  fun h f => osc3_sq_le_high_freq_dft3 h f
+
+example : ∀ {d : ℕ}, 1 ≤ d → ∀ (P : ℕ) {lam : ℝ}, 0 ≤ lam →
+    ∑ x ∈ Finset.univ.filter
+        (fun x : Fin d → Fin P =>
+          lam ≤ |((∑ i : Fin d, ((x i).val + 1) : ℕ) : ℝ) - 2 * (d : ℝ)|),
+      geomTupleWeight x ≤
+    2 * (Real.exp (-(lam ^ 2 / (12 * (d : ℝ)))) + Real.exp (-(lam / 6))) :=
+  fun {_} hd P {_} hlam => geomTrunc_two_sided_chernoff hd P hlam
+
+example : Prop117Decay → Prop114Decay :=
+  tao_prop_114_of_prop117
+
+end TaoProp114Audit
+
+#print axioms Prop117Decay
+#print axioms projThreePow
+#print axioms avg3
+#print axioms osc3
+#print axioms Prop114Decay
+#print axioms projThreePow_refl
+#print axioms projThreePow_succ
+#print axioms projThreePow_trans
+#print axioms projThreePow_val
+#print axioms projThreePow_inv2
+#print axioms projThreePow_syrMod
+#print axioms e3_three_pow_mul
+#print axioms syrCharFun_three_pow_mul
+#print axioms three_pow_dvd_iff_projThreePow_eq_zero
+#print axioms sum_projThreePow_fiber
+#print axioms card_projThreePow_fiber
+#print axioms syrMeasure_projThreePow_eq
+#print axioms avg3_syrMeasure
+#print axioms osc3_nonneg
+#print axioms osc3_add_le
+#print axioms osc3_sub_le
+#print axioms osc3_smul
+#print axioms osc3_sum_le
+#print axioms osc3_le_two_mul_l1
+#print axioms osc3_syrMeasure_le_two
+#print axioms osc3_syrMeasure_telescope
+#print axioms dft3_avg3
+#print axioms osc3_sq_le_high_freq_dft3
+#print axioms geomTupleWeight
+#print axioms tupleSliceSum
+#print axioms geomTupleWeight_nonneg
+#print axioms sum_geom_fin_eq
+#print axioms sum_geom_fin_le
+#print axioms sum_geomTupleWeight
+#print axioms geomTrunc_mgf_le
+#print axioms geomTrunc_upper_three_halves
+#print axioms geomTrunc_upper_three_mul
+#print axioms geomTrunc_two_sided_chernoff
+#print axioms geomTrunc_slice_chernoff
+#print axioms syrPrefixMod
+#print axioms tupleSliceSum_zero_self
+#print axioms tupleSliceSum_zero_zero
+#print axioms tupleSliceSum_succ_right
+#print axioms tupleSliceSum_add
+#print axioms tupleSliceSum_castSucc
+#print axioms syrPrefixMod_eq_syrWalkMod_rev
+#print axioms projThreePow_syrPrefixMod
+#print axioms sum_geomTupleWeight_eq_syrMeasure
+#print axioms sum_geomTupleWeight_e3_eq_syrCharFun
+#print axioms syrIntOffset
+#print axioms syrIntOffset_succ
+#print axioms syrIntOffset_odd
+#print axioms syrIntOffset_injective
+#print axioms syrIntOffset_cast_eq
+#print axioms log_two_gt_069
+#print axioms log_two_lt_070
+#print axioms log_three_div_log_two_lt
+#print axioms log_three_div_log_two_gt
+#print axioms log_four_thirds_gt_quarter
+#print axioms log_nat_ge_four
+#print axioms syrIntOffset_lt_three_pow
+#print axioms syrPrefixMod_inj_of_good
+#print axioms tao_prop_114_close_regime
+#print axioms tao_prop_114_of_prop117
+
+/-! ## 36. Signature Confirmation & Axiom Audit (`Collatz.TaoProp117` — Unconditional Tao Proposition 1.17 & Discharged Proposition 1.14) -/
+
+example : Prop117Decay :=
+  tao_prop_117
+
+example : Prop114Decay :=
+  tao_prop_114_of_prop117 tao_prop_117
+
+example : ∀ A : ℕ, ∃ C : ℝ, 0 < C ∧
+    ∀ m : ℕ, 1 ≤ m → ∀ ξ : ZMod (3 ^ m), ¬ ((3 : ZMod (3 ^ m)) ∣ ξ) →
+      ‖syrCharFun m ξ‖ ≤ C * (m : ℝ) ^ (-(A : ℝ)) :=
+  tao_prop_117
+
+#print axioms binomProb
+#print axioms binomProb_nonneg
+#print axioms binomProb_eq_zero_of_gt
+#print axioms binomProb_symm
+#print axioms sum_binomProb_eq_one
+#print axioms binomProb_half_ge
+#print axioms binomProb_succ_le_of_ge
+#print axioms binomProb_antitone_right
+#print axioms binomProb_le_central
+#print axioms binomProb_central_step
+#print axioms binomProb_central_sq_le
+#print axioms binomProb_central_le_inv_sqrt
+#print axioms sum_binomProb_right_spaced
+#print axioms sum_binomProb_spaced_le
+#print axioms binomProb_succ
+#print axioms sum_binomProb_succ
+#print axioms sum_binomProb_add
+#print axioms sum_binomProb_tail_eq_badProb
+#print axioms badProb_pow_nine_le
+#print axioms exists_pow_mul_const_pow_le
+#print axioms freqDrop
+#print axioms valDrop
+#print axioms isWhiteDrop
+#print axioms stepWeight
+#print axioms pathWeight
+#print axioms prefixDrop
+#print axioms pathCost
+#print axioms martingaleWeight
+#print axioms whiteCount
+#print axioms freqDrop_zero_zero
+#print axioms freqDrop_four_mul
+#print axioms projThree_freqDrop
+#print axioms freqDrop_castHom
+#print axioms not_three_dvd_freqDrop
+#print axioms valDrop_nonneg
+#print axioms valDrop_le_one
+#print axioms valDrop_step_le
+#print axioms valDrop_step_le_plain
+#print axioms valDrop_le_binom_sum
+#print axioms stepWeight_pos
+#print axioms pathWeight_nonneg
+#print axioms sum_walk_succ
+#print axioms pathWeight_cons
+#print axioms prefixDrop_cons_zero
+#print axioms prefixDrop_cons_succ
+#print axioms prefixDrop_zero
+#print axioms prefixDrop_mono
+#print axioms prefixDrop_succ_eq
+#print axioms prefixDrop_le_two_mul
+#print axioms sum_pathWeight_eq_one
+#print axioms pathCost_nonneg
+#print axioms pathCost_le_one
+#print axioms martingaleWeight_nonneg
+#print axioms pathCost_cons
+#print axioms martingaleWeight_cons
+#print axioms pathCost_eq_gamma_pow_mul_martingaleWeight
+#print axioms valDrop_le_walk_sum
+#print axioms sum_pathWeight_mul_martingaleWeight
+#print axioms sum_pathCost_le_gamma_pow_add
+#print axioms sum_pathWeight_prefixDrop
+#print axioms sum_binom_pathWeight_totalDrop
+#print axioms isDeepBlack
+#print axioms exists_pow_four_mul_not_dvd
+#print axioms black_witness_ne_zero
+#print axioms black_width_bound
+#print axioms freqDrop_pow_four_mul
+#print axioms root_witness_at_exit
+#print axioms exit_white_of_drop_le
+#print axioms black_run_rigidity
+#print axioms deepBlack_same_witness_gap
+#print axioms deepBlack_diff_witness_sep
+#print axioms deepBlack_interval_card_le
+#print axioms syrWeightedMax
+#print axioms case3Start
+#print axioms case3Width
+#print axioms syrWeightedMax_ge_one
+#print axioms syrWeightedMax_pos
+#print axioms syrWeightedMax_mono
+#print axioms pow_mul_syrMaxPrim_le_syrWeightedMax
+#print axioms syrWeightedMax_succ_eq_of_lt
+#print axioms syrWeightedMax_le_of_step_lt
+#print axioms valDrop_le_weightedMax
+#print axioms case1_white_contraction
+#print axioms case2_small_black_contraction
+#print axioms exists_case3_large_black_threshold
+#print axioms tao_prop_117
+
+/-! ## 37. Signature Confirmation & Axiom Audit (`Collatz.TaoProp108` — Tao Section 3 Prop 1.8, Good-Tube & Section 4 First-Passage Bounds) -/
+
+example : ∃ X₀ : ℝ, 16 ≤ X₀ ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ x : ℝ, X₀ ≤ x →
+      ∀ y : ℝ, x ^ taoAlpha ≤ y → y ≤ x ^ (taoAlpha ^ 2) →
+        logOddProb y (y ^ taoAlpha) (fun N => ¬ reachesLe x N) ≤
+          C * (Real.log x) ^ (-(1 / 5 : ℝ)) :=
+  tao_prop_110_fail
+
+example : ∃ X₀ : ℝ, 16 ≤ X₀ ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ x : ℝ, X₀ ≤ x →
+      ∀ y : ℝ, x ^ taoAlpha ≤ y → y ≤ x ^ (taoAlpha ^ 2) →
+        let Iy := Finset.Icc
+          ⌈Real.log (y / x) / Real.log (4 / 3 : ℝ) + (Real.log x) ^ ((4 : ℝ) / 5)⌉₊
+          ⌊Real.log (y ^ taoAlpha / x) / Real.log (4 / 3 : ℝ) - (Real.log x) ^ ((4 : ℝ) / 5)⌋₊
+        logOddProb y (y ^ taoAlpha) (fun N => ¬ (reachesLe x N ∧ firstPassageTime x N ∈ Iy)) ≤
+          C * (Real.log x) ^ (-(1 / 5 : ℝ)) :=
+  logOddProb_firstPassageTime_not_mem_Iy
+
+#print axioms geomTruncProb
+#print axioms geomTruncProb_nonneg
+#print axioms geomTruncProb_mono
+#print axioms syracuseVals_tv_le_of_mod_two_pow_tv
+#print axioms logOddProb_syracuseVals_tv
+#print axioms goodTube
+#print axioms syracuseVals_take
+#print axioms syracuseVals_drop
+#print axioms syracuseVals_add
+#print axioms tupleSliceSum_zero_eq_take_sum
+#print axioms goodTube_prefix
+#print axioms logOddProb_not_goodTube
+#print axioms syracuseIter_n0_le_of_goodTube
+#print axioms tao_prop_110_fail
+#print axioms logOddProb_firstPassageTime_not_mem_Iy
+#print axioms mem_Iy_bounds
+#print axioms goodTube_firstPassage_implies_mid_window
+#print axioms mid_window_goodTube_implies_firstPassage
+
+/-! ## 38. Signature Confirmation & Axiom Audit (`Collatz.TaoLemma42` — Tao Section 4 Affine Inversion, Corrected Lemma 4.2 & Triple-Sum Approximation) -/
+
+example {x y : ℝ} {E : ℕ → Prop} (hx : taoS4Threshold ≤ x)
+    (hy_lo : x ^ taoAlpha ≤ y) (hy_hi : y ≤ x ^ (taoAlpha ^ 2))
+    {n : ℕ} (hn : n ∈ taoIy x y) (X : ZMod (3 ^ (n - taoM0 x))) :
+    taoCn x E n X ≤ 3 :=
+  tao_lemma_4_2_loam hx hy_lo hy_hi hn X
+
+example :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (x y : ℝ), taoS4Threshold ≤ x → x ^ taoAlpha ≤ y → y ≤ x ^ (taoAlpha ^ 2) →
+        ∀ E : ℕ → Prop,
+          |∑ n ∈ taoIy x y,
+              ∑ t ∈ taoGoodTuples x (n - taoM0 x),
+                ∑ M ∈ taoEPrime x E,
+                  logOddProb y (y ^ taoAlpha)
+                    (fun N =>
+                      2 ^ (List.ofFn (fun i : Fin (n - taoM0 x) => (t i).val + 1)).sum * M =
+                        3 ^ (n - taoM0 x) * N +
+                          syrAffineConst (List.ofFn (fun i : Fin (n - taoM0 x) => (t i).val + 1))) -
+            (2 / Real.log (4 / 3 : ℝ)) * taoZ x E| ≤
+            C * (Real.log x) ^ (-(1 / 5 : ℝ)) :=
+  tao_triple_sum_approx_of_prop114 (tao_prop_114_of_prop117 tao_prop_117)
+
+#print axioms taoN0
+#print axioms taoM0
+#print axioms taoIy
+#print axioms taoEPrime
+#print axioms taoCn
+#print axioms taoZ
+#print axioms taoS4Threshold
+#print axioms taoGoodTuples
+#print axioms log_four_thirds_le_third
+#print axioms log_three_lt_six_fifths
+#print axioms log_three_halves_gt_third
+#print axioms taoS4Threshold_ge_two_pow
+#print axioms s4_log_ge
+#print axioms s4_x_gt_one
+#print axioms s4_x_pos
+#print axioms s4_log_rpow_tenth_ge
+#print axioms s4_log_hierarchy
+#print axioms taoM0_bounds
+#print axioms taoN0_bounds
+#print axioms s4_y_log_bounds
+#print axioms taoIy_mem_bounds
+#print axioms taoIy_card_approx
+#print axioms taoEPrime_mem_bounds
+#print axioms tao_affine_inversion_iff
+#print axioms tao_inversion_weight_approx
+#print axioms tao_lemma_4_2_loam
+#print axioms taoCn_nonneg
+#print axioms tupleSliceSum_eq_take_ofFn
+#print axioms goodTube_entry_lt_syrPeriod
+#print axioms exists_unique_taoGoodTuples
+#print axioms sum_taoCn_mul_avg3_eq_taoZ
+#print axioms taoZ_nonneg
+#print axioms taoZ_le_three
+#print axioms tao_zeno_of_prop114
+#print axioms tao_triple_sum_approx_of_prop114
+
+/-! ## 39. Canonical Statement Confirmation & Axiom Audit (`Collatz.TaoTheorem11` — 100% Unconditional Terence Tao 2019 / 2022 Theorem 1.1) -/
+
+section TaoTheorem11Audit
+
+open scoped Classical
+
+/-- Fully unfolded raw Lean/Mathlib statement of Terence Tao (2019 / *Forum of Mathematics, Pi* 2022)
+Theorem 1.1, proved definitionally equal to `tao_2019_almost_all_orbits_almost_bounded` with zero
+custom wrappers, zero hidden hypotheses, and strictly standard Lean axioms. -/
+theorem canonical_tao_2019_theorem_1_1
+    (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (∑ n ∈ (Finset.Icc 1 N).filter
+          (fun n => ∃ k : ℕ, (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) < f n),
+          (1 : ℝ) / (n : ℝ)) /
+        (∑ n ∈ Finset.Icc 1 N, (1 : ℝ) / (n : ℝ)))
+      Filter.atTop (nhds 1) :=
+  tao_2019_almost_all_orbits_almost_bounded f hf
+
+end TaoTheorem11Audit
+
+example : Prop110Bound := tao_prop_110_unconditional
+
+example :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₁ : ℕ,
+      ∀ N₀ : ℕ, N₁ ≤ N₀ →
+        upperLogDensity (fun n => ∀ k : ℕ, N₀ < collatzIter k n) ≤
+          C * (Real.log (N₀ : ℝ)) ^ (-(1 / 5 : ℝ)) :=
+  tao_theorem_1_7_collatz_unconditional
+
+example (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    HasLogDensityOne (fun n => ∃ k : ℕ, (collatzIter k n : ℝ) < f n) :=
+  tao_2019_almost_all_orbits_almost_bounded f hf
+
+#print axioms canonical_tao_2019_theorem_1_1
+#print axioms tao_prop_110_of_prop114
+#print axioms tao_2019_of_prop114
+#print axioms tao_2019_of_prop117
+#print axioms tao_prop_110_unconditional
+#print axioms tao_theorem_1_7_unconditional
+#print axioms tao_theorem_1_7_collatz_unconditional
+#print axioms tao_2019_almost_all_orbits_almost_bounded
+#print axioms tao_2019_collatzMin_almost_bounded
+#print axioms tao_2019_syracuse_almost_bounded
 
 end CollatzAudit
