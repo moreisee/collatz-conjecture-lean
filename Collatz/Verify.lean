@@ -32,6 +32,9 @@ import Collatz.TaoProp117
 import Collatz.TaoProp108
 import Collatz.TaoLemma42
 import Collatz.TaoTheorem11
+import Collatz.StoppingTimeEquality
+import Collatz.KrasikovLagarias
+import Collatz.KrasikovCert
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -1937,5 +1940,281 @@ example (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
 #print axioms tao_2019_almost_all_orbits_almost_bounded
 #print axioms tao_2019_collatzMin_almost_bounded
 #print axioms tao_2019_syracuse_almost_bounded
+
+/-! ## 40. Signature Confirmation & Axiom Audit (`Collatz.StoppingTimeEquality` — Baker–Schneider Stopping-Time Equality & Tao 2019 Corollaries) -/
+
+example {n : ℕ} (hn : 2 ≤ n) (hc : HasFiniteCoeffStoppingTime n)
+    (hlog : (coeffStoppingTime n : ℝ) * Real.log 2 +
+      60000 * ((Nat.log2 (coeffStoppingTime n) + 1 : ℕ) : ℝ) ^ 4 ≤ Real.log (n : ℝ)) :
+    HasFiniteStoppingTime n ∧ stoppingTime n = coeffStoppingTime n :=
+  stoppingTime_eq_of_log_ge_baker hn hc hlog
+
+example : ∀ n : ℕ, 2 ≤ n → n ≤ 100000 →
+    HasFiniteStoppingTime n ∧ HasFiniteCoeffStoppingTime n ∧
+      stoppingTime n = coeffStoppingTime n :=
+  stoppingTime_eq_coeffStoppingTime_le_100000
+
+example {q r : ℕ} (hq : 0 < q) (hr : r < q)
+    (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    Filter.Tendsto
+      (fun N : ℕ =>
+        logWeight (fun n => n % q = r ∧ ∃ k : ℕ, (collatzIter k n : ℝ) < f n) N /
+          logWeight (fun n => n % q = r) N)
+      Filter.atTop (nhds 1) :=
+  tao_2019_ap_relLogDensityOne hq hr f hf
+
+example {ε : ℝ} (hε : 0 < ε) :
+    HasLogDensityOne (fun n => ∃ k : ℕ, (collatzIter k n : ℝ) < (n : ℝ) ^ ε) :=
+  tao_2019_any_power_descent hε
+
+#print axioms HasFiniteStoppingTime
+#print axioms HasFiniteCoeffStoppingTime
+#print axioms stoppingTime
+#print axioms coeffStoppingTime
+#print axioms stoppingTime_pos
+#print axioms compIter_stoppingTime_lt
+#print axioms le_compIter_of_lt_stoppingTime
+#print axioms stoppingTime_le
+#print axioms stoppingTime_eq_iff
+#print axioms coeffStoppingTime_pos
+#print axioms pow_three_lt_pow_two_coeffStoppingTime
+#print axioms pow_two_le_pow_three_of_lt_coeffStoppingTime
+#print axioms coeffStoppingTime_le
+#print axioms coeffStoppingTime_eq_iff
+#print axioms le_compIter_of_pow_two_le_pow_three
+#print axioms compIter_lt_iff_compConst_lt
+#print axioms coeffStoppingTime_le_stoppingTime
+#print axioms stoppingTime_eq_coeffStoppingTime_iff
+#print axioms stoppingTime_eq_one_of_even
+#print axioms compOddCount_pos_of_odd
+#print axioms compConst_lt_three_pow_mul_two_pow
+#print axioms two_pow_sub_three_pow_ge_baker
+#print axioms two_pow_sub_three_pow_ge_div30
+#print axioms stoppingTime_eq_of_compConst_lt_baker
+#print axioms stoppingTime_eq_of_two_pow_le_mul_baker
+#print axioms stoppingTime_eq_of_log_ge_baker
+#print axioms stoppingTime_eq_of_compConst_lt_div30
+#print axioms stoppingTime_eq_of_log_ge_div30
+#print axioms stoppingTime_eq_of_coeffStoppingTime_le_16
+#print axioms stoppingTime_eq_coeffStoppingTime_le_100000
+#print axioms tendsto_logWeight_and_of_hasLogDensityOne
+#print axioms tao_2019_ap_logDensity
+#print axioms tao_2019_ap_relLogDensityOne
+#print axioms tao_2019_iterated_log_descent
+#print axioms tao_2019_log_descent
+#print axioms tao_2019_log_log_descent
+#print axioms tao_2019_any_power_descent
+
+/-! ## 41. Signature Confirmation & Axiom Audit (`Collatz.KrasikovLagarias` — Dual Krasikov–Lagarias Engines A & B, `TriTree`/`wTree` Verifier & `γ < 1` Barrier) -/
+
+example : ∃ c : ℝ, 0 < c ∧
+    ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((43 : ℝ) / 100) ≤ (reachesOneCount X : ℝ) :=
+  reachesOneCount_lower_bound_krasikov_1989
+
+example : ∃ c : ℝ, 0 < c ∧
+    ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((61 : ℝ) / 100) ≤ (reachesOneCount X : ℝ) :=
+  reachesOneCount_lower_bound_tri_k3
+
+example :
+    ∀ (k : ℕ) (hk : 2 ≤ k) (c : Fin (3 ^ (k - 1)) → ℝ),
+      (∀ i, 0 ≤ c i) → (∀ i, c i ≤ klOpTwo hk c i) → ∀ i, c i = 0 :=
+  krasikov_lagarias_no_lambda_two
+
+#print axioms reachesOneCount
+#print axioms reachesOneModCount
+#print axioms reachesOneEvenModCount
+#print axioms reachesOneOddModCount
+#print axioms reachesOne_two
+#print axioms reachesOne_two_mul_iff
+#print axioms reachesOne_compStep_odd_iff
+#print axioms reachesOneCount_mono
+#print axioms reachesOneCount_pos
+#print axioms reachesOneModCount_mono
+#print axioms reachesOneModCount_eq_zero_of_lt_one
+#print axioms reachesOneModCount_eq_zero_of_lt_residue
+#print axioms reachesOneModCount_pos_of_witness
+#print axioms reachesOneModCount_le_reachesOneCount
+#print axioms sum_reachesOneModCount_le
+#print axioms reachesOneModCount_split_parity
+#print axioms mul2Mod3Pow
+#print axioms inv2Mod3Pow
+#print axioms oddTargetMod3Pow
+#print axioms invWordApply
+#print axioms invWordAffine
+#print axioms mul2Mod3Pow_lt
+#print axioms inv2Mod3Pow_lt
+#print axioms mul2_inv2Mod3Pow
+#print axioms inv2_mul2Mod3Pow
+#print axioms inv2Mod3Pow_mod_three_ne_zero
+#print axioms mul2Mod3Pow_mod_three_ne_zero
+#print axioms oddTargetMod3Pow_lt
+#print axioms oddTargetMod3Pow_mod_three
+#print axioms oddTargetMod3Pow_ge_two
+#print axioms oddTargetMod3Pow_mod_nine
+#print axioms oddTargetMod3Pow_inv
+#print axioms oddTargetMod3Pow_of_mod_nine
+#print axioms reachesOneEvenModCount_eq_mod3Pow
+#print axioms reachesOneModCount_ge_inv2_mod3Pow
+#print axioms sum_reachesOneOddModCount_fiber_eq_mod3Pow
+#print axioms reachesOneModCount_fiber_exact_mod3Pow
+#print axioms invWordAffine_fst_snd
+#print axioms invWordApply_pos
+#print axioms compIter_invWordApply
+#print axioms invWordApply_reachesOne
+#print axioms invWordApply_affine
+#print axioms invWordApply_injective
+#print axioms invWordApply_le_of_mul_le
+#print axioms invWordApply_disjoint_of_prefixFree
+#print axioms reachesOneModCount_ge_sum_prefixFree
+#print axioms krasikov_positive_branch_growth
+#print axioms krasikov_discrete_mellin_growth
+#print axioms krasikov_mod3pow_diff_ineq
+#print axioms KrasikovMod3Cert
+#print axioms KrasikovMod3Cert.check
+#print axioms krasikov_mod3_cert_sound
+#print axioms krasikovCertMod9
+#print axioms krasikovCertMod27
+#print axioms reachesOneCount_lower_bound_krasikov_1989
+#print axioms reachesOneCount_lower_bound_mod27
+#print axioms TriTree
+#print axioms natMin
+#print axioms natMin_eq_min
+#print axioms TriTree.getAux
+#print axioms TriTree.get
+#print axioms TriTree.min3
+#print axioms next4
+#print axioms r1
+#print axioms r3
+#print axioms KrasikovCert
+#print axioms KrasikovCert.checkParams
+#print axioms checkIdx
+#print axioms checkRange
+#print axioms TriTree.get_succ_node
+#print axioms three_mul_pow_sub_one
+#print axioms three_mul_pow_sub_two
+#print axioms TriTree.min3_eq_min_get
+#print axioms TriTree.get_succ_leaf
+#print axioms checkRange_sound
+#print axioms checkRange_append
+#print axioms checkRange_append3
+#print axioms next4_lt
+#print axioms r1_lt
+#print axioms r3_lt
+#print axioms three_mul_next4_add_two
+#print axioms three_mul_next4_add_two_eq_mul2_mul2
+#print axioms inv2_inv2_three_mul_next4_add_two
+#print axioms next4_mod_three_of_mod_three_eq_one
+#print axioms next4_bijective
+#print axioms r1_three_mul_bijective
+#print axioms r3_three_mul_add_two_bijective
+#print axioms oddTargetMod3Pow_inv2_r1
+#print axioms oddTargetMod3Pow_r3
+#print axioms liftMin3
+#print axioms liftMin3_le
+#print axioms liftMin3_nonneg
+#print axioms liftMin3_le_bound
+#print axioms krasikov_two_step_weighted_ineq
+#print axioms krasikov_two_step_mellin_growth
+#print axioms reachesOneCount_explicit_lower_bound_of_cert_forall
+#print axioms reachesOneCount_explicit_lower_bound_of_cert
+#print axioms reachesOneCount_lower_bound_of_cert_forall
+#print axioms reachesOneCount_lower_bound_of_cert
+#print axioms TriTree.checkZipMin3
+#print axioms TriTree.checkZipMin3_node
+#print axioms TriTree.checkZipMin3_sound
+#print axioms checkRowW
+#print axioms checkSubW
+#print axioms checkSubW_node
+#print axioms checkSubW_sound
+#print axioms checkIdx_forall_of_checkSubW
+#print axioms reachesOneCount_explicit_lower_bound_of_cert_wtree
+#print axioms reachesOneCount_lower_bound_of_cert_wtree
+#print axioms krasikovTriCert_k2
+#print axioms krasikovTriCert_k3
+#print axioms reachesOneCount_lower_bound_tri_k2
+#print axioms reachesOneCount_lower_bound_tri_k3
+#print axioms piStarSet
+#print axioms piStar
+#print axioms convergentClass
+#print axioms phiK
+#print axioms reachesOne_pow_two
+#print axioms compIter_pos_of_pos
+#print axioms reachesOne_of_compIter
+#print axioms piStar_pos_of_le
+#print axioms piStar_le_reachesOneCount
+#print axioms two_pow_two_mul_three_pow_hensel
+#print axioms two_primitive_root_three_pow
+#print axioms convergentClass_nonempty
+#print axioms compIter_ne_self_of_reachesOne
+#print axioms phiK_attained
+#print axioms phiK_le_piStar
+#print axioms phiK_pos
+#print axioms phiK_diff_ineq_D2
+#print axioms phiK_diff_ineq_D1
+#print axioms phiK_diff_ineq_D3
+#print axioms krasikov_lagarias_thm21
+#print axioms piStar_lower_bound_of_cert_forall
+#print axioms piStar_lower_bound_of_cert
+#print axioms piStar_lower_bound_of_cert_wtree
+#print axioms reachesOneCount_crisp_lower_bound_of_cert_forall
+#print axioms reachesOneCount_crisp_lower_bound_of_cert_wtree
+#print axioms piStar_lower_bound_tri_k3
+#print axioms klOpTwo
+#print axioms krasikov_lagarias_averaging_ineq
+#print axioms krasikov_lagarias_no_lambda_two
+
+/-! ## 42. Canonical Statement Confirmation & Axiom Audit (`Collatz.KrasikovCert` — Pure-Kernel New World Record `γ = 213/250 = 0.852`) -/
+
+section KrasikovWorldRecordAudit
+
+open scoped Classical
+
+/-- Fully unfolded raw Lean/Mathlib statement of the new world-record `ReachesOne` lower bound
+(`γ = 213/250 = 0.852`, beating Krasikov–Lagarias 2003's `0.84` by `+0.012`), proved definitionally
+equal to `reachesOneCount_lower_bound_0852` with zero custom wrappers, zero hidden hypotheses,
+zero `native_decide`, zero `Lean.ofReduceBool`, and strictly standard Lean axioms. -/
+theorem canonical_reachesOne_world_record_0852 :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ X : ℕ, 1 ≤ X →
+        c * (X : ℝ) ^ ((213 : ℝ) / 250) ≤
+          (((Finset.Icc 1 X).filter
+            (fun n => ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)).card : ℝ) :=
+  reachesOneCount_lower_bound_0852
+
+end KrasikovWorldRecordAudit
+
+example : ∀ X : ℕ, 1 ≤ X →
+    (4000 : ℝ) / (32 * 582404) * (X : ℝ) ^ ((213 : ℝ) / 250) ≤ (reachesOneCount X : ℝ) :=
+  reachesOneCount_crisp_lower_bound_0852
+
+example : ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X →
+    c * (X : ℝ) ^ ((17 : ℝ) / 20) ≤ (reachesOneCount X : ℝ) :=
+  reachesOneCount_lower_bound_085
+
+example : ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X →
+    c * (X : ℝ) ^ ((21 : ℝ) / 25) ≤ (reachesOneCount X : ℝ) :=
+  reachesOneCount_lower_bound_krasikov_lagarias_2003
+
+#print axioms canonical_reachesOne_world_record_0852
+#print axioms cert12
+#print axioms cert12_checkParams
+#print axioms cert12_checkZip
+#print axioms slice12_0_ok
+#print axioms slice12_1_ok
+#print axioms slice12_2_ok
+#print axioms slice12_3_ok
+#print axioms slice12_4_ok
+#print axioms slice12_5_ok
+#print axioms slice12_6_ok
+#print axioms slice12_7_ok
+#print axioms slice12_8_ok
+#print axioms cert12_checkSubW
+#print axioms piStar_lower_bound_0852
+#print axioms piStar_lower_bound_085
+#print axioms reachesOneCount_crisp_lower_bound_0852
+#print axioms reachesOneCount_lower_bound_0852
+#print axioms reachesOneCount_crisp_lower_bound_085
+#print axioms reachesOneCount_lower_bound_085
+#print axioms reachesOneCount_lower_bound_krasikov_lagarias_2003
 
 end CollatzAudit
