@@ -1,0 +1,1285 @@
+import Collatz.Basic
+import Collatz.Core
+import Collatz.CycleBounds
+import Collatz.BoundedCheck
+import Collatz.Terras
+import Collatz.FareyCycles
+import Collatz.SturmianCycles
+import Collatz.MinimalCounterexample
+import Collatz.SieveCert
+import Collatz.Density
+import Collatz.Barriers
+import Collatz.FastBoundedCheck
+import Collatz.TwoAdic
+import Collatz.Steiner
+import Collatz.MCycles
+import Collatz.TagSystem
+import Collatz.DeepCycleBound
+import Collatz.CounterexampleMaps
+import Collatz.LogDensity
+import Collatz.NearSturmianCycles
+import Collatz.ZeroEstimate
+import Collatz.Log23CF
+import Collatz.RealInterpDet
+import Collatz.LinearFormLog
+import Collatz.MCycleFiniteness
+
+/-!
+# Independent Soundness & Axiom Verification Audit
+
+This file is owned by the independent verifier. It checks:
+1. Definitional identity of `collatzStep`, `collatzIter`, `ReachesOne`, and `CollatzConjecture`
+   with the canonical mathematical statements (verified by `rfl`, zero axioms).
+2. Explicit type signatures and concrete sanity checks across all modules.
+3. `#print axioms` for every main definition and theorem to ensure only standard Lean axioms
+   (`propext`, `Classical.choice`, `Quot.sound`) are ever used (no `sorryAx`, no `Lean.ofReduceBool`,
+   no custom axioms).
+-/
+
+namespace CollatzAudit
+
+/-! ## 1. Canonical Statement Audit (Definitional Equality) -/
+
+theorem canonical_collatzStep :
+    collatzStep = fun n : ℕ => if n % 2 = 0 then n / 2 else 3 * n + 1 :=
+  rfl
+
+theorem canonical_collatzIter :
+    collatzIter = fun k n : ℕ => (collatzStep^[k]) n :=
+  rfl
+
+theorem canonical_ReachesOne :
+    ReachesOne = fun n : ℕ =>
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1 :=
+  rfl
+
+theorem canonical_CollatzConjecture :
+    CollatzConjecture =
+      ∀ n : ℕ, 0 < n →
+        ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1 :=
+  rfl
+
+theorem canonical_compStep :
+    compStep = fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2 :=
+  rfl
+
+/-! ## 2. Concrete Sanity Checks -/
+
+example : collatzStep 1 = 4 := rfl
+example : collatzStep 4 = 2 := rfl
+example : collatzStep 2 = 1 := rfl
+example : collatzStep 3 = 10 := rfl
+example : collatzStep 6 = 3 := rfl
+example : collatzIter 7 3 = 1 := rfl
+example : syracuseVal 1 = 2 := rfl
+example : syracuseStep 1 = 1 := rfl
+example : syracuseVal 3 = 1 := rfl
+example : syracuseStep 3 = 5 := rfl
+example : syracuseVal 5 = 4 := rfl
+example : syracuseStep 5 = 1 := rfl
+example : syracuseIter 2 3 = 1 := rfl
+example : compStep 3 = 5 := rfl
+example : compStep 5 = 8 := rfl
+example : compOddCount 2 3 = 2 := rfl
+example : compConst 2 3 = 5 := rfl
+example : syracuseExpSum 2 3 = 5 := rfl
+example : syracuseNum 2 3 = 5 := rfl
+
+/-! ## 3. Signature Confirmation for `Collatz.Basic` Theorems -/
+
+example : CollatzConjecture ↔ SyracuseConjecture :=
+  collatzConjecture_iff_syracuseConjecture
+
+example : ∀ n : ℕ, 2 ^ twoVal n * stripTwos n = n :=
+  twoVal_mul_stripTwos
+
+example : ∀ n : ℕ, twoVal n = n.factorization 2 :=
+  twoVal_eq_factorization
+
+example : ∀ n : ℕ, syracuseVal n = (3 * n + 1).factorization 2 :=
+  syracuseVal_eq_factorization
+
+example : ∀ n : ℕ, 2 ^ syracuseVal n * syracuseStep n = 3 * n + 1 :=
+  syracuseVal_mul_syracuseStep
+
+example : ∀ {n : ℕ}, 0 < n → (ReachesOne n ↔ SyracuseReachesOne (stripTwos n)) :=
+  fun hn => reachesOne_iff_syracuseReachesOne_stripTwos hn
+
+example : ∀ {n : ℕ}, n % 2 = 1 → (ReachesOne n ↔ SyracuseReachesOne n) :=
+  fun hodd => reachesOne_iff_syracuseReachesOne hodd
+
+/-! ## 4. Signature Confirmation for `Collatz.Core` Theorems -/
+
+example : (∀ n, 1 < n → ∃ k, collatzIter k n < n) → CollatzConjecture :=
+  collatz_of_drop
+
+example : (∀ n, 1 < n → Odd n → ∃ k, syracuseIter k n < n) → CollatzConjecture :=
+  syracuse_of_drop
+
+example : ¬ CollatzConjecture →
+    ∃ n : ℕ, 1 < n ∧ n % 2 = 1 ∧ ¬ ReachesOne n ∧
+      (∀ m, 0 < m → m < n → ReachesOne m) ∧
+      (∀ k, n ≤ collatzIter k n) :=
+  exists_minimal_counterexample
+
+example : CollatzConjecture ↔
+    (∀ n, 0 < n → IsBoundedOrbit n) ∧ (∀ n, 0 < n → IsPeriodic n → ReachesOne n) :=
+  collatzConjecture_iff_bounded_and_periodic
+
+example : CollatzConjecture ↔
+    (∀ n, Odd n → SyracuseBoundedOrbit n) ∧ (∀ n, Odd n → SyracusePeriodic n → n = 1) :=
+  collatzConjecture_iff_syracuse_bounded_and_unique_cycle
+
+example : CollatzConjecture ↔ CompConjecture :=
+  collatzConjecture_iff_compConjecture
+
+example : ∀ k n : ℕ, 2 ^ k * (compStep^[k] n) = 3 ^ compOddCount k n * n + compConst k n :=
+  comp_affine
+
+example : ∀ k n q : ℕ,
+    (compStep^[k]) (n + 2 ^ k * q) = (compStep^[k]) n + 3 ^ compOddCount k n * q :=
+  compIter_add_pow_two
+
+example : ∀ k n : ℕ,
+    2 ^ syracuseExpSum k n * syracuseIter k n = 3 ^ k * n + syracuseNum k n :=
+  syracuse_affine
+
+example : ∀ {k n : ℕ}, 0 < n → Odd n → 0 < k → syracuseIter k n = n →
+    3 ^ k < 2 ^ syracuseExpSum k n ∧
+      n * (2 ^ syracuseExpSum k n - 3 ^ k) = syracuseNum k n :=
+  fun hn hodd hk hcyc => syracuse_cycle_equation hn hodd hk hcyc
+
+/-! ## 5. Signature Confirmation for `Collatz.CycleBounds` & `Collatz.BoundedCheck` -/
+
+example : ∀ {k n : ℕ}, syracuseIter k n = n →
+    2 ^ syracuseExpSum k n * (∏ j ∈ Finset.range k, syracuseIter j n) =
+      ∏ j ∈ Finset.range k, (3 * syracuseIter j n + 1) :=
+  fun hcyc => syracuse_cycle_prod hcyc
+
+example : ∀ {k m : ℕ}, 1 < m → Odd m → 0 < k →
+    syracuseIter k m = m → (∀ j, m ≤ syracuseIter j m) →
+    2 ^ syracuseExpSum k m * m ^ k < (3 * m + 1) ^ k :=
+  fun hm hodd hk hcyc hmin => syracuse_cycle_min_lt hm hodd hk hcyc hmin
+
+example : ∀ {k n : ℕ}, 0 < n → Odd n → 0 < k → k ≤ 5 →
+    syracuseIter k n = n → n = 1 :=
+  fun hn hodd hk hk5 hcyc => no_nontrivial_syracuse_cycle_le_five hn hodd hk hk5 hcyc
+
+example : ∀ fuel N, checkAllBelow fuel N = true → ∀ n, 0 < n → n ≤ N → ReachesOne n :=
+  checkAllBelow_sound
+
+example : ∀ n, 0 < n → n ≤ 25000 → ReachesOne n :=
+  reachesOne_le_25000
+
+example : ∀ {n : ℕ}, Odd n → n ≤ 25000 → SyracusePeriodic n → n = 1 :=
+  fun hodd hle hper => syracuse_no_nontrivial_cycle_le_25000 hodd hle hper
+
+/-! ## 6. Axiom Audit (`Collatz.Basic`) -/
+
+#print axioms canonical_collatzStep
+#print axioms canonical_collatzIter
+#print axioms canonical_ReachesOne
+#print axioms canonical_CollatzConjecture
+#print axioms canonical_compStep
+#print axioms collatzStep
+#print axioms collatzIter
+#print axioms ReachesOne
+#print axioms CollatzConjecture
+#print axioms SyracuseConjecture
+#print axioms twoVal_mul_stripTwos
+#print axioms stripTwos_eq_div
+#print axioms twoVal_eq_factorization
+#print axioms syracuseVal_eq_factorization
+#print axioms syracuseVal_mul_syracuseStep
+#print axioms syracuseStep_eq_div
+#print axioms collatzIter_twoVal
+#print axioms collatzIter_syracuseStep
+#print axioms collatzIter_syracuseCollatzSteps
+#print axioms reachesOne_iff_syracuseReachesOne_stripTwos
+#print axioms reachesOne_iff_syracuseReachesOne
+#print axioms collatzConjecture_iff_syracuseConjecture
+
+/-! ## 7. Axiom Audit (`Collatz.Core`) -/
+
+#print axioms collatz_of_drop
+#print axioms syracuse_of_drop
+#print axioms exists_minimal_counterexample
+#print axioms eventually_periodic_of_bounded
+#print axioms isEventuallyPeriodic_of_isBoundedOrbit
+#print axioms syracuseEventuallyPeriodic_of_syracuseBoundedOrbit
+#print axioms isPeriodic_reachesOne_iff
+#print axioms syracusePeriodic_reachesOne_iff
+#print axioms collatzConjecture_iff_bounded_and_periodic
+#print axioms syracuseConjecture_iff_bounded_and_unique_cycle
+#print axioms collatzConjecture_iff_syracuse_bounded_and_unique_cycle
+#print axioms collatzIter_compIter
+#print axioms reachesOne_iff_compReachesOne
+#print axioms collatzConjecture_iff_compConjecture
+#print axioms comp_affine
+#print axioms compOddCount_add_pow_two
+#print axioms compConst_add_pow_two
+#print axioms compIter_add_pow_two
+#print axioms compOddCount_mod
+#print axioms compConst_mod
+#print axioms syracuseExpSum_eq_sum
+#print axioms syracuseNum_eq_sum
+#print axioms syracuseExpSum_ge_of_odd
+#print axioms syracuseExpSum_strictMono_of_odd
+#print axioms syracuse_affine
+#print axioms syracuse_cycle_pow_lt
+#print axioms syracuse_cycle_eq
+#print axioms syracuse_cycle_equation
+#print axioms syracuse_cycle_dvd
+
+/-! ## 8. Axiom Audit (`Collatz.CycleBounds`) -/
+
+#print axioms syracuseStep_not_dvd_three
+#print axioms syracuse_cycle_rot_period
+#print axioms syracuseIter_mod_period
+#print axioms syracuse_cycle_rot_expSum
+#print axioms syracuse_cycle_not_dvd_three
+#print axioms syracuse_cycle_mod_six
+#print axioms syracuse_cycle_coprime_six
+#print axioms syracuse_cycle_exists_min
+#print axioms syracuse_cycle_prod
+#print axioms syracuseStep_eq_self_iff
+#print axioms syracuse_cycle_min_le
+#print axioms syracuse_cycle_min_lt
+#print axioms no_nontrivial_syracuse_cycle_k1
+#print axioms no_nontrivial_syracuse_cycle_k2
+#print axioms no_nontrivial_syracuse_cycle_k3
+#print axioms no_nontrivial_syracuse_cycle_k4
+#print axioms no_nontrivial_syracuse_cycle_k5
+#print axioms no_nontrivial_syracuse_cycle_le_four
+#print axioms no_nontrivial_syracuse_cycle_le_five
+
+/-! ## 9. Axiom Audit (`Collatz.BoundedCheck`) -/
+
+#print axioms compStepFast_eq
+#print axioms reachesBelowFuel_sound
+#print axioms reachesOneFuel_sound
+#print axioms reachesOne_of_reachesOneFuel
+#print axioms compIter_drop_even
+#print axioms compIter_drop_mod4_eq1
+#print axioms compIter_drop_mod16_eq3
+#print axioms compIter_drop_mod32_eq11
+#print axioms compIter_drop_mod32_eq23
+#print axioms checkAllBelow_sound
+#print axioms reachesOne_le_25000
+#print axioms reachesOne_le_10000
+#print axioms syracuse_no_nontrivial_cycle_le_25000
+
+/-! ## 10. Signature Confirmation & Axiom Audit (`Collatz.Terras`) -/
+
+example (k : ℕ) : Function.Bijective (fun r : Fin (2 ^ k) => compParityVec k r.1) :=
+  compParityVec_bijective k
+
+example (k m : ℕ) :
+    ((Finset.univ : Finset (Fin (2 ^ k))).filter (fun r => compOddCount k r.1 = m)).card =
+      Nat.choose k m :=
+  card_compOddCount_eq k m
+
+example (k : ℕ) (hk : 0 < k) :
+    k * ((Finset.univ : Finset (Fin (2 ^ k))).filter
+      (fun r => 2 ^ k ≤ 3 ^ compOddCount k r.1)).card ≤ 16 * 2 ^ k :=
+  card_non_coeff_stopping k hk
+
+section TerrasSignatureCheck
+open scoped Classical
+
+example :
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (((Finset.Icc 1 N).filter (fun n => ∃ t > 0, collatzIter t n < n)).card : ℝ) / (N : ℝ))
+      Filter.atTop (nhds 1) :=
+  terras_stopping_time_density_tendsto_one
+
+example :
+    Filter.Tendsto
+      (fun N : ℕ => (((Finset.Icc 1 N).filter NoFiniteDrop).card : ℝ) / (N : ℝ))
+      Filter.atTop (nhds 0) :=
+  terras_noFiniteDrop_density_tendsto_zero
+
+end TerrasSignatureCheck
+
+#print axioms compParityVec_add_pow_two
+#print axioms compParityVec_mod
+#print axioms compParityVec_bijective
+#print axioms compOddCount_eq_card_true
+#print axioms card_compOddCount_eq
+#print axioms sum_sq_sub_choose
+#print axioms pow_three_lt_pow_two_of_eight_mul_le
+#print axioms card_non_coeff_stopping
+#print axioms compIter_lt_of_coeff_stopping
+#print axioms hasFiniteDrop_of_coeff_stopping
+#print axioms card_exceptional_le
+#print axioms terras_exceptional_density_lt
+#print axioms terras_exceptional_density_tendsto_zero
+#print axioms terras_noFiniteDrop_density_tendsto_zero
+#print axioms terras_stopping_time_density_tendsto_one
+
+/-! ## 11. Signature Confirmation & Axiom Audit (`Collatz.FareyCycles`) -/
+
+example : ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 200 + b * 53 ∧ syracuseExpSum k n = a * 317 + b * 84) ∧
+      253 ≤ k ∧ 401 ≤ syracuseExpSum k n ∧ 654 ≤ syracuseCollatzSteps k n :=
+  fun hn hodd hk hcyc => nontrivial_cycle_length_ge_253 hn hodd hk hcyc
+
+example : ∀ {n k : ℕ}, 0 < n → Odd n → 0 < k → k < 253 →
+    syracuseIter k n = n → n = 1 :=
+  fun hn hodd hk hlt hcyc => no_nontrivial_syracuse_cycle_lt_253 hn hodd hk hlt hcyc
+
+example : (∀ x, 0 < x → x < 99781 → ReachesOne x) →
+    ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 306 + b * 665 ∧ syracuseExpSum k n = a * 485 + b * 1054) ∧
+      971 ≤ k ∧ 1539 ≤ syracuseExpSum k n ∧ 2510 ≤ syracuseCollatzSteps k n :=
+  fun hver {_ _} hn hodd hk hcyc => farey_971_of_reachesOne_le_99781 hver hn hodd hk hcyc
+
+#print axioms nat_bernoulli_sub
+#print axioms syracuse_cycle_bernoulli_bound
+#print axioms syracuse_cycle_bernoulli_of_cycle
+#print axioms syracuseExpSum_succ_left
+#print axioms syracuseCollatzSteps_eq_expSum_add
+#print axioms farey_sandwich_abstract
+#print axioms farey_sandwich_syracuse_cycle
+#print axioms nontrivial_cycle_length_ge_253
+#print axioms no_nontrivial_syracuse_cycle_lt_253
+#print axioms farey_971_of_reachesOne_le_99781
+
+/-! ## 12. Signature Confirmation & Axiom Audit (`Collatz.SturmianCycles`) -/
+
+example : ∀ {s r : ℕ}, 0 < r → 2 ^ s = 3 ^ r + 1 → s = 2 ∧ r = 1 :=
+  fun hr h => two_pow_sub_three_pow_eq_one hr h
+
+example : ∀ {k S : ℕ} {A : ℕ → ℕ}, 0 < k → 3 ^ k < 2 ^ S → Nat.Coprime S k →
+    (∀ i < k, ∀ j < k, cycleDelta k S A i - cycleDelta k S A j ≤ (k : ℤ) - 1) →
+    Nat.Coprime (cycleSum k A) (2 ^ S - 3 ^ k) :=
+  fun hk hpow hcop hbal => sturmian_coprime hk hpow hcop hbal
+
+example : ∀ {n k : ℕ}, 0 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∀ i < k, ∀ j < k,
+      cycleDelta k (syracuseExpSum k n) (fun j => syracuseExpSum j n) i -
+      cycleDelta k (syracuseExpSum k n) (fun j => syracuseExpSum j n) j ≤ (k : ℤ) - 1) →
+    n = 1 :=
+  fun hn hodd hk hcyc hbal => no_nontrivial_sturmian_cycle hn hodd hk hcyc hbal
+
+example : ∀ {n k nmin nmax : ℕ}, 0 < n → Odd n → 0 < k → syracuseIter k n = n →
+    0 < nmin → nmin ≤ nmax →
+    (∀ j < k, nmin ≤ syracuseIter j n ∧ syracuseIter j n ≤ nmax) →
+    nmax ^ k * ((3 * nmin + 1) * nmax) ^ (k ^ 2 / 4) <
+      2 ^ k * nmin ^ k * ((3 * nmax + 1) * nmin) ^ (k ^ 2 / 4) →
+    n = 1 :=
+  fun hn hodd hk hcyc hmp hle hb hamp => no_low_amplitude_cycle hn hodd hk hcyc hmp hle hb hamp
+
+#print axioms two_pow_sub_three_pow_eq_one
+#print axioms sturmian_coprime
+#print axioms no_nontrivial_sturmian_cycle
+#print axioms no_low_amplitude_cycle
+
+/-! ## 13. Signature Confirmation & Axiom Audit (`Collatz.MinimalCounterexample`) -/
+
+example : ¬ CollatzConjecture → ∃ n : ℕ, MinimalCounterexample n :=
+  exists_minimalCounterexample
+
+example : ∀ {n : ℕ}, MinimalCounterexample n →
+    n % 36 = 3 ∨ n % 36 = 7 ∨ n % 36 = 15 ∨ n % 36 = 19 ∨ n % 36 = 27 :=
+  fun h => h.mod_36_cases
+
+example : ∀ m q : ℕ, 1 ≤ m → 1 ≤ q → 3 ^ m * q % 4 = 1 →
+    compIter (m + 2) (2 ^ m * q - 1) = compIter (m + 1) (2 ^ (m - 1) * q - 1) :=
+  compIter_trailing_ones_coalesce
+
+example : ∀ {n m q : ℕ}, MinimalCounterexample n → n + 1 = 2 ^ m * q → q % 2 = 1 →
+    2 ≤ m ∧ 3 ^ m * q % 4 = 3 :=
+  fun h hd hq => h.trailing_ones_mod_four hd hq
+
+example : ∀ {n j r u : ℕ}, MinimalCounterexample n → compIter j n < 2 * n + 1 →
+    compIter j n + 1 = 2 ^ r * u → 1 ≤ r → u % 2 = 1 → 3 ^ r * u % 4 = 3 :=
+  fun h hb hd hr hu => h.band_lock_in hb hd hr hu
+
+example : ∀ {n j : ℕ}, MinimalCounterexample n → compIter j n % 8 = 5 → 4 * n < compIter j n :=
+  fun h h5 => h.mod_eight_five_gt_four_mul h5
+
+example : ∀ k : ℕ, ∀ w : List Bool, wordOddCount w ≤ k →
+    2 ^ k ≤ 2 ^ w.length * 3 ^ (k - wordOddCount w) :=
+  pure_mod_pow_two_coalesce_barrier
+
+#print axioms exists_minimalCounterexample
+#print axioms reachesOne_iff_reachesOne_collatzStep
+#print axioms reachesOne_iff_reachesOne_compIter
+#print axioms MinimalCounterexample.no_coalesce
+#print axioms MinimalCounterexample.no_drop
+#print axioms MinimalCounterexample.mod_four
+#print axioms MinimalCounterexample.mod_three_ne_two
+#print axioms MinimalCounterexample.mod_nine_ne_four
+#print axioms MinimalCounterexample.mod_nine_cases
+#print axioms MinimalCounterexample.mod_36_cases
+#print axioms compIter_pow_two_sub_one
+#print axioms compIter_pow_two_sub_one_gt
+#print axioms compIter_trailing_ones_coalesce
+#print axioms MinimalCounterexample.trailing_ones_mod_four
+#print axioms MinimalCounterexample.band_lock_in
+#print axioms MinimalCounterexample.mod_eight_five_gt_four_mul
+#print axioms compIter_eq_of_word_eq
+#print axioms coalesce_of_word_eq
+#print axioms MinimalCounterexample.no_word_coalesce
+#print axioms pure_mod_pow_two_coalesce_barrier
+
+/-! ## 14. Signature Confirmation & Axiom Audit (`Collatz.SieveCert`) -/
+
+example : ∃ S : Finset (Fin 256), S.card = 16 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 256, Nat.mod_lt n (by decide)⟩ ∈ S :=
+  minimalCounterexample_mod_256
+
+example : ∃ T : Finset (Fin 2304), T.card = 80 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 2304, Nat.mod_lt n (by decide)⟩ ∈ T :=
+  minimalCounterexample_mod_2304
+
+example : ∃ S : Finset (Fin 4096), S.card = 144 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 4096, Nat.mod_lt n (by decide)⟩ ∈ S :=
+  minimalCounterexample_mod_4096
+
+example : ∃ T : Finset (Fin 36864), T.card = 720 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 36864, Nat.mod_lt n (by decide)⟩ ∈ T :=
+  minimalCounterexample_mod_36864
+
+example : ∃ S : Finset (Fin 16384), S.card = 436 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 16384, Nat.mod_lt n (by decide)⟩ ∈ S :=
+  minimalCounterexample_mod_16384
+
+example : ∃ T : Finset (Fin 147456), T.card = 2180 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 147456, Nat.mod_lt n (by decide)⟩ ∈ T :=
+  minimalCounterexample_mod_147456
+
+#print axioms SieveTree.sound
+#print axioms SieveTree.survivingResidues_nodup
+#print axioms SieveTree.minimalCounterexample_finset
+#print axioms minimalCounterexample_crt_mod_card
+#print axioms sieveTreeK8_check
+#print axioms minimalCounterexample_mod_256
+#print axioms minimalCounterexample_mod_2304
+#print axioms sieveTreeK12_check
+#print axioms minimalCounterexample_mod_4096
+#print axioms minimalCounterexample_mod_36864
+#print axioms sieveTreeK14_check
+#print axioms minimalCounterexample_mod_16384
+#print axioms minimalCounterexample_mod_147456
+
+/-! ## 15. Signature Confirmation & Axiom Audit (`Collatz.Density`) -/
+
+example : ∀ k n L : ℕ, (∀ i < k, L ≤ compIter i n) →
+    2 ^ k * L ^ compOddCount k n * compIter k n ≤ (3 * L + 1) ^ compOddCount k n * n :=
+  comp_telescoping_bound
+
+section DensitySignatureCheck
+open scoped Classical
+
+example : ∀ p q : ℕ, 0 < p → 0 < q → 3 ^ q < 4 ^ p →
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (((Finset.Icc 1 N).filter (fun n => ∃ k, (compIter k n) ^ q < n ^ p)).card : ℝ) / (N : ℝ))
+      Filter.atTop (nhds 1) :=
+  korec_density_tendsto_one
+
+example :
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (((Finset.Icc 1 N).filter (fun n => ∃ k, (compIter k n) ^ 5 < n ^ 4)).card : ℝ) / (N : ℝ))
+      Filter.atTop (nhds 1) :=
+  korec_four_fifths_tendsto_one
+
+example : ∀ C : ℕ, 0 < C →
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (((Finset.Icc 1 N).filter (fun n => ∃ k, C * compIter k n < n)).card : ℝ) / (N : ℝ))
+      Filter.atTop (nhds 1) :=
+  terras_arbitrary_contraction_tendsto_one
+
+end DensitySignatureCheck
+
+#print axioms compOddCount_succ_right
+#print axioms comp_telescoping_bound
+#print axioms card_bad_residues_le
+#print axioms card_filter_mod_le
+#print axioms bernoulli_nat_aux
+#print axioms three_mul_add_one_pow_le
+#print axioms exists_pow_gt_mul_pow
+#print axioms exists_pow_two_ge_add_one_pow
+#print axioms hasNatDensityOne_iff_tendsto_one
+#print axioms hasNatDensityOne_mono
+#print axioms korec_density_one
+#print axioms korec_density_tendsto_one
+#print axioms korec_four_fifths_density_one
+#print axioms korec_four_fifths_tendsto_one
+#print axioms terras_arbitrary_contraction_density_one
+#print axioms terras_arbitrary_contraction_tendsto_one
+
+/-! ## 16. Signature Confirmation & Axiom Audit (`Collatz.Barriers`) -/
+
+example : ∀ k : ℕ, compOddCount k (2 ^ k - 1) = k :=
+  compOddCount_pow_two_sub_one
+
+example : ∀ k : ℕ, compIter k (2 ^ k - 1) = 3 ^ k - 1 :=
+  compIter_pow_two_sub_one_eq
+
+example : ∀ k : ℕ, ∀ j ≤ k, 2 ^ k - 1 ≤ compIter j (2 ^ k - 1) :=
+  fixed_horizon_barrier_self
+
+example : ∀ {α : Type*} [LinearOrder α] (F : ℕ → ℕ → α) (M s N₀ : ℕ),
+    0 < M → 0 < s → (∀ r x y, x < y → F x r < F y r) →
+    ¬ (∀ n ≥ N₀, F (compIter s n) (compIter s n % M) < F n (n % M)) :=
+  fun F M s N₀ hM hs hstrict => no_periodic_lyapunov_fn F M s N₀ hM hs hstrict
+
+example : ∀ {k S : ℕ} (hk : 0 < k) (A : Fin k → ℕ),
+    A ⟨0, hk⟩ = 0 → StrictMono A → (∀ i, A i < S) → 2 ^ S ≠ 3 ^ k →
+    ratCycleOrbit hk S A 0 = (ratCycleSum k A : ℚ) / ((2 : ℚ) ^ S - (3 : ℚ) ^ k) ∧
+    ratCycleOrbit hk S A k = ratCycleOrbit hk S A 0 ∧
+    (∀ m : ℕ, 0 < rotStepExp hk S A m ∧
+      (2 : ℚ) ^ rotStepExp hk S A m * ratCycleOrbit hk S A (m + 1) =
+        3 * ratCycleOrbit hk S A m + 1) ∧
+    (∀ m : ℕ, Nat.Coprime (ratCycleOrbit hk S A m).den 6 ∧
+      Nat.Coprime (ratCycleOrbit hk S A m).num.natAbs 6) :=
+  fun hk A hA0 hmono hS hne => local_rational_cycle_completeness hk A hA0 hmono hS hne
+
+#print axioms compIter_pow_two_mul_sub_one
+#print axioms compOddCount_pow_two_sub_one
+#print axioms compIter_pow_two_sub_one_eq
+#print axioms fixed_horizon_barrier_self
+#print axioms fixed_horizon_barrier
+#print axioms exists_mod_congruent_increasing_chain
+#print axioms no_periodic_monotone_lyapunov
+#print axioms no_periodic_lyapunov_fn
+#print axioms ratCycleSum_rot_shift_int
+#print axioms ratCycleSum_coprime_six
+#print axioms local_rational_cycle_completeness
+
+/-! ## 17. Signature Confirmation & Axiom Audit (`Collatz.FastBoundedCheck`) -/
+
+example : ∀ n, 0 < n → n ≤ 393216 → ReachesOne n :=
+  reachesOne_le_393216
+
+example : ∀ n, 0 < n → n ≤ 100000 → ReachesOne n :=
+  reachesOne_le_100000
+
+example : ∀ {n : ℕ}, Odd n → n ≤ 393216 → SyracusePeriodic n → n = 1 :=
+  fun hodd hle hper => syracuse_no_nontrivial_cycle_le_393216 hodd hle hper
+
+example : ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 306 + b * 665 ∧ syracuseExpSum k n = a * 485 + b * 1054) ∧
+      971 ≤ k ∧ 1539 ≤ syracuseExpSum k n ∧ 2510 ≤ syracuseCollatzSteps k n :=
+  fun hn hodd hk hcyc => nontrivial_cycle_length_ge_971 hn hodd hk hcyc
+
+example : ∀ {n k : ℕ}, 0 < n → Odd n → 0 < k → k < 971 → syracuseIter k n = n → n = 1 :=
+  fun hn hodd hk hlt hcyc => no_nontrivial_syracuse_cycle_lt_971 hn hodd hk hlt hcyc
+
+example : ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 971 + b * 665 ∧ syracuseExpSum k n = a * 1539 + b * 1054) ∧
+      1636 ≤ k ∧ 2593 ≤ syracuseExpSum k n ∧ 4229 ≤ syracuseCollatzSteps k n :=
+  fun hn hodd hk hcyc => nontrivial_cycle_length_ge_1636 hn hodd hk hcyc
+
+example : ∀ {n k : ℕ}, 0 < n → Odd n → 0 < k → k < 1636 → syracuseIter k n = n → n = 1 :=
+  fun hn hodd hk hlt hcyc => no_nontrivial_syracuse_cycle_lt_1636 hn hodd hk hlt hcyc
+
+#print axioms advancePow2_sound
+#print axioms not_minimalCounterexample_of_checkPow2Blocks
+#print axioms reachesOne_lt_of_no_minimalCounterexample
+#print axioms reachesOne_lt_393216
+#print axioms reachesOne_le_393216
+#print axioms reachesOne_le_100000
+#print axioms syracuse_no_nontrivial_cycle_le_393216
+#print axioms nontrivial_cycle_length_ge_971
+#print axioms no_nontrivial_syracuse_cycle_lt_971
+#print axioms nontrivial_cycle_length_ge_1636
+#print axioms no_nontrivial_syracuse_cycle_lt_1636
+
+/-! ## 18. Signature Confirmation & Axiom Audit (`Collatz.TwoAdic`) -/
+
+example : ∀ k n : ℕ, (compStep2^[k]) (n : ℤ_[2]) = (compIter k n : ℤ_[2]) :=
+  compStep2_iter_natCast
+
+example : Isometry Phi :=
+  isometry_Phi
+
+example : Function.Bijective Phi :=
+  Phi_bijective
+
+example : ∀ x : ℤ_[2], Phi (compStep2 x) = shift2 (Phi x) :=
+  Phi_compStep2
+
+example : 3 * Phi 1 = -1 :=
+  three_mul_Phi_one
+
+example : CollatzConjecture ↔ ∀ n : ℕ, 0 < n → ∃ k : ℕ, (shift2^[k]) (Phi (n : ℤ_[2])) = Phi 1 :=
+  collatzConjecture_iff_twoAdic
+
+example : ∀ y : ℤ_[2], ∃ x₁ x₂ : ℤ_[2], x₁ ≠ x₂ ∧ ∀ x : ℤ_[2], compStep2 x = y ↔ x = x₁ ∨ x = x₂ :=
+  compStep2_two_to_one
+
+example : ∃ x₀ : ℤ_[2], ∀ m p : ℕ, 0 < p → (compStep2^[m + p]) x₀ ≠ (compStep2^[m]) x₀ :=
+  exists_aperiodic_twoAdic_orbit
+
+#print axioms compStep2_natCast
+#print axioms compStep2_iter_natCast
+#print axioms compStep2_congr_pow
+#print axioms compStep2_iter_congr_pow
+#print axioms Phi_dvd_iff
+#print axioms norm_Phi_sub
+#print axioms isometry_Phi
+#print axioms Phi_Psi
+#print axioms Psi_Phi
+#print axioms Phi_bijective
+#print axioms Phi_compStep2
+#print axioms Phi_compStep2_iter
+#print axioms three_mul_Phi_one
+#print axioms reachesOne_iff_twoAdic
+#print axioms collatzConjecture_iff_twoAdic
+#print axioms isUnit_three_padic
+#print axioms compStep2_two_to_one
+#print axioms exists_aperiodic_twoAdic_orbit
+
+/-! ## 19. Signature Confirmation & Axiom Audit (`Collatz.Steiner`) -/
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → Nat.Coprime m ℓ :=
+  fun h => steiner_coprime h
+
+example : ∀ {n₀ m ℓ c : ℕ}, IsSteinerOneCycle n₀ m ℓ → n₀ + 1 = 3 ^ c * 2 ^ m →
+    n₀ = 1 ∧ m = 1 ∧ ℓ = 1 :=
+  fun h hm => no_nontrivial_steiner_pow_three h hm
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → Nat.Prime (2 ^ ℓ - 1) → False :=
+  fun h hp => no_steiner_mersenne_prime h hp
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → 2 ≤ m → 971 ≤ m :=
+  fun h hm => steiner_m_ge_971 h hm
+
+example : RhinLogBoundNat → ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → n₀ = 1 ∧ m = 1 ∧ ℓ = 1 :=
+  fun hR {_ _ _} h => steiner_theorem_of_rhin hR h
+
+#print axioms isSteinerOneCycle_iff_comp
+#print axioms steiner_equations
+#print axioms steiner_coprime
+#print axioms twoVal_three_pow_sub_one
+#print axioms no_nontrivial_steiner_pow_three
+#print axioms no_steiner_mersenne_prime
+#print axioms steiner_m_ge_971
+#print axioms rhinLogBoundNat_of_real
+#print axioms steiner_theorem_of_rhin
+
+/-! ## 20. Signature Confirmation & Axiom Audit (`Collatz.MCycles`) -/
+
+example : ∀ {m : ℕ} (C : MCycle m), syracuseIter C.K (C.x ⟨0, C.hm⟩) = C.x ⟨0, C.hm⟩ :=
+  fun C => C.syracuseIter_K
+
+example : ∀ {m : ℕ} (C : MCycle m), 3 ^ C.K < 2 ^ C.S :=
+  fun C => mCycle_pow_lt C
+
+example : ∀ {m : ℕ} (C : MCycle m) (i₀ : Fin m),
+    2 ^ (5 ^ (m - 1) * C.K) ≤ (C.x i₀ + 1) ^ (mCycleHeightExp m) :=
+  fun C i₀ => mCycle_height_bound C i₀
+
+example : RhinLogBoundNat → ∀ (C : MCycle 2), 1 < C.x ⟨0, C.hm⟩ → False :=
+  no_nontrivial_twoCycle_of_rhin
+
+example : RhinLogBoundNat → ∀ (C : MCycle 3), 1 < C.x ⟨0, C.hm⟩ → False :=
+  no_nontrivial_threeCycle_of_rhin
+
+example : RhinLogBoundNat → ∀ (C : MCycle 4), 1 < C.x ⟨0, C.hm⟩ → False :=
+  no_nontrivial_fourCycle_of_rhin
+
+example : RhinLogBoundNat → ∀ (C : MCycle 5), 1 < C.x ⟨0, C.hm⟩ → False :=
+  no_nontrivial_fiveCycle_of_rhin
+
+example : RhinLogBoundNat → ∀ (C : MCycle 6), 1 < C.x ⟨0, C.hm⟩ → False :=
+  no_nontrivial_sixCycle_of_rhin
+
+#print axioms MCycle.syracuseIter_block
+#print axioms MCycle.syracuseIter_K
+#print axioms mCycle_K_ge_253
+#print axioms mCycle_K_ge_1636
+#print axioms mCycle_pow_lt
+#print axioms mCycle_product_bound
+#print axioms mCycle_chain_step
+#print axioms mCycle_height_bound
+#print axioms twoCycle_height_bound
+#print axioms threeCycle_height_bound
+#print axioms fourCycle_height_bound
+#print axioms fiveCycle_height_bound
+#print axioms sixCycle_height_bound
+#print axioms mCycle_farey_step
+#print axioms twoCycle_K_ge_971
+#print axioms threeCycle_K_ge_971
+#print axioms fourCycle_K_ge_1636
+#print axioms fiveCycle_K_ge_2966
+#print axioms sixCycle_K_ge_4961
+#print axioms mCycle_xmin_le_of_rhin
+#print axioms no_nontrivial_twoCycle_of_rhin
+#print axioms no_nontrivial_threeCycle_of_rhin
+#print axioms no_nontrivial_fourCycle_of_rhin
+#print axioms no_nontrivial_fiveCycle_of_rhin
+#print axioms no_nontrivial_sixCycle_of_rhin
+
+/-! ## 21. Signature Confirmation & Axiom Audit (`Collatz.TagSystem`) -/
+
+example : tagStep [.a, .a, .a] = some [.a, .b, .c] := rfl
+example : tagStep [.a] = none := rfl
+
+example : ∀ n : ℕ, 0 < n → (ReachesOne n ↔ TagHalts (List.replicate n TagSym.a)) :=
+  reachesOne_iff_tagHalts
+
+example : CollatzConjecture ↔ ∀ n : ℕ, 0 < n → TagHalts (List.replicate n TagSym.a) :=
+  collatzConjecture_iff_tagHalts
+
+#print axioms tagStep_eq_none_iff
+#print axioms tagRun_add
+#print axioms tagRun_intermediate_length_ge_two
+#print axioms tagHalts_iff_exists_short
+#print axioms tagRun_even
+#print axioms tagRun_odd
+#print axioms tagRun_compStep
+#print axioms tagRun_compIter_exact
+#print axioms compReachesOne_iff_tagHalts
+#print axioms reachesOne_iff_tagHalts
+#print axioms collatzConjecture_iff_tagHalts
+#print axioms tagRun_reaches_singleton_a_of_reachesOne
+
+/-! ## 22. Signature Confirmation & Axiom Audit (`Collatz.DeepCycleBound`) -/
+
+example : ∀ q : ℕ, compIter 6 (64 * q + 7) = 81 * q + 10 :=
+  compIter_six_64q_add_7
+
+example : ∀ {n : ℕ}, MinimalCounterexample n → n % 81 ≠ 10 :=
+  fun h => h.mod_81_ne_ten
+
+example : ∃ S : Finset (Fin 65536), S.card = 1363 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 65536, Nat.mod_lt n (by decide)⟩ ∈ S :=
+  minimalCounterexample_mod_65536
+
+example : ∃ T : Finset (Fin 5308416), T.card = 59972 ∧
+    ∀ n, MinimalCounterexample n → ⟨n % 5308416, Nat.mod_lt n (by decide)⟩ ∈ T :=
+  minimalCounterexample_mod_5308416
+
+example : ∀ n, 0 < n → n ≤ 917504 → ReachesOne n :=
+  reachesOne_le_917504
+
+example : ∀ {n : ℕ}, Odd n → n ≤ 917504 → SyracusePeriodic n → n = 1 :=
+  fun hodd hle hper => syracuse_no_nontrivial_cycle_le_917504 hodd hle hper
+
+example : ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 1636 + b * 665 ∧ syracuseExpSum k n = a * 2593 + b * 1054) ∧
+      2301 ≤ k ∧ 3647 ≤ syracuseExpSum k n ∧ 5948 ≤ syracuseCollatzSteps k n :=
+  fun hn hodd hk hcyc => nontrivial_cycle_length_ge_2301 hn hodd hk hcyc
+
+example : ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → syracuseIter k n = n →
+    (∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧
+        k = a * 2301 + b * 665 ∧ syracuseExpSum k n = a * 3647 + b * 1054) ∧
+      2966 ≤ k ∧ 4701 ≤ syracuseExpSum k n ∧ 7667 ≤ syracuseCollatzSteps k n :=
+  fun hn hodd hk hcyc => nontrivial_cycle_length_ge_2966 hn hodd hk hcyc
+
+example : ∀ {n k : ℕ}, 0 < n → Odd n → 0 < k → k < 2966 → syracuseIter k n = n → n = 1 :=
+  fun hn hodd hk hlt hcyc => no_nontrivial_syracuse_cycle_lt_2966 hn hodd hk hlt hcyc
+
+#print axioms compIter_six_64q_add_7
+#print axioms MinimalCounterexample.mod_81_ne_ten
+#print axioms minimalCounterexample_crt_mod81_card
+#print axioms survivingResidues_length_eq_countSurvive
+#print axioms sieveTreeK16_check
+#print axioms sieveTreeK16_uniform
+#print axioms sieveTreeK16_maxThreshold
+#print axioms sieveTreeK16_countSurvive
+#print axioms sieveTreeK16_surviving_length
+#print axioms minimalCounterexample_mod_65536
+#print axioms minimalCounterexample_mod_5308416
+#print axioms not_minimalCounterexample_of_checkPow2BlocksMod81
+#print axioms reachesOne_lt_917504
+#print axioms reachesOne_le_917504
+#print axioms syracuse_no_nontrivial_cycle_le_917504
+#print axioms nontrivial_cycle_length_ge_2301
+#print axioms no_nontrivial_syracuse_cycle_lt_2301
+#print axioms nontrivial_cycle_length_ge_2966
+#print axioms no_nontrivial_syracuse_cycle_lt_2966
+
+/-! ## 23. Signature Confirmation & Axiom Audit (`Collatz.CounterexampleMaps`) -/
+
+example : ∀ n : ℕ, compStepZ (n : ℤ) = (compStep n : ℤ) :=
+  compStepZ_natCast
+
+example : ∀ n : ℕ, compStepZ (-(n : ℤ)) = -(compStepMinus n : ℤ) :=
+  compStepZ_neg_natCast
+
+example : ¬ (∀ n : ℕ, 0 < n → ∃ k : ℕ, (compStepMinus^[k]) n = 1) :=
+  collatzMinus_disproved
+
+example : ¬ (∀ n : ℕ, 0 < n → ∃ k : ℕ, (collatzMinusStep^[k]) n = 1) :=
+  collatzMinusStep_disproved
+
+example : ∀ k n : ℕ,
+    2 ^ k * compIterMinus k n + compMinusConst k n = 3 ^ compMinusOddCount k n * n :=
+  compMinus_affine
+
+example : ∀ k : ℕ, Function.Bijective (fun r : Fin (2 ^ k) => compMinusParityVec k r.1) :=
+  compMinusParityVec_bijective
+
+example : ∀ k : ℕ, 0 < k →
+    k * ((Finset.univ : Finset (Fin (2 ^ k))).filter
+      (fun r => 2 ^ k ≤ 3 ^ compMinusOddCount k r.1)).card ≤ 16 * 2 ^ k :=
+  card_non_coeff_stopping_minus
+
+#print axioms compStepZ_natCast
+#print axioms compIterZ_natCast
+#print axioms iterate_mod_period
+#print axioms compIterZ_mod_period
+#print axioms compIterZ_zero_period
+#print axioms compIterZ_one_period
+#print axioms compIterZ_neg_one_period
+#print axioms compIterZ_neg_five_period
+#print axioms compIterZ_neg_seventeen_period
+#print axioms integer_five_cycles_pairwise_disjoint
+#print axioms compIterZ_zero_ne_one
+#print axioms compIterZ_neg_one_ne_one
+#print axioms compIterZ_neg_five_ne_one
+#print axioms compIterZ_neg_seventeen_ne_one
+#print axioms neg_seventeen_cycle_denom
+#print axioms compStepZ_neg_natCast
+#print axioms compIterZ_neg_natCast
+#print axioms compIterMinus_five_ne_one
+#print axioms compIterMinus_seventeen_ne_one
+#print axioms collatzMinus_five_ne_one
+#print axioms collatzMinus_seventeen_ne_one
+#print axioms collatzMinus_disproved
+#print axioms collatzMinusStep_disproved
+#print axioms compMinus_affine
+#print axioms compIterMinus_mod_law
+#print axioms compIterMinus_add_pow_two
+#print axioms compMinusParityVec_bijective
+#print axioms card_filter_compMinusOddCount_eq
+#print axioms card_compMinusOddCount_eq
+#print axioms card_non_coeff_stopping_minus
+#print axioms compIterMinus_lt_of_coeff_stopping
+#print axioms threeNMinusOne_meta_barrier
+
+/-! ## 24. Signature Confirmation & Axiom Audit (`Collatz.LogDensity`) -/
+
+example : HasLogDensityOne HasFiniteDrop :=
+  terras_stopping_time_logDensity_one
+
+example : ∀ p q : ℕ, 0 < p → 0 < q → 3 ^ q < 4 ^ p →
+    HasLogDensityOne (fun n => ∃ k, (compIter k n) ^ q < n ^ p) :=
+  korec_logDensity_one
+
+example : ∀ (A : ℕ → Prop) {c : ℕ}, 0 < c →
+    (HasLogDensityZero A ↔ HasLogDensityZero (fun m => ∃ n, A n ∧ m = c * n)) :=
+  fun A {_} hc => hasLogDensityZero_image_mul_iff A hc
+
+example : ∀ (A : ℕ → Prop) {c : ℕ}, 0 < c →
+    (HasLogDensityZero (fun n => A (c * n)) ↔ HasLogDensityZero (fun m => c ∣ m ∧ A m)) :=
+  fun A {_} hc => hasLogDensityZero_preimage_mul_iff A hc
+
+example : ∀ {A : ℕ → Prop}, HasLogDensityZero A → ∀ k : ℕ,
+    HasLogDensityZero (fun n => A (syracuseIter k n)) :=
+  fun hA k => hasLogDensityZero_syracuseIter_preimage hA k
+
+example : rhoHalf < 1 :=
+  rhoHalf_lt_one
+
+example : ∀ k : ℕ,
+    (∑ r : Fin (2 ^ k), Real.sqrt ((3 : ℝ) ^ compOddCount k r.1 / (2 : ℝ) ^ k)) / (2 : ℝ) ^ k =
+      rhoHalf ^ k :=
+  compOddCount_Lhalf_moment
+
+example : ∀ k : ℕ,
+    (((Finset.univ : Finset (Fin (2 ^ k))).filter
+      (fun r => 2 ^ k ≤ 3 ^ compOddCount k r.1)).card : ℝ) / (2 : ℝ) ^ k ≤
+      rhoHalf ^ k :=
+  card_non_coeff_stopping_exp_bound
+
+example : ∀ m k : ℕ, m ≤ k → ∀ p : ZMod (3 ^ m) → ℝ,
+    (∑ x : ZMod (3 ^ m), p x = 1) →
+    ((syrMarkov m)^[k]) p = syrMeasure m :=
+  syrMarkov_iter_eq_syrMeasure
+
+example : syrMeasure 1 0 = 0 ∧ syrMeasure 1 1 = 1 / 3 ∧ syrMeasure 1 2 = 2 / 3 :=
+  syrMeasure_one_eval
+
+#print axioms harmonicSum_zero
+#print axioms harmonicSum_one
+#print axioms harmonicSum_succ
+#print axioms harmonicSum_mono
+#print axioms harmonicSum_pos
+#print axioms harmonicSum_pow_two_ge
+#print axioms harmonicSum_tendsto_atTop
+#print axioms harmonicSum_mul_sub_le
+#print axioms harmonicSum_mul_ratio_tendsto_one
+#print axioms logWeight_nonneg
+#print axioms logWeight_le_harmonicSum
+#print axioms logWeight_add_compl
+#print axioms logWeight_mono
+#print axioms hasLogDensityZero_mono
+#print axioms hasLogDensityOne_iff_compl_zero
+#print axioms hasLogDensityZero_of_eventually_le
+#print axioms logWeight_eq_abel_sum
+#print axioms hasLogDensityZero_of_hasNatDensityZero
+#print axioms hasLogDensityOne_of_hasNatDensityOne
+#print axioms terras_stopping_time_logDensity_one
+#print axioms korec_logDensity_one
+#print axioms korec_four_fifths_logDensity_one
+#print axioms terras_arbitrary_contraction_logDensity_one
+#print axioms hasLogDensityZero_image_mul_iff
+#print axioms hasLogDensityZero_preimage_mul_iff
+#print axioms hasLogDensityZero_preimage_mul
+#print axioms hasLogDensityZero_affine_preimage
+#print axioms hasLogDensityZero_compIter_preimage
+#print axioms hasLogDensityOne_compIter_preimage
+#print axioms hasLogDensityZero_collatzStep_preimage
+#print axioms hasLogDensityZero_collatzIter_preimage
+#print axioms hasLogDensityZero_syracuseStep_preimage
+#print axioms hasLogDensityZero_syracuseIter_preimage
+#print axioms hasLogDensityOne_syracuseIter_preimage
+#print axioms rhoHalf_pos
+#print axioms rhoHalf_lt_one
+#print axioms compOddCount_Lhalf_moment
+#print axioms card_non_coeff_stopping_exp_bound
+#print axioms two_mul_inv2ModThreePow
+#print axioms syrMod_realizes_syracuseStep
+#print axioms syrWalkMod_realizes_syracuseIter
+#print axioms syrWalkMod_sub
+#print axioms syrWalkMod_indep_of_le_length
+#print axioms geomWeight_nonneg
+#print axioms sum_geomWeight
+#print axioms syrKernel_nonneg
+#print axioms sum_syrKernel
+#print axioms syrKernel_add
+#print axioms syrMarkov_iter_eq_sum_kernel
+#print axioms syrKernel_eq_of_three_pow_mul_sub_eq_zero
+#print axioms syrKernel_indep_of_le
+#print axioms syrMarkov_sum_eq
+#print axioms syrMarkov_iter_sum_eq
+#print axioms syrMarkov_iter_eq_syrMeasure
+#print axioms syrMeasure_nonneg
+#print axioms syrMeasure_sum_eq_one
+#print axioms syrMeasure_stationary
+#print axioms syrMeasure_unique
+#print axioms syrMeasure_zero_of_three_dvd
+#print axioms syrMeasure_one_eval
+
+/-! ## 25. Signature Confirmation & Axiom Audit (`Collatz.NearSturmianCycles`) -/
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → 2 ≤ m →
+    IsMSpacedSturmianCycle n₀ m 1 ℓ 1 0 :=
+  fun h hm => isMSpacedSturmianCycle_of_isSteinerOneCycle h hm
+
+example : ∀ {k b m t d : ℕ}, 0 < k → 3 ^ k < 2 ^ (b * k + m * t) → Nat.Coprime t k →
+    Nat.gcd (cycleSum k (mSpacedExp b m t d k)) (2 ^ (b * k + m * t) - 3 ^ k) ∣ (2 ^ m - 1) :=
+  fun hk hpow hcop => mSpaced_gcd_dvd_mersenne hk hpow hcop
+
+example : ∀ {n₀ k b m t d : ℕ}, IsMSpacedSturmianCycle n₀ k b m t d → m ≤ 8 → False :=
+  fun hcyc hm8 => no_mSpaced_cycle_le_eight hcyc hm8
+
+example : ∀ {n₀ k b m t d : ℕ}, IsMSpacedSturmianCycle n₀ k b m t d → 971 ≤ k :=
+  fun hcyc => mSpaced_k_ge_971 hcyc
+
+example : RhinLogBoundNat → ∀ {n₀ k b m t d : ℕ}, IsMSpacedSturmianCycle n₀ k b m t d → False :=
+  fun hR {_ _ _ _ _ _} hcyc => no_mSpaced_cycle_of_rhin hR hcyc
+
+example : ∀ {k₀ : ℕ}, SubexpLogBoundNat k₀ →
+    ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → 2 ≤ m → k₀ ≤ m → False :=
+  fun {_} hSub {_ _ _} hcyc hm2 hmk₀ => no_large_steiner_of_subexp hSub hcyc hm2 hmk₀
+
+example : ∀ {k b m t d r : ℕ}, 0 < k →
+    ∀ (x : ℕ → ZMod (3 ^ r)), (∀ j, x (j + k) = x j) →
+    (∀ i, (2 : ZMod (3 ^ r)) ^ (mSpacedExp b m t d k (i + 1) - mSpacedExp b m t d k i) * x (i + 1) =
+      3 * x i + 1) →
+    ((Finset.range k).image x).card ≤ r + 1 :=
+  fun hk x hper hstep => mSpaced_sturmian_three_pow_card_le hk x hper hstep
+
+#print axioms isMSpacedSturmianCycle_of_isSteinerOneCycle
+#print axioms mSpaced_zmod_identity
+#print axioms mSpaced_dvd_mersenne
+#print axioms mSpaced_gcd_dvd_mersenne
+#print axioms mSpaced_primitive_reduction
+#print axioms two_pow_sub_three_pow_eq_seven
+#print axioms two_pow_sub_three_pow_eq_five
+#print axioms two_pow_sub_three_pow_ne_seventeen
+#print axioms two_pow_sub_three_pow_ne_thirty_one
+#print axioms two_pow_sub_three_pow_ne_eighty_five
+#print axioms two_pow_sub_three_pow_ne_one_twenty_seven
+#print axioms no_mSpaced_cycle_le_eight
+#print axioms mSpaced_steiner_ineq
+#print axioms exp_approx_ge_971
+#print axioms mSpaced_k_ge_971
+#print axioms no_mSpaced_cycle_of_rhin
+#print axioms no_large_steiner_of_subexp
+#print axioms no_large_mSpaced_cycle_of_subexp
+#print axioms defect_telescoping_zmod
+#print axioms interval_defect_zmod
+#print axioms w1_coprimality_counterexample_8_13
+#print axioms syracuse_ring_iter_eq
+#print axioms syracuse_mod_three_pow_eq
+#print axioms syracuse_nat_step_zmod
+#print axioms bounded_halving_three_pow_card_le
+#print axioms no_consec_ones_mod_nine
+#print axioms sturmian_slope_mod_nine_avoid_neg_one
+#print axioms sturmian_prefix_card_le
+#print axioms mSpaced_sturmian_three_pow_card_le
+
+/-! ## 26. Signature Confirmation & Axiom Audit (`Collatz.ZeroEstimate`) -/
+
+example : ∀ (F G : Polynomial (Polynomial ℚ)),
+    (bivarResultant F G).natDegree ≤ degX F * degY G + degY F * degX G :=
+  natDegree_bivarResultant_le
+
+example : ∀ {k S K L R S₀ R₁ R₂ S₁ S₂ : ℕ},
+    2 ≤ k → 1 ≤ S → Nat.Coprime S k → 1 ≤ K → 1 ≤ L →
+    R₁ + R₂ - 1 ≤ R → S₁ + S₂ - 1 ≤ S₀ →
+    2 * K * L ≤ R₁ * S₁ → max L K ≤ R₂ * S₂ → S₁ ≤ k → S₂ ≤ k →
+    ∃ sel : Fin (K * L) → Fin R × Fin S₀,
+      Function.Injective sel ∧
+      Matrix.det (fun i j : Fin (K * L) => schneiderMatrix k S K L R S₀ (sel i) j) ≠ 0 :=
+  fun hk hS hcop hK hL hR hS₀ hg₁ hg₂ hS₁ hS₂ =>
+    schneider_exists_nonzero_int_det hk hS hcop hK hL hR hS₀ hg₁ hg₂ hS₁ hS₂
+
+example : ∀ {k S K L R S₀ R₁ R₂ S₁ S₂ : ℕ},
+    2 ≤ k → 1 ≤ S → Nat.Coprime S k → 1 ≤ K → 1 ≤ L →
+    R₁ + R₂ - 1 ≤ R → S₁ + S₂ - 1 ≤ S₀ →
+    2 * K * L ≤ R₁ * S₁ → max L K ≤ R₂ * S₂ → S₁ ≤ k → S₂ ≤ k →
+    ∃ sel : Fin (K * L) → Fin R × Fin S₀,
+      Function.Injective sel ∧
+      (1 : ℝ) ≤ |((Matrix.det (fun i j : Fin (K * L) =>
+        schneiderMatrix k S K L R S₀ (sel i) j) : ℤ) : ℝ)| :=
+  fun hk hS hcop hK hL hR hS₀ hg₁ hg₂ hS₁ hS₂ =>
+    schneider_exists_real_det_ge_one hk hS hcop hK hL hR hS₀ hg₁ hg₂ hS₁ hS₂
+
+#print axioms bivarEval_eq_eval₂
+#print axioms bivarEval_zero
+#print axioms bivarEval_one
+#print axioms bivarEval_add
+#print axioms bivarEval_mul
+#print axioms bivarEval_C
+#print axioms bivarEval_X
+#print axioms bivarEval_pow
+#print axioms coeff_natDegree_le_degX
+#print axioms degX_le_iff
+#print axioms degX_zero
+#print axioms degX_one
+#print axioms degX_C
+#print axioms degX_X
+#print axioms degX_add_le
+#print axioms degX_sum_le
+#print axioms degX_mul_le
+#print axioms degX_mul
+#print axioms degX_dvd_le
+#print axioms degY_dvd_le
+#print axioms degX_prod
+#print axioms degY_prod
+#print axioms isUnit_bivar_iff
+#print axioms degX_or_degY_pos_of_not_isUnit
+#print axioms bivarResultant_eval_eq_zero
+#print axioms bivarResultant_ne_zero_of_isCoprime_fractionRing
+#print axioms isPrimitive_of_irreducible_of_natDegree_pos
+#print axioms bivarResultant_ne_zero_of_irreducible_not_dvd
+#print axioms natDegree_bivarResultant_le
+#print axioms shiftX_eq_comp
+#print axioms shiftX_eval
+#print axioms shiftX_comp
+#print axioms shiftX_zero
+#print axioms shiftX_natDegree
+#print axioms shiftX_leadingCoeff
+#print axioms shiftX_injective
+#print axioms natDegree_eq_zero_of_shiftX_eq
+#print axioms bivarShift_coeff
+#print axioms bivarEval_bivarShift
+#print axioms bivarShift_comp
+#print axioms bivarShift_zero_one
+#print axioms bivarShift_injective
+#print axioms degY_bivarShift
+#print axioms degX_bivarShift
+#print axioms not_associated_bivarShift
+#print axioms not_associated_bivarShift_inv
+#print axioms gridX_nat
+#print axioms gridY_pos
+#print axioms gridX_injective
+#print axioms gridY_injective
+#print axioms schneider_zero_estimate
+#print axioms exists_submatrix_det_ne_zero_of_mulVec_injective
+#print axioms schneiderMatrixPair_mulVec_injective
+#print axioms schneider_exists_nonzero_int_det_pair
+#print axioms schneider_exists_nonzero_int_det
+#print axioms schneider_exists_real_det_ge_one
+
+/-! ## 27. Signature Confirmation & Axiom Audit (`Collatz.Log23CF`) -/
+
+example : (log2NumLo : ℝ) / ((10 : ℝ) ^ 50) < Real.log 2 ∧
+    Real.log 2 < (log2NumHi : ℝ) / ((10 : ℝ) ^ 50) :=
+  ⟨log2_gt_lo, log2_lt_hi⟩
+
+example : (log3NumLo : ℝ) / ((10 : ℝ) ^ 50) < Real.log 3 ∧
+    Real.log 3 < (log3NumHi : ℝ) / ((10 : ℝ) ^ 50) :=
+  ⟨log3_gt_lo, log3_lt_hi⟩
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → 2 ≤ m →
+    3473229337418774934657366 ≤ m :=
+  fun hcyc hm2 => steiner_m_ge_3e24 hcyc hm2
+
+example : ∀ {n₀ k b m t d : ℕ}, IsMSpacedSturmianCycle n₀ k b m t d →
+    3473229337418774934657366 ≤ k :=
+  fun hcyc => mSpaced_k_ge_3e24 hcyc
+
+example : ∀ (C : MCycle 2), 1 < C.x ⟨0, C.hm⟩ → 3473229337418774934657366 ≤ C.K :=
+  twoCycle_K_ge_3e24
+
+example : ∀ (C : MCycle 6), 1 < C.x ⟨0, C.hm⟩ → 3473229337418774934657366 ≤ C.K :=
+  sixCycle_K_ge_3e24
+
+#print axioms atanhPoly_lt_log_div
+#print axioms log_div_lt_atanhPoly_add_tail
+#print axioms log2_gt_lo
+#print axioms log2_lt_hi
+#print axioms log3_gt_lo
+#print axioms log3_lt_hi
+#print axioms mul_log2_lt_mul_log3_of_nat
+#print axioms mul_log2_sub_mul_log3_gt_of_nat
+#print axioms real_log_sub_pos_of_pow_lt
+#print axioms real_log_sub_le_div_of_pow_lt
+#print axioms real_farey_sandwich_of_ratio
+#print axioms real_farey_sandwich_step
+#print axioms real_farey_sandwich_step_unit
+#print axioms rpow_neg_div_le_inv_two_pow
+#print axioms real_farey_push_of_nat_certs
+#print axioms cf_step_to_16266
+#print axioms cf_step_to_3e24
+#print axioms cf_push_to_3e24_of_pow_div30
+#print axioms cf_push_to_10_pow_13
+#print axioms cf_push_to_10_pow_14
+#print axioms cf_push_to_10_pow_15
+#print axioms cf_push_to_10_pow_20
+#print axioms cf_push_to_10_pow_24
+#print axioms cf_push_to_3e24_of_nat_div30
+#print axioms cf_push_to_3e24_of_pow_div100
+#print axioms cf_push_to_3e24_of_nat_div100
+#print axioms subexp_nat_of_lt_3e24
+#print axioms nat_subexp_of_real_rpow_le
+#print axioms cf_gap_gt_inv_two_pow_30_of_lt_16266
+#print axioms real_rpow_div30_of_coprime_tail
+#print axioms real_rpow_div30_of_tail
+#print axioms real_rpow_div100_of_tail
+#print axioms subexp_nat_div29_of_tail
+#print axioms subexp_nat_div2_of_tail
+#print axioms steiner_m_ge_3e24
+#print axioms mSpaced_k_ge_3e24
+#print axioms steiner_theorem_of_real_tail
+#print axioms no_mSpaced_cycle_of_real_tail
+#print axioms mCycle_nat_div29_lt
+#print axioms twoCycle_K_ge_3e24
+#print axioms threeCycle_K_ge_3e24
+#print axioms fourCycle_K_ge_3e24
+#print axioms fiveCycle_K_ge_3e24
+#print axioms sixCycle_K_ge_3e24
+#print axioms no_nontrivial_twoCycle_of_real_tail
+#print axioms no_nontrivial_threeCycle_of_real_tail
+#print axioms no_nontrivial_fourCycle_of_real_tail
+#print axioms no_nontrivial_fiveCycle_of_real_tail
+#print axioms no_nontrivial_sixCycle_of_real_tail
+
+/-! ## 28. Signature Confirmation & Axiom Audit (`Collatz.RealInterpDet`) -/
+
+example : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ),
+    |A.det| ≤ ∏ j : Fin n, Real.sqrt (∑ i : Fin n, (A i j) ^ 2) :=
+  fun A => abs_det_le_prod_col_norm A
+
+example : ∀ {M : ℕ}, 1 ≤ M → ∀ {X : ℝ}, 0 < X →
+    ∀ (t : Fin M → ℝ), (∀ i, |t i| ≤ X / 2) →
+    |(Matrix.vandermonde t).det| ≤
+      (X / 4) ^ (M * (M - 1) / 2) * (2 : ℝ) ^ (M - 1) * Real.sqrt (M : ℝ) ^ M :=
+  fun {_} hM {_} hX t ht => abs_det_vandermonde_chebyshev_bound hM hX t ht
+
+example : ∀ {M : ℕ} (t : Fin M → ℝ), Function.Injective t → ∀ (f : Fin M → ℝ → ℝ),
+    (Matrix.of fun i j : Fin M => f j (t i)).det =
+      (Matrix.vandermonde t).det *
+        (Matrix.of fun i j : Fin M =>
+          divDiff (fun k => if hk : k < M then t ⟨k, hk⟩ else 0) (f j) i.1).det :=
+  fun t ht f => det_eval_eq_vandermonde_mul_divDiff t ht f
+
+#print axioms abs_det_le_prod_col_norm
+#print axioms abs_det_le_prod_row_norm
+#print axioms abs_det_le_of_entry_bound
+#print axioms abs_det_le_of_col_entry_bound
+#print axioms abs_det_vandermonde_chebyshev_bound
+#print axioms newton_interp_eq
+#print axioms newton_eval_at_node
+#print axioms det_eval_eq_vandermonde_mul_divDiff
+#print axioms exists_iteratedDeriv_eq_zero_of_strictMono_zeros
+#print axioms exists_divDiff_eq_iteratedDeriv_div_factorial
+#print axioms rowMax_nonneg
+#print axioms abs_iteratedDeriv_pow_mul_exp_div_factorial
+#print axioms schneiderRealMatrix_det_eq
+#print axioms schneider_centered_det_bound
+#print axioms abs_det_sub_le_of_col_perturbation
+#print axioms schneider_det_abs_le
+#print axioms abs_det_schneiderRealMatrix_reindex
+
+/-! ## 29. Signature Confirmation & Axiom Audit (`Collatz.LinearFormLog` — 100% Unconditional!) -/
+
+example : ∀ {k S : ℕ}, 1 ≤ k → 3 ^ k < 2 ^ S →
+    Real.exp (-(60000 : ℝ) * ((Nat.log2 k + 1 : ℕ) : ℝ) ^ 4) ≤
+      (S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3 :=
+  fun hk hpow => linear_form_log2_log3_baker_unconditional hk hpow
+
+example : ∀ {k S : ℕ}, 971 ≤ k → 3 ^ k < 2 ^ S →
+    (2 : ℝ) ^ (-(k : ℝ) / 30) ≤ (S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3 :=
+  fun hk hpow => linear_form_log2_log3_unconditional hk hpow
+
+example : SubexpLogBoundNat 971 :=
+  subexpLogBoundNat_proved
+
+example : ∀ {n₀ m ℓ : ℕ}, IsSteinerOneCycle n₀ m ℓ → n₀ = 1 ∧ m = 1 ∧ ℓ = 1 :=
+  fun hcyc => steiner_theorem_unconditional hcyc
+
+example : ∀ {n₀ k b m t d : ℕ}, IsMSpacedSturmianCycle n₀ k b m t d → False :=
+  fun hcyc => no_mSpaced_sturmian_cycle_unconditional hcyc
+
+example : ∀ {m : ℕ}, 2 ≤ m → m ≤ 6 → ∀ (C : MCycle m), 1 < C.x ⟨0, C.hm⟩ → False :=
+  fun hm2 hm6 C hnt => no_nontrivial_mCycle_le_six_unconditional hm2 hm6 C hnt
+
+#print axioms linear_form_log2_log3_effective
+#print axioms linear_form_log2_log3_coprime_tail
+#print axioms linear_form_log2_log3_unconditional
+#print axioms linear_form_log2_log3_baker_unconditional
+#print axioms subexpLogBoundNat_proved
+#print axioms subexp_nat_div29_unconditional
+#print axioms steiner_theorem_unconditional
+#print axioms no_mSpaced_sturmian_cycle_unconditional
+#print axioms no_nontrivial_twoCycle_unconditional
+#print axioms no_nontrivial_threeCycle_unconditional
+#print axioms no_nontrivial_fourCycle_unconditional
+#print axioms no_nontrivial_fiveCycle_unconditional
+#print axioms no_nontrivial_sixCycle_unconditional
+#print axioms no_nontrivial_mCycle_le_six_unconditional
+
+/-! ## 30. Signature Confirmation & Axiom Audit (`Collatz.MCycleFiniteness` — Brox / Simons–de Weger ∀ m ≥ 1) -/
+
+example : ∀ {m : ℕ} (C : MCycle m), 1 < C.x ⟨0, C.hm⟩ →
+    C.K ≤ mCycleMaxK m ∧ C.S ≤ 2 * mCycleMaxK m ∧ ∀ i : Fin m, C.x i ≤ mCycleMaxX m :=
+  fun C hnt => mCycle_K_effective_bound C hnt
+
+example : ∀ m : ℕ, Set.Finite {n : ℕ | ∃ C : MCycle m, 1 < C.x ⟨0, C.hm⟩ ∧ C.x ⟨0, C.hm⟩ = n} :=
+  nontrivial_mCycle_set_finite
+
+example : ∀ m : ℕ, Set.Finite {t : (Fin m → ℕ) × (Fin m → ℕ) × (Fin m → ℕ) × (Fin m → ℕ) |
+    ∃ C : MCycle m, 1 < C.x ⟨0, C.hm⟩ ∧ t = (C.k, C.ℓ, C.h, C.x)} :=
+  nontrivial_mCycle_tuples_finite
+
+#print axioms mCycleMaxK
+#print axioms mCycleMaxX
+#print axioms mCycle_K_le_maxK
+#print axioms mCycle_S_lt_two_mul_K
+#print axioms mCycle_x_le_maxX
+#print axioms mCycle_K_effective_bound
+#print axioms nontrivial_mCycle_set_finite
+#print axioms mCycle_set_finite
+#print axioms nontrivial_mCycle_tuples_finite
+
+end CollatzAudit
