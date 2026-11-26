@@ -54,10 +54,10 @@ Totals across the 25 library modules imported by [Collatz.lean](Collatz.lean): *
 | :--- | ---: | ---: | :--- |
 | [Collatz/Terras.lean](Collatz/Terras.lean) | 655 | 4 / 15 | Full unconditional **Terras (1976)** theorem: parity-vector bijection on `ZMod (2^k)`, binomial counting, variance bound `16 / k`, natural density `1` of finite stopping times. |
 | [Collatz/Density.lean](Collatz/Density.lean) | 885 | 1 / 16 | Pure-`ℕ` telescoping bound, `HasNatDensityOne ↔ Filter.Tendsto`, full unconditional **Korec (1994)** (`korec_density_tendsto_one`, `korec_four_fifths_tendsto_one`), arbitrary-contraction density `1`. |
-| [Collatz/MinimalCounterexample.lean](Collatz/MinimalCounterexample.lean) | 507 | 3 / 28 | Minimal counterexample residue exclusions (including mod-`81` ancestor rule `mod_81_ne_ten`), infinite-family coalescence, and mod-`2^k` barriers. |
+| [Collatz/MinimalCounterexample.lean](Collatz/MinimalCounterexample.lean) | 507 | 3 / 28 | Minimal counterexample residue exclusions (mod `2, 4, 8, 9, 16, 27, 32, 128`), infinite-family coalescence, and mod-`2^k` barriers. |
 | [Collatz/SieveCert.lean](Collatz/SieveCert.lean) | 1,418 | 10 / 32 | Kernel-verified binary-trie stopping-time sieve certificates (`SieveTree`) and soundness proofs reducing range checks to surviving residue classes. |
 | [Collatz/FastBoundedCheck.lean](Collatz/FastBoundedCheck.lean) | 334 | 3 / 11 | Sieve-accelerated pure-kernel verification up to `N = 393,216` (`reachesOne_le_393216`) and `nontrivial_cycle_length_ge_1636`. |
-| [Collatz/DeepCycleBound.lean](Collatz/DeepCycleBound.lean) | 2,377 | 4 / 19 | Mod-`81` × depth-`16` trie (`59,972 / 5,308,416 = 1.130%` survival) pure-kernel `rfl` verification of `reachesOne_le_917504`, yielding unconditional **`nontrivial_cycle_length_ge_2966`** (`k ≥ 2,966`, `S ≥ 4,701`, `L ≥ 7,667`). |
+| [Collatz/DeepCycleBound.lean](Collatz/DeepCycleBound.lean) | 2,377 | 4 / 19 | Mod-`81` ancestor rule (`MinimalCounterexample.mod_81_ne_ten`) × depth-`16` trie (`59,972 / 5,308,416 = 1.130%` survival) pure-kernel `rfl` verification of `reachesOne_le_917504`, yielding unconditional **`nontrivial_cycle_length_ge_2966`** (`k ≥ 2,966`, `S ≥ 4,701`, `L ≥ 7,667`). |
 
 ### 3. 2-Adic Dynamics & Logarithmic Density / Tao's 3-Adic Walk
 
