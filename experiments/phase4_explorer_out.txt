@@ -1,0 +1,93 @@
+============================================================================================================
+PART 1: TAO (2019) PROP 1.17 DISCRETE FOURIER DECAY OF syrMeasure ON ZMod(3^m) (m = 1..13)
+============================================================================================================
+Exact 2-term Fourier functional equation verified across ALL 3^m frequencies for m = 1..13 (max err < 1e-12):
+  2 * hat{mu}_m(2 * xi) - hat{mu}_m(xi) = e(xi / 3^m) * hat{mu}_{m-1}(xi)
+  Equivalently: hat{mu}_m(xi) = sum_{a >= 1} 2^{-a} e(xi * 2^{-a} / 3^m) * hat{mu}_{m-1}(2^{-a} * xi)
+
+ m |        3^m |  M_Four(m) |   Ratio |   -logM | -logM/logm | -logM/sqrt(m) |   xi_sym* | xi* = ±2^v * odd
+------------------------------------------------------------------------------------------------------------
+ 1 |          3 |   0.577350 |     nan |  0.5493 |        nan |        0.5493 |        +1 | +2^0 * 1
+ 2 |          9 |   0.377924 |  0.6546 |  0.9731 |     1.4038 |        0.6881 |        +4 | +2^2 * 1
+ 3 |         27 |   0.252237 |  0.6674 |  1.3774 |     1.2538 |        0.7952 |        +8 | +2^3 * 1
+ 4 |         81 |   0.176999 |  0.7017 |  1.7316 |     1.2491 |        0.8658 |       +16 | +2^4 * 1
+ 5 |        243 |   0.129274 |  0.7304 |  2.0458 |     1.2711 |        0.9149 |       +32 | +2^5 * 1
+ 6 |        729 |   0.096106 |  0.7434 |  2.3423 |     1.3073 |        0.9562 |       +64 | +2^6 * 1
+ 7 |      2,187 |   0.075870 |  0.7894 |  2.5787 |     1.3252 |        0.9747 |      +256 | +2^8 * 1
+ 8 |      6,561 |   0.060891 |  0.8026 |  2.7987 |     1.3459 |        0.9895 |      +512 | +2^9 * 1
+ 9 |     19,683 |   0.048026 |  0.7887 |  3.0360 |     1.3817 |        1.0120 |     -1024 | -2^10 * 1
+10 |     59,049 |   0.038278 |  0.7970 |  3.2629 |     1.4170 |        1.0318 |     -4096 | -2^12 * 1
+11 |    177,147 |   0.031944 |  0.8345 |  3.4438 |     1.4362 |        1.0383 |     +8192 | +2^13 * 1
+12 |    531,441 |   0.026458 |  0.8283 |  3.6322 |     1.4617 |        1.0485 |    +16384 | +2^14 * 1
+13 |  1,594,323 |   0.022052 |  0.8335 |  3.8143 |     1.4871 |        1.0579 |    +65536 | +2^16 * 1
+
+--- Exact 2-Step Pair-Conditioning Bound U_2(m) = max_{3 ∤ xi} E[prod_{t=1}^{floor(m/2)} |Psi_t|] (m = 1..8) ---
+  m=1: max U_2 = 0.577350 | exact M_Four = 0.577350
+  m=2: max U_2 = 0.649110 (worst xi=    -1) | exact M_Four = 0.377924
+  m=3: max U_2 = 0.472386 (worst xi=   +11) | exact M_Four = 0.252237
+  m=4: max U_2 = 0.521598 (worst xi=   +32) | exact M_Four = 0.176999
+  m=5: max U_2 = 0.382386 (worst xi=   +64) | exact M_Four = 0.129274
+  m=6: max U_2 = 0.438910 (worst xi=  +128) | exact M_Four = 0.096106
+  m=7: max U_2 = 0.321738 (worst xi=  +512) | exact M_Four = 0.075870
+  m=8: max U_2 = 0.384005 (worst xi= +1024) | exact M_Four = 0.060891
+
+--- Large-m Behavior of U_2(m, xi) & White-Point Count N_white (delta = 0.10, xi = 2^{1.50 m}) ---
+Exact 10-line martingale reduction (valid for ALL m, ALL 3 ∤ xi, ALL delta, gamma > 0):
+  |hat{mu}_m(xi)| <= ((3 + cos(pi*delta))/4)^(gamma*r) + P(N_white(r) < gamma*r),  r = floor(m/2)
+  m= 20 (r=10): U_2(m, 2^1.5m) ≈ 0.176098 (-log/m = 0.0868) | mean N_white =  3.55 (0.177*m) | E[cos(pi/10)^N_hit] ≈ 0.95835
+  m= 40 (r=20): U_2(m, 2^1.5m) ≈ 0.080061 (-log/m = 0.0631) | mean N_white =  4.89 (0.122*m) | E[cos(pi/10)^N_hit] ≈ 0.94183
+  m= 80 (r=40): U_2(m, 2^1.5m) ≈ 0.013400 (-log/m = 0.0539) | mean N_white =  8.18 (0.102*m) | E[cos(pi/10)^N_hit] ≈ 0.90439
+  m=120 (r=60): U_2(m, 2^1.5m) ≈ 0.003067 (-log/m = 0.0482) | mean N_white = 11.92 (0.099*m) | E[cos(pi/10)^N_hit] ≈ 0.86573
+
+--- 100% Elementary Stopping-Time Contraction Constants (Zero Triangle Geometry, ~150 LOC in Lean 4) ---
+  At K = floor(0.85 * m), Chernoff P(S_K <= 1.585*m) <= exp(-0.00418 * m)
+  At W = 1 (prob 1/2), ||2^(-S_j*) xi / 3^(m-j*)|| >= 0.35 => ||... * 2^(-2)|| >= 0.0875
+  2-step contraction on ||eta|| >= 0.35: gamma <= 1 - (1/4)*(1 - cos(pi*0.0875)) = 0.990614
+  => M(m) <= (0.995307 + exp(-0.00418*m)) * M(floor(0.14*m))  =>  explicit M(m) <= C * m^(-alpha)!
+  To upgrade to Tao's full Prop 1.17 (M(m) <= C_A * m^(-A) for ALL A >= 3), use Tao's 2D renewal/black-triangle
+  bound on P(N_white(r) < gamma*r) inside the exact 10-line martingale reduction above!
+
+============================================================================================================
+PART 2: SHARP REAL-LOG SIMONS-DE WEGER m-CYCLES (m >= 7) & TWO-SIDED CF PUSH (Collatz/DeepMCycles.lean)
+============================================================================================================
+Audited inputs: K >= 2,966, xmin >= 917,505 (DeepCycleBound), 50-digit Log23CF (q <= 3.47e24), C_baker = 60,000
+
+  m | 1/theta_m |    K_cross (C=60k) |    Tier 2 (Pure theta_m) |    Tier 3 (Sorted y_(j))
+--------------------------------------------------------------------------------------------
+  6 |     25.39 |  7,514,298,160,993 |     PASS (1 st, +38.68b) |     PASS (1 st, +42.26b)
+  7 |     41.24 | 13,381,468,465,085 |      PASS (2 st, +2.62b) |      PASS (2 st, +0.04b)
+  8 |     66.37 | 23,558,917,482,000 |      PASS (2 st, +2.57b) |      PASS (2 st, +1.90b)
+  9 |    106.20 | 41,158,973,372,292 |      PASS (2 st, +0.96b) |      PASS (2 st, +5.13b)
+ 10 |    169.32 | 71,518,141,881,956 |      PASS (2 st, +0.17b) |      PASS (2 st, +1.66b)
+ 11 |    269.36 | 113,775,966,498,984 |      PASS (3 st, +0.03b) |      PASS (2 st, +0.66b)
+ 12 |    427.93 | 196,634,226,108,472 |      PASS (3 st, +0.75b) |      PASS (2 st, +0.08b)
+ 13 |    679.25 | 338,951,315,397,468 |      PASS (4 st, +0.63b) |      PASS (3 st, +1.49b)
+ 14 |   1077.58 | 582,982,109,295,357 |      PASS (4 st, +0.19b) |      PASS (4 st, +0.36b)
+ 15 |   1708.92 | 924,545,792,464,971 |      PASS (4 st, +0.09b) |      PASS (4 st, +0.64b)
+ 16 |   2709.58 | 1,586,749,666,771,626 |             STUCK@47,468 |      PASS (4 st, +0.08b)
+ 17 |   4295.58 | 2,718,699,402,869,970 |             STUCK@15,601 |      PASS (5 st, +0.01b)
+ 18 |   6809.34 | 4,650,868,615,991,282 |             STUCK@15,601 |      PASS (6 st, +0.32b)
+ 19 |  10793.54 | 7,372,135,365,596,467 |             STUCK@15,601 |            STUCK@190,537
+ 20 |  17108.36 | 12,592,421,121,264,378 |             STUCK@15,601 |             STUCK@79,335
+
+--- UNIFIED 4-STEP CHAIN FOR ALL m = 1..15 (Tier 2: Pure theta_m, 1 new semi + 3 existing Log23CF convs!) ---
+  Step 1 [semi n=7 r=21          ]: (22619, 14271) + (1054, 665) | K: 2,966 -> 14,936 (m=15 margin +0.42 bits)
+  Step 2 [conv n=9 [in Log23CF]  ]: (24727, 15601) + (50508, 31867) | K: 14,936 -> 47,468 (m=15 margin +0.09 bits)
+  Step 3 [conv n=11 [in Log23CF] ]: (125743, 79335) + (176251, 111202) | K: 47,468 -> 190,537 (m=15 margin +4.07 bits)
+  Step 4 [conv n=31 [in Log23CF] ]: (9115015689657667, 5750934602875680) + (9881527843552324, 6234549927241963) | K: 190,537 -> 11,985,484,530,117,643 (m=15 margin +18.71 bits)
+
+--- UNIFIED 6-STEP CHAIN FOR ALL m = 1..18 (Tier 3: Sorted y_(j), 2 new semis + 4 existing Log23CF convs!) ---
+  Step 1 [semi n=7 r=22          ]: (23673, 14936) + (1054, 665) | K: 2,966 -> 15,601 (m=18 margin +0.32 bits)
+  Step 2 [conv n=9 [in Log23CF]  ]: (24727, 15601) + (50508, 31867) | K: 15,601 -> 47,468 (m=18 margin +1.70 bits)
+  Step 3 [semi n=9 r=1           ]: (75235, 47468) + (50508, 31867) | K: 47,468 -> 79,335 (m=18 margin +1.74 bits)
+  Step 4 [conv n=11 [in Log23CF] ]: (125743, 79335) + (176251, 111202) | K: 79,335 -> 190,537 (m=18 margin +0.75 bits)
+  Step 5 [conv n=13 [in Log23CF] ]: (301994, 190537) + (16785921, 10590737) | K: 190,537 -> 10,781,274 (m=18 margin +4.10 bits)
+  Step 6 [conv n=31 [in Log23CF] ]: (9115015689657667, 5750934602875680) + (9881527843552324, 6234549927241963) | K: 10,781,274 -> 11,985,484,530,117,643 (m=18 margin +1501.25 bits)
+
+--- BONUS FOR #95 ITEM 1: OPPOSITE-SIDE (2^S < 3^k) UNIMODULAR CF PUSH PAST 2^43 = 8.796e12 ---
+Under 0 < k*log 3 - S*log 2 < exp(-60000*(log2 k + 1)^4) (or even < 2^(-k/30) for k >= 971; check ALL k >= 1!):
+  ONE-STEP OPPOSITE-SIDE KILL FOR ALL 1 <= k < 2^43:
+    lower idx=26 (9767196315401, 6162414764360) + UPPER idx=27 (18340740190704, 11571718688839), det = q26*p27 - p26*q27 = +1
+    At k=1: (1/q26)*(q26*log 3 - p26*log 2) = 8.606e-27 >> exp(-60000) ≈ 10^(-26057)!!
+    => For ANY 1 <= k with 0 < k*log 3 - S*log 2 < exp(-60000*(log2 k + 1)^4),
+       ONE SINGLE `real_farey_sandwich_step` pushes k >= q26 + q27 = 17,734,133,453,199 > 1.77e13 > 2^43 = 8,796,093,022,208!!

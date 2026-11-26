@@ -29,6 +29,17 @@ public import Collatz.RealInterpDet
 public import Collatz.Log23CF
 public import Collatz.LinearFormLog
 public import Collatz.MCycleFiniteness
+public import Collatz.DeepMCycles
+
+-- Terence Tao (2019 / 2022) Theorem 1.1: Almost All Collatz Orbits Are Almost Bounded
+public import Collatz.TaoReduction
+public import Collatz.TaoFourier
+public import Collatz.TaoSection2
+public import Collatz.TaoProp114
+public import Collatz.TaoProp117
+public import Collatz.TaoProp108
+public import Collatz.TaoLemma42
+public import Collatz.TaoTheorem11
 
 -- Computability & Formalized Mathematical Barriers
 public import Collatz.Barriers
