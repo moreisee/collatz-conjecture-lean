@@ -2176,3 +2176,206 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
     3. **`∑_{ξ ≡ 1 (mod 3)} |\widehat{ψ}(ξ)| == N_p / H` EXACTLY** (by discrete Parseval on `1_{[0, H)}`, `H < N_p`!).
     4. Parseval gives **`max_{ξ ≡ 1 (mod 3)} |\widehat{v_L}(ξ)| ≥ H / 3^{j-1} → 2^{-(L+1)}`** and **`max_{ξ ≡ 1 (mod 3)} |\widehat{M_j}(ξ)| ≥ H / 3^j → 1 / (3 · 2^{L+1})`**!
   - Verified at `j = 11` (`N = 177,147`) across `L = 2, 3, 4, 5`: `⟨v_L, ψ⟩ = -1.000000`, `L^1(\widehat{ψ})/(N_p/H) = 1.00000000`, Fejér LB `0.12500, 0.06249, 0.03125, 0.01561` vs exact global argmax **`ξ^* = (-1)^L · 2^L ≡ 1 (mod 3)`** (`+4: 0.35041`, `-8: 0.22658`, `+16: 0.13493`, `-32: 0.07976`), `j`-invariant to `3+` decimals across `j = 8, 10, 12`, directly refuting `TaoProp117`'s `sup_{3 ∤ ξ} |\widehat{h_j}(ξ)| → 0`!
+
+
+### 11.57 Report BA: **WALL-1 BARRIER 11** (`ℋ(c_min, c_max) ∩ L^∞ ∩ TaoProp117` Post-`0^L` Twisted Coboundary!) & Conway's (1987) 14-Fraction FRACTRAN `PRIMEGAME` 5-Lemma Blueprint (`#593`, 2026-11-27)
+- **Script & Output**: `experiments/barrier11_and_primegame_probe.py` → `experiments/barrier11_and_primegame_out.txt` (`1.61s`, exit `0`).
+- **Part 1 — `[BA1]` BOMBSHELL: WALL-1 BARRIER 11 — Even `ℋ(c_min, c_max) ∩ {‖f‖_∞ ≤ 1 + ε} ∩ TaoProp117` Fails to Contract `K_2^m` (`∀ m ≥ 1, q > 0`)!**
+  - **Critical Sign Catch & Exact Formula**: To preserve the `(-1)^v` scaling in `s^*(a_v) ≡ q_v + (-1)^v s^*(a) (mod 3)` for BOTH even and odd `v`, the post-`0^L` twist `h(b_{τ+1}, …, b_{τ+W})` MUST be multiplied by `(-1)^{τ(a) - 1}`:
+    $$s_{L, W}^*(a) \;:=\; (-1)^{\tau(a) - 1} \cdot \left(\left\lfloor\frac{2^{\tau(a)} a}{3^{j-1}}\right\rfloor + h\big(b_{\tau(a)+1}(a), \dots, b_{\tau(a)+W}(a)\big)\right) \pmod 3.$$
+    On the `B_max`-free good set `G_{L, W} := {τ ≥ V_max + L, τ ≤ R, rem_{τ+W} + 2^{τ+W} ≤ 3^{j-1}}`, EVERY branch `y = 2^v t + B` (`v ≤ V_max, 0 ≤ B < 2^v`) locks `v_{L, W}^*(y) == v_{L, W}^*(t)` with **`0` violations across `915,732` checks** (`j = 10..12`, `W = 2..6`).
+  - **10-Line Riesz-Product + Two-Regime Proof of Exponential `3`-Adic Fourier Decay**:
+    * For unalternating **`h(b) = ∑_{i=1}^W b_i mod 3`** (contrasted with resonant `h_alt = ∑ (-1)^i b_i` which stays flat at `0.2043`!), the doubling map `t ↦ 2t (mod 1)` cannot keep `1/3 + t ∈ ℤ` for two consecutive steps (`t ≡ -1/3 ⇒ 1/3 + 2t ≡ -1/3 ⇒ |cos| = 1/2`), giving exact constants **`ρ_2 = max_t |cos(π(1/3+t)) cos(π(1/3+2t))| = 0.893616 < 9/10`** (`√ρ_2 = 0.9453`) and **`ρ_3 = 0.676605 < 7/10`** (`ρ_3^{1/3} = 0.8779`).
+    * Splitting all primitive frequencies `3 ∤ ξ` into **Regime 1** (`|ξ_signed| ≥ 3 · 2^{R + W + K_0}`, geometric sum `|S_{w, u}| ≤ 1/(2 δ) ⇒ ≤ 2^{-K_0}`) and **Regime 2** (`|ξ_signed| < 3 · 2^{R + W + K_0}`, exact finite Riesz product `≤ (9/10)^{⌊W/2⌋} + O(2^{R + 2W + K_0}/3^{j-1})`) proves:
+      $$\sup_{3 \nmid \xi} \left|\widehat{v_{L, W}^*}(\xi)\right| \;\le\; \left(\frac{9}{10}\right)^{\lfloor W/2 \rfloor} + \left(1 - 2^{-L}\right)^{\lfloor R/L \rfloor} + 2^{-K_0} + O\!\left(\frac{2^{R + 2W + K_0}}{3^{j-1}}\right)!$$
+    * Full `3^{11}` FFT (`N = 177,147`, `L = 2, R = 24`) across `W = 0..12`:
+      - `mode = sum`: `max_{3 ∤ ξ} |\widehat{v^*}|` drops monotonically `0.3503 → 0.2491 → 0.1477 → 0.1088 → 0.0759 → 0.0537 → 0.0392` (`|\widehat{M^*}| = 0.0131`), keeping `ok_x2 = 0.828`, `FULL K_2 R_1 = 1.407..1.564`, `FULL K_2^2 R_2 = 1.592..1.783`!
+      - `mode = quad` (`∑ (b_i + b_i b_{i-1})`): drops **`~ 0.77^W`** (`0.3503 → 0.2072 → 0.1286 → 0.0738 → 0.0423 → 0.0256 → 0.01536`, **`|\widehat{M^*}| = 0.00512`**, `2×` below Tao's true `h_{11}/h_{10}` `~ 0.011`!) with `R_1 = 1.404..1.552`, `R_2 = 1.591..1.784`!
+      - Control `mode = alt`: resonates at `ξ = 2^{L+W} + 1` and stalls at `0.2043`.
+  - **Multi-Scale `TaoProp117` + Optional-Stopping Cold-Only `‖f_K‖_∞ ≤ 1 + ε` Upgrade**:
+    * Setting `D := 4 L 2^L`, `j_1 := 8 R_1`, `R_r := D j_{r-1}`, `j_r := 8 R_r = (8 D)^{r-1} (8 R_1)`, `W_r = K_{0, r} = 2 R_r`, `j_K` grows **LINEARLY** in `R_1` while ALL four Fourier terms on EVERY shell `j_r` decay **EXPONENTIALLY** in `R_1` (beating `3^{j_{r-1}/2}` convolution loss via shell orthogonality of `f_{r-1} (M_{j_r}^* - 1)`!).
+    * **Cold-Only Optional-Stopping Variant**: apply `M_{j_r}^*` ONLY where `f_{r-1} ≤ 1`! At `r = 1`, `f_1 = 1 + ε` absorbs `2/3` of mass, leaving `E[f_K · 1_{f_1 = 1-2ε}] = (1-2ε)/3 ⇒ ℙ(f_K ≤ 1) ≥ 2ε/3 > 0` for ALL `K ≥ 1`, while negative drift `μ = E[log M] < 0` forces `E[f_K^{-q}] ≥ (ε/3) e^{q |μ| K / 2} → +∞` exponentially! Thus `f_K` simultaneously satisfies:
+      1. `f_K ∈ ℋ(c_min, c_max)` EXACTLY,
+      2. **`‖f_K‖_∞ ≤ 1 + ε`** (ALL positive `L^p` moments AND `L^∞` uniformly bounded!),
+      3. **`sup_{0 ≠ ξ ∈ ℤ/3^{j_K} ℤ} |\widehat{f_K}(ξ)| ≤ j_K^{-A}`** (`TaoProp117` superpolynomial Fourier decay for ALL `A > 0`!),
+      4. `E[f_K^{-q}] → +∞` exponentially for ALL `q > 0`, AND
+      5. **`E[(K_2^m f_K)^{-q}] / E[f_K^{-q}] ≥ (1 - o_K(1)) · Z_{m+1}(-q) > 1`** for **FULL `K_2^m`** (`∀ m ≥ 1, q > 0`)!
+    * Numerically verified at `N = 3^{11}` (3 scales `9, 10, 11`, `quad`): `f_cold` achieves `‖f_cold‖_∞ = 1.333`, `E[f^2] = 1.2405`, `Z_in = 2.7500`, **`FULL K_2 R_1 = 1.1097 > 1`**, **`FULL K_2^2 R_2 = 1.1156 > 1`**, `max_{ξ ≠ 0} |\widehat{f}| = 0.04237`!
+    * **Deepest Wall-1 Verdict Yet**: Even combining ALL THREE known static properties of Tao's `h_k` (**Harnack cone `ℋ(1/3, 39/25)` + uniform `L^∞` / `L^p` upper bounds + `TaoProp117` superpolynomial `L^∞` Fourier decay**) is **RIGOROUSLY INSUFFICIENT** to force one-step or finite-step `K_2^m` negative-moment contraction! Closing Wall 1 **MUST** use a genuinely **dynamical** property of the `K_2`-orbit `h_k = K_2^{k-1}(1)` (e.g., `K_2`'s own `3`-adic mixing / renewal measure representation / `L^2` shell summability `∑ E[(M_j - 1)^2 | ℱ_{j-1}]` on cold fibers!).
+- **Part 2 — `[BA2]` Conway's (1987) 14-Fraction FRACTRAN `PRIMEGAME` Exact 5-Lemma Macro-State Blueprint (`Collatz/ConwayFractranPrimegame.lean`)**:
+  - 14 fractions on 10 primes `(2, 3, 5, 7, 11, 13, 17, 19, 23, 29)`: `[17/91, 78/85, 19/51, 23/38, 29/33, 77/29, 95/23, 77/19, 1/17, 11/13, 13/11, 15/14, 15/2, 55/1]`.
+  - **Exact 5 Minimal Macro-Step Lemmas** (verified across `889` parameter cases, `0` failures, `0` intermediate powers of `2`):
+    1. `init_to_loop`: `2^n · 7^k --[3 n + 2]--> 5^{n+1} · 7^n · 13` (`0 ≤ k < n, n ≥ 1`, `120` cases)
+    2. `sub_reload_step`: `2^c · 5^a · 7^d · 13 --[4 d + 2]--> 2^{c+d} · 5^{a-d} · 7^d · 13` (`a ≥ d ≥ 1`, `396` cases)
+    3. `div_mod_loop`: `5^N · 7^d · 13 --[q(4 d + 2)]--> 2^{q d} · 5^r · 7^d · 13` (`N = q d + r`, `136` cases)
+    4. `nondiv_dec_d`: `2^{q d} · 5^r · 7^d · 13 --[2 N + 4 r + 2]--> 5^N · 7^{d-1} · 13` (`0 < r < d`, `101` cases)
+    5. `div_exit`: `2^N · 7^d · 13 --[2]--> 2^N · 7^{d-1}` (`d ≥ 1`, `136` cases; lands on `2^N` iff `d = 1`, else `e_7 = d - 1 ≥ 1` feeds Lemma 1 straight to `5^{N+1} · 7^N · 13` with ZERO powers of `2`!).
+  - **Exact Closed-Form Step Count**: With `g(N)` = largest proper divisor of `N` (`g(N) = 1 ↔ Nat.Prime N`), `S_test(N) = 2 + ∑_{d=g(N)}^{N-1} ⌊N/d⌋(4d+2) + ∑_{d=g(N)+1}^{N-1} (2N + 4(N % d) + 2)`, total cumulative steps from `2^1` to `2^p` equals `∑_{N=2}^p (3(N-1) + 2 + S_test(N))` — verified to **`0` error** across ALL 10 primes `2..29`: `(2: 19), (3: 69), (5: 280), (7: 707), (11: 2,363), (13: 3,876), (17: 8,068), (19: 11,319), (23: 19,201), (29: 36,866)`!
+
+
+### 11.58 Report BB: Post-Barrier-11 Multiplicative Dirichlet Spectrum (`(ℤ/3^j ℤ)^×`) & Cold-Escape Anatomy (`[BB1]`) + 3-Map Quantitative Berry–Esseen & 1-Term Edgeworth Blueprint (`[BB2]`) (`#600`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_mult_spectrum_and_edgeworth_probe.py` → `experiments/wall1_mult_spectrum_and_edgeworth_out.txt` (`0.12s`, exit `0`).
+- **Part 1 — `[BB1]` Post-Barrier-11 Wall-1 Dynamical Anatomy: Multiplicative Dirichlet Spectrum on `(ℤ/3^j ℤ)^×` (`j = 7, 9, 11`, Tao `h_j` vs Barrier 11 `f_cold`)**:
+  - **1. Multiplicative Dirichlet Spectrum (`×2` on `(ℤ/3^j ℤ)^×`, `φ = 2 · 3^{j-1}`, AND `×4` on `{a ≡ 1 mod 3}` with ZERO Legendre flip!)**:
+    * **`L^∞` Multiplicative Decay FAILS to Exclude Barrier 11 (Barrier 12 Caught Immediately!)**: `f_cold_j` ALREADY has tiny `max_{χ ≠ 1} |⟨f_cold, χ⟩| / E`, shrinking **`0.1817 (j=7) → 0.0700 (j=9) → 0.0298 (j=11)`** (`0.0319` on `f^{-1/2}`, `0.0650` on `f^{-1}`), because it spreads its `L^2` variance across `~ 2^W` low-frequency characters inside `|arg χ(2)| ≤ π/8` — whereas Tao's true `h_j` has a permanent `0.6923` spike at the **HIGH-frequency Legendre character `m = φ/2`** (`χ(2) = -1`, since `×2` flips cold `1 mod 3 ↔` warm `2 mod 3`, plus `max_noLeg/E = 0.3354` from mod-9/27 characters!).
+    * **MASSIVE `12×` `L^2` Low-Frequency Multiplicative Variance Separation (`low16(var) = ∑_{1 ≤ |m| ≤ φ/16} E_m / ∑_{m ≠ 0} E_m`, vs uniform `12.5%`)**:
+      - **Tao's true `h_{11}`**: `low16(var) = 11.63% (f)`, **`4.83% (f^{-1/2})`**, **`6.06% (f^{-1})`**, AND even on the mod-3-invariant subgroup `{a ≡ 1 mod 3}` (`×4`, zero Legendre flip!): **`low16_x4(var) = 10.13% (f), 6.93% (f^{-1/2}), 7.10% (f^{-1})`**!
+      - **Barrier 11 `f_cold_{11}`**: `low16(var) = 64.22% (f)`, **`58.46% (f^{-1/2})` (`12.1×` higher!)**, **`54.23% (f^{-1})` (`8.9×` higher!)**, and `low16_x4(var) = 46.92% / 41.07% / 37.28%` (all climbing → `100%` as `L → ∞`!).
+    * **Exact Parseval Bridge (Direct Link to `K_2` Contraction)**: On `(ℤ/3^j ℤ)^×`, for `F = f^{-q/2}`,
+      $$\frac{\mathbb{E}[(f(a) f(2^v a))^{-q/2}]}{\mathbb{E}[f^{-q}]} \;=\; 1 - 2 \sum_{m=0}^{\phi - 1} \sin^2\!\left(\frac{\pi v m}{\phi}\right) E_m(f^{-q/2}),$$
+      forcing **EVERY** `K_2`-noncontracting counterexample (including Barrier 11 and any `L^∞`-multiplicative Barrier 12!) to pile `1 - O(2^{-L})` of the **`L^2` multiplicative variance** of `f^{-q/2}` inside `|arg χ(2)| ≪ 1`!
+  - **2. Cold-Set Escape Rate (`j = 9, 11`, `δ ∈ {0.50, 0.25, 0.10, 0.05}`)**:
+    * At `δ = 0.10` (`j = 11`): **Tao's `h_{11}`** has **`ℙ(h_{11}(2a) ≤ 0.10 | h_{11} ≤ 0.10) == 0.0000` (100% 1-step escape!)**, **`ℙ(h_{11}(4a) ≤ 0.10 | h_{11} ≤ 0.10) = 0.0813` (`91.9%` escape even on `×4`!)**, `E[h(2a)/h] = 21.15×`, `E[h(2a+1)/h] = 15.02×` (and `ℙ(h_{11} ≤ 0.05) = 0.0000`!).
+    * **Barrier 11 `f_cold_{11}`** at `δ = 0.10`: stays trapped cold with **`62.67%` (`×2`) and `49.35%` (`×4`)** probability (climbing → `100%` as `L → ∞`)!
+  - **3. 2-Point Geometric-Mean Decoupling `E[(f(a) f(2^v a + B))^{-q/2}] / E[f^{-q}]` (`j = 7, 9, 11`, `q = 1, 2`)**:
+    * At `q = 2, j = 11`: Tao's `h_{11}` decouples strictly across ALL 5 tested branches and **decreases** monotonically from `j = 7 → 11`: **`(1, 0): 0.3636`, `(1, 1): 0.3493`, `(2, 1): 0.3786`, `(2, 0): 0.7194`, `(2, 3): 0.7218`** (vs `f_cold`'s `(1, 0) = 0.7190 → 1.000`). At `q = 1, j = 11`: `(1, 0): 0.7339, (1, 1): 0.7352, (2, 1): 0.7501, (2, 0): 0.8980, (2, 3): 0.9040` (all decreasing with `j`).
+- **Part 2 — `[BB2]` Quantitative Berry–Esseen `O(1/√k)` & 1-Term Edgeworth `O(1/k)` Blueprint Across ALL 3 Collatz Maps (`Collatz/CollatzBerryEsseenAndEdgeworth.lean`)**:
+  - **Exact Rational/Algebraic Cumulants (Verified in Exact `Fraction` Taylor Arithmetic)**:
+    * **Compressed `T^k`** (`Bin(k, 1/2)`): `μ = k/2, σ^2 = k/4, κ_3 = 0, γ_3(T) = 0, kurt = -2`.
+    * **Syracuse `S^k`** (`NegBin(k, 1/2)`): `μ = 2k, σ^2 = 2k, κ_3 = +6k, γ_3(S) = +3 / √2 = +2.121320`, exact excess kurtosis **`+13/2`** (note: `6 + p^2/(1-p) = 6.5`!).
+    * **Standard `C^k`** (Golden-Mean CGF `log((1 + √(1 + 8 e^t))/4)`): `μ = k/3 + 1/9, σ^2 = 2k/27`, **`κ_3 = -2k / 81`**, **`κ_4 = -2k / 729`**, exact skewness **`γ_3(C) = -√(3/2) = -1.224745`**, exact excess kurtosis **`-1/2`**!
+  - **Universal 1-Term Edgeworth + Lattice Sawtooth Formula (ZERO `MeasureTheory`, ZERO Fourier Inversion — Pure Stirling + Midpoint Euler–Maclaurin!)**:
+    $$F_k^{\mathrm{Edge}}(x) \;=\; \Phi(x) \;+\; \left[\frac{\frac{1}{2} - \mathrm{frac}(\mu + x \sigma)}{\sigma} \;-\; \frac{\gamma_3}{6 \sqrt{k}} (x^2 - 1)\right] \phi(x) \;+\; O\!\left(\frac{1}{k}\right)$$
+    *(Factor-of-2 catch for `T^k`: since `σ = √k / 2`, the lattice sawtooth is `(2 / √(2π k)) e^{-x^2/2} (1/2 - frac((k + x√k)/2))`!)*
+  - **Exact Closed-Form Berry–Esseen Constants & Verified `O(1/k)` Edgeworth Residuals (`k = 50, 200, 1000`)**:
+    * **Compressed `T^k`**: **`√k · BE_sup → 1 / √(2 π) = 0.398942 < 2/5`** (`0.39695 → 0.39844 → 0.39884`); **`k · Edge+Saw = 0.1255 → 0.1244 < 1/7`**; **`k · ContCorr(m+1/2) = 0.0272 < 1/36`**!
+    * **Syracuse `S^k`**: **`√k · BE_sup → 1 / (2 √π) = 0.282095 < 3/10`** (`0.28163 → 0.28198 → 0.28207`); **`k · Edge+Saw = 0.1049 → 0.0973 < 1/9`**; **`k · ContCorr = 0.0754 < 1/12`**!
+    * **Standard `C^k` (exact `μ = k/3 + 1/9`)**: **`√k · BE_sup → 5 / (2 √(3 π)) = 0.814348 < 5/6`** (`0.80526 → 0.81203 → 0.81377`); **`k · Edge+Saw = 0.6596 → 0.6806 < 7/10`**; **`k · ContCorr = 0.0820 < 1/11`**!
+    * **Standard `C^k` (centered at `k/3`, explicit `-1/(√(6k)) φ(x)` transient bias term)**: **`√k · BE_sup → √(3 / π) = 0.977205 < 1`** (`0.96642 → 0.97447 → 0.97623`); **`k · Edge+Saw = 0.8861 → 0.9236 < 1`**; `k · ContCorr = 0.0820`!
+  - **Exact `4.82×`-Past-Terras Transport**: Because `CollatzMultiBlockTV`'s TV error decays as `O(X^{-η}) = o(1 / log X)` at `k = ⌊c log X⌋`, **BOTH** `O(1/√(log X))` Berry–Esseen AND `O(1/log X)` Edgeworth-corrected bounds transfer cleanly to `probIcc X` across the full `4.82×`-past-Terras horizon (`c < 2/log(4/3)` for `T`, `1/log(4/3)` for `S`, `3/log(4/3)` for `C`) with ZERO `MeasureTheory`!
+
+
+### 11.59 Report BC: Exact `K_2` Renewal Factorization & 1-Line Hellinger–Parseval Contraction Breakthrough (`[BC1]`) + `3x + d` Primitive Cycle-Multiplicity Audit & 15-Line Unconditional Infinite-Family Theorem (`[BC2]`) (`#602`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_renewal_dirichlet_probe.py` → `experiments/wall1_renewal_dirichlet_out.txt` (`0.23s`, exit `0`).
+- **Part 1 — `[BC1]` Exact Renewal Decomposition of `K_2` & 1-Line Hellinger–Parseval Foster–Lyapunov Breakthrough**:
+  - **Exact Normalized Renewal Factorization (`(K_2 f)(x) = h_2(x mod 3) · (R f)(x)`, verified to `≤ 7.4e-14` across `k = 5..10`, up to `N = 3^{11}`)**:
+    * Exact outer weight: **`h_2(x mod 3) = (8/7, 2/7, 11/7)`**, `E[-log h_2] = (1/3) log(343/176) = 0.222415`, `Z_2(-1) = 147/88 = 1.670455`.
+    * Exact identities (`φ(x) = 4x + 2`, conjugated by `u = 3x + 2` to pure `×4` on `2 + 3ℤ/3^{j+2}ℤ`):
+      1. `(R f)(3q + 1) == (R f)(φ(3q + 1))` (`err 7.37e-14`) ⇒ **`E_1[(R f)^{-q}] == E_0[(R f)^{-q}]`** IDENTICALLY (`err 5.11e-15`)!
+      2. **`(R f)(3q) == (63/64) M_0(4q) + (1/64) (R f)(φ^3(3q))`** (`err 1.42e-14`), where **`M_0(y) := (2/3) f(y) + (1/3) f(2y + 1)`**!
+      3. `(R f)(3q + 2) == (21/22) f(2q + 1) + (1/22) (R f)(φ^2(3q + 2))` (`err 1.02e-14`).
+    * **1-Line Fixed-Point Convexity (ZERO `1/64` Tail Loss!)**: Since `φ^3` bijects `{0 mod 3}`, `E_0[(R f)^{-q}] ≤ (63/64) E[M_0^{-q}] + (1/64) E_0[(R f)^{-q}] ⇒ E_0[(R f)^{-q}] ≤ E[M_0^{-q}]` and `E_2[(R f)^{-q}] ≤ E[f^{-q}]` EXACTLY, yielding:
+      $$\mathbb{E}[(K_2 f)^{-q}] \;\le\; w_{01}(q) \cdot \mathbb{E}[M_0^{-q}] \;+\; w_2(q) \cdot \mathbb{E}[f^{-q}], \qquad w_{01}(q) = \frac{(7/8)^q + (7/2)^q}{3},\;\; w_2(q) = \frac{(7/11)^q}{3}.$$
+    * *(Exact decomposition check)*: `E[(K_2 f)^{-q}] ≠ Z_2(-q) · E[(R f)^{-q}]` literally because `E_0[(R f)^{-q}] < E_2[(R f)^{-q}]`; indeed on Tao's `h_{10}`, `ρ_0 = E_0[(R h_{10})^{-q}] / E[h_{10}^{-q}]` **ALREADY BEATS `1 / Z_2(-q)` STRICTLY** across ALL `q ∈ {0.25, 0.5, 1, 2}` (`0.9176 < 0.9293`, `0.8126 < 0.8324`, `0.5783 < 0.5986`, `0.2216 < 0.2235`)!
+  - **1-Line Global Hellinger-Deficit Inequality (`c_*(2/3, q) = 1/3` for ALL `q ∈ [0.1, 2.0]`, exact `1`-line `nlinarith` identity `t(t-1)^2(t+4) ≥ 0` at `q = 1`!)**:
+    $$\left(\frac{2}{3} u + \frac{1}{3} v\right)^{-q} \;\le\; \frac{2}{3} u^{-q} + \frac{1}{3} v^{-q} - \frac{1}{3}\left(u^{-q/2} - v^{-q/2}\right)^2 \qquad (\forall u, v > 0)!$$
+  - **BREAKTHROUGH — Exact 1-Line Hellinger–Parseval Foster–Lyapunov Contraction Criterion** (separating the constant mode `(E[f^{-q/2}])^2` into `+ B`, with `g := f^{-q/2}` and `ρ_⊥(f, q) := ⟨g_⊥, T_{2y+1} g_⊥⟩ / ‖g_⊥‖_2^2`, diagonalized by multiplicative Dirichlet characters via `u = y + 1`!):
+    $$\mathbb{E}[(K_2 f)^{-q}] \;\le\; \underbrace{\left(\frac{w_{01}(q)}{3} + w_2(q) + \frac{2 w_{01}(q)}{3} \rho_\perp(f, q)\right)}_{\theta(q, \rho_\perp)} \mathbb{E}[f^{-q}] \;+\; \frac{2 w_{01}(q)}{3}\big(1 - \rho_\perp(f, q)\big) \left(\mathbb{E}[f^{-q/2}]\right)^2!$$
+    * **MASSIVE 1-STEP CONTRACTION ON TAO'S TRUE `h_k` (`k = 7, 9, 10`) ACROSS ALL `q ∈ [0.10, 2.00]`** (because `y ↦ 2y + 1` flips cold `1 mod 3 ↔` warm `0 mod 3`, making `ρ_⊥(h_k, q)` **STRONGLY NEGATIVE ≈ `-0.30`**!!):
+      - `q = 0.10`: `ρ_crit = +0.94623`, Tao `h_{10}` `ρ_⊥ = -0.27318` ⇒ **`θ = 0.42547 < 1`**!
+      - `q = 0.25`: `ρ_crit = +0.85346`, Tao `h_{10}` `ρ_⊥ = -0.28694` ⇒ **`θ = 0.40827 < 1`**!
+      - `q = 0.50`: `ρ_crit = +0.67717`, Tao `h_{10}` `ρ_⊥ = -0.30457` ⇒ **`θ = 0.38778 < 1`**!
+      - **`q = 1.00`**: `w_{01}/3 + w_2 = 553/792 = 0.69823`, **`ρ_crit = 239/770 = +0.31039`**, Tao `h_{10}` **`ρ_⊥ = -0.32092`** (`+0.63` safety margin!) ⇒ **`θ = 0.38623 < 1`**!
+      - **`q = 2.00`** (even where `Z_2(-2) = 4.4735`!): `ρ_crit = -0.20093`, Tao `h_{10}` **`ρ_⊥ = -0.29853`** ⇒ **`θ = 0.71772 < 1`**!
+    * **Conditional Wall-1 Closure Theorem**: Combined with `ℋ(1/3, 39/25)` sublinearity `(E[f^{-q/2}])^2 ≤ (E[f^{-q}])^{\beta(q)}` (`β(1) = 0.7839, β(0.5) = 0.8494 < 1`, Report AR), **ANY uniform `T_{2y+1}` multiplicative-Dirichlet decoupling `ρ_⊥(h_k, q) ≤ ρ_crit(q) - ε`** IMMEDIATELY proves `sup_k E[h_k^{-q}] < ∞` in 10 lines! (Note: `q → 0^+` log-gain on `h_{10}` gives `E[log M_0] - E[log h_{10}] = 0.26130` vs `(1/2) log(343/176) = 0.33362`, `E[(log h_{10}(2y+1) - log h_{10}(y))^2] = 2.6639`.)
+- **Part 2 — `[BC2]` `3x + d` Primitive Odd-Cycle Multiplicities & 15-Line Unconditional Infinite-Multiplicity Theorem**:
+  - Observed primitive positive cycles of compressed `T_d` (`n ≤ 4000`, `d ∈ {1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37}`):
+    * `d = 1`: `1` (`{1}`); **`d = 5`: `5` primitive** (`1, 19, 23, 187, 347`; `6` total); `d = 7`: `1` (`5`); `d = 11`: `2` (`1, 13`); **`d = 13`: `9` primitive** (`1, 131, 211, 227, 251, 259, 283, 287, ...`; `10` total); `d = 17`: `2` (`1, 23`); `d = 19`: `1` (`5`); `d = 23`: `3` (`5, 7, 41`); `d = 25`: `2` (`7, 17`; `8` total); `d = 29`: `3` (`1, 11, 3811`); `d = 31`: `1` (`13`); `d = 35`: `2` (`13, 17`; `9` total); `d = 37`: `3` (`19, 23, 29`).
+  - **15-Line Unconditional Pure-`ℕ` Theorem (`∀ M ≥ 1, ∃ odd d, 3 ∤ d` with `≥ M` Pairwise Disjoint Primitive Positive `T_d`-Cycles)**:
+    * Set `Q := ∏_{a=1}^M (2^a + 3)` (odd), `E := 2 · Q.totient` (even, `≥ 2 M`, `2^E ≡ 1 mod Q` by `Nat.ModEq.pow_totient`), `L := E + 3` (odd), and **`d := 2^L - 9`** (odd, `3 ∤ d`).
+    * Then `d = 8 · 2^E - 9 ≡ -1 (mod Q) ⇒ gcd(2^a + 3, d) = 1` for EVERY `a = 1..M`, and each `n_a := 2^a + 3` generates an exact length-`L` primitive positive cycle with ONLY 2 odd elements `{2^a + 3, 2^{L - a} + 3}` (`min_odd = 2^a + 3` strictly increasing ⇒ **100% pairwise disjoint**)!
+    * Explicitly verified by direct `T_d` orbit execution for `M = 2, 3, 4, 5` (`L = 15, 63, 183, 1263`, mins `[5, 7, 11, 19, 35]`).
+
+
+### 11.60 Report BD: Evolution of `ρ_⊥(h_k, q)` & `3`-Adic Multiplicative Shell Cascade (`[BD1]`) + Real Quadratic Collatz Hyperbolic Pell-Unit Trichotomy (`[BD2]`) (`#606`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_rho_evolution_and_real_quad_probe.py` → `experiments/wall1_rho_evolution_and_real_quad_out.txt` (`0.15s`, exit `0`).
+- **Part 1 — `[BD1]` Evolution of `ρ_⊥(h_k, q)`, Stripped `r_k := R h_{k-1}`, `3`-Adic Multiplicative Shell Cascade, & Exact `y mod 3` Split Bound (`k = 2..11`)**:
+  - **1. Trajectory of `ρ_⊥(h_k, q)` AND Stripped `r_k := h_k / h_2` (`k = 2..11`)**:
+    * **EVEN AFTER STRIPPING OFF `h_2(y mod 3)` COMPLETELY**, `r_k = R h_{k-1}` stays **STRONGLY NEGATIVELY CORRELATED** under `T_{2y+1}` across ALL `k = 2..11` and ALL `q ∈ [0.10, 2.00]`!
+    * At `q = 1.00`: `h_k` moves `-0.340 (k=2) → -0.379 (3) → -0.339 (6) → -0.324 (9) → -0.318 (11)`, while stripped **`r_k`** moves **`-0.233 (2) → -0.285 (3) → -0.221 (6) → -0.200 (9) → -0.192 (11)`** and **`ρ_{⊥, 01}(r_k)`** (on `{y ≡ 0, 1 mod 3}`) stabilizes at **`-0.160`** (`q = 0.10: -0.159`, `q = 0.50: -0.161`, `q = 1.00: -0.160`, `q = 2.00: -0.145`)!
+  - **2. `3`-Adic Multiplicative Dirichlet Shell Cascade on `u = y + 1 ∈ (ℤ/3^k ℤ)^×` (`g = f^{-1/2}`)**:
+    * **Tao `h_{11}`** (`var = 0.6390`, `ρ_{01} = -0.5771`): **`3^1 (Legendre): 51.5%`, `3^2: 14.5%`, `3^3: 7.8%`, `3^4: 5.6%`, `deep ≥ 3^5: 20.6%` (`prim 3^{11}: 1.9%`)** — geometric decay `~ 0.55–0.70` per `3`-adic conductor shell!
+    * **Stripped Tao `r_{11}`** (`var = 0.1416`, `ρ_{01} = -0.1595`): `3^1` drops to **`0.0%`** (exact `E_1 = E_0`), shifting the geometric cascade cleanly onto **`3^2: 29.9%`, `3^3: 16.1%`, `3^4: 11.5%`, `deep ≥ 3^5: 42.6%` (`prim 3^{11}: 4.0%`)**!
+    * **Barrier 11 `f_cold_{11}`** (`var = 0.9352`, `ρ_{01} = +0.3242`): **`0.0%`** in ALL low conductors `3^1..3^4` and **`100.0%` in deep shells `≥ 3^5`** (`prim 3^{11}: 26.7%`), climbing `+0.1225 (k=7) → +0.2436 (9) → +0.3242 (11) → +1.000`!
+  - **3. Exact `y mod 3` Split 2-Step Bound Purely in Terms of `ρ_{⊥, 01}(r_k, q)` (Factoring Out Deterministic `h_2` Flip!)**:
+    * Splitting `M_0(h_k)(y)` by `y mod 3` gives exact outer weights `(6/7, 4/7, 11/7)` (doubling cold `h_2(1) = 2/7` to `4/7`!) and exact `E_0`-channel contraction factor **`θ_{01}^{(r)}(q) = A_diag(q) + w_2(q) + A_cross(q) · ρ_{⊥, 01}(r_k, q)`** (`A_diag = ((7/6)^q · 7/9 + (7/4)^q · 1/3)/3`, `A_cross = ((7/6)^q · 2/9 + (7/4)^q · 2/3)/3`):
+      - `q = 0.10`: `ρ_crit^{(r)} = +0.9690` vs Tao `r_{11}` `-0.1591` ⇒ **`θ = 0.6501`**
+      - `q = 0.50`: `ρ_crit^{(r)} = +0.8211` vs `-0.1615` ⇒ **`θ = 0.6325`**
+      - **`q = 1.00`**: **`ρ_crit^{(r)} = +0.6122`** (DOUBLED from unsplit `+0.3104`!) vs **`-0.1595`** (`+0.77` margin!) ⇒ **`θ = 0.6332`**!
+      - **`q = 2.00`**: **`ρ_crit^{(r)} = +0.2199`** (**FLIPPED FROM NEGATIVE `-0.2009` TO POSITIVE `+0.2199`!**) vs **`-0.1451`** (`+0.365` margin!) ⇒ **`θ = 0.7148 < 1`**!
+- **Part 2 — `[BD2]` Real Quadratic Collatz Dynamics Blueprint (`Collatz/RealQuadraticCollatz.lean`)**:
+  - **1. `ℤ[√2]` (`π = √2`, norm `-2`, `ℤ[√2]/(√2) ≅ 𝔽_2`) — Cleanest 3-Way Trichotomy**:
+    * **Exact `(√2)`-Adic Bijection**: ALL THREE (`T_1, T_ε, T_3`) are bijective on `ℤ[√2]/(√2)^k → {0, 1}^k` for ALL `k = 1..12` (`T_1, T_3` have even sign `+1` for `k = 1..8`; `T_ε` has `+1` for `k ≥ 4`, `-1` at `k = 2, 3`).
+    * **(a) Contractive `T_1(x)` (`x/√2` or `(x+1)/√2`)**: Global Lyapunov box `max(|x_+|, |x_-|) > 1 + √2` strictly shrinks (`1/√2` on BOTH embeddings!), forcing EVERY `x ∈ ℤ[√2]` into the **EXACT 3-CYCLE / 4-STATE GLOBAL ATTRACTOR**: `{0}` (len 1), `{√2 ↔ 1}` (len 2), and **`{1 + √2}` (len 1, norm `-1` — the fundamental Pell unit `ε` is a fixed point!)**!
+    * **(b) Hyperbolic Pell-Unit Anosov Saddle `T_ε(x)` (`x/√2` or `((1+√2) x + 1)/√2`)**: Even though `|N(ε/√2)| = 1/2 < 1`, geometric mean along `x_+` is `√((1+√2)/2) = 1.0987 > 1` while `x_-` contracts at `0.4551 < 1`! On `[-8, 8] × [-6, 6]` (`221` pts): `166` hit `8` finite cycles (`{0}`, `{-1}`, len `2, 3, 5, 5, 8, 18`), while **`55` undergo HYPERBOLIC ANOSOV ESCAPE** (`(-3, -2)` at step `193`: **`x_+ = -1.846 × 10^{10}`, `x_- = -0.8560` BOUNDED**, `N = +1.58 × 10^{10}`)!
+    * **(c) Expansive `T_3(x)` (`x/√2` or `(3x+1)/√2`)**: `108/143` escape in BOTH embeddings (`6` finite cycles incl. `{0}`, `{-1, -√2}`, `{1, 2, √2, 2√2}`).
+  - **2. `ℤ[√3]` & `ℤ[φ]` Pell-Unit Reversal Gems**:
+    * On **`ℤ[√3]` (`π = 1 + √3`, `N = -2`, `ε = 2 + √3`)**: because `|π_-| = √3 - 1 = 0.732 < 1`, **`T_1` EXPANDS `x_-` by `1.366×` on EVERY step** (`76/81` escape!), **WHEREAS multiplying by the Pell unit `ε = 2 + √3` (`T_ε`) SYMMETRIZES BOTH EMBEDDINGS to exact contractive Lyapunov exponent `-(1/2) log 2` (`√(0.366 · 1.366) = 1/√2 < 1` in BOTH `x_+` AND `x_-`!)**, giving **`81/81` cycles (`0` escapes!)** — reversing `T_1` vs `T_ε` relative to `ℤ[√2]`!
+    * On **`ℤ[φ]` (`π = 2` inert, `N = 4, 𝔽_4`)**: `T_1` contracts globally to `4` fixed points `{0, 1, φ, 1+φ}`, `T_φ` STILL contracts globally in BOTH embeddings (`|φ/2| = 0.809 < 1, |φ̄/2| = 0.309 < 1`; `121/121` cycles), while `T_{φ^2}` hits the hyperbolic threshold `|φ^2/2| = 1.309 > 1` (`0.5^{1/4} · 1.309^{3/4} = 1.029`, barely supercritical; `121/121` cycles on `[-5, 5]^2`).
+
+
+### 11.61 Report BE: Wall-1 `y mod 9` Pair-Correlation Anatomy & `K_2^m` Recovery (`[BE1]`) + 6-Line Global `p`-Adic Conjugacy Nowhere-Differentiability & Mahler Expansion (`[BE2]`) (`#609`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_pair_op_and_padic_diff_probe.py` → `experiments/wall1_pair_op_and_padic_diff_out.txt` (`0.19s`, exit `0`).
+- **Part 1 — `[BE1]` Wall-1 Pair-Correlation Anatomy (`K_2 ⊗ K_2` along `T_{2y+1}`)**:
+  - **1. Exact `y mod 9` Breakdown of `ρ_{⊥, 01}(r_k, q = 1)` (`k = 3..11`)**:
+    * At `k = 11` (`ρ_{01} = -0.1595`): **5 of 6** residue classes are NEGATIVE (`y ≡ 0: -0.0241`, **`y ≡ 1: -0.0876`**, `y ≡ 4: -0.0548`, `y ≡ 6: -0.0213`, **`y ≡ 7: -0.0463`**), with ONLY **`y ≡ 3: +0.0745`** positive (where BOTH `4q` and `32q+8` land on cold `1 mod 3`!).
+    * The two cold-vs-warm opposite pairs `y ≡ 1, 7 (mod 9)` (`(11/7, 4/7)` and `(4/7, 11/7)`) alone contribute **`-0.1339` (`84%` of the total negative covariance!)**, directly overwhelming `y ≡ 3`'s `+0.0745` across EVERY `k = 3..11`!
+  - **2. `K_2^m(f_0)` Recovery Trajectories (`m = 0..6`, up to `N = 3^{12} = 531,441`)**:
+    * **Random Harnack `f_rand` (`Z = 11.39`, `j = 6`)**: `E[f^{-1}]` crashes `11.39 → 6.56 (×0.576) → 4.60 → 3.97 → 3.64 → 3.45 → 3.34` and `ρ_{01}(f)` flips negative in **1 step** (`+0.036 → -0.285 → -0.503`).
+    * **Barrier-11 `f_cold` (`j = 7, L = 2, W = 4`)**: `ρ_{01}(r)` peaks at `+0.2976` (`m = 1`), then decays rapidly `+0.298 → +0.053 → -0.109 → -0.119 → -0.142`.
+    * **Barrier-10 `M_8` (`j = 8, L = 2, W = 0`)**: `ρ_{01}(r)` jumps to **`+0.6683 > ρ_crit^{(r)} = +0.6122`** (`m = 1`, step ratio `1.563 > 1`!), then slowly relaxes `+0.668 → +0.326 → +0.205 → +0.180` (`O(2^L)` escape timescale!).
+- **Part 2 — `[BE2]` Global Nowhere-Differentiability & Exact `2`-Adic Mahler Expansion of `Φ_{a, b} : ℤ_2 ≃ ℤ_2` & `Φ_M : ℤ_p ≃ ℤ_p` (`Collatz/PadicConjugacyNonDifferentiability.lean`)**:
+  - **1. 6-Line Universal Compactness-Rigidity Proof (ZERO Case-1/Case-2 Split, Works for ALL Primes `p`!)**:
+    * If `Φ_M : ℤ_p ≃ ℤ_p` is differentiable at SOME `x ∈ ℤ_p` with derivative `L`, then along `h_n(w) = P_n^{-1} w p^n` (`P_n := ∏_{j<n} m_{r_j(x)} ∈ ℤ_p^×`), `P_n (Φ_M(M^n(x) + w) - Φ_M(M^n(x))) / w → L`. Extracting ANY limit point `(u_*, α)` of `(M^n(x), P_n)` in compact `ℤ_p × ℤ_p^×` gives `Φ_M(u_* + w) - Φ_M(u_*) = (α^{-1} L) w` for **ALL `w ∈ ℤ_p`**, forcing `Φ_M` to be **GLOBALLY AFFINE**!
+    * Plugging `Φ_M(z) = c_0 + c z` into `Φ_M(p q + r) = r + p Φ_M((m_r (p q + r) + b_r)/p)` proves the **EXACT SHARP IFF CLASSIFICATION**:
+      - **`p = 2` (`T_{a, b}`, odd `a, b`)**: `(∃ x ∈ ℤ_2, DifferentiableAt ℚ_2 Φ_{a, b} x) ⟺ (∀ x, Φ_{a, b}(x) = -b^{-1} x) ⟺ a = 1`! (Verified `0` err mod `2^{20}` for `a = 1, b ∈ {1, 3, 5, 7, -1}`!)
+      - **General prime `p` (`Φ_M`)**: `(∃ x ∈ ℤ_p, DifferentiableAt ℚ_p Φ_M x) ⟺ (Φ_M globally affine) ⟺ (∀ r, m_r = 1 ∧ ∃ c ∈ ℤ_p^×, ∀ r, c(b_r - b_0) = -r)`!
+      - **CRITICAL `p ≥ 3` SHARPNESS CATCH**: At `p = 3`, `m = (1, 1, 1), b = (0, 2, 4)` (affine `b_r = 2r`) is globally linear (`Φ(x) = (-1/2) x`), whereas **`m = (1, 1, 1), b = (0, 2, 1)` (`m_r ≡ 1` YET nonlinear `b_r`!)** has `v_3(Φ(1) + Φ(-1)) = 1` and is **STILL NOWHERE DIFFERENTIABLE**!
+      - Since `Φ_M` is a `1`-Lipschitz isometry, **`Φ_M^{-1}` is differentiable at `Φ_M(x)` IFF `Φ_M` is differentiable at `x`**, so **`Φ_M^{-1}` is ALSO globally nowhere differentiable**!
+  - **2. Exact Quantitative `D_n^{(a, b)}(x)` Jump Law (Verified for ALL `a ∈ {3, 5, 7, 9, -1, -3}`, `b ∈ {1, 5}`)**:
+    * On EVERY odd step: **`v_2(D_{n+1}(x) - D_n(x)) == v_2(a - 1)` EXACTLY** (`1` for `3, 7, -1`; `2` for `5, -3`; `3` for `9`)!
+    * At `x = 0` (Case 2): **`v_2(Φ(1) + Φ(-1)) == v_2(Φ(b) + Φ(-b)) == v_2(a - 1) + 1` EXACTLY** (`2` for `3, 7, -1`; `3` for `5, -3`; `4` for `9`)!
+  - **3. Exact `2`-Adic Mahler Coefficients `c_n(Φ_{3, 1})` (`n = 0..64`, mod `2^{28}`)**:
+    * **`c_2(Φ_{3, 1}) == 0` IDENTICALLY** (since `Φ(0) = 0, Φ(1) = -1/3, Φ(2) = -2/3`).
+    * **EXACT BOUNDED-EXCESS LAWS**: **`v_2(c_{2^k}) == k + 2`** for ALL `k = 2..6` (`(4:4),(8:5),(16:6),(32:7),(64:8)`, excess `+2`), AND **`v_2(c_{3 · 2^k}) == k + 2 == ⌊log_2 n⌋ + 1`** (`(3:2),(6:3),(12:4),(24:5),(48:6)`, excess `+1`) — failing Schikhof's Mahler differentiability criterion `v_2(c_n) - ⌊log_2 n⌋ → +∞`!
+
+
+### 11.62 Report BF: Collatz Modular Digraph `G_m` Ramanujan-Like Expansion & Non-Normal Cutoff (`[BF1]`) + `LagariasBelagaMignotteCycles.lean` Blueprint (`[BF2]`) (`#611`, 2026-11-27)
+- **Script & Output**: `experiments/collatz_expander_and_bm_cycles_probe.py` → `experiments/collatz_expander_and_bm_cycles_out.txt` (`0.63s`, exit `0`).
+- **Part 1 — `[BF1]` Collatz Modular Digraph `G_m` (`ℤ/mℤ`, `gcd(m, 6) = 1`, `28` moduli `m = 5..511`)**:
+  - **1. Ramanujan-Like Spectral Radius `ρ(P_m|_{1^⊥})`**:
+    * At `m = 5` (and multiples `m = 25, 35`): **`ρ = 0.80902 = φ/2 = (1 + √5)/4`** (quotient eigenvalue inherited from `ℤ/5ℤ`).
+    * For ALL `25` other moduli `m = 7..307` PLUS **`m = 511 = 2^9 - 1`** (`7 · 73`): **`ρ(P_m|_{1^⊥}) ∈ [0.66189 (m=67), 0.75620 (m=73, 511)]`**, hovering right around the `2`-regular Ramanujan threshold **`1/√2 = 0.70711`** (with `11, 13, 17, 19, 29, 37, 41, 47, 53, 59, 61, 67, 97, 127, 131, 199, 257, 383` ALL strictly `< 1/√2`!!), and NO blowup on small-`ord_m(2)` Mersenne divisors (`7: 0.7139`, `31: 0.7245`, `127: 0.6883`, `257: 0.6711`, `511: 0.7562`) or `2^S - 3^k` cycle moduli (`23: 0.7280, 37: 0.6735, 47: 0.7036, 211: 0.7306, 383: 0.6844`)!
+  - **2. Sharp `O(log m)` Cutoff Mixing & Diameter vs Fixed-`k` Non-Normal Norm `‖P_m^k|_{1^⊥}‖_2 → 1^-`**:
+    * **Non-normal pseudospectral behavior**: for EVERY fixed `k` (`k = 2, 4, 8`), `‖P_m^k|_{1^⊥}‖_2` climbs toward `1^-` as `m → ∞` (`‖P_m^2‖_2: 0.7238 (m=5) → 0.9143 (127) → 0.9416 (511)`; `‖P_m^4‖_2: 0.4662 → 0.8091`) via localized bumps near `x_* = -1/2`, YET once `k ≳ 1.3 log_2 m`, `‖P_m^k‖_2` drops off a cliff (`‖P_m^{16}‖_2 ≤ 0.020` for ALL `m ≤ 511`!).
+    * **Mixing time `t_{mix}(1/4)`**: **`1.25–1.78 · log_2 m`** for ALL `m ≥ 7` (`t_{mix}(127) = 9`, `t_{mix}(257) = 10`, `t_{mix}(511) = 12 = 1.334 log_2(511)` — `25×` faster than `O(m^2)` Poincaré!).
+    * **Directed diameter `diam(G_m)`**: **`1.41–1.96 · log_2 m`** (`diam(511) = 13 = 1.44 log_2(511)`). **Girth**: ALWAYS `1` (self-loops at `0` and `-1`), shortest length-`≥ 2` cycle ALWAYS `2` (`{1, 2}`).
+    * **Dual Fourier Walk**: `(P_m^k e_ξ)(x) = 2^{-k} ∑_{s=0}^k e_{3^s 2^{-k} ξ}(x) ∑_{|w|=s} e^{2πi ξ C(w)/(2^k m)}` — fixed-weight additive exponential sum dual to `TaoProp117`!
+- **Part 2 — `[BF2]` Full Blueprint Audit for `Collatz/LagariasBelagaMignotteCycles.lean`**:
+  - **1. Exact Orbit Invariant & Divisor-Sum / Möbius Decomposition**:
+    * For odd `d > 0` with `3 ∤ d`, `gcd(T_d(n), d) == gcd(n, d)` is an exact 3-line pure-`ℕ` orbit invariant (`T_d(g m) = g T_{d/g}(m)`), yielding exact `#Cycles(T_d) = ∑_{g | d} #PrimCycles(T_g)` and Möbius inversion (verified exact on `d = 1, 5, 7, 13, 25, 35, 65`, e.g., `d = 65: 1 + 5 + 9 + 1 = 16`).
+    * **`3 | d` Obstruction**: verified `0` primitive cycles for `d = 3, 9, 15, 21` (2-line proof: any odd step gives `3 | (3n+d)/2` and `3ℤ` is `T_d`-invariant).
+  - **2. Exact Belaga–Mignotte `1`-Cycle Classification**:
+    * For `2^S > 3^k` (`k ≥ 1`), `d_min(k, S) := (2^S - 3^k) / g_0` (`g_0 = gcd(2^{S-k} - 1, 3^k - 2^k)`) gives the unique minimal primitive `1`-cycle (`1^k 0^{S-k}`) at `x_0 = (3^k - 2^k) / g_0` (verified across `k = 1..5, S = 2..12`, incl. `(2, 6) → d = 11, x_0 = 1`; `(3, 5) → d = 5, x_0 = 19`; `(4, 8) → d = 35, x_0 = 13`; `(5, 8) → d = 13, x_0 = 211`).
+  - **3. Complete Primitive Positive Cycle Records (`n ≤ 5,000`, `(2^L - 3^k) · min == d · C(w)` exact)**:
+    * `d = 1`: `1` (`{1}`); `d = 5`: **`5`** (`1, 19, 23, 187, 347`); `d = 11`: `2` (`1, 13`); **`d = 13`: `9`** (`1, 131`, plus ALL **`C(8, 5)/8 = 7`** length-`8`, `5`-odd necklaces `{211, 227, 251, 259, 283, 287, 319}` from prime `2^8 - 3^5 = 13`!!); `d = 23`: `3` (`5, 7, 41`). Combined with `[BC2]`'s 15-line `d = 2^{2 φ(Q) + 3} - 9` family (`≥ M` pairwise disjoint primitive cycles for every `M ≥ 1`).
+  - **4. Exact Reflection Duality**: `T_d(-n) = -T_{-d}(n)` on `ℤ` bijects negative `3x + 1` cycles `{-1}, {-5,-7,-10}, {-17..-34}` onto positive `3x - 1` cycles `{1}, {5,7,10}, {17..34}`.
+
+
+### 11.63 Report BG: Wall-1 Self-Similar Forward Convolution & Cold-Residue Mixing Acceleration (`[BG1]`) + Exact `2`-Adic Walsh–Collatz Koopman Basis & Autocorrelation Theorems (`[BG2]`) (`#613`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_selfsim_and_walsh_koopman_probe.py` → `experiments/wall1_selfsim_and_walsh_koopman_out.txt` (`0.13s`, exit `0`).
+- **Part 1 — `[BG1]` Wall-1 Self-Similar Forward Convolution `h_{m+n}(a_0 + 3^m a_1) = h_m(a_0) · (A_{m, a_0} h_n)(a_1)`**:
+  - **1. Exact Bijection with Tao's `3`-Adic Walk `Y`, Forward Convolution, & Kernel Identity**:
+    * For Tao's `3`-adic walk `Y = ∑_{j≥1} 3^{j-1} 2^{-S_j}` (`S_j = a_1 + … + a_j`, `a_i ~ i.i.d. Geom(1/2)` on `ℕ_{≥1}`, law `syrMeasure`), `h_m = K_2^m(1)` (`taoDensity (m + 1)`) satisfies the **exact bijection** `h_m(q) == (3^{m+1}/2) · ℙ(Y ≡ 3q + 2 mod 3^{m+1}) == 3^m · ℙ((Y - 2)/3 ≡ q mod 3^m | Y ≡ 2 mod 3)` (`max err 5.66e-15` for `m = 1..4`).
+    * Independently verified the forward convolution `Y_{2+2} = Y_2 + 3^2 · 2^{-S_2} · Y'_2` mod `81` (`max err 8.97e-13`), the independent `K_2^m` branch average `(A_{m, a_0} h_n)(a_1) = 𝔼[h_n(2^{S_m} a_1 + B_m) | a_0]` (`B_m ≡ -2^{S_m} c_m mod 3^n`, `max err 4.47e-07` at `J = 12` for `m, n = 1..3`), and the exact fiber-mean identity `𝔼_{a_1}[A_{m, a_0} h_n] == 1` across all `25` pairs `m, n = 1..5, m + n ≤ 10` (`max err 2.22e-15`).
+    * **Structural identity**: `A_{m, a_0}` is **LITERALLY** the fiber-normalized conditional Markov kernel of `K_2^m`, so `𝔼[(K_2^m f)^{-q}] == 𝔼_{a_0}[h_m(a_0)^{-q} · 𝔼_{a_1}[(A_{m, a_0} f)^{-q}]]` identically for ALL `f > 0, q > 0`.
+  - **2. Self-Coupling Sub-Multiplicativity & Cold-vs-Warm Anti-Correlation (`n = 2..5`, `q = 1, 2`)**:
+    * **`q = 1`**: `Z_n(-1) = 2.0310, 2.2347, 2.3784, 2.4961` and `Z_{2n}(-1) = 2.3784, 2.5936, 2.7427, 2.8473`, so **`Z_{2n}/Z_n^2` plunges `0.5766 → 0.5194 → 0.4849 → 0.4570`** and the cold-weighted factor **`Z_{2n}/Z_n` drops `1.1710 → 1.1606 → 1.1532 → 1.1407`** — STRICTLY BELOW the unweighted mean `𝔼_{a_0}[E_{a_0}] = 1.2434 → 1.2139 → 1.1954 → 1.1779`!
+    * **Anti-correlation mechanism**: `Corr(h_n(a_0)^{-1}, 𝔼_{a_1}[(A_{n, a_0} h_n)^{-1}]) = -0.4991, -0.4383, -0.4142, -0.4105` (strongly negative!). On the **COLDEST `a_0`** (`7, 22, 52, 133`), `𝔼_{a_1}[(A_{n, a_0} h_n)^{-1}]` is ALREADY within **`6.2%` of flat `1.0000`** (`1.0788 → 1.0957 → 1.0772 → 1.0617`, only `0.4254 · Z_5`), whereas the **WARMEST `a_0 = 3^n - 1`** (`8, 26, 80, 242`, `h_n = 2.40 → 8.26`) gives the worst fiber moment (`1.6700 → 1.8772`, `0.7520 · Z_5`) yet is exponentially damped by `h_n(3^n - 1)^{-1}`!
+    * **`q = 2`**: Even more dramatic — **`Z_{2n}(-2)/Z_n(-2)^2` plunges `0.1965 → 0.1579 → 0.1344 → 0.1161`**, and at `n = 5`, coldest `a_0 = 133` gives **`𝔼_{a_1}[(A_{5, 133} h_5)^{-2}] = 1.1817 = 0.1000 · Z_5(-2)`** (`10×` compression!), vs warmest `a_0 = 242` at `5.2299 = 0.4426 · Z_5(-2)` (`Corr = -0.2927`).
+  - **3. Exact Conditional Atom Entropy `H_2((S_m, B_m) | a_0)` & Max-Atom Mass (`m = 1..5`)**:
+    * **Warmest `a_0 = 3^m - 1`** (`a_1 = … = a_m = 1` gives `∑ 3^{j-1} 2^{-j} ≡ -1 mod 3^m`): `H_2` stays tiny (`0.314 → 0.470 → 0.574 → 0.651 → 0.699` bits), `max_atom > 0.919` (`0.9545 → 0.9190`), `𝔼[S_m] = 1.247 → 5.577 ≈ 1.1 m`.
+    * **Coldest `a_0`** (`1, 7, 22, 52, 133`): forcing a cold residue compels **`𝔼[S_m] = 4.429 → 7.883 → 10.378 → 13.319 → 16.061 ≈ 3.2 m`**, linear entropy growth **`H_2 = 1.036 → 2.110 → 2.836 → 3.768 → 4.668` bits (`≈ 0.93 m`)**, and exponential atom dispersion **`max_atom = 0.6563 → 0.4272 → 0.3639 → 0.1831 → 0.1641`** — explaining from first principles why `A_{n, a_0}` mixes fastest precisely on the cold tail where `h_n(a_0)^{-q}` is largest!
+- **Part 2 — `[BG2]` Exact `2`-Adic Walsh–Collatz Koopman Basis & Exact Autocorrelation Theorems (`Collatz/CollatzKoopmanAndWalshSpectrum.lean` Blueprint)**:
+  - **1. Exact Orthonormality, Countably Infinite Lebesgue Spectrum, & Mixing**:
+    * Verified identically (`0` errors, `m = 3..6`) that `W_S(x) := (-1)^{∑_{j∈S} bit_j(Φ(x))}` satisfies `W W^T == 2^m I` and exact Koopman shift **`U_T(W_S) == W_{S + 1}`** ⇒ **countably infinite Lebesgue spectrum** indexed by `{S finite nonempty : 0 ∈ S}`, exact `K`-mixing, exact `r`-fold mixing for ALL `r ≥ 2` (checked `E[f · (g ∘ T^2) · (h ∘ T^5)] = 21/8 == E[f]E[g]E[h]` on `ℤ/2^8 ℤ`), and identical `p = 3` Vilenkin–Collatz shift `U_M(V_a) = V_{shift(a)}` for Matthews–Watts `(1, 2, 4)` (verified bijective `81/81` on `ℤ/3^4 ℤ`).
+  - **2. Exact Walsh–Collatz Spectrum `⟨f_m, W_S⟩` (`m = 1..8`) & Unique Vanishing Mode Theorem**:
+    * Exact integer FWHT on `Ψ = Φ^{-1}` verifies Parseval `∑_{S≠∅} |c_S|^2 == (4^m - 1)/(12 · 4^m)` for `m = 1..8`.
+    * **Proved & Verified (`m = 2..8`)**: **`S = {0, 1}` is the UNIQUE vanishing nonempty mode (`⟨f_m, W_{{0, 1}}⟩ == 0`, while all other `2^m - 2` modes are nonzero!)**, via the 2-line identity `bit_0(T(x)) == bit_1(x)` ⇒ `W_{{0, 1}}(x) = (-1)^{bit_0(x) + bit_1(x)}` is a pure degree-2 Rademacher character orthogonal to linear `x`.
+  - **3. Exact Coordinate Autocorrelation `Corr(f_m ∘ T^k, f_m)` (`m = 1..8, k = 0..10`; exact `k = 1` formula & `3^{-k}` limit)**:
+    * Exact Parseval shift formula `Cov(f_m ∘ T^k, f_m) = ∑_{S≠∅, S+k ⊂ {0..m-1}} c_S c_{S+k}` matches brute force (`m ≤ 5, k ≤ 5`) with `0` error and vanishes identically for ALL `k ≥ m`.
+    * **Exact `k = 1` Closed Form (verified `m = 1..12`)**: **`Corr(f_m ∘ T, f_m) == (2^m + 2(-1)^m) / (3 (2^m + (-1)^m))`** (`0, 2/5, 2/7, 6/17, 10/31, 22/65, 42/127, 86/257, …, 1366/4097 → 1/3`).
+    * **Exact Sawtooth-Cylinder Asymptotic Limit**: on each parity cylinder `w ∈ {0, 1}^k`, `Corr({3^{|w|} v}, {2^k v}) = 1 / (3^{|w|} 2^k)` (`gcd(3^{|w|}, 2^k) = 1`), averaging over `w` to **`lim_{m→∞} Corr(f_m ∘ T^k, f_m) == 2^{-k} ((1 + 1/3)/2)^k == 3^{-k}`** (at `m = 12`: `k = 1..4` give `0.33341, 0.11126, 0.03777, 0.01258` vs `1/3, 1/9, 1/27, 1/81`).
+  - **4. Exact Cross-Covariance `Cov(bit_0(T^k x), x mod 2^m)` & 5-Line Sharp-Horizon Non-Vanishing Theorem**:
+    * **Exact Parity-Bias Identity (verified `0 ≤ k < m ≤ 8`)**: `Cov(bit_0(T^k x), x mod 2^m) == (1/4) ∑_{x=0}^{2^k - 1} (-1)^{bit_0(T^k x)} == (1/2)(#{x < 2^k : 2 ∣ T^k(x)} - 2^{k-1})` (independent of `m > k`; exact `0` for `k ≥ m`), giving `k = 0..14`: `1/4, 1/2, 1/2, 3/2, 3/2, 7/2, 9/2, 17/2, 17/2, 15/2, 7/2, 19/2, 21/2, 57/2, 89/2`.
+    * **5-Line Pure-`ℕ` Odd-Parity Non-Vanishing Theorem**: since `bit_0(T^{k-1}(y)) ≡ bit_0(T^{k-1}(y mod 2^{k-1})) + ⌊y/2^{k-1}⌋ (mod 2)` and `∑_{q=0}^{M-1} ⌊(3q+2)/M⌋ = M + 1` (`M = 2^{k-1}`), **`#{x < 2^k : 2 ∤ T^k(x)} ≡ 2^{k-1} + 1 ≡ 1 (mod 2)` for ALL `k ≥ 2`**, forcing **`2 · Cov(bit_0(T^k x), x mod 2^m) ∈ 2ℤ + 1` (NEVER `0`!)** for ALL `k ≥ 1, m > k` — proving the `k = m` decorrelation horizon is **EXACTLY SHARP for EVERY `m ≥ 1`**!

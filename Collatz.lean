@@ -183,3 +183,13 @@ public import Collatz.GarnerAndKorecPowerSaving
 public import Collatz.CollatzStrassenFunctionalLIL
 public import Collatz.Wall1AmenabilityAndCoboundaryBarriers
 
+-- Phase 15a: Symbolic Entropy & Parry MME, Extreme Values & Erdős–Rényi, Transfer Operator & Ruelle Zeta, p-Adic Conjugacy Nowhere-Differentiability & Mahler Schikhof, Quantitative Berry–Esseen & Edgeworth, Lagarias–Belaga–Mignotte 3x+d Cycles, Conway 1987 FRACTRAN PRIMEGAME, & Wall-1 Barrier 11 + Renewal–Hellinger–Parseval Closure
+public import Collatz.CollatzSymbolicEntropyAndParryMME
+public import Collatz.CollatzExtremeValuesAndErdosRenyi
+public import Collatz.CollatzTransferOperatorAndRuelleZeta
+public import Collatz.PadicConjugacyNonDifferentiability
+public import Collatz.CollatzBerryEsseenAndEdgeworth
+public import Collatz.LagariasBelagaMignotteCycles
+public import Collatz.ConwayFractranPrimegame
+public import Collatz.Wall1FourierCoboundaryBarrier
+
