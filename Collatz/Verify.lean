@@ -64,6 +64,9 @@ import Collatz.StoppingTimePowerSaving
 import Collatz.PrimeBandPNT
 import Collatz.TaoCramerPeak
 import Collatz.TaoBirkhoffErgodic
+import Collatz.ConwayBarrier
+import Collatz.PNTRhinLog23
+import Collatz.StripFinitenessPast94
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -4262,5 +4265,396 @@ end TaoBirkhoffErgodicAudit
 #print axioms tao_collatz_parity_law_rpow_superpoly
 #print axioms tao_collatz_parity_law_natDensityOne
 #print axioms tao_collatz_parity_law_ap_natDensityOne
+
+/-! ## 72. Canonical Statement Confirmation & Axiom Audit (`Collatz.ConwayBarrier` — **CONWAY (1972) GENERALIZED COLLATZ / FRACTRAN TURING-COMPLETENESS & UNDECIDABILITY META-BARRIER**) -/
+
+/-- Canonical unfolded statement check: `standardCollatzMap.step` equals raw `3n + 1`. -/
+theorem canonical_standardCollatzMap_step_eq (n : ℕ) :
+    standardCollatzMap.step n = if n % 2 = 0 then n / 2 else 3 * n + 1 :=
+  standardCollatzMap_step_eq n
+
+/-- Canonical unfolded statement check for Conway (1972) Reaching-`1` Undecidability (zero custom
+structures in statement): there exist `m > 0` and exact linear multipliers `a : Fin m → ℕ`
+(`m ∣ a r * r`) such that deciding `∃ t, (k ↦ a(k % m) * k / m)^[t] n = 1` is `¬ ComputablePred`. -/
+theorem canonical_conway_reaches_one_undecidable :
+    ∃ (m : ℕ) (hm : 0 < m) (a : Fin m → ℕ),
+      (∀ r : Fin m, m ∣ a r * r.val) ∧
+      ¬ ComputablePred (fun n : ℕ =>
+        ∃ t : ℕ, ((fun k : ℕ => a ⟨k % m, Nat.mod_lt k hm⟩ * k / m)^[t]) n = 1) := by
+  rcases conway_reaches_one_undecidable with ⟨g, hlin, hundec⟩
+  have hm : 0 < g.m := lt_of_lt_of_le Nat.zero_lt_one g.hm
+  refine ⟨g.m, hm, g.a, fun r => by simpa [hlin r] using g.exact r, ?_⟩
+  have hstep : g.step = fun k : ℕ => g.a ⟨k % g.m, Nat.mod_lt k hm⟩ * k / g.m := by
+    funext k
+    dsimp only [GenCollatzMap.step]
+    rw [hlin ⟨k % g.m, _⟩, add_zero]
+  simpa [hstep] using hundec
+
+/-- Canonical unfolded statement check for Conway (1972) Non-RE Non-Halting Meta-Barrier
+(zero custom structures in statement): `∀ t, (k ↦ a(k % m) * k / m)^[t] n ≠ 1` is `¬ REPred`. -/
+theorem canonical_conway_non_halting_not_re :
+    ∃ (m : ℕ) (hm : 0 < m) (a : Fin m → ℕ),
+      (∀ r : Fin m, m ∣ a r * r.val) ∧
+      ¬ REPred (fun n : ℕ =>
+        ∀ t : ℕ, ((fun k : ℕ => a ⟨k % m, Nat.mod_lt k hm⟩ * k / m)^[t]) n ≠ 1) := by
+  rcases conway_non_halting_not_re with ⟨g, hlin, hnotre⟩
+  have hm : 0 < g.m := lt_of_lt_of_le Nat.zero_lt_one g.hm
+  refine ⟨g.m, hm, g.a, fun r => by simpa [hlin r] using g.exact r, ?_⟩
+  have hstep : g.step = fun k : ℕ => g.a ⟨k % g.m, Nat.mod_lt k hm⟩ * k / g.m := by
+    funext k
+    dsimp only [GenCollatzMap.step]
+    rw [hlin ⟨k % g.m, _⟩, add_zero]
+  simpa [hstep] using hnotre
+
+/-- Canonical unfolded statement check for Conway (1972) Universal Generalized Collatz Map
+(zero custom structures in statement): ONE fixed exact linear map `k ↦ a(k % m) * k / m`
+universally simulates every `Nat.Partrec` function `f : ℕ →. ℕ`. -/
+theorem canonical_conway_universal_genCollatz :
+    ∃ (m : ℕ) (hm : 0 < m) (a : Fin m → ℕ) (c₀ : ℕ),
+      (∀ r : Fin m, m ∣ a r * r.val) ∧ Nat.Prime c₀ ∧ 5 ≤ c₀ ∧
+      ∀ {f : ℕ →. ℕ}, Nat.Partrec f →
+        ∃ e : ℕ, ∀ x y : ℕ,
+          y ∈ f x ↔ ∃ t : ℕ,
+            ((fun k : ℕ => a ⟨k % m, Nat.mod_lt k hm⟩ * k / m)^[t])
+              (c₀ * 2 ^ Nat.pair e x) = 2 ^ y := by
+  rcases conway_universal_genCollatz with ⟨g, c₀, hlin, hpr, h5, huniv⟩
+  have hm : 0 < g.m := lt_of_lt_of_le Nat.zero_lt_one g.hm
+  have hstep : g.step = fun k : ℕ => g.a ⟨k % g.m, Nat.mod_lt k hm⟩ * k / g.m := by
+    funext k
+    dsimp only [GenCollatzMap.step]
+    rw [hlin ⟨k % g.m, _⟩, add_zero]
+  refine ⟨g.m, hm, g.a, c₀, fun r => by simpa [hlin r] using g.exact r, hpr, h5, ?_⟩
+  intro f hf
+  simpa [hstep] using huniv hf
+
+#print axioms CollatzAudit.canonical_standardCollatzMap_step_eq
+#print axioms CollatzAudit.canonical_conway_reaches_one_undecidable
+#print axioms CollatzAudit.canonical_conway_non_halting_not_re
+#print axioms CollatzAudit.canonical_conway_universal_genCollatz
+#print axioms GenCollatzMap
+#print axioms GenCollatzMap.step
+#print axioms GenCollatzMap.IsLinear
+#print axioms GenCollatzMap.dvd_numerator
+#print axioms GenCollatzMap.mul_step
+#print axioms standardCollatzMap
+#print axioms standardCollatzMap_step_eq
+#print axioms standardCollatzMap_iterate_eq
+#print axioms FractranRule
+#print axioms FractranProg
+#print axioms FractranProg.stepOpt
+#print axioms FractranProg.step
+#print axioms FractranProg.step_of_stepOpt_none
+#print axioms FractranProg.iterate_of_stepOpt_none
+#print axioms FractranProg.modulus
+#print axioms FractranProg.modulus_pos
+#print axioms FractranProg.den_dvd_modulus
+#print axioms fractranCoeff
+#print axioms FractranProg.toGenCollatzMap
+#print axioms FractranProg.toGenCollatzMap_isLinear
+#print axioms FractranProg.toGenCollatzMap_step
+#print axioms FractranProg.toGenCollatzMap_iterate
+#print axioms RegInstr
+#print axioms RegProg
+#print axioms RegProg.stepOpt
+#print axioms RegProg.step
+#print axioms RegProg.Bounded
+#print axioms RegProg.Evaluates
+#print axioms RegProg.bounded_mono
+#print axioms RegProg.step_halt
+#print axioms RegProg.iterate_halt
+#print axioms RegProg.step_pc_le
+#print axioms RegProg.iterate_pc_le
+#print axioms RegProg.evaluates_deterministic
+#print axioms shiftTarget
+#print axioms RegProg.shiftExit
+#print axioms RegProg.shift
+#print axioms RegProg.length_shiftExit
+#print axioms RegProg.length_shift
+#print axioms RegProg.seq
+#print axioms RegProg.length_seq
+#print axioms RegProg.bounded_seq
+#print axioms RegProg.evaluates_seq_iff
+#print axioms RegProg.branch
+#print axioms RegProg.length_branch
+#print axioms RegProg.bounded_branch
+#print axioms RegProg.evaluates_branch_iff
+#print axioms RegProg.decLoop
+#print axioms RegProg.length_decLoop
+#print axioms RegProg.bounded_decLoop
+#print axioms RegProg.decLoop_step_unfold
+#print axioms RegProg.evaluates_decLoop_iff
+#print axioms nthPrime
+#print axioms nthPrime_prime
+#print axioms nthPrime_pos
+#print axioms nthPrime_strictMono
+#print axioms nthPrime_injective
+#print axioms nthPrime_zero
+#print axioms nthPrime_ge_five
+#print axioms statePrime
+#print axioms encRegs
+#print axioms encCfg
+#print axioms instrToFractran
+#print axioms RegProg.toFractranProg
+#print axioms RegProg.toFractranProg_stepOpt
+#print axioms RegProg.toFractranProg_iterate
+#print axioms initRegs
+#print axioms encRegs_initRegs
+#print axioms RegProg.toFractranProg_reaches_pow_two_iff
+#print axioms progInc
+#print axioms length_progInc
+#print axioms bounded_progInc
+#print axioms evaluates_progInc_iff
+#print axioms progNop
+#print axioms length_progNop
+#print axioms bounded_progNop
+#print axioms evaluates_progNop_iff
+#print axioms progZero
+#print axioms length_progZero
+#print axioms bounded_progZero
+#print axioms evaluates_progZero_iff
+#print axioms progMoveAdd
+#print axioms length_progMoveAdd
+#print axioms bounded_progMoveAdd
+#print axioms evaluates_progMoveAdd_iff
+#print axioms progMoveAdd2
+#print axioms length_progMoveAdd2
+#print axioms bounded_progMoveAdd2
+#print axioms evaluates_progMoveAdd2_iff
+#print axioms progCopyAdd
+#print axioms length_progCopyAdd_pos
+#print axioms bounded_progCopyAdd
+#print axioms evaluates_progCopyAdd_iff
+#print axioms progCopy
+#print axioms length_progCopy_pos
+#print axioms bounded_progCopy
+#print axioms evaluates_progCopy_iff
+#print axioms progSquare
+#print axioms length_progSquare_pos
+#print axioms bounded_progSquare
+#print axioms evaluates_progSquare_iff
+#print axioms progSubOrLt
+#print axioms length_progSubOrLt_pos
+#print axioms bounded_progSubOrLt
+#print axioms evaluates_progSubOrLt_iff
+#print axioms progPair
+#print axioms length_progPair_pos
+#print axioms bounded_progPair
+#print axioms evaluates_progPair_iff
+#print axioms progSqrtBody
+#print axioms progUnpairInit
+#print axioms progUnpairFinish
+#print axioms progUnpair
+#print axioms length_progUnpairInit_pos
+#print axioms length_progUnpairFinish_pos
+#print axioms length_progUnpair_pos
+#print axioms bounded_progSqrtBody
+#print axioms bounded_progUnpairInit
+#print axioms bounded_progUnpairFinish
+#print axioms bounded_progUnpair
+#print axioms evaluates_progUnpair_iff
+#print axioms compileCodeRegs
+#print axioms scratch_le_compileCodeRegs
+#print axioms precLoopBody
+#print axioms rfindLoopBody
+#print axioms compileCode
+#print axioms length_precLoopBody_pos
+#print axioms length_rfindLoopBody_pos
+#print axioms length_compileCode_pos
+#print axioms bounded_precLoopBody
+#print axioms bounded_rfindLoopBody
+#print axioms bounded_compileCode
+#print axioms compileCode_evaluates_iff
+#print axioms compileCodeTop
+#print axioms compileCodeTopRegs
+#print axioms two_le_compileCodeTopRegs
+#print axioms length_compileCodeTop_pos
+#print axioms bounded_compileCodeTop
+#print axioms compileCodeTop_evaluates_iff
+#print axioms compileCodeTop_clean
+#print axioms compileCodeTop_evaluates_initRegs_iff
+#print axioms codeToFractran
+#print axioms codeToGenCollatz
+#print axioms codeStartPrime
+#print axioms codeToGenCollatz_isLinear
+#print axioms codeStartPrime_prime
+#print axioms codeStartPrime_ge_five
+#print axioms codeToFractran_reaches_pow_two_iff
+#print axioms codeToGenCollatz_reaches_pow_two_iff
+#print axioms codeToGenCollatz_dom_iff
+#print axioms codeToFractran_halts_iff
+#print axioms conway_partrec_simulation
+#print axioms partrec_univFun
+#print axioms univCode
+#print axioms eval_univCode_eq
+#print axioms univGenCollatz
+#print axioms univStartPrime
+#print axioms univGenCollatz_isLinear
+#print axioms conway_universal_genCollatz
+#print axioms conway_fixed_map_power_of_two_undecidable
+#print axioms univZeroCode
+#print axioms eval_univZeroCode_mem_iff
+#print axioms reachesOneGenCollatz
+#print axioms reachesOneFractran
+#print axioms reachesOneStartPrime
+#print axioms reachesOneGenCollatz_isLinear
+#print axioms reachesOne_iff_dom
+#print axioms conway_reaches_one_undecidable
+#print axioms conway_non_halting_not_re
+#print axioms conway_fractran_halting_undecidable
+
+/-! ## 73. Canonical Statement Confirmation & Axiom Audit (`Collatz.PNTRhinLog23` — **BEATING GEORGES RHIN 1987 (`κ = 749/100 = 7.49 < 7.616`) VIA MATHLIB `WeakPNT` & ZERO-PNT EXPLICIT `κ = 831/100 = 8.31`**) -/
+
+/-- Canonical unfolded statement check for Track B (`κ = 749/100 = 7.49 < 7.616`, BEATING Rhin 1987):
+`∃ c > 0, ∀ k S ≥ 1, c * k^(-749/100) ≤ |S * Real.log 2 - k * Real.log 3|`. -/
+theorem canonical_pnt_rhin_linear_form_log2_log3_749 :
+    ∃ c : ℝ, 0 < c ∧ ∀ k S : ℕ, 1 ≤ k → 1 ≤ S →
+      c * (k : ℝ) ^ (-(749 / 100 : ℝ)) ≤ |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  pnt_rhin_linear_form_log2_log3_749
+
+/-- Canonical unfolded statement check for Track B full 3-term linear independence of `{1, log 2, log 3}`
+at `κ = 749/100 = 7.49 < 7.616` (BEATING Rhin 1987). -/
+theorem canonical_pnt_rhin_linear_independence_1_log2_log3_749 :
+    ∃ c : ℝ, 0 < c ∧ ∀ u0 u1 u2 : ℤ, u1 ≠ 0 ∨ u2 ≠ 0 →
+      c * ((max u1.natAbs u2.natAbs : ℕ) : ℝ) ^ (-(749 / 100 : ℝ)) ≤
+        |(u0 : ℝ) + (u1 : ℝ) * Real.log 2 + (u2 : ℝ) * Real.log 3| :=
+  pnt_rhin_linear_independence_1_log2_log3_749
+
+/-- Canonical unfolded statement check for the Track B universal polynomial cycle-period lower bound
+`c * nmin^(100/849) ≤ k` (zero amplitude restriction, stated directly on `syracuseIter`). -/
+theorem canonical_pnt_syracuse_cycle_period_poly_lower_749 :
+    ∃ c : ℝ, 0 < c ∧ ∀ {n₀ k nmin : ℕ}, 1 < n₀ → Odd n₀ → 0 < k → syracuseIter k n₀ = n₀ →
+      (∀ j < k, nmin ≤ syracuseIter j n₀) →
+      c * (nmin : ℝ) ^ ((100 : ℝ) / 849) ≤ (k : ℝ) := by
+  rcases pnt_syracuse_cycle_period_poly_lower_749 with ⟨c, hc, hbd⟩
+  refine ⟨c, hc, fun {n₀ k nmin} hn hodd hk hcyc hmin => ?_⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j, hj, hjeq⟩
+  have hle : (nmin : ℝ) ≤ (syrCycleMin n₀ k : ℝ) := Nat.cast_le.mpr (hjeq ▸ hmin j hj)
+  have hpow : (nmin : ℝ) ^ ((100 : ℝ) / 849) ≤ (syrCycleMin n₀ k : ℝ) ^ ((100 : ℝ) / 849) :=
+    Real.rpow_le_rpow (Nat.cast_nonneg _) hle (by positivity)
+  exact le_trans (mul_le_mul_of_nonneg_left hpow hc.le) (hbd hn hodd hk hcyc)
+
+/-- Canonical unfolded statement check for Track A (100% zero-PNT explicit `κ = 831/100 = 8.31`):
+`10^(-526) * k^(-831/100) ≤ |S * Real.log 2 - k * Real.log 3|` for all `k, S ≥ 1`. -/
+theorem canonical_explicit_rhin_log2_log3_831 (k S : ℕ) (hk : 1 ≤ k) (hS : 1 ≤ S) :
+    (10 : ℝ) ^ (-526 : ℤ) * (k : ℝ) ^ (-(831 / 100 : ℝ)) ≤
+      |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  explicit_rhin_log2_log3_831 k S hk hS
+
+#print axioms CollatzAudit.canonical_pnt_rhin_linear_form_log2_log3_749
+#print axioms CollatzAudit.canonical_pnt_rhin_linear_independence_1_log2_log3_749
+#print axioms CollatzAudit.canonical_pnt_syracuse_cycle_period_poly_lower_749
+#print axioms CollatzAudit.canonical_explicit_rhin_log2_log3_831
+#print axioms explicit_rhin_log2_log3_831
+#print axioms explicit_rhin_1_log2_log3_831
+#print axioms explicit_syracuse_cycle_period_poly_lower_831
+#print axioms pnt_rhin_linear_form_log2_log3_749
+#print axioms pnt_rhin_linear_independence_1_log2_log3_749
+#print axioms pnt_syracuse_cycle_period_poly_lower_749
+#print axioms pnt_syracuse_cycle_period_poly_lower_2_17
+
+/-! ## 74. Canonical Statement Confirmation & Axiom Audit (`Collatz.StripFinitenessPast94` — **UNCONDITIONAL CYCLE FINITENESS STRICTLY PAST `9/4 = 2.25` (`C = 2253/1000`, ALLOWING `11`!) & ZERO-PNT EXPLICIT PLATEAU IV CEILINGS (`C = 2219/1000`)**) -/
+
+/-- Canonical unfolded statement check for Track B (`110`-cell pure-kernel `rfl` cert + Mathlib `WeakPNT`
+`κ = 7.49 < 7.616`): only FINITELY MANY odd `n₀ > 1` lie on any positive Syracuse cycle (arbitrary
+period `k`, arbitrary wave count `m`, zero primitivity required) with `1000 * nmax ≤ 2253 * nmin`
+(`2.253 > 9/4`, genuinely allowing consecutive `11` steps!). -/
+theorem canonical_syracuse_cycles_amplitude_le_2253_finite :
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧
+      ∃ (k nmin nmax : ℕ), 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+        (∀ j < k, nmin ≤ syracuseIter j n₀) ∧
+        (∀ j < k, syracuseIter j n₀ ≤ nmax) ∧
+        1000 * nmax ≤ 2253 * nmin} := by
+  refine syracuse_cycles_amplitude_le_2253_finite.subset ?_
+  rintro n₀ ⟨hn, hodd, k, nmin, nmax, hk, hcyc, hmin, hmax, hamp⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  exact ⟨hn, hodd, k, hk, hcyc, by omega⟩
+
+/-- Canonical unfolded statement check for Track B full `11`-free ceiling (`20`-cell pure-kernel `rfl`
+cert): only FINITELY MANY odd `n₀ > 1` lie on any Syracuse cycle with `10000 * nmax ≤ 22499 * nmin`. -/
+theorem canonical_syracuse_cycles_amplitude_le_22499_finite :
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧
+      ∃ (k nmin nmax : ℕ), 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+        (∀ j < k, nmin ≤ syracuseIter j n₀) ∧
+        (∀ j < k, syracuseIter j n₀ ≤ nmax) ∧
+        10000 * nmax ≤ 22499 * nmin} := by
+  refine syracuse_cycles_amplitude_le_22499_finite.subset ?_
+  rintro n₀ ⟨hn, hodd, k, nmin, nmax, hk, hcyc, hmin, hmax, hamp⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  exact ⟨hn, hodd, k, hk, hcyc, by omega⟩
+
+/-- Canonical unfolded statement check for Track A Zero-PNT Explicit Plateau IV ceilings (`14`-cell
+pure-kernel `rfl` cert): every primitive nontrivial odd Syracuse cycle with `1000 * nmax ≤ 2219 * nmin`
+obeys the explicit computable ceilings `k ≤ 10 ^ 2960`, `nmin ≤ 3 ^ 59000`, and `n₀ ≤ 3 ^ 59001`. -/
+theorem canonical_syracuse_cycle_amplitude_le_2219_explicit_bounds {n₀ k nmin nmax : ℕ}
+    (hn : 1 < n₀) (hodd : Odd n₀) (hk : 0 < k) (hcyc : syracuseIter k n₀ = n₀)
+    (hprim : ∀ i < k, ∀ j < k, syracuseIter i n₀ = syracuseIter j n₀ → i = j)
+    (hmin : ∀ j < k, nmin ≤ syracuseIter j n₀)
+    (hmax : ∀ j < k, syracuseIter j n₀ ≤ nmax)
+    (hamp : 1000 * nmax ≤ 2219 * nmin) :
+    k ≤ 10 ^ 2960 ∧ nmin ≤ 3 ^ 59000 ∧ n₀ ≤ 3 ^ 59001 := by
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  rcases syracuse_cycle_amplitude_le_2219_explicit_bounds hn hodd hk hcyc hprim (by omega) with
+    ⟨hk_le, hmin_le, hn0_le⟩
+  exact ⟨hk_le, le_trans h1 hmin_le, hn0_le⟩
+
+#print axioms CollatzAudit.canonical_syracuse_cycles_amplitude_le_2253_finite
+#print axioms CollatzAudit.canonical_syracuse_cycles_amplitude_le_22499_finite
+#print axioms CollatzAudit.canonical_syracuse_cycle_amplitude_le_2219_explicit_bounds
+#print axioms CTree
+#print axioms CTree.get
+#print axioms StripCert
+#print axioms certPrefactor
+#print axioms leB
+#print axioms ltB
+#print axioms eqB
+#print axioms checkAllBits
+#print axioms rangeMaxTree
+#print axioms checkStripHeader
+#print axioms checkStripMono
+#print axioms checkStripCell
+#print axioms checkStripCert
+#print axioms validStripWords_card_le_of_cert
+#print axioms syracuse_cycle_period_le_of_cert
+#print axioms syracuse_exists_primitive_period
+#print axioms rat_lt_three_rpow_of_pow_lt
+#print axioms syracuse_primitive_cycles_strip_finite_of_poly_period
+#print axioms syracuse_cycles_strip_finite_of_poly_period
+#print axioms syracuse_cycles_strip_finite_of_cert
+#print axioms syracuse_primitive_cycles_strip_finite_of_cert
+#print axioms syracuse_cycle_explicit_r_lt_of_cert
+#print axioms cert2219
+#print axioms cert22499
+#print axioms cert2253
+#print axioms cert2219_valid
+#print axioms cert22499_valid
+#print axioms cert2253_valid
+#print axioms cert2219_prefactor_le_two
+#print axioms cert22499_prefactor_le_two
+#print axioms cert2253_prefactor_le_two
+#print axioms syracuse_cycle_period_lower_of_linear_form
+#print axioms syracuse_cycle_amplitude_le_2219_explicit_bounds_of_rhin831
+#print axioms syracuse_cycles_amplitude_le_2219_finite_of_poly
+#print axioms syracuse_primitive_cycles_amplitude_le_2219_finite_of_poly
+#print axioms syracuse_cycles_amplitude_le_22499_finite_of_poly
+#print axioms syracuse_primitive_cycles_amplitude_le_22499_finite_of_poly
+#print axioms syracuse_cycles_amplitude_le_2253_finite_of_poly
+#print axioms syracuse_primitive_cycles_amplitude_le_2253_finite_of_poly
+#print axioms syracuse_cycle_amplitude_le_2219_explicit_bounds
+#print axioms syracuse_cycles_amplitude_le_2219_finite
+#print axioms syracuse_primitive_cycles_amplitude_le_2219_finite
+#print axioms syracuse_cycles_amplitude_le_22499_finite
+#print axioms syracuse_primitive_cycles_amplitude_le_22499_finite
+#print axioms syracuse_cycles_amplitude_le_2253_finite
+#print axioms syracuse_primitive_cycles_amplitude_le_2253_finite
+#print axioms strip_2253_allows_consecutive_ones
 
 end CollatzAudit

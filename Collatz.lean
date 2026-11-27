@@ -45,6 +45,7 @@ public import Collatz.TaoTheorem11
 public import Collatz.Barriers
 public import Collatz.TagSystem
 public import Collatz.CounterexampleMaps
+public import Collatz.ConwayBarrier
 
 -- Record Krasikov–Lagarias ReachesOne Lower Bounds & Effective Stopping-Time Equality
 public import Collatz.StoppingTimeEquality
@@ -91,3 +92,7 @@ public import Collatz.TaoFLLN
 public import Collatz.LagariasWeissLaw
 public import Collatz.TaoCramerPeak
 public import Collatz.TaoBirkhoffErgodic
+
+-- Beating Rhin (1987) (κ = 7.49 < 7.616) & Unconditional Strip Finiteness Past 9/4 (C = 2.253)
+public import Collatz.PNTRhinLog23
+public import Collatz.StripFinitenessPast94
