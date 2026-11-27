@@ -1154,3 +1154,189 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
   - **Cert 1 (`C = 2219/1000`, `C' = 131072/59049`, `ρ = 449/400`)**: pruned to **`14` cells** (`multi = 1`, `i₁ = 9`, `A_strip = 1.2598 ≤ 2`, `(449/400)^{931/100} = 2.9325 < 3`).
   - **Cert 2 (`C = 22499/10000`, `C' = 9/4`, `ρ = 5651/5000`)**: **`20` cells** (`multi = 1`, `i₁ = 12`, `A_strip = 1.1766 ≤ 2`, `(5651/5000)^{849/100} = 2.8268 < 3`).
   - **Cert 3 (`C = 2253/1000`, `C' = 1127/500`, `ρ = 11363/10000`, strictly past `9/4`, allows `11`)**: pruned to **`110` cells** (`multi = 2`, `i₁ = 71`, `A_strip = 1.9255 ≤ 2`, `(11363/10000)^{849/100} = 2.9589 < 3`).
+
+
+
+### 11.17 Full Lagarias–Weiss (1992) Gaussian CLT & Multi-Block Total-Variation Coupling Down to `n^ε` (`#288` / `#293`)
+
+- **Script & Verified Output**: `experiments/collatz_clt_probe.py` → `experiments/collatz_clt_probe_out.txt` (exit `0` in `78.50s`, zero `uint64` overflows, exact cyclic linear solve for `Φ`, exact `3`-adic DP for `osc3`, exact integer enumeration over all `5,000,000` odd integers at `X = 10^7` + exact Python big-int Monte Carlo up to `X = 2^{50} ≈ 1.13 × 10^{15}`).
+- **Mathematical Audit of the Multi-Block `m_0`-Lift Architecture (Resolving `#288` & Stress-Testing `#293`)**:
+  1. **Shifted Prop 1.17 (`Φ(d, d + m_0; θ, ξ)`) & Exact Phase Transition at `m_0 / d = log_3(4/3) ≈ 0.26186`**:
+     - Exact zero-truncation cyclic linear solve on `ZMod(3^{d + m_0})` (`L = d + m_0 ≤ 10`) confirms clean decay whenever `m_0 / d → 0`: at `m_0 = 1`, `max_{3 ∤ ξ} |Φ(d, d+1; 0, ξ)|` drops `0.58175 → 0.37641 → 0.21566 → 0.13431 → 0.08767 → 0.06680 → 0.05188 → 0.04327 → 0.03611` (`d = 1..9`, beating baseline `m_0 = 0`'s `0.04803` at `d = 9`!); at `m_0 = 2`, drops `0.78935 → 0.53972 → 0.35219 → 0.24986 → 0.19063 → 0.13902 → 0.10260 → 0.07546` (`d = 1..8`). Uniformity across nonzero `θ ∈ {0, 0.13, 0.25, 0.37, 0.50}` holds identically (`m_0 = 1`: `max_θ` drops `0.45105 → 0.11489` over `d = 3..8`; `m_0 = 2`: `0.70412 → 0.19204` over `d = 2..7`).
+     - **Sharp `m_0 / d` Phase Transition (Explicit Counterexample `ξ = 2^{2d}`)**: For every fixed `r = m_0 / d > log_3(4/3) ≈ 0.26186`, `2^{2d} · syrPrefixMod_{d+m_0}(a) / 3^{d+m_0} → 0` whenever `|a| ≤ 2d` (probability `→ 1/2`), forcing **`liminf_{d → ∞} |Φ(d, d + r d; 0, 2^{2d})| ≥ 1/2`**! Confirmed both at small `d` (`ξ = 2^{2d}` literally achieves the exact global maximum `max_{3 ∤ ξ} |Φ|` to 6 digits at `(2,2), (3,2), (4,3), (5,4), (6,4)`) and at large `d` (`20,000` i.i.d. samples):
+       * `r = 0.50 (> 0.262)`: `|Φ(2^{2d})| = 0.2637 (d=10) → 0.4535 (d=20) → 0.4972 (d=40) → 0.5029 (d=80)` (rebounds to `1/2`!).
+       * `r = 0.35 (> 0.262)`: `0.0890 (d=10) → 0.1103 (d=20) → 0.3455 (d=40) → 0.4979 (d=80)` (non-monotonic rebound to `1/2`!).
+       * `r = 0.20 (< 0.262)`: `0.0110 → 0.0074 → 0.0016 → 0.0094` (pure `O(1/√N)` MC noise around `0`!).
+     - **Lean 4 Floor-Recurrence Audit (`[1E]`)**: At `θ = 0.13`, `H_{m_0}(L, ξ) = |Φ(L - m_0, L; θ, ξ)|` obeys the exact `TaoProp117Theta` 2-step cosine inequality for **ALL `L ≥ m_0 + 2`** (`max(LHS - RHS) = -9.50e-5` for `m_0 = 1`, `-3.04e-6` for `m_0 = 2`), **BUT violates it at the boundary `L = m_0 + 1`** (`+0.0701` for `m_0 = 1`, `+0.1214` for `m_0 = 2`). Hence `tao_prop_117_uniform_abstract` cannot be invoked verbatim as a black box — Lean formalization needs the clean 1-parameter floor generalization `tao_prop_117_uniform_floor` (`m_floor = m_0`, clamping `valDropAbsFloor` at `m - k ≤ m_floor + 1`, with base threshold `m₀' = max(m₀, 20(m_floor + 2))`), which yields `|Φ(d, d+m_0; θ, ξ)| ≤ C_B ((m_0 + 1)/(d + m_0))^B` and pairs cleanly with geometric-mean `m_0 = ⌊(log X)^{1/2}⌋`.
+  2. **Exact Lifted `osc3(n_0, n_0 + m_0)` & Unnormalized `∑_S osc3` Simplification**:
+     - Exact DP (`n_0 = 4..9`, `m_0 = 1, 2, 3`, `L ≤ 10`) verifies exponential top-trit decay for both fixed-`Z_0` `W^+` and `syrMeasure(m_0)`-glued `Ω`: at `m_0 = 1`, `W^+ osc(2 n_0)/p` drops `1.2571 → 1.1323 → 0.9913 → 0.8551 → 0.7392 → 0.6453` (step ratios `≈ 0.866 = √(3/4)`!), and unnormalized `∑_S osc3(n_0, n_0+1; W^+)` drops `1.1209 → 0.7375` (`n_0 = 4..9`); `m_0 = 2` drops `1.6470 → 1.2791` (`n_0 = 4..8`); `Ω` is systematically `~2×` smaller (`0.3813` at `(9,1)`, `0.5807` at `(8,2)`).
+     - **Direct Sum-Over-`S` Telescoping Shortcut**: Summing `osc3(m_1, n_0; W_{n_0, S})` over ALL `S ∈ ℕ` before telescoping eliminates `syrSumProb_central_lower` and the `|S - 2n| ≤ C√n` window completely (`∑_S p_{n-k, S-S_2} = 1`), giving `∑_S osc3(m_1, n_0; W_{n_0, S}) ≤ C_A m_1^{-A}` directly from audited `osc3_syrSumWeight_close_regime`!
+  3. **Empirical TV & Worst-Case `Z_0 mod 3^{m_0}` Uniformity up to `4.16×` Past Terras (`c_T = 1/(2 log 2) = 0.72135`)**:
+     - Exact enumeration on `I_odd(X)` (`X = 10^5, 10^6, 10^7`) + MC (`X = 2^{40}, 2^{50}`):
+
+| `c` (`c / c_T`) | `X = 10^5` (`50k` exact) `d_TV` | `X = 10^6` (`500k` exact) `d_TV` | `X = 10^7` (`5M` exact) `d_TV` | `X = 2^{40}` (`250k` MC) `d_TV` | `X = 2^{50}` (`200k` MC) `d_TV` (`KS_cc`) | `X = 10^7` worst `Z_0` (`m_0=1/2/3`) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.5` (`0.69×`) | `0.0017` | `0.0005` | `0.0004` | `0.0026` | `0.0049` (`0.0345`) | `0.0006 / 0.0011 / 0.0038` |
+| `1.0` (`1.39×`) | `0.0296` | `0.0114` | `0.0086` | `0.0059` | `0.0053` (`0.0242`) | `0.0091 / 0.0103 / 0.0126` |
+| `1.5` (`2.08×`) | `0.0762` | `0.0507` | `0.0490` | `0.0168` | `0.0095` (`0.0198`) | `0.0491 / 0.0498 / 0.0517` |
+| `2.0` (`2.77×`) | `0.1615` | `0.1198` | `0.1093` | `0.0487` | `0.0364` (`0.0197`) | `0.1095 / 0.1102 / 0.1118` |
+| `2.5` (`3.47×`) | `0.2175` | `0.1874` | `0.1592` | `0.1032` | `0.0803` (`0.0424`) | `0.1594 / 0.1600 / 0.1620` |
+| `3.0` (`4.16×`) | `0.2632` | `0.2279` | `0.2079` | `0.1413` | `0.1151` (`0.0664`) | `0.2083 / 0.2089 / 0.2097` |
+
+     - At `X = 10^7` (exact `5M`), worst-case TV across all `27` residue classes mod `27` differs from `m_0 = 0` by `< 0.004` at EVERY `c ∈ [0.5, 3.0]`, confirming uniform-in-`Z_0` `3`-adic mixing.
+  4. **Lagarias–Weiss (1992) Stopping-Time CLT Down to `N^ε` & First-Passage Gap**:
+     - Exact theoretical asymptotic constants:
+       * Syracuse `σ_ε(N)`: `μ = (1-ε)/log(4/3) · ln N = 3.47606 (1-ε) ln N`, `σ = (√2 log 2 / log(4/3)^{3/2}) √((1-ε) ln N) = 6.35289 √((1-ε) ln N)` (note: `6.35289`, slightly correcting `#293`'s `6.3423`).
+       * Standard Collatz `τ_ε(N)`: `μ = 10.42818 (1-ε) ln N`, `σ = (√2 log 6 / log(4/3)^{3/2}) √((1-ε) ln N) = 16.42198 √((1-ε) ln N)`.
+       * Compressed Collatz `τ^{comp}_ε(N)`: `μ = 6.95212 (1-ε) ln N`, `σ = (√2 log 3 / log(4/3)^{3/2}) √((1-ε) ln N) = 10.06909 √((1-ε) ln N)`.
+     - At `X = 2^{50}` (`150k` MC, `ln X = 34.657`): `Std(Z)` locks onto `1.00` across all 3 cutoffs (`ε = 0.50`: `1.0193`, `KS = 0.0630`; `ε = 0.25`: **`1.0007`**, `KS = 0.0481`, `mean/th = 1.0338`; `ε = 0.10`: `1.0237`, `KS = 0.0482`), with all 4 process variants (`σ_ε`, exact `τ_ε`, `σ_ε + S_{σ_ε}`, compressed `S_{σ_ε}`) matching to `≤ 0.002` in `Std(Z)`. Remaining `+0.10..+0.17` mean bias and `+0.67..+1.03` skewness match the intrinsic `O(1/√(ln X))` inverse-Gaussian + overshoot Berry–Esseen terms of the random walk itself.
+     - **First-Passage vs Endpoint Gap `G_ε(0) = P(σ_ε(N) ≤ m(0) ∧ Syr^{m(0)}(N) > N^ε)`**:
+       * `ε = 0.50`: `0.0603 (10^5) → 0.0506 (10^6) → 0.0464 (10^7) → 0.0426 (2^{40}) → 0.0393 (2^{50})`, with `G_{0.50}(0) · √(ln X) ∈ [0.186, 0.232]` (clean `Θ(1/√(ln X))`!).
+       * `ε = 0.25`: `0.0674 (10^6) → 0.1114 (10^7, '27'-excursion transient) → 0.0484 (2^{40}) → 0.0338 (2^{50}, G · √(ln X) = 0.199)`.
+       * `ε = 0.10`: identically `0.0000` for `X ≤ 10^7` because `⌊N^{0.10}⌋ ≤ 5` traps all orbits at `{1, 3, 5} → 1`, turning on at `X = 2^{40}` (`0.0056`, `N^{0.10} ≈ 16`) and reaching `0.0493` (`G · √(ln X) = 0.290`) at `X = 2^{50}` (`N^{0.10} ≈ 32`).
+  5. **2-Block Joint Increment Independence & Donsker Coupling (`m_1 = ⌊1.0 ln X⌋`, `m_2 = ⌊2.5 ln X⌋`, `3.47×` past Terras)**:
+     - 2D joint TV `d_TV((S_{m_1}, S_{m_2} - S_{m_1}), NB(m_1) ⊗ NB(m_2 - m_1))` drops cleanly **`0.2541 (10^6) → 0.2114 (10^7) → 0.1297 (2^{40}) → 0.1038 (2^{50})`**, while `Corr(S_{m_1}, S_{m_2} - S_{m_1})` vanishes **`-0.0668 → -0.0618 → -0.0306 → -0.0221`** (residual finite-`X` dependence comes from orbits hitting `1` early).
+
+
+
+### 11.18 Exact `2`-Adic Algebraic Equal-Time Coalescence of Consecutive Pairs `(n, n + 1)` Under Compressed Collatz `T` (`#301`)
+
+- **Script & Verified Output**: `experiments/coalescence_probe.py` → `experiments/coalescence_probe_out.txt` (exit `0` in `49.31s`, zero accidental collisions across `100,000` `2`-adic seeds up to `t = 10,000` and `1,060,000` real-orbit pairs).
+- **Exact `2`-Adic Invariant**: Writing `n = 2^t q + r` (`0 ≤ r < 2^t`), `T^t(2^t q + r) = 3^{o_t(r)} q + T^t(r)` and `T^t(2^t q + r + d) = 3^{o_t(r + d)} q + T^t(r + d)`. Thus `T^t(n) = T^t(n + d)` identically for ALL `n ≡ r (mod 2^t)` iff `o_t(r) = o_t(r + d)` AND `T^t(r) = T^t(r + d)` (yielding exact pruned BFS state `(x, y, o_x, o_y)` with children `q = 0` and `q = 1` shifting `(x, y) ↦ (x + 3^{o_x}, y + 3^{o_y})`).
+- **Part 1 — Exact `2`-Adic Tree Enumeration (`t = 1..26`, `67,108,864` classes in `0.51s`)**:
+  - `c_alg(3) = 1/8 = 0.1250000`, `c_alg(4) = 3/16 = 0.1875000`, `c_alg(5) = 1/4 = 0.2500000`, `c_alg(8) = 82/256 = 0.3203125`, `c_alg(12) = 1476/4096 = 0.3603516` (`2,620` uncoalesced nodes), `c_alg(16) = 25241/65536 = 0.3851471`, `c_alg(20) = 421643/1048576 = 0.4021101`, `c_alg(24) = 6966495/16777216 = 0.4152355`, **`c_alg(26) = 28247507/67108864 = 0.4209207`**.
+  - Shifts `d = 1..6` at `t = 21`: `0.40566, 0.28466, 0.17310, 0.20420, 0.18719, 0.13509` (even `d = 2^k` beats odd neighbors via `k`-step halving reduction to `d = 1`). Exact simultaneous triple `(n, n + 1, n + 2)` coalescence hits `1/32 = 0.03125` at `t = 5` and **`0.163098`** at `t = 20`.
+- **Part 2 — Large-`t` Chunked `2`-Adic MC (`100,000` seeds to `t = 5,000`, `25,000` seeds to `t = 10,000`)**:
+  - **Sharp Verdict: `c_alg(t) → 1` unmistakably (NO plateau below `1`), governed by the exact 1D partially-absorbing random-walk law `S(t) = 1 - c_alg(t) ≈ A · erfcx(b √t) ~ C / √t`!**
+  - Survival `S(t) = 1 - c_alg(t)`: `0.6553 (t=10) → 0.4770 (100) → 0.3361 (500) → 0.2719 (1000) → 0.2124 (2000) → 0.1467 (5000) → 0.1084 (10000)` (`c_alg(10,000) = 0.89160 ± 0.00197`).
+  - Local log-log slope `-d log S / d log t` climbs monotonically toward `1/2`: `0.121 (t=30) → 0.155 (100) → 0.256 (500) → 0.316 (1000) → 0.377 (2000) → 0.412 (4000) → 0.427 (7000) → 0.445 (10000)`.
+  - Two-parameter **1D absorbing-RW fit `S(t) = A · erfcx(b √t)`** over `t ∈ [50, 10000]` fits to MC noise precision (**`RMSE = 0.00189`, `max|err| = 0.00464`**!) with `A = 0.68222, b = 0.03508` (crossover `t_c = 1/b^2 ≈ 813`), predicting **`S(t) ~ 10.97 / √t`** (`S(10000) √10000 = 10.84`).
+- **Part 3 — Exact Diagnostic Mechanism**:
+  - On surviving uncoalesced pairs, parity bits decorrelate rapidly (`Corr(b_x, b_y | alive) = -0.094` at `t=10` → `0.000 ± 0.009` for `t ≥ 100`, `P(b_x = b_y) = 0.500`), while `D_t = o_t(r) - o_t(r+1)` behaves as a symmetric mean-`0` 1D walk conditioned to avoid absorption (`Var(D_t)/t` rises `0.618 (t=200) → 0.775 (t=5000)` toward the Brownian meander limit `1.00`).
+  - **Crucial positive hitting probability on returns to `D_t = 0`**: `P(Δ_t = 0 | fresh return to D_t = 0)` stabilizes to a **strictly positive constant `p_* ≈ 0.0641`** (`0.0696` in `[101,250]` → `0.0676` → `0.0660` → `0.0648` → `0.0642` across `102,377` fresh returns in `[2001, 5000]`), while `P(Δ_t = 0 | all D_t = 0) → 0.0367` (matching `b = 0.0351` directly!).
+  - Unbiased integer gap `Δ_t = T^t(r+1) - T^t(r)` at late fresh returns (`t ∈ [1001, 5000]`, `N = 194,336`) is **tight (`med |Δ_t| = 5`, `P(|Δ_t| ≤ 5) = 51.6%`, `P(|Δ_t| ≤ 1) = 21.8%`) and exactly sign-symmetric** (`Δ = -5..+5`: `0.0132, 0.0626, 0.0393, 0.0343, 0.0770, [0.0645], 0.0771, 0.0340, 0.0398, 0.0619, 0.0125`, with sharp resonance peaks at `±1, 0, ±4`).
+- **Part 4 — Real-Orbit vs `2`-Adic Coalescence (`[1, 10^6]` exact + `2^{30}, 2^{50}, 2^{100}` MC)**:
+  - On ALL `1,000,000` consecutive pairs in `[1, 10^6]`: **`alg_coal>1 = 477,245`**, **`same_tau = 477,245`**, **`same_tau & NOT alg_coal>1 = 0`**, **`acc_eq>1 = 0`**, **`uneq_coal>1 = 522,754`**, `hit1_disjoint = 1` (solely `(1, 2)`). That is, **100.0000% of equal-stopping-time consecutive pairs in `[1, 10^6]` (and 100% of `60,000` pairs at `2^{30}, 2^{50}, 2^{100}`) come from exact `2`-adic algebraic coalescence**, with `0` accidental collisions!
+  - High-scale convergence tracks `2`-adic `c_alg(mean_tau)` to 3 digits: `[10^5, 10^6]` `0.4803` (`c_alg(90) = 0.5144`), `X = 2^{30}` `0.5368` (`c_alg(146) = 0.5534`), `X = 2^{50}` `0.5797` (`c_alg(242) = 0.5970`), **`X = 2^{100}` `0.6619` (`c_alg(484) = 0.6609`)**.
+- **Lean 4 / Proof-Feasibility Assessment**:
+  - **Immediately formalizable in Lean 4 (pure finite `2`-adic arithmetic, zero `MeasureTheory`)**: explicit lower bounds on equal-time coalescence density for `(n, n + 1)` (e.g., `c_alg(8) = 82/256 = 32.03%`, `c_alg(12) = 1476/4096 = 36.04%` with only `2,620` leaves, or `c_alg(16) = 38.51%`, plus `c_alg^{(d)}` and triples `(n, n+1, n+2)`) giving unconditional positive lower natural density of `totalStoppingTime(n) = totalStoppingTime(n+1)` and `∃ t, collatzIter t n = collatzIter t (n + 1)`!
+  - **Asymptotic proof `c_alg(t) → 1` (`HasNatDensityOne`)**: **genuinely deep/open** — proving `c_alg(t) → 1` requires proving recurrence + positive hitting probability of the nonlinear `2`-adic conjugacy odometer `Ψ(b) = Φ(Φ^{-1}(b) + 1)` (i.e., controlling the joint distribution of `(o_t(r) - o_t(r+1), (c_t(r+1) - c_t(r))/2^t)` without assuming independence of `b(r)` and `b(r+1)`), which is at the level of the open Equal-Delay / Consecutive-Coalescence Conjecture.
+
+
+
+### 11.19 Wall-1 `3`-Adic `syrMeasure` Multifractal Spectrum (`k = 1..16`), Record Krasikov–Lagarias `γ_{15} = 0.8813`, and Exact `mod 2^r` Collapse Theorem (`#305`)
+
+- **Script & Verified Output**: `experiments/krasikov_syr_multifractal_probe.py` → `experiments/krasikov_syr_multifractal_probe_out.txt` (exit `0` in `25.54s`; exact `O(3^k)` solver with `< 1e-13` residual up to `k = 16`, `14,348,907` states in `0.77s`).
+- **Part 1 — Exact `3`-Adic `syrMeasure_k` Extremes `m_k, M_k` (`k = 1..16`)**:
+  - Using exact `KrasikovTaoDuality` identities (`3^k μ_k(3i+2) = 2 h_k(i)` and `3^k μ_k(y) = h_k(i)` for `2y ≡ 3i+2`), so `m_k = min_{3 ∤ y}(3^k μ_k(y)) = min_i h_k(i)` and `M_k = max_{3 ∤ y}(3^k μ_k(y)) = 2 max_i h_k(i)`:
+  - **Cold spot `m_k` decays SUB-EXPONENTIALLY (polynomial `~ 0.355 k^{-0.77}`, slower than `1/k`!)**:
+    * `m_k`: `1.000 (k=1) → 0.2857 (2) → 0.1080 (5) → 0.0751 (8) → 0.0609 (10) → 0.0529 (12) → 0.0501 (13) → 0.0469 (14) → 0.0441 (15) → 0.04293 (16)`.
+    * **`k · m_k` is monotonically INCREASING** from `k = 5` to `k = 16`: `0.540 (k=5) → 0.609 (10) → 0.635 (12) → 0.651 (13) → 0.657 (14) → 0.662 (15) →` **`0.6869 (16)`**!
+    * Power-law fit `m_k ~ 0.3547 · k^{-0.7662}` (`log-RMSE = 0.0207`) beats exponential fit `ρ = 0.929` (`log-RMSE = 0.0388`) nearly `2×`, with `(1/k) log_3 m_k` shrinking monotonically `-0.570 → -0.179` (`m_{16}/m_{15} = 0.9732`).
+    * Cold-spot residues have **NO** small rational `3`-adic identity (`none(|p|, q ≤ 30)` for `k ≥ 8`; wandering LSB3 prefix `21221...`, e.g., `k=16` rank-1 `y_2 = 8025233`, LSB3 `2122111022000210`).
+  - **Hot spot `M_k` is rigidly locked at `y_2 = -1` (`3^k - 1`) for EVERY `k = 1..16`**:
+    * Exact fixed point of `r_3` (`(3(-1)+1)/2 = -1`) with multiplier `3/2`: `M_k / M_{k-1} = 1.50088 (k=11) → 1.50039 (13) → 1.50014 (15) → 1.50009 (16)` (`M_{16} = 960.343`), confirming exact `L^∞` growth exponent `lim_{k→∞} (1/k) log_3 M_k = log_3(3/2) = 0.369070`.
+- **Part 2 — Exact Multifractal `L^q` Spectrum `Z_k(q) = (2 · 3^{k-1})^{-1} ∑_{3 ∤ y} (3^k μ_k(y))^q` (`k = 1..16`)**:
+  - **ZERO Negative-`q` Phase Transition (`q_- = -∞`)**: For EVERY tested `q ∈ [-3.0, -0.25]`, the incremental growth `τ_k(q) = log_3(Z_k(q)/Z_{k-1}(q))` decays **geometrically by `~ 0.85×` per step** (`τ_{16}/τ_{15} = 0.8440` at `q = -3`, `0.8485` at `q = -2`, `0.8540` at `q = -1`, `0.8575` at `q = -0.5`; `Z_{16}(-1) = 2.248`, `Z_{16}(-2) = 11.41`, `Z_{16}(-3) = 90.12`). Thus ALL negative moments `Z_k(-s)` appear uniformly bounded `O_s(1)` as `k → ∞` — directly feeding `KrasikovTaoDuality.rho_two_eq_one_of_taoDensity_neg_moments` / `rho_two_eq_one_of_taoDensity_subexp`!
+  - **Sharp Positive-`q` Phase Transition at `q_+ = 2.0`** (matching `KrasikovOperator`'s `L^{3/2} < 1` vs `L^2 = 1` and `TaoWeakL2Pushforward`'s `O(k^4)` bound!):
+    * `q = 1.5`: `τ_{14} = 0.0145 → τ_{15} = 0.0132 → τ_{16} = 0.0120` (sub-exponential, `16 τ_{16} = 0.193`).
+    * `q = 2.0`: `τ_{14} = 0.0570 → τ_{15} = 0.0537 → τ_{16} = 0.0508` with `k τ_k(2) = 0.798 → 0.806 → 0.813` (polynomial `Z_k(2) ~ C k^{0.9}`!).
+    * `q > 2.0`: genuine exponential growth (`q = 2.5`: `τ_{16} = 0.1331`; `q = 3.0`: `τ_{16} = 0.2560 > 3 log_3(3/2) - 1 = 0.1072`; `q = 4.0`: `τ_{16} = 0.5668`).
+- **Part 3 — Exact Krasikov–Lagarias `γ_k` to Record `k = 15` (`γ_{15} = 0.881255`) & Exact `mod 2^r` Collapse Theorem**:
+  - Vectorized Collatz–Wielandt `klMinOp` solver (`k = 2..15`, `12.6s` total):
+    * `k = 11`: `0.841757`, `k = 12`: `0.853136`, `k = 13`: `0.863007`, **`k = 14` (`1,594,323` states, `2.87s`): `γ_{14} = 0.872451`**, **`k = 15` (`4,782,969` states, `8.32s`): `γ_{15} = 0.881255`**!
+    * `k · (1 - γ_k)` peaks at `1.7857` (`k = 14`) and **turns downward** to `1.7812` (`k = 15`), while the local log-log slope `-d log(1 - γ_k)/d log k` climbs monotonically `0.619 (k=7) → 0.780 (11) → 0.858 (12) → 0.869 (13) → 0.964 (14) →` **`1.0366 (15)`** — decisively supporting `γ_k → 1` at rate `1 - γ_k ≈ 1.78 / k` (NO plateau `< 1`!).
+  - **Exact `mod 2^r` Collapse Theorem (`γ_{r, k} = γ_{1, k}` identically for ALL `r ≥ 1, k ≥ 2`)**:
+    * Exact coupled-modulus LP on `Z/(2^r 3^k)` (`r = 1..5, k = 2..6`) gives `γ_{r, k} = γ_{1, k}` to 6 digits (`Δ = 0.000000`) at EVERY tested `(r, k)`!
+    * **Constructive algebraic proof (verified to `max_err ≤ 3.12e-17` at `k = 3, 4, 5`)**: Any nonnegative feasible `F_1 ≥ 0` at `r = 1` lifts explicitly to `r = 2` (and inductively all `r ≥ 1`) via `F_2[a] := 2^{-γ} F_1[a/2 mod M_1]` (even `a`) and `F_2[u] := F_1[u mod M_1] · F_1[m] / (F_1[m] + F_1[m + 3^k])` (odd `u`, `m = (3u+1)/2 mod M_1`), preserving `F_2 ≥ 0`, `∑ F_2 = 1`, and ALL halving & odd-step identities identically. Hence coupling `mod 2^r` or expanding multi-step backward trees at fixed `k` gives **ZERO** improvement over `γ_k`; breaking toward `γ → 1` is strictly a `3`-adic problem!
+
+
+
+### 11.20 Exact `L^{-q}` Jensen–Hölder Minimax Duality Barrier for `J_{m, q, v}(λ)` (`#307`)
+
+- **Script & Verified Output**: `experiments/krasikov_lq_relaxation_probe.py` → `experiments/krasikov_lq_relaxation_probe_out.txt` (exit `0` in `14.50s`; exact `O(3^{m-1+r})` matrix-free solver verified against dense `3^{m-1} × 3^{m-1}` matrices to `≤ 3.68e-15`).
+- **Exact Finite Closure Verified (Part 1)**:
+  - For `T_full(v) = (I - λ^{-2} U_{0, m})^{-1} B_λ v` on `Fin(3^m)` and `H_k(r) := ∑_{i ≡ r (3^{m-1})} (taoDensityLam λ k i)^{-q}`, Jensen on `x ↦ x^{-q}` (`q > 0`) closes **identically** on the `3^{m-1} × 3^{m-1}` positive matrix
+    $$J_{m, q, v}(\lambda)[r, r'] = \sum_{s=0}^2 \big(T_{\mathrm{full}}(v)(r + s \cdot 3^{m-1})\big)^{-(1+q)} \cdot v(r')^{1+q} \cdot K_{m, \lambda}(r + s \cdot 3^{m-1}, r')$$
+    (`H_k ≤ J_{m, q, v}(λ) H_{k-1}` verified pointwise at `m = 3, 4, 5`, `k = m+1..m+4`, `q = 2, 8` with `max(H_k - J H_{k-1}) ≤ 5.8e-11` machine noise).
+- **Exact 4-Line Hölder Minimax Duality Theorem (Sharp Verdict: NO shortcut past `γ_{m+1}`!)**:
+  - **Theorem (Global `v`-Optimality & Exact Ceiling)**: Define the `L^{-q}` power-mean Krasikov–Lagarias operator `(\mathcal{M}_{m, r, q, λ} v)(r_0) := (\sum_{s=0}^{3^r - 1} T_{\mathrm{full}}^{(r)}(v)(r_0 + s \cdot 3^{m-1})^{-q})^{-1/q}`. Writing `v = w^{q/(1+q)} (v^{1+q} w^{-q})^{1/(1+q)}` and applying Hölder with `(1+q)/q, 1+q` to `T_{\mathrm{full}}^{(r)}(v)` gives for EVERY `v, w > 0`:
+    $$J_{m, r, q, v}(\lambda) \, w^{-q} \ge \big(\mathcal{M}_{m, r, q, \lambda} w\big)^{-q} = J_{m, r, q, w}(\lambda) \, w^{-q}.$$
+    Consequently:
+    1. `inf_{v > 0} ρ(J_{m, r, q, v}(λ)) = (ρ(\mathcal{M}_{m, r, q, λ}))^{-q}`, achieved uniquely at `v^*` (Perron eigenvector of `\mathcal{M}`).
+    2. Since `(∑_{s=0}^{3^r-1} a_s^{-q})^{-1/q} < min_s a_s` strictly for all `q > 0` and `→ min_s a_s` as `q → +∞`, and `(∃ v > 0, min_{s=0,1,2} T_full(v)(r + s·3^{m-1}) ≥ v(r)) ⇔ (∃ c > 0, klMinOp(m + 1, λ) c ≥ c)` identically:
+       - **`sup_{q > 0, v > 0} {γ : ρ(J_{m, q, v}(2^γ)) < 1} = γ_{m + 1}` EXACTLY** (strictly `< γ_{m + 1}` for every finite `q > 0`!).
+       - **`sup_{q > 0, v > 0} {γ : ρ(J_{m, r, q, v}(2^γ)) < 1} ≤ γ_{m + r}`** (strictly below `γ_{m + r}` for `r ≥ 2` since `v` only has `3^{m-1} < 3^{m-1+r}` free parameters!).
+- **Exact Numerical Confirmation (Parts 2 & 3)**:
+  - `r = 1`, `v = v^*`, `q = 512` vs classical `γ_{m+1}` (`m = 3..9`):
+    * `m = 3`: `0.689108` vs `γ_4 = 0.689109` (`gap +0.000000`)
+    * `m = 5`: `0.760783` vs `γ_6 = 0.760819` (`gap +0.000036`)
+    * `m = 7`: `0.803150` vs `γ_8 = 0.803197` (`gap +0.000046`)
+    * `m = 9`: `0.829496` vs `γ_{10} = 0.829546` (`gap +0.000050`)
+  - Sub-optimal `v` (`v = h_m` and `v = KL_m` at `q = 64`) lag strictly behind `v^*` (e.g., `m = 8`: `0.7292 (h_m)`, `0.8105 (KL_m)` vs `0.8168 (v^*, q=512)` vs `γ_9 = 0.816831`).
+  - Multi-step `r = 2, 3` (`q = 1024`, `v^*`) stays strictly BELOW `γ_{m + r}`: `(3,2): 0.6948 < γ_5 = 0.7336`, `(5,3): 0.7813 < γ_8 = 0.8032`, `(6,3): 0.8013 < γ_9 = 0.8168`.
+  - **Haar-Averaged Side-Discovery (`[3B]`)**: While the un-normalized sum `ρ(J) < 1` hits the `γ_{m+1}` minimax wall (because beating `3^k` requires `q > log(3)/log(taoHaarFactor(λ)) ≈ 32.4` at `γ = 0.90`, where finite-`m` Jensen blows up), the **Haar-averaged** operator `ρ(J)/3 < 1` ALREADY passes at `m = 7` (`729` states!) for **`γ = 0.90` at `q = 1` (`0.9909 < 1`)** and **`γ = 0.85` at `q = 4` (`0.9149 < 1`)** — unconditionally proving exponential decay of `E[(taoDensityLam(2^{0.90}, k))^{-1}] → 0` at `m = 7`, far past `γ_{15} = 0.8813`!
+
+### 11.21 Direct Empirical Verdict on `KrasikovOperator.lean` Thm 3.4 `(H1)`/`(H2)` & Unconditional Constructive Simultaneous `2`-Adic Coalescence (`#309`, 2026-11-27)
+- **Script & Output**: `experiments/laplace_na_and_runs_probe.py` → `experiments/laplace_na_and_runs_probe_out.txt` (exit `0`, `3.69s`).
+- **Part 1 — Direct Audit of `Collatz/KrasikovOperator.lean` Theorem 3.4 (`laplace_stretched_exp_decay_of_H1_H2`)**:
+  - **Verdict: BOTH `(H1)` `LaplaceUniformTail` AND `(H2)` `LaplaceNegAssoc` HOLD UNMODIFIED WITH HUGE MARGIN!** Tested verbatim on `klNormIter(lam, n)` (`n = 0..13 → 14`, up to `3^{14} = 4,782,969` states), `λ ∈ {1.800, 1.866, 1.932, 2.000}` (`γ ∈ {0.848, 0.900, 0.950, 1.000}`), `t ∈ [0.5, 1000]`:
+    * **Zero violations for ALL `n ≥ 3` and ALL `t ≥ 0.5`** across all four `λ` values (`R_0 ≤ 0.99795`, `R_2 ≤ 0.99608` everywhere).
+    * **Exact `t₀` threshold (`[1D]`)**: The ONLY `R_0 > 1` entry anywhere in `n = 0..13` is a microscopic low-`t` blip at `n = 2 → 3` (`R_0 = 1.00090` at `λ = 1.866, t = 0.5`; `1.00303` at `λ = 2.0, t = 0.5`, already `≤ 0.99983 < 1` at `λ = 1.800`). By **`t = 1.25`**, `R_0(n = 2, t) ≤ 0.99592 < 1` across ALL `λ ∈ [1.80, 2.0]`; by **`t = 2.0`**, `R_0 ≤ 0.95802` and `H1 max Φ(t = 2) ≤ 0.63054` (so `(t₀, θ₀) = (2.0, 0.65)` satisfies BOTH `(H1)` and `(H2)` with zero violations across ALL `n = 0..13` and ALL `λ ∈ [1.80, 2.0]`).
+    * **Exponential strengthening as `t → ∞` (`[1B]`)**: At `n = 12 → 13, λ = 2.0`, `R_0(t)` collapses `0.9942 (t=0.5) → 0.9246 (2) → 0.3978 (10) → 0.00162 (50) → < 10^{-5} (100)` (`α_0 = log(LHS)/log(RHS)` climbs `1.013 → 2.303`), and `R_2(t)` collapses `0.9957 → 0.9591 → 0.7039 → 0.2387 → 0.00446 (200)` (`α_2` climbs `1.008 → 1.249`). Mechanism: the two coupled `3`-adic shift arguments (`(4(3q)+2) mod 3^n` vs `4q mod 3^n` on `D1`; `(4(3q+2)+2) mod 3^n` vs `(2q+1) mod 3^n` on `D3`) cannot simultaneously achieve the cold-spot minimum, leaving strictly positive asymptotic gaps `min_gap_D1 ≥ +0.132`, `min_gap_D3 ≥ +0.036` at `n = 13 → 14, λ = 2.0` (`+0.173`, `+0.048` at `λ = 1.866`).
+    * **Same NA holds on `taoDensity_k` (`[1C]`, `λ = 2.0, k = 3..13`)**: `R_0 ≤ 0.9996`, `R_2 ≤ 0.9957`, `gap_D1 ≥ +0.130`, `gap_D3 ≥ +0.032` for all `k = 4..13` (`t ≥ 0.5`; only `R_0 = 1.0012` at `k = 3, t = 0.5`).
+- **Part 2 — Simultaneous `2`-Adic Equal-Time Coalescence Runs `L(t)` (`t = 1..22`) & Unconditional Constructive Proof (Theorems A/B/C)**:
+  - **Exact longest consecutive simultaneous runs `L(t)` mod `2^t` (`[2A]`)**:
+    `L(3)=2 (r=4, o=1)`, `L(5)=3 (r=4, o=2)`, `L(8)=5 (r=98, o=3)`, `L(11)=6 (r=386, o=5)`, `L(13)=7 (r=3988, o=5)`, `L(15)=9 (r=1680, o=6)`, `L(16)=11 (r=10640, o=6)`, `L(17)=12 (r=7088, o=7)`, `L(18)=13 (r=205377, o=8)`, `L(19)=15 (r=307201, o=8)`, **`L(20)=23 (r=614402, o=8, T^{20}=3845)`**, **`L(22)=25 (r=819202, o=9, T^{22}=3845)`**.
+  - **Best contracting `o_t`-constant intervals & CRT composition (`[2B]`–`[2C]`)**: `[294914 + 25] → M=2` at `t=19` (`12.5×` contraction; CRT with `L(3)=2` yields exact `L(22)=25` at `r=819202`), and `[176129 + 30] → M=8` at `t=21` (CRT with `L(15)=9` yields an **exact run of length `L = 30` at `t = 36, o = 16, r = 38487109633`**, verified).
+  - **Unconditional Constructive Proof (`[2E]`, ZERO Collatz assumption, directly Lean-4-ready in ~150 LOC!)**:
+    * **Theorem A (Universal Affine Pair Coalescence)**: For ALL `a, b, c_1, c_2 ∈ ℕ`, there exist `s, k_0, a_fin, c_fin ∈ ℕ` such that `X(k) = 3^a k + c_1` and `Y(k) = 3^b k + c_2` satisfy `T^s(X(2^s m + k_0)) = T^s(Y(2^s m + k_0)) = 3^{a_fin} m + c_fin` for ALL `m ∈ ℕ` (with identical total odd count `a_fin`!).
+      - *Phase 1 (strong induction on `d = |b - a|`)*: WLOG `b = a + d, d ≥ 1`, `D := (c_2 : ℤ) - 3^d (c_1 : ℤ)`. Since `Y_val ≡ X_val + D (mod 2)`: if `D = 0`, choose `X` odd (`Y` odd) → `D' = (1 - 3^d)/2 ≠ 0`; while `D ≠ 0` even, choose `X` even (`Y` even) → `D ↦ D/2` (strictly decreases `|D|`); once `D` is odd, choose `X` odd (`Y` even) → `d ↦ d - 1`!
+      - *Phase 2 (strong induction on `|Δ| = |c_2 - c_1|` at `a = b`)*: WLOG `Δ > 0`. If `Δ` even, choose `X` even → `Δ ↦ Δ/2 < Δ`. If `Δ = 4m + 1`, choose `X` even (`Y` odd) → `d = 1, D_1 = 2(3m+1)` → halve `v + 1` times to odd `u = (3m+1)/2^v` → equalize (`X` odd, `Y` even) to `0 ≤ Δ' = (u - 1)/2 ≤ 3m/2 < 4m + 1`. If `Δ = 4m + 3`, choose `X` odd (`Y` even) → `d = 1` (`a_1 > b_1`), `D_1 = -2(3m+2)` → halve `v + 1` times to odd `-u = -(3m+2)/2^v` → equalize (`Y` odd, `X` even) to `|Δ'| = (u + 1)/2 ≤ (3m + 3)/2 < 4m + 3` for ALL `m ≥ 0`!
+    * **Theorems B & C (Immediate 5-line induction on `|S|`)**: For **EVERY** finite shift set `S ⊂ ℕ` (including every consecutive run `{0, ..., L-1}`), there exist `t, r, o, c ∈ ℕ` such that for ALL `d ∈ S` and ALL `k ∈ ℕ`, `T^t(2^t k + r + d) = 3^o k + c` with identical odd count `o_t = o` (hence identical compressed, standard Collatz, and Syracuse tails and identical total stopping time on a positive-density `2^{-t}` AP!).
+    * **Exact Python verification (`[2E]`)**: `L = 2 (t=3)`, `L = 3 (t=5)`, `L = 5 (t=17)`, `L = 10 (t=42)`, `L = 20 (t=50)`, **`L = 40 (t=116, o=52)`**, `{0, 1, 10, 100, 1000} (t=21, o=7)`, primes `{2..29} (t=54, o=22)` — ALL `exact k=0,1,7 verified=True`!
+
+### 11.22 Dissecting `LaplaceNegAssoc` (`(H2)`) Mechanism & Ultra-Compact Pruned Coalescence Trees (`#311`, 2026-11-27)
+- **Scripts & Outputs**: `experiments/laplace_na_mechanism_probe.py` → `experiments/laplace_na_mechanism_probe_out.txt` (exit `0`, `0.55s`) and `experiments/coalescence_tree_stats.txt`.
+- **Part A — Exact Mechanism & Proof-Barrier Verdict for `LaplaceNegAssoc` (`(H2)`)**:
+  - **Exact Covariance Reformulation (`[A0]`, verified to `7.77e-16`)**:
+    * Setting `j = 4q mod 3^n` (bijection) on `D1` gives `Y_{n+1}(3q) = u_4 Y_n((3j+2) mod 3^n) + u_1 Y_n(j)`. Splitting `j = j_0 + s · 3^{n-1}` (`j_0 ∈ Fin(3^{n-1}), s ∈ {0,1,2}`), `3j+2 mod 3^n` is independent of `s`, so **`R_0(n, t) ≤ 1 ⟺ Cov_{j_0}(A(j_0), B(j_0)) ≤ 0`** where `A(j_0) = e^{-t u_4 Y_n(3j_0+2)}`, `B(j_0) = E_s[e^{-t u_1 Y_n(j_0 + s 3^{n-1})}]`.
+    * Setting `k = 2q + 1 mod 3^n` (bijection) on `D3` gives `Y_{n+1}(3q+2) = u_4 Y_n((6k+4) mod 3^n) + u_3 Y_n(k)`, so **`R_2(n, t) ≤ 1 ⟺ Cov_{k_0}(A_2(k_0), B_2(k_0)) ≤ 0`** where `A_2(k_0) = e^{-t u_4 Y_n(6k_0+4)}`, `B_2(k_0) = E_s[e^{-t u_3 Y_n(k_0 + s 3^{n-1})}]`.
+  - **Test 1 — General `f`, Martingales, & THE ODOMETER SMOKING GUN (`[A1]`)**:
+    * `(H2)` is **NOT** a generic operator identity: adversarial `f > 0` gives `R_0, R_2 = 48.6`, adversarial `3`-adic martingale `f(x) = g(x mod 9)` gives `R_0 = 2.25`, and `17/20` random `f ~ Exp(1)` violate `(H2)`.
+    * **CRITICAL ODOMETER BARRIER SEPARATION (`[A1] 1d`)**: Testing BOTH `Odom+` (`i + 1`, verbatim linear counterpart of `odomMinOp` in `KrasikovTaoDuality.lean`) AND `Odom-` (`i - 1`, sharing the **EXACT SAME `mod 3` cycle `D1→D3, D2→D1, D3→D2`, weights `(u_4, u_1, u_3)`, Haar factor, and `(H1)` `Φ(2) ≈ 0.58–0.66`** as Collatz!) at `λ = 2.0, n = 2..10`:
+      - **`Odom+` CATASTROPHICALLY FAILS `(H2)`**: `R_0` explodes `1.00 → 3.00 → 8.57 → 16.15`, `R_2 → 4.72`, `gap_D1 → +0.0001`, `Cov_D1 → +1.01`, `Cov_D3 → +0.88`!
+      - **`Odom-` CATASTROPHICALLY FAILS `(H2)`**: `R_2` explodes `1.00 → 3.00 → 5.96 → 11.11`, `R_0 → 1.88`, `gap_D3 → +0.0001` (cold spot hits the simultaneous fixed point `k = 3k+1 = -1/2 = ...111_3`!), `Cov_D1 → +1.68`, `Cov_D3 → +0.55`!
+      - **Verdict**: `(H2)` is the **EXACT** property that defeats `odometer_counterexample_barrier` — and CANNOT be proved from abstract `mod 3` / Haar / ergodic properties alone; any proof MUST exploit the multiplicative `× 4` / `× 2` `3`-adic mixing (`4i + 2` vs `i ± 1`).
+    * Conversely, Collatz `L_λ^m` **spectrally pulls adversarial `f_0` into `(H2)`**: starting from `R_0 = R_2 = 48.6`, after `m = 5` steps `L_2^5 f_0` satisfies `(H2)` (`max R_0 = 0.973, max R_2 = 0.985`, `gap_D1 = +0.135, gap_D3 = +0.141`).
+  - **Test 2 — Exact Cold-Spot Exclusion & Law of Total Covariance (`[A2]`)**:
+    * Global cold spot `min Y_n` ALWAYS sits at `12..._3` (`≡ 1 mod 3`, `≡ 7 mod 9`); `min_{D3} Y_n` ALWAYS sits at `2010..._3` (`3j+2 ≡ 2 mod 9 ⇒ j ≡ 0 mod 3`).
+    * Therefore, on `D1` (`u_4 Y_n(3j+2) + u_1 Y_n(j)`), the two cold spots are **disjoint mod `3`** (`j ≡ 0` vs `j ≡ 1`); on `D3` (`u_4 Y_n(6k+4) + u_3 Y_n(k)`), `6k+4 ≡ 7 mod 9 ⟺ k ≡ 2 mod 3` vs `k ≡ 1 mod 3` — **ALSO disjoint mod `3`** (the `× 2` map swaps `D2 ↔ D3`!).
+    * Pure `mod 3` case-splitting ALREADY yields `min(X + Y) / (min X + min Y) ≥ 1.651` (`D1`, actual `2.392`) and `≥ 1.131` (`D3`, actual `1.387`) at `λ = 1.866, n = 10` (`1.727` and `1.135` at `λ = 2.0`), rising to `2.065 / 1.182` (`λ = 1.866`) at `mod 27`.
+    * **Law of Total Covariance (`Cov = Between + Within`, `n = 10`)**: At `t ≥ 2`, **`Between(mod 3)` alone supplies `75%–98.5%` of the negative covariance** (and `Between(mod 9)` supplies **`79%–99.6%`** on `D1`, **`90%–91%`** on `D3`), with BOTH `Between < 0` and `Within < 0` across all `t ≥ 0.5`!
+  - **Test 3 — Invariant Cone, Exact NQD, Small-`t` Crossing, & `1`-Step Preservation (`[A3]`–`[A4]`)**:
+    * **Full NQD fails slightly** (`max_xy [P(X≤x,Y≤y)-P(X≤x)P(Y≤y)] = +0.0078` on `D1`, `+0.00016` on `D3` at `n = 9`, caused by hot-tail correlation at `j = -1 = ...222_3`).
+    * **Small-`t` crossing (`[A4]`)**: At `λ = 1.866`, linear `Cov_D1` turns **strictly negative (`-0.022 → -0.037`) for ALL `n ≥ 4`**, so `R_0(n, t) < 1` for **ALL `t > 0`** (`n ≥ 4`). At `λ = 2.0`, the hot tail keeps linear `Cov_D1 ≈ +0.138 > 0`, creating a tiny violation window `0 < t < t_*(n)` that **shrinks exponentially toward `0`** (`max_bad_t`: `1.00` at `n=2` → `0.30` at `n=3` → `0.10` at `n=4` → `0.01` at `n = 10, 12`).
+    * **Naive `1`-step `(H2)` preservation FAILS (`[A3] 3b`)**: Even `mod 3`-constant `f_0` (trivially satisfying `R_0 = R_2 = 1`) maps under `L_2` to `R_0 = 1.496`–`3.000` (and `5/39` log-normal perturbations of `y_5` satisfying `(H2)` break `(H2)` in 1 step, worst `R = 2.655`). Any inductive proof of `(H2)` therefore needs a **stricter cone invariant** (encoding at least the `mod 3`/`mod 9` ordering `D2 < D1 < D3` + tail control), NOT bare `(H2)` alone.
+- **Part B — Ultra-Compact Pruned Binary-Tree Coalescence Certificates (`experiments/coalescence_tree_stats.txt`)**:
+  - **Exact uniform-depth pruned trees (`[B1]`)**:
+    `t = 8`: `41/128 = 32.03%` (`13` coal / `174` uncoal / `373` nodes);
+    `t = 10`: `351/1024 = 34.28%` (`30` / `673` / `1,405`);
+    `t = 11`: `721/2048 = 35.21%` (`49` / `1,327` / `2,751`);
+    `t = 12`: `369/1024 = 36.04%` (`83` / `2,620` / `5,405`);
+    `t = 14`: `3065/8192 = 37.41%` (`249` / `10,254` / `21,005`);
+    `t = 16`: `25241/65536 = 38.51%` (`780` / `40,295` / `82,149`);
+    `t = 18`: `51679/131072 = 39.43%` (`2,551` / `158,786` / `322,673`).
+  - **Best-first priority-pruned trees (`[B2]`)**: Gain `+1.2%–2.1%` over uniform at the same node budget (`255` nodes → `32.52%`, `1,023` → `34.59%`, `2,047` → `35.58%`, `4,095` → `36.54%`, `8,191` → `37.25%`, `16,383` → `38.00%`).
+  - **LEAN-4 SWEET SPOT — Pure-Function Dead-Branch / `K`-Capped Pruned Counter (`[B3]`, ZERO tree literal, 6-line `Nat` function + `rfl`!)**:
+    Pruning whenever `|a - b| > fuel` (100% exact, zero loss!) or `|a - b| > min(fuel, K)` (trivially sound lower bound, zero extra proof!) gives:
+    * **`t = 12, exact`**: **`369/1024 = 36.04%`** in ONLY **`3,093` nodes** (`1.75×` speedup)!
+    * **`t = 12, K ≤ 2`**: **`35.94%`** in ONLY **`1,907` nodes** (`2.83×` speedup)!
+    * **`t = 14, K ≤ 2`**: **`37.16%`** in ONLY **`5,919` nodes** (`3.55×` speedup over `21,005`)!
+    * **`t = 16, K ≤ 2`**: **`38.06%`** in **`18,595` nodes** (`4.42×` speedup over `82,149`)!
+
+### 11.23 Exact LP-Pruned Strip Certificates with Endpoint Cushion for Literal `C = 2249/1000` & `C = 91/40 = 2.275` (`#319`, 2026-11-27)
+- **Script & Output**: `experiments/export_strip_2275_certs.py` → `experiments/strip_2275_certs.txt` (exit `0`, `7.07s`), 100% verified against a bit-for-bit Python mirror of `StripFinitenessPast94.checkStripCert` (`Header + Mono + all Cells`) and exact integer contraction `rhoNum^q < 3^p * rhoDen^q`.
+- **Plateau Catch**: `2276/1000 = 2.2760` sits `6e-5` ABOVE the exact power cliff `2^63 / 3^39 = 2.2759399166` (where `ρ` jumps `1.13972 → 1.14194`). Using `C' = 22755/10000 = 4551/2000 = 2.2755` sits strictly between `91/40 · (1 + 1/100000) = 2.27502275` and `2^63 / 3^39`, staying on the exact flat `ρ = 1.139720` plateau!
+- **Cert A (Zero-PNT literal `C = 2249/1000 < 9/4`)**: `C' = 4499/2000 = 2.2495`, **`M = 48` cells (`depth = 6`)**, `i1 = 30`, `vScale = 10^6`, `max_pDen_bits = 62`, `A_strip = 1.2246 ≤ 2`, **`rho = 14071/12500 = 1.12568`** (`kap_req = 8.2798 > 8.20`, exact `14071^920 < 3^100 · 12500^920`).
+- **Cert B (`WeakPNT` literal `C = 91/40 = 2.275 > 9/4`, `11`-allowed!)**: `C' = 4551/2000 = 2.2755`, **`M = 63` cells (`depth = 6`, `63 + 1 = 2^6`)**, `i1 = 40`, `vScale = 10^6`, `max_pDen_bits = 62`, `A_strip = 1.8001 ≤ 2`, **`rho = 56989/50000 = 1.13978`** (`kap_req = 7.396913 > 7.390`, exact `56989^839 < 3^100 · 50000^839`).

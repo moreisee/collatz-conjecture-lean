@@ -96,3 +96,19 @@ public import Collatz.TaoBirkhoffErgodic
 -- Beating Rhin (1987) (κ = 7.49 < 7.616) & Unconditional Strip Finiteness Past 9/4 (C = 2.253)
 public import Collatz.PNTRhinLog23
 public import Collatz.StripFinitenessPast94
+
+-- Individual-Orbit Strong Benford's Law, Shifted Mixing & Multi-Block TV Coupling
+public import Collatz.CollatzBenford
+public import Collatz.TaoShiftedMixing
+public import Collatz.CollatzMultiBlockTV
+
+-- Universal Simultaneous 2-Adic Coalescence & Lower-Density Certificates
+public import Collatz.Coalescence
+
+-- Frobenius Prime-Band Φ_n Cancellation, Record κ = 7.39 (< 7.616) & Strip Finiteness at 91/40 (2.275)
+public import Collatz.FrobeniusPhiRhin
+public import Collatz.RecordRhinAndPostPNTCycles
+
+-- Halbeisen–Hungerbühler Optimal Cycle Bounds, qn+1 Maps, & Full ℤ / 3n+d Collatz Theory
+public import Collatz.HalbeisenHungerbuhlerAndQMaps
+public import Collatz.IntegerCollatzAnd3nPlusD

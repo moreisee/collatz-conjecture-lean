@@ -67,6 +67,14 @@ import Collatz.TaoBirkhoffErgodic
 import Collatz.ConwayBarrier
 import Collatz.PNTRhinLog23
 import Collatz.StripFinitenessPast94
+import Collatz.CollatzBenford
+import Collatz.TaoShiftedMixing
+import Collatz.Coalescence
+import Collatz.FrobeniusPhiRhin
+import Collatz.CollatzMultiBlockTV
+import Collatz.RecordRhinAndPostPNTCycles
+import Collatz.HalbeisenHungerbuhlerAndQMaps
+import Collatz.IntegerCollatzAnd3nPlusD
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -4656,5 +4664,1273 @@ theorem canonical_syracuse_cycle_amplitude_le_2219_explicit_bounds {n₀ k nmin 
 #print axioms syracuse_cycles_amplitude_le_2253_finite
 #print axioms syracuse_primitive_cycles_amplitude_le_2253_finite
 #print axioms strip_2253_allows_consecutive_ones
+
+/-! ## 75. Canonical Statement Confirmation & Axiom Audit (`Collatz.CollatzBenford` — **UNCONDITIONAL INDIVIDUAL-ORBIT STRONG BENFORD'S LAW & ALL-BASE MANTISSA EQUIDISTRIBUTION (`∀ b ≥ 2`) ALONG SYRACUSE & FULL COLLATZ TRAJECTORIES**) -/
+
+section CollatzBenfordAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for Decimal (`b = 10`, `1 ≤ d ≤ 9`) Individual-Orbit
+Benford's Law along Full Collatz Trajectories in Natural Density `1`, stated directly on raw
+`collatzStep`, `Nat.find`, `Nat.log`, `Real.log`, `Finset.range`, and `Finset.Icc 1 N`. -/
+theorem canonical_collatz_decimal_benford_natDensityOne {d : ℕ} (hd1 : 1 ≤ d) (hd9 : d ≤ 9)
+    {f : ℕ → ℝ} (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ t : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ f n,
+        1 ≤ Nat.find hreach ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun t =>
+            let v := ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n
+            v / 10 ^ Nat.log 10 v = d)).card : ℝ) /
+            (Nat.find hreach : ℝ)) -
+          Real.log (1 + 1 / (d : ℝ)) / Real.log 10| < δ))).card ≤ N := by
+  intro M hM
+  rcases collatz_decimal_benford_natDensityOne hd1 hd9 hf hf_sub hδ M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (Nat.mul_le_mul_left M (Finset.card_le_card ?_)) (hN₀ N hN)
+  intro n hn
+  simp only [Finset.mem_filter] at hn ⊢
+  refine ⟨hn.1, fun hgood => hn.2 ?_⟩
+  rcases hgood with ⟨hreach', hτ1, hfreq⟩
+  have hreach : ∃ t : ℕ,
+      (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ f n := hreach'
+  have hfind : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+    simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+    exact Nat.find_congr' Iff.rfl
+  rw [hfind] at hτ1 hfreq
+  exact ⟨hreach, hτ1, hfreq⟩
+
+/-- Canonical unfolded statement check for All-Base (`∀ b ≥ 2, 1 ≤ d < b`) Individual-Orbit
+Strong Benford's Law along Full Collatz Trajectories at `n^ε` with superpolynomial
+`O_A(X / (Real.log X)^A)` exceptional-set savings, directly on raw `collatzStep`, `Nat.find`,
+`Nat.log`, and `Finset.Icc 2 X`. -/
+theorem canonical_collatz_strong_benford_rpow_superpoly {b d : ℕ} (hb : 2 ≤ b)
+    (hd1 : 1 ≤ d) (hdb : d < b) {ε δ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hδ : 0 < δ) (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 2 X).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ t : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ (n : ℝ) ^ ε,
+        1 ≤ Nat.find hreach ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun t =>
+            let v := ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n
+            v / b ^ Nat.log b v = d)).card : ℝ) /
+            (Nat.find hreach : ℝ)) -
+          Real.log (1 + 1 / (d : ℝ)) / Real.log (b : ℝ)| < δ))).card : ℝ) ≤
+        C * (X : ℝ) / (Real.log (X : ℝ)) ^ A := by
+  rcases collatz_strong_benford_rpow_superpoly hb hd1 hdb hε0 hε1 hδ A with ⟨C, hC, hbd⟩
+  refine ⟨C, hC, fun X hX => ?_⟩
+  refine le_trans ?_ (hbd X hX)
+  exact_mod_cast Finset.card_le_card (fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    refine ⟨hn.1, fun hgood => hn.2 ?_⟩
+    rcases hgood with ⟨hreach', hτ1, hfreq⟩
+    have hreach : ∃ t : ℕ,
+        (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ (n : ℝ) ^ ε :=
+      hreach'
+    have hfind : collatzFirstPassageTime ((n : ℝ) ^ ε) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    rw [hfind] at hτ1 hfreq
+    exact ⟨hreach, hτ1, hfreq⟩)
+
+/-- Canonical unfolded statement check for All-Base (`∀ b ≥ 2, 1 ≤ d < b`) Individual-Orbit
+Strong Benford's Law along Syracuse Trajectories down to every diverging `f(n) → ∞` in Natural
+Density `1`, directly on `syracuseIter`, `Nat.find`, `Nat.log`, and `Finset.Icc 1 N`. -/
+theorem canonical_syracuse_strong_benford_natDensityOne {b d : ℕ} (hb : 2 ≤ b)
+    (hd1 : 1 ≤ d) (hdb : d < b)
+    {f : ℕ → ℝ} (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ j : ℕ, (syracuseIter j (stripTwos n) : ℝ) ≤ f n,
+        1 ≤ Nat.find hreach ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun j =>
+            let v := syracuseIter j (stripTwos n)
+            v / b ^ Nat.log b v = d)).card : ℝ) /
+            (Nat.find hreach : ℝ)) -
+          Real.log (1 + 1 / (d : ℝ)) / Real.log (b : ℝ)| < δ))).card ≤ N := by
+  intro M hM
+  rcases syracuse_strong_benford_natDensityOne hb hd1 hdb hf hf_sub hδ M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (Nat.mul_le_mul_left M (Finset.card_le_card ?_)) (hN₀ N hN)
+  intro n hn
+  simp only [Finset.mem_filter] at hn ⊢
+  refine ⟨hn.1, fun hgood => hn.2 ?_⟩
+  rcases hgood with ⟨hreach', hτ1, hfreq⟩
+  have hreach : ∃ j : ℕ, (syracuseIter j (stripTwos n) : ℝ) ≤ f n := hreach'
+  have hfind : firstPassageTime (f n) (stripTwos n) = Nat.find hreach := by
+    simp only [firstPassageTime, hreach', ↓reduceDIte]
+  rw [hfind] at hτ1 hfreq
+  exact ⟨hreach, hτ1, hfreq⟩
+
+/-- Canonical unfolded statement check for All-Base (`∀ b ≥ 2, 0 ≤ α < β ≤ 1`) Individual-Orbit
+Mantissa Equidistribution along Full Collatz Trajectories in Natural Density `1`, directly on
+raw `collatzStep`, `Nat.find`, `Int.fract (Real.log _ / Real.log b)`, and `Finset.Icc 1 N`. -/
+theorem canonical_collatz_mantissa_equidist_natDensityOne {b : ℕ} (hb : 2 ≤ b)
+    {α β δ : ℝ} (hα0 : 0 ≤ α) (hαβ : α < β) (hβ1 : β ≤ 1) (hδ : 0 < δ)
+    {f : ℕ → ℝ} (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ t : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ f n,
+        1 ≤ Nat.find hreach ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun t =>
+            let m := Int.fract (Real.log
+              ((((fun k : ℕ => if k % 2 = 0 then k / 2 else 3 * k + 1)^[t]) n : ℕ) : ℝ) /
+              Real.log (b : ℝ))
+            α ≤ m ∧ m < β)).card : ℝ) /
+            (Nat.find hreach : ℝ)) - (β - α)| < δ))).card ≤ N := by
+  intro M hM
+  rcases collatz_mantissa_equidist_natDensityOne hb hα0 hαβ hβ1 hδ hf hf_sub M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (Nat.mul_le_mul_left M (Finset.card_le_card ?_)) (hN₀ N hN)
+  intro n hn
+  simp only [Finset.mem_filter] at hn ⊢
+  refine ⟨hn.1, fun hgood => hn.2 ?_⟩
+  rcases hgood with ⟨hreach', hτ1, hfreq⟩
+  have hreach : ∃ t : ℕ,
+      (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n : ℝ) ≤ f n := hreach'
+  have hfind : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+    simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+    exact Nat.find_congr' Iff.rfl
+  rw [hfind] at hτ1 hfreq
+  exact ⟨hreach, hτ1, hfreq⟩
+
+end CollatzBenfordAudit
+
+#print axioms CollatzAudit.canonical_collatz_decimal_benford_natDensityOne
+#print axioms CollatzAudit.canonical_collatz_strong_benford_rpow_superpoly
+#print axioms CollatzAudit.canonical_syracuse_strong_benford_natDensityOne
+#print axioms CollatzAudit.canonical_collatz_mantissa_equidist_natDensityOne
+#print axioms eUnit
+#print axioms logBase
+#print axioms mantissa
+#print axioms leadingDigit
+#print axioms leadingPrefix
+#print axioms geomCharInf
+#print axioms qTrunc
+#print axioms syrStepChar
+#print axioms muTrunc
+#print axioms rTrunc
+#print axioms wordToList
+#print axioms wordWeight
+#print axioms genBlockAvg
+#print axioms colStepFactor
+#print axioms syrBlockAvg
+#print axioms colBlockAvg
+#print axioms colSyrBlockSum
+#print axioms fejerKernel
+#print axioms leadingPrefix_one
+#print axioms eUnit_norm
+#print axioms eUnit_zero
+#print axioms eUnit_add
+#print axioms eUnit_neg
+#print axioms eUnit_sub
+#print axioms eUnit_int
+#print axioms eUnit_add_int
+#print axioms eUnit_fract
+#print axioms eUnit_nat_mul
+#print axioms eUnit_int_mul
+#print axioms star_eUnit
+#print axioms eUnit_eq_one_iff
+#print axioms eUnit_re
+#print axioms eUnit_im
+#print axioms norm_eUnit_sub_one_eq
+#print axioms norm_eUnit_sub_eUnit_le
+#print axioms norm_geom_sum_le
+#print axioms log_base_pos
+#print axioms floor_logBase_eq_natLog
+#print axioms leadingPrefix_eq_iff_mantissa_mem
+#print axioms leadingDigit_eq_iff_mantissa_mem
+#print axioms all_base_irrationality_dichotomy
+#print axioms norm_two_sub_eUnit_ge_one
+#print axioms norm_two_sub_eUnit_gt_one
+#print axioms norm_geomCharInf_le_one
+#print axioms geomCharInf_ne_one
+#print axioms sum_half_pow_succ
+#print axioms sum_linear_half_pow_succ
+#print axioms sum_sq_half_pow_succ
+#print axioms syrStepChar_norm
+#print axioms syrStepChar_eq
+#print axioms qTrunc_ge_half
+#print axioms qTrunc_pos
+#print axioms qTrunc_le_one
+#print axioms norm_muTrunc_le_qTrunc
+#print axioms norm_rTrunc_le_one
+#print axioms muTrunc_eq_geomCharInf_mul
+#print axioms norm_rTrunc_sub_geomCharInf_le
+#print axioms wordToList_length
+#print axioms wordToList_pos
+#print axioms wordToList_injective
+#print axioms wordWeight_eq_cylWeight
+#print axioms wordWeight_nonneg
+#print axioms sum_wordWeight_eq
+#print axioms norm_colStepFactor_le
+#print axioms sum_wordWeight_sq_norm_genBlockAvg_le
+#print axioms sum_wordWeight_norm_le_sqrt
+#print axioms sum_wordWeight_norm_syrBlockAvg_le
+#print axioms sum_wordWeight_norm_colBlockAvg_le
+#print axioms syracuseStep_logBase_error
+#print axioms syracuseIter_eUnit_approx
+#print axioms norm_colSyrBlockSum_le
+#print axioms colSyrBlockSum_approx
+#print axioms sum_colSyrBlockSum_eq
+#print axioms sliding_window_sum_diff_le
+#print axioms one_sub_one_sub_pow_le
+#print axioms linear_mul_le_sixteen_two_pow
+#print axioms syrBlockAvg_norm_le_one
+#print axioms colBlockAvg_norm_le
+#print axioms syracuse_weyl_det_bound
+#print axioms collatz_weyl_det_bound
+#print axioms syracuse_weyl_rpow_superpoly
+#print axioms collatz_weyl_rpow_superpoly
+#print axioms syracuse_weyl_natDensityOne
+#print axioms collatz_weyl_natDensityOne
+#print axioms syracuse_weyl_ap_natDensityOne
+#print axioms collatz_weyl_ap_natDensityOne
+#print axioms fejerKernel_nonneg
+#print axioms fejerKernel_eq_trigSum
+#print axioms fejerKernel_grid_avg_eq_one
+#print axioms fejerKernel_le_of_fract_bounds
+#print axioms exists_trigPoly_interval_approx
+#print axioms interval_freq_error_of_weyl
+#print axioms syracuse_mantissa_equidist_rpow_superpoly
+#print axioms collatz_mantissa_equidist_rpow_superpoly
+#print axioms syracuse_mantissa_equidist_natDensityOne
+#print axioms collatz_mantissa_equidist_natDensityOne
+#print axioms syracuse_mantissa_equidist_ap_natDensityOne
+#print axioms collatz_mantissa_equidist_ap_natDensityOne
+#print axioms syracuse_strong_benford_prefix_rpow_superpoly
+#print axioms collatz_strong_benford_prefix_rpow_superpoly
+#print axioms syracuse_strong_benford_prefix_natDensityOne
+#print axioms collatz_strong_benford_prefix_natDensityOne
+#print axioms syracuse_strong_benford_rpow_superpoly
+#print axioms collatz_strong_benford_rpow_superpoly
+#print axioms syracuse_strong_benford_natDensityOne
+#print axioms collatz_strong_benford_natDensityOne
+#print axioms syracuse_strong_benford_ap_natDensityOne
+#print axioms collatz_strong_benford_ap_natDensityOne
+#print axioms syracuse_decimal_benford_natDensityOne
+#print axioms collatz_decimal_benford_natDensityOne
+
+/-! ## 76. Canonical Statement Confirmation & Axiom Audit (`Collatz.TaoShiftedMixing` — **SHIFTED UNIFORM PROPOSITION 1.17, LIFTED `osc3` AT GEOMETRIC-MEAN `m₀`, & EXACT TWO-SIDED `3^{m₀}`-CONDITIONED DYADIC PUSHFORWARD**) -/
+
+/-- Canonical statement confirmation for Floored Abstract Proposition 1.17 (`tao_prop_117_uniform_floor`):
+any family `G : (m : ℕ) → ZMod (3 ^ m) → ℝ` in `[0, 1]` obeying the two-step cosine contraction
+for all `m ≥ m_floor + 2` satisfies `G m ξ ≤ C * ((m_floor + 1) / m)^A` uniformly for all `m ≥ 1`, `3 ∤ ξ`. -/
+theorem canonical_tao_prop_117_uniform_floor (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (m_floor : ℕ) (G : (m : ℕ) → ZMod (3 ^ m) → ℝ),
+        (∀ m ξ, 0 ≤ G m ξ) → (∀ m ξ, G m ξ ≤ 1) →
+        (∀ m, m_floor + 2 ≤ m → ∀ η : ZMod (3 ^ m),
+          G m (4 * η) ≤
+            (1 / 4 : ℝ) * G m η +
+            (1 / 2 : ℝ) * |Real.cos (Real.pi * (η.val : ℝ) / ((3 ^ m : ℕ) : ℝ))| *
+              G (m - 1) (projThreePow (m - 1) m (Nat.sub_le m 1) η) +
+            (1 / 4 : ℝ) * G (m - 2) (projThreePow (m - 2) m (Nat.sub_le m 2) η)) →
+        ∀ m : ℕ, 1 ≤ m → ∀ ξ : ZMod (3 ^ m), ¬ ((3 : ZMod (3 ^ m)) ∣ ξ) →
+          G m ξ ≤ C * (((m_floor + 1 : ℕ) : ℝ) / (m : ℝ)) ^ A :=
+  tao_prop_117_uniform_floor A
+
+/-- Canonical statement confirmation for Two-Tier Superpolynomial Lifted `osc3` Mixing at
+geometric-mean conditioning depth (`m₀^2 ≤ 100 * n₀`, `n₀ ≤ 100 * m₁^2`). -/
+theorem canonical_sum_osc3_two_tier_superpoly (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ n₀ m₀ m₁ L : ℕ, 1 ≤ m₁ → (hm₁n : m₁ ≤ n₀) → m₀ ^ 2 ≤ 100 * n₀ → n₀ ≤ 100 * m₁ ^ 2 →
+        ∑ S ∈ Finset.range L,
+          osc3 m₁ (n₀ + m₀) (le_trans hm₁n (Nat.le_add_right n₀ m₀))
+            (syrSumWeightLifted n₀ (n₀ + m₀) S) ≤
+          C * (n₀ : ℝ) ^ (-(A : ℝ)) :=
+  sum_osc3_two_tier_superpoly A
+
+section TaoShiftedMixingAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for the exact two-sided `3^{m₀}`-conditioned dyadic
+Syracuse pushforward (`syr_pushforward_dyadicOddMod3_two_sided`), directly on
+`(Finset.Ioc (X / 2) X).filter (fun N => Odd N ∧ (N : ZMod (3 ^ m₀)) = Z₀)`. -/
+theorem canonical_syr_pushforward_dyadicOddMod3_two_sided
+    {n₀ m₀ m₁ S₀ X : ℕ} (hm₁ : 1 ≤ m₁) (hm₁n : m₁ ≤ n₀)
+    (hX : 8 * 3 ^ m₀ * 2 ^ S₀ ≤ X)
+    (Z₀ : ZMod (3 ^ m₀)) (E_out : ℕ → Prop) :
+    let I₀ : Finset ℕ :=
+      (Finset.Ioc (X / 2) X).filter (fun N : ℕ => Odd N ∧ (N : ZMod (3 ^ m₀)) = Z₀)
+    let Y : ℕ := ⌊((3 ^ n₀ : ℕ) : ℝ) / ((2 ^ S₀ : ℕ) : ℝ) * (X : ℝ)⌋₊
+    |(((I₀.filter (fun N : ℕ => (syracuseVals n₀ N).sum = S₀ ∧ E_out (syracuseIter n₀ N))).card : ℝ) /
+        (I₀.card : ℝ)) -
+      ∑ Z₁ : ZMod (3 ^ m₁),
+        projPush3 m₁ n₀ hm₁n (syrSumWeight n₀ S₀) Z₁ *
+          (((((Finset.Ioc (Y / 2) Y).filter
+              (fun M : ℕ => Odd M ∧ (M : ZMod (3 ^ m₁)) = Z₁)).filter E_out).card : ℝ) /
+            (((Finset.Ioc (Y / 2) Y).filter
+              (fun M : ℕ => Odd M ∧ (M : ZMod (3 ^ m₁)) = Z₁)).card : ℝ))| ≤
+      2 * osc3 m₁ (n₀ + m₀) (le_trans hm₁n (Nat.le_add_right n₀ m₀))
+            (syrSumWeightLifted n₀ (n₀ + m₀) S₀) +
+      48 * syrSumProb n₀ S₀ * ((3 ^ m₀ : ℕ) : ℝ) * ((2 ^ S₀ : ℕ) : ℝ) / (X : ℝ) := by
+  have h := syr_pushforward_dyadicOddMod3_two_sided hm₁ hm₁n hX Z₀ E_out
+  dsimp only [dyadicOddMod3, probDyadicOddMod3, targetScale] at h
+  refine le_trans (le_of_eq ?_) h
+  congr 1
+  congr 1
+  congr 1
+  congr 2; ext N; simp
+
+end TaoShiftedMixingAudit
+
+#print axioms CollatzAudit.canonical_tao_prop_117_uniform_floor
+#print axioms CollatzAudit.canonical_sum_osc3_two_tier_superpoly
+#print axioms CollatzAudit.canonical_syr_pushforward_dyadicOddMod3_two_sided
+#print axioms syrCharThetaLifted
+#print axioms syrCharThetaLifted_zero_steps
+#print axioms syrCharThetaLifted_self
+#print axioms norm_syrCharThetaLifted_le_one
+#print axioms syrCharThetaLifted_period_scale
+#print axioms syrCharThetaLifted_three_pow_mul
+#print axioms syrCharThetaLifted_two_mul
+#print axioms syrCharThetaLifted_four_mul
+#print axioms norm_syrCharThetaLifted_four_mul_le
+#print axioms tao_prop_117_uniform_floor
+#print axioms tao_prop_117_lifted
+#print axioms syrCharThetaLifted_high_freq_bound
+#print axioms syrSumWeightLifted
+#print axioms syrSumWeightLifted_nonneg
+#print axioms syrSumWeightLifted_self
+#print axioms syrSumWeightLifted_eq_trunc
+#print axioms sum_syrSumWeightLifted_eq_syrSumProb
+#print axioms projPush3_syrSumWeightLifted
+#print axioms projPush3_syrSumWeightLifted_base
+#print axioms norm_dft3_syrSumWeightLifted_le
+#print axioms osc3_syrSumWeightLifted_superpoly
+#print axioms sum_osc3_syrSumWeightLifted_superpoly
+#print axioms sum_osc3_two_tier_decoupled
+#print axioms sum_osc3_two_tier_superpoly
+#print axioms dyadicOddMod3
+#print axioms probDyadicOddMod3
+#print axioms dyadicOddMod3_zero
+#print axioms probDyadicOddMod3_nonneg
+#print axioms probDyadicOddMod3_le_one
+#print axioms probDyadicOddMod3_mono
+#print axioms probDyadicOddMod3_congr
+#print axioms probDyadicOddMod3_true
+#print axioms probDyadicOddMod3_add_compl
+#print axioms exists_unique_mod_two_pow_mul_three_pow
+#print axioms card_dyadicOddMod3_approx
+#print axioms card_dyadicOddMod3_pos
+#print axioms card_dyadicOddMod3_syrSum_approx
+#print axioms probDyadicOddMod3_syrSum_approx
+#print axioms syrShiftMod3
+#print axioms projThreePow_syrShiftMod3_eq_zero
+#print axioms syrAffineConst_mod_three_pow_lifted
+#print axioms avg3_translate
+#print axioms osc3_translate
+#print axioms avg3_syrSumWeightLifted_translate
+#print axioms mem_Ioc_floor_half_iff
+#print axioms syr_pushforward_dyadicOddMod3_two_sided
+
+/-! ## 77. Canonical Statement Confirmation & Axiom Audit (`Collatz.Coalescence` — **UNIVERSAL FINITE-SET SIMULTANEOUS `2`-ADIC COALESCENCE, PURE-KERNEL `≥ 385/1000` LOWER-DENSITY CERTIFICATE, & CERTIFIED RUNS UP TO `L = 30`**) -/
+
+section CoalescenceAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for Universal Finite-Set Simultaneous Coalescence:
+for EVERY finite shift set `S : Finset ℕ`, there is a positive-density congruence class `M * k + r`
+and common step `T` where all `{M * k + r + d : d ∈ S}` hit the exact same raw Collatz iterate. -/
+theorem canonical_universal_finite_set_collatz_coalescence (S : Finset ℕ) :
+    ∃ (M r T : ℕ), 1 ≤ M ∧ r < M ∧
+      ∀ d₁ ∈ S, ∀ d₂ ∈ S, ∀ k : ℕ,
+        ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[T]) (M * k + r + d₁) =
+        ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[T]) (M * k + r + d₂) := by
+  rcases universal_finite_set_collatz_coalescence S with ⟨M, r, T, hM, hr, hall, _⟩
+  exact ⟨M, r, T, hM, hr, fun d₁ hd₁ d₂ hd₂ k => (hall d₁ hd₁ d₂ hd₂ k).1⟩
+
+/-- Canonical unfolded statement check for the pure-kernel `≥ 385/1000` (`> 3.08×` classical `1/8`)
+lower natural density of equal-time Collatz coalescence of consecutive integers `(n, n + 1)`,
+stated directly on raw `collatzStep`, `Finset.Icc 1 N`, and `Filter.liminf`. -/
+theorem canonical_lowerNatDensity_collatz_coalesce_succ_ge_385_1000 :
+    (385 : ℝ) / 1000 ≤
+      Filter.liminf
+        (fun N : ℕ =>
+          (((Finset.Icc 1 N).filter (fun n : ℕ =>
+            ∃ t : ℕ,
+              ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n =
+              ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) (n + 1))).card : ℝ) /
+            (N : ℝ))
+        Filter.atTop := by
+  have h := lowerNatDensity_collatz_coalesce_succ_ge
+  refine le_trans h (le_of_eq ?_)
+  unfold lowerNatDensity natRatio
+  congr 1
+
+/-- Canonical unfolded statement check for the pure-kernel `≥ 385/1000` lower natural density of
+consecutive integers `(n, n + 1)` having identical total stopping time to `1`. -/
+theorem canonical_lowerNatDensity_totalStoppingTime_eq_succ_ge :
+    (385 : ℝ) / 1000 ≤
+      Filter.liminf
+        (fun N : ℕ =>
+          (((Finset.Icc 1 N).filter (fun n : ℕ =>
+            (if h1 : ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) n = 1
+              then Nat.find h1 else 0) =
+            (if h2 : ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) (n + 1) = 1
+              then Nat.find h2 else 0))).card : ℝ) /
+            (N : ℝ))
+        Filter.atTop := by
+  have h := lowerNatDensity_totalStoppingTime_eq_succ_ge
+  refine le_trans h (le_of_eq ?_)
+  unfold lowerNatDensity natRatio
+  congr 1; funext N; congr 3; ext n
+  simp only [Finset.mem_filter]
+  refine and_congr_right fun _ => ?_
+  have heq : ∀ x : ℕ,
+      totalStoppingTime x =
+        (if hx : ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) x = 1
+          then Nat.find hx else 0) := by
+    intro x
+    unfold totalStoppingTime
+    by_cases hx : ReachesOne x
+    · have hx' : ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) x = 1 := hx
+      simp only [hx, hx', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    · have hx' : ¬ ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) x = 1 := hx
+      simp only [hx, hx', ↓reduceDIte]
+  rw [heq n, heq (n + 1)]
+
+/-- Canonical unfolded statement check for the `rfl`-certified 30-consecutive-integer simultaneous
+Collatz coalescence run (`2^36 * k + 38487109633 + d` for `0 ≤ d < 30` at step `T = 52`). -/
+theorem canonical_certified_run_30 :
+    ∀ d < 30, ∀ k : ℕ,
+      ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[52])
+        (2 ^ 36 * k + 38487109633 + d) = 3 ^ 16 * k + 24108797 :=
+  fun d hd k => (certified_run_30 d hd k).2.2
+
+end CoalescenceAudit
+
+#print axioms CollatzAudit.canonical_universal_finite_set_collatz_coalescence
+#print axioms CollatzAudit.canonical_lowerNatDensity_collatz_coalesce_succ_ge_385_1000
+#print axioms CollatzAudit.canonical_lowerNatDensity_totalStoppingTime_eq_succ_ge
+#print axioms CollatzAudit.canonical_certified_run_30
+#print axioms totalStoppingTime
+#print axioms affStep
+#print axioms PairCoalesces
+#print axioms cstep
+#print axioms CoalTree
+#print axioms CoalTree.check
+#print axioms CoalTree.mass
+#print axioms coalCount
+#print axioms compSim
+#print axioms checkRun
+#print axioms compIter_add_two_pow_mul
+#print axioms compOddCount_add_two_pow_mul
+#print axioms compOddCount_add_right
+#print axioms collatzIter_eq_of_comp_eq
+#print axioms collatzIter_tail_eq_of_eq
+#print axioms reachesOne_iff_of_collatzIter_eq
+#print axioms le_two_pow_mul_collatzIter
+#print axioms collatzIter_ge_two_of_two_pow_le
+#print axioms totalStoppingTime_eq_of_collatzIter_eq
+#print axioms lowerNatDensity_mono_imp
+#print axioms lowerNatDensity_ge_of_mod_set
+#print axioms lowerNatDensity_ge_of_ap
+#print axioms pairCoalesces_refl
+#print axioms pairCoalesces_symm
+#print axioms pairCoalesces_of_step
+#print axioms pair_affine_coalescence
+#print axioms universal_finite_set_coalescence_odd
+#print axioms universal_finite_set_coalescence
+#print axioms universal_finite_set_collatz_coalescence
+#print axioms arbitrary_consecutive_run_collatz_coalescence
+#print axioms CoalTree.sound
+#print axioms coalCount_le_card
+#print axioms lowerNatDensity_coalesce_succ_ge_of_coalCount
+#print axioms coalCount_16_3_eq
+#print axioms lowerNatDensity_collatz_coalesce_succ_ge_385_1000
+#print axioms lowerNatDensity_collatz_coalesce_succ_ge
+#print axioms lowerNatDensity_totalStoppingTime_eq_succ_ge
+#print axioms compSim_eq
+#print axioms checkRun_sound
+#print axioms certified_run_5
+#print axioms certified_run_23
+#print axioms certified_run_25
+#print axioms certified_run_30
+
+/-! ## 78. Canonical Statement Confirmation & Axiom Audit (`Collatz.FrobeniusPhiRhin` — **EXACT `(ZMod p)[X]` FROBENIUS PRIME-BAND CANCELLATION & LIVE `PrimeBandPNT` `Φ_n` DIOPHANTINE ENGINE (`κ = 7995/1000 < 8.00`)**) -/
+
+/-- Canonical statement confirmation for the general `(ZMod p)[X]` Frobenius Prime-Band
+Cancellation Theorem (`frobenius_coeff_dvd_of_mod_deg_lt`). -/
+theorem canonical_frobenius_coeff_dvd_of_mod_deg_lt {p : ℕ} [Fact p.Prime]
+    (S : Polynomial ℤ) (fs : List (Polynomial ℤ × ℕ)) (D m : ℕ)
+    (hdeg : S.natDegree + (fs.map fun x => x.1.natDegree * (x.2 % p)).sum < D % p)
+    (hm : m % p = D % p) :
+    (p : ℤ) ∣ (S * (fs.map fun x => x.1 ^ x.2).prod).coeff m :=
+  frobenius_coeff_dvd_of_mod_deg_lt S fs D m hdeg hm
+
+/-- Canonical unfolded statement check for the live `PrimeBandPNT` `Φ_n`-cancellation linear form
+in `Real.log 2` and `Real.log 3` (`κ = 7995/1000 < 8.00`, slashed from `9.428` by `-1.433`). -/
+theorem canonical_frobenius_phi_rhin_linear_form_log2_log3_7995 :
+    ∃ c : ℝ, 0 < c ∧ ∀ k S : ℕ, 1 ≤ k → 1 ≤ S →
+      c * (k : ℝ) ^ (-(7995 / 1000 : ℝ)) ≤ |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  frobenius_phi_rhin_linear_form_log2_log3_7995
+
+/-- Canonical unfolded statement check for the live `PrimeBandPNT` `Φ_n`-cancellation 3-term
+linear independence measure for `{1, Real.log 2, Real.log 3}` (`κ = 7995/1000 < 8.00`). -/
+theorem canonical_frobenius_phi_rhin_linear_independence_1_log2_log3_7995 :
+    ∃ c : ℝ, 0 < c ∧ ∀ u0 u1 u2 : ℤ, u1 ≠ 0 ∨ u2 ≠ 0 →
+      c * ((max u1.natAbs u2.natAbs : ℕ) : ℝ) ^ (-(7995 / 1000 : ℝ)) ≤
+        |(u0 : ℝ) + (u1 : ℝ) * Real.log 2 + (u2 : ℝ) * Real.log 3| :=
+  frobenius_phi_rhin_linear_independence_1_log2_log3_7995
+
+/-- Canonical unfolded statement check for the live `PrimeBandPNT` `Φ_n` universal Syracuse
+cycle-period lower bound `c * nmin^(1/9) ≤ k` directly on `syracuseIter`. -/
+theorem canonical_frobenius_phi_syracuse_cycle_period_1_9 :
+    ∃ c : ℝ, 0 < c ∧ ∀ {n₀ k nmin : ℕ}, 1 < n₀ → Odd n₀ → 0 < k →
+      syracuseIter k n₀ = n₀ → (∀ j < k, nmin ≤ syracuseIter j n₀) →
+      c * (nmin : ℝ) ^ ((1 : ℝ) / 9) ≤ (k : ℝ) := by
+  rcases frobenius_phi_syracuse_cycle_period_1_9 with ⟨c, hc, hbd⟩
+  refine ⟨c, hc, fun {n₀ k nmin} hn hodd hk hcyc hmin => ?_⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j, hj, hjeq⟩
+  have hle : (nmin : ℝ) ≤ (syrCycleMin n₀ k : ℝ) := by exact_mod_cast (hjeq ▸ hmin j hj)
+  exact le_trans
+    (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (Nat.cast_nonneg _) hle (by positivity))
+      (le_of_lt hc))
+    (hbd hn hodd hk hcyc)
+
+#print axioms CollatzAudit.canonical_frobenius_coeff_dvd_of_mod_deg_lt
+#print axioms CollatzAudit.canonical_frobenius_phi_rhin_linear_form_log2_log3_7995
+#print axioms CollatzAudit.canonical_frobenius_phi_rhin_linear_independence_1_log2_log3_7995
+#print axioms CollatzAudit.canonical_frobenius_phi_syracuse_cycle_period_1_9
+#print axioms zmod_poly_pow_prime_eq_expand
+#print axioms frobenius_coeff_dvd_of_mod_deg_lt
+#print axioms frobenius_phi_rhin_linear_form_log2_log3_7995
+#print axioms frobenius_phi_rhin_linear_independence_1_log2_log3_7995
+#print axioms frobenius_phi_syracuse_cycle_period_7995
+#print axioms frobenius_phi_syracuse_cycle_period_1_9
+
+/-! ## 79. Canonical Statement Confirmation & Axiom Audit (`Collatz.CollatzMultiBlockTV` — **MULTI-BLOCK TOTAL-VARIATION I.I.D. COUPLING `4.82×` PAST TERRAS–KOREC, DYNAMIC PUSHFORWARD, DONSKER PROCESS COUPLING, & `2^u 3^v`-AP LIFT**) -/
+
+section CollatzMultiBlockTVAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for the full-horizon `[1, X]` odd-integer Total-Variation
+i.i.d. Negative-Binomial coupling (`tv_fixed_horizon_odd_Icc`, `4.82×` past the classical Terras
+barrier across ALL `0 < c < 1 / Real.log (4 / 3)` with arbitrary superpolynomial savings
+`(Real.log X) ^ (-A)`), directly on `(Finset.Icc 1 X).filter Odd` and order-theoretic `sSup`. -/
+theorem canonical_tv_fixed_horizon_odd_Icc (A : ℕ) (hA : 1 ≤ A) {c : ℝ}
+    (hc0 : 0 < c) (hclt : c < 1 / Real.log (4 / 3 : ℝ)) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X m : ℕ}, 2 ≤ X → m ≤ ⌊c * Real.log (X : ℝ)⌋₊ →
+        ∀ E : ℕ → Prop,
+          |((((((Finset.Icc 1 X).filter Odd).filter
+              (fun N : ℕ => E (syracuseVals m N).sum)).card : ℝ) /
+              (((Finset.Icc 1 X).filter Odd).card : ℝ)) -
+            sSup (Set.range (fun L : ℕ =>
+              ∑ S ∈ (Finset.range L).filter E, syrSumProb m S)))| ≤
+            K * (Real.log (X : ℝ)) ^ (-(A : ℝ)) := by
+  rcases tv_fixed_horizon_odd_Icc A hA hc0 hclt with ⟨K, hK, hbd⟩
+  refine ⟨K, hK, fun {X m} hX hm E => ?_⟩
+  have h := hbd hX hm E
+  exact h
+
+/-- Canonical unfolded statement check for the `3^{m₀}`-conditioned dyadic fixed-horizon TV
+coupling (`tv_fixed_horizon_dyadicOddMod3`), directly on
+`(Finset.Ioc (X / 2) X).filter (fun N => Odd N ∧ (N : ZMod (3 ^ m₀)) = Z₀)` and `sSup`. -/
+theorem canonical_tv_fixed_horizon_dyadicOddMod3 (A : ℕ) (hA : 1 ≤ A) {c : ℝ}
+    (hc0 : 0 < c) (hclt : c < 1 / Real.log (4 / 3 : ℝ)) :
+    ∃ K_cA : ℝ, 0 < K_cA ∧
+      ∀ {X m m₀ : ℕ}, 2 ≤ X → m ≤ ⌊c * Real.log (X : ℝ)⌋₊ →
+        m₀ ≤ ⌊Real.sqrt (Real.log (X : ℝ))⌋₊ →
+        ∀ (Z₀ : ZMod (3 ^ m₀)) (E : ℕ → Prop),
+          let I₀ : Finset ℕ :=
+            (Finset.Ioc (X / 2) X).filter (fun N : ℕ => Odd N ∧ (N : ZMod (3 ^ m₀)) = Z₀)
+          |(((I₀.filter (fun N : ℕ => E (syracuseVals m N).sum)).card : ℝ) / (I₀.card : ℝ) -
+            sSup (Set.range (fun L : ℕ =>
+              ∑ S ∈ (Finset.range L).filter E, syrSumProb m S)))| ≤
+            K_cA * (Real.log (X : ℝ)) ^ (-(A : ℝ)) := by
+  rcases tv_fixed_horizon_dyadicOddMod3 A hA hc0 hclt with ⟨K, hK, hbd⟩
+  exact ⟨K, hK, fun {X m m₀} hX hm hm₀ Z₀ E => hbd hX hm hm₀ Z₀ E⟩
+
+/-- Canonical unfolded statement check for the multi-time Donsker finite-dimensional process
+Total-Variation coupling (`tv_donsker_fin_dim`) across any strictly increasing `K`-tuple of times
+`0 < t 0 < ⋯ < t (K - 1) < 1 / Real.log (4 / 3)`. -/
+theorem canonical_tv_donsker_fin_dim {K : ℕ} (hK : 1 ≤ K) (A : ℕ) (hA : 1 ≤ A)
+    (t : Fin K → ℝ) (hmono : StrictMono t)
+    (ht0 : 0 < t ⟨0, hK⟩) (htlast : t ⟨K - 1, by omega⟩ < 1 / Real.log (4 / 3 : ℝ)) :
+    ∃ (c_t K_tA : ℝ), 0 < c_t ∧ 0 < K_tA ∧
+      ∀ {X m₀ : ℕ}, 2 ≤ X → m₀ ≤ ⌊Real.sqrt (c_t * Real.log (X : ℝ))⌋₊ →
+        ∀ (Z₀ : ZMod (3 ^ m₀)) (E : List ℕ → Prop),
+          let I₀ : Finset ℕ :=
+            (Finset.Ioc (X / 2) X).filter (fun N : ℕ => Odd N ∧ (N : ZMod (3 ^ m₀)) = Z₀)
+          |(((I₀.filter (fun N : ℕ =>
+                E ((List.finRange K).map
+                  (fun j => (syracuseVals ⌊t j * Real.log (X : ℝ)⌋₊ N).sum)))).card : ℝ) /
+              (I₀.card : ℝ)) -
+            syrProcessLaw (donskerIncrements t X) (fun incs => E (listPrefixSums incs))| ≤
+            K_tA * (Real.log (X : ℝ)) ^ (-(A : ℝ)) := by
+  rcases tv_donsker_fin_dim hK A hA t hmono ht0 htlast with ⟨c_t, K_tA, hct, hKt, hbd⟩
+  exact ⟨c_t, K_tA, hct, hKt, fun {X m₀} hX hm₀ Z₀ E => hbd hX hm₀ Z₀ E⟩
+
+/-- Canonical unfolded statement check for the post-`u` tail Total-Variation coupling on every
+odd `2^u * 3^v` arithmetic progression (`tv_fixed_horizon_ap_two_three_pow`), directly on
+`(Finset.Icc 1 X).filter (fun N => N % (2 ^ u * 3 ^ v) = b % (2 ^ u * 3 ^ v))`. -/
+theorem canonical_tv_fixed_horizon_ap_two_three_pow (A u v b : ℕ) (hA : 1 ≤ A) (hu : 1 ≤ u)
+    (hb : Odd b) {c : ℝ} (hc0 : 0 < c) (hclt : c < 1 / Real.log (4 / 3 : ℝ)) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X m : ℕ}, 2 ≤ X → u ≤ m → m ≤ ⌊c * Real.log (X : ℝ)⌋₊ →
+        ∀ E : ℕ → Prop,
+          let J : Finset ℕ :=
+            (Finset.Icc 1 X).filter (fun N : ℕ => N % (2 ^ u * 3 ^ v) = b % (2 ^ u * 3 ^ v))
+          |(((J.filter (fun N : ℕ =>
+                E (syracuseVals (m - u) (syracuseIter u N)).sum)).card : ℝ) / (J.card : ℝ)) -
+            sSup (Set.range (fun L : ℕ =>
+              ∑ S ∈ (Finset.range L).filter E, syrSumProb (m - u) S))| ≤
+            K * (Real.log (X : ℝ)) ^ (-(A : ℝ)) := by
+  rcases tv_fixed_horizon_ap_two_three_pow A u v b hA hu hb hc0 hclt with ⟨K, hK, hbd⟩
+  refine ⟨K, hK, fun {X m} hX hum hm E => ?_⟩
+  have h := hbd hX hum hm E
+  exact h
+
+end CollatzMultiBlockTVAudit
+
+#print axioms CollatzAudit.canonical_tv_fixed_horizon_odd_Icc
+#print axioms CollatzAudit.canonical_tv_fixed_horizon_dyadicOddMod3
+#print axioms CollatzAudit.canonical_tv_donsker_fin_dim
+#print axioms CollatzAudit.canonical_tv_fixed_horizon_ap_two_three_pow
+#print axioms syrSumLawTrunc
+#print axioms syrSumLaw
+#print axioms syrSumExpTrunc
+#print axioms syrSumExp
+#print axioms tvBeta
+#print axioms typSWindow
+#print axioms syrProcessExp
+#print axioms syrProcessLaw
+#print axioms syracuseIncrements
+#print axioms listPrefixSumsAcc
+#print axioms listPrefixSums
+#print axioms donskerIncrements
+#print axioms oddIcc
+#print axioms probOddIcc
+#print axioms apIcc
+#print axioms probApIcc
+#print axioms dyadicAP
+#print axioms probDyadicAP
+#print axioms syrSumLawTrunc_nonneg
+#print axioms syrSumLawTrunc_le_sum_range
+#print axioms syrSumLawTrunc_le_one
+#print axioms syrSumLawTrunc_mono_L
+#print axioms syrSumLawTrunc_mono_pred
+#print axioms syrSumLawTrunc_bddAbove
+#print axioms syrSumLawTrunc_le_syrSumLaw
+#print axioms syrSumLaw_nonneg
+#print axioms syrSumLaw_le_one
+#print axioms syrSumLaw_mono
+#print axioms syrSumLaw_congr
+#print axioms syrSumLaw_eq_trunc_of_bdd
+#print axioms syrSumLaw_zero
+#print axioms syrSumLaw_trunc_sub_le
+#print axioms syrSumProb_tail_four_thirds
+#print axioms syrSumLaw_tail_four_thirds
+#print axioms one_sub_sum_syrSumProb_le_four_thirds
+#print axioms syrSumLaw_true
+#print axioms syrSumLaw_add_compl
+#print axioms syrSumLaw_tail_eq_one_sub
+#print axioms syrSumProb_add
+#print axioms syrSumLaw_add_trunc
+#print axioms syracuseVals_sum_add
+#print axioms tv_base_dyadicOddMod3
+#print axioms syrSumExpTrunc_nonneg
+#print axioms syrSumExpTrunc_le_one
+#print axioms syrSumExpTrunc_mono_L
+#print axioms syrSumExpTrunc_bddAbove
+#print axioms syrSumExpTrunc_le_syrSumExp
+#print axioms syrSumExp_nonneg
+#print axioms syrSumExp_le_one
+#print axioms syrSumExp_zero
+#print axioms syrSumExp_indicator
+#print axioms syrSumExp_const
+#print axioms syrSumExp_add_finset
+#print axioms dynamic_pushforward_transfer_general
+#print axioms tv_dynamic_dyadicOddMod3
+#print axioms tv_fixed_horizon_dyadicOddMod3
+#print axioms dynamic_pushforward_transfer
+#print axioms syrProcessExp_bounds
+#print axioms syrProcessLaw_nonneg
+#print axioms syrProcessLaw_le_one
+#print axioms listPrefixSums_syracuseIncrements
+#print axioms tv_donsker_increments
+#print axioms tv_donsker_fin_dim
+#print axioms syracuseIter_pos_of_odd
+#print axioms log_syracuseStep_eq
+#print axioms syracuseVals_sum_succ
+#print axioms log_syracuseIter_eq
+#print axioms log_syracuseIter_ge_linear
+#print axioms log_syracuseIter_approx
+#print axioms probDyadicOddMod3_min_orbit_ge
+#print axioms probDyadicOddMod3_log_orbit_approx
+#print axioms probOddIcc_nonneg
+#print axioms probOddIcc_le_one
+#print axioms probOddIcc_mono
+#print axioms probOddIcc_congr
+#print axioms oddIcc_card_eq
+#print axioms probOddIcc_sub_le_of_dyadic
+#print axioms tv_fixed_horizon_odd_Icc
+#print axioms probOddIcc_min_orbit_ge
+#print axioms probOddIcc_log_orbit_approx
+#print axioms probApIcc_nonneg
+#print axioms probApIcc_le_one
+#print axioms probApIcc_mono
+#print axioms probDyadicAP_nonneg
+#print axioms probDyadicAP_le_one
+#print axioms card_Ioc_mod_bounds
+#print axioms card_apIcc_bounds
+#print axioms card_dyadicAP_bounds
+#print axioms probApIcc_le_of_probOddIcc
+#print axioms probApIcc_min_orbit_ge
+#print axioms probApIcc_log_orbit_approx
+#print axioms probApIcc_syrVals_u_tail
+#print axioms tv_fixed_horizon_dyadicAP_two_three_pow
+#print axioms tv_fixed_horizon_ap_two_three_pow
+
+/-! ## 80. Canonical Statement Confirmation & Axiom Audit (`Collatz.RecordRhinAndPostPNTCycles` — **NEW `WeakPNT` RECORD `κ = 739/100 = 7.39` BEATING RHIN (1987) BY `+0.226`, ZERO-PNT `κ = 8.20`, PURE-KERNEL `rfl` STRIP FINITENESS AT `C = 91/40 = 2.275 > 9/4` & `C = 2249/1000`, & POST-PNT CYCLE/STOPPING-TIME UPGRADES**) -/
+
+/-- Canonical unfolded statement check for the new `WeakPNT` record linear form in `Real.log 2`
+and `Real.log 3` (`κ = 739/100 = 7.39 < 7.49 < 7.616`, beating Georges Rhin 1987 by `+0.226`). -/
+theorem canonical_record_pnt_rhin_log2_log3_739 :
+    ∃ c : ℝ, 0 < c ∧ ∀ k S : ℕ, 1 ≤ k → 1 ≤ S →
+      c * (k : ℝ) ^ (-(739 / 100 : ℝ)) ≤ |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  record_pnt_rhin_log2_log3_739
+
+/-- Canonical unfolded statement check for the new `WeakPNT` record full 3-term linear
+independence measure for `{1, Real.log 2, Real.log 3}` (`κ = 739/100 = 7.39`). -/
+theorem canonical_record_pnt_rhin_1_log2_log3_739 :
+    ∃ c : ℝ, 0 < c ∧ ∀ u0 u1 u2 : ℤ, u1 ≠ 0 ∨ u2 ≠ 0 →
+      c * ((max u1.natAbs u2.natAbs : ℕ) : ℝ) ^ (-(739 / 100 : ℝ)) ≤
+        |(u0 : ℝ) + (u1 : ℝ) * Real.log 2 + (u2 : ℝ) * Real.log 3| :=
+  record_pnt_rhin_1_log2_log3_739
+
+/-- Canonical unfolded statement check for the zero-PNT explicit linear-form record
+(`κ = 820/100 = 8.20`, constant `10^(-1390)`). -/
+theorem canonical_record_explicit_rhin_log2_log3_820 (k S : ℕ) (hk : 1 ≤ k) (hS : 1 ≤ S) :
+    (10 : ℝ) ^ (-1390 : ℤ) * (k : ℝ) ^ (-(820 / 100 : ℝ)) ≤
+      |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  record_explicit_rhin_log2_log3_820 k S hk hS
+
+/-- Canonical unfolded statement check for Track 1B (`63`-cell pure-kernel `rfl` cert `cert2275` +
+`WeakPNT` `κ = 7.39`): only FINITELY MANY odd `n₀ > 1` lie on any positive Syracuse cycle
+(arbitrary period `k`, arbitrary wave count `m`, zero primitivity required) with
+`40 * nmax ≤ 91 * nmin` (`C = 91/40 = 2.275 > 9/4`, genuinely allowing consecutive `11` steps!). -/
+theorem canonical_syracuse_cycles_strip_finite_91_40 :
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧
+      ∃ (k nmin nmax : ℕ), 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+        (∀ j < k, nmin ≤ syracuseIter j n₀) ∧
+        (∀ j < k, syracuseIter j n₀ ≤ nmax) ∧
+        40 * nmax ≤ 91 * nmin} := by
+  refine syracuse_cycles_strip_finite_91_40.subset ?_
+  rintro n₀ ⟨hn, hodd, k, nmin, nmax, hk, hcyc, hmin, hmax, hamp⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  have hle : 40 * syrCycleMax n₀ k ≤ 91 * syrCycleMin n₀ k := by omega
+  refine ⟨hn, hodd, k, hk, hcyc, ?_⟩
+  have hleR : (40 : ℝ) * (syrCycleMax n₀ k : ℝ) ≤ (91 : ℝ) * (syrCycleMin n₀ k : ℝ) := by
+    exact_mod_cast hle
+  linarith
+
+/-- Canonical unfolded statement check for Track 1A (`48`-cell pure-kernel `rfl` cert `cert2249` +
+zero-PNT `κ = 8.20`): only FINITELY MANY odd `n₀ > 1` lie on any positive Syracuse cycle with
+`1000 * nmax ≤ 2249 * nmin` (`C = 2249/1000 < 9/4`). -/
+theorem canonical_syracuse_cycles_strip_finite_2249_explicit :
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧
+      ∃ (k nmin nmax : ℕ), 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+        (∀ j < k, nmin ≤ syracuseIter j n₀) ∧
+        (∀ j < k, syracuseIter j n₀ ≤ nmax) ∧
+        1000 * nmax ≤ 2249 * nmin} := by
+  refine syracuse_cycles_strip_finite_2249_explicit.subset ?_
+  rintro n₀ ⟨hn, hodd, k, nmin, nmax, hk, hcyc, hmin, hmax, hamp⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  have hle : 1000 * syrCycleMax n₀ k ≤ 2249 * syrCycleMin n₀ k := by omega
+  refine ⟨hn, hodd, k, hk, hcyc, ?_⟩
+  have hleR : (1000 : ℝ) * (syrCycleMax n₀ k : ℝ) ≤ (2249 : ℝ) * (syrCycleMin n₀ k : ℝ) := by
+    exact_mod_cast hle
+  linarith
+
+/-- Canonical statement check for the Post-PNT (`κ = 7.39`) polynomial stopping-time equality
+criterion `σ_c(n) ≤ c₀ * n ^ (100 / 839) → σ(n) = σ_c(n)` (upgraded from `n ^ (10 / 143)`). -/
+theorem canonical_record_pnt_exists_poly_criterion_stoppingTime_eq :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ n : ℕ, 2 ≤ n → ∀ k : ℕ,
+      HasFiniteCoeffStoppingTime n → coeffStoppingTime n = k →
+      (k : ℝ) ≤ c₀ * (n : ℝ) ^ ((100 : ℝ) / 839) →
+      HasFiniteStoppingTime n ∧ stoppingTime n = k :=
+  record_pnt_exists_poly_criterion_stoppingTime_eq
+
+#print axioms CollatzAudit.canonical_record_pnt_rhin_log2_log3_739
+#print axioms CollatzAudit.canonical_record_pnt_rhin_1_log2_log3_739
+#print axioms CollatzAudit.canonical_record_explicit_rhin_log2_log3_820
+#print axioms CollatzAudit.canonical_syracuse_cycles_strip_finite_91_40
+#print axioms CollatzAudit.canonical_syracuse_cycles_strip_finite_2249_explicit
+#print axioms CollatzAudit.canonical_record_pnt_exists_poly_criterion_stoppingTime_eq
+#print axioms cert2249
+#print axioms cert2275
+#print axioms record_explicit_rhin_log2_log3_820
+#print axioms record_explicit_rhin_1_log2_log3_820
+#print axioms record_explicit_syracuse_cycle_period_820
+#print axioms record_pnt_rhin_log2_log3_739
+#print axioms record_pnt_rhin_1_log2_log3_739
+#print axioms record_pnt_syracuse_cycle_period_739
+#print axioms checkStripCert_cert2249
+#print axioms syracuse_cycles_strip_finite_2249_explicit
+#print axioms syracuse_primitive_cycles_strip_finite_2249_explicit
+#print axioms checkStripCert_cert2275
+#print axioms syracuse_cycles_strip_finite_91_40
+#print axioms syracuse_primitive_cycles_strip_finite_91_40
+#print axioms record_pnt_mCycle_xmin_le_single_exp_31
+#print axioms record_pnt_mCycle_xmin_le_single_exp_49
+#print axioms record_pnt_syracuse_cycle_factorCount_exp_lower
+#print axioms record_pnt_syracuse_cycle_poly_complexity_stretched_exp_finite
+#print axioms record_pnt_syracuse_cycle_twoVal_ge22_finite
+#print axioms record_pnt_syracuse_cycle_ge32_tail_finite
+#print axioms record_pnt_syracuse_cycle_ge33_tail_finite
+#print axioms record_pnt_syracuse_cycle_sticky_binary_finite
+#print axioms record_pnt_exists_poly_criterion_stoppingTime_eq
+
+/-! ## 81. Canonical Statement Confirmation & Axiom Audit (`Collatz.HalbeisenHungerbuhlerAndQMaps` — **HALBEISEN–HUNGERBÜHLER (1997) EXACT OPTIMAL CYCLE BOUNDS & GENERALIZED `q n + 1` MULTI-CYCLE, POWER-SAVING ESCAPE, & `q`-ADIC TAO SINGULARITY BARRIER**) -/
+
+section HalbeisenHungerbuhlerAndQMapsAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for the strict Halbeisen–Hungerbühler (1997) integer
+Syracuse cycle bounds directly on raw `syracuseIter`, `syracuseExpSum`, and the raw floor/ceiling
+Sturmian numerator sums (zero custom `hhUpperNum`/`hhLowerNum`/`syrCycleMin`/`syrCycleMax`). -/
+theorem canonical_halbeisen_hungerbuhler_syracuse_cycle_bounds {n₀ k nmin nmax : ℕ}
+    (hn : 1 < n₀) (hodd : Odd n₀) (hk : 0 < k) (hcyc : syracuseIter k n₀ = n₀)
+    (hmin : ∀ j < k, nmin ≤ syracuseIter j n₀)
+    (hmax : ∀ j < k, syracuseIter j n₀ ≤ nmax) :
+    let S := syracuseExpSum k n₀
+    (2 ^ S - 3 ^ k) * nmin <
+      ∑ j ∈ Finset.range k, 3 ^ (k - 1 - j) * 2 ^ ((j * S) / k) ∧
+    ∑ j ∈ Finset.range k, 3 ^ (k - 1 - j) * 2 ^ ((j * S + k - 1) / k) <
+      (2 ^ S - 3 ^ k) * nmax := by
+  rcases halbeisen_hungerbuhler_syracuse_cycle_bounds hn hodd hk hcyc with ⟨hlo, hhi⟩
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  exact ⟨lt_of_le_of_lt (Nat.mul_le_mul_left _ h1) hlo,
+    lt_of_lt_of_le hhi (Nat.mul_le_mul_left _ h2)⟩
+
+/-- Canonical unfolded statement check for exact simultaneous tightness of the Halbeisen–Hungerbühler
+bounds on Sturmian rational `ℤ_{(2)}` cycles (`halbeisen_hungerbuhler_sturmian_exact_tightness`). -/
+theorem canonical_halbeisen_hungerbuhler_sturmian_exact_tightness {S k : ℕ}
+    (hk : 0 < k) (hkS : k < S) (hpow : 3 ^ k < 2 ^ S) :
+    ∃ q_sturm : ℚ,
+      IsTwoLocal q_sturm ∧
+      (compStepQ^[S]) q_sturm = q_sturm ∧
+      q_sturm =
+        ((∑ j ∈ Finset.range k, 3 ^ (k - 1 - j) * 2 ^ ((j * S) / k) : ℕ) : ℚ) /
+          ((2 : ℚ) ^ S - (3 : ℚ) ^ k) ∧
+      (∀ s : ℕ, q_sturm ≤ (compStepQ^[s]) q_sturm) ∧
+      (∃ s : Fin S,
+        (compStepQ^[s.1]) q_sturm =
+          ((∑ j ∈ Finset.range k, 3 ^ (k - 1 - j) * 2 ^ ((j * S + k - 1) / k) : ℕ) : ℚ) /
+            ((2 : ℚ) ^ S - (3 : ℚ) ^ k)) := by
+  rcases halbeisen_hungerbuhler_sturmian_exact_tightness hk hkS hpow with
+    ⟨hloc, hper, _, hqeq, hmin, ⟨s, _, hmax⟩, _⟩
+  exact ⟨rationalCyclePoint (sturmWord S k), hloc, hper, hqeq, hmin, ⟨s, hmax⟩⟩
+
+/-- Canonical unfolded statement check for the `5n + 1` multi-cycle phenomenon directly on raw
+`fun n => if n % 2 = 0 then n / 2 else 5 * n + 1` and `fun n => stripTwos (5 * n + 1)`:
+3 pairwise-disjoint positive cycles (`1`, `13`, `17`), with `{13, 33, 83}` and `{17, 43, 27}`
+sharing the exact same `(k, S) = (3, 7)`. -/
+theorem canonical_five_n_plus_one_two_distinct_nontrivial_cycles_same_params :
+    (((fun n : ℕ => if n % 2 = 0 then n / 2 else 5 * n + 1)^[7]) 1 = 1) ∧
+    (((fun n : ℕ => if n % 2 = 0 then n / 2 else 5 * n + 1)^[10]) 13 = 13) ∧
+    (((fun n : ℕ => if n % 2 = 0 then n / 2 else 5 * n + 1)^[10]) 17 = 17) ∧
+    (∀ j : ℕ, ((fun n : ℕ => stripTwos (5 * n + 1))^[j]) 13 ≠ 17) ∧
+    (∀ j : ℕ, ((fun n : ℕ => stripTwos (5 * n + 1))^[j]) 13 ≠ 1) ∧
+    (∀ j : ℕ, ((fun n : ℕ => stripTwos (5 * n + 1))^[j]) 17 ≠ 1) := by
+  rcases five_n_plus_one_two_distinct_nontrivial_cycles_same_params with
+    ⟨⟨_, _, h1⟩, ⟨_, _, h13⟩, ⟨_, _, h17⟩, hd1, hd2, hd3, _⟩
+  exact ⟨h1, h13, h17, hd1, hd2, hd3⟩
+
+/-- Canonical unfolded statement check for uniform power-saving escape past `n^(11/10)` across EVERY
+odd `q ≥ 5` (`qComp_power_saving_escape_explicit_eleven_tenths`), directly on raw
+`fun n => if n % 2 = 0 then n / 2 else (q * n + 1) / 2` and `Finset.Icc 1 X`. -/
+theorem canonical_qComp_power_saving_escape_explicit_eleven_tenths {q : ℕ}
+    (hq5 : 5 ≤ q) (hq : Odd q) {X : ℕ} (hX : 2 ≤ X) :
+    (((Finset.Icc 1 X).filter (fun n : ℕ =>
+      ∀ t ≤ ⌊2 * Real.log (X : ℝ)⌋₊,
+        (((fun m : ℕ => if m % 2 = 0 then m / 2 else (q * m + 1) / 2)^[t]) n : ℝ) <
+          (n : ℝ) ^ ((11 : ℝ) / 10))).card : ℝ) ≤
+    1024 * (X : ℝ) ^ ((999 : ℝ) / 1000) :=
+  qComp_power_saving_escape_explicit_eleven_tenths hq5 hq hX
+
+/-- Canonical unfolded statement check for `HasNatDensityOne` escape past `n^(11/10)` for `5n + 1`
+directly on `Finset.Icc 1 N` and raw compressed `5n + 1` iteration. -/
+theorem canonical_five_n_plus_one_escape_eleven_tenths_hasNatDensityOne :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ ∃ t : ℕ,
+        (n : ℝ) ^ ((11 : ℝ) / 10) ≤
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else (5 * m + 1) / 2)^[t]) n : ℝ))).card ≤ N := by
+  intro M hM
+  exact five_n_plus_one_escape_eleven_tenths_hasNatDensityOne M hM
+
+/-- Canonical zero-custom-definition statement check for the Formal `q`-Adic Tao Singularity
+Barrier (`q_adic_tao_pushforward_asymptotically_singular`): for EVERY odd `q ≥ 5` and `ε > 0`
+with `2 + ε < log q / log 2`, the `r`-step `q`-Syracuse pushforward on odd `a < 2^(M+1)`
+(`M = ⌊(2 + ε) r⌋₊`) is asymptotically singular with respect to Haar measure on `ZMod (q^r)`
+(`d_TV ≥ P_push(E) - μ_Haar(E) ≥ 1 - C θ_ε^r - ρ_q^r → 1` exponentially fast!). -/
+theorem canonical_q_adic_tao_pushforward_asymptotically_singular {q : ℕ}
+    (hq5 : 5 ≤ q) (hq : Odd q) {ε : ℝ} (hε : 0 < ε) (h2ε : 2 + ε < Real.log (q : ℝ) / Real.log 2) :
+    ∃ ρ_q θ_ε C : ℝ, 0 < ρ_q ∧ ρ_q < 1 ∧ 0 < θ_ε ∧ θ_ε < 1 ∧ 0 < C ∧
+      ∀ r : ℕ, 1 ≤ r →
+        let M : ℕ := ⌊(2 + ε) * (r : ℝ)⌋₊
+        ∃ E : Finset (ZMod (q ^ r)),
+          ((E.card : ℝ) / ((q : ℝ) ^ r) ≤ ρ_q ^ r) ∧
+          (1 - C * θ_ε ^ r - ρ_q ^ r ≤
+            (((Finset.range (2 ^ (M + 1))).filter
+              (fun a : ℕ => a % 2 = 1 ∧
+                ((((fun n : ℕ => stripTwos (q * n + 1))^[r]) a : ℕ) : ZMod (q ^ r)) ∈ E)).card : ℝ) /
+              ((2 : ℝ) ^ M) -
+            (E.card : ℝ) / ((q : ℝ) ^ r)) := by
+  rcases q_adic_tao_pushforward_asymptotically_singular hq5 hq hε h2ε with
+    ⟨ρ_q, θ_ε, C, hρ0, hρ1, hθ0, hθ1, hC, hbd⟩
+  refine ⟨ρ_q, θ_ε, C, hρ0, hρ1, hθ0, hθ1, hC, fun r hr => ?_⟩
+  rcases hbd r hr with ⟨hcard, _, htv⟩
+  exact ⟨qTaoReachableSet q r ⌊(2 + ε) * (r : ℝ)⌋₊, hcard, htv⟩
+
+end HalbeisenHungerbuhlerAndQMapsAudit
+
+#print axioms CollatzAudit.canonical_halbeisen_hungerbuhler_syracuse_cycle_bounds
+#print axioms CollatzAudit.canonical_halbeisen_hungerbuhler_sturmian_exact_tightness
+#print axioms CollatzAudit.canonical_five_n_plus_one_two_distinct_nontrivial_cycles_same_params
+#print axioms CollatzAudit.canonical_qComp_power_saving_escape_explicit_eleven_tenths
+#print axioms CollatzAudit.canonical_five_n_plus_one_escape_eleven_tenths_hasNatDensityOne
+#print axioms CollatzAudit.canonical_q_adic_tao_pushforward_asymptotically_singular
+#print axioms qCycleSum
+#print axioms qHHUpperNum
+#print axioms qHHLowerNum
+#print axioms hhUpperNum
+#print axioms hhLowerNum
+#print axioms rotWord
+#print axioms sturmWord
+#print axioms qCollatzStep
+#print axioms qCollatzIter
+#print axioms qCompStep
+#print axioms qCompIter
+#print axioms qCompOddCount
+#print axioms qCompConst
+#print axioms qSyrVal
+#print axioms qSyrStep
+#print axioms qSyrIter
+#print axioms qSyrExpSum
+#print axioms qCompParityVec
+#print axioms qTaoWordResidue
+#print axioms qTaoTypicalWords
+#print axioms qTaoReachableSet
+#print axioms qCycleSum_three_eq_cycleSum
+#print axioms qHH_exists_shift_le
+#print axioms qHH_exists_shift_ge
+#print axioms oneCycle_min_numerator
+#print axioms oneCycle_max_numerator
+#print axioms compStepQ_iter_rationalCyclePoint
+#print axioms halbeisen_hungerbuhler_rational_cycle_bounds
+#print axioms halbeisen_hungerbuhler_sturmian_exact_tightness
+#print axioms halbeisen_hungerbuhler_syracuse_cycle_bounds
+#print axioms hhUpperNum_le_eliahou_closed_form
+#print axioms halbeisen_hungerbuhler_deep_cycle_bound
+#print axioms halbeisen_hungerbuhler_rhin_739_upper_bound
+#print axioms qCompStep_even
+#print axioms qCompStep_odd
+#print axioms qCompIter_zero
+#print axioms qCompIter_succ
+#print axioms qCompIter_succ'
+#print axioms qCompIter_add
+#print axioms qCompOddCount_succ_right
+#print axioms qCompOddCount_add
+#print axioms qCompOddCount_mono
+#print axioms qComp_affine
+#print axioms qComp_mul_lower
+#print axioms qCompIter_add_pow_two
+#print axioms qCompParityVec_add_pow_two
+#print axioms qCompParityVec_mod
+#print axioms qCompParityVec_bijective
+#print axioms card_qCompOddCount_eq
+#print axioms qSyrVal_mul_qSyrStep
+#print axioms qSyrVal_pos
+#print axioms qSyrStep_odd
+#print axioms qSyrIter_odd
+#print axioms qSyrIter_zero
+#print axioms qSyrIter_succ
+#print axioms qSyrIter_succ'
+#print axioms qSyrIter_add
+#print axioms qSyrExpSum_eq_sum
+#print axioms qSyr_affine
+#print axioms qCompIter_qSyrExpSum_eq
+#print axioms qSyrExpSum_le_iff_qCompOddCount
+#print axioms five_cycle_one_syr
+#print axioms five_cycle_one_comp
+#print axioms five_cycle_one_collatz
+#print axioms five_cycle_thirteen_syr
+#print axioms five_cycle_thirteen_comp
+#print axioms five_cycle_thirteen_collatz
+#print axioms five_cycle_seventeen_syr
+#print axioms five_cycle_seventeen_comp
+#print axioms five_cycle_seventeen_collatz
+#print axioms five_n_plus_one_two_distinct_nontrivial_cycles_same_params
+#print axioms qComp_power_saving_escape_general
+#print axioms qComp_power_saving_escape_explicit_eleven_tenths
+#print axioms five_n_plus_one_escape_eleven_tenths_power_saving
+#print axioms qComp_escape_hasNatDensityOne
+#print axioms five_n_plus_one_escape_eleven_tenths_hasNatDensityOne
+#print axioms qSyrIter_zmod_eq_qTaoWordResidue
+#print axioms qSyrIter_mem_qTaoReachableSet
+#print axioms card_qTaoReachableSet_le_choose
+#print axioms q_adic_tao_singularity_density_zero
+#print axioms five_adic_tao_singularity_explicit
+#print axioms q_adic_tao_pushforward_asymptotically_singular
+#print axioms three_unique_odd_nonsingular_tao_threshold
+
+/-! ## 82. Canonical Statement Confirmation & Axiom Audit (`Collatz.IntegerCollatzAnd3nPlusD` — **CANONICAL `3n + d` ON `ℤ`, ALL 5 KNOWN `ℤ` CYCLES, COMPLETE `ℤ` `1`-CYCLE CLASSIFICATION, `3n + d` PERIOD & `m`-CYCLE FINITENESS, & FULL `ℤ` / COPRIME-TO-`6` TAO REMARK 1.16 IN `HasNatDensityOne`**) -/
+
+section IntegerCollatzAnd3nPlusDAudit
+
+open scoped Classical
+
+/-- Canonical zero-custom-definition statement check for ALL FIVE known cycles of standard `3n + 1`
+on `ℤ` (`0`, `1`, `-1`, `-5`, `-17`) directly on raw `fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1`. -/
+theorem canonical_collatzInt_five_known_cycles :
+    ((fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1)^[1]) 0 = 0 ∧
+    ((fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1)^[3]) 1 = 1 ∧
+    ((fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1)^[2]) (-1) = -1 ∧
+    ((fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1)^[5]) (-5) = -5 ∧
+    ((fun n : ℤ => if n % 2 = 0 then n / 2 else 3 * n + 1)^[18]) (-17) = -17 :=
+  collatzInt_five_known_cycles
+
+/-- Canonical zero-custom-definition statement check for the Complete Unconditional Classification
+of ALL `1`-Cycles of `3n + 1` on `ℤ` (`{0}`, `{1, 2}`, `{-1}`, `{-5, -7, -10}`), directly on raw
+`fun n : ℤ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2` (eliminating `IsIntOneCycle` and
+`compIterInt`). -/
+theorem canonical_complete_int_one_cycle_classification (n₀ : ℤ) (k l : ℕ) :
+    let T : ℤ → ℤ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+    (0 < k + l ∧ (T^[k + l]) n₀ = n₀ ∧
+      (∀ j < k, (T^[j]) n₀ % 2 ≠ 0) ∧ (∀ j < l, (T^[k + j]) n₀ % 2 = 0)) ↔
+      (n₀ = 0 ∧ k = 0 ∧ 0 < l) ∨
+      (n₀ = 1 ∧ k = 1 ∧ l = 1) ∨
+      (n₀ = -1 ∧ 0 < k ∧ l = 0) ∨
+      (n₀ = -5 ∧ k = 2 ∧ l = 1) :=
+  complete_int_one_cycle_classification n₀ k l
+
+/-- Canonical unfolded statement check for the universal `3n + d` (`κ = 7.49`) Syracuse cycle-period
+lower bound `c * (nmin / |d|) ^ (100 / 849) ≤ k` directly on `genSyrIter` (eliminating
+`genSyrCycleMinAbs`). -/
+theorem canonical_gen_syracuse_cycle_period_lower_749 :
+    ∃ c : ℝ, 0 < c ∧ ∀ (d n₀ : ℤ) (k nmin : ℕ), Odd d → d ≠ 0 → Odd n₀ → 0 < k →
+      genSyrIter d k n₀ = n₀ →
+      (∀ j < k, nmin ≤ (genSyrIter d j n₀).natAbs) → d.natAbs < nmin →
+      c * ((nmin : ℝ) / (d.natAbs : ℝ)) ^ ((100 : ℝ) / 849) ≤ (k : ℝ) := by
+  rcases gen_syracuse_cycle_period_lower_749 with ⟨c, hc, hbd⟩
+  refine ⟨c, hc, fun d n₀ k nmin hd hd0 hodd hk hcyc hmin hgt => ?_⟩
+  rcases exists_genSyrCycleMinAbs hk (d := d) (n₀ := n₀) with ⟨j, hj, hjeq⟩
+  have hle : nmin ≤ genSyrCycleMinAbs d n₀ k := hjeq ▸ hmin j hj
+  have hgt' : d.natAbs < genSyrCycleMinAbs d n₀ k := lt_of_lt_of_le hgt hle
+  have hleR : (nmin : ℝ) / (d.natAbs : ℝ) ≤ (genSyrCycleMinAbs d n₀ k : ℝ) / (d.natAbs : ℝ) := by
+    apply div_le_div_of_nonneg_right (by exact_mod_cast hle) (Nat.cast_nonneg _)
+  exact le_trans
+    (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow (by positivity) hleR (by positivity))
+      (le_of_lt hc))
+    (hbd d n₀ k hd hd0 hodd hk hcyc hgt')
+
+/-- Canonical zero-custom-definition statement check for Superpolynomial Natural-Density `n^ε`
+Savings for EVERY coprime-to-`6` `3n + d` map (`gen_collatz_natural_density_superpoly_rpow`),
+directly on `Finset.Icc 1 X` and raw `fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + d`. -/
+theorem canonical_gen_collatz_natural_density_superpoly_rpow {d : ℤ}
+    (hd : Nat.Coprime d.natAbs 6) {ε : ℝ} (hε : 0 < ε) (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ∀ k : ℕ, (n : ℝ) ^ ε ≤
+          ((((fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + d)^[k]) (n : ℤ)).natAbs : ℝ))).card : ℝ) ≤
+        C * (X : ℝ) / (Real.log (X : ℝ)) ^ A := by
+  rcases gen_collatz_natural_density_superpoly_rpow hd hε A with ⟨C, hC, hbd⟩
+  refine ⟨C, hC, fun X hX => ?_⟩
+  refine le_trans ?_ (hbd X hX)
+  exact_mod_cast Finset.card_le_card fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    refine ⟨hn.1, ?_⟩
+    have hmem : genCollatzMinAbs d (n : ℤ) ∈ {m : ℕ | ∃ k : ℕ, (genCollatzIter d k (n : ℤ)).natAbs = m} :=
+      Nat.sInf_mem ⟨(genCollatzIter d 0 (n : ℤ)).natAbs, 0, rfl⟩
+    rcases hmem with ⟨k, hk⟩
+    rw [← hk]
+    exact hn.2 k
+
+/-- Canonical zero-custom-definition statement check for Tao Remark 1.16 in `HasNatDensityOne`
+for EVERY coprime-to-`6` `3n + d` map and EVERY diverging `f : ℕ → ℝ`
+(`gen_collatz_tao_natDensityOne`), directly on `Finset.Icc 1 N` and raw `3n + d` iteration. -/
+theorem canonical_gen_collatz_tao_natDensityOne {d : ℤ} (hd : Nat.Coprime d.natAbs 6)
+    (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ ∃ k : ℕ,
+        ((((fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + d)^[k]) (n : ℤ)).natAbs : ℝ) < f n)).card ≤ N :=
+  fun M hM => gen_collatz_tao_natDensityOne hd f hf M hM
+
+/-- Canonical zero-custom-definition statement check for the Full `ℤ` Two-Sided Tao Remark 1.16
+in `HasNatDensityOne` (`±n` simultaneously under standard `3n + 1` on `ℤ`!), directly on
+`Finset.Icc 1 N` and raw `fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + 1`. -/
+theorem canonical_collatz_all_integers_natDensityOne
+    (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        (∃ k : ℕ, ((((fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (n : ℤ)).natAbs : ℝ) < f n) ∧
+        (∃ k : ℕ, ((((fun m : ℤ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (-(n : ℤ))).natAbs : ℝ) < f n)))).card ≤ N := by
+  intro M hM
+  rcases collatz_all_integers_natDensityOne f hf M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => le_trans (Nat.mul_le_mul_left M (Finset.card_le_card ?_)) (hN₀ N hN)⟩
+  intro n hn
+  simp only [Finset.mem_filter] at hn ⊢
+  exact hn
+
+end IntegerCollatzAnd3nPlusDAudit
+
+#print axioms CollatzAudit.canonical_collatzInt_five_known_cycles
+#print axioms CollatzAudit.canonical_complete_int_one_cycle_classification
+#print axioms CollatzAudit.canonical_gen_syracuse_cycle_period_lower_749
+#print axioms CollatzAudit.canonical_gen_collatz_natural_density_superpoly_rpow
+#print axioms CollatzAudit.canonical_gen_collatz_tao_natDensityOne
+#print axioms CollatzAudit.canonical_collatz_all_integers_natDensityOne
+#print axioms collatzStepInt
+#print axioms collatzIterInt
+#print axioms compStepInt
+#print axioms compIterInt
+#print axioms genCollatzStep
+#print axioms genCollatzIter
+#print axioms genCompStep
+#print axioms genCompIter
+#print axioms genCompOddCount
+#print axioms genSyrVal
+#print axioms genSyrStep
+#print axioms genSyrIter
+#print axioms genSyrVals
+#print axioms genCollatzMinAbs
+#print axioms IsIntOneCycle
+#print axioms genSyrCycleMinAbs
+#print axioms GenMCycle
+#print axioms GenMCycle.K
+#print axioms GenMCycle.S
+#print axioms GenMCycle.nextIdx
+#print axioms GenMCycle.rotate
+#print axioms genMCycleHeightExp
+#print axioms invDModThreePow
+#print axioms genReachesLe
+#print axioms genFirstPassageTime
+#print axioms genFirstPassageLoc
+#print axioms genS4Threshold
+#print axioms collatzIterInt_succ'
+#print axioms collatzIterInt_add
+#print axioms compIterInt_succ'
+#print axioms compIterInt_add
+#print axioms genCollatzIter_succ'
+#print axioms genCollatzIter_add
+#print axioms genCompIter_succ'
+#print axioms genCompIter_add
+#print axioms genSyrIter_succ'
+#print axioms genSyrIter_add
+#print axioms genSyrVals_succ_right
+#print axioms genCollatzStep_one
+#print axioms genCollatzIter_one
+#print axioms genCompStep_one
+#print axioms genCompIter_one
+#print axioms collatzStepInt_ofNat
+#print axioms collatzIterInt_ofNat
+#print axioms compStepInt_ofNat
+#print axioms compIterInt_ofNat
+#print axioms genCollatzStep_neg
+#print axioms genCollatzIter_neg
+#print axioms genCollatzStep_neg_one
+#print axioms genCollatzIter_neg_one
+#print axioms genCompStep_neg
+#print axioms genCompIter_neg
+#print axioms genSyrVal_neg
+#print axioms genSyrStep_neg
+#print axioms genSyrIter_neg
+#print axioms genCollatzMinAbs_neg
+#print axioms genSyrVal_mul_genSyrStep
+#print axioms genSyrVal_pos_of_odd_ne_zero
+#print axioms genSyrStep_odd_of_ne_zero
+#print axioms three_mul_add_ne_zero_of_coprime_six
+#print axioms odd_of_coprime_six
+#print axioms genSyrStep_odd
+#print axioms genSyrIter_odd
+#print axioms genSyrIter_odd_of_pos
+#print axioms genSyrVals_pos
+#print axioms genSyrStep_pos_of_gt_natAbs
+#print axioms genSyrIter_affine_eq
+#print axioms genCollatzIter_genSyrStep
+#print axioms exists_genCollatzIter_eq_genSyrIter
+#print axioms exists_genCollatzIter_eq_genCompIter
+#print axioms genCollatzMinAbs_le_iter
+#print axioms le_genCollatzMinAbs_iff
+#print axioms genCollatzMinAbs_le_genCollatzMinAbs_iter
+#print axioms genCollatzMinAbs_le_genCompIter
+#print axioms genCollatzMinAbs_le_genCollatzMinAbs_syrIter
+#print axioms collatzInt_cycle_zero
+#print axioms collatzInt_cycle_one
+#print axioms collatzInt_cycle_neg_one
+#print axioms collatzInt_cycle_neg_five
+#print axioms collatzInt_cycle_neg_seventeen
+#print axioms collatzInt_five_known_cycles
+#print axioms three_n_plus_5_concrete_cycles
+#print axioms three_n_plus_7_concrete_cycles
+#print axioms intOneCycle_equation
+#print axioms neg_one_cycle_unique_solution
+#print axioms complete_int_one_cycle_classification
+#print axioms int_one_cycle_start_values
+#print axioms genSyrCycleMinAbs_le
+#print axioms exists_genSyrCycleMinAbs
+#print axioms gen_syracuse_cycle_log_gap
+#print axioms gen_syracuse_cycle_period_lower_749
+#print axioms gen_syracuse_cycle_period_lower_831
+#print axioms GenMCycle.K_pos
+#print axioms GenMCycle.K_lt_S
+#print axioms GenMCycle.h_ne_zero
+#print axioms GenMCycle.x_odd
+#print axioms GenMCycle.x_ne_zero
+#print axioms GenMCycle.rotate_K
+#print axioms GenMCycle.rotate_x_zero
+#print axioms GenMCycle.exists_minAbs
+#print axioms genMCycle_height_bound
+#print axioms genMCycle_uniform_bounds
+#print axioms gen_mCycle_set_finite
+#print axioms gen_mCycle_tuples_finite
+#print axioms mul_invDModThreePow
+#print axioms invDModThreePow_mul
+#print axioms projThreePow_invDModThreePow
+#print axioms genSyrVals_eq_syracuseVals_of_mod
+#print axioms genSyrVals_exists_unique_mod
+#print axioms genCompOddCount_eq_compOddCount_of_mod
+#print axioms genSyrIter_mod_three_pow
+#print axioms gen_syracuseVals_eq_iff_affine
+#print axioms gen_korec_power_saving_49_50
+#print axioms gen_syr_atypical_sum_count_le
+#print axioms gen_syr_pushforward_dyadic_weakL2_bound
+#print axioms gen_collatz_natural_density_superpoly_rpow
+#print axioms three_n_minus_one_superpoly_rpow
+#print axioms collatz_negative_integers_superpoly_rpow
+#print axioms gen_tao_theorem_1_7
+#print axioms gen_collatz_tao_cutoff_natural_density
+#print axioms gen_collatz_tao_natDensityOne
+#print axioms three_n_minus_one_natDensityOne
+#print axioms collatz_negative_integers_natDensityOne
+#print axioms collatz_all_integers_natDensityOne
 
 end CollatzAudit
