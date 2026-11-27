@@ -1,0 +1,123 @@
+Report AS Probe: Unconditional m-Cycle Threshold & Pointwise/Stone Local CLT (#539)
+======================================================================================================================
+======================================================================================================================
+PART 1: [AS1] UNCONDITIONAL m-CYCLE NON-EXISTENCE THRESHOLD m_uncond (ZERO BARINA 2^71 HYPOTHESIS!)
+======================================================================================================================
+
+  Built 46 exact 90-digit convergents of log_2(3) & 255 unimodular Farey/semiconvergent brackets!
+  First 16 convergents q_n of log_2(3): q_0=1, q_1=1, q_2=2, q_3=5, q_4=12, q_5=41, q_6=53, q_7=306, q_8=665, q_9=15601, q_10=31867, q_11=79335, q_12=111202, q_13=190537, q_14=10590737, q_15=10781274
+
+[AS1-1] EXACT MAX ELIMINATED m_uncond BY ENGINE & THRESHOLD N_0:
+  Threshold N_0                   | 2-Bucket+2ndKind (Rhin13.3) | 2-Bucket+Farey (Rhin13.3) | Full-m-Sum+Farey (Rhin13.3 / Rhin8.20 / Escape)
+  ----------------------------------------------------------------------------------------------------------------------------------
+  N_0 = 1,179,649 (PROVED UNCOND!) |            m <= 18          |           m <= 18         |              m <= 18  /  m <= 18  /  m <= 18
+  N_0 = 2^22 (4,194,304)          |            m <= 18          |           m <= 18         |              m <= 18  /  m <= 18  /  m <= 18
+  N_0 = 2^24 (16,777,216)         |            m <= 18          |           m <= 18         |              m <= 19  /  m <= 19  /  m <= 19
+  N_0 = 2^25 (33,554,432)         |            m <= 19          |           m <= 19         |              m <= 20  /  m <= 20  /  m <= 20
+  N_0 = 2^28 (268,435,456)        |            m <= 29          |           m <= 29         |              m <= 29  /  m <= 29  /  m <= 29
+  N_0 = 2^30 (1,073,741,824)      |            m <= 31          |           m <= 33         |              m <= 33  /  m <= 33  /  m <= 33
+
+[AS1-2] DETAILED DIAGNOSTIC RIGHT AT ALREADY-PROVED UNCONDITIONAL N_0 = 1,179,649 (m = 18..28):
+   m | 2-Bucket+2ndKind K_max | 2-Bucket+Farey K_max | Full-m-Sum+Farey K_max   | Rhin13.3 kill? | Rhin8.20 kill? | Rhin7.62(C=1e-40)?
+  ------------------------------------------------------------------------------------------------------------------------------
+  18 |      > 10^40 (ESCAPED) |    > 10^40 (ESCAPED) |        > 10^40 (ESCAPED) |      PASS      |      PASS      |        PASS
+  19 |                190,537 |              190,537 |                  190,537 |       no       |       no       |         no 
+  20 |                 47,468 |              190,537 |                  190,537 |       no       |       no       |         no 
+  21 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  22 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  23 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  24 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  25 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  26 |                 47,468 |               79,335 |                   79,335 |       no       |       no       |         no 
+  27 |                    971 |               79,335 |                   79,335 |       no       |       no       |         no 
+  28 |                    971 |               47,468 |                   47,468 |       no       |       no       |         no 
+
+[AS1-3] EXACT STEP-BY-STEP BOOTSTRAP TRACE FOR UNCONDITIONAL RECORD m <= 18 AT N_0 = 1,179,649 (ZERO BARINA, ZERO PNT!):
+    step  0: K >=               1, x_min >=     1179649.0, Lam_ub = 1.5259e-05 --[2ndKind conv(9,8+2)   : q0=31,867, q1=15,601]--> K >= 47,468
+    step  1: K >=          47,468, x_min >=     1179649.0, Lam_ub = 2.5476e-06 --[2ndKind conv(11,10+1) : q0=111,202, q1=79,335]--> K >= 190,537
+    step  2: K >=         190,537, x_min >=   265056977.9, Lam_ub = 3.7728e-09 --[2ndKind conv(15,14+4) : q0=53,715,833, q1=10,781,274]--> K >= 64,497,107
+             >>> KILLED BY PostRhinMCycles (kappa=13.3, C=10^-13) AT K >= 64,497,107 (just 3 steps!!) <<<
+
+  AND WITH EXISTING 2-BUCKET + FAREY ENGINE (m <= 18 AT N_0 = 1,179,649):
+    step  0: K >=               1, x_min >=     1179649.0, Lam_ub = 1.5259e-05 --[2ndKind conv(9,8+2)   ]--> K >= 47,468
+    step  1: K >=          47,468, x_min >=     1179649.0, Lam_ub = 2.6106e-06 --[2ndKind conv(11,10+1) ]--> K >= 190,537
+    step  2: K >=         190,537, x_min >=   265056977.9, Lam_ub = 3.7735e-09 --[2ndKind conv(15,14+4) ]--> K >= 64,497,107
+             >>> KILLED BY PostRhinMCycles AT K >= 64,497,107 (3 steps!) <<<
+
+  Exact Minimum Verification Threshold N_0 Needed to Unlock m_uncond = 19, 20, 21, 22, 25, 29 (Full-m-Sum + Farey + Rhin13.3):
+    m <= 19: requires N_0 >=   16,467,976 (2^23.973)
+    m <= 20: requires N_0 >=   32,941,804 (2^24.973)
+    m <= 21: requires N_0 >=   49,421,510 (2^25.559)
+    m <= 22: requires N_0 >=   65,907,119 (2^25.974)
+    m <= 25: requires N_0 >=  115,399,626 (2^26.782)
+    m <= 29: requires N_0 >=  245,782,826 (2^27.873)
+
+  [Part 1 elapsed: 0.03s]
+
+======================================================================================================================
+PART 2: [AS2] UNCONDITIONAL POINTWISE LOCAL CLT & LATTICE-AWARE STONE O(1)-WINDOW LOCAL LIMIT CONSTANTS
+======================================================================================================================
+
+[AS2-1] Compressed T^k Binomial Local CLT: sup_{0<=m<=k} |C(k,m)/2^k - (1/sqrt(pi*k/2)) exp(-(2m-k)^2/(2k))|:
+    k | max_m |P_k(m)-g_k(m)| | k * err    | k^{3/2} * err (asymp = 1/(2*sqrt(2*pi)) = 0.19947!)
+  --------------------------------------------------------------------------------------------
+   10 |        0.0062195       |   0.06220  |        0.196678
+   15 |        0.0028784       |   0.04318  |        0.167219
+   20 |        0.0022154       |   0.04431  |        0.198148
+   30 |        0.0012087       |   0.03626  |        0.198606
+   50 |        0.0005627       |   0.02814  |        0.198960
+  100 |        0.0001992       |   0.01992  |        0.199219
+  200 |        0.0000705       |   0.01410  |        0.199346
+  500 |        0.0000178       |   0.00892  |        0.199421
+  EXACT UNIFORM CONSTANTS (k = 10..500): sup k*err = 0.062195 (C_bin = 1/16 suffices!), sup k^(3/2)*err = 0.199421 (C_bin' = 1/5!)
+
+[AS2-2] Syracuse S^k Negative-Binomial Local CLT: sup_{M>=k} |C(M-1,k-1)/2^M - (1/sqrt(4*pi*k)) exp(-(M-2k)^2/(4k))|:
+    k | max_M |Q_k(M)-h_k(M)| | k * err (asymp Edgeworth = 0.13765!) | worst M (z = (M-2k)/sqrt(2k))
+  --------------------------------------------------------------------------------------------------
+   10 |        0.0165735       |              0.16574             | M=  16 (z=-0.894)
+   15 |        0.0106328       |              0.15949             | M=  26 (z=-0.730)
+   20 |        0.0078667       |              0.15733             | M=  35 (z=-0.791)
+   30 |        0.0051028       |              0.15308             | M=  54 (z=-0.775)
+   50 |        0.0029782       |              0.14891             | M=  92 (z=-0.800)
+  100 |        0.0014543       |              0.14543             | M= 189 (z=-0.778)
+  200 |        0.0007152       |              0.14305             | M= 385 (z=-0.750)
+  500 |        0.0002820       |              0.14098             | M= 976 (z=-0.759)
+  EXACT UNIFORM CONSTANT (k = 10..500): sup k*err = 0.165735 (C_nb = 1/5 = 0.20 suffices for ALL k >= 10!)
+
+[AS2-3] Standard Collatz C^k Odd-Count Local CLT (exact 2-term Binomial formula == Markov DP == C^k):
+    k | max_m |P_k^std-g(k/3)| | k*err(k/3) | k*err(k/3+1/9) | mean-k/3 | var/(2k/27)
+  --------------------------------------------------------------------------------------
+   10 |        0.0745673       |   0.74567  |     0.50200    | +0.11100 |   1.13224
+   20 |        0.0377248       |   0.75450  |     0.45701    | +0.11111 |   1.06667
+   30 |        0.0250253       |   0.75076  |     0.42118    | +0.11111 |   1.04444
+   50 |        0.0143366       |   0.71683  |     0.43685    | +0.11111 |   1.02667
+  100 |        0.0075909       |   0.75909  |     0.43589    | +0.11111 |   1.01333
+  200 |        0.0037799       |   0.75598  |     0.42549    | +0.11111 |   1.00667
+  300 |        0.0025197       |   0.75590  |     0.42712    | +0.11111 |   1.00444
+  EXACT FORMULA CROSS-CHECK: max|MarkovDP - 2TermBinomial| (k=1..300) = 1.41e-14 | max|Actual C^14 - 2TermBinomial| (all 2^14 residues) = 7.77e-16!
+  EXACT UNIFORM CONSTANTS (k = 10..300): mu=k/3 => sup k*err = 0.759580 (C_std = 4/5!); mu=k/3+1/9 => sup k*err = 0.504235 (C_std' = 11/20!)
+
+[AS2-4] LATTICE-AWARE STONE O(1)-WINDOW LOCAL LIMIT LAW VERIFICATION:
+  Exact log-ratio lattice spacings: Compressed T^k = log 3 = 1.098612 | Syracuse S^k = log 2 = 0.693147 | Standard C^k = log 6 = 1.791759!
+  1. Exact Lattice-Aligned Windows (width = h * log 2 for Syracuse S^k, ZERO lattice-phase oscillation!):
+     Window: log(S^k n / n) in (k*log(3/4) + z*sqrt(2k)*log 2 + a,  ... + a + h*log 2]
+     Prediction: (h / sqrt(4*pi*k)) * exp(-z^2 / 2)  with uniform error <= C(h) / k!
+       k=100, z=+0.0, h=1 (width=0.693): exact=0.028174, pred=0.028209, |diff|=3.52e-05 (k*|diff|=0.004)
+       k=100, z=+0.0, h=3 (width=2.079): exact=0.084806, pred=0.084628, |diff|=1.77e-04 (k*|diff|=0.018)
+       k=100, z=+1.0, h=2 (width=1.386): exact=0.033252, pred=0.034220, |diff|=9.68e-04 (k*|diff|=0.097)
+       k=100, z=-1.2, h=4 (width=2.773): exact=0.062324, pred=0.054924, |diff|=7.40e-03 (k*|diff|=0.740)
+
+  2. Empirical Check on Actual Collatz Orbits (100,000 reproducible random odd n in [2^80, 2^81], seed=42, k=25):
+     Syracuse S^25 on 100,000 random odd n in [2^80, 2^81] (single-integer M probabilities; MC SE ~ 0.0007):
+       M=40 (z=-1.41): empirical=0.02266 | exact NegBin=0.02287 | Gaussian LCLT=0.02076 (|emp-NB|=0.00021)
+       M=45 (z=-0.71): empirical=0.04954 | exact NegBin=0.05005 | Gaussian LCLT=0.04394 (|emp-NB|=0.00051)
+       M=50 (z=+0.00): empirical=0.05618 | exact NegBin=0.05614 | Gaussian LCLT=0.05642 (|emp-NB|=0.00004)
+       M=55 (z=+0.71): empirical=0.03839 | exact NegBin=0.03893 | Gaussian LCLT=0.04394 (|emp-NB|=0.00054)
+       M=60 (z=+1.41): empirical=0.01842 | exact NegBin=0.01876 | Gaussian LCLT=0.02076 (|emp-NB|=0.00034)
+       Stone h=3 window M in {49,50,51} (width=3*log 2): empirical=0.16701 | exact NegBin=0.16740 | Gaussian=0.16926 (|emp-NB|=0.00039)
+
+  [Part 2 elapsed: 0.41s]
+
+======================================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 0.44s
+======================================================================================================================

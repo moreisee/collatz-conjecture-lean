@@ -153,3 +153,23 @@ public import Collatz.ComplexCollatzDynamics
 public import Collatz.CollatzArcsineLaw
 public import Collatz.CollatzLargeAndModerateDeviations
 public import Collatz.KurtzSimonPi2Barrier
+
+-- Phase 13: Stopping-Time Moments, Peak Martingale Law, Franco–Pomerance Crandall, Brownian Range & Joint Extrema, Predecessor Coalescence Sieve, p-Adic Matthews–Watts Ergodicity, Quadratic Integer Collatz, Gambler's Ruin & Bridge, & S-Unit/Zsigmondy Cycle Theory
+public import Collatz.CollatzStoppingTimeMoments
+public import Collatz.CollatzPeakMartingaleLaw
+public import Collatz.FrancoPomeranceCrandall
+public import Collatz.CollatzRangeAndJointExtrema
+public import Collatz.PredecessorCoalescenceSieve
+public import Collatz.PadicMatthewsWattsErgodicity
+public import Collatz.QuadraticIntegerCollatz
+public import Collatz.CollatzGamblersRuinAndBridge
+public import Collatz.SUnitAndZsigmondyCycleTheory
+
+-- Phase 14a: Franco–Pomerance Density-1 Strong Crandall, Conjugacy Permutation Algebra, Chung's Other LIL, Wall-1 Sobolev/Besov/Harnack & Barriers 7–8, Mahler 3/2 & General FLP, & Applegate–Lagarias Tree Growth
+public import Collatz.FrancoPomeranceDensityOne
+public import Collatz.ConjugacyPermutationAlgebra
+public import Collatz.CollatzChungOtherLIL
+public import Collatz.Wall1SobolevAndSpectralGap
+public import Collatz.MahlerThreeHalvesAndFLP
+public import Collatz.ApplegateLagariasTreeGrowth
+

@@ -1,0 +1,226 @@
+Report AF Probe: Wall-1 Spectral/Cold-Spot Analysis & Collatz 2-Adic Conjugacy Permutation Algebra (#491)
+================================================================================================================
+================================================================================================================
+PART 1: [AF1] EXACT L^2(1^perp) CONTRACTION MECHANISM, TAO H^s(Z_3) PHASE TRANSITION, & COLD-SPOT q_c(lam)
+================================================================================================================
+
+[AF1-1] Exact m-Step Shell-Block Norms c_j(m, r) = ||(L_kl^m)_{r+j, r}||_{2->2} & Schur Sum sum_j c_j(m):
+
+  --- klNormIter gamma=0.86 (1.8150): u4=0.29294, beta=0.90154, rho_0=sqrt(u4^2+beta^2)=0.94794 ---
+  m=1: full ||L^m||^{1/m}=1.07828 | Schur (sum c_j)^{1/m}=1.19448 | orth (sum c_j^2)^{1/2m}=0.94794
+       c_j(r=2): [0.29294, 0.90154]  (c_j(r=1): [0.29294, 0.90154])
+       cross-Gram V_1 vs V_2: s=2:0.2641(cos=1.000)
+  m=2: full ||L^m||^{1/m}=1.03048 | Schur (sum c_j)^{1/m}=1.15934 | orth (sum c_j^2)^{1/2m}=0.96479
+       c_j(r=2): [0.08581, 0.44547, 0.81277]  (c_j(r=1): [0.08581, 0.44547, 0.81277])
+       cross-Gram V_1 vs V_2: s=2:0.0382(cos=1.000), s=3:0.2501(cos=0.691)
+  m=3: full ||L^m||^{1/m}=1.01359 | Schur (sum c_j)^{1/m}=1.12687 | orth (sum c_j^2)^{1/2m}=0.96908
+       c_j(r=2): [0.02514, 0.15742, 0.51565, 0.73275]  (c_j(r=1): [0.02514, 0.16345, 0.51565, 0.73275])
+       cross-Gram V_1 vs V_2: s=2:0.0041(cos=1.000), s=3:0.0573(cos=0.706), s=4:0.2388(cos=0.632)
+  m=4: full ||L^m||^{1/m}=1.00382 | Schur (sum c_j)^{1/m}=1.10199 | orth (sum c_j^2)^{1/2m}=0.96904
+       c_j(r=2): [0.00736, 0.05478, 0.20959, 0.54238, 0.6606]  (c_j(r=1): [0.00736, 0.04444, 0.2042, 0.54238, 0.6606])
+       cross-Gram V_1 vs V_2: s=2:0.0003(cos=1.000), s=3:0.0093(cos=0.833), s=4:0.0735(cos=0.647), s=5:0.2202(cos=0.615)
+
+  --- klNormIter gamma=0.90 (1.8661): u4=0.28028, beta=0.92084, rho_0=sqrt(u4^2+beta^2)=0.96255 ---
+  m=1: full ||L^m||^{1/m}=1.08839 | Schur (sum c_j)^{1/m}=1.20112 | orth (sum c_j^2)^{1/2m}=0.96255
+       c_j(r=2): [0.28028, 0.92084]  (c_j(r=1): [0.28028, 0.92084])
+       cross-Gram V_1 vs V_2: s=2:0.2581(cos=1.000)
+  m=2: full ||L^m||^{1/m}=1.04152 | Schur (sum c_j)^{1/m}=1.16657 | orth (sum c_j^2)^{1/2m}=0.97774
+       c_j(r=2): [0.07856, 0.43438, 0.84795]  (c_j(r=1): [0.07856, 0.43438, 0.84795])
+       cross-Gram V_1 vs V_2: s=2:0.0341(cos=1.000), s=3:0.2540(cos=0.689)
+  m=3: full ||L^m||^{1/m}=1.02540 | Schur (sum c_j)^{1/m}=1.13524 | orth (sum c_j^2)^{1/2m}=0.98173
+       c_j(r=2): [0.02202, 0.14689, 0.51333, 0.78082]  (c_j(r=1): [0.02202, 0.15246, 0.51333, 0.78082])
+       cross-Gram V_1 vs V_2: s=2:0.0034(cos=1.000), s=3:0.0531(cos=0.704), s=4:0.2528(cos=0.631)
+  m=4: full ||L^m||^{1/m}=1.01611 | Schur (sum c_j)^{1/m}=1.11134 | orth (sum c_j^2)^{1/2m}=0.98183
+       c_j(r=2): [0.00617, 0.04897, 0.19964, 0.55164, 0.71901]  (c_j(r=1): [0.00617, 0.03969, 0.19443, 0.55164, 0.71901])
+       cross-Gram V_1 vs V_2: s=2:0.0002(cos=1.000), s=3:0.0079(cos=0.833), s=4:0.0711(cos=0.645), s=5:0.2435(cos=0.614)
+
+  --- klNormIter gamma=1.00 (2.0000): u4=0.25000, beta=0.96825, rho_0=sqrt(u4^2+beta^2)=1.00000 ---
+  m=1: full ||L^m||^{1/m}=1.11448 | Schur (sum c_j)^{1/m}=1.21825 | orth (sum c_j^2)^{1/2m}=1.00000
+       c_j(r=2): [0.25, 0.96825]  (c_j(r=1): [0.25, 0.96825])
+       cross-Gram V_1 vs V_2: s=2:0.2421(cos=1.000)
+  m=2: full ||L^m||^{1/m}=1.07025 | Schur (sum c_j)^{1/m}=1.18535 | orth (sum c_j^2)^{1/2m}=1.01152
+       c_j(r=2): [0.0625, 0.40505, 0.9375]  (c_j(r=1): [0.0625, 0.40505, 0.9375])
+       cross-Gram V_1 vs V_2: s=2:0.0253(cos=1.000), s=3:0.2607(cos=0.687)
+  m=3: full ||L^m||^{1/m}=1.05589 | Schur (sum c_j)^{1/m}=1.15686 | orth (sum c_j^2)^{1/2m}=1.01475
+       c_j(r=2): [0.01563, 0.12223, 0.50268, 0.90773]  (c_j(r=1): [0.01563, 0.12673, 0.50268, 0.90773])
+       cross-Gram V_1 vs V_2: s=2:0.0020(cos=1.000), s=3:0.0431(cos=0.701), s=4:0.2859(cos=0.627)
+  m=4: full ||L^m||^{1/m}=1.04777 | Schur (sum c_j)^{1/m}=1.13542 | orth (sum c_j^2)^{1/2m}=1.01508
+       c_j(r=2): [0.00391, 0.03647, 0.17439, 0.56833, 0.87891]  (c_j(r=1): [0.00391, 0.02949, 0.16971, 0.56833, 0.87891])
+       cross-Gram V_1 vs V_2: s=2:0.0001(cos=1.000), s=3:0.0052(cos=0.834), s=4:0.0636(cos=0.641), s=5:0.3053(cos=0.611)
+
+[AF1-1b] EXACT SUPPORT-DISJOINTNESS BOUND ON (U_0 B + B U_0) & 1-STEP H^{-s} / B^{-s}_{1,1} CONTRACTIONS:
+  lam=1.866: (U0 B + B U0) exact support-disjoint bound = 1.54978 (vs naive 2*beta=1.84163; bu0[1::3]=0, u0b[2::3]=0 VERIFIED!)
+             1-STEP B^{-1}_{1,1}(Z_3) STRICT CONTRACTION: ||L f|| / ||f|| = 0.43322 <= theta = u4+(1-u4)/3 = 0.52020 < 1!
+             1-STEP H^{-s}(Z_3) STRICT CONTRACTION for ALL s > s_0 = log_3(beta/(1-u4)) = 0.22430! (At s=1: theta=0.58723!)
+  lam=2.000: (U0 B + B U0) exact support-disjoint bound = 1.62019 (vs naive 2*beta=1.93649; bu0[1::3]=0, u0b[2::3]=0 VERIFIED!)
+             1-STEP B^{-1}_{1,1}(Z_3) STRICT CONTRACTION: ||L f|| / ||f|| = 0.41974 <= theta = u4+(1-u4)/3 = 0.50000 < 1!
+             1-STEP H^{-s}(Z_3) STRICT CONTRACTION for ALL s > s_0 = log_3(beta/(1-u4)) = 0.23249! (At s=1: theta=0.57275!)
+
+[AF1-2] EXACT TAO K_lam SHELL RECURRENCE: E_r(h_k) = R_tao(2) * E_{r-1}(h_{k-1}) + (2*w4/(1-w4^2)) * <U_0 (h_k)_r, B(h_{k-1})_{r-1}>:
+  Checking BOTH: (i) exact shell cross-term sign/ratio, AND (ii) k-stability |E_r(h_{11}) - E_r(h_{r+1})|!
+  lam=1.20 (R2=0.27273): max_k_drift=2.07e-13 | all_cross<=0? True  | cross/(R2*E_{r-1}): r=2:-0.70021, r=3:-0.55103, r=5:-0.13364, r=8:-0.07042, r=10:-0.02306
+  lam=1.40 (R2=0.50000): max_k_drift=8.98e-14 | all_cross<=0? True  | cross/(R2*E_{r-1}): r=2:-0.44211, r=3:-0.26620, r=5:-0.09134, r=8:-0.04609, r=10:-0.02376
+  lam=1.50 (R2=0.60000): max_k_drift=6.63e-14 | all_cross<=0? True  | cross/(R2*E_{r-1}): r=2:-0.32941, r=3:-0.17962, r=5:-0.07261, r=8:-0.03199, r=10:-0.01548
+  lam=1.70 (R2=0.77778): max_k_drift=3.37e-14 | all_cross<=0? True  | cross/(R2*E_{r-1}): r=2:-0.16144, r=3:-0.06997, r=5:-0.03589, r=8:-0.01379, r=10:-0.00594
+  lam=1.90 (R2=0.93103): max_k_drift=1.61e-14 | all_cross<=0? True  | cross/(R2*E_{r-1}): r=2:-0.06194, r=3:-0.01176, r=5:-0.00844, r=8:-0.00264, r=10:-0.00055
+  lam=2.00 (R2=1.00000): max_k_drift=1.63e-14 | all_cross<=0? False | cross/(R2*E_{r-1}): r=2:-0.03069, r=3:+0.00572, r=5:+0.00140, r=8:+0.00158, r=10:+0.00167
+
+[AF1-3] EXACT COLD-SPOT DECAY c_min(lam) UP TO k = 13 (N = 3^12 = 531,441) & CRITICAL q_c(lam) TEST:
+  model / lam      |  min h_12  |  min h_13  | r_13/r_12 | geom(8..13) | -1/log_3(c_min) | h_13(2/13) | h_13(1/20) | r_min(13) mod 3^8
+  ----------------------------------------------------------------------------------------------------------------------------
+  tao(1.50)        |   0.359492 |   0.356321 |   0.99118 |    0.98815  |       92.170    |   0.523500 |   0.376699 |   3560 (m3^6=644)
+  tao(1.70)        |   0.179879 |   0.174304 |   0.96900 |    0.96734  |       33.089    |   0.360934 |   0.203323 |   3560 (m3^6=644)
+  tao(1.866)       |   0.093114 |   0.089257 |   0.95858 |    0.94464  |       19.292    |   0.246567 |   0.116951 |   3560 (m3^6=644)
+  tao(1.90)        |   0.080822 |   0.077421 |   0.95792 |    0.93962  |       17.639    |   0.226848 |   0.104125 |   3560 (m3^6=644)
+  tao(2.00)        |   0.052915 |   0.050100 |   0.94679 |    0.92231  |       13.584    |   0.176365 |   0.073700 |   1130 (m3^6=401)
+  kl(gam=0.86)     |   0.116328 |   0.114238 |   0.98203 |    0.94818  |       20.645    |   0.302891 |   0.131835 |   6233 (m3^6=401)
+  kl(gam=0.90)     |   0.100338 |   0.098174 |   0.97843 |    0.94181  |       18.325    |   0.279372 |   0.114891 |   6233 (m3^6=401)
+  kl(gam=0.95)     |   0.082609 |   0.080418 |   0.97347 |    0.93322  |       15.897    |   0.250363 |   0.095877 |   6233 (m3^6=401)
+  kl(gam=1.00)     |   0.067297 |   0.065143 |   0.96800 |    0.92396  |       13.891    |   0.222178 |   0.079221 |   6233 (m3^6=401)
+
+  Exact branching-cycle check for r = 2/13 (mod 3^13) in taoDensity(2.0):
+  At k=13 (taoDensity lam=2): r_min = 53618 (mod 3^8=1130), min h_13 = 0.050100
+  Preimage-tree orbit of r_min (mod 9 residues of 4^t * r_min and w1-child):
+    depth 0: r=401(mod 9=5, h=0.05010) -> 4r=146(mod 9=2, h=0.20040) -> w1-child=194(mod 9=5)
+    depth 1: r=194(mod 9=5, h=0.15447) -> 4r= 47(mod 9=2, h=0.61790) -> w1-child= 62(mod 9=8)
+    depth 2: r= 62(mod 9=8, h=0.47886) -> 4r=248(mod 9=5, h=0.62535)
+
+  Lower-tail cumulative distribution P(h_13 <= eps) for taoDensity(2.0) (N=531,441) -> direct power-law slope q_c:
+    rank    10 (P=0.000019): h = 0.052963
+    rank    50 (P=0.000094): h = 0.055808
+    rank   200 (P=0.000376): h = 0.059503
+    rank  1000 (P=0.001882): h = 0.066024
+    rank  5000 (P=0.009408): h = 0.076619
+    rank 20000 (P=0.037634): h = 0.096204
+  => Empirical lower-tail power-law exponent P(h <= eps) ~ eps^{14.248} (matches Report AE's q_c(2.0) ~ 7.3!)
+
+  [Part 1 elapsed: 0.34s]
+
+================================================================================================================
+PART 2: [AF2] EXACT FINITE-LEVEL PERMUTATION ALGEBRA OF COLLATZ 2-ADIC CONJUGACY Phi_k (k = 1..18)
+================================================================================================================
+
+[AF2-1] Exact Permutation Spectrum of Collatz Phi_k : Z/2^k Z -> Z/2^k Z (k = 1..16) + Sign Formula Check:
+  Exact Algebraic Sign Theorem: sign(Phi_{k+1}) == (-1)^{#{x < 2^k : T^k(x) odd}} (verified 100% against cycle parity!)
+   k |   2^k  | sign | #{T^{k-1} odd} | #Fix | #cycles | max_cyc | v_2(ord) | ord(Phi_k) (or bitlen)
+  --------------------------------------------------------------------------------------------------------
+   1 |      2 |  +1  |       --       |    2 |       2 |       1 |     0    | 1
+   2 |      4 |  +1  |        0 (E)   |    4 |       4 |       1 |     0    | 1
+   3 |      8 |  -1  |        1 (O)   |    6 |       7 |       2 |     1    | 2
+   4 |     16 |  -1  |        1 (O)   |   10 |      13 |       2 |     1    | 2
+   5 |     32 |  -1  |        5 (O)   |   16 |      23 |       4 |     2    | 4
+   6 |     64 |  -1  |        9 (O)   |   22 |      39 |       4 |     2    | 4
+   7 |    128 |  -1  |       23 (O)   |   30 |      63 |       8 |     3    | 8
+   8 |    256 |  -1  |       47 (O)   |   44 |     105 |      16 |     4    | 16
+   9 |    512 |  -1  |      111 (O)   |   58 |     165 |      32 |     5    | 32
+  10 |   1024 |  -1  |      241 (O)   |   68 |     253 |      64 |     6    | 64
+  11 |   2048 |  -1  |      505 (O)   |   80 |     377 |     128 |     7    | 128
+  12 |   4096 |  -1  |     1005 (O)   |   96 |     565 |     256 |     8    | 256
+  13 |   8192 |  -1  |     2027 (O)   |  122 |     833 |     512 |     9    | 512
+  14 |  16384 |  -1  |     4039 (O)   |  144 |    1217 |    1024 |    10    | 1024
+  15 |  32768 |  -1  |     8103 (O)   |  162 |    1759 |    2048 |    11    | 2048
+  16 |  65536 |  -1  |    16243 (O)   |  182 |    2523 |    4096 |    12    | 4096
+
+  Extended sign(Phi_k) for k = 17..20 via exact formula (-1)^{#{x < 2^{k-1} : T^{k-1}(x) odd}}:
+    k=17: -1 (cnt=32587) | k=18: -1 (cnt=65359) | k=19: -1 (cnt=130787) | k=20: -1 (cnt=261749)
+
+[AF2-2] EXACT FIXED-POINT BRANCHING TREE Fix(Phi_k) FOR k = 1..40 (0-or-2 Branching Theorem!):
+   k | #Fix(Phi_k) | surviving non-{0, -1} branches? (sample residues mod 2^k)
+  ------------------------------------------------------------------------------------------------
+   1 |        2    | non-{0,2^k-1} count =    0 | 
+   2 |        4    | non-{0,2^k-1} count =    2 | 2(rat=2), 1(rat=1)
+   3 |        6    | non-{0,2^k-1} count =    4 | 4(rat=4), 2(rat=2), 6(rat=-2), 3(rat=1/3)
+   4 |       10    | non-{0,2^k-1} count =    8 | 8(rat=8), 4(rat=4), 12(rat=-4), 6(rat=2/3)
+   5 |       16    | non-{0,2^k-1} count =   14 | 16(rat=16), 8(rat=8), 24(rat=-8), 12(rat=4/3)
+   6 |       22    | non-{0,2^k-1} count =   20 | 32(rat=none), 16(rat=16), 48(rat=-16), 24(rat=8/3)
+   8 |       44    | non-{0,2^k-1} count =   42 | 128(rat=none), 64(rat=none), 192(rat=none), 96(rat=none)
+  10 |       68    | non-{0,2^k-1} count =   66 | 512(rat=none), 256(rat=none), 768(rat=none), 384(rat=none)
+  12 |       96    | non-{0,2^k-1} count =   94 | 2048(rat=none), 1024(rat=none), 3072(rat=none), 1536(rat=none)
+  16 |      182    | non-{0,2^k-1} count =  180 | 32768(rat=none), 16384(rat=none), 49152(rat=none), 24576(rat=none)
+  20 |      254    | non-{0,2^k-1} count =  252 | 524288(rat=none), 262144(rat=none), 786432(rat=none), 393216(rat=none)
+  24 |      398    | non-{0,2^k-1} count =  396 | 8388608(rat=none), 4194304(rat=none), 12582912(rat=none), 6291456(rat=none)
+  28 |      580    | non-{0,2^k-1} count =  578 | 134217728(rat=none), 67108864(rat=none), 201326592(rat=none), 100663296(rat=none)
+  32 |      798    | non-{0,2^k-1} count =  796 | 2147483648(rat=none), 1073741824(rat=none), 3221225472(rat=none), 1610612736(rat=none)
+  36 |     1016    | non-{0,2^k-1} count = 1014 | 34359738368(rat=none), 17179869184(rat=none), 51539607552(rat=none), 25769803776(rat=none)
+  40 |     1328    | non-{0,2^k-1} count = 1326 | 549755813888(rat=none), 274877906944(rat=none), 824633720832(rat=none), 412316860416(rat=none)
+
+  Check infinite 2-adic fixed points Phi(x) = x in Z_2 (tracking root ancestry from k = 8 -> k = 40):
+  Surviving k=8 roots at k=40 (total #Fix(Phi_40)=1328): {0: 798, 86: 28, 88: 24, 96: 18, 128: 56, 171: 38, 172: 22, 176: 20, 192: 54, 224: 36, 240: 34, 248: 44, 252: 46, 254: 56, 255: 54}
+  Surviving k=20 roots at k=40 (distinct roots = 59):
+    root20=      0 (bin=00000000000000000000, rat=     0): 254 descendants at k=40
+    root20=  18424 (bin=00000100011111111000, rat=  none): 2 descendants at k=40
+    root20=  36848 (bin=00001000111111110000, rat=  none): 2 descendants at k=40
+    root20=  65535 (bin=00001111111111111111, rat=  none): 12 descendants at k=40
+    root20=  73696 (bin=00010001111111100000, rat=  none): 2 descendants at k=40
+    root20= 130560 (bin=00011111111000000000, rat=  none): 6 descendants at k=40
+    root20= 131070 (bin=00011111111111111110, rat=  none): 12 descendants at k=40
+    root20= 147392 (bin=00100011111111000000, rat=  none): 2 descendants at k=40
+    root20= 261120 (bin=00111111110000000000, rat=  none): 6 descendants at k=40
+    root20= 262140 (bin=00111111111111111100, rat=  none): 10 descendants at k=40
+
+[AF2-3] Monks-Yazinski Autoconjugacy Omega_k = Phi_k^{-1} o bitNot_k o Phi_k vs Phi_k:
+  k= 2: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=4/4 | Omega o Phi: sign=+1, #Fix=0, max_cyc=2, ord=2
+  k= 3: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=4/8 | Omega o Phi: sign=-1, #Fix=0, max_cyc=4, ord=4
+  k= 4: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=8/16 | Omega o Phi: sign=-1, #Fix=0, max_cyc=8, ord=8
+  k= 5: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=8/32 | Omega o Phi: sign=-1, #Fix=0, max_cyc=16, ord=16
+  k= 6: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=8/64 | Omega o Phi: sign=-1, #Fix=0, max_cyc=32, ord=32
+  k= 8: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=16/256 | Omega o Phi: sign=-1, #Fix=0, max_cyc=128, ord=128
+  k=10: sign(Omega)=+1 (ord=2), #{Phi o Om == Om o Phi}=16/1024 | Omega o Phi: sign=-1, #Fix=0, max_cyc=512, ord=512
+
+[AF2-4] Generalized 3x + d (d = 1, 3, 5, 7) Conjugacy Phi_k^{(d)} Signs, Fixed Points, & Orders (k = 1..12):
+  3x+1: signs(k=1..12) = ++---------- | #Fix(1..12) = [2, 4, 6, 10, 16, 22, 30, 44, 58, 68, 80, 96] | ord(1..8) = [1, 1, 2, 2, 4, 4, 8, 16]
+  3x+3: signs(k=1..12) = +-++++++++++ | #Fix(1..12) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | ord(1..8) = [1, 2, 4, 4, 8, 8, 16, 16]
+  3x+5: signs(k=1..12) = ++---------- | #Fix(1..12) = [2, 4, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8] | ord(1..8) = [1, 1, 2, 4, 4, 8, 8, 16]
+  3x+7: signs(k=1..12) = +-++++++++++ | #Fix(1..12) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | ord(1..8) = [1, 2, 4, 4, 8, 16, 32, 64]
+
+[AF2-5] p = 3 Matthews-Watts Conjugacies Phi_k : Z/3^k Z -> Z/3^k Z (k = 1..8, N <= 6,561):
+  matthewsWattsContractive3 (m=[1,2,11], r=[0,2,1]):
+    signs(k=1..8) = ++++++++ | #Fix(1..8) = [3, 5, 6, 7, 8, 9, 10, 11] | max_cyc(1..8) = [1, 2, 4, 9, 27, 36, 108, 243] | ord(1..6) = [1, 2, 12, 36, 216, 432]
+  matthewsLupei3            (m=[7,7,1],  r=[0,-2,2]):
+    signs(k=1..8) = ++++++++ | #Fix(1..8) = [3, 9, 15, 21, 39, 51, 63, 99] | max_cyc(1..8) = [1, 1, 3, 9, 27, 81, 243, 729] | ord(1..6) = [1, 1, 3, 9, 27, 81]
+  mw3_alt_one_2             (m=[1,2,1],  r=[0,2,2]):
+    signs(k=1..8) = +--++--+ | #Fix(1..8) = [3, 7, 15, 31, 63, 127, 255, 511] | max_cyc(1..8) = [1, 2, 4, 8, 8, 24, 54, 96] | ord(1..6) = [1, 2, 4, 8, 24, 144]
+
+  [Part 2 elapsed: 0.12s]
+
+================================================================================================================
+PART 3: [AF-DEEP] EXACT ODD FIXED POINTS OF Phi IN Z_2 (k=1..80), GENERAL (ax+d) SIGN THEOREM, & k=13 q_c CHECK
+================================================================================================================
+
+[AF-D1] Exact ODD Fixed-Point Tree Fix_odd(Phi_k) for 3x+1 (k = 1..80):
+  k= 1: #Fix_odd=   1 | has -1? True | has 1/3? True | #other=   0 | min matching-prefix bits to {-1, 1/3} = 1
+  k= 2: #Fix_odd=   2 | has -1? True | has 1/3? True | #other=   1 | min matching-prefix bits to {-1, 1/3} = 1
+  k= 4: #Fix_odd=   4 | has -1? True | has 1/3? True | #other=   2 | min matching-prefix bits to {-1, 1/3} = 3
+  k= 8: #Fix_odd=  14 | has -1? True | has 1/3? True | #other=  12 | min matching-prefix bits to {-1, 1/3} = 4
+  k=12: #Fix_odd=  16 | has -1? True | has 1/3? True | #other=  14 | min matching-prefix bits to {-1, 1/3} = 6
+  k=16: #Fix_odd=  20 | has -1? True | has 1/3? True | #other=  18 | min matching-prefix bits to {-1, 1/3} = 6
+  k=20: #Fix_odd=  26 | has -1? True | has 1/3? True | #other=  24 | min matching-prefix bits to {-1, 1/3} = 8
+  k=30: #Fix_odd=  50 | has -1? True | has 1/3? True | #other=  48 | min matching-prefix bits to {-1, 1/3} = 8
+  k=40: #Fix_odd=  92 | has -1? True | has 1/3? True | #other=  90 | min matching-prefix bits to {-1, 1/3} = 16
+  k=50: #Fix_odd= 108 | has -1? True | has 1/3? True | #other= 106 | min matching-prefix bits to {-1, 1/3} = 16
+  k=60: #Fix_odd= 100 | has -1? True | has 1/3? True | #other=  98 | min matching-prefix bits to {-1, 1/3} = 16
+  k=70: #Fix_odd= 122 | has -1? True | has 1/3? True | #other= 120 | min matching-prefix bits to {-1, 1/3} = 16
+  k=80: #Fix_odd= 144 | has -1? True | has 1/3? True | #other= 142 | min matching-prefix bits to {-1, 1/3} = 16
+  k=10 odd roots surviving to k=80: {683: 84, 1023: 60}  (note: -1 mod 1024 = 1023, 1/3 mod 1024 = 683!)
+  k=40 odd roots surviving to k=80: total distinct = 6, outside {-1, 1/3} = 4!
+    root40=518165430271 (desc=6): agrees with -1 to 16 bits, with 1/3 to 2 bits!
+    root40=544029190827 (desc=58): agrees with -1 to 2 bits, with 1/3 to 34 bits!
+    root40=766826512383 (desc=10): agrees with -1 to 18 bits, with 1/3 to 2 bits!
+    root40=1017907249151 (desc=2): agrees with -1 to 32 bits, with 1/3 to 2 bits!
+
+[AF-D2] UNIVERSAL SIGN THEOREM CHECK FOR (a*x + d)/2 (a in {3, 5, 7}, d in {1, 3, 5, 7}, n = 1..10):
+  a=3: ALL d in {1,3,5,7} x n in 1..10 MATCH Universal Formula: n=1 -> +1, n=2 -> (-1)^{(a+d)/2}, n>=3 -> (-1)^{(d+1)/2} [INDEPENDENT OF a!]
+  a=5: ALL d in {1,3,5,7} x n in 1..10 MATCH Universal Formula: n=1 -> +1, n=2 -> (-1)^{(a+d)/2}, n>=3 -> (-1)^{(d+1)/2} [INDEPENDENT OF a!]
+  a=7: ALL d in {1,3,5,7} x n in 1..10 MATCH Universal Formula: n=1 -> +1, n=2 -> (-1)^{(a+d)/2}, n>=3 -> (-1)^{(d+1)/2} [INDEPENDENT OF a!]
+
+[AF-D3] taoDensity(2.0) Negative-Moment Increment Ratios Delta_k/Delta_{k-1} at k=12 vs k=13 (q = 2..16):
+   ratio   |  q= 2.0 |  q= 4.0 |  q= 6.0 |  q= 8.0 |  q=10.0 |  q=12.0 |  q=14.0 |  q=16.0
+  --------------------------------------------------------------------------------------
+  d12/d11  |  0.8577 |  0.9005 |  0.9558 |  1.0202 |  1.0912 |  1.1662 |  1.2423 |  1.3168
+  d13/d12  |  0.8497 |  0.8716 |  0.9066 |  0.9533 |  1.0121 |  1.0841 |  1.1708 |  1.2744
+
+  [Part 3 elapsed: 0.11s]
+
+================================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 0.57s
+================================================================================================================

@@ -1,0 +1,91 @@
+Report AQ Probe: 2-Adic Multifractal Hausdorff Dimension & Tilted AM-GM Adversarial PGA (#525)
+======================================================================================================================
+======================================================================================================================
+PART 1: [AQ1] EXACT 2-ADIC MULTIFRACTAL HAUSDORFF DIMENSION BLUEPRINT (ZERO MeasureTheory!)
+======================================================================================================================
+
+[AQ1-1] High-Precision Constants & Certified Rational Brackets for Collatz Terras Set S_inf:
+  theta_3 = log(2)/log(3)            = 0.6309297535714574370995
+  H_2(log 2 / log 3)                 = 0.9499555271883306348139
+  2^{H_2(log 2 / log 3)}             = 1.9318131064668754472110
+  CERTIFIED RATIONAL BRACKETS: 9499/10000 < 94995/100000 < H_2(log 2 / log 3) < 94996/100000 < 9500/10000 (= 19/20) < 1!
+
+[AQ1-2] Exact Terras Survival Counts z_k^{(q)} = #{w in {0,1}^k : forall j <= k, q^{S_j} >= 2^j} (k = 1..40):
+   k |   z_k^{(3)} (q=3)   | (z_k^3)^{1/k} | log2(z_k^3)/k | q=4 (z_k/2^k) | q=5 (z_k/2^k) | q=7 (z_k/2^k)
+  --------------------------------------------------------------------------------------------------------
+   1 |                   1 |     1.000000  |     0.000000  |     0.500000  |     0.500000  |     0.500000
+   2 |                   1 |     1.000000  |     0.000000  |     0.500000  |     0.500000  |     0.500000
+   3 |                   2 |     1.259921  |     0.333333  |     0.375000  |     0.375000  |     0.375000
+   5 |                   4 |     1.319508  |     0.400000  |     0.312500  |     0.312500  |     0.375000
+   8 |                  19 |     1.444921  |     0.530991  |     0.273438  |     0.273438  |     0.343750
+  10 |                  64 |     1.515717  |     0.600000  |     0.246094  |     0.259766  |     0.330078
+  12 |                 226 |     1.570998  |     0.651682  |     0.225586  |     0.246094  |     0.322754
+  15 |                1295 |     1.612444  |     0.689249  |     0.196381  |     0.233765  |     0.318390
+  20 |               27328 |     1.666596  |     0.736905  |     0.176197  |     0.222122  |     0.309834
+  25 |              573162 |     1.699539  |     0.765143  |     0.154981  |     0.212985  |     0.307928
+  30 |            12771274 |     1.725339  |     0.786880  |     0.144464  |     0.205727  |     0.305754
+  35 |           263841377 |     1.740243  |     0.799288  |     0.132061  |     0.199113  |     0.303718
+  40 |          6402835000 |     1.758569  |     0.814402  |     0.125371  |     0.196258  |     0.302818
+  Asymptotics at k=40: (z_40^3/z_20^3)^{1/20} = 1.855616 (exact 2^H2 = 1.931813)!
+  Phase transition at q = 4:
+    - q = 3 (theta = 0.63093 > 1/2): Haar measure = 0, dim_H(S_inf^3) = H_2(log2/log3) = 0.949956 < 1!
+    - q = 4 (theta = 0.50000 = 1/2): Haar measure = 0 (Catalan ~ 1/sqrt(pi*k/2)), dim_H(S_inf^4) = 1.000000!
+    - q = 5 (theta = 0.43068 < 1/2): Haar measure > 0 (z_40/2^40 = 0.196258 -> positive limit!), dim_H(S_inf^5) = 1!
+    - q = 7 (theta = 0.35621 < 1/2): Haar measure > 0 (z_40/2^40 = 0.302818 -> positive limit!), dim_H(S_inf^7) = 1!
+  [Exact Ballot Identity Verified] For critical q = 4 (theta = 1/2): z_k^{(4)} == Nat.choose k (k / 2) EXACTLY for ALL k = 1..30!
+
+[AQ1-3] Explicit Hoeffding Prefix m_0 Verification (Zero-MeasureTheory Compact Mass-Distribution Lower Bound):
+  q=3, p=0.65 (H_2(p)=0.93407): explicit prefix 1^{282} gives Hoeffding tail < 1/2 => mu_p(S_inf^3) >= 0.5 * 0.65^282 > 0!
+  q=3, p=0.70 (H_2(p)=0.88129): explicit prefix 1^{53} gives Hoeffding tail < 1/2 => mu_p(S_inf^3) >= 0.5 * 0.7^53 > 0!
+  q=3, p=0.75 (H_2(p)=0.81128): explicit prefix 1^{25} gives Hoeffding tail < 1/2 => mu_p(S_inf^3) >= 0.5 * 0.75^25 > 0!
+  q=5, p=0.50 (Haar measure!): explicit prefix 1^{34} gives Hoeffding tail < 1/2 => Haar(S_inf^5) >= 2^{-35} > 0 => dim_H = 1!
+  [CRITICAL LEAN PROOF NOTE]: For q=3 (p > 1/2), mu_p(1^k) = p^k > 2^{-k H_2(p)}, so the Billingsley lower bound
+  MUST intersect S_inf with the compact typical subset K_{p,eps} = {x : |S_k(x) - p*k| <= C*k^{3/4}} subset S_inf,
+  giving BOTH mu_p(K_{p,eps}) > 0 AND uniform Frostman bound mu_p(w) <= 2^{-k(H_2(p)-eps)} — ZERO MeasureTheory needed!
+
+[AQ1-4] Exact 2-Adic Hausdorff Dimension of Mahler Z-Number Parity Lift M_inf (Exact dim_H = log_2(3/2) = 0.584963!):
+  Greedy base-(3/2) expansion of 1/2: d = 101000001001001010000000... (1/2 = (1/3) sum d_j (2/3)^j)
+  Pure-Integer Verified INNER Renewal Codes C subset M_inf (proving dim_H(M_inf) >= log_2(rho_inner) via exact Parry weights rho^{-|B|}!):
+    C1={0, 100}                      (#blks= 2): VERIFIED subset M_inf! max_val=0.481481 (<0.5!) | rho=1.4655712 => dim_H >= 0.551463
+    C2=C1+{101000000}                (#blks= 3): VERIFIED subset M_inf! max_val=0.494488 (<0.5!) | rho=1.4908734 => dim_H >= 0.576158
+    C3=C2+{101000001000}             (#blks= 4): VERIFIED subset M_inf! max_val=0.498341 (<0.5!) | rho=1.4973666 => dim_H >= 0.582427
+    C4=C3+{101000001001000}          (#blks= 5): VERIFIED subset M_inf! max_val=0.499483 (<0.5!) | rho=1.4991919 => dim_H >= 0.584185
+    Auto greedy prefixes (len<=18)   (#blks= 6): VERIFIED subset M_inf! max_val=0.499991 (<0.5!) | rho=1.4999854 => dim_H >= 0.584948
+    Greedy-prefix inner code (len<=35, 8 blks): VERIFIED subset M_inf! rho=1.4999999 => dim_H >= 0.584962 (vs log_2(3/2) = 0.584963!)
+  ==> PINCHED BRACKET WITH TINY EXPLICIT CODES (ZERO MeasureTheory!):
+      3-block inner C2={0,100,101000000} (char x^9-x^8-x^6-1) & 8-state outer F5 (x^8-x^7-x^5-1):
+      0.58059 <= dim_H(M_inf) <= 0.58650 (and exact limit = log_2(3/2) = 0.584963!)
+
+  [Part 1 elapsed: 0.00s]
+
+======================================================================================================================
+PART 2: [AQ2] DIRECT ADVERSARIAL PGA ON CUTOFF-FREE w^{gamma}-TILTED 4-TERM AM-GM (k = 6..10, tau = inf!)
+======================================================================================================================
+
+[AQ2-1] Direct Adversarial PGA on w^{0.7}-Tilted 4-Term AM-GM (k = 6..10, SAT & FIX Z_in >= 15, 50):
+   k |    N  | mode         | Z_in  | max R_4^{0.7} | exact R((K2^2)^2) | per-level ratio
+  --------------------------------------------------------------------------------------
+   6 |   729 | SAT(>= 9.7)  |   9.8 |     1.3996    |       0.9769      |     -  
+   7 |  2187 | SAT(>=14.6)  |  14.8 |     1.3149    |       0.8691      |  0.9394
+   8 |  6561 | SAT(>=22.2)  |  22.3 |     1.2333    |       0.7718      |  0.9380
+   8 |  6561 | FIX(>=15.0)  |  15.2 |     1.3729    |       0.9412      |     -  
+   9 | 19683 | SAT(>=33.6)  |  34.0 |     1.1512    |       0.6776      |  0.9334
+   9 | 19683 | FIX(>=15.0)  |  15.4 |     1.4068    |       0.9941      |     -  
+  10 | 59049 | SAT(>=50.9)  |  51.4 |     1.0795    |       0.5980      |  0.9377
+  10 | 59049 | FIX(>=50.0)  |  50.7 |     1.0833    |       0.6023      |     -  
+
+[AQ2-2] Tilt-Exponent Sweep gamma in {0.45, 0.55, 0.65, 0.70, 0.80, 1.00} Under Direct Adversarial PGA (SAT):
+  gamma | C_pref(f=1) |  k=8 SAT (Z>=22.2) |  k=9 SAT (Z>=33.6) | k=10 SAT (Z>=50.9) | implied k_cross(<1)
+  --------------------------------------------------------------------------------------------------------
+   0.45 |     2.3556  |        1.1891      |        1.0806      |        0.9871      |   k ~  9.9 (x0.9111/lvl)
+   0.55 |     2.2540  |        1.1950      |        1.1088      |        1.0002      |   k ~ 10.0 (x0.9149/lvl)
+   0.65 |     2.1897  |        1.2169      |        1.1317      |        1.0224      |   k ~ 10.3 (x0.9166/lvl)
+   0.70 |     2.1675  |        1.2245      |        1.1506      |        1.0435      |   k ~ 10.5 (x0.9231/lvl)
+   0.80 |     2.1379  |        1.2644      |        1.1872      |        1.1208      |   k ~ 11.9 (x0.9415/lvl)
+   1.00 |     2.1186  |        1.3409      |        1.2755      |        1.2084      |   k ~ 13.6 (x0.9493/lvl)
+
+  [Part 2 elapsed: 15.90s]
+
+======================================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 15.90s
+======================================================================================================================

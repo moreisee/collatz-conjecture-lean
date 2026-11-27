@@ -1,0 +1,126 @@
+Report AP Probe: Complete F_q[X] Collatz Trichotomy & Unconditional AM-GM PGA (#522)
+======================================================================================================================
+======================================================================================================================
+PART 1: [AP1] COMPLETE F_q[X] POLYNOMIAL COLLATZ TRICHOTOMY (Subcritical r=1, Critical r=2/q=2, Expansive r=2/q>=3)
+======================================================================================================================
+
+[AP1-1] SUBCRITICAL r = 1 (m(X) = X + 1, drift = -1/q < 0, deg(T f) <= deg f ALWAYS):
+  Algebraic Law: on constant-deg cycles, T = Pascal shift L = I + N (order p^e > d);
+  f forms a deg-d cycle iff its Newton poly sum_{j=0}^d a_j C(k, j) has NO root in Z/p^e Z!
+
+  F_2[X] (exhaustive up to deg <= 8, 511 nonzero polys):
+    deg 0:    1 cycles | lengths=[1] | examples: 1
+    deg 1: 0 cycles
+    deg 2: 0 cycles
+    deg 3: 0 cycles
+    deg 4: 0 cycles
+    deg 5: 0 cycles
+    deg 6: 0 cycles
+    deg 7: 0 cycles
+    deg 8: 0 cycles
+
+  F_3[X] (exhaustive up to deg <= 7, 6,560 nonzero polys):
+    deg 0:    2 cycles | lengths=[1] | examples: 1, 2
+    deg 1: 0 cycles
+    deg 2:    2 cycles | lengths=[3] | examples: X^2+1, 2X^2+2
+    deg 3: 0 cycles
+    deg 4: 0 cycles
+    deg 5: 0 cycles
+    deg 6:    6 cycles | lengths=[9] | examples: X^6+1, X^6+X^4+X^2+1, X^6+2X^4+X^2+X+1, 2X^6+2
+    deg 7:   12 cycles | lengths=[9] | examples: X^7+X^2+1, X^7+2X^2+2X+2, X^7+X^5+1, X^7+X^5+X^2+2X+2
+
+  F_5[X] (exhaustive up to deg <= 5, 15,624 nonzero polys):
+    deg 0:    4 cycles | lengths=[1] | examples: 1, 2, 3, 4
+    deg 1: 0 cycles
+    deg 2:    8 cycles | lengths=[5] | examples: X^2+1, X^2+3, 2X^2+1, 2X^2+2
+    deg 3:   32 cycles | lengths=[5] | examples: X^3+2, X^3+3, X^3+2X+2, X^3+2X+4
+    deg 4:  164 cycles | lengths=[5] | examples: X^4+1, X^4+2, X^4+3, X^4+X+1
+    deg 5: 0 cycles
+
+  F_7[X] (exhaustive up to deg <= 4, 16,806 nonzero polys):
+    deg 0:    6 cycles | lengths=[1] | examples: 1, 2, 3, 4
+    deg 1: 0 cycles
+    deg 2:   18 cycles | lengths=[7] | examples: X^2+2, X^2+3, X^2+5, 2X^2+3
+    deg 3:   96 cycles | lengths=[7] | examples: X^3+2, X^3+5, X^3+X+1, X^3+X+4
+    deg 4:  702 cycles | lengths=[7] | examples: X^4+1, X^4+3, X^4+4, X^4+5
+
+  HMYZ (2008) Uncompressed H(f) = f/X (even), (X+1)f + 1 (odd) Comparison:
+    - F_2[X] (deg <= 8): ALL nonzero polys hit 1 = True (identical to T_{2,X+1} since H^2(odd) == T(odd)!)
+    - F_3[X] literal '+1' (where f(0)=1 gives ((X+1)f+1)(0)=2 != 0, UNCOMPRESSED degree growth!):
+      1: cycle(len=4, deg=0), 2: cycle(len=2, deg=0), X+1: cycle(len=6, deg=2), X+2: cycle(len=4, deg=1), 2X+1: cycle(len=12, deg=3), X^2+1: cycle(len=6, deg=2)
+
+[AP1-2] EXACT CRITICAL ZERO-DRIFT r = 2, q = 2 ON F_2[X] (average degree drift = 0.000000 = unbiased SSRW!):
+
+  m(X) = X^2 + X + 1 (exhaustive deg <= 14 = 32,767 nonzero polys, step_cap=3000, deg_cap=400):
+    - Exact X-adic bijection Phi_k OK for ALL k=1..12! Signs: k=1:+1(fx=2), k=2:-1(fx=2), k=3:-1(fx=2), k=4:+1(fx=2), k=5:+1(fx=2), k=6:+1(fx=2), k=7:+1(fx=2), k=8:+1(fx=2); k=9:+1, k=10:+1, k=11:+1, k=12:+1
+    - Orbits hitting a cycle: 30,861 / 32,767 (94.18%), still wandering/escaped (deg>400 or >3000 st): 1,906 (5.82%)
+    - Max steps to cycle (among halted): 2920 | Total distinct cycles found: 1283
+        cycle: min=1 (int=1), len=4, max_deg=2
+        cycle: min=X^2+1 (int=5), len=8, max_deg=6
+        cycle: min=X^5+X^2+X+1 (int=39), len=32, max_deg=13
+        cycle: min=X^5+X^3+1 (int=41), len=16, max_deg=8
+        cycle: min=X^6+X^2+1 (int=69), len=16, max_deg=12
+        cycle: min=X^6+X^3+X^2+1 (int=77), len=16, max_deg=9
+        cycle: min=X^6+X^4+X^2+1 (int=85), len=16, max_deg=14
+        cycle: min=X^6+X^5+X^3+X^2+1 (int=109), len=16, max_deg=9
+        ... (+1275 more cycles, max len=1024)
+
+  m(X) = X^2 + 1 (exhaustive deg <= 14 = 32,767 nonzero polys, step_cap=3000, deg_cap=400):
+    - Exact X-adic bijection Phi_k OK for ALL k=1..12! Signs: k=1:+1(fx=2), k=2:+1(fx=4), k=3:+1(fx=4), k=4:+1(fx=4), k=5:+1(fx=4), k=6:+1(fx=4), k=7:+1(fx=4), k=8:+1(fx=4); k=9:+1, k=10:+1, k=11:+1, k=12:+1
+    - Orbits hitting a cycle: 24,682 / 32,767 (75.33%), still wandering/escaped (deg>400 or >3000 st): 8,085 (24.67%)
+    - Max steps to cycle (among halted): 1686 | Total distinct cycles found: 1442
+        cycle: min=1 (int=1), len=2, max_deg=1
+        cycle: min=X^2+X+1 (int=7), len=4, max_deg=4
+        cycle: min=X^4+X^3+1 (int=25), len=8, max_deg=6
+        cycle: min=X^5+X+1 (int=35), len=8, max_deg=8
+        cycle: min=X^6+X+1 (int=67), len=8, max_deg=9
+        cycle: min=X^6+X^3+X^2+X+1 (int=79), len=8, max_deg=9
+        cycle: min=X^6+X^5+1 (int=97), len=8, max_deg=8
+        cycle: min=X^6+X^5+X^3+X+1 (int=107), len=8, max_deg=10
+        ... (+1434 more cycles, max len=512)
+
+[AP1-3] EXPANSIVE r = 2, q >= 3 (drift = (q-2)/q > 0) — EXACT X-ADIC BIJECTION & BINOMIAL ESCAPE:
+  F_3[X], m=X^2 + 1     (drift=+1/3=0.333): Phi_k bij OK (k=1..6) | EXACT Binomial deg-change at k=6: mean=+2.0000 (exact +2.0000), P(Delta<=0)=0.3196 | small-deg cycles (deg<=5): [(2, '1'), (2, '2'), (12, 'X^4+X^3+2X+2'), (12, 'X^4+2X^3+X+2'), (12, '2X^4+X^3+2X+1')] (total=48)
+  F_3[X], m=X^2 + X + 1 (drift=+1/3=0.333): Phi_k bij OK (k=1..6) | EXACT Binomial deg-change at k=6: mean=+2.0000 (exact +2.0000), P(Delta<=0)=0.3196 | small-deg cycles (deg<=5): [(6, 'X+1'), (6, '2X+2'), (18, 'X^7+X^6+X^5+2X^4+2X^3+X^2+X+1'), (18, 'X^7+X^6+2X^4+2X^3+X+1'), (18, 'X^7+X^4+X^3+1')] (total=22)
+  F_5[X], m=X^2 + 1     (drift=+3/5=0.600): Phi_k bij OK (k=1..4) | EXACT Binomial deg-change at k=4: mean=+2.4000 (exact +2.4000), P(Delta<=0)=0.1808 | small-deg cycles (deg<=3): [(2, '1'), (2, '2'), (2, '3'), (2, '4'), (40, 'X^8+X^7+3X^6+2X^5+3X^3+2X^2+4X+4')] (total=20)
+  F_5[X], m=X^2 + X + 1 (drift=+3/5=0.600): Phi_k bij OK (k=1..4) | EXACT Binomial deg-change at k=4: mean=+2.4000 (exact +2.4000), P(Delta<=0)=0.1808 | small-deg cycles (deg<=3): [(10, 'X^3+4X^2+2X+1'), (10, '2X^3+3X^2+4X+2'), (10, '3X^3+2X^2+X+3'), (10, '4X^3+X^2+3X+4'), (10, 'X^3+2X^2+2X+2')] (total=12)
+
+  [Part 1 elapsed: 3.02s]
+
+======================================================================================================================
+PART 2: [AP2] UNCONDITIONAL (tau = inf, ZERO CUTOFF!) 4-TERM WEIGHTED AM-GM PGA FOR (K_2^{(2)})^2 IN H(1/3, 39/25)
+======================================================================================================================
+
+  [Exact Check] Unconditional AM-GM gradient FD-verified to < 1e-7! Warm-residue Jensen budget sum_{c in {5,6,8}} 1/(9 W_c) = 0.1753
+
+[AP2-1] Direct Unconditional (tau = inf) PGA Maximizing R_4^{AMGM}(f) Over H(1/3, 39/25) (k = 6..10):
+   k |    N  | mode         | Z_in  | max R_4^{AMGM} | R_hybrid | exact R((K2^2)^2) | per-c worst (c=7, c=4, c=1, c=2)
+  --------------------------------------------------------------------------------------------------------------------
+   6 |   729 | SAT(>= 9.7)  |   9.8 |      1.4923    |   1.5216 |       0.9796      | c7=0.480, c4=0.309, c1=0.206, c2=0.153
+   7 |  2187 | SAT(>=14.6)  |  14.7 |      1.4189    |   1.4530 |       0.8744      | c7=0.457, c4=0.291, c1=0.197, c2=0.145
+   8 |  6561 | SAT(>=22.2)  |  22.8 |      1.3412    |   1.3798 |       0.7640      | c7=0.430, c4=0.273, c1=0.190, c2=0.136
+   8 |  6561 | FIX(>=15.0)  |  15.1 |      1.4659    |   1.4999 |       0.9494      | c7=0.473, c4=0.306, c1=0.196, c2=0.154
+   9 | 19683 | SAT(>=33.6)  |  33.7 |      1.2764    |   1.3194 |       0.6829      | c7=0.409, c4=0.257, c1=0.182, c2=0.130
+   9 | 19683 | FIX(>=15.0)  |  15.1 |      1.4872    |   1.5213 |       0.9957      | c7=0.480, c4=0.315, c1=0.195, c2=0.157
+  10 | 59049 | SAT(>=50.9)  |  51.0 |      1.2097    |   1.2569 |       0.6006      | c7=0.386, c4=0.242, c1=0.175, c2=0.122
+  10 | 59049 | FIX(>=50.0)  |  50.2 |      1.2134    |   1.2606 |       0.6058      | c7=0.388, c4=0.243, c1=0.175, c2=0.123
+
+[AP2-2] High-Z Unconditional (tau = inf) Scaling Audit on Extremal Cascades (k = 6..13, Z_in up to 221!):
+  Testing BOTH natural alpha_i = w_i/W_c AND balanced AM-GM exponents (sqrt-tilt alpha_i proportional to w_i^{0.7})!
+  (Prefactor at f==1: natural sum 1/(9W_c) = 2.1186, 0.7-tilt = 2.1675)
+   k |   Z_in | align_neg1: exact / AMGM_nat / AMGM_tilt / Hyb | align_0: exact / AMGM_nat / AMGM_tilt | flat2+neg1: exact / AMGM_nat
+  ----------------------------------------------------------------------------------------------------------------------------
+   6 |   12.1 |   0.8576 / 1.4133 / 1.3020 / 1.4442  |  0.8264 / 1.3311 / 1.2436   |  (Z=  5.3) 1.2421 / 1.6252
+   7 |   18.3 |   0.7598 / 1.3415 / 1.2215 / 1.3770  |  0.7348 / 1.2653 / 1.1686   |  (Z=  8.0) 1.1095 / 1.5428
+   8 |   27.7 |   0.6732 / 1.2744 / 1.1471 / 1.3144  |  0.6525 / 1.2030 / 1.0984   |  (Z= 12.1) 0.9891 / 1.4656
+   9 |   42.0 |   0.5961 / 1.2113 / 1.0779 / 1.2555  |  0.5790 / 1.1440 / 1.0327   |  (Z= 18.3) 0.8799 / 1.3928
+  10 |   63.6 |   0.5277 / 1.1517 / 1.0132 / 1.2001  |  0.5133 / 1.0879 / 0.9710   |  (Z= 27.7) 0.7813 / 1.3239
+  11 |   96.4 |   0.4672 / 1.0954 / 0.9526 / 1.1476  |  0.4551 / 1.0347 / 0.9131   |  (Z= 42.0) 0.6930 / 1.2586
+  12 |  146.1 |   0.4137 / 1.0419 / 0.8957 / 1.0980  |  0.4036 / 0.9842 / 0.8588   |  (Z= 63.6) 0.6142 / 1.1967
+  13 |  221.3 |   0.3665 / 0.9913 / 0.8424 / 1.0510  |  0.3580 / 0.9363 / 0.8077   |  (Z= 96.4) 0.5442 / 1.1380
+
+  [Part 2 elapsed: 8.46s]
+
+======================================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 11.48s
+======================================================================================================================

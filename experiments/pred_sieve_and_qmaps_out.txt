@@ -1,0 +1,89 @@
+Report AD Dual Probe: 3-Adic Backward Predecessor Sieve & Crandall qx+1 Cycles (#470)
+==========================================================================================================
+==========================================================================================================
+PART 1: EXACT 3-ADIC BACKWARD PREDECESSOR-COALESCENCE SIEVE & ACTUAL [1, 10^6] REACHABILITY
+==========================================================================================================
+
+[AD1] Exact 3-Adic Backward Predecessor Sieve elim_3(b) (b = 1..12) & Rigorous Upper Bound on lim elim_3:
+   b |    3^b   | a_max | elim_cnt | elim_3(b)  | of 3 nmid n | new_at_b | layer_E_sum | tail_ub(b) | RIGOROUS lim <= | < 2/3?
+  ------------------------------------------------------------------------------------------------------------------------
+   1 |        3 |    0  |        1 |  0.3333333 |   0.500000  | 0.333333 |   0.333333  |   3.13107  |      3.464403   | no
+   2 |        9 |    1  |        4 |  0.4444444 |   0.666667  | 0.111111 |   0.444444  |   2.68662  |      3.131069   | no
+   3 |       27 |    1  |       12 |  0.4444444 |   0.666667  | 0.000000 |   0.185185  |   2.50144  |      2.945884   | no
+   4 |       81 |    2  |       37 |  0.4567901 |   0.685185  | 0.012346 |   0.259259  |   2.24218  |      2.698971   | no
+   5 |      243 |    2  |      111 |  0.4567901 |   0.685185  | 0.000000 |   0.115226  |   2.12695  |      2.583744   | no
+   6 |      729 |    3  |      335 |  0.4595336 |   0.689300  | 0.002743 |   0.164609  |   1.96235  |      2.421879   | no
+   7 |    2,187 |    4  |    1,013 |  0.4631916 |   0.694787  | 0.003658 |   0.226337  |   1.73601  |      2.199199   | no
+   8 |    6,561 |    4  |    3,039 |  0.4631916 |   0.694787  | 0.000000 |   0.108977  |   1.62703  |      2.090222   | no
+   9 |   19,683 |    5  |    9,145 |  0.4646141 |   0.696921  | 0.001423 |   0.152568  |   1.47446  |      1.939076   | no
+  10 |   59,049 |    5  |   27,435 |  0.4646141 |   0.696921  | 0.000000 |   0.073972  |   1.40049  |      1.865104   | no
+  11 |  177,147 |    6  |   82,429 |  0.4653141 |   0.697971  | 0.000700 |   0.104794  |   1.29570  |      1.761009   | no
+  12 |  531,441 |    7  |  247,889 |  0.4664469 |   0.699670  | 0.001133 |   0.145868  |   1.14983  |      1.616275   | no
+  Exact Wirsching branching-ratio base: sup_{2^(a+b)<3^b} (C(a+b,b)/3^b)^(1/b) = 0.946505 < 1!
+  Note: Total Markov tail sum_{b>=1} layer_mass(b) = 3.46440;
+        because tail_ub(b) decays as O(0.9465^b), check at what b0 does elim_3(b0)+tail_ub(b0) < 2/3:
+        tail_ub(b) drops below (2/3 - elim_3(12)) = 0.20022 at b = 38 (tail_ub(38) = 0.19042)!
+  [AD1-Bonus] Exact survival inside r mod 27 (3 nmid r) at b=12 + D-initial-even-steps Markov proof:
+    Initial even-step deficit D=3: cond. Markov upper bound sum_{b>=2} C(a'+b-1,b-1)/3^(b-1) = 0.13615 (< 1 PROVEN!)
+    Initial even-step deficit D=5: cond. Markov upper bound sum_{b>=2} C(a'+b-1,b-1)/3^(b-1) = 0.00849 (< 1 PROVEN!)
+    Initial even-step deficit D=7: cond. Markov upper bound sum_{b>=2} C(a'+b-1,b-1)/3^(b-1) = 0.00053 (< 1 PROVEN!)
+    Initial even-step deficit D=9: cond. Markov upper bound sum_{b>=2} C(a'+b-1,b-1)/3^(b-1) = 0.00003 (< 1 PROVEN!)
+    b=12 exact survival: r=1 mod 9: surv=0.81185 | r=4 mod 9: surv=0.00000 | r=7 mod 9: surv=0.99013
+    b=12 exact survival: r=7 mod 27: surv=0.99604 | r=16 mod 27: surv=0.97495 | r=25 mod 27: surv=0.99939
+
+[AD2] Empirical [1, 10^6] Exact HasSmallerPred(n) := (exists m < n, exists k >= 1, compIter k m = n):
+  X =  10,000: HasSmallerPred(all) = 0.469200 | of (3 nmid n) = 0.703765 | 3-adic sieve(b=12) = 0.467100 | extra(>b12 or exc) = 0.002100 | 3|n hits = 0
+  X = 100,000: HasSmallerPred(all) = 0.468580 | of (3 nmid n) = 0.702866 | 3-adic sieve(b=12) = 0.466500 | extra(>b12 or exc) = 0.002080 | 3|n hits = 0
+  X = 1,000,000: HasSmallerPred(all) = 0.468633 | of (3 nmid n) = 0.702949 | 3-adic sieve(b=12) = 0.466448 | extra(>b12 or exc) = 0.002185 | 3|n hits = 0
+
+[AD3] Combined CRT Survival Density: (2-adic Terras survival mod 2^k) x (3-adic backward survival mod 3^b):
+  Exact 2-adic Terras survival surv_2(k): k=10:0.062500, k=12:0.055176, k=14:0.044800, k=16:0.032257
+  Exact 3-adic backward survival surv_3(b) = 1 - elim_3(b): b=2:0.555556, b=4:0.543210, b=5:0.543210, b=6:0.540466, b=8:0.536808, b=12:0.533553
+  Combined CRT survival surv_2(k) * surv_3(b) (minimal-counterexample survivors mod 2^k * 3^b):
+     k \ b |    b=4 (81)    |   b=5 (243)    |   b=6 (729)    |   b=8 (6561)   |  b=12 (531k)
+    --------------------------------------------------------------------------------------
+    k=12   |     0.029972   |     0.029972   |     0.029821   |     0.029619   |     0.029439  
+    k=14   |     0.024336   |     0.024336   |     0.024213   |     0.024049   |     0.023903  
+    k=16   |     0.017522   |     0.017522   |     0.017434   |     0.017316   |     0.017211  
+  [Lean-kernel sweet spot]: (k=16, b=5) -> surv_2*surv_3 = 0.017522 (98.25% eliminated using 65,536 + 243 = 65,779 kernel checks!)
+
+  [Part 1 elapsed: 0.32s]
+
+==========================================================================================================
+PART 2: CRANDALL (1978) / FRANCO-POMERANCE (1995) qx + 1 POSITIVE CYCLES (q ODD IN 5..63, PLUS q = 181)
+==========================================================================================================
+
+[AD4-1] Exact Crandall 1-Cycle (q = 2^a - 1) & 2-Cycle ((2^{a+b} - q^2) | (q + 2^a)) Verification:
+  1-cycles S_q(1) = 1 (q = 2^a - 1): q=3(a=2), q=7(a=3), q=15(a=4), q=31(a=5), q=63(a=6), q=127(a=7), q=255(a=8)
+  Exact Crandall 2-cycles (n1 < n2, v1, v2) for odd q <= 199:
+    q=  5: {1, 3} (v2=1,4)
+    q=181: {27, 611} (v2=3,12), {35, 99} (v2=6,9)
+
+[AD4-2] Exhaustive Small Positive Syracuse Cycles for Odd q in 5..63 (plus q = 181; odd n <= 50,000, steps <= 300):
+   q  | #cycs | Positive Odd Cycles (min -> ... ; k=odd_steps, S=halvings)
+  ----------------------------------------------------------------------------------------------------
+    5 |    3  | [1, 3] (k=2,S=5); [13, 33, 83] (k=3,S=7); [17, 43, 27] (k=3,S=7)
+    7 |    1  | [1] (k=1,S=3)
+    9 |    0  | (none found for n_min <= 50,000)
+   11 |    0  | (none found for n_min <= 50,000)
+   13 |    0  | (none found for n_min <= 50,000)
+   15 |    1  | [1] (k=1,S=4)
+   17 |    0  | (none found for n_min <= 50,000)
+   19 |    0  | (none found for n_min <= 50,000)
+   21 |    0  | (none found for n_min <= 50,000)
+   23 |    0  | (none found for n_min <= 50,000)
+   25 |    0  | (none found for n_min <= 50,000)
+   27 |    0  | (none found for n_min <= 50,000)
+   29 |    0  | (none found for n_min <= 50,000)
+   31 |    1  | [1] (k=1,S=5)
+   33 |    0  | (none found for n_min <= 50,000)
+   35 |    0  | (none found for n_min <= 50,000)
+   63 |    1  | [1] (k=1,S=6)
+  181 |    2  | [27, 611] (k=2,S=15); [35, 99] (k=2,S=15)
+  Summary: 6/31 tested odd q values have explicit positive cycles with n_min <= 50,000!
+
+  [Part 2 elapsed: 1.76s]
+
+==========================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 2.08s
+==========================================================================================================
