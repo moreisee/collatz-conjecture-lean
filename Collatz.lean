@@ -130,3 +130,11 @@ public import Collatz.Wall1LaplaceAndBarriers
 public import Collatz.QuantileCycleObstructions
 public import Collatz.CollatzSemigroup
 public import Collatz.StoppingTimeSpectrum
+
+-- Ensemble Benford's Law, Donsker Tightness, Matthews–Watts Maps, Hercher m ≤ 91, Wall-1 Hypercontractive Barriers & Syracuse L^p Phase Transition
+public import Collatz.EnsembleBenfordLaw
+public import Collatz.CollatzDonskerTightness
+public import Collatz.MatthewsWattsMaps
+public import Collatz.Hercher91MCycles
+public import Collatz.Wall1HypercontractiveBarriers
+public import Collatz.SyracuseMeasureLpPhaseTransition

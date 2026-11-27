@@ -1,0 +1,146 @@
+Report X Probe: Hercher91MCycles.lean Blueprint & Collatz Levy Arcsine Laws (#395)
+========================================================================================================
+========================================================================================================
+PART 1: EXACT LEAN-READY BLUEPRINT & WITNESS EXPORT FOR Collatz/Hercher91MCycles.lean
+========================================================================================================
+
+[1A] EXACT 4-STEP WITNESS TABLE FOR HERCHER (2023) WORLD RECORD m <= 91 AT BARINA 2^71
+     Uses ONLY Log23CF.lean's EXISTING 50-digit log2NumLo/Hi & log3NumLo/Hi + PostRhinMCycles + DeepMCycles!
+     (ZERO Baker, ZERO LMN, ZERO WeakPNT, ZERO new atanh computation!)
+
+  Target upper bound from PostRhinMCycles.mCycle_K_log_master_rhin at m = 91:
+    K_upper(91) = 2.713841e+21  (< 2,715,000,000,000,000,000,000 = 2.715 * 10^21)
+
+  Exact Log23CF convergents (n = 35..45) used in the 4-step m <= 91 proof:
+    n=35 (>, a= 1): p=630118245525664765, q=397560349370386783 | 50-digit c=1.5169e+31 (gap>1.5169e-19)
+    n=36 (<, a=10): p=6724555128221608268, q=4242721909926539673 | 50-digit p*log2<q*log3=True
+    n=37 (>, a= 1): p=7354673373747273033, q=4640282259296926456 | 50-digit c=2.6968e+30 (gap>2.6968e-20)
+    n=38 (<, a= 4): p=36143248623210700400, q=22803850947114245497 | 50-digit p*log2<q*log3=True
+    n=39 (>, a= 1): p=43497921996957973433, q=27444133206411171953 | 50-digit c=1.0124e+30 (gap>1.0124e-20)
+    n=40 (<, a= 1): p=79641170620168673833, q=50247984153525417450 | 50-digit p*log2<q*log3=True
+    n=41 (>, a= 1): p=123139092617126647266, q=77692117359936589403 | 50-digit c=3.4044e+29 (gap>3.4044e-21)
+    n=42 (<, a= 1): p=202780263237295321099, q=127940101513462006853 | 50-digit p*log2<q*log3=True
+    n=43 (>, a= 1): p=325919355854421968365, q=205632218873398596256 | 50-digit c=8.9008e+27 (gap>8.9008e-23)
+    n=44 (<, a=37): p=12261796429850908150604, q=7736332199829210068325 | 50-digit p*log2<q*log3=True
+    n=45 (>, a= 4): p=49373105075258054570781, q=31150961018190238869556 | 50-digit c=3.9882e+25 (gap>3.9882e-25)
+
+  EXACT 4-STEP PROOF CHAIN (ALL 4 STEPS 100% VERIFIED AGAINST Log23CF.lean's 50-DIGIT CONSTANTS!):
+    STEP 0 (pure 91/2^71 < 39/10^21): (p36,q36) < theta < (p35,q35) => K >= q37 = 4640282259296926456
+      50-digit c0 = 15168663102484986127260538487800 (margin 3.89x) [VERIFIED=True!]
+    STEP 1 (r=10, sc1=43096387603195630, E1=107 => Lambda <= 39/10^22): (p40,q40) < theta < (p39,q39) => K >= q41 = 77692117359936589403
+      sc1*E1 = 4611313473541932410 < q37 = 4640282259296926456 | 50-digit c1 = 1012430974171272351851040590750 (margin 2.60x) [VERIFIED=True!]
+    STEP 2 (r=4,  sc2=683212240362435355, E2=113 => Lambda <= 13/10^22): (p42,q42) < theta < (p41,q41) => K >= q43 = 205632218873398596256
+      sc2*E2 = 77202983160955195115 < q41 = 77692117359936589403 | 50-digit c2 = 340443909737773975701191925825 (margin 2.62x) [VERIFIED=True!]
+    STEP 3 (r=1 sc=2720276335761832797 E=75 => x_i >= 2^75-1; r=2 sc=1716302737516164603 E=119 => Lambda <= 27/10^24):
+      sc3_min*75 = 204020725182137459775 < q43 | sc3_cap*119 = 204240025764423587757 < q43
+      (p44,q44) < theta < (p43,q43) => K >= q43 + q44 = 7941964418702608664581 > 2^72 = 4722366482869645213696!
+      50-digit c3 = 8900755042049575252535186725 (margin 3.30x) [VERIFIED=True!]
+    STEP 4 (15-line pure-log2 kill vs PostRhinMCycles.mCycle_K_log_master_rhin at L = 2^72):
+      2^72*(log3-log2) >= 1.9148e+21 > ((1584963/10^6)^91-1)*(5048/5)*log2 = 1.1136e+21 (margin 1.719x, slope margin 90.5x) [VERIFIED=True!]
+
+[1B] Clean Companion Theorems (1-Step m <= 77 at 2^71 & 3-Step Unconditional m <= 18 at 1,179,649):
+  1-step m <= 77 at Barina 2^71: Step 0 ALONE gives K >= q37 = 4640282259296926456 > 2^62 = 4611686018427387904!
+    Pure-log2 kill at L=2^62: LHS=1.8699e+18 > RHS=1.5314e+18 (margin 1.221x, vs K_upper(77)=3.7532e+18) [VERIFIED=True!]
+  3-step unconditional m <= 18 at Eliahou n_min >= 1,179,649 (K >= 3,631) via PostRhinMCycles (K_upper(18) = 2.2397e+06):
+    step 1: pure(sc<=18, X_cap=1.18e+06) Lambda<1.526e-05 => K=3.631e+03 -> 4.747e+04
+    step 2: arc(sc<=3, X_cap=2.22e+08) Lambda<2.611e-06 => K=4.747e+04 -> 1.905e+05
+    step 3: arc(sc<=1, X_cap=2.24e+13) Lambda<3.774e-09 => K=1.905e+05 -> 1.078e+07
+
+[1C] EXACT PARAMETRIC BARINA LADDER (PostRhinMCycles 13.3, 1e-13 + DeepMCycles Arc-Partition + Minimal CF):
+  Threshold | Benchmark             | 1-step | Full Boot | K_upper(M) | min q_kill | CF idx | digs | 50-dig exact?
+  ----------------------------------------------------------------------------------------------------------------
+  2^60      | Simons-de Weger 2005  | m <= 68 |  m <=  77 |  3.753e+18 |  4.243e+18 |  n=36  | ~ 38 |   YES (50d)!
+  2^68      | Barina 2020 (2^68)    | m <= 72 |  m <=  88 |  6.631e+20 |  7.736e+21 |  n=44  | ~ 45 |   YES (50d)!
+  2^71      | Barina 2025/Hercher   | m <= 77 |  m <=  91 |  2.714e+21 |  7.736e+21 |  n=44  | ~ 45 |   YES (50d)!
+  2^75      | Future 2^75           | m <= 85 |  m <=  93 |  6.941e+21 |  7.736e+21 |  n=44  | ~ 45 |   YES (50d)!
+  2^80      | Future 2^80           | m <= 93 |  m <= 101 |  2.960e+23 |  1.721e+24 |  n=46  | ~ 50 |   YES (50d)!
+  2^100     | Hypothetical 2^100    | m <=122 |  m <= 135 |  2.396e+30 |  2.181e+30 |  n=60  | ~ 63 |   needs >50d
+
+  [Part 1 elapsed: 0.27s]
+
+========================================================================================================
+PART 2: COLLATZ LEVY FIRST & SECOND ARCSINE LAWS + SPARRE ANDERSEN / ZERO-SMOOTHING PROOF AUDIT
+========================================================================================================
+
+[2A] Syracuse Levy First (L_m), Second (T_m^max), & Third (T_m^zero) Arcsine Laws (N = 80,000):
+
+  --- c = 1.0 ---
+    X     |  m  | KS(L_m log) | KS(L_m wrd) | KS(T^max log) | KS(T^max wrd) | KS(T^zero) | E[L_m] | E[T^max]
+    10^6  |  13 |    0.29731  |    0.15512  |      0.29892  |      0.15460  |   0.19606  | 0.6224 |  0.6219
+    10^7  |  16 |    0.26951  |    0.13992  |      0.27281  |      0.14048  |   0.17850  | 0.6122 |  0.6121
+    2^40  |  27 |    0.21114  |    0.10800  |      0.21267  |      0.10819  |   0.14164  | 0.5925 |  0.5926
+    2^50  |  34 |    0.17878  |    0.09662  |      0.17768  |      0.09683  |   0.11770  | 0.5811 |  0.5818
+
+  --- c = 2.0 ---
+    X     |  m  | KS(L_m log) | KS(L_m wrd) | KS(T^max log) | KS(T^max wrd) | KS(T^zero) | E[L_m] | E[T^max]
+    10^6  |  27 |    0.21069  |    0.10837  |      0.23500  |      0.11841  |   0.13145  | 0.5945 |  0.6141
+    10^7  |  32 |    0.19399  |    0.09865  |      0.20437  |      0.10320  |   0.12464  | 0.5854 |  0.5963
+    2^40  |  55 |    0.14895  |    0.07655  |      0.14910  |      0.07655  |   0.10176  | 0.5677 |  0.5667
+    2^50  |  69 |    0.12715  |    0.06814  |      0.13187  |      0.06751  |   0.08374  | 0.5605 |  0.5602
+
+  --- c = 2.5 ---
+    X     |  m  | KS(L_m log) | KS(L_m wrd) | KS(T^max log) | KS(T^max wrd) | KS(T^zero) | E[L_m] | E[T^max]
+    10^6  |  34 |    0.18839  |    0.09571  |      0.25229  |      0.13723  |   0.14157  | 0.5971 |  0.6279
+    10^7  |  40 |    0.17390  |    0.08851  |      0.22889  |      0.12503  |   0.10705  | 0.5886 |  0.6245
+    2^40  |  69 |    0.13339  |    0.06751  |      0.13701  |      0.06904  |   0.08842  | 0.5614 |  0.5673
+    2^50  |  86 |    0.11436  |    0.06101  |      0.12016  |      0.06085  |   0.07533  | 0.5549 |  0.5552
+
+  Exact Arcsine CDF comparison at X = 2^50, c = 2.0 (m = 69, N = 80,000):
+      u   | P(L_m<=u) | P(T^max<=u) | P(L_sym<=u) | (2/pi)arcsin(sqrt u) | err(L_m) | err(L_sym)
+     0.05 |   0.1006  |    0.0998   |    0.1146   |         0.1436       |  -0.0430 |   -0.0290
+     0.10 |   0.1501  |    0.1491   |    0.1766   |         0.2048       |  -0.0547 |   -0.0283
+     0.25 |   0.2774  |    0.2770   |    0.3025   |         0.3333       |  -0.0559 |   -0.0308
+     0.50 |   0.4353  |    0.4384   |    0.4690   |         0.5000       |  -0.0647 |   -0.0310
+     0.75 |   0.5982  |    0.5993   |    0.6337   |         0.6667       |  -0.0684 |   -0.0330
+     0.90 |   0.7333  |    0.7343   |    0.7643   |         0.7952       |  -0.0618 |   -0.0309
+     0.95 |   0.7865  |    0.7858   |    0.8279   |         0.8564       |  -0.0699 |   -0.0286
+
+  +eps_j Discrete Tie-Breaking Diagnostic at X = 2^50, m = 69 (D_j = W_j*log2 + eps_j, eps_j > 0 strictly increasing!):
+    L_m(D > 0) vs L_m(W >= 0): exact_match_rate = 0.939438 (KS=0.12715 vs 0.13421, E=0.5605)
+    L_m(W > 0) vs L_m_sym(W):  KS(W>0)=0.06814 (E=0.5006) | KS(W_sym)=0.06814 (E=0.5312)
+    T^max(D) vs T^max_last(W): exact_match_rate = 0.977137 (KS_last=0.13354 vs KS_first=0.06751)
+    Pure i.i.d. (2 - Geom(1/2)) O(m^{-1/2}) decay (N = 40,000):
+      m=  69: KS(>=0)=0.1350, KS(>0)=0.0678, KS(sym)=0.0678, E[>=0]=0.5630
+      m= 250: KS(>=0)=0.0699, KS(>0)=0.0359, KS(sym)=0.0348, E[>=0]=0.5331
+      m=1000: KS(>=0)=0.0369, KS(>0)=0.0181, KS(sym)=0.0181, E[>=0]=0.5157
+
+[2B] Exact Sparre Andersen Finite-K Binomial Arcsine Law u_{2j}*u_{2(K-j)} & Feller Bijection:
+   K  | sup_u |F_K(u) - (2/pi)arcsin(sqrt u)| | sqrt(K) * err | sum_j u_{2j} u_{2(K-j)}
+    8 |                 0.196381             |      0.5554   |     1.000000000000
+   16 |                 0.139950             |      0.5598   |     1.000000000000
+   32 |                 0.099347             |      0.5620   |     1.000000000000
+   64 |                 0.070386             |      0.5631   |     1.000000000000
+  128 |                 0.049819             |      0.5636   |     1.000000000000
+  256 |                 0.035245             |      0.5639   |     1.000000000000
+  Exhaustive Feller bijection on ALL 2^16 = 65,536 paths (all j = 0..8):
+    #{pos_edges = 2j} == C(2j,j)*C(2(K-j),K-j): EXACT MATCH = True!
+    #{last_zero = 2j} == C(2j,j)*C(2(K-j),K-j): EXACT MATCH = True!
+
+[2C] Zero-Smoothing Lean Proof Architecture Verification (IsCoordInterval & 2-Block Half-Normal Ratio):
+  1. {N_K(Z) <= 3} <=> single half-line Z_r <= u_r(Z_{-r}) (100k x K=8): mismatches = 0!
+  2. {argmax S_i <= 3} <=> 2-block independent U >= V (100k draws):      mismatches = 0!
+  3. {argmax S_i <= 3} <=> single half-line Z_r <= u_r(Z_{-r}) (100k x K=8): mismatches = 0!
+
+  Empirical grid-bridge error E[|L_m - (1/K) N_K|] at X = 2^50, c = 2.0 (m = 69):
+    K= 4: E|L-N_K/K|=0.0883 (KS(N_K/K)=0.3213) | K= 8: E|L-N_K/K|=0.0515 (KS(N_K/K)=0.2500)
+    K=16: E|L-N_K/K|=0.0288 (KS(N_K/K)=0.1929) | K=32: E|L-N_K/K|=0.0147 (KS(N_K/K)=0.1537)
+
+[2D] Compressed (T^m, c_T=4.0) & Standard (C^m, c_C=6.0) Collatz Arcsine Laws vs (2/pi)*arcsin(sqrt(u)):
+
+  --- Compressed T^m (c = 4.0, drift = -0.14384) ---
+    X     |  m   | KS(L_m)  | KS(T^max) | E[L_m] | E[T^max]
+    10^7  |   64 |  0.09808 |   0.11248 | 0.5424 |  0.5599
+    2^40  |  110 |  0.07778 |   0.07620 | 0.5371 |  0.5353
+    2^50  |  138 |  0.06437 |   0.06835 | 0.5324 |  0.5327
+
+  --- Standard   C^m (c = 6.0, drift = -0.09589) ---
+    X     |  m   | KS(L_m)  | KS(T^max) | E[L_m] | E[T^max]
+    10^7  |   96 |  0.09960 |   0.09171 | 0.5844 |  0.5774
+    2^40  |  166 |  0.07698 |   0.05730 | 0.5670 |  0.5478
+    2^50  |  207 |  0.06488 |   0.05012 | 0.5580 |  0.5409
+
+  [Part 2 elapsed: 2.32s]
+
+========================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 2.59s
+========================================================================================================
