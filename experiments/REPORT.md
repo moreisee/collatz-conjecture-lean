@@ -1518,3 +1518,23 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
 - **Part 2 — Collatz Law of the Iterated Logarithm (`LIL`) & Third Arcsine Law (`T_m^{zero}`)**:
   - **`[AB3]` Unconditional Zero-`MeasureTheory` Collatz Upper & Lower LIL**: `X = 2^{50}, c = 2.5` (`[15, 86]`, `N = 60,000`) gives `mean(M_|.|) = 0.982`, `q90(M_+) = 1.180`, `P(M_|.| ≤ 1.35) = 0.848` (pure i.i.d. `2 - Geom(1/2)`: `med(M_+) = 0.593 ([15,100]) → 0.720 ([100,10000])`, `q90 ≈ 1.235`). Upper LIL closes via geometric blocks `j_r = ⌊(1+δ)^r⌋` + Etemadi + sharp-variance Chernoff (`∑ r^{-(1+ε)^2/(1+δ)} → 0`); Lower LIL closes via `K = O(log log X)` disjoint blocks `j_r = ⌊R^r⌋` + `CollatzMultiBlockTV` (`TV = O(K / √(log X))`) + independent Gaussian lower tail `∏(1 - r^{-(1-ε/2)^2}) → 0`.
   - **`[AB4]` Third Arcsine Law (`T_m^{zero}` = last sign change)**: Across `100,000 × K = 8` Gaussian draws, `{last_zero ≤ j} == E_+ ⊔ E_-` (`0` mismatches, `0` overlap), where `E_+ = {S_j > 0 ∧ S_j > max_{i > j} (S_j - S_i)}` is BOTH the exact 2-block half-normal ratio `ℙ(√u |N_1| > √(1 - u) |N_2|) = (2/π) arcsin(√u)` (`0.4176` vs `0.4196` at `u = 0.375`) AND an exact single half-line (`IsCoordInterval`) in every coordinate `Z_r` (`0 / 800,000` mismatches for both `E_+` and `E_-`) — delivering ALL THREE Lévy Arcsine Laws (`L_m`, `T_m^{max}`, `T_m^{zero}`) cleanly with ZERO `MeasureTheory`!
+
+### 11.33 Report AC: Asymmetric Strip Reflection (`bmStripCDF`), Feller (1951) Brownian Range (`bmRangeCDF`), & Collatz Range Convergence (`#457`, 2026-11-27)
+- **Script & Output**: `experiments/collatz_range_feller_probe.py` → `experiments/collatz_range_feller_out.txt` (exit `0`, `0.96s`).
+- **`[AC1]` Exact Asymmetric Two-Sided SSRW Reflection & Zero-`tsum` `bmStripCDF(a, b)`**:
+  - Exhaustive check on ALL `2^{16} = 65,536` paths for `(A, B) ∈ {(2,5), (3,7), (4,6), (5,8), (1,4), (3,3)}` (`L = A + B`):
+    `ℙ(-A < min W ∧ max W < B) = ∑_{k ∈ ℤ} [ℙ(2kL - A < W_N < 2kL + B) - ℙ(2kL + B < W_N < 2kL + B + L)]` — **`DIFF = 0` on every pair!**
+  - Continuous `bmStripCDF(a, b) = (Φ(b) - Φ(-a)) + ∑_{m ≥ 1} (-1)^m T_m(a, b)` where `T_m(a, b) := (Φ(b + mL) - Φ(b + (m-1)L)) + (Φ(a + mL) - Φ(a + (m-1)L))` is **strictly decreasing** for all `m ≥ 1` (`odd ≤ val ≤ even` verified on all test pairs ⇒ clean zero-`tsum` `sSup` definition + Lipschitz `≤ √(2/π) = 0.7979` in `a` and `b`).
+- **`[AC2]` Exact Feller (1951) Discrete & Continuous Range CDF (`bmRangeCDF z`)**:
+  - Exhaustive check on ALL `2^{16} = 65,536` paths (`L = 2..12`): BOTH telescoping `∑_{A=1}^L (S(A, L - A + 1) - S(A - 1, L - A + 1))` AND the **1-line triangular-tent formula (zero `A`-sum!)** `∑_{k ∈ ℤ} (-1)^k (E[max(0, L - |W_N - k(L+1)|)] - E[max(0, L - 1 - |W_N - k L|)])` match `#(max W - min W < L)` with **`DIFF = 0`**!
+  - 15-digit verification (`max diff ≤ 1.9e-14` vs `∫_0^z ∂_1 bmStripCDF(a, z - a) da` for `z ∈ [0.4, 4.0]`):
+    **`bmRangeCDF(z) = 1 - 8 ∑_{k=1}^∞ (-1)^{k-1} k (1 - Φ(k z)) = 2 ∑_{k=0}^∞ (-1)^k (2k + 1) (Φ((k+1)z) - Φ(k z))`**.
+  - By Mills ratio (`(x(1 - Φ(x)))' < 0` for `x ≥ 1`), `k (1 - Φ(k z))` is **strictly decreasing for ALL `k ≥ K_0(z) = ⌈1/z⌉`** (verified across all `z` ⇒ zero-`tsum` `sSup` definition over alternating partial sums beyond `K_0(z)`!).
+  - Exact `E[R] = ∫_0^∞ (1 - bmRangeCDF(z)) dz = 1.595769121606 = √(8/π)` (**error `2.22e-16`**); global Lipschitz `sup_z bmRangeCDF'(z) = 0.95751 < 1`.
+- **`[AC3]` `IsCoordInterval` Exact Verification (`100,000 × K = 8 = 800,000` checks each)**:
+  - Asymmetric strip `{-a ≤ S_i ≤ b}`: **`0` mismatches**.
+  - Range `{max S_i - min S_i ≤ z}` ⇔ `pre ∧ post ∧ (M_1 - m_2 - z ≤ Z_r ≤ z + m_1 - M_2)`: **`0` mismatches**.
+- **`[AC4]` Empirical Collatz Range & Strip (`X = 2^{50}`, `N = 60,000`, `Strip(0.8, 1.5) = 0.4448`, `E[R] = 1.5958`)**:
+  - Standard `C^m` (`c = 6.0, m = 207`): **`KS(Range) = 0.04182`, `E[R] = 1.5888`**, `Strip = 0.4640` (`+0.0192`).
+  - Compressed `T^m` (`c = 4.0, m = 138`): `KS(Range) = 0.12156`, `E[R] = 1.5079`, `Strip = 0.4797` (`+0.0350`).
+  - Syracuse `S^m` (`c = 2.0, m = 69`): `KS(Range) = 0.19719`, `E[R] = 1.4208` (finite-`m` downward Spitzer discretization bias), `Strip = 0.5327` (`+0.0879`).

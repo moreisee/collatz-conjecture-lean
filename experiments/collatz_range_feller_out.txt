@@ -1,0 +1,66 @@
+Report AC Probe: Asymmetric Strip Reflection, Feller (1951) Brownian Range, & Collatz Convergence (#457)
+==========================================================================================================
+==========================================================================================================
+[AC1 & AC2] EXACT EXHAUSTIVE 2^16 SSRW REFLECTION, bmStripCDF(a,b), & FELLER (1951) bmRangeCDF(z)
+==========================================================================================================
+
+[AC1-1] Exhaustive 2^16 = 65,536 SSRW Asymmetric Strip Reflection Verification (-A < min W and max W < B):
+  (A, B) = (2, 5), L =  7: exact_cnt = 12087 / 65536 | refl_sum = 12087 | DIFF = 0 [EXACT!]
+  (A, B) = (3, 7), L = 10: exact_cnt = 30750 / 65536 | refl_sum = 30750 | DIFF = 0 [EXACT!]
+  (A, B) = (4, 6), L = 10: exact_cnt = 34375 / 65536 | refl_sum = 34375 | DIFF = 0 [EXACT!]
+  (A, B) = (5, 8), L = 13: exact_cnt = 48552 / 65536 | refl_sum = 48552 | DIFF = 0 [EXACT!]
+  (A, B) = (1, 4), L =  5: exact_cnt =  1597 / 65536 | refl_sum =  1597 | DIFF = 0 [EXACT!]
+  (A, B) = (3, 3), L =  6: exact_cnt =  8748 / 65536 | refl_sum =  8748 | DIFF = 0 [EXACT!]
+
+[AC1-2] Continuous bmStripCDF(a, b) = (Phi(b) - Phi(-a)) + sum_{m>=1} (-1)^m T_m(a, b) Alternation Check:
+  (a, b)=(0.5, 1.0): bmStripCDF=0.1230060198 | T_m strictly dec=True | odd<=val<=even=True | S_1=0.094574, S_2=0.123270, S_3=0.123006
+  (a, b)=(0.8, 1.5): bmStripCDF=0.4447546351 | T_m strictly dec=True | odd<=val<=even=True | S_1=0.443715, S_2=0.444755, S_3=0.444755
+  (a, b)=(1.0, 2.0): bmStripCDF=0.6372531440 | T_m strictly dec=True | odd<=val<=even=True | S_1=0.637221, S_2=0.637253, S_3=0.637253
+  (a, b)=(0.3, 0.7): bmStripCDF=0.0074081608 | T_m strictly dec=True | odd<=val<=even=True | S_1=-0.106739, S_2=0.020436, S_3=0.006836
+
+[AC2-1] Exhaustive 2^16 = 65,536 Feller Discrete Telescoping Range Identity (max W - min W < L):
+  L =  2: exact =     2 / 65536 | tele_sum =     2 | tent_1line =     2 | DIFF = 0 [EXACT!]
+  L =  3: exact =   766 / 65536 | tele_sum =   766 | tent_1line =   766 | DIFF = 0 [EXACT!]
+  L =  4: exact =  7594 / 65536 | tele_sum =  7594 | tent_1line =  7594 | DIFF = 0 [EXACT!]
+  L =  5: exact = 22256 / 65536 | tele_sum = 22256 | tent_1line = 22256 | DIFF = 0 [EXACT!]
+  L =  6: exact = 37144 / 65536 | tele_sum = 37144 | tent_1line = 37144 | DIFF = 0 [EXACT!]
+  L =  8: exact = 56322 / 65536 | tele_sum = 56322 | tent_1line = 56322 | DIFF = 0 [EXACT!]
+  L = 10: exact = 63320 / 65536 | tele_sum = 63320 | tent_1line = 63320 | DIFF = 0 [EXACT!]
+  L = 12: exact = 65160 / 65536 | tele_sum = 65160 | tent_1line = 65160 | DIFF = 0 [EXACT!]
+
+[AC2-2] 15-Digit Exact Verification of Feller (1951) bmRangeCDF(z) vs int_0^z d_1 bmStripCDF(a, z-a) da & MC:
+    z  | Integral int_0^z d_1 S | Series_D: 2*sum (-1)^k(2k+1)D_k | Series_Q: 1 - 8*sum (-1)^{k-1}k Q(kz) | MaxDiff | K0=ceil(1/z)
+  --------------------------------------------------------------------------------------------------------------------
+   0.4 |      0.000000000002    |          0.000000000002         |              0.000000000002           | 1.8e-14 |   K0= 3 (dec=True)
+   0.7 |      0.000724680862    |          0.000724680862         |              0.000724680862           | 2.9e-15 |   K0= 2 (dec=True)
+   1.0 |      0.063364587920    |          0.063364587920         |              0.063364587920           | 1.2e-15 |   K0= 1 (dec=True)
+   1.5 |      0.487059245770    |          0.487059245770         |              0.487059245770           | 4.4e-15 |   K0= 1 (dec=True)
+   2.0 |      0.818505660606    |          0.818505660606         |              0.818505660606           | 4.2e-15 |   K0= 1 (dec=True)
+   2.5 |      0.950327263818    |          0.950327263818         |              0.950327263818           | 1.7e-14 |   K0= 1 (dec=True)
+   3.0 |      0.989200831532    |          0.989200831532         |              0.989200831532           | 1.9e-14 |   K0= 1 (dec=True)
+   4.0 |      0.999746630065    |          0.999746630065         |              0.999746630065           | 5.6e-15 |   K0= 1 (dec=True)
+
+  Exact E[R] = int_0^inf (1 - bmRangeCDF(z)) dz = 1.595769121606 vs sqrt(8/pi) = 1.595769121606 (err=2.22e-16)!
+  Fine-grid Brownian MC (N=40,000, M=1000): E[R_mc]=1.55476 (bias ~ -0.025 from M=1000 grid), KS=0.03639
+  Max density sup_z (d/dz) bmRangeCDF(z) = 0.95751 (clean global Lipschitz <= 1; strip d/da, d/db <= sqrt(2/pi) = 0.79788!)
+
+  [AC1+AC2 elapsed: 0.52s]
+
+==========================================================================================================
+[AC3 & AC4] IsCoordInterval EXACT VERIFICATION (0/100k) & COLLATZ RANGE / STRIP CONVERGENCE AT X = 2^50
+==========================================================================================================
+
+[AC3] Exact IsCoordInterval Verification (100,000 draws x K = 8 = 800,000 coordinate checks):
+  1. Asymmetric strip {-a <= S_i <= b} <=> pre_ok & (lo_r <= Z_r <= hi_r):  mismatches = 0!
+  2. Range {max S_i - min S_i <= z}    <=> pre & post & (M1-m2-z <= Z_r <= z+m1-M2): mismatches = 0!
+
+[AC4] Empirical Collatz Range (vs bmRangeCDF) & Asymmetric Strip (0.8, 1.5) (vs bmStripCDF) at X = 2^50 (N = 60,000):
+  Syracuse   (c=2.0, m= 69): KS(Range) = 0.19719, E[R] = 1.4208 (th=1.5958) | Strip(0.8,1.5) = 0.5327 (th=0.4448, err=+0.0879)
+  Compressed (c=4.0, m=138): KS(Range) = 0.12156, E[R] = 1.5079 (th=1.5958) | Strip(0.8,1.5) = 0.4797 (th=0.4448, err=+0.0350)
+  Standard   (c=6.0, m=207): KS(Range) = 0.04182, E[R] = 1.5888 (th=1.5958) | Strip(0.8,1.5) = 0.4640 (th=0.4448, err=+0.0192)
+
+  [AC3+AC4 elapsed: 0.44s]
+
+==========================================================================================================
+ALL PARTS COMPLETED SUCCESSFULLY in 0.96s
+==========================================================================================================

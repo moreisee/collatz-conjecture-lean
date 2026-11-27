@@ -145,3 +145,11 @@ public import Collatz.RationalCyclesAndLagarias1990
 public import Collatz.BinaryCarryTransducer
 public import Collatz.CollatzDonskerReflection
 public import Collatz.WirschingPredecessorTree
+
+-- Phase 12b Grand Pentalogy & Complex/Computability/2-Adic Milestones: Collatz LIL, Monks–Yazinski Autoconjugacy, Complex Collatz Dynamics, Lévy Arcsine Laws, LDP/MDP & Kurtz–Simon Π₂⁰ Barrier
+public import Collatz.CollatzLIL
+public import Collatz.MonksYazinskiAutoconjugacy
+public import Collatz.ComplexCollatzDynamics
+public import Collatz.CollatzArcsineLaw
+public import Collatz.CollatzLargeAndModerateDeviations
+public import Collatz.KurtzSimonPi2Barrier
