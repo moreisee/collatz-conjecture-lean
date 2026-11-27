@@ -1,0 +1,126 @@
+==============================================================================================================
+=== PART 1A: EXACT SYLVESTER-30030 vs M=2310 vs M=27720 ZERO-PNT LCM AUDIT ===
+==============================================================================================================
+  Comparison of LP global optima across divisor lattices (from phase8 + cutting-plane LP):
+                             Modulus |       Best Pattern |    LP ahi | (6,7,4;7) kap |  Int? | < 12.00?
+    ------------------------------------------------------------------------------------------------
+        M =    30 (Chebyshev-30, 5t) |    3-flip (6,7,10) |  1.076835 |        13.107 |  True | NO
+                 M =   210 (16 divs) |          1-cut (6) |  1.073965 |        12.947 |  True | NO
+                 M =   420 (24 divs) |          1-cut (6) |  1.066440 |        12.542 |  True | NO
+                 M =   840 (32 divs) |         1-cut (15) |  1.065979 |        12.518 |  True | NO
+                 M =  2310 (32 divs) |  3-flip (15,17,22) |  1.063588 |        12.395 |  True | NO
+                 M =  2520 (48 divs) |        1-cut (504) |  1.055871 |        12.013 | False | NO
+                 M =  5040 (60 divs) |        1-cut (210) |  1.054172 |        11.931 | False | YES!!
+      M = 30030 (64 divs, primorial) |  3-flip (15,17,22) |  1.048819 |        11.682 | False | YES!!
+         M = 27720 (96 divs, smooth) |        1-cut (210) |  1.041850 |        11.371 | False | YES!!
+
+  Exact Verified Integer Divisibility Identities & Rigorous Induction Cutoffs N_0:
+
+  [Chebyshev-30 (audited baseline)] M=30, K=1, #terms=5, L1=5, sum(c)=-1, g in [0,1]
+    Pattern: 3-flip (6,7,10) + cheb30(N/7) | A(c)/K = 0.921292 | alpha_hi = 1.076835 => (6,7,4;7) kappa = 13.107
+    At alpha_target = 1.0800 (kappa = 13.289, slack = 0.002321):
+      C_log_tot = 1.00, C_const_rigorous = 5.59
+      Exact lgamma last_fail <= 3,449 | Sharp analytic N_0 = 4830 | Coarse rigorous N_0 = 6167
+      chebCheckTree depth = 13 (2^13 = 8,192) => est. pure-kernel rfl ~ 1.5s (vs Cheb-30 depth 13 = 8,192 ~ 1.5s)
+
+  [Sylvester-30030 27t 3-flip] M=30030, K=1, #terms=27, L1=29, sum(c)=-7, g in [0,7]
+    Pattern: 3-flip (15,17,22) + cheb30(N/17) | A(c)/K = 0.985865 | alpha_hi = 1.049323 => (6,7,4;7) kappa = 11.705
+    At alpha_target = 1.0500 (kappa = 11.736, slack = 0.000601):
+      C_log_tot = 4.00, C_const_rigorous = 33.44
+      Exact lgamma last_fail <= 25,682 | Sharp analytic N_0 = 49630 | Coarse rigorous N_0 = 134149
+      chebCheckTree depth = 16 (2^16 = 65,536) => est. pure-kernel rfl ~ 12.0s (vs Cheb-30 depth 13 = 8,192 ~ 1.5s)
+
+  [Sylvester-30030 36t 1-cut] M=30030, K=1, #terms=36, L1=40, sum(c)=-10, g in [0,10]
+    Pattern: 1-cut A=30030 | A(c)/K = 1.052858 | alpha_hi = 1.052893 => (6,7,4;7) kappa = 11.871
+    At alpha_target = 1.0535 (kappa = 11.899, slack = 0.000607):
+      C_log_tot = 5.00, C_const_rigorous = 38.63
+      Exact lgamma last_fail <= 19,941 | Sharp analytic N_0 = 31630 | Coarse rigorous N_0 = 162381
+      chebCheckTree depth = 15 (2^15 = 32,768) => est. pure-kernel rfl ~ 6.0s (vs Cheb-30 depth 13 = 8,192 ~ 1.5s)
+
+  [Smooth-27720 56t K=3 1-cut (@1.0450)] M=27720, K=3, #terms=56, L1=163, sum(c)=-27, g in [0,27]
+    Pattern: 1-cut A=420 | A(c)/K = 1.042365 | alpha_hi = 1.044853 => (6,7,4;7) kappa = 11.503
+    At alpha_target = 1.0450 (kappa = 11.509, slack = 0.000147):
+      C_log_tot = 4.50, C_const_rigorous = 38.88
+      Exact lgamma last_fail <= 83,159 | Sharp analytic N_0 = 227210 | Coarse rigorous N_0 = 677647
+      chebCheckTree depth = 18 (2^18 = 262,144) => est. pure-kernel rfl ~ 48.0s (vs Cheb-30 depth 13 = 8,192 ~ 1.5s)
+
+  [Smooth-27720 56t K=3 1-cut (@1.0460)] M=27720, K=3, #terms=56, L1=163, sum(c)=-27, g in [0,27]
+    Pattern: 1-cut A=420 | A(c)/K = 1.042365 | alpha_hi = 1.044853 => (6,7,4;7) kappa = 11.503
+    At alpha_target = 1.0460 (kappa = 11.554, slack = 0.001144):
+      C_log_tot = 4.50, C_const_rigorous = 38.88
+      Exact lgamma last_fail <= 9,503 | Sharp analytic N_0 = 27720 | Coarse rigorous N_0 = 78303
+      chebCheckTree depth = 15 (2^15 = 32,768) => est. pure-kernel rfl ~ 6.0s (vs Cheb-30 depth 13 = 8,192 ~ 1.5s)
+
+==============================================================================================================
+=== PART 1B: EXACT 46-CELL CLOSED-FORM PLATEAU III CERTIFICATE (`C = 2.164 < 3^19/2^29 = 2.164881`) ===
+==============================================================================================================
+  Strip [1, C') with C' = 197/91 = 2.16483516 (covers C = 541/250 = 2.1640, cliff 3^19/2^29 = 2.16488068)
+  Minimal pruned partition: 47 breakpoints, 46 half-open cells [p_i, p_{i+1})!
+  Cell transitions: max|u(i)|=2, max|d(i)|=2, branching cells=5/46
+    CLOSED-FORM Cert rho = 10883/10000 (1.08830): rho^41 = 32.11396 >= 32 | 45/46 EXACT ==, 1/46 strict <= | v0*v_top/(vmin^2*rho) = 1.7443
+    CLOSED-FORM Cert rho = 2177/2000 (1.08850): rho^41 = 32.35682 >= 32 | 45/46 EXACT ==, 1/46 strict <= | v0*v_top/(vmin^2*rho) = 1.7385
+    CLOSED-FORM Cert rho = 1089/1000 (1.08900): rho^41 = 32.97183 >= 32 | 45/46 EXACT ==, 1/46 strict <= | v0*v_top/(vmin^2*rho) = 1.7242
+  Brute-force validStripWords(197/91, r) for r=1..30: violations = 0 | r=5:7<=16.0, r=10:21<=44.8, r=15:48<=99.6, r=20:94<=199.7, r=25:156<=377.8, r=30:260<=688.4
+
+  Exact K_max & Giant-Step CF Convergent Clearance for Plateau III (C = 2.164, 46 cells):
+                      Scheme / kappa | rho_cert |   margin | log10(K_max) |  CF # to clear |  q_# (log10) | digits ln2/ln3
+    ----------------------------------------------------------------------------------------------------------------
+            M=27720 K=3 (ahi=1.0450) |   1.0883 | +0.03651 |       130.98 | #261           |       131.49 | ~278d
+            M=27720 K=3 (ahi=1.0450) |   1.0885 | +0.03442 |       139.82 | #277           |       140.55 | ~297d
+            M=27720 K=3 (ahi=1.0460) |   1.0883 | +0.03307 |       146.07 | #286           |       146.67 | ~309d
+            M=27720 K=3 (ahi=1.0460) |   1.0885 | +0.03097 |       157.05 | #312           |       157.93 | ~331d
+            Sylvester-1892 (1.04423) |   1.0885 | +0.03706 |       128.89 | #255           |       129.40 | ~274d
+            M=30030 27t (ahi=1.0500) |   1.0883 | +0.01906 |       267.47 | #522           |       268.18 | ~552d
+            M=30030 27t (ahi=1.0500) |   1.0885 | +0.01693 |       304.57 | >#550
+
+==============================================================================================================
+=== PART 2: HERCHER (2023) MULTI-VALLEY m-CYCLE FRONTIER (`N_0 = 917,505` vs `2^24 = 16,777,216`) ===
+==============================================================================================================
+  Best upper semiconvergents of log_2 3 around q = 300 .. 10^10:
+    q =           306, p =           485, gap = 1.022239e-03, gap/q = 3.340651e-06
+    q =           971, p =         1,539, gap = 9.785850e-04, gap/q = 1.007812e-06
+    q =         1,636, p =         2,593, gap = 9.349309e-04, gap/q = 5.714737e-07
+    q =         2,301, p =         3,647, gap = 8.912768e-04, gap/q = 3.873432e-07
+    q =         2,966, p =         4,701, gap = 8.476227e-04, gap/q = 2.857797e-07
+    q =         3,631, p =         5,755, gap = 8.039686e-04, gap/q = 2.214180e-07
+    q =         4,296, p =         6,809, gap = 7.603145e-04, gap/q = 1.769820e-07
+    q =        15,601, p =        24,727, gap = 1.819459e-05, gap/q = 1.166245e-09
+    q =        47,468, p =        75,235, gap = 1.092965e-05, gap/q = 2.302531e-10
+    q =        79,335, p =       125,743, gap = 3.664721e-06, gap/q = 4.619299e-11
+    q =       190,537, p =       301,994, gap = 6.450750e-08, gap/q = 3.385563e-13
+    q =    10,781,274, p =    17,087,915, gap = 1.220698e-08, gap/q = 1.132239e-15
+    q =   118,212,940, p =   187,363,077, gap = 5.261805e-09, gap/q = 4.451124e-17
+    q =   171,928,773, p =   272,500,658, gap = 1.789216e-09, gap/q = 1.040673e-17
+    q =   397,573,379, p =   630,138,897, gap = 1.058435e-10, gap/q = 2.662238e-19
+    q = 6,586,818,670, p = 10,439,860,591, gap = 1.012313e-11, gap/q = 1.536876e-21
+
+  Exact Maximum Eliminated m across N_0 scales (with RhinLog23 kappa = 13.3):
+                   N_0 |            k_0 | 1-valley |  2-level |  Hercher | Herch+1/2 | Baker 2-lvl | Brox c_max
+    ------------------------------------------------------------------------------------------------------------
+     917,505 (audited) |          2,966 |       15 |       18 |       18 |        18 |          18 | 1.1732 ln K
+          2^20 (1.05M) |          2,966 |       15 |       18 |       18 |        18 |          18 | 1.1732 ln K
+          2^22 (4.19M) |          7,621 |       16 |       18 |       18 |        18 |          18 | 1.1732 ln K
+     2^24 (16.78M,63s) |         12,276 |       17 |       18 |       19 |        19 |          18 | 1.1971 ln K
+         2^25 (33.55M) |         14,271 |       17 |       19 |       20 |        20 |          19 | 1.2198 ln K
+         2^26 (67.11M) |         14,936 |       17 |       21 |       22 |        22 |          21 | 1.2618 ln K
+      2^68 (Hercher23) | 72,057,431,991 |       77 |       88 |       88 |        88 |          88 | 1.7808 ln K
+
+  Exact Bottleneck Diagnosis (q_15 = 190,537 wall law: N_0 > 1.55e7 * (m - 18) for 19 <= m <= 26!):
+    N_0 = 917,505: m = 18 ELIMINATED (23 Farey steps, K -> 1.078e+07 vs K_ceil = 6.454e+06);
+      WALL at m = 19: stalls at K = 190,537 (lambda_ub = 1.0937e-06 >= gap = 6.4508e-08, ratio = 16.955x)
+    N_0 = 2^24: m = 19 ELIMINATED (9 Farey steps, K -> 1.078e+07 vs K_ceil = 1.080e+07);
+      WALL at m = 20: stalls at K = 190,537 (lambda_ub = 1.2300e-07 >= gap = 6.4508e-08, ratio = 1.907x)
+    N_0 = 2^25: m = 20 ELIMINATED (6 Farey steps, K -> 1.078e+07 vs K_ceil = 1.802e+07);
+      WALL at m = 21: stalls at K = 190,537 (lambda_ub = 9.3212e-08 >= gap = 6.4508e-08, ratio = 1.445x)
+    N_0 = 2^26: m = 22 ELIMINATED (6 Farey steps, K -> 6.450e+07 vs K_ceil = 4.978e+07);
+      WALL at m = 23: stalls at K = 190,537 (lambda_ub = 7.8333e-08 >= gap = 6.4508e-08, ratio = 1.214x)
+
+==============================================================================================================
+=== PART 3: KRASIKOV-LAGARIAS K = 13 (`gamma = 43/50 = 0.86`) EXACT SCALING CHECK ===
+==============================================================================================================
+  K = 12 (audited): 177,147 leaves (265,720 TriTree nodes), exact gamma = 0.8531363, cert = 213/250 = 0.852 (margin +0.001136), zmax/zmin = 146.97, source = 4.30 MB, 9 slices (~34.6s/slice)
+  K = 13 (target):  531,441 leaves (797,161 TriTree nodes), exact gamma = 0.8630058, cert =  43/50  = 0.860 (margin +0.003006 — 2.6x MORE slack!), zmax/zmin = 223.53, source ~ 12.9 MB, 27 slices (~37.8s/slice)
+  Estimated pure-kernel rfl build time (18 cores): ~2.0 min wall-clock (2 waves of 19,683-leaf slices + Tree/checkZipMin3; ~18.5 CPU-min total; ~2-3 GB RAM).
+  Verdict: 100% FEASIBLE on this machine (same TriTree/checkSubW/checkZipMin3 engine, ZERO engine changes!), adds ~13 MB generated Lean data files.
+
+Total runtime: 8.68s

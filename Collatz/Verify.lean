@@ -53,6 +53,17 @@ import Collatz.PostRhinMCycles
 import Collatz.PostRhinComplexityEntropy
 import Collatz.TaoWeakL2Pushforward
 import Collatz.TaoQuantNaturalDensity
+import Collatz.MonksSufficiency
+import Collatz.BernsteinTwoAdic
+import Collatz.TaoFLLN
+import Collatz.LagariasWeissLaw
+import Collatz.SmoothChebyshevLcm
+import Collatz.KrasikovCert13
+import Collatz.SmoothRhinPlateau3
+import Collatz.StoppingTimePowerSaving
+import Collatz.PrimeBandPNT
+import Collatz.TaoCramerPeak
+import Collatz.TaoBirkhoffErgodic
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -3364,5 +3375,892 @@ end QuantNatDensityAudit
 #print axioms upperNatDensity_backwardTree_le_rpow_upperLogDensity
 #print axioms tao_cutoff_natural_density_poly_log
 #print axioms tao_delayed_cutoff_natural_density_poly_log
+
+/-! ## 61. Canonical Statement Confirmation & Axiom Audit (`Collatz.MonksSufficiency` — Monks 2006 AP Sufficiency & Sharp `X^{213/250}` AP Zero-One Dichotomy) -/
+
+section MonksSufficiencyAudit
+open scoped Classical
+
+/-- Canonical unfolded statement check for Monks (2006): directly on raw
+`fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1`, EVERY arithmetic progression `A + B * n`
+(`A : ℕ, 1 ≤ B`, zero coprimality) is sufficient for full `CollatzConjecture`! -/
+theorem canonical_monks_ap_sufficient_collatz (A B : ℕ) (hB : 1 ≤ B)
+    (hAP : ∀ n : ℕ, 0 < A + B * n →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (A + B * n) = 1) :
+    ∀ m : ℕ, 0 < m →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) m = 1 :=
+  monks_ap_sufficient_collatz A B hB hAP
+
+/-- Canonical unfolded statement check for the sharp pointwise `X^{213/250}` AP zero-one dichotomy:
+directly on raw `collatzStep` and `Finset.Icc 1 X`, if counterexamples in ANY single arithmetic
+progression `A + B * n` (`1 ≤ B`) satisfy `liminf #/X^{213/250} = 0`, then full `CollatzConjecture`
+holds! -/
+theorem canonical_collatzConjecture_of_ap_little_o_0852 (A B : ℕ) (hB : 1 ≤ B)
+    (ho : ∀ c : ℝ, 0 < c → ∀ X₀ : ℕ, ∃ X : ℕ, X₀ ≤ X ∧
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ¬ ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (A + B * n) = 1)).card : ℝ) <
+        c * (X : ℝ) ^ ((213 : ℝ) / 250)) :
+    ∀ m : ℕ, 0 < m →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) m = 1 :=
+  collatzConjecture_of_ap_little_o_0852 A B hB ho
+
+end MonksSufficiencyAudit
+
+#print axioms CollatzAudit.canonical_monks_ap_sufficient_collatz
+#print axioms CollatzAudit.canonical_collatzConjecture_of_ap_little_o_0852
+#print axioms monksWordConst
+#print axioms compConst_eq_monksWordConst
+#print axioms compIter_eq_of_two_pow_mul_eq
+#print axioms two_pow_totient_three_pow
+#print axioms two_pow_mod_three_pow_eq_one_dvd
+#print axioms monks_odd_modulus_affine_family
+#print axioms monks_ap_hits_forward_orbit
+#print axioms IsCollatzInvariant
+#print axioms monks_ap_strongly_sufficient
+#print axioms monks_ap_sufficient_collatz
+#print axioms monks_ap_sufficient_no_divergence
+#print axioms monks_ap_sufficient_no_nontrivial_cycles
+#print axioms monks_ap_sufficient_bounded
+#print axioms twoAdic_ball_strongly_sufficient
+#print axioms twoAdic_ball_sufficient_collatz
+#print axioms exists_odd_strongly_sufficient_le_bound
+#print axioms exists_odd_strongly_sufficient_div_f
+#print axioms explicitSublogWitness
+#print axioms explicit_sublog_odd_strongly_sufficient
+#print axioms piStarNoThreeSet
+#print axioms piStarNoThree
+#print axioms phiKCycleFreeNoThree
+#print axioms piStarNoThree_lower_bound_cycleFree_0852
+#print axioms orbit_invariant_ap_zero_one_0852
+#print axioms not_reachesOne_ap_zero_one_0852
+#print axioms collatzConjecture_of_ap_little_o_0852
+#print axioms divergentOrbit_ap_zero_one_0852
+#print axioms no_divergentOrbit_of_ap_little_o_0852
+#print axioms reachesNontrivialCycle_ap_zero_one_0852
+#print axioms no_nontrivialCycle_of_ap_little_o_0852
+#print axioms oscillatingUnboundedOrbit_ap_zero_one_0852
+#print axioms no_oscillatingUnbounded_of_ap_little_o_0852
+
+/-! ## 62. Canonical Statement Confirmation & Axiom Audit (`Collatz.BernsteinTwoAdic` — Bernstein 1994 Inverse, `ℤ_{(2)}`-Cycle Bijection, `2`-Adic Nowhere-Differentiability & `sign(PhiPerm n) = -1`) -/
+
+/-- Canonical statement check for quantitative `2`-adic nowhere-differentiability of `Phi` on `ℤ_[2]`. -/
+theorem canonical_Phi_nowhere_differentiable_quant (x L : ℤ_[2]) (n : ℕ) :
+    ∃ h : ℤ_[2], h ≠ 0 ∧ ‖h‖ ≤ (2 : ℝ) ^ (-n : ℤ) ∧
+      (1 / 4 : ℝ) * ‖h‖ ≤ ‖Phi (x + h) - Phi x - L * h‖ :=
+  Phi_nowhere_differentiable_quant x L n
+
+/-- Canonical statement check for the Bernstein–Lagarias (1996) Odd Permutation Theorem:
+for every `n ≥ 3`, `PhiPerm n : Equiv.Perm (ZMod (2^n))` is an odd permutation. -/
+theorem canonical_sign_PhiPerm_eq_neg_one {n : ℕ} (hn : 3 ≤ n) :
+    Equiv.Perm.sign (PhiPerm n) = -1 :=
+  sign_PhiPerm_eq_neg_one hn
+
+#print axioms CollatzAudit.canonical_Phi_nowhere_differentiable_quant
+#print axioms CollatzAudit.canonical_sign_PhiPerm_eq_neg_one
+#print axioms inv3Padic
+#print axioms bit2
+#print axioms oddCount2
+#print axioms bernsteinPartialSum
+#print axioms bernsteinSeqSum
+#print axioms three_mul_inv3Padic
+#print axioms inv3Padic_mul_three
+#print axioms norm_three_padic
+#print axioms norm_inv3Padic
+#print axioms bit2_le_one
+#print axioms bit2_eq_zero_or_one
+#print axioms bit2_eq_appr_div
+#print axioms appr_eq_sum_bit2
+#print axioms bit2_Phi_eq_collatzBit2
+#print axioms two_dvd_iff_bit2_zero
+#print axioms bit2_shift2
+#print axioms bit2_shift2_iter
+#print axioms two_pow_mul_shift2_iter_add_appr
+#print axioms compStep2_iter_affine_padic
+#print axioms Psi_sub_bernsteinPartialSum_eq
+#print axioms bernstein_psi_mod_two_pow
+#print axioms norm_Psi_sub_bernsteinPartialSum_le
+#print axioms tendsto_bernsteinPartialSum
+#print axioms bernstein_psi_finite_exact
+#print axioms bernstein_psi_infinite_tendsto
+#print axioms IsTwoLocal
+#print axioms isUnit_odd_nat_padic
+#print axioms ratToPadicInt
+#print axioms compStepQ
+#print axioms shiftQ
+#print axioms wordConstOfVec
+#print axioms vecOddCount
+#print axioms rationalCyclePoint
+#print axioms den_mul_ratToPadicInt
+#print axioms isTwoLocal_int_div_odd
+#print axioms isTwoLocal_natCast
+#print axioms ratToPadicInt_natCast
+#print axioms isTwoLocal_intCast
+#print axioms ratToPadicInt_intCast
+#print axioms ratToPadicInt_injective
+#print axioms two_dvd_ratToPadicInt_iff
+#print axioms isTwoLocal_and_ratToPadicInt_compStepQ
+#print axioms isTwoLocal_compStepQ
+#print axioms ratToPadicInt_compStepQ
+#print axioms isTwoLocal_compStepQ_iter
+#print axioms ratToPadicInt_compStepQ_iter
+#print axioms isTwoLocal_and_ratToPadicInt_shiftQ
+#print axioms isTwoLocal_shiftQ
+#print axioms ratToPadicInt_shiftQ
+#print axioms isTwoLocal_shiftQ_iter
+#print axioms ratToPadicInt_shiftQ_iter
+#print axioms compStepQ_natCast
+#print axioms compStepQ_iter_natCast
+#print axioms shift2_eventuallyPeriodic_iff_isTwoLocal
+#print axioms rational_cycle_bijection
+#print axioms Psi_maps_twoLocal_to_twoLocal
+#print axioms lagarias_bernstein_rational_periodicity_iff
+#print axioms Phi_nat_isTwoLocal_iff_bounded
+#print axioms noNontrivialCycles_iff_rational_cycle_words
+#print axioms compStep2_iter_add_two_pow
+#print axioms Phi_add_two_pow_mul
+#print axioms Phi_mod_four_eq_id
+#print axioms Phi_mod_eight_formula
+#print axioms Phi_diff_quotient_mod_four
+#print axioms Phi_odd_jump_norm_eq
+#print axioms Phi_even_jump_norm_eq
+#print axioms Phi_nowhere_differentiable_quant
+#print axioms Phi_not_differentiable_at
+#print axioms Psi_nowhere_differentiable_quant
+#print axioms Psi_not_differentiable_at
+#print axioms PhiPerm
+#print axioms PhiPerm_toZModPow
+#print axioms PhiPerm_natCast
+#print axioms PhiPerm_val_eq_packBits
+#print axioms PhiPerm_castHom_comm
+#print axioms PhiPerm_add_half
+#print axioms PhiPerm_zero_eq_one
+#print axioms PhiPerm_one_eq_one
+#print axioms PhiPerm_two_eq_one
+#print axioms PhiPerm_three_eq_swap
+#print axioms PhiPerm_four_sq_eq_one
+#print axioms PhiPerm_pow_two_eq_one
+#print axioms orderOf_PhiPerm_eq_two_pow
+#print axioms sign_PhiPerm_one
+#print axioms sign_PhiPerm_two
+#print axioms sign_PhiPerm_eq_neg_one
+#print axioms Phi_two_mul
+#print axioms Phi_two_pow_mul
+#print axioms Phi_zero
+#print axioms Phi_neg_one
+#print axioms Phi_one_eq_neg_inv3
+#print axioms Phi_inv3Padic
+#print axioms Phi_fixed_neg_two_pow
+#print axioms Phi_fixed_two_pow_mul_inv3
+#print axioms Phi_two_cycle_two_pow
+#print axioms even_card_fixedPoints_PhiPerm
+#print axioms card_fixedPoints_PhiPerm_ge
+#print axioms bounded_orbits_of_Phi_finite_order
+
+/-! ## 63. Canonical Statement Confirmation & Axiom Audit (`Collatz.TaoFLLN` — Unconditional Functional Law of Large Numbers & Superpolynomial `n^ε` Hitting-Time Concentration) -/
+
+section TaoFLLNAudit
+open scoped Classical
+
+/-- Canonical unfolded statement check for the Uniform Trajectory FLLN & Sub-Power Peak Bound:
+outside `O_{ε, δ, A}(X / (log X)^A)` integers `n ∈ [2, X]`, the entire Syracuse trajectory up to
+`⌊((1 - ε)/log(4/3)) log n⌋` stays within `± δ` of the exact linear drift `1 - (log(4/3)/log n) m`
+and never exceeds `n^(1 + δ)`! -/
+theorem canonical_tao_flln_uniform_trajectory_superpoly {ε δ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (hδ : 0 < δ) (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 2 X).filter (fun n : ℕ => ¬ (
+        (∀ m ≤ ⌊((1 - ε) / Real.log (4 / 3 : ℝ)) * Real.log (n : ℝ)⌋₊,
+          |Real.log (syracuseIter m (stripTwos n) : ℝ) / Real.log (n : ℝ) -
+            (1 - (Real.log (4 / 3 : ℝ) / Real.log (n : ℝ)) * (m : ℝ))| < δ) ∧
+        (∀ m ≤ ⌊((1 - ε) / Real.log (4 / 3 : ℝ)) * Real.log (n : ℝ)⌋₊,
+          (syracuseIter m (stripTwos n) : ℝ) ≤ (n : ℝ) ^ (1 + δ))))).card : ℝ) ≤
+        C * (X : ℝ) / (Real.log (X : ℝ)) ^ A :=
+  tao_flln_uniform_trajectory_superpoly hε0 hε1 hδ A
+
+/-- Canonical unfolded statement check for Exact Two-Sided `n^ε` Full-Collatz Hitting-Time
+Concentration with Superpolynomial Savings: directly on raw
+`fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1` and `Nat.find`! -/
+theorem canonical_tao_hitting_time_rpow_collatz_superpoly {ε δ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (hδ : 0 < δ) (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 2 X).filter (fun n : ℕ => ¬ (
+        ∃ h : ∃ k : ℕ,
+          ((((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℕ) : ℝ) ≤ (n : ℝ) ^ ε,
+          |(Nat.find h : ℝ) / Real.log (n : ℝ) - 3 * (1 - ε) / Real.log (4 / 3 : ℝ)| < δ))).card : ℝ) ≤
+        C * (X : ℝ) / (Real.log (X : ℝ)) ^ A := by
+  obtain ⟨C, hC, hbound⟩ := tao_hitting_time_rpow_collatz_superpoly hε0 hε1 hδ A
+  refine ⟨C, hC, fun X hX => le_trans ?_ (hbound X hX)⟩
+  have hsub :
+      (Finset.Icc 2 X).filter (fun n : ℕ => ¬ (
+        ∃ h : ∃ k : ℕ,
+          ((((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℕ) : ℝ) ≤ (n : ℝ) ^ ε,
+          |(Nat.find h : ℝ) / Real.log (n : ℝ) - 3 * (1 - ε) / Real.log (4 / 3 : ℝ)| < δ)) ⊆
+      (Finset.Icc 2 X).filter (fun n : ℕ => ¬ (
+        collatzReachesLe ((n : ℝ) ^ ε) n ∧
+        |(collatzFirstPassageTime ((n : ℝ) ^ ε) n : ℝ) / Real.log (n : ℝ) -
+          3 * (1 - ε) / Real.log (4 / 3 : ℝ)| < δ)) := by
+    intro n hn
+    simp only [Finset.mem_filter] at hn ⊢
+    refine ⟨hn.1, fun ⟨hreach', hdev⟩ => ?_⟩
+    have hreach : ∃ k : ℕ,
+        ((((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℕ) : ℝ) ≤ (n : ℝ) ^ ε :=
+      hreach'
+    refine hn.2 ⟨hreach, ?_⟩
+    have hfp : collatzFirstPassageTime ((n : ℝ) ^ ε) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    rw [← hfp]; exact hdev
+  exact_mod_cast Finset.card_le_card hsub
+
+end TaoFLLNAudit
+
+#print axioms CollatzAudit.canonical_tao_flln_uniform_trajectory_superpoly
+#print axioms CollatzAudit.canonical_tao_hitting_time_rpow_collatz_superpoly
+#print axioms collatzReachesLe
+#print axioms collatzFirstPassageTime
+#print axioms collatzFirstPassageTime_anti
+#print axioms collatzReachesLe_iff_reachesLe_stripTwos
+#print axioms syracuseCollatzSteps_eq_add_sum
+#print axioms syracuseCollatzSteps_add
+#print axioms syracuseIter_pow_two_sum_mul_le
+#print axioms collatzFirstPassageTime_le_add_syracuseCollatzSteps
+#print axioms add_syracuseCollatzSteps_pred_lt_collatzFirstPassageTime
+#print axioms syracuse_log_lower_of_pos
+#print axioms syracuse_log_telescope
+#print axioms syracuse_single_block_log_sandwich
+#print axioms syr_max_dev_dyadic_count_le
+#print axioms BadSum
+#print axioms syracuse_partial_sum_flln_odd_superpoly
+#print axioms syracuse_partial_sum_flln_all_superpoly
+#print axioms tao_flln_uniform_trajectory_superpoly
+#print axioms tao_hitting_time_rpow_superpoly
+#print axioms tao_hitting_time_rpow_syracuse_superpoly
+#print axioms tao_hitting_time_rpow_collatz_superpoly
+#print axioms tao_flln_uniform_trajectory_ap_superpoly
+#print axioms tao_hitting_time_rpow_ap_superpoly
+#print axioms hasNatDensityOne_of_Icc2_log_saving
+#print axioms tao_hitting_time_general_rpow_natDensityOne
+
+/-! ## 64. Canonical Statement Confirmation & Axiom Audit (`Collatz.LagariasWeissLaw` — **100% UNCONDITIONAL EXACT LAGARIAS–WEISS (1992) DESCENT-TIME SCALING LAWS IN NATURAL DENSITY `1`**) -/
+
+section LagariasWeissAudit
+open scoped Classical
+
+/-- **Canonical Unfolded Statement Audit for the Exact Lagarias–Weiss (1992) Full-Collatz
+Descent-Time Scaling Law in Natural Density `1`**: directly on raw
+`fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1`, `Finset.Icc 1 N`, `Nat.find`, and
+`Filter.Tendsto ... Filter.atTop (nhds 1)` (ZERO custom definitions in the statement!), for EVERY
+diverging `f(n) → ∞` with `f(n) = o(n^ε)` (`∀ ε > 0`) and EVERY `δ > 0`, the natural density of
+integers `n` whose exact first hitting time of `≤ f n` satisfies
+`|τ_f(n) / log n - 3 / log(4/3)| < δ` equals **`1`**! -/
+theorem canonical_lagarias_weiss_collatz_natDensityOne {f : ℕ → ℝ}
+    (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε)
+    {δ : ℝ} (hδ : 0 < δ) :
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (((Finset.Icc 1 N).filter (fun n : ℕ =>
+          ∃ h : ∃ k : ℕ,
+            ((((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℕ) : ℝ) ≤ f n,
+            |(Nat.find h : ℝ) / Real.log (n : ℝ) - 3 / Real.log (4 / 3 : ℝ)| < δ)).card : ℝ) /
+          (N : ℝ))
+      Filter.atTop (nhds 1) := by
+  have h1 := (hasNatDensityOne_iff_tendsto_one _).mp (lagarias_weiss_collatz_natDensityOne hf hf_sub hδ)
+  convert h1 using 1
+  funext N
+  congr 3
+  ext n
+  simp only [Finset.mem_filter]
+  constructor
+  · rintro ⟨hn, hreach, hdev⟩
+    have hreach' : collatzReachesLe (f n) n := hreach
+    refine ⟨hn, hreach', ?_⟩
+    have hfp : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    rw [hfp]; exact hdev
+  · rintro ⟨hn, hreach', hdev⟩
+    have hreach : ∃ k : ℕ,
+        ((((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℕ) : ℝ) ≤ f n := hreach'
+    refine ⟨hn, hreach, ?_⟩
+    have hfp : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    rw [← hfp]; exact hdev
+
+end LagariasWeissAudit
+
+#print axioms CollatzAudit.canonical_lagarias_weiss_collatz_natDensityOne
+#print axioms JointTimedDescent
+#print axioms taoTimedBlockProb
+#print axioms tao_timed_goodTube_transfer_step
+#print axioms tao_timed_goodTube_transfer_final
+#print axioms tao_timed_block_step_of_goodTube
+#print axioms tao_timed_block_tail
+#print axioms tao_timed_theorem_1_7_logDensity
+#print axioms TypicalSyrForwardInv
+#print axioms upperNatDensity_le_rpow_upperLogDensity_of_typical_syr_inv
+#print axioms badJointTimed_typical_syr_inv
+#print axioms tao_timed_cutoff_quant_natDensity
+#print axioms upperNatDensity_twoVal_ge_log_eq_zero
+#print axioms upperNatDensity_bad_upper_cutoff_le
+#print axioms lagarias_weiss_upper_natDensityOne
+#print axioms lagarias_weiss_lower_natDensityOne
+#print axioms lagarias_weiss_joint_natDensityOne
+#print axioms lagarias_weiss_syracuse_natDensityOne
+#print axioms lagarias_weiss_collatz_natDensityOne
+#print axioms lagarias_weiss_log_log_natDensityOne
+#print axioms lagarias_weiss_constant_cutoff_quant_natDensity
+#print axioms hasNatDensityOne_ap_of_hasNatDensityOne
+#print axioms lagarias_weiss_ap_natDensityOne
+
+/-! ## 65. Canonical Statement Confirmation & Axiom Audit (`Collatz.SmoothChebyshevLcm` — Zero-PNT `lcm(1..N) ≤ exp((1046/1000) * N)` via Smooth-27720) -/
+
+/-- Canonical unfolded statement check for Smooth-27720 (`100%` zero-PNT, pure-kernel `rfl` base on
+`[1, 32767]`, zero `Lean.ofReduceBool`): `lcm(1..N) ≤ exp((1046 / 1000) * N)` for all `N ≥ 1`. -/
+theorem canonical_smooth27720_lcm_le_exp (N : ℕ) (hN : 1 ≤ N) :
+    (((Finset.Icc 1 N).lcm id : ℕ) : ℝ) ≤ Real.exp ((1046 / 1000 : ℝ) * (N : ℝ)) :=
+  smooth27720_lcm_le_exp N hN
+
+#print axioms CollatzAudit.canonical_smooth27720_lcm_le_exp
+#print axioms SmoothTerm
+#print axioms smooth27720PosData
+#print axioms smooth27720NegData
+#print axioms smooth27720PosProd
+#print axioms smooth27720NegProd
+#print axioms smooth27720PosFloorSum
+#print axioms smooth27720NegFloorSum
+#print axioms smooth27720_floor_bounds
+#print axioms smooth27720PosProd_pos
+#print axioms smooth27720NegProd_pos
+#print axioms lcmUpTo_cube_mul_dvd_smooth27720
+#print axioms three_mul_log_lcmUpTo_le_smooth27720
+#print axioms smooth27720_analytic_step
+#print axioms smooth27720_log_lcm_le_base
+#print axioms smooth27720_log_lcm_le
+#print axioms smooth27720_lcm_le_exp
+
+/-! ## 66. Canonical Statement Confirmation & Axiom Audit (`Collatz.KrasikovCert13` — **NEW PURE-KERNEL WORLD RECORD `γ = 43/50 = 0.86`** & Global/AP `X^{43/50}` Zero-One Dichotomies) -/
+
+section KrasikovCert13Audit
+open scoped Classical
+
+/-- **Canonical Unfolded Statement Audit for the NEW `γ = 43/50 = 0.86` World Record** (`k = 13`,
+`mod 3^13 = 1,594,323`, `531,441` compressed classes, `+0.020` above Krasikov–Lagarias 2003 `0.84`):
+directly on raw `fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1` and `Finset.Icc 1 X`, for ALL
+`X ≥ 1`, `(1000 / (32 * 217621)) * X^(43/50) ≤ #{n ∈ [1, X] | ∃ k, collatzStep^[k] n = 1}`! -/
+theorem canonical_reachesOne_world_record_086 :
+    ∀ X : ℕ, 1 ≤ X →
+      (1000 : ℝ) / (32 * 217621) * (X : ℝ) ^ ((43 : ℝ) / 50) ≤
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)).card : ℝ) :=
+  reachesOneCount_crisp_lower_bound_086
+
+/-- Canonical unfolded statement check for the upgraded global `X^{43/50}` (`0.86`) little-`o`
+reduction to full `CollatzConjecture`. -/
+theorem canonical_collatzConjecture_of_little_o_086
+    (ho : ∀ c : ℝ, 0 < c → ∀ X₀ : ℕ, ∃ X : ℕ, X₀ ≤ X ∧
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ¬ ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)).card : ℝ) <
+        c * (X : ℝ) ^ ((43 : ℝ) / 50)) :
+    ∀ m : ℕ, 0 < m →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) m = 1 :=
+  collatzConjecture_of_little_o_086 ho
+
+/-- Canonical unfolded statement check for the upgraded Every-AP `X^{43/50}` (`0.86`) little-`o`
+reduction to full `CollatzConjecture`. -/
+theorem canonical_collatzConjecture_of_ap_little_o_086 (A B : ℕ) (hB : 1 ≤ B)
+    (ho : ∀ c : ℝ, 0 < c → ∀ X₀ : ℕ, ∃ X : ℕ, X₀ ≤ X ∧
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ¬ ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (A + B * n) = 1)).card : ℝ) <
+        c * (X : ℝ) ^ ((43 : ℝ) / 50)) :
+    ∀ m : ℕ, 0 < m →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) m = 1 :=
+  collatzConjecture_of_ap_little_o_086 A B hB ho
+
+end KrasikovCert13Audit
+
+#print axioms CollatzAudit.canonical_reachesOne_world_record_086
+#print axioms CollatzAudit.canonical_collatzConjecture_of_little_o_086
+#print axioms CollatzAudit.canonical_collatzConjecture_of_ap_little_o_086
+#print axioms cert13
+#print axioms cert13_checkParams
+#print axioms cert13_checkZip
+#print axioms piStarNoThree_lower_bound_cycleFree_of_cert_wtree
+#print axioms cert13_checkSubW
+#print axioms piStar_lower_bound_086
+#print axioms reachesOneCount_crisp_lower_bound_086
+#print axioms reachesOneCount_lower_bound_086
+#print axioms piStar_lower_bound_cycleFree_086
+#print axioms backwardTree_card_lower_bound_cycleFree_086
+#print axioms orbit_invariant_zero_one_086
+#print axioms not_reachesOne_zero_one_086
+#print axioms collatzConjecture_of_little_o_086
+#print axioms divergentOrbit_zero_one_086
+#print axioms no_divergentOrbit_of_little_o_086
+#print axioms reachesNontrivialCycle_zero_one_086
+#print axioms no_nontrivialCycle_of_little_o_086
+#print axioms oscillatingUnboundedOrbit_zero_one_086
+#print axioms no_oscillatingUnbounded_of_little_o_086
+#print axioms no_oscillatingUnboundedOrbit_of_little_o_086
+#print axioms piStarNoThree_lower_bound_cycleFree_086
+#print axioms orbit_invariant_ap_zero_one_086
+#print axioms not_reachesOne_ap_zero_one_086
+#print axioms collatzConjecture_of_ap_little_o_086
+#print axioms divergentOrbit_ap_zero_one_086
+#print axioms no_divergentOrbit_of_ap_little_o_086
+#print axioms reachesNontrivialCycle_ap_zero_one_086
+#print axioms no_nontrivialCycle_of_ap_little_o_086
+#print axioms oscillatingUnboundedOrbit_ap_zero_one_086
+#print axioms no_oscillatingUnbounded_of_ap_little_o_086
+
+/-! ## 67. Canonical Statement Confirmation & Axiom Audit (`Collatz.SmoothRhinPlateau3` — **ZERO-PNT `κ = 289/25 = 11.56` LINEAR INDEPENDENCE MEASURE & PLATEAU III `C = 541/250 = 2.164` CYCLE ELIMINATION**) -/
+
+/-- Canonical unfolded statement check for Smooth-27720 Rhin-11.56 (`100%` unconditional, ZERO PNT):
+`5 * 10^(-12) * k^(-289/25) ≤ |S * log 2 - k * log 3|` for all `k ≥ 1, S ≥ 1`. -/
+theorem canonical_smooth_rhin_linear_form_log2_log3 (k S : ℕ) (hk : 1 ≤ k) (hS : 1 ≤ S) :
+    (5 : ℝ) * (10 : ℝ) ^ (-12 : ℤ) * (k : ℝ) ^ (-(289 / 25 : ℝ)) ≤
+      |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3| :=
+  smooth_rhin_linear_form_log2_log3 k S hk hS
+
+/-- Canonical unfolded statement check for Smooth-27720 inhomogeneous linear independence of
+`{1, log 2, log 3}` with `κ = 289/25 = 11.56` (`100%` unconditional, ZERO PNT). -/
+theorem canonical_smooth_rhin_linear_independence_1_log2_log3 (u0 u1 u2 : ℤ) (h : u1 ≠ 0 ∨ u2 ≠ 0) :
+    (10 : ℝ) ^ (-32 : ℤ) * ((max u1.natAbs u2.natAbs : ℕ) : ℝ) ^ (-(289 / 25 : ℝ)) ≤
+      |(u0 : ℝ) + (u1 : ℝ) * Real.log 2 + (u2 : ℝ) * Real.log 3| :=
+  smooth_rhin_linear_independence_1_log2_log3 u0 u1 u2 h
+
+/-- Canonical unfolded statement check for Plateau III (`C = 541/250 = 2.164 < 3^19 / 2^29`):
+NO nontrivial positive odd Syracuse cycle (arbitrary period `k`, arbitrary wave count `m`,
+no primitivity required) satisfies `250 * nmax ≤ 541 * nmin`! -/
+theorem canonical_no_nontrivial_cycle_amplitude_le_2164 {n₀ k nmin nmax : ℕ}
+    (hn : 1 < n₀) (hodd : Odd n₀) (hk : 0 < k) (hcyc : syracuseIter k n₀ = n₀)
+    (hmin : ∀ j < k, nmin ≤ syracuseIter j n₀)
+    (hmax : ∀ j < k, syracuseIter j n₀ ≤ nmax)
+    (hamp : 250 * nmax ≤ 541 * nmin) : False := by
+  rcases exists_syrCycleMin hk (n₀ := n₀) with ⟨j₁, hj₁, hjeq₁⟩
+  rcases exists_syrCycleMax hk (n₀ := n₀) with ⟨j₂, hj₂, hjeq₂⟩
+  have h1 : nmin ≤ syrCycleMin n₀ k := hjeq₁ ▸ hmin j₁ hj₁
+  have h2 : syrCycleMax n₀ k ≤ nmax := hjeq₂ ▸ hmax j₂ hj₂
+  exact no_nontrivial_cycle_amplitude_le_2164 hn hodd hk hcyc (by omega)
+
+#print axioms CollatzAudit.canonical_smooth_rhin_linear_form_log2_log3
+#print axioms CollatzAudit.canonical_smooth_rhin_linear_independence_1_log2_log3
+#print axioms CollatzAudit.canonical_no_nontrivial_cycle_amplitude_le_2164
+#print axioms smoothExp1046Rat
+#print axioms smoothExp10460Rat
+#print axioms smooth_rhin_linear_form_log2_log3_of_lcm
+#print axioms smooth_rhin_linear_independence_1_log2_log3_of_lcm
+#print axioms smooth_two_pow_sub_three_pow_poly_lower_of_lcm
+#print axioms syracuse_cycle_period_poly_lower_sharp_of_lcm
+#print axioms syracuse_cycle_period_poly_lower_5_63_of_lcm
+#print axioms syracuse_cycle_strip_2164_exact
+#print axioms syracuse_cycle_strip_2164_period_le
+#print axioms log2NumLo335
+#print axioms log2NumHi335
+#print axioms log3NumLo335
+#print axioms log3NumHi335
+#print axioms log2_gt_lo335
+#print axioms log2_lt_hi335
+#print axioms log3_gt_lo335
+#print axioms log3_lt_hi335
+#print axioms cf_step_to_2e11_e68
+#print axioms cf_step_to_1e161
+#print axioms no_nontrivial_cycle_amplitude_le_2164_of_rhin1156
+#print axioms no_nontrivial_cycle_amplitude_le_2164_of_lcm
+#print axioms smooth_rhin_linear_form_log2_log3
+#print axioms smooth_rhin_linear_independence_1_log2_log3
+#print axioms smooth_two_pow_sub_three_pow_poly_lower
+#print axioms syracuse_cycle_period_poly_lower_sharp
+#print axioms syracuse_cycle_period_poly_lower_5_63
+#print axioms no_nontrivial_cycle_amplitude_le_2164
+
+/-! ## 68. Canonical Statement Confirmation & Axiom Audit (`Collatz.StoppingTimePowerSaving` — **POLYNOMIAL `n^(10/143)` CRITERION, `X^(19/20)` POWER-SAVING EXCEPTIONAL SETS, EXACT TERRAS LIMITING DISTRIBUTION OF REAL `σ(n)`, & SHARP `σ_c(n) ≤ 1538`**) -/
+
+section StoppingTimePowerSavingAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for the Garner–Lagarias power-saving bound `X^(19/20)`
+on integers `n ∈ [2, X]` lacking a finite compressed stopping time. -/
+theorem canonical_card_not_hasFiniteStoppingTime_le :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 2 X).filter (fun n : ℕ =>
+        ¬ ∃ k : ℕ, 1 ≤ k ∧
+          ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n < n)).card : ℝ) ≤
+        C * (X : ℝ) ^ ((19 : ℝ) / 20) :=
+  card_not_hasFiniteStoppingTime_le
+
+/-- Canonical unfolded statement check for the exact Terras limiting distribution of the
+*REAL* compressed stopping time `σ(n) = k` for every `k ≥ 1`. -/
+theorem canonical_tendsto_real_stoppingTime_density (k : ℕ) (hk : 1 ≤ k) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        (((Finset.Icc 2 X).filter (fun n : ℕ =>
+          ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n < n ∧
+          ∀ j : ℕ, 1 ≤ j → j < k →
+            n ≤ ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[j]) n)).card : ℝ) /
+          (X : ℝ))
+      Filter.atTop (nhds (terrasDensity k)) := by
+  have h := tendsto_real_stoppingTime_density k
+  refine h.congr fun X => ?_
+  congr 3
+  ext n
+  simp only [Finset.mem_filter]
+  exact and_congr_right fun _ => stoppingTime_eq_iff hk
+
+/-- Canonical unfolded statement check for the unconditional polynomial stopping-time equality
+criterion `σ_c(n) ≤ (1/8) * n^(10/143)` (all `n ≥ 2`). -/
+theorem canonical_stoppingTime_eq_of_coeffStoppingTime_poly_le {n k : ℕ}
+    (hn : 2 ≤ n) (hk : 1 ≤ k)
+    (hpow : 3 ^ compOddCount k n < 2 ^ k)
+    (hmin : ∀ j : ℕ, 1 ≤ j → j < k → 2 ^ j ≤ 3 ^ compOddCount j n)
+    (hpoly : (k : ℝ) ≤ (1 / 8 : ℝ) * (n : ℝ) ^ ((10 : ℝ) / 143)) :
+    ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n < n ∧
+      ∀ j : ℕ, 1 ≤ j → j < k →
+        n ≤ ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[j]) n := by
+  rcases (coeffStoppingTime_eq_iff hk).mpr ⟨hpow, hmin⟩ with ⟨hc, hck⟩
+  have h := stoppingTime_eq_of_coeffStoppingTime_poly_le hn hc (hck.symm ▸ hpoly)
+  exact (stoppingTime_eq_iff hk).mp ⟨h.1, h.2.trans hck⟩
+
+/-- Canonical unfolded statement check for the sharp unconditional finite-`k` jump
+`σ_c(n) ≤ 1538 ⇒ σ(n) = σ_c(n)` for EVERY integer `n ≥ 2` (without upper bound!). -/
+theorem canonical_stoppingTime_eq_of_coeffStoppingTime_le_1538 {n k : ℕ}
+    (hn : 2 ≤ n) (hk : 1 ≤ k) (hk1538 : k ≤ 1538)
+    (hpow : 3 ^ compOddCount k n < 2 ^ k)
+    (hmin : ∀ j : ℕ, 1 ≤ j → j < k → 2 ^ j ≤ 3 ^ compOddCount j n) :
+    ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n < n ∧
+      ∀ j : ℕ, 1 ≤ j → j < k →
+        n ≤ ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[j]) n := by
+  rcases (coeffStoppingTime_eq_iff hk).mpr ⟨hpow, hmin⟩ with ⟨hc, hck⟩
+  have h := stoppingTime_eq_of_coeffStoppingTime_le_1538 hn hc (hck.symm ▸ hk1538)
+  exact (stoppingTime_eq_iff hk).mp ⟨h.1, h.2.trans hck⟩
+
+end StoppingTimePowerSavingAudit
+
+#print axioms CollatzAudit.canonical_card_not_hasFiniteStoppingTime_le
+#print axioms CollatzAudit.canonical_tendsto_real_stoppingTime_density
+#print axioms CollatzAudit.canonical_stoppingTime_eq_of_coeffStoppingTime_poly_le
+#print axioms CollatzAudit.canonical_stoppingTime_eq_of_coeffStoppingTime_le_1538
+#print axioms three_mul_compConst_le_of_coeffStoppingTime
+#print axioms stoppingTime_eq_of_compOddCount_poly_le
+#print axioms stoppingTime_eq_of_coeffStoppingTime_poly_le
+#print axioms exists_poly_criterion_stoppingTime_eq
+#print axioms stoppingTime_eq_iff_coeffStoppingTime_eq_of_ge
+#print axioms card_non_coeff_stopping_rpow_19_20
+#print axioms card_not_hasFiniteCoeffStoppingTime_le
+#print axioms card_stoppingTime_ne_coeffStoppingTime_hybrid_le
+#print axioms card_stoppingTime_ne_or_infinite_le
+#print axioms card_stoppingTime_ne_coeffStoppingTime_le
+#print axioms card_not_hasFiniteStoppingTime_le
+#print axioms hasNatDensityOne_stoppingTime_eq_and_finite
+#print axioms hasNatDensityOne_stoppingTime_eq_coeffStoppingTime
+#print axioms hasNatDensityOne_hasFiniteStoppingTime
+#print axioms terrasStopClasses
+#print axioms terrasDensity
+#print axioms terrasCumDensity
+#print axioms coeffStoppingTime_eq_iff_mem_terrasStopClasses
+#print axioms terrasDensity_nonneg
+#print axioms terrasDensity_zero
+#print axioms terrasDensity_one
+#print axioms terrasDensity_two
+#print axioms terrasDensity_three
+#print axioms coeffStoppingTime_density_error_le
+#print axioms real_stoppingTime_density_error_le
+#print axioms tendsto_real_stoppingTime_density
+#print axioms real_stoppingTime_cum_density_error_le
+#print axioms tendsto_real_stoppingTime_cum_density
+#print axioms one_sub_terrasCumDensity_le
+#print axioms tendsto_terrasCumDensity_one
+#print axioms farey_gap_le_970
+#print axioms compOddCount_le_970_of_pow_lt_1538
+#print axioms stoppingTime_eq_of_compOddCount_le_970
+#print axioms stoppingTime_eq_of_coeffStoppingTime_le_1538
+
+/-! ## 69. Canonical Statement Confirmation & Axiom Audit (`Collatz.PrimeBandPNT` — **PNT `lcmUpTo` BRIDGE, PRIME-BAND `Φ_n` PRODUCTS, & LEGENDRE–KUMMER DIVISIBILITY**) -/
+
+/-- Canonical unfolded statement check for the PNT `lcm` asymptotic on `(Finset.Icc 1 n).lcm id`. -/
+theorem canonical_tendsto_log_lcmUpTo_div_one :
+    Filter.Tendsto (fun n : ℕ => Real.log (((Finset.Icc 1 n).lcm id : ℕ) : ℝ) / (n : ℝ))
+      Filter.atTop (nhds 1) :=
+  tendsto_log_lcmUpTo_div_one
+
+/-- Canonical unfolded statement check for the PNT prime-band product asymptotic
+`Real.log (∏_{n/b < p ≤ n/a, p prime} p) / n → 1/a - 1/b`. -/
+theorem canonical_tendsto_log_primeBandProd_div {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    Filter.Tendsto
+      (fun n : ℕ =>
+        Real.log (((∏ p ∈ (Finset.Ioc ⌊(n : ℝ) / b⌋₊ ⌊(n : ℝ) / a⌋₊).filter Nat.Prime, p : ℕ) : ℝ)) /
+          (n : ℝ))
+      Filter.atTop (nhds (1 / a - 1 / b)) :=
+  tendsto_log_primeBandProd_div ha hab
+
+/-- Canonical unfolded statement check for prime-band Kummer divisibility of `Nat.choose (u + v) u`. -/
+theorem canonical_primeBandProd_dvd_choose {n u v : ℕ} {a b : ℝ}
+    (h : ∀ p ∈ (Finset.Ioc ⌊(n : ℝ) / b⌋₊ ⌊(n : ℝ) / a⌋₊).filter Nat.Prime,
+      u / p + v / p < (u + v) / p) :
+    (∏ p ∈ (Finset.Ioc ⌊(n : ℝ) / b⌋₊ ⌊(n : ℝ) / a⌋₊).filter Nat.Prime, p) ∣
+      Nat.choose (u + v) u :=
+  primeBandProd_dvd_choose h
+
+#print axioms CollatzAudit.canonical_tendsto_log_lcmUpTo_div_one
+#print axioms CollatzAudit.canonical_tendsto_log_primeBandProd_div
+#print axioms CollatzAudit.canonical_primeBandProd_dvd_choose
+#print axioms lcmUpTo_eq_nat_lcmUpto
+#print axioms lcmUpTo_eq_nat_lcmUpto_apply
+#print axioms tendsto_log_lcmUpTo_div_one
+#print axioms eventually_log_lcmUpTo_le
+#print axioms eventually_lcmUpTo_le_exp
+#print axioms tendsto_log_lcmUpTo_mul_div
+#print axioms eventually_log_lcmUpTo_mul_le
+#print axioms primeBandSet
+#print axioms primeBandProd
+#print axioms prime_of_mem_primeBandSet
+#print axioms mem_primeBandSet_iff
+#print axioms mem_primeBandSet_iff_ratio
+#print axioms primeBandProd_pos
+#print axioms primeBandProd_ne_zero
+#print axioms log_primeBandProd_eq_theta_sub
+#print axioms tendsto_log_primeBandProd_div
+#print axioms primeBandSet_disjoint_of_le
+#print axioms prod_primes_dvd_of_forall_dvd
+#print axioms primeBandProd_dvd_of_prime_dvd
+#print axioms primeBandProd_coprime_of_disjoint
+#print axioms prod_primeBandProd_dvd_of_prime_dvd
+#print axioms tendsto_log_primeBandProd_finset_div
+#print axioms primeBandProd_dvd_lcmUpTo
+#print axioms prod_primeBandProd_dvd_lcmUpTo
+#print axioms tendsto_log_lcmUpTo_div_prod_primeBandProd
+#print axioms eventually_lcmUpTo_div_prod_primeBandProd_le_exp
+#print axioms fracPrimeBandProd
+#print axioms fracPrimeBand_pairwiseDisjoint
+#print axioms tendsto_log_fracPrimeBandProd_div
+#print axioms mem_fracPrimeBand_nat_div
+#print axioms mul_div_eq_of_div_eq
+#print axioms mul_mod_div_bounds
+#print axioms mul_div_eq_of_fracPrimeBand
+#print axioms eventually_sq_gt_of_mem_primeBandSet
+#print axioms factorization_factorial_eq_div_of_lt_sq
+#print axioms prime_dvd_choose_of_div_gt
+#print axioms primeBandProd_dvd_choose
+#print axioms prime_dvd_div_of_factorization_lt
+#print axioms factorization_prod_factorial_of_lt_sq
+#print axioms prime_dvd_factorial_prod_div_of_sum_div_lt
+#print axioms prime_dvd_signed_factorial_ratio_of_sum_pos
+#print axioms fracPrimeBandProd_dvd_signed_factorial_ratio
+#print axioms eventually_fracPrimeBandProd_dvd_signed_factorial_ratio
+
+/-! ## 70. Canonical Statement Confirmation & Axiom Audit (`Collatz.TaoCramerPeak` — **CRAMÉR–LUNDBERG LINEAR PEAK-EXCURSION LAWS**) -/
+
+section TaoCramerPeakAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for Theorem 1A (Collatz Cramér–Lundberg peak law at `n^ε`,
+uniform in `Λ > 0`): `≤ 8 / Λ + C / (log X)^A`, stated directly on raw `collatzStep` and `Nat.find`. -/
+theorem canonical_tao_cramer_peak_rpow_superpoly {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (A : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ Λ : ℝ, 0 < Λ → ∀ X : ℕ, 2 ≤ X →
+      (((Finset.Icc 1 X).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ k : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ (n : ℝ) ^ ε,
+        ∀ k ≤ Nat.find hreach,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) < Λ * (n : ℝ)))).card : ℝ) /
+        (X : ℝ) ≤ 8 / Λ + C / (Real.log (X : ℝ)) ^ A := by
+  rcases tao_cramer_peak_rpow_superpoly hε0 hε1 A with ⟨C, hC, hbd⟩
+  refine ⟨C, hC, fun Λ hΛ X hX => ?_⟩
+  refine le_trans (le_of_eq ?_) (hbd Λ hΛ X hX)
+  congr 3
+  ext n
+  simp only [Finset.mem_filter]
+  refine and_congr_right fun _ => not_congr ?_
+  constructor
+  · rintro ⟨hreach, hpk⟩
+    have hreach' : collatzReachesLe ((n : ℝ) ^ ε) n := hreach
+    refine ⟨hreach', fun k hk => ?_⟩
+    have hfind : collatzFirstPassageTime ((n : ℝ) ^ ε) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    exact hpk k (hfind ▸ hk)
+  · rintro ⟨hreach', hpk⟩
+    have hreach : ∃ k : ℕ,
+        (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ (n : ℝ) ^ ε := hreach'
+    refine ⟨hreach, fun k hk => ?_⟩
+    have hfind : collatzFirstPassageTime ((n : ℝ) ^ ε) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    exact hpk k (hfind.symm ▸ hk)
+
+/-- Canonical unfolded statement check for Theorem 1C (Universal Linear Peak Law in Natural Density `1`,
+for EVERY diverging `f → ∞` and `g → ∞`), stated directly on raw `collatzStep`, `Nat.find`, and `Finset.Icc 1 N`. -/
+theorem canonical_tao_linear_peak_natDensityOne {f g : ℕ → ℝ}
+    (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hg : Filter.Tendsto g Filter.atTop Filter.atTop) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ k : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ f n,
+        ∀ k ≤ Nat.find hreach,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) < g n * (n : ℝ)))).card ≤ N := by
+  intro M hM
+  rcases tao_linear_peak_natDensityOne hf hg M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (le_of_eq ?_) (hN₀ N hN)
+  congr 2
+  ext n
+  simp only [Finset.mem_filter]
+  refine and_congr_right fun _ => not_congr ?_
+  constructor
+  · rintro ⟨hreach, hpk⟩
+    have hreach' : collatzReachesLe (f n) n := hreach
+    refine ⟨hreach', fun k hk => ?_⟩
+    have hfind : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    exact hpk k (hfind ▸ hk)
+  · rintro ⟨hreach', hpk⟩
+    have hreach : ∃ k : ℕ,
+        (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ f n := hreach'
+    refine ⟨hreach, fun k hk => ?_⟩
+    have hfind : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+      simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+      exact Nat.find_congr' Iff.rfl
+    exact hpk k (hfind.symm ▸ hk)
+
+end TaoCramerPeakAudit
+
+#print axioms CollatzAudit.canonical_tao_cramer_peak_rpow_superpoly
+#print axioms CollatzAudit.canonical_tao_linear_peak_natDensityOne
+#print axioms dyadicOdd_card_abs_sub_le
+#print axioms dyadicOdd_syracuseVals_tv
+#print axioms empFreq_tail_stability
+#print axioms syrRatio
+#print axioms collatz_peak_le_four_mul_syracuse_peak
+#print axioms syracuseIter_lt_ratio_add_one_mul
+#print axioms syracuseIter_le_pow_two_mul
+#print axioms collatz_post_rpow_peak_lt_self
+#print axioms syracuse_post_rpow_peak_lt_self
+#print axioms geomTrunc_doob_supermartingale_max_le
+#print axioms tao_cramer_peak_rpow_superpoly
+#print axioms tao_cramer_peak_rpow_syracuse_superpoly
+#print axioms tao_cramer_peak_cutoff_quant_natDensity
+#print axioms tao_cramer_peak_cutoff_syracuse_quant_natDensity
+#print axioms tao_linear_peak_natDensityOne
+#print axioms tao_linear_peak_syracuse_natDensityOne
+#print axioms tao_linear_peak_ap_natDensityOne
+
+/-! ## 71. Canonical Statement Confirmation & Axiom Audit (`Collatz.TaoBirkhoffErgodic` — **`Geom(1/2)` CYLINDER LAW, EXACT `3`-ADIC `syrMeasure` BIRKHOFF EQUIDISTRIBUTION, & EXACT `1/3`–`2/3` COLLATZ PARITY LAW**) -/
+
+section TaoBirkhoffErgodicAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for Theorem 2B-2 (Exact `3`-Adic `syrMeasure` Birkhoff
+Equidistribution in Natural Density `1`), stated directly on `Finset.range`, `Nat.find`, and `Finset.Icc 1 N`. -/
+theorem canonical_tao_syrMeasure_birkhoff_natDensityOne {m : ℕ} (hm : 1 ≤ m) (r : ZMod (3 ^ m))
+    {f : ℕ → ℝ} (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ j : ℕ, (syracuseIter j (stripTwos n) : ℝ) ≤ f n,
+        |((((Finset.range (Nat.find hreach)).filter
+            (fun j => (syracuseIter j (stripTwos n) : ZMod (3 ^ m)) = r)).card : ℝ) /
+            (Nat.find hreach : ℝ)) - syrMeasure m r| < δ))).card ≤ N := by
+  intro M hM
+  rcases tao_syrMeasure_birkhoff_natDensityOne hm r hf hf_sub hδ M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (le_of_eq ?_) (hN₀ N hN)
+  congr 2
+  ext n
+  simp only [Finset.mem_filter]
+  refine and_congr_right fun _ => not_congr ?_
+  constructor
+  · rintro ⟨hreach, hfreq⟩
+    have hreach' : reachesLe (f n) (stripTwos n) := hreach
+    refine ⟨hreach', ?_⟩
+    have hfind : firstPassageTime (f n) (stripTwos n) = Nat.find hreach := by
+      simp only [firstPassageTime, hreach', ↓reduceDIte]
+    rw [hfind]
+    simpa [syrModCount] using hfreq
+  · rintro ⟨hreach', hfreq⟩
+    have hreach : ∃ j : ℕ, (syracuseIter j (stripTwos n) : ℝ) ≤ f n := hreach'
+    refine ⟨hreach, ?_⟩
+    have hfind : firstPassageTime (f n) (stripTwos n) = Nat.find hreach := by
+      simp only [firstPassageTime, hreach', ↓reduceDIte]
+    rw [hfind] at hfreq
+    simpa [syrModCount] using hfreq
+
+/-- Canonical unfolded statement check for Theorem 3B (Exact `1/3` Odd / `2/3` Even Collatz Parity Law
+in Natural Density `1`), stated directly on raw `collatzStep`, `Nat.find`, `Finset.range`, and `Finset.Icc 1 N`. -/
+theorem canonical_tao_collatz_parity_law_natDensityOne {f : ℕ → ℝ}
+    (hf : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_sub : ∀ ε : ℝ, 0 < ε → ∃ N_ε : ℕ, ∀ n : ℕ, N_ε ≤ n → f n ≤ (n : ℝ) ^ ε)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∀ M : ℕ, 0 < M → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      M * ((Finset.Icc 1 N).filter (fun n : ℕ => ¬ (
+        ∃ hreach : ∃ k : ℕ,
+          (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ f n,
+        1 ≤ Nat.find hreach ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun k =>
+            ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n % 2 = 1)).card : ℝ) /
+            (Nat.find hreach : ℝ)) - 1 / 3| < δ ∧
+        |((((Finset.range (Nat.find hreach)).filter (fun k =>
+            ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n % 2 = 0)).card : ℝ) /
+            (Nat.find hreach : ℝ)) - 2 / 3| < δ))).card ≤ N := by
+  intro M hM
+  rcases tao_collatz_parity_law_natDensityOne hf hf_sub hδ M hM with ⟨N₀, hN₀⟩
+  refine ⟨N₀, fun N hN => ?_⟩
+  refine le_trans (Nat.mul_le_mul_left M (Finset.card_le_card ?_)) (hN₀ N hN)
+  intro n hn
+  simp only [Finset.mem_filter] at hn ⊢
+  refine ⟨hn.1, fun hgood => hn.2 ?_⟩
+  rcases hgood with ⟨_, hreach', _, hτC1, hodd, heven, _, _⟩
+  have hreach : ∃ k : ℕ,
+      (((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n : ℝ) ≤ f n := hreach'
+  have hfind : collatzFirstPassageTime (f n) n = Nat.find hreach := by
+    simp only [collatzFirstPassageTime, hreach', ↓reduceDIte]
+    exact Nat.find_congr' Iff.rfl
+  rw [hfind] at hτC1 hodd heven
+  exact ⟨hreach, hτC1, hodd, heven⟩
+
+end TaoBirkhoffErgodicAudit
+
+#print axioms CollatzAudit.canonical_tao_syrMeasure_birkhoff_natDensityOne
+#print axioms CollatzAudit.canonical_tao_collatz_parity_law_natDensityOne
+#print axioms cylCount
+#print axioms cylWeight
+#print axioms listCylCount
+#print axioms cylWeight_pos
+#print axioms cylWeight_le_one
+#print axioms cylCount_zero_eq
+#print axioms cylCount_step
+#print axioms cylCount_add
+#print axioms cylCount_eq_listCylCount
+#print axioms listMax
+#print axioms le_listMax_of_mem
+#print axioms geomTrunc_cylCount_chernoff
+#print axioms geomTrunc_cylCount_max_chernoff
+#print axioms BadCyl
+#print axioms syracuse_cyl_flln_odd_superpoly
+#print axioms syracuse_cyl_flln_all_superpoly
+#print axioms tao_cylinder_freq_rpow_superpoly
+#print axioms tao_cylinder_freq_natDensityOne
+#print axioms tao_cylinder_freq_ap_natDensityOne
+#print axioms syrModCount
+#print axioms syrModCount_zero
+#print axioms syrModCount_step
+#print axioms tao_syrMeasure_birkhoff_rpow_superpoly
+#print axioms tao_syrMeasure_birkhoff_natDensityOne
+#print axioms tao_syrMeasure_birkhoff_ap_natDensityOne
+#print axioms collatzOddSteps
+#print axioms collatzEvenSteps
+#print axioms collatzOddSteps_add_evenSteps
+#print axioms collatzOddSteps_le_twoVal
+#print axioms collatzOddSteps_of_between
+#print axioms collatzOddSteps_collatzFirstPassageTime_eq
+#print axioms syracuse_last_val_o_log_natDensityOne
+#print axioms tao_collatz_parity_law_rpow_superpoly
+#print axioms tao_collatz_parity_law_natDensityOne
+#print axioms tao_collatz_parity_law_ap_natDensityOne
 
 end CollatzAudit

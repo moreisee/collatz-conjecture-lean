@@ -74,3 +74,20 @@ public import Collatz.TaoNaturalDensityCore
 public import Collatz.TaoNaturalDensity
 public import Collatz.TaoWeakL2Pushforward
 public import Collatz.TaoQuantNaturalDensity
+
+-- Sufficient Sets, 2-Adic Conjugacy Rigidity & World-Record γ = 43/50 (0.86) Krasikov–Lagarias
+public import Collatz.MonksSufficiency
+public import Collatz.BernsteinTwoAdic
+public import Collatz.KrasikovCert13
+
+-- Smooth Chebyshev LCM, Sharpened Rhin (κ = 11.56), Plateau III Strip (C ≤ 2.164) & PNT Prime-Band Toolkit
+public import Collatz.SmoothChebyshevLcm
+public import Collatz.SmoothRhinPlateau3
+public import Collatz.StoppingTimePowerSaving
+public import Collatz.PrimeBandPNT
+
+-- Lagarias–Weiss FLLN, Sharp Cramér–Lundberg Peak-Excursion & 3-Adic Birkhoff Equidistribution
+public import Collatz.TaoFLLN
+public import Collatz.LagariasWeissLaw
+public import Collatz.TaoCramerPeak
+public import Collatz.TaoBirkhoffErgodic

@@ -1055,3 +1055,73 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
      * `C_0 = 11`: `109 / 500,000` (`0.022%`) at `N_0 = 1`, `11 / 500,000` (`0.0022%`) at `N_0 = 100` (and **`0 / 7,500`** at `10^{12}..10^{100}`!).
      * `C_0 = 13`: `6 / 500,000` (`0.0012%`) at `N_0 = 1`, `3 / 500,000` (`0.0006%`) at `N_0 = 100` (record `837799` at `14.30 log n`).
      * `C_0 = 145`: **`0 / 500,000` (`0.0000%`)** at all `N_0 ∈ {1, 10, 100}`!
+
+
+---
+
+### 11.13 Feasibility Probe: Zero-PNT `M = 27720 / 30030` LCM Bounds & Plateau III (`C = 2.164`), Hercher Multi-Valley `m`-Cycle Wall (`917,505` vs `2^{24}`), and Krasikov–Lagarias `K = 13` (`γ = 0.86`) (`#239`)
+
+| File | Purpose | Reproduce Command |
+|---|---|---|
+| `sylvester_and_hercher.py` / `sylvester_and_hercher_out.txt` | (1A) Exact LP & verified exact-integer divisibility audit (`M = 30..30030`, `2310` vs `30030` vs `27720`) + exact Robbins–Stirling induction cutoff `N_0` & `chebCheckTree` pure-kernel `rfl` feasibility; (1B) Exact 46-cell closed-form Plateau III (`C = 2.164 < 3^{19}/2^{29}`) certificate (`45/46` exact `==`, `32 ≤ ρ^{41}`, brute-force `r = 1..30`) + 350-digit CF clearance `#`; (2) Exact Hercher (2023) multi-valley + `RhinLog23` `m`-cycle frontier at `917,505`, `2^{20..26}`, `2^{68}`; (3) Exact Krasikov–Lagarias `K = 13` (`0.86`) `TriTree` size & build-time scaling | `python3 experiments/sylvester_and_hercher.py \| tee experiments/sylvester_and_hercher_out.txt` |
+
+1. **Zero-PNT `lcm(1..N) ≤ e^{α N}` (`M = 2310` vs `30030` vs `27720`) + Exact 46-Cell Plateau III (`C = 2.164 < 3^{19}/2^{29}`)**:
+   - **`M = 2310` CANNOT cross `κ < 12.00`**: exact LP global optimum over all 32 divisors of `2310` is `1.06978` (`1-cut`, `κ = 12.71`) and `1.06359` (`3-flip (15, 17, 22)`, 15 int terms, `κ = 12.395`); even `M = 2520` sits at `1.05587 (κ = 12.013)`.
+   - **Smallest primorial crossing `κ < 12.00` — `M = 30030`**:
+     * **`Sylvester-30030 27t` (`K = 1`, `L1 = 29`, `3-flip (15, 17, 22)` reusing audited `cheb30(N/17)`)**: `α_hi = 1.049323` (`κ = 11.705`), certified at **`1.0500` (`κ = 11.736`)** with sharp analytic `N_0 = 49,630` → **`chebCheckTree` depth 16 (`65,536`, `~12s` pure-kernel `rfl`)**!
+     * **`Sylvester-30030 36t` (`K = 1`, pure `1-cut A = 30030`, zero `cheb30`)**: `α_hi = 1.052893` (`κ = 11.871`), at `1.0535`: `N_0 = 31,630` → depth 15 (`32,768`, `~6s`).
+   - **Sub-`1.045` Champion — Smooth `M = 27720 = 2^3 · 3^2 · 5 · 7 · 11`** (beats `30030` because `4, 8, 9, 12, 18, 20, 24 | 27720`, LP optimum `1.04185 → κ = 11.371`):
+     * **`Smooth-27720 56t K = 3` (pure `1-cut A = 420`, ZERO `cheb30` lower bound!)**: **`α_hi = 1.044853 < 1.045`** (`κ = 11.503`)!
+     * At **`α_target = 1.0460` (`κ = 11.554`)**: sharp analytic **`N_0 = 27,720`** → **`chebCheckTree` depth 15 (`32,768`, `~6s` pure-kernel `rfl`!)** (vs `α_target = 1.0450`, `κ = 11.509`: `N_0 = 227,210`, depth 18 `~48s`).
+   - **Exact 46-Cell Closed-Form Plateau III Certificate (`C = 541/250 = 2.164 < 3^{19}/2^{29} = 2.164881`) on `[1, 197/91)`**:
+     * **47 breakpoints, 46 half-open cells**, exact closed-form `v(i) = 2^{a_i} ρ^{b_i}` verified in exact `Fraction` arithmetic at `ρ = 10883/10000`, `2177/2000`, `1089/1000`: **`45/46` cells EXACT symbolic `==`, `1/46` cell via ONE check `32 ≤ ρ^{41}`**, `v_0 v_{45} / (v_min^2 ρ) = 1.744`, brute-force verified `validStripWords(197/91, r)` for `r = 1..30` (`r = 30: 260 ≤ 688.4`, **`0` violations**)!
+     * **1-Step Giant CF Clearance past `CycleAmplitudeStrip.cf_step_to_9e68`**:
+       - `Smooth-27720 @ 1.0460` (`κ = 11.554`, `~6s` depth-15 base!), `ρ = 10883/10000`: **`log10(K_max) = 146.07` → CF `#286` (`~309d` Machin `ln 2, ln 3`)**!
+       - `Smooth-27720 @ 1.0450` (`κ = 11.509`), `ρ = 10883/10000`: **`log10(K_max) = 130.98` → CF `#261` (`~278d`)**!
+       - `Sylvester-30030 27t @ 1.0500` (`κ = 11.736`), `ρ = 10883/10000`: `log10(K_max) = 267.47` → CF `#522` (`~552d`).
+
+2. **Hercher (2023) Multi-Valley `m`-Cycle Frontier (`N_0 = 917,505` vs `2^{24}`)**:
+   - **Honest Wall at `N_0 = 917,505` (zero extra orbit checks)**: `DeepMCycles.lean` (`m ≤ 18`) IS ALREADY AT THE EXACT MATHEMATICAL WALL! Full simultaneous Hercher multi-valley (`∑_{r=1}^m 1 / max(N_0, 2^{K/c(m,r)} - 1)`) + `RhinLog23` (`K ≤ 90 m β^m`) + sharp multiple/non-multiple Farey separation STILL hits a **`16.955×` hard wall at `m = 19, K = 190,537`** (`gap = 6.4508 × 10^{-8}`).
+   - **Exact `q_{15} = 190,537` Wall Law (`19 ≤ m ≤ 26`)**: at `K = 190,537`, exactly `m - 18` valleys remain unconstrained above `N_0`, so clearing `q_{15} = 190,537` requires **`N_0 > (m - 18) / (6.4508 × 10^{-8}) ≈ 1.55 × 10^7 · (m - 18)`**:
+     * `N_0 = 917,505` (audited): **`m ≤ 18`** (wall `m = 19`, `16.955×`).
+     * `N_0 = 2^{24} = 16.78M` (`~63s` `rfl`): **`m ≤ 19`** (`+1` only! `k_0 = 12,276`; wall `m = 20` at `1.907×`).
+     * `N_0 = 2^{25} = 33.55M`: **`m ≤ 20`** (`+2`; wall `m = 21` at `1.445×`).
+     * `N_0 = 2^{26} = 67.11M`: **`m ≤ 22`** (`+4`; wall `m = 23` at `1.214×`).
+     * Benchmark cross-check at `N_0 = 2^{68}` (Barina): gives `m ≤ 88` directly (`m = 89..91` only `1.004×..1.131×` from Hercher 2023's published `91`).
+   - **ROI Verdict**: Low ROI for `N_0 = 2^{24}` (`63s` `rfl` buys only `m = 18 → 19`), whereas Plateau III (`2.135 → 2.164`) and Krasikov `K = 13` (`0.852 → 0.86`) both have high impact and clean feasibility.
+
+3. **Krasikov–Lagarias `K = 13` (`γ = 43/50 = 0.86`) Scaling Sanity Check**:
+   - Grounded in audited `K = 12` (`177,147` leaves, `265,720` `TriTree` nodes, `4.30 MB`, `9` slices of `19,683` at `~34.6s/slice`) and `experiments/kl_policy_k18.txt` (`γ_{13} = 0.8630058`, `zmax/zmin = 223.53`):
+   - **`K = 13` (`γ = 43/50 = 0.860`)**: **`531,441` leaves (`797,161` `TriTree` nodes)**, slack `+0.003006` (**`2.6×` MORE slack** than `K = 12`'s `+0.001136` at `0.852`!), `~12.9 MB` generated `.lean` data (`27` parallel slices of `19,683` leaves, `~37.8s/slice`), estimated **`~2.0 min` wall-clock pure-kernel `rfl`** on 18 cores (`2` waves + `checkZipMin3`/`Trees`, `~18.5 CPU-min`, `~2–3 GB` RAM, **ZERO** engine changes!). **100% FEASIBLE!**
+
+### 11.14 Exact Lean-Ready Certificate Export: `Smooth-27720` + 7-Step Rhin (`κ = 104/9, 289/25, 58/5`) + 46-Cell Plateau III (`C = 2.164`) & Machin/CF Step-5 (`#250`)
+
+| File | Purpose | Reproduce Command |
+|---|---|---|
+| `export_smooth27720_cert.py` / `smooth27720_cert_data.txt` | 100% exact `int`/`Fraction`/`420`-digit `Decimal` verification and export of all Lean-ready tables for `Collatz/SmoothChebyshevLcm.lean` and `Collatz/SmoothRhinPlateau3.lean` (`0` errors, `5.88s`) | `python3 experiments/export_smooth27720_cert.py` |
+
+1. **`Smooth-27720` (`M = 27720, K = 3, A = 420`, 56 terms) Verification (`α = 1046/1000`)**:
+   - Exact 5-prime decompositions: `A_{27720} = (922/693)\log 2 + (439/616)\log 3 + (1843/5544)\log 5 + (103/360)\log 7 + (347/2520)\log 11 = 3.1270960964 < 31271/10000`, `H_{27720} = 27\log 2 + 17\log 3 + \frac{21}{2}\log 5 + 7\log 7 + \frac{17}{2}\log 11 = 88.2939617 < 883/10`.
+   - Exact `g(m) ∈ [0, 27]` (`g(27719 - m) = 27 - g(m)`), `min_{1 ≤ m < 420} g(m) = 3`, `g(420) = 1`; verified both Strategy 1 (`C_0 = 5` zero-mod-check at `N_0 = 65,536`, zero-`π` surplus `+28.97`) and Strategy 2 (joint `mod 27720` `J(m) ≤ 11.375 < 12` at `N_0 = 32,768`, zero-`π` surplus `+8.35`), plus exact `chebStepFactor`/`chebLogBoundScaled` over `[0, 65536]` (`0` violations, max `1.039099` at `n = 113`).
+2. **Exact 7-Step Odd-`b` Rhin Constants at `α = 1046/1000`**:
+   - `rhinExp1046Rat = 284625/100000`, `rhinExp10460Rat = 34891552/1000`, `EBaseRat = 949704431/15625000000`, `QBaseRat = 112804387616000` (exact asymptotic `κ = 11.553989`), plus exact 4-digit `E0HomRat`, `Q0HomRat`, `E03tRat`, `Q03tRat` (`Fin 7 → ℚ`).
+   - All three rational exponents verified in exact `Nat.ble` arithmetic (`c_{\text{hom}} = 10^{-12}`, `c_3 = 10^{-32}`):
+     * **Primary recommended `κ = 104/9 = 11.555556`** (`q = 9, p = 104 < 133`!): `n_{\min} < (10^{12}/3) k^{113/9}`, Plateau III `log10(K_{\max}) < 153.15` → **CF `#307`** (`q_1 + q_0 ≈ 3.74 × 10^{156}`), **`325`-digit Machin** (`N_7 = 5 × 42 = 210`, `N_{17} = 3 × 47 = 141`).
+     * **Alt A `κ = 289/25 = 11.56`**: `log10(K_{\max}) < 154.94` → **CF `#309`** (`1.38 × 10^{157}`), **`330`-digit Machin** (`N_7 = 5 × 42 = 210`, `N_{17} = 3 × 48 = 144`).
+     * **Alt B `κ = 58/5 = 11.60`**: `log10(K_{\max}) < 173.10` → **CF `#343`** (`1.32 × 10^{176}`), **`365`-digit Machin** (`N_7 = 5 × 46 = 230`, `N_{17} = 4 × 40 = 160`).
+   - **Critical Lean catches surfaced & verified**: (i) small-`k` cutoff must cover **`1 ≤ k ≤ 8`** (since `2 · 7 · E0HomRat(0) = 0.7823 < 1 < 2 · 9 · E0HomRat(0)`); (ii) `validStripWords_card_le` uses `i_1 = 29` (`591/364 ∈ [p_{29}, p_{30})`), giving `v_{\text{norm}}(0) v_{\text{norm}}(29)/\rho = 2.6201 < 3` (prefactor **`3`**, `k ≤ 4300 · n_{\min}^{77273/1000000}`); (iii) Step-2 CF bootstrap (`k_0 ≥ 16,266 ⇒ r ≥ 55, max_e = 73 < 80`) needs **`e = 64`** on the same 50-digit CF `#23` pair (`9` bits to spare), while Steps 1, 3, 4 reuse `cf_step_to_{16266, 3e24, 9e68}` verbatim and Step 5 jumps from `9.475 × 10^{68}` (`r ≥ 1776 ⇒ 2^{1200} Λ ≤ 1`, max `2^{2585}`) straight past `K_{\max}`!
+
+### 11.15 Feasibility Probe: Interior-Zero Factors, Multi-Pole 1D, Smooth Triples, Opposite-Side, Angelescu & 2D Integrals at `α = 1.046` (Zero PNT, Zero `Φ_n`) (`#267`)
+
+| File | Purpose | Reproduce Command |
+|---|---|---|
+| `interior_zero_rhin_search.py` / `interior_zero_rhin_search_out.txt` | Exhaustive optimization of 19 interior-zero linear/quadratic/Chebyshev factors + 4 pairs on `(2,3,4)`, all `{2,3}`-smooth triples `≤ 128`, 2D `1/(x+y+1)` symbolic evaluation, and `κ(α)` sensitivity (`38.57s`) | `python3 experiments/interior_zero_rhin_search.py \| tee experiments/interior_zero_rhin_search_out.txt` |
+| `twopole_and_2d_rhin_audit.py` / `twopole_and_2d_rhin_audit_out.txt` | True `3×3` Cramer determinant audit of two-pole `P(w)/(w^{d_0}(w-1)^{d_1})`, `A=1` smooth triples, 2D `1/(x+y+s)` (`s=1,2`), and exact `Φ_n` prime-cancellation audit on `(6,7,4;7)` & `(1,1,1;1)` (`0.80s`) | `python3 experiments/twopole_and_2d_rhin_audit.py \| tee experiments/twopole_and_2d_rhin_audit_out.txt` |
+
+**Sharp Honest Verdict: NO — zero-PNT, zero-`Φ_n` real integrals at `α = 1.046` CANNOT break `κ < 11.48` (far above Plateau IV `8.51`, `C = 2.24` `8.19`, and Rhin 1987 `7.616`).** Four independent quantitative barriers:
+1. **Fekete–Chebyshev Transfinite-Diameter Barrier on `[2, 4]` (kills ALL interior-zero factors `Q(w)^e`)**: `cap([2, 4]) = (4-2)/4 = 1/2`, so every nonzero `Q ∈ ℤ[w]` of degree `d` satisfies `\max_{[2,4]} |Q(w)| ≥ 2^{1-d}` (`\log/\deg ≥ -\log 2 = -0.6931`), whereas raising `M = \deg P - D` by `d` adds `+1.046 d` to `\log d_M` — a strictly positive net penalty `≥ +0.3529 d > 0`. Across all 19 candidate factors (`2w-5`, `2w-7`, `3w-8`, `3w-10`, `2w^2-12w+17`, `3w^2-18w+26`, `9w^2-54w+80`, `T_3, T_4`, etc.) and 4 paired families, the continuous global optimum collapses to `e = 0`, leaving pure `(0.8558, 1.0000, 0.5721; 1.0000)` at **`κ = 11.4802`** (only `0.066` below audited `(6,7,4;7)`'s `11.5461`). Exact `n = 8` integer checks confirm `|q_8|` matches Cauchy (`κ = 20.28` for `2w^2-12w+17`, `28.87` for `3w^2-18w+26`, divergent for `(3w-8)^2`).
+2. **`3×3` Cramer Determinant `Q · E < 1` Wall (kills two-pole 1D & 2D Type-I integrals)**:
+   - Two-pole `P(w)/(w^{d_0}(w-1)^{d_1})`: although `d_M R_i ∈ ℤ` holds with zero extra primes (Bézout `w-(w-1)=1`), two independent residues `(A_0, B_0)` force Cramer elimination `d_M(B_0^2 - A_0 B_0 - A_0^2) L = d_M(c_1 I_1 + c_2 I_2) - Z` with `|c_i| ~ k Q_0`, requiring `\log E_{\text{det}} = \alpha M + \log Q_0 + \log E_0 < 0`. Across all feasible tuples (Cauchy & exact `n = 8`), **`\log E_{\text{det}} ≥ +1.786 > 0`** (even at `α = 0`, `\log(Q_0 E_0) ≥ +3.01 > 0`).
+   - 2D `∬_{[0,1]^2} x^a(1-x)^b y^c(1-y)^d / (x+y+s)^{D+1} dx dy` (`s = 1, 2`): exact symbolic evaluation (`n = 1..5`) confirms `c_2, c_3` carry denominator `~ d_M` while `r_0` carries `~ d_M^2`, forcing `3 \alpha M + \log|c_2| + \log|I| < 0`; across all tested tuples, **`3 \alpha M + \log E ≥ +1.36 > 0`** (`\log(E_{\text{eff}} Q_{\text{eff}}) ≥ +0.71 > 0` at `n = 5`).
+3. **Smooth Triples, Opposite-Side & Angelescu Exhaustion**: across all `{2,3}`-smooth triples `1 ≤ A < B < C ≤ 128` (incl. `A=1` and `(24,27,32)`), only 4 converge at `α = 1.046` — `(2,3,4)` (`11.480`), Möbius-equivalent `(3,4,6)` (`11.480`), `(6,8,9)` (`12.847`), `(8,9,12)` (`12.847`). All 19 opposite-side pairs `([x_1,x_2] < 0 < [x_3,x_4])` fail (`0/19` converge). Exact Angelescu multiple Legendre `Q_{m_1,m_2} ∈ ℤ[w]` (`M = 10..22`) gives `\log E/M → -1.02` for `(m,m)` (diverges at `α = 1.046`) and `\log E/M > 0` for `m_1 ≠ m_2`.
+4. **`κ(α)` Sensitivity Wall**: even with **exact PNT (`α = 1.000`, zero `Φ_n`)**, the optimal 1D simultaneous integral only reaches **`κ = 9.7294`** (still short of Plateau IV `8.51`). Breaking `8.51 / 8.19 / 7.616` fundamentally requires **`α_{\text{eff}} < 0.955 / 0.942 / 0.918`**, i.e., genuine prime-factor cancellation `Φ_n` (on a binomial/hypergeometric Padé kernel, since raw `(w-2)^a(w-3)^b(w-4)^c` has `\log(\text{eff\_L})/M ≈ 0.92–0.96` with negligible `Φ_n` saving) plus prime-band lower bounds (PNT or Chebyshev-style prime-interval bounds).

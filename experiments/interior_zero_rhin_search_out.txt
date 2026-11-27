@@ -1,0 +1,125 @@
+================================================================================
+PART 1: 1D SINGLE-POLE RHIN INTEGRALS (w-2)^a (w-3)^b (w-4)^c * prod Q_i(w)^{e_i} / w^{D+1}
+================================================================================
+Baseline (6, 7, 4; 7) at alpha=1.046: kappa = 11.546083  (logE1=-13.2849, logE2=-13.2624, logQ=21.8967, M=10)
+Continuous OPTIMAL pure (a, b, c; D=1) at alpha=1.046:
+  (a, b, c, D) = (0.8558, 1.0000, 0.5721, 1.0000) => kappa = 11.480212 (M=1.4279, E1=-1.8961, E2=-1.8961, Q=3.1275)
+
+Testing EVERY candidate interior-zero factor Q(w)^e added to (a,b,c; D=1) at alpha=1.046:
+  Factor Q(w)                        | (v2@2,v3@3,v2@4) | Q(2,3,4)       | max_[2,4]|Q| | opt e   | opt kappa  | delta_k  
+  2w - 5                             | ( 0,  0,  0)       | (-1, 1, 3)     |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  2w - 7                             | ( 0,  0,  0)       | (-3, -1, 1)    |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  3w - 8                             | ( 1,  0,  2)       | (-2, 1, 4)     |      4.00000 |  0.0000 |  11.480045 | -0.000166
+  3w - 10                            | ( 1,  0,  1)       | (-4, -1, 2)    |      4.00000 |  0.0000 |  11.480211 | -0.000001
+  4w - 11                            | ( 0,  0,  0)       | (-3, 1, 5)     |      5.00000 |  0.0000 |  11.480212 | +0.000000
+  4w - 13                            | ( 0,  0,  0)       | (-5, -1, 3)    |      5.00000 |  0.0000 |  11.480212 | +0.000000
+  w - 1                              | ( 0,  0,  0)       | (1, 2, 3)      |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  w - 5                              | ( 0,  0,  0)       | (-3, -2, -1)   |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  2w^2 - 12w + 17                    | ( 0,  0,  0)       | (1, -1, 1)     |      1.00000 |  0.0000 |  11.480212 | +0.000000
+  3w^2 - 18w + 26                    | ( 1,  0,  1)       | (2, -1, 2)     |      2.00000 |  0.0000 |  11.480212 | +0.000000
+  4w^2 - 24w + 35                    | ( 0,  0,  0)       | (3, -1, 3)     |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  9w^2 - 54w + 80                    | ( 2,  0,  3)       | (8, -1, 8)     |      8.00000 |  0.0000 |  11.480122 | -0.000090
+  2w^2 - 11w + 14                    | ( 1,  0,  1)       | (0, -1, 2)     |      2.00000 |  0.0000 |  11.480212 | +0.000000
+  6w^2 - 36w + 53                    | ( 0,  0,  0)       | (5, -1, 5)     |      5.00000 |  0.0000 |  11.480212 | +0.000000
+  4w^2 - 24w + 34=2(2w^2-12w+17)     | ( 1,  0,  1)       | (2, -2, 2)     |      2.00000 |  0.0000 |  11.480212 | +0.000000
+  3w^2 - 17w + 23                    | ( 0,  0,  0)       | (1, -1, 3)     |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  3w^2 - 19w + 29                    | ( 0,  0,  0)       | (3, -1, 1)     |      3.00000 |  0.0000 |  11.480212 | +0.000000
+  4w^3 - 36w^2 + 105w - 99           | ( 0,  2,  0)       | (-1, 0, 1)     |      1.00000 |  0.0000 |  11.480211 | -0.000001
+  8w^4 - 96w^3 + 424w^2 - 816w + 577 | ( 0,  0,  0)       | (1, 1, 1)      |      1.00000 |  0.0000 |  11.480211 | -0.000001
+
+Testing paired interior-zero factors (e1, e2 >= 0):
+  (2w-5)^e1 (2w-7)^e2                 : no improvement over pure kappa = 11.480212
+  (3w-8)^e1 (3w-10)^e2                : no improvement over pure kappa = 11.480212
+  (2w^2-12w+17)^e1 (3w-8)^e2          : no improvement over pure kappa = 11.480212
+  (3w^2-18w+26)^e1 (2w^2-12w+17)^e2   : no improvement over pure kappa = 11.480212
+
+Exact integer growth check for (2w^2-12w+17), (3w-8), (2w-5) on n = 1..10 (actual |q_n| & exact denominators!):
+  Pure (6,7,4; 7)                       : M=10, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=21.564 (Cauchy=21.897), logE=-13.262 => kappa_act=11.4275
+  Pure + (3w-8)^2 (5,7,3; 7)            : M=10, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=23.663 (Cauchy=23.996), logE=-10.269 => kappa_act=1000000000.0000
+  Pure + (2w^2-12w+17)^1 (6,7,4; 7)     : M=12, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=25.353 (Cauchy=25.690), logE=-14.421 => kappa_act=20.2762
+  Pure + (3w^2-18w+26)^1 (5,7,4; 7)     : M=11, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=24.459 (Cauchy=24.794), logE=-12.752 => kappa_act=28.8733
+  Pure + (2w-5)^2(2w-7)^2 (6,7,4; 7)    : M=14, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=30.437 (Cauchy=30.777), logE=-12.920 => kappa_act=1000000000.0000
+  Pure + (3w-8)^2(3w-10)^2 (4,7,2; 7)   : M=10, d_M*R in Z (n=1,3)=(True,True), logQ_8/8=26.033 (Cauchy=26.366), logE= -8.494 => kappa_act=1000000000.0000
+
+================================================================================
+PART 2: MULTI-POLE 1D INTEGRALS P(w) / (w^{d0} (w-1)^{d1}) AND (w-5), (w-6)
+================================================================================
+Exact denominator verification for two-pole f(w) = (w-2)^a(w-3)^b(w-4)^c / (w^{d0} (w-1)^{d1}):
+  (a,b,c; d0,d1)=(6,7,4; 8,1), M= 9: A0=-206313376, B0=-10368, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+  (a,b,c; d0,d1)=(6,7,4; 8,3), M= 7: A0=-13235776, B0=-1837728, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+  (a,b,c; d0,d1)=(6,7,4; 8,5), M= 7: A0=54568736, B0=-55152152, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+  (a,b,c; d0,d1)=(5,7,5; 7,5), M= 6: A0=117715632, B0=-114187224, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+  (a,b,c; d0,d1)=(4,6,4; 6,4), M= 5: A0=2335104, B0=-2565120, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+  (a,b,c; d0,d1)=(7,8,6; 8,6), M= 8: A0=-6021692736, B0=6335574048, d_M*R1 in Z=True (den=1), d_M*R2 in Z=True (den=1)
+Two-pole grid best (Cauchy bound): kappa = 3.387592 at (a,b,c;d0,d1)=(np.float64(1.0), np.float64(1.0), np.float64(0.5), 1.0, 0.5)
+Exact n=6 growth check on concrete two-pole tuples:
+  (6,7,4; 7,1) M= 9: logQ_act=20.482, logE=-13.592 => kappa_act =   7.1557
+  (6,7,4; 7,2) M= 8: logQ_act=19.259, logE=-13.890 => kappa_act =   5.0026
+  (6,7,4; 7,3) M= 7: logQ_act=17.896, logE=-14.181 => kappa_act =   3.6769
+  (6,7,5; 7,4) M= 7: logQ_act=19.739, logE=-13.942 => kappa_act =   4.0880
+  (7,8,6; 8,5) M= 8: logQ_act=23.654, logE=-16.066 => kappa_act =   4.1595
+  (5,7,5; 7,4) M= 7: logQ_act=19.546, logE=-12.703 => kappa_act =   4.9927
+
+================================================================================
+PART 3: ALTERNATIVE {2,3}-SMOOTH TRIPLES (A, B, C) AT alpha = 1.046
+================================================================================
+Found 4 working {2,3}-smooth triples (A < B < C <= 128). Top 12:
+  (A, B, C)      | |det| | opt (a, b, c) [D=1]      | kappa(1.046)
+  (  2,  3,  4)  |     1 | ( 0.856,  1.000,  0.572)   |    11.479935
+  (  3,  4,  6)  |     1 | ( 0.401,  0.700,  0.599)   |    11.479961
+  (  6,  8,  9)  |     1 | ( 1.184,  0.605,  0.408)   |    12.889020
+  (  8,  9, 12)  |     1 | ( 0.413,  0.560,  0.880)   |    13.112866
+
+================================================================================
+PART 4: 2D REAL INTEGRALS ON [0,1]^2 FOR {1, log 2, log 3} AT alpha = 1.046
+================================================================================
+Exact denominator & value test for 2D integral int_0^1 int_0^1 x^a(1-x)^b y^c(1-y)^d / (x+y+1)^{D+1}:
+  n=1 (a=b=c=d=D=1): c2_den=3, c3_den=1, r0_den=12 | L(2n)=2 | r0*L^2 in Z? False, r0*L in Z? False | val=7.530e-03
+  n=2 (a=b=c=d=D=2): c2_den=105, c3_den=35, r0_den=105 | L(2n)=12 | r0*L^2 in Z? False, r0*L in Z? False | val=1.558e-04
+  n=3 (a=b=c=d=D=3): c2_den=105, c3_den=35, r0_den=5040 | L(2n)=60 | r0*L^2 in Z? False, r0*L in Z? False | val=3.700e-06
+
+Checking when c2, c3 are INTEGERS (e.g. D = c + d, so no m > D term in log shift? Wait: m == D has deg 0!):
+  (2,2,2,2; D=4): c2=-122/15 (den=15), c3=41/10 (den=10), r0*L in Z? True, r0*L^2 in Z? True | val=4.665e-05
+  (3,3,3,3; D=6): c2=-713/35 (den=35), c3=285/28 (den=28), r0*L in Z? True, r0*L^2 in Z? True | val=6.123e-07
+  (2,3,2,3; D=5): c2=364/15 (den=15), c3=-243/20 (den=20), r0*L in Z? False, r0*L^2 in Z? True | val=1.005e-05
+  (3,2,3,2; D=5): c2=32/5 (den=5), c3=-191/60 (den=60), r0*L in Z? False, r0*L^2 in Z? True | val=3.948e-06
+  (4,4,4,4; D=8): c2=-17522/315 (den=315), c3=1947/70 (den=70), r0*L in Z? False, r0*L^2 in Z? True | val=8.659e-09
+
+Asymptotic check of 2D integral (a,b,c,d; D) = n*(1,1,1,1; 2) (for n=1..5):
+  n=1: log(Lc)/n=1.792, log(E_eff)/n=-3.706, log(Q_eff)/n=2.996 (E_eff < 1? True)
+  n=2: log(Lc)/n=1.701, log(E_eff)/n=-3.286, log(Q_eff)/n=2.749 (E_eff < 1? True)
+  n=3: log(Lc)/n=2.013, log(E_eff)/n=-2.755, log(Q_eff)/n=3.018 (E_eff < 1? True)
+  n=4: log(Lc)/n=1.886, log(E_eff)/n=-2.755, log(Q_eff)/n=2.891 (E_eff < 1? True)
+  n=5: log(Lc)/n=2.127, log(E_eff)/n=-2.428, log(Q_eff)/n=3.141 (E_eff < 1? True)
+
+================================================================================
+PART 5: EXACT ZERO-PNT SENSITIVITY & THEORETICAL BARRIER ANALYSIS
+================================================================================
+Optimal 1D single-pole (a,b,c; D=1) kappa vs effective lcm exponent alpha:
+  alpha = 1.0800: opt kappa = 13.1919  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 1.0460: opt kappa = 11.4802  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 1.0418: opt kappa = 11.2970  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 1.0000: opt kappa =  9.7294  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.9000: opt kappa =  7.2219  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.8000: opt kappa =  5.6644  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.7500: opt kappa =  5.0878  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.7000: opt kappa =  4.6031  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.6500: opt kappa =  4.1898  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+  alpha = 0.6000: opt kappa =  3.8333  at (a,b,c;D) = (0.856, 1.000, 0.572; 1.000)
+
+Benchmark single-log Legendre irrationality measures at alpha = 1.046 (ZERO Phi_n):
+  mu(log(3/2)) <= 3.6784 (exponent kappa = 2.6784; vs 1 + 11.55 for 2-log!)
+  mu(log(4/3)) <= 3.3175 (exponent kappa = 2.3175)
+
+UNCONDITIONAL REAL-COEFFICIENT UPPER-ENVELOPE TEST (relaxing Q in Z[w] to Q in R[w] with |Q(2,3,4)|>=1!):
+  Fekete/Chebyshev Transfinite-Diameter Barrier on [2, 4]:
+    Transfinite diameter of [2, 4] is cap([2, 4]) = (4 - 2) / 4 = 0.500000
+    => For ANY monic polynomial Q in R[w] of degree d: max_[2,4] |Q(w)| >= 2 * (0.5)^d (log/deg >= -0.693147)
+    => For ANY nonzero integer polynomial Q in Z[w] of degree d: |lc(Q)| >= 1, so max_[2,4] |Q(w)| >= 2 * (0.5)^d!
+    => Adding degree d to P(w) WITHOUT increasing D raises alpha*M by +1.046*d,
+       while log(max_[2,4] |Q|) can drop by AT MOST -0.6931*d!
+    => NET change to log(d_M * max|I|) >= (+1.0460 - 0.6931)*d = +0.3529*d > 0 ALWAYS!
+    => Adding ANY interior-zero factor Q in Z[w] with zero endpoint (v2,v3) contribution STRICTLY HURTS E (and Q)!
+    => ONLY factors whose endpoint valuations (v2@2, v3@3, v2@4) let us INCREASE D can possibly help!
+
+Completed in 38.57s.
