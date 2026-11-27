@@ -1980,3 +1980,199 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
     * Exact log-ratio lattice spacings: **`T^k = log 3` (`1.098612`)**, **`S^k = log 2` (`0.693147`)**, **`C^k = log 6` (`1.791759`)**.
     * **Exact Lattice-Aligned Windows (`width = h · log 2` for `S^k`, ZERO phase oscillation!)**: `(u, u + h · log 2]` hits EXACTLY `h` integer `M`-values, yielding `(h / √(4 π k)) · exp(-z^2/2) ± O(h / k)` (`k = 100, z = 0, h = 1`: `0.028174 vs 0.028209`, `|diff| = 3.52e-5`; `h = 3`: `0.084806 vs 0.084628`, `|diff| = 1.77e-4`).
     * **Empirical Verification on Actual `S^{25}` Orbits (`100,000` reproducible random odd `n ∈ [2^{80}, 2^{81}]`, seed `42`, zero `{1}`-collapse)**: `M = 40: 0.02266 vs 0.02287`, `M = 45: 0.04954 vs 0.05005`, `M = 50: 0.05618 vs 0.05614` (`|diff| = 4e-5`!), `M = 55: 0.03839 vs 0.03893`, `M = 60: 0.01842 vs 0.01876`; **Stone `h = 3` window `M ∈ {49, 50, 51}`**: `emp = 0.16701` vs `NegBin = 0.16740` vs `Gaussian = 0.16926` (`|emp - NB| = 0.00039`!). (*Caveat noted*: small `n ~ 10^6` at `k = 25` collapses into the `{1}` fixed point once `M ≥ 52`.)
+
+
+### 11.50 Report AT: Applegate & Lagarias (2003) Total Stopping Time Lower Bounds — `W_k^{(γ)}` Kingman Supremum Theorem & Pure-`ℕ` `2×`-Compressed Tropical Potential Certificates (`#552`, 2026-11-27)
+- **Script, Output & Certificates**: `experiments/al2003_stopping_time_probe.py` → `experiments/al2003_stopping_time_out.txt` (`3.27s`, exit `0`) + **`experiments/al2003_stopping_time_certs.json`** (`273.4 KB`, **`11/11`** reload-verified in 100% pure Python `int`: `7` Tropical `m = 5..11` + `4` direct `W_k^{(γ)}`).
+- **Part 1 — `[AT1]`–`[AT3]` Exact `W_k^{(γ)}` (`L_{m, γ}`) Discovery & Kingman Log-Convexity Supremum Theorem**:
+  - **Question resolved**: For ALL `m ≥ 2` and ALL `γ > 1` (including `γ = 3, 4, 6` where linearized `f(γ) = 2^{-γ} + (1/3)(3/2)^γ` reaches `1.25, 1.75, 3.81 ≫ 1`!), the nonlinear `min_3` Perron eigenvalue satisfies **`ρ_m(γ) < 1` strictly** (forced unconditionally by `W_k^{(γ)}(8) ≤ 8^γ ζ(γ) < ∞`; e.g., at `m = 7`: `ρ_7(2) = 0.7055`, `ρ_7(3) = 0.5419`, `ρ_7(6) = 0.2549`).
+  - **CRITICAL THEORETICAL DISCOVERY (Kingman Log-Convexity Supremum Theorem)**: Because `y_π(γ) := -log ρ(A_π(γ))` is concave in `γ` for every adversary policy `π` (Kingman 1961) with `y_π(1) > 0`, the ratio `(γ - 1) / log(1 / ρ_m(γ))` is **STRICTLY INCREASING IN `γ`** on `(1, ∞)` for EVERY finite `m`, attaining its exact supremum ONLY as **`γ → +∞`** (the **Tropical Max-Min Potential Game** `1 / (-λ_m)`!).
+  - Quantitatively, finite `γ > 1` suffers a severe `(γ - 1)/γ` integral-test penalty and `22–31`-bit weights:
+    * Compressed `T`: `m = 5` (`γ=2: 2.542`, `γ=3: 2.950`, `γ=6: 3.362`); `m = 6` (`γ=2: 2.751`, `γ=3: 3.161`, `γ=6: 3.539`); `m = 7` (`γ=6: 3.658`, all `< 3.729`!).
+    * Standard `C`: `m = 5` (`γ=2: 3.476`, `γ=3: 4.066`, `γ=5: 4.547`); `m = 6` (`γ=5: 4.834`, `< 5.172`!).
+    * Syracuse `S` (`V_max = 10`): `m = 5` (`γ=5: 1.283`); `m = 6` (`γ=5: 1.375`).
+- **Part 2 — `[AT4]` Exact `2×`-Compressed Tropical Max-Min Potential Game (`N = 3^{m-1}` States) & Simultaneous 3-Map Unification**:
+  - Taking the exact `γ → +∞` Tropical limit AND compressing out `a ≡ 1 mod 3` (`N = 3^{m-1}` states `a = 3 i + 2`), **ONE SINGLE** tiny pure-`ℕ` additive potential table `v : Fin (3^{m-1}) → ℕ` verifying for every `i ∈ [0, N)`:
+    `v[i] + 2p ≤ v[(4i+2)%N]` **OR** (`i%3 == 0 ∧ v[i] + 2p ≤ min_3 v[4(i/3)] + q`) **OR** (`i%3 == 2 ∧ v[i] + p ≤ min_3 v[2(i/3)+1] + q`)
+    constructively generates an explicit infinite sequence `x_0 = 8, x_1, x_2, ...` (`x_t ≥ 5, x_t ≡ 2 mod 3`, `T^{d_t}(x_t) = 8`, `C^{d_t + k_1}(x_t) = 8`, `S^{k_1}(oddPart(x_t)) = 1`, `3^{k_1} x_t ≤ 8 · 2^{d_t}`, `q · k_1 + v[i_t] ≥ p · d_t + v[2]`), **SIMULTANEOUSLY PROVING ALL THREE COLLATZ MAPS WITH ZERO `-ε` LOSS, ZERO `rpow`, ZERO `ζ(γ)`, ZERO INTEGRAL TEST, AND ZERO MULTIPLICATIONS**:
+    $$\sigma_\infty^T(x_t) \ge \frac{q}{q\ln 2 - p\ln 3}\ln x_t - C_T,\qquad \sigma_\infty^C(x_t) \ge \frac{p+q}{q\ln 2 - p\ln 3}\ln x_t - C_C,\qquad \sigma_\infty^S(\mathrm{oddPart}(x_t)) \ge \frac{p}{q\ln 2 - p\ln 3}\ln(\mathrm{oddPart}(x_t)) - C_S.$$
+  - **Exact 100%-Pure-`int`-Verified Tropical Ladder (`m = 2..13`)**:
+    * `m = 2..4` (`3, 9, 27` states): `1/4` (`2.390 / 2.987 / 0.597`), `1/3` (`3.059 / 4.078 / 1.020`), `3/8` (`3.557 / 4.890 / 1.334`).
+    * **`m = 5` (`81` states, `4` bits `v ∈ [0, 11]`)**: **`p/q = 2/5`** → **`c_T = 3.94163`, `c_C = 5.51828`, `c_S = 1.57665`** (**BEATS `2^k - 1` `3.729 / 5.172` with 81 4-bit integers!**).
+    * **`m = 7` (`729` states, `5` bits `v ∈ [0, 28]`)**: **`p/q = 5/12`** → **`c_T = 4.24823`, `c_C = 6.01833`, `c_S = 1.77010`** (`c_C > 6.0`, single 729-leaf `NineTree` chunk!).
+    * **`m = 8` (`2,187` states, `5`/`8` bits)**: **`3/7`** (`4.49816 / 6.42594 / 1.92778`, `v ∈ [0, 19]`) & **`19/44`** (`4.57150 / 6.54556 / 1.97406`, `v ∈ [0, 140]`).
+    * **`m = 9` (`6,561` states, `6` bits `v ∈ [0, 36]`)**: **`p/q = 4/9`** → **`c_T = 4.88102`, `c_C = 7.05037`, `c_S = 2.16934`** (`c_C > 7.0`!).
+    * **`m = 10` (`19,683` states, `7` bits `v ∈ [0, 80]`)**: **`p/q = 9/20`** → **`c_T = 5.03090`, `c_C = 7.29480`, `c_S = 2.26390`** (**`c_T > 5.0`!**).
+    * **`m = 11` (`59,049` states, `6` bits `v ∈ [0, 45]`)**: **`p/q = 5/11`** → **`c_T = 5.16055`, `c_C = 7.50625`, `c_S = 2.34570`** (**`c_C > 7.5`**, same state count as `KrasikovCert` `K = 11` with 6-bit additions!).
+    * **`m = 12` (`177,147` states, `7` bits `v ∈ [0, 67]`)**: **`p/q = 6/13`** → **`c_T = 5.37359`, `c_C = 7.85371`, `c_S = 2.48012`** (same state count as `KrasikovCert` `K = 12`!).
+    * **`m = 13` (`531,441` states, `7` bits `v ∈ [0, 111]`)**: **`p/q = 13/28`** → **`c_T = 5.46218`, `c_C = 7.99819`, `c_S = 2.53601`**!
+    * *(Context vs Applegate–Lagarias 2003)*: AL03's published `6.14316` is literally **`29 / (29 ln 2 - 14 ln 3) = 6.1431617`** (`p/q = 14/29`, obtained via `> 350M` depth-60 tree branches without a potential); our infinite-horizon potential sequence `1/3, 2/5, 4/9, 5/11, 6/13, …` tracks the exact same `k/(2k+1) → 1/2` (`6.952 / 10.428 / 3.476`) asymptote with orders-of-magnitude smaller pure-`ℕ` certificates!
+- **Part 3 — `[AT5]` Reload Verification & Constructive Real-Orbit Sanity Check**:
+  - `11/11` certificates in `experiments/al2003_stopping_time_certs.json` (`7` Tropical `m = 5..11` + `4` direct `W_k^{(γ)}` certs at `m = 5, 6`) reload-verified with `0` failures in pure Python `int`.
+  - Constructive `200`-step backward simulation from `x_0 = 8` on all 7 exported Tropical policies verified `x_t ≥ 5`, `x_t ≡ 2 mod 3`, exact `T^d(x) == 8`, exact `C^{d+k_1}(x) == 8`, exact `S^{k_1}(oddPart(x)) == 1`, exact `3^{k_1} x ≤ 8 · 2^d`, and exact potential invariant (producing concrete `39–75`-bit integers with actual observed `c_T = 6.24..11.12`, `c_C = 9.26..17.22`, `c_S = 3.02..6.10`!).
+
+
+### 11.51 Report AU: Complete Modular Equidistribution & Mixing Dichotomy of Collatz Orbits `mod M = 2^a · 3^b · m` (`#558`, 2026-11-27)
+- **Script & Output**: `experiments/modular_collatz_equidist_probe.py` → `experiments/modular_collatz_equidist_out.txt` (`4.53s`, exit `0`).
+- **Part 1 — `[AU1]` Exact Modular Collatz Operators `P_m` & `P_m^{syr}` on `ℤ/mℤ` (`gcd(m, 6) = 1`)**:
+  - **1-Step Exact Unit-Norm Obstruction (ALL `m ≥ 5`, verified `≤ 2.22e-16`)**:
+    * Compressed `P_m`: `f = δ_{-4^{-1}} - 1/m ∈ 1^⊥` satisfies `P_m f = δ_{-2^{-1}} - 1/m ⇒ ‖P_m|_{1^⊥}‖_2 == 1` (`1`-step `P_m^* P_m` fixes `-4^{-1}`!).
+    * Syracuse `P_m^{syr}`: `f = δ_0 - 1/m ∈ 1^⊥` satisfies `P_m^{syr} f = δ_{-3^{-1}} - 1/m ⇒ ‖P_m^{syr}|_{1^⊥}‖_2 == 1` (`s_a(-3^{-1}) = 0` for every `a ≥ 1`!).
+  - **2-Step Universal Pure-Translation Commutators (IDENTICAL UNIT `4^{-1} ∈ (ℤ/mℤ)^×` FOR BOTH MAPS!)**:
+    * **Compressed `P_m^2`**: `g_{10}(x) - g_{01}(x) = 4^{-1}(3x + 2) - 4^{-1}(3x + 1) = 4^{-1}` (weight `p_{01} p_{10} = 1/16`; adjoint `g_{01}^{-1}(g_{10}(x)) = x + 3^{-1}`).
+    * **Syracuse `(P_m^{syr})^2`**: `s_1(s_2(x)) - s_2(s_1(x)) = 8^{-1}(9x + 7) - 8^{-1}(9x + 5) = 4^{-1}` (weight `p_{(1,2)} p_{(2,1)} = 2^{4d-6}/(2^d - 1)^4 > 1/64` for every `d = ord_m(2) ≥ 3`, independent of `d`!).
+  - **ZERO-TRIG Pure-Algebra 5-Line `m`-Cycle Poincaré Inequality (Ideal for Lean 4 — ZERO `cos`, `π`, complex numbers, or Perron–Frobenius!)**:
+    For every odd `m ≥ 3` and `h : ℤ/mℤ → ℝ` with `∑ h_k = 0`, Cauchy–Schwarz over short arcs `d ≤ (m - 1)/2` gives
+    `∑_{e=0}^{m-1} (h_{e+1} - h_e)^2 ≥ (24 / (m^2 - 1)) ∑_k h_k^2` (exact equality at `m = 3`!).
+    Combined with the 2-step commutator identity, this proves universally for **EVERY `m ≥ 5` with `gcd(m, 6) = 1`**:
+    * **Compressed `P_m^2`**: `‖P_m^2|_{1^⊥}‖_2^2 ≤ 1 - (1 - cos(2π/m))/8 ≤ 1 - 3 / (2 (m^2 - 1))` ⇒ `‖P_m^k δ_r - Unif‖_{TV} ≤ (√m / 2) · (1 - 3/(4(m^2 - 1)))^{⌊k/2⌋}`.
+    * **Syracuse `(P_m^{syr})^2`**: `‖(P_m^{syr})^2|_{1^⊥}‖_2^2 ≤ 1 - (1 - cos(2π/m))/32 ≤ 1 - 3 / (8 (m^2 - 1))` ⇒ `‖(P_m^{syr})^k δ_r - Unif‖_{TV} ≤ (√m / 2) · (1 - 3/(16(m^2 - 1)))^{⌊k/2⌋}`.
+  - **Exact Spectral Gaps Across `m ∈ {5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35}`**:
+    * `P_m`: `ρ(P_m|_{1^⊥}) ∈ [0.669, 0.809]` (`ρ(P_5) = (1+√5)/4 = 0.8090`), `‖P_m^2|_{1^⊥}‖_2^2 ∈ [0.52385, 0.75435]` (`7.6×–200.4×` stronger than `3/(2(m^2-1))`), `‖P_m^4|_{1^⊥}‖_2^2 ∈ [0.116, 0.272]`.
+    * `P_m^{syr}`: `ρ(P_m^{syr}|_{1^⊥}) ∈ [0.528, 0.701]`, `‖(P_m^{syr})^2|_{1^⊥}‖_2^2 ∈ [0.28340, 0.53571]` (`45.9×–1,834.9×` stronger than `3/(8(m^2-1))`), `‖(P_m^{syr})^4|_{1^⊥}‖_2^2 ∈ [0.031, 0.076]`.
+  - **Exact 3-Adic Operator Identity (`b = 1..4`)**: `P_{3^b}^{syr} (I - (1/2) D) == (1/2) DA` (`err = 0.00e+00`), proving **`π_T(mod 3^b) == syrMeasure_b`** (`max diff ≤ 2.64e-16`, `mass(3|r) = 0`) — Compressed `T` and Syracuse `S` share the **exact same** `3`-adic stationary measure!
+- **Part 2 — `[AU2]` Exact Full-Period & Empirical CRT Product-Measure Verification**:
+  - **Exact Full-Period Identity**: `T^{12}(n) mod m` over all `2^{12} = 4,096` consecutive `n ≡ 1 (mod m)` matches `P_m^{12} δ_1` with **`max TV = 0.00e+00`** across all `m ∈ {5, 7, 11, 13, 35}` (exact CRT + Terras bijection!).
+  - **Fixed-Residue Mixing (`200,000` random `n ≡ 1 mod m` in `[2^{80}, 2^{81}]`, seed `42`)**: both `T^k` and `S^k` (`k = 4, 8, 12, 20`) match `P_m^k δ_1` and `(P_m^{syr})^k δ_1` to pure Monte Carlo noise (`|e| = 0.0008..0.0063`).
+  - **Complete CRT Product Measure on Composite `M = 2^a · 3^b · m` (`k = 20`, `200,000` samples)**:
+    * `M = 30 (2·3·5)`: `T^{20}` `TV(emp, CRT) = 0.00445` (vs `Unif = 0.3341`, `3|r = 0`) | `S^{20}` `0.00208` (vs `0.6667`, `3|r = 0`).
+    * `M = 45 (9·5)`: `T^{20}` `0.00425` (vs `0.4601`) | `S^{20}` `0.00453` (vs `0.4590`).
+    * `M = 70 (2·35)`: `T^{20}` `0.00639` (uniform!) | `S^{20}` `0.00437` (`Unif(Odd) × Unif(ℤ/35ℤ)`).
+    * `M = 90 (2·9·5)`: `T^{20}` `0.00775` (vs `0.4601`) | `S^{20}` `0.00453` (vs `0.6902`).
+
+
+### 11.52 Report AV: Extreme-Value Theory, Zero-`tsum` Le Cam Poisson Exceedances, 4-Line Longest-Run Gumbel Sandwich, & Erdős–Rényi (1970) New LLN (`#561`, 2026-11-27)
+- **Script & Output**: `experiments/collatz_evt_erdos_renyi_probe.py` → `experiments/collatz_evt_erdos_renyi_out.txt` (`7.75s`, exit `0`).
+- **`[AV1-1]` Syracuse Extreme Valuation `M_k = max_{j < k} v_2(3 S^j n + 1)` & Zero-`tsum` Le Cam Poisson Exceedances**:
+  - **Uniform Discrete Gumbel (3-line proof)**: `sup_{m ≥ 1} |(1 - 2^{-m})^k - exp(-k · 2^{-m})| ≤ 4 e^{-2}/k < 11/(20 k)` for ALL `k ≥ 2` (exact global sup `0.294390 / k`; for `k ≥ 10`: `0.276317 / k < 3/(10 k)`, exact asymptotic `2 e^{-2}/k = 0.270671 / k`).
+  - **Zero-`tsum` Finite-Convolution Le Cam Theorem**: using `Pois(a) * Pois(b) = Pois(a + b)` (Binomial theorem!) and 1-step `‖Bern(p) - Pois(p)‖_{ℓ^1(0..T)} ≤ 2 p(1 - e^{-p}) ≤ 2 p^2`, a 15-line `Finset.range (T + 1)` causal-convolution induction proves `(1/2) ∑_{t=0}^T |Bin(k, p)(t) - Pois(k p)(t)| ≤ k p (1 - e^{-p}) ≤ k p^2 = λ^2 / k` for EVERY `T ≥ 1` (verified at `k = 256, 1024`; `k = 1024, λ = 1 ⇒ TV = 0.000270 ≤ 0.000977`).
+- **`[AV1-2]` Compressed Collatz Longest Climbing Run `L_k^{odd}` (and `L_k^{even}` by bit-flip symmetry) — 4-Line Bernoulli-Induction Gumbel Sandwich**:
+  - From exact 1-line recurrence `q_k(m) = q_{k-1}(m) - r · q_{k - m - 1}(m)` (`r := 2^{-(m+1)}`, `k ≥ m + 1`), 4-line strong induction + Bernoulli's inequality with `β := r / (1 - 2 m r)` proves for **ALL `m ≥ 4, k ≥ m`** (ZERO Chen–Stein, ZERO Perron–Frobenius!):
+    `(1 - 2r)(1 - β)^{k - m} ≤ ℙ(L_k^{odd} < m) ≤ (1 - 2r)(1 - r)^{k - m}`.
+  - Verified across `k = 128..8192`: width `UB - LB ≤ 0.68 (log_2 k)/k` (`t = -1`), `≤ 0.31 (log_2 k)/k` (`t = 0`), `≤ 0.11 (log_2 k)/k` (`t = +1`), pinching exact `ℙ(L_k^{odd} < ⌊log_2 k⌋ + t)` to `exp(-2^{-(t+1)})` within `1.1–2.0 × 10^{-4}` at `k = 8192`!
+- **`[AV1-3]` Erdős–Rényi (1970) New LLN & Exact Collatz Upward-Excursion Critical Thresholds**:
+  - `50`-digit exact constants (`binRate(α) = α ln(2α) + (1 - α) ln(2(1 - α))`):
+    * `1 / log 2 = 1.4426950409...` (longest `1^L` climbing run threshold, `α_+(c) = 1` for `c ≤ 1/log 2`),
+    * `binRate(log 2 / log 3) = 0.0346881852...`,
+    * **Compressed `T` exact upward-drifting critical duration**: **`c_crit^T = 1 / binRate(log 2 / log 3) = 28.82825934...`** (`2882/100 < c_crit^T < 2883/100`, refining `≈ 28.88`),
+    * **Syracuse `S` exact upward-drifting critical duration**: **`c_crit^S = c_crit^T / log_2 3 = 18.18860656...`** (`1818/100 < c_crit^S < 1819/100`, via exact identity `I_{Geom}(log_2 3) == (log_2 3) · binRate(log 2 / log 3)`!).
+  - Exact 10-line elementary Lean proof: upper bound via union bound `≤ k · exp(-L · binRate(α_+ + ε))`; lower bound via `⌊k / L⌋` disjoint blocks × Stirling lower bound `(1 / (L + 1)) exp(-L · binRate(α_+ - ε))` (reusing `CollatzLargeAndModerateDeviations`).
+- **`[AV1-4]` Empirical Verification on Actual Collatz Orbits (`100,000` random `n ∈ [2^{700}, 2^{701}]`, seed `42`, `k = 64, 128, 256`)**:
+  - `S^{256}` Gumbel (`r = -1, 0, +1, +2`): `0.1360/0.1353`, `0.3713/0.3679`, `0.6094/0.6065`, `0.7818/0.7788`; `Poisson(1)` `N_{256, 8}` (`t = 0..3`): `0.3713/0.3679`, `0.3650/0.3679`, `0.1836/0.1839`, `0.0613/0.0613`.
+  - `T^{256}` Longest Climbing Run `P(L_{256}^{odd} < 8 + t)` (`t = -1..+2`): `0.3658/0.3642`, `0.6098/0.6087`, `0.7816/0.7824`, `0.8856/0.8854`.
+  - `T^{256}` Erdős–Rényi `W_{256, c}`: `c = 2 (L=11): 0.8543 → 0.9518`, `c = 5 (L=27): 0.7007 → 0.8052`, `c = 10 (L=55): 0.6157 → 0.7198`, `c = 28.83 (L=159): 0.5318 → 0.6309` (finite-`k` `O((log log k)/log k)` Stirling lag).
+
+
+### 11.53 Report AW: Garner (1981) Stopping-Time Equality `σ(n) = σ_coeff(n)` & Korec (1994) Sharp Power-Saving Descent (`#568`, 2026-11-27)
+- **Script & Output**: `experiments/garner_korec_probe.py` → `experiments/garner_korec_out.txt` (`2.00s`, exit `0`).
+- **Part 1 — `[AW1]` Garner (1981) Stopping-Time Equality `σ(n) = σ_coeff(n)`**:
+  - **Exact Criterion & 2-Line Sharp Bound**: Along any surviving Terras trajectory (`3^{S_j} > 2^j` for `1 ≤ j < k`), `C_k(n) = ∑_{b_j=1} 3^{s-1-S_j} 2^j ≤ s · 3^{s-1}` (`1.386×` of the exact Sturmian maximum `C_max(s) ∼ (1/(2 ln 2)) · s · 3^{s-1} = 0.721348 · s · 3^{s-1}`), so `σ(n) = σ_coeff(n) = k` (`s = ⌊k log 2 / log 3⌋` unique!) AUTOMATICALLY whenever `n > N_crit(k) := ⌊s · 3^{s-1} / (2^k - 3^s)⌋`.
+  - **Exhaustive Direct Verification (`[2, 1,200,000]`)**: **`0` mismatches** (`max σ(n) = max σ_coeff(n) = 224` at `n = 1,126,015`; `81` on `[2, 10,000]` at `703`; `135` on `[2, 125,000]` at `35,655`).
+  - **Exact Unconditional `K_garner` Milestones (ZERO Barina, ZERO PNT, ZERO Baker!) & Fast Terras-Filtered `rfl` Recipe**:
+    * Because `max_{k ≤ 26} N_crit(k) = 31` (`k = 8`), EVERY `n ≥ 32` with `σ_coeff(n) ≤ 26` is already proved! Only integers surviving `26` Terras steps need checking!
+    * `N_0 = 2,000` (`~0.1s` `rfl`): **`K_garner = 148`** (`max N_crit = 1,185` at `k = 65`).
+    * **`N_0 = 99,729` (ONLY `1,516` integers survive 26 Terras steps; `3,217` survive 16 steps → `< 1s` `rfl`!)**: **`K_garner = 1,538`** (zero new records between `k = 485` and `k = 1,538`!).
+    * **`N_0 = 1,165,905` (`17,966` integers survive 26 Terras steps, ZERO reach `σ_coeff ≥ 225`!)**: **`K_garner = 5,754`** (2-line bound) / **`6,808`** (Sturmian `C_max`), before `q_9 = 15,601` (`k = 24,727`, `N_crit = 285.8M`).
+  - **Unconditional Power-Saving Density `1`**: Combining `σ_coeff(n) ≤ ⌊log_2 X⌋` on `1 - O(X^{-δ_1})` with `PostRhinMCycles` (`κ = 13.3`, zero-PNT) makes `N_crit(k) = O((log X)^{14.3}) ≪ X^{1/2}`, proving **`#{n ∈ [2, X] : σ(n) ≠ σ_coeff(n)} ≤ C · X^{1 - δ_1 + ε}`** with **`δ_1 = 1 - H_2(log 2 / log 3) = 0.0500445 > 1/20`**!
+- **Part 2 — `[AW2]` Korec (1994) Sharp Power-Saving Descent `inf_k T^k(n) < n^θ` (`∀ θ > log 3 / log 4`)**:
+  - **3-Line Unconditional Additive Bound & Dyadic Upgrade**: `C_k(n) < 2^k · 3^{S_k(n)}` holds unconditionally for ALL `k ≥ 0, n` by 3-line induction (`T^k(n) < 3^{S_k}(n/2^k + 1)`). Splitting `[1, X]` into dyadic blocks `[Y/2, Y]` with `k = ⌊log_2 Y⌋ - 2` eliminates the single-block `2^k / X` remainder penalty, yielding the **EXACT SHARP KOREC EXPONENT**:
+    $$\delta_{\mathrm{dyadic}}^*(\theta) \;=\; \frac{\mathrm{binRate}(\theta \log 2 / \log 3)}{\log 2} \;=\; 1 - H_2\!\left(\theta \frac{\log 2}{\log 3}\right)$$
+    (`1.004×–1.050×` sharper than single-block `sup_c min(1 - c, c · binRate(p(c, θ))/ln 2)`!).
+  - **Exact 50-Digit Constants & Certified Table**:
+    * **`θ_crit = log 3 / log 4 = 0.79248125...`** (`79248/100000 < θ_crit < 79249/100000 < 4/5`).
+    * `θ = 4/5 (0.80)`: **`δ* = 0.0000649`** (`> 6/100000`, `X^{0.999935}`; single-block `0.0000647`).
+    * `θ = 0.85`: **`δ* = 0.0038034`** (`> 1/263`, `X^{0.996197}`; single-block `0.0037158`).
+    * `θ = 0.90`: **`δ* = 0.0133191`** (`> 1/76`, `X^{0.986681}`; single-block `0.0128313`).
+    * `θ = 0.95`: **`δ* = 0.0286898`** (`X^{0.971310}`; single-block `0.0274034`).
+    * `θ = 1.00`: **`δ* = 0.0500445`** (`5004/100000 < δ*(1) < 5005/100000`, `> 1/20`, `X^{0.949956}` exact Terras–Korec; single-block `0.0476594`).
+    * Near-threshold scaling: `δ*(θ) ∼ 1.1489 · (θ - log 3 / log 4)^2`.
+  - **Generalized Matthews–Watts Korec Threshold**: for `d`-branch map with multipliers `(m_0, ..., m_{d-1})`, **`θ_crit(MW) = (1/d) ∑ log_d(m_r)`** (`3x + d` all odd `d ≥ 1`: `log 3 / log 4 = 0.792481`; `d = 3, m = (1, 2, 4)`: `log 2 / log 3 = 0.630930`; `m = (1, 2, 5)`: `0.698634`; `5x + 1`: `1.160964` expansive). Remains the sharpest unconditional **power-saving** descent theorem (complementing `KrasikovCert13` `π_1(X) ≥ X^{0.86}` and `CollatzSubpolynomial` `inf T^k(n) < n^ε` with `O((log X)^{-A})` error).
+
+
+### 11.54 Report AX: Symbolic/Metric Entropy, Abramov–Kac Proportionality & Golden-Mean Parry MME Blueprint (`[AX1]`) + Wall-1 Scale-by-Scale `w^{0.45}`-Tilted 4-Term AM-GM (`[AX2]`) (`#575`, 2026-11-27)
+- **Script & Output**: `experiments/entropy_parry_and_scale_amgm_probe.py` → `experiments/entropy_parry_and_scale_amgm_out.txt` (`9.38s`, exit `0`).
+- **Part 1 — `[AX1]` Complete Zero-`MeasureTheory` / Zero-`tsum` Symbolic & Metric Entropy Blueprint (`Collatz/CollatzSymbolicEntropyAndParryMME.lean`)**:
+  - **Exact Radon–Nikodym Density & `C`-Invariance of `μ_C` on Golden-Mean Subshift `W(C)` (`k = 1..14`, ALL `Fib(k + 2)` `11`-free cylinders)**:
+    * `2`-adic Haar is **NOT** `C`-invariant (`μ_Haar(C^{-1}(0)) = 3/4 ≠ 1/2 = μ_Haar(0)`!).
+    * The unique smooth `C`-invariant measure `μ_C` (Markov `π = (2/3, 1/3)`, `P(0→0) = P(0→1) = 1/2, P(1→0) = 1`) has the **EXACT piecewise-constant Radon–Nikodym density** `d μ_C / d μ_Haar = (4/3) · 1_{2ℤ_2} + (2/3) · 1_{2ℤ_2 + 1}` on **EVERY `11`-free cylinder** (`max|μ_C - RN · μ_Haar| = 0.00e+00`, `max|μ_C(C^{-1} w) - μ_C(w)| = 0.00e+00`, giving a 4-line direct `ℤ_2` proof of `C`-invariance!).
+    * Exact Shannon entropies: `H_k(μ_C) == (2/3)(k - 1) log 2 + H_e(1/3)` (`err ≤ 5.77e-14`) ⇒ **`h_{μ_C}(C) = (2/3) log 2 = 0.46209812...`**; `H_k(μ_Parry) == (k - 1) log φ + H_e(π_Parry)` (`err ≤ 4.62e-14`) ⇒ **`h_{μ_Parry}(C) = h_top(C) = log φ = 0.48121183...`** (certified Lean brackets `46209/100000 < (2/3) log 2 < 46210/100000 < 48121/100000 < log φ < 48122/100000`, unique max of `H_e(p)/(1 + p)` at `p* = 1/φ^2 = 0.381966`!).
+    * **Parry MME Drift Discovery**: `λ_{μ_Parry}(C) = π(1) log 3 - π(0) log 2 = -0.19791704... < -0.09589402... = λ_{μ_C}(C)` — Parry MME beats `μ_C` on entropy (`+0.01911`) **AND drifts down `2.063914×` FASTER**!
+  - **Syracuse `S` Exact Zero-`tsum` Finite-Truncation Kac & Abramov Identities (5-line induction on `M`)**:
+    * `E[τ_M] = 2 - 2^{-(M - 1)} → 2 = 1 / μ_Haar(ℤ_2^×)` (`err = 0.0e+00`),
+    * **`H(Geom_M) = (2 - 2^{-(M - 2)}) log 2 → 2 log 2 = h_Haar(S)`** (`err = 0.0e+00`, zero `tsum`!).
+  - **Exact 3-Map Abramov–Kac Proportionality Law & Universal Time-Change Invariant**:
+    * `h(T) : h_{μ_C}(C) : h(S) = log 2 : (2/3) log 2 : 2 log 2 = 1 : 2/3 : 2 == λ(T) : λ(C) : λ(S)`,
+    * **`h / |λ| = 2 log 2 / log(4/3) = 4.81884168...`** — **IDENTICAL across all 3 maps** (literally our **`4.82×` past Terras** horizon factor!).
+- **Part 2 — `[AX2]` Wall-1 Scale-by-Scale Check of Cutoff-Free `w^{0.45}`-Tilted 4-Term AM-GM (`k = 8..12`, up to `N = 531,441`)**:
+  - **Direct Adversarial PGA (`Z ≥ 0.70 · z_1^k`, `k = 8..11`, `N = 6,561..177,147`)**: `max R_4^{0.45}` drops geometrically **`1.26950 (k=8, Z=20.3) → 1.18485 (k=9, Z=30.0, ×0.9333) → 1.10242 (k=10, Z=45.0, ×0.9304) → 1.02144 (k=11, Z=67.9, ×0.9265)`** (accelerating contraction, crossing `< 1` at `Z ≈ 74`; at `k = 12, N = 531,441, Z = 146.1`: `align_neg1 = 0.80879`, `align_0 = 0.78765`).
+  - **KEY STRUCTURAL FINDING — Contraction Is 100% UNIFORM Across ALL Scales `j = 1..k` (NOT a Coarse/Fine Artifact!)**:
+    * On the `k = 11` PGA adversary: **isolated single-scale ratio `ρ_j`** stays uniformly **`0.875..0.900`** across EVERY scale `j = 1..11` (`j=1: 0.881`, `j=2: 0.875`, `j=3: 0.894`, `j=4..9: 0.896..0.900`, `j=10,11: 0.900`), AND **cumulative telescoping step factor `R_4(f_{≤ j}) / R_4(f_{≤ j-1})`** stays strictly `< 1` at **EVERY SINGLE SCALE** (`0.867, 0.879, 0.906, 0.939, 0.953, 0.948, 0.946, 0.943, 0.942, 0.940, 0.937` — improving at finer scales!).
+    * On `k = 12` extremal templates (`align_neg1`, `align_0`): `ρ_j = 0.896` and telescoping step `= 0.924..0.929` uniformly across `j = 6, 9, 12`.
+    * Cross-scale alignment lifts `R_4` slightly above independent-scale product (`1.0214` vs `C_mean · ∏ ρ_j = 0.6909`, i.e., `0.937` vs `0.900` per scale), yet EVERY scale `j` still contracts strictly (`≤ 0.937`), pinpointing a **uniform scale-by-scale conditional contraction lemma** `E[exp(∑_{i=1}^4 α_i X_j(y_i)) | ℱ_{j-1}] ≤ θ · E[exp(X_j) | ℱ_{j-1}]` (`θ ≈ 0.94 < 1`) as the exact analytical target to close Wall 1!
+
+
+### 11.55 Report AY: Single-Scale Frustration Audit & **WALL-1 BARRIER 10** (`0^L`-Stopping-Time Dyadic `𝔽_3` Coboundary Refutation of Pure Harnack-Cone Contraction!) (`#578`, 2026-11-27)
+- **Script & Output**: `experiments/single_scale_frustration_probe.py` → `experiments/single_scale_frustration_out.txt` (`20.71s`, exit `0`).
+- **Part 1 — `[AY1-1]` Unweighted Single-Scale Excess Ratio `θ_1(j, δ)` (`j = 4..8`, `V(M) ∈ [0, 0.51488]`, `γ = 0.45`)**:
+  - **Explicit zero-carry localized support `[0, N_p / L)` at `j = 8` (`N_p = 2,187`)**: `θ_1 = 0.65985 (L = 512) → 0.68494 (L = 4) → 0.69455 (L = 1)` (localized zero-carry alone does NOT blow up because `B_{c, i} ≠ 0` jumps out of `[0, 4)`).
+  - **Direct Adversarial PGA `θ_1(j, δ)`**:
+    * Small `δ = 0.01`: climbs monotonically **`0.8805 (j=4) → 0.9003 (5) → 0.9193 (6) → 0.9326 (7) → 0.9407 (8)`** (`→ 1^-`).
+    * Saturated `δ = 0.45`: continuous PGA gets trapped in local optima around `θ_1 ≈ 0.778..0.793` (`ρ_1 ≈ 0.931..0.936`), **HOWEVER** discrete SA (`[AY1-2]`) and the `0^L`-coboundary (`[AY1-4]`) **DECISIVELY BEAT** continuous PGA (`ρ_1 = 0.9451` at `j = 8`, converging to `1.0000` as `j → ∞`!).
+- **Part 2 — `[AY1-2]` Exact Combinatorial `3`-Coloring Frustration Numbers `F_4(j), F_{≥3}(j), F_{≥2}(j)` (`j = 2..8`)**:
+  - **Exact `2+ / 2-` Top-Trit Sign Balance** (`A_{c, i} mod 3 ∈ {+1, -1}`): verified for ALL 9 classes `c = 0..8`.
+  - **`F_4(j) = max_s ℙ(all 4 terms hit cold)`** (`no-frustration ceiling = 1/3 = 0.33333`, i.i.d. `= 1/81 = 0.01235`, `s ≡ 0`: `0.0436`):
+    * `j = 2` (**EXHAUSTIVE**, `27` colorings): `F_4 = 0.11111` (`33.3%` of `1/3`), `ρ_1 = 0.91085`
+    * `j = 3` (**EXHAUSTIVE**, `19,683` colorings): `F_4 = 0.10288` (`30.9%`), `ρ_1 = 0.90649`
+    * `j = 4` (SA, `27` fibers): `0.11523` (`34.6%`), `ρ_1 = 0.92094`
+    * `j = 5` (SA, `81` fibers): `0.13626` (`40.9%`), `ρ_1 = 0.92978`
+    * `j = 6` (SA, `243` fibers): `0.15028` (`45.1%`), `ρ_1 = 0.93351`
+    * `j = 7` (SA, `729` fibers): `0.16100` (`48.3%`), `ρ_1 = 0.93938`
+    * `j = 8` (SA, `2,187` fibers): **`0.17702` (`53.1%` of `1/3`!), `ρ_1 = 0.94506`** — climbing steadily with NO `< 1/3` frustration barrier!
+- **Part 3 — `[AY1-3]` Weighted Conditional Contraction (`ℱ_{k-1}` Coarse Weight `W`, `k = 8, 9`, `V(M_k) ≥ 0.40`)**:
+  - `k = 8` (`2,187` fibers): `W_align_neg1: max ρ_8 = 0.97441 (θ_W = 0.9122, conc 377×)` | `W_align_0: 0.97479 (0.9136, 413×)` | `W ≡ 1: 0.93916` | **Arbitrary zero-carry Dirac `W_arb`: `1.02340 > 1` (`θ_W = 1.0729`)**.
+  - `k = 9` (`6,561` fibers): `W_align_neg1: max ρ_9 = 0.95977 (θ_W = 0.8692, conc 806×)` | `W_align_0: 0.95931 (0.8681, 881×)` | `W ≡ 1: 0.93871` | **Arbitrary Dirac `W_arb`: `1.01795 > 1` (`θ_W = 1.0553`)**.
+- **Part 4 — `[AY1-4]` MAJOR DISCOVERY: WALL-1 BARRIER 10 (`0^L`-Stopping-Time Dyadic `𝔽_3` Coboundary — Rigorous Refutation of Pure Harnack-Cone Contraction for ALL `K_2^m`!)**:
+  - **Exact Construction**: For `u = a / 3^{j-1} ∈ [0, 1)`, read binary bits `b_1(u), b_2(u), …` until the **first occurrence of `L` consecutive `0`-bits (`0^L`)** at stopping time `T_L(u)`, and set:
+    $$s_L(a) \;:=\; \sum_{r=1}^{T_L(u)} (-1)^{r-1} b_r(u) \pmod 3, \qquad M_j(a + d \cdot 3^{j-1}) \;:=\; \begin{cases} 1 - 2\varepsilon & \text{if } d = s_L(a), \\ 1 + \varepsilon & \text{if } d \ne s_L(a) \end{cases}$$
+    (with `ε = 1/3`, giving `M_j ∈ {1/3, 4/3, 4/3} ⊂ [1/3, 39/25]`, exact fiber mean `= 1`, exact `E[M_j^{-1} | 3^{j-1}] = 3/2` on EVERY fiber!).
+  - **Exact Algebraic Coboundary Lock**: Every branch of **FULL `K_2^m`** has the exact form `y = (2^v t + B) mod 3^j` with `v ≥ 1` and `0 ≤ B < 2^v`. Whenever `T_L(u) ≥ v + L` (prob `≥ 1 - V_max · 2^{-L}`) and `B / 3^{j-1}` causes no carry into bit `T_L(u) - v`, the shifted point `u_v = {2^v u + B / 3^{j-1}}` locks onto the **EXACT SAME** `0^L` block at `T_L(u_v) = T_L(u) - v`, yielding:
+    $$s_L(y \bmod 3^{j-1}) \;\equiv\; \left\lfloor\frac{2^v a + B}{3^{j-1}}\right\rfloor + (-1)^v s_L(a) \pmod 3 \;\Longrightarrow\; M_j(y) \;=\; M_j(t) \quad\text{SIMULTANEOUSLY for ALL } v \le V_{\max}!$$
+  - **Rigorous Asymptotic Barrier 10 Theorem**: Fix **ANY** Harnack cone `ℋ(c_min, c_max)` (`0 < c_min < 1 < c_max`), **ANY** `m ≥ 1`, **ANY** `q > 0`, and **ANY** `K ≥ 1`. Choose `V_max = 10 K + 20`, `L = ⌈(q + 1) K log_2 3⌉ + 20`, `R = 2 K L 2^L`, `j_1 ≥ R + L + 2 K + V_max + 2 m + 30`, and stack `f(y) := ∏_{r=1}^K M_{j_1 + r - 1}(y mod 3^{j_1 + r - 1})`. Then:
+    1. `f ∈ ℋ(c_min, c_max)` **EXACTLY** with **`E[f^{-q}] = ψ(-q)^K → +∞`** (`ψ(-q) = ((1 - 2ε)^{-q} + 2(1 + ε)^{-q})/3 > 1` exact by tower property).
+    2. On `G = ⋂_{r=1}^K G_r` (`ℙ(G^c) ≤ 20 K^2 · 2^{-L}`), EVERY branch `v ≤ V_max` of **FULL `K_2^m`** satisfies `f(y) == f(t)` identically, while the tail `v > V_max` contributes `≤ δ_K · f(t)` (`δ_K = O(V_max^{m-1} 8^{-K})`), so `(K_2^m f)(3^m t + c) ≤ (1 + δ_K) h_{m+1}(c) f(t)`.
+    3. Hence **`E[(K_2^m f)^{-q}] / E[f^{-q}] ≥ (1 - o_K(1)) · Z_{m+1}(-q) > 1`** (`Z_2(-1) = 1.6705`, `Z_3(-1) = 2.0310`, `Z_3^{(2)}(-1) = 2.1186`), **RIGOROUSLY REFUTING**:
+       - Global Foster–Lyapunov contraction `E[(K_2^m f)^{-q}] ≤ θ E[f^{-q}] + C` (`θ < 1`) on `ℋ(c_min, c_max)` for **ALL `m ≥ 1`, `q > 0`** (both `(K_2^{(J)})^m` AND FULL exact `K_2^m`!), AND
+       - Single-scale frustration / contraction: **`lim_{j → ∞} F_4(j) = 1/3`** and **`lim_{j → ∞} ρ_1(j) = 1.0000`**!
+  - **Finite-`j` Numerical Verification (`j = 6..13`)**:
+    * Single-scale `M_j`: `j = 6 (L=2): ok_x2 = 0.9095, F_4 = 0.08230, ρ_AMGM = 0.9100, R_K2 = 1.5121 (0.905*Z_2), R_{K2^2} = 1.7362 (0.855*Z_3)` → `j = 8 (L=2): F_4 = 0.13739 (41.2%), R_K2 = 1.5630 (0.936*Z_2), R_{K2^2} = 1.8162 (0.894*Z_3)` → **`j = 13 (L=3, N_p = 531,441): ok_x2 = 0.9575, F_4 = 0.17309 (51.9% of 1/3!), ρ_AMGM = 0.9410, R_trunc2 = 1.9473 (0.919*Z_3^{(2)})`**!
+    * **Multi-scale consecutive stacking ALREADY breaks `R > 1` on FULL `K_2^2` at tiny `N = 3^{11} = 177,147`**: `K = 5` (`j = 7..11`, exact `Z_in = 7.5938`) gives **`FULL K_2 R_1 = 1.12316 > 1`**, **`FULL K_2^2 R_2 = 1.07389 > 1`**, **`(K_2^{(2)})^2 R_{t2} = 1.43247`**; `K = 6` (`j = 6..11`, `Z_in = 11.3906`) gives `FULL K_2^2 R_2 = 0.88286` (beating all Report AL PGA records `0.8003` at `Z = 9.65`!) and `(K_2^{(2)})^2 R_{t2} = 1.28921 > 1`!
+    * Why finite-`k` PGA (`k ≤ 12`, Reports AK–AX) missed it: `L = 4` needs `j ≳ 25`, `L = 10` needs `j ≳ 650`.
+  - **CRITICAL WALL-1 STRATEGIC REDIRECT (Structural Separation: Tao's `h_k` vs Barrier-10 `M_j`)**:
+    * Diagnostic at `N = 3^9 = 19,683`: **Tao's true `h_9 / h_8`** has `V = 0.0294`, `E|Δ_{+1}| = E|Δ_{+3^7}| = 0.1914` (`1.00×` isotropic), and `max|FFT| = 0.01501` (`ξ = 8192`); **Barrier-10 `M_9`** has `V = 0.5000`, `E|Δ_{+3^7}| / E|Δ_{+1}| = 0.4634 / 0.0658 = 7.04×` (Archimedean-smooth, `3`-adically rough!), and an **`O(1)` low-frequency Archimedean Fourier spike `|\widehat{M_9}(4)| = 0.11664`** (persisting as `Θ_L(1)` as `j → ∞`!) that **directly violates `TaoProp117` (`|\widehat{h_k}(ξ)| ≤ C · 3^{-c k}`)**!
+    * **Verdict**: The pure Harnack cone `ℋ(c_min, c_max)` is **PROVEN INSUFFICIENT** to close Wall 1 (`E[h_k^{-q}] ≤ C_q`). Any genuine proof of Wall 1 **MUST** use an invariant of `h_k = K_2^{k-1}(1)` that excludes `s_L(a / 3^{j-1})` — specifically **`TaoProp117` Fourier decay (`|\widehat{h_k}(ξ)| → 0`)**, `3`-adic regularity / martingale variance decay `V(h_j / h_{j-1}) → 0`, or direct `K_2` renewal analysis of `h_k` itself!
+
+
+### 11.56 Report AZ: Unified Pure-`ℕ` Lean Blueprint for `Collatz/Wall1AmenabilityAndCoboundaryBarriers.lean` (Barriers 9 & 10 + 8-Line Fejér Fourier Spike) (`#580`, 2026-11-27)
+- **Script & Output**: `experiments/wall1_barriers_9_10_blueprint_probe.py` → `experiments/wall1_barriers_9_10_blueprint_out.txt` (exit `0`).
+- **Part 1 — `[AZ1]` `B_max`-Free Pure-`ℕ` Integer Coboundary Lock & Exact `Finset.card` Bad-Set Bound (ZERO Real Analysis, ZERO Probability!)**:
+  - **3-Line Pure-`ℕ` Floor Formula**: With `rem_0 = a`, `rem_r = (2 rem_{r-1}) % N_p`, `b_r = (2 rem_{r-1}) // N_p`, `q_r = ⌊2^r a / N_p⌋`, `τ(a) = first r ≤ R` with `b_{r-L+1} = … = b_r = 0`:
+    $$s_L(a) \;:=\; (-1)^{\tau(a) - 1} \cdot \left\lfloor \frac{2^{\tau(a)} a}{N_p} \right\rfloor \pmod 3 \qquad (\text{verified 100\% identical to } \sum_{r=1}^\tau (-1)^{r-1} b_r(a) \bmod 3!).$$
+  - **Key `B_max`-Free Simplification**: Every branch `y = 2^v t + B` of `K_2^m` satisfies `0 ≤ B < 2^v`, so `2^{τ - v} B < 2^τ` ALWAYS! Hence the **SINGLE `B_max`-free good set**
+    $$G \;:=\; \{a < N_p : \tau(a) \ge V_{\max} + L,\; \tau(a) \le R \text{ hits } 0^L,\; \mathrm{rem}_{\tau(a)}(a) + 2^{\tau(a)} \le N_p\}$$
+    guarantees `⌊2^{τ - v} a_v / N_p⌋ = ⌊2^τ a / N_p⌋ - 2^{τ - v} q_v` EXACTLY in `ℕ`, proving `s_L(a_v) ≡ q_v + (-1)^v s_L(a) (mod 3)` in **3 lines of `ZMod 3` arithmetic** ⇒ **`v_L((2^v t + B) mod 3^j) == v_L(t)`** for `v_L(a + d N_p) := if d = s_L(a) then -2 else +1` (`0` violations across **7,731,252** checks on `K_2^{(2)}` `j = 8..12` and `(K_2^{(2)})^2` `j = 12, 13`!).
+  - **Exact Pure-`ℕ` `Finset.card` Bound** (using ONLY the bijection `a ↦ (2^r a) % 3^{j-1}` since `gcd(2, 3) = 1` + geometric sum `∑_{r=1}^R 2^r < 2^{R+1}`):
+    $$\frac{\#\mathrm{Bad}}{3^{j-1}} \;\le\; \frac{V_{\max}}{2^L} \;+\; \left(1 - 2^{-L}\right)^{\lfloor R/L \rfloor} \;+\; \frac{V_{\max} + 3 \cdot 2^R}{3^{j-1}} \;\le\; \frac{V_{\max} + 2}{2^L}$$
+    (for `R = L^2 · 2^L` and `3^{j-1} ≥ 2^L (V_max + 3 · 2^R)` — ZERO measure theory!).
+- **Part 2 — `[AZ2]` Unified 5-Line Proof of Barrier 9 (`v_L ∈ 1^⊥`, ZERO Kesten / Group Theory / Trig!)**:
+  - Since `E_d[v_L^2] = 2` on EVERY fiber and `v_L(y_i) v_L(y_j) ≥ -2` on `G^c`, EVERY symmetric positive affine sum `S` satisfies:
+    $$\frac{\langle v_L, S v_L \rangle_{L^2}}{\|v_L\|_2^2} \;\ge\; Z_{m+1}(-q) \cdot \left(1 - 2 \frac{\#\mathrm{Bad}}{3^{j-1}}\right) \;\ge\; Z_{m+1}(-q) \cdot \left(1 - \frac{2(V_{\max} + 2)}{2^L}\right) \;\xrightarrow{L \to \infty}\; Z_{m+1}(-q) > 1!$$
+  - Verified directly on ALL FIVE Report AR operators:
+    * Finite-`j` (`j = 8, L = 2` → `j = 12, L = 3`): `K_2^{(2)} q=0.5: 1.0101 > 1` (`83.4% Z`); `(K_2^{(2)})^2 q=1.0: 1.5371 > 1`; `(K_2^{(3)})^2 q=1.0: 1.4753 > 1`.
+    * Large-`j` asymptotic (`L = 2 → L = 8`): **ALL FIVE** exceed `1.0` already at `L = 2` (`1.1188, 1.8010, 1.7337, 1.1366, 1.0990`) and hit **`99.8%–99.9%` of exact `Z_{m+1}(-q)`** by `L = 8` (`1.2093/1.2108`, `2.1141/2.1186`, `2.0737/2.0785`, `1.3261/1.3288`, `1.3111/1.3141`), with the proved 5-line global LB exceeding `1.0` at explicit `L_min = 6..8` (`LB = 1.038..1.494`)!
+- **Part 3 — `[AZ3]` 8-Line Algebraic Fejér Triangle-Kernel Proof of Persistent `Θ_L(1)` Fourier Spike (ZERO Trig Bounds, ZERO Integrals!)**:
+  - Set `H := ⌊3^{j-1} / 2^{L+1}⌋`, `T_I := (1/H^2)(1_{[0, H)} * 1_{[0, H)})` (`supp T_I = [0, 2H-2]`, `∑ T_I = 1`), and `ψ(a + d N_p) := N_p · T_I(a) · ω^d` (`ω = e^{2πi/3}`):
+    1. For every `a ∈ [0, 2H-2]`, `2^L a < 2^{L+1} H < 3^{j-1}` (since `3^{j-1}` odd) ⇒ **`s_L(a) == 0`** (`1` line `omega`!).
+    2. **`⟨v_L, ψ⟩ == -1` EXACTLY** (since `-2 + ω^{-1} + ω^{-2} = -3`).
+    3. **`∑_{ξ ≡ 1 (mod 3)} |\widehat{ψ}(ξ)| == N_p / H` EXACTLY** (by discrete Parseval on `1_{[0, H)}`, `H < N_p`!).
+    4. Parseval gives **`max_{ξ ≡ 1 (mod 3)} |\widehat{v_L}(ξ)| ≥ H / 3^{j-1} → 2^{-(L+1)}`** and **`max_{ξ ≡ 1 (mod 3)} |\widehat{M_j}(ξ)| ≥ H / 3^j → 1 / (3 · 2^{L+1})`**!
+  - Verified at `j = 11` (`N = 177,147`) across `L = 2, 3, 4, 5`: `⟨v_L, ψ⟩ = -1.000000`, `L^1(\widehat{ψ})/(N_p/H) = 1.00000000`, Fejér LB `0.12500, 0.06249, 0.03125, 0.01561` vs exact global argmax **`ξ^* = (-1)^L · 2^L ≡ 1 (mod 3)`** (`+4: 0.35041`, `-8: 0.22658`, `+16: 0.13493`, `-32: 0.07976`), `j`-invariant to `3+` decimals across `j = 8, 10, 12`, directly refuting `TaoProp117`'s `sup_{3 ∤ ξ} |\widehat{h_j}(ξ)| → 0`!

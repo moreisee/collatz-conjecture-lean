@@ -173,3 +173,13 @@ public import Collatz.Wall1SobolevAndSpectralGap
 public import Collatz.MahlerThreeHalvesAndFLP
 public import Collatz.ApplegateLagariasTreeGrowth
 
+-- Phase 14b: Finite-Field Collatz Trichotomy, 2-Adic Multifractal Dimension, Applegate–Lagarias Stopping-Time Lower Bound, Stone Local CLT, Modular Equidistribution, Garner & Korec Power Saving, Strassen Functional LIL, & Wall-1 Barriers 9–10
+public import Collatz.FiniteFieldCollatzTrichotomy
+public import Collatz.TwoAdicMultifractalDimension
+public import Collatz.ApplegateLagariasStoppingTimeLowerBound
+public import Collatz.CollatzLocalCLT
+public import Collatz.ModularCollatzEquidistribution
+public import Collatz.GarnerAndKorecPowerSaving
+public import Collatz.CollatzStrassenFunctionalLIL
+public import Collatz.Wall1AmenabilityAndCoboundaryBarriers
+

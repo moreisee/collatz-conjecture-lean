@@ -1,0 +1,85 @@
+Report AZ Probe: Unified Lean Blueprint for Wall-1 Barriers 9 & 10 (#580)
+======================================================================================================================
+======================================================================================================================
+PART 1: [AZ1] PURE-N INTEGER COBOUNDARY LOCK (B_max-FREE!) & EXACT FINSET.CARD BAD-SET BOUND
+======================================================================================================================
+  KEY SIMPLIFICATION (B_max VANISHES COMPLETELY!):
+    Every branch y = 2^v t + B of K_2^m satisfies 0 <= B < 2^v, so 2^{tau - v} * B < 2^tau ALWAYS!
+    Hence the SINGLE B_max-free condition:  tau(a) >= V_max + L, tau(a) <= R, rem_{tau}(a) + 2^{tau(a)} <= Np
+    guarantees rem_{tau}(a) + 2^{tau - v} B < Np => v_L((2^v t + B) mod 3^j) == v_L(t) FOR ALL v <= V_max, 0 <= B < 2^v!
+    Exact Finset.card bound (via bijection a |-> 2^r a mod Np since gcd(2, 3) = 1):
+      #Bad / 3^{j-1}  <=  V_max / 2^L  +  (1 - 2^{-L})^{floor(R/L)}  +  (V_max + 3 * 2^R) / 3^{j-1}
+      (With R = L^2 * 2^L and 3^{j-1} >= 2^L * (V_max + 3 * 2^R):  #Bad / 3^{j-1} <= (V_max + 2) / 2^L EXACTLY!)
+
+  Exact Zero-Violation Audit on 1-step K_2^(2) (6 branches, V_max = 6, all 0 <= B < 2^v verified):
+    j |  L |  R  |     Np  | |G| fibers | exact #Bad/Np | pure-N 3-term UB | lock violations on G (ALL branches!)
+  ----------------------------------------------------------------------------------------------------------------
+    8 |  2 |  10 |   2,187 |       205  |    0.90626    |      1.00000     |  0 /      3,690 checks (EXACT PASS!)
+   10 |  2 |  12 |  19,683 |     3,201  |    0.83737    |      1.00000     |  0 /     57,618 checks (EXACT PASS!)
+   11 |  3 |  14 |  59,049 |    12,512  |    0.78811    |      1.00000     |  0 /    225,216 checks (EXACT PASS!)
+   12 |  3 |  16 | 177,147 |    46,654  |    0.73664    |      1.00000     |  0 /    839,772 checks (EXACT PASS!)
+
+  Exact Zero-Violation Audit on 2-step (K_2^(2))^2 (36 branches, V_max = 12, all 0 <= B < 2^v verified):
+    j |  L |  R  |     Np  | |G| fibers | exact #Bad/Np | pure-N 3-term UB | lock violations on G (ALL branches!)
+  ----------------------------------------------------------------------------------------------------------------
+   12 |  2 |  16 | 177,147 |     4,972  |    0.97193    |      1.00000     |  0 /    536,976 checks (EXACT PASS!)
+   13 |  2 |  17 | 531,441 |    20,392  |    0.96163    |      1.00000     |  0 /  2,202,336 checks (EXACT PASS!)
+   13 |  3 |  17 | 531,441 |    35,793  |    0.93265    |      1.00000     |  0 /  3,865,644 checks (EXACT PASS!)
+
+======================================================================================================================
+PART 2: [AZ2] UNIFIED BARRIER 9 VERIFICATION: <v_L, S v_L> / ||v_L||_2^2 ON ALL REPORT AR OPERATORS
+======================================================================================================================
+  Test vector: v_L(a + d*Np) = -2 if d == s_L(a) else +1  (exact v_L in 1^perp on EVERY fiber, ||v_L||_2^2 = 2!)
+  5-Line Proof: on G, v_L(y_i)v_L(y_j) = v_L(t)^2; on G^c, v_L(y_i)v_L(y_j) >= -2
+                => <v_L, S v_L> / ||v_L||_2^2  >=  Z_{m+1}(-q) * (1 - 2 * #Bad/Np)  >=  Z * (1 - 2*(V_max+2)/2^L)!
+
+  1. Exact Finite-j Rayleigh Quotients <v_L, S v_L> / ||v_L||_2^2 (j = 6..12) + Per-Pair 5-Line LB:
+  Operator          | Z_const |  j=6 (L=2)      |  j=8 (L=2)      | j=10 (L=3)      | j=12 (L=3)      | Pair 5-line LB (j=12)
+  ------------------------------------------------------------------------------------------------------------------------
+  K_2^(2)    q=0.5  |  1.2108 | 0.9160 (75.7%)  | 1.0101 (83.4%)  | 0.9205 (76.0%)  | 0.9874 (81.5%)  |   0.6528
+  (K_2^(2))^2 q=1.0 |  2.1186 | 1.2963 (61.2%)  | 1.5371 (72.6%)  | 1.3683 (64.6%)  | 1.5345 (72.4%)  |   0.6155
+  (K_2^(3))^2 q=1.0 |  2.0785 | 1.2211 (58.8%)  | 1.4660 (70.5%)  | 1.3095 (63.0%)  | 1.4753 (71.0%)  |   0.5813
+  (K_2^(2))^2 q=0.5 |  1.3288 | 0.8299 (62.4%)  | 0.9748 (73.4%)  | 0.8700 (65.5%)  | 0.9712 (73.1%)  |   0.4384
+  (K_2^(3))^2 q=0.5 |  1.3141 | 0.7814 (59.5%)  | 0.9314 (70.9%)  | 0.8340 (63.5%)  | 0.9364 (71.3%)  |   0.4165
+
+  2. Exact Large-j Asymptotic Limit lim_{j -> inf} <v_L, S v_L> / ||v_L||_2^2 across L = 2..8 (and Proved 5-Line Global LB):
+  Operator          | Z_const |  L=2    |  L=3    |  L=4    |  L=5    |  L=6    |  L=7    |  L=8 (% Z)     | L_min for Proved LB > 1
+  --------------------------------------------------------------------------------------------------------------------------
+  K_2^(2)    q=0.5  |  1.2108 |  1.1188 |  1.1654 |  1.1880 |  1.1994 |  1.2052 |  1.2079 | 1.2093 (99.9%) | L= 7 (Vmax= 6, LB=1.0595)
+  (K_2^(2))^2 q=1.0 |  2.1186 |  1.8010 |  1.9661 |  2.0424 |  2.0818 |  2.0993 |  2.1088 | 2.1141 (99.8%) | L= 6 (Vmax=12, LB=1.1917)
+  (K_2^(3))^2 q=1.0 |  2.0785 |  1.7337 |  1.9084 |  1.9932 |  2.0365 |  2.0568 |  2.0690 | 2.0737 (99.8%) | L= 7 (Vmax=16, LB=1.4939)
+  (K_2^(2))^2 q=0.5 |  1.3288 |  1.1366 |  1.2363 |  1.2823 |  1.3063 |  1.3171 |  1.3230 | 1.3261 (99.8%) | L= 7 (Vmax=12, LB=1.0381)
+  (K_2^(3))^2 q=0.5 |  1.3141 |  1.0990 |  1.2071 |  1.2603 |  1.2876 |  1.3005 |  1.3082 | 1.3111 (99.8%) | L= 8 (Vmax=16, LB=1.1293)
+
+======================================================================================================================
+PART 3: [AZ3] 8-LINE ALGEBRAIC FEJER TRIANGLE-KERNEL PROOF OF PERSISTENT THETA_L(1) FOURIER SPIKE
+======================================================================================================================
+  Proof Blueprint (ZERO trig bounds, ZERO integrals, ZERO analysis!):
+    Let H := floor(3^{j-1} / 2^{L+1}) (>= 1 once 3^{j-1} >= 2^{L+1}).
+    1. For every a in [0, 2*H - 2], 2^L * a < 2^{L+1} * H < 3^{j-1} (since 3^{j-1} is odd), so b_1=...=b_L=0 => s_L(a) = 0!
+    2. Define the discrete triangle kernel T_I(a) := (1/H^2) * (1_{[0,H)} * 1_{[0,H)})(a) (supported on [0, 2H-2], sum T_I = 1)
+       and test function psi(a + d*Np) := Np * T_I(a) * omega^d (where omega = e^{2*pi*i/3}).
+    3. Inner product: <v_L, psi> = (1/(3*Np)) sum_{a,d} v_L(a+d*Np) * Np * T_I(a) * omega^{-d}
+       Since s_L(a) == 0 on supp(T_I), sum_{d=0}^2 v_L(a+d*Np) omega^{-d} = -2 + omega^{-1} + omega^{-2} = -3 EXACTLY!
+       Hence <v_L, psi> == -sum_a T_I(a) == -1 EXACTLY!
+    4. Fourier L^1 norm of psi: hat{psi}(xi) = 1_{xi == 1 mod 3} * (1/H^2) * |sum_{a=0}^{H-1} e^{-2*pi*i*xi*a/(3*Np)}|^2 >= 0,
+       and by exact discrete orthogonality on a in [0, H) subset [0, Np): sum_{xi == 1 mod 3} |hat{psi}(xi)| == Np / H EXACTLY!
+    5. By Parseval: 1 = |<v_L, psi>| <= (max_{xi == 1 mod 3} |hat{v_L}(xi)|) * (Np / H)
+       ==>  max_{xi == 1 (mod 3)} |hat{v_L}(xi)| >= H / Np  (-> 2^{-(L+1)} as j -> inf)
+       ==>  max_{xi == 1 (mod 3)} |hat{M_j}(xi)| >= H / (3*Np) (-> 1 / (3 * 2^{L+1}) as j -> inf)!
+
+  Exact Numerical Verification at j = 11 (Np = 59,049, N = 177,147) across L = 2, 3, 4, 5:
+   L |   H   | <v_L,psi> | L1(hat psi)/(Np/H) | Fejer LB H/Np | |hat v_L(1)| | |hat v_L((-1)^L 2^L)| | GLOBAL MAX (argmax xi)
+  --------------------------------------------------------------------------------------------------------------------
+   2 |  7381 | -1.000000 |      1.00000000    |     0.12500   |    0.13349   |         0.35041       |   0.35041 (xi = +4)
+   3 |  3690 | -1.000000 |      1.00000000    |     0.06249   |    0.06564   |         0.22658       |   0.22658 (xi = -8)
+   4 |  1845 | -1.000000 |      1.00000000    |     0.03125   |    0.02917   |         0.13493       |   0.13493 (xi = +16)
+   5 |   922 | -1.000000 |      1.00000000    |     0.01561   |    0.01401   |         0.07976       |   0.07976 (xi = -32)
+
+  j-Independence Check of Fejer LB H/Np and Peak |hat v_L((-1)^L 2^L)| across j = 8, 10, 12:
+    L=2 (xi* = +4): j= 8: LB=0.12483, |hat(xi*)|=0.35046 | j=10: LB=0.12498, |hat(xi*)|=0.34999 | j=12: LB=0.12500, |hat(xi*)|=0.34940
+    L=3 (xi* = -8): j= 8: LB=0.06219, |hat(xi*)|=0.22959 | j=10: LB=0.06249, |hat(xi*)|=0.22823 | j=12: LB=0.06250, |hat(xi*)|=0.22431
+
+======================================================================================================================
+ALL REPORT AZ CHECKS PASSED SUCCESSFULLY in 104.12s
+======================================================================================================================

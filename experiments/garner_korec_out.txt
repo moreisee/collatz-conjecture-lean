@@ -1,0 +1,151 @@
+Report AW Probe: Garner (1981) Stopping-Time Equality & Korec (1994) Sharp Power-Saving Descent (#568)
+======================================================================================================================
+======================================================================================================================
+PART 1: [AW1] GARNER (1981) STOPPING-TIME EQUALITY sigma(n) = sigma_coeff(n)
+======================================================================================================================
+
+[AW1-1] Exact Surviving-Terras Constant-Term Bound C_k(n) vs 2-Line Bound s * 3^{s-1}:
+     s | exact C_max(s) / (s * 3^{s-1}) | (1 / (2 ln 2)) = 0.721348 | exact C_max(s) / 3^s
+   --------------------------------------------------------------------------------------
+      1 |               1.000000             |          0.721348         |          0.3333
+      2 |               0.833333             |          0.721348         |          0.5556
+      5 |               0.787654             |          0.721348         |          1.3128
+     10 |               0.756048             |          0.721348         |          2.5202
+     20 |               0.743848             |          0.721348         |          4.9590
+     50 |               0.725825             |          0.721348         |         12.0971
+    100 |               0.723742             |          0.721348         |         24.1247
+    306 |               0.722532             |          0.721348         |         73.6982
+   1000 |               0.721966             |          0.721348         |        240.6552
+   5000 |               0.721664             |          0.721348         |       1202.7737
+
+[AW1-2] Exact Garner Critical Threshold N_crit(k) = floor(s * 3^{s-1} / (2^k - 3^s)) across k = 1..30,000:
+        (At stopping step k = sigma_coeff(n), s = floor(k log 2 / log 3) is UNIQUE and 2^{k-1} < 3^s < 2^k!)
+   Record-breaking k values for N_crit(k) (2-line bound s*3^{s-1}/(2^k-3^s) vs exact Sturmian C_max):
+       k   |     s  |  k ln 2 - s ln 3 |  2-line N_crit(k) | Sturmian N_crit(k)
+   ------------------------------------------------------------------------------
+         2 |      1 |    2.876821e-01  |                1  |                1
+         5 |      3 |    1.698990e-01  |                5  |                4
+         8 |      5 |    5.211600e-02  |               31  |               24
+        27 |     17 |    3.856497e-02  |              144  |              108
+        46 |     29 |    2.501393e-02  |              381  |              281
+        65 |     41 |    1.146290e-02  |            1,185  |              867
+       149 |     94 |    9.374769e-03  |            3,326  |            2,419
+       233 |    147 |    7.286636e-03  |            6,700  |            4,862
+       317 |    200 |    5.198504e-03  |           12,790  |            9,266
+       401 |    253 |    3.110372e-03  |           27,071  |           19,584
+       485 |    306 |    1.022239e-03  |           99,729  |           72,058
+      1539 |    971 |    9.785850e-04  |          330,587  |          238,670
+      2593 |   1636 |    9.349309e-04  |          583,014  |          420,841
+      3647 |   2301 |    8.912768e-04  |          860,179  |          620,858
+      4701 |   2966 |    8.476227e-04  |        1,165,905  |          841,477
+      5755 |   3631 |    8.039686e-04  |        1,504,843  |        1,086,054
+      6809 |   4296 |    7.603145e-04  |        1,882,715  |        1,358,717
+      7863 |   4961 |    7.166604e-04  |        2,306,635  |        1,664,598
+      8917 |   5626 |    6.730062e-04  |        2,785,564  |        2,010,159
+      9971 |   6291 |    6.293521e-04  |        3,330,949  |        2,403,660
+     11025 |   6956 |    5.856980e-04  |        3,957,649  |        2,855,819
+     12079 |   7621 |    5.420439e-04  |        4,685,312  |        3,380,807
+     13133 |   8286 |    4.983898e-04  |        5,540,466  |        3,997,764
+     14187 |   8951 |    4.547357e-04  |        6,559,828  |        4,733,175
+     15241 |   9616 |    4.110816e-04  |        7,795,714  |        5,624,777
+     16295 |  10281 |    3.674275e-04  |        9,325,297  |        6,728,242
+     17349 |  10946 |    3.237734e-04  |       11,267,375  |        8,129,266
+     18403 |  11611 |    2.801193e-04  |       13,814,799  |        9,966,964
+     19457 |  12276 |    2.364651e-04  |       17,302,830  |       12,483,181
+     20511 |  12941 |    1.928110e-04  |       22,370,352  |       16,138,786
+     21565 |  13606 |    1.491569e-04  |       30,404,188  |       21,934,179
+     22619 |  14271 |    1.055028e-04  |       45,086,468  |       32,525,517
+     23673 |  14936 |    6.184870e-05  |       80,495,027  |       58,068,030
+     24727 |  15601 |    1.819459e-05  |      285,814,986  |      206,178,386
+
+   Exact max_{2 <= k <= K} N_crit(k) Summary (gives INSTANT unconditional K_garner from any check <= N_0!):
+       K   | max N_crit (2-line) | max N_crit (Sturmian)
+   ------------------------------------------------------
+        64 |                381  |                  281
+        65 |              1,185  |                  867
+       250 |              6,700  |                4,862
+       484 |             27,071  |               19,584
+       485 |             99,729  |               72,058
+      1000 |             99,729  |               72,058
+      1538 |             99,729  |               72,058
+      1539 |            330,587  |              238,670
+      2592 |            330,587  |              238,670
+      2593 |            583,014  |              420,841
+      3646 |            583,014  |              420,841
+      3647 |            860,179  |              620,858
+      5000 |          1,165,905  |              841,477
+     10000 |          3,330,949  |            2,403,660
+     24726 |         80,495,027  |           58,068,030
+     24727 |        285,814,986  |          206,178,386
+
+[AW1-3] Direct Exhaustive Verification of sigma(n) == sigma_coeff(n) on ALL n in [2, 1,200,000]:
+   Exhaustive check [2, 1,200,000]: MISMATCHES = 0 (ZERO!!)
+     n in [2,     2,000]: mismatches = 0 | max sigma(n) = sigma_coeff(n) =  81 (attained at n = 703)
+     n in [2,    10,000]: mismatches = 0 | max sigma(n) = sigma_coeff(n) =  81 (attained at n = 703)
+     n in [2,   125,000]: mismatches = 0 | max sigma(n) = sigma_coeff(n) = 135 (attained at n = 35,655)
+     n in [2,   500,000]: mismatches = 0 | max sigma(n) = sigma_coeff(n) = 173 (attained at n = 381,727)
+     n in [2, 1,179,648]: mismatches = 0 | max sigma(n) = sigma_coeff(n) = 224 (attained at n = 1,126,015)
+     n in [2, 1,200,000]: mismatches = 0 | max sigma(n) = sigma_coeff(n) = 224 (attained at n = 1,126,015)
+   FAST LEAN rfl FILTERING (since max_{k<=26} N_crit(k) = 31!):
+     n in [32,    99,729] surviving 16 Terras steps: 3,217 ints | surviving 26 steps: 1,516 ints -> unlocks K_garner = 1,538!
+     n in [32, 1,165,905] surviving 26 Terras steps: 17,966 ints (and ZERO have sigma_coeff >= 225!) -> unlocks K_garner = 5,754!
+
+   EXACT UNCONDITIONAL K_garner MILESTONES (ZERO Barina, ZERO PNT, ZERO Baker!):
+     Tiny rfl N_0 = 2,000 (~0.1s)        -> K_garner (2-line) =   148 | K_garner (Sturmian) =   148
+     Small rfl N_0 = 125,000 (~3s)       -> K_garner (2-line) = 1,538 | K_garner (Sturmian) = 1,538
+     Existing Eliahou N_0 = 1,179,648    -> K_garner (2-line) = 5,754 | K_garner (Sturmian) = 6,808
+
+[AW1-4] Power-Saving Density 1 of {n <= X : sigma(n) = sigma_coeff(n)}:
+   Using sigma_coeff(n) <= floor(log_2 X) on 1 - O(X^(-delta_1)) + PostRhin (kappa=13.3, zero-PNT):
+   Any n > X^(1/2) with sigma_coeff(n) = k <= log_2 X satisfies:
+     C_k(n) / (2^k - 3^s) <= (k/3) / (c_rhin * k^(-13.3)) = O((log X)^14.3) << X^(1/2) < n!
+   Therefore: #{n in [2, X] : sigma(n) != sigma_coeff(n)} <= C * X^(1 - delta_1 + eps) with
+     delta_1 = 1 - H_2(log 2 / log 3) = 0.05004447281166  (> 1/20 = 0.0500!)
+   [Part 1 elapsed: 2.00s]
+
+======================================================================================================================
+PART 2: [AW2] KOREC (1994) SHARP POWER-SAVING DESCENT inf_k T^k(n) < n^theta (theta > log 3 / log 4)
+======================================================================================================================
+
+[AW2-1] High-Precision 50-Digit Korec Constants & Clean Lean Rational Brackets:
+   theta_crit = log 3 / log 4          = 0.7924812503605780907268  (79248/100000 < theta_crit < 79249/100000 < 4/5!)
+   delta*_dyadic(1) = 1 - H_2(log2/log3) = 0.0500444728116693651860  (5004/100000 < delta*(1) < 5005/100000; > 1/20!)
+
+[AW2-2] Sharp Dyadic Korec Exponent delta*_dyadic(theta) = 1 - H_2(theta * log 2 / log 3)
+        vs Single-Block Naive Exponent delta*_single(theta) = sup_{c in (0,1)} min(1 - c, c * binRate(p(c,theta))/ln2):
+   theta   | p_dyad=theta*ln2/ln3 | delta*_dyadic(theta) | exp 1-delta*_dyadic | opt c_single | delta*_single(theta) | ratio dyad/single
+   ----------------------------------------------------------------------------------------------------------------------------
+  log3/log4  |       0.500000       |       0.0000000      |       1.0000000     |    1.00000   |       0.0000000      |        nanx
+  0.80 (4/5) |       0.504744       |       0.0000649      |       0.9999351     |    0.99994   |       0.0000647      |      1.004x
+  0.82       |       0.517362       |       0.0008700      |       0.9991300     |    0.99914   |       0.0008595      |      1.012x
+  0.85       |       0.536290       |       0.0038034      |       0.9961966     |    0.99628   |       0.0037158      |      1.024x
+  0.90       |       0.567837       |       0.0133191      |       0.9866809     |    0.98717   |       0.0128313      |      1.038x
+  0.95       |       0.599383       |       0.0286898      |       0.9713102     |    0.97260   |       0.0274034      |      1.047x
+  1.00       |       0.630930       |       0.0500445      |       0.9499555     |    0.95234   |       0.0476594      |      1.050x
+
+[AW2-3] Exact Generalized Korec Thresholds (3x + d, qx + d, & Contractive Matthews-Watts Maps):
+   For compressed T_{m, d}(n) = n/d (d | n) or (m_r * n + c_r)/d (n = r mod d), with d-adic uniform branches:
+   With k = log_d(X) steps, typical log_d(T^k n / n) = k * ((1/d) sum_{r=0}^{d-1} log_d(m_r) - 1) = (theta_MW - 1) log_d X!
+   Wait: EXACT Korec threshold for d-branch map with multipliers m_0=1, m_1, ..., m_{d-1}:
+     theta_crit(MW) = (1/d) * sum_{r=0}^{d-1} log_d(m_r)  (strictly < 1 iff geometric mean (prod m_r)^{1/d} < d!)
+   3x + d (odd d >= 1; m=(1,3), d=2)                       : theta_c = 0.792481 -> CONTRACTIVE (Korec power-saving for all theta > theta_c!)
+   5x + 1 (expansive; m=(1,5), d=2)                        : theta_c = 1.160964 -> EXPANSIVE (no descent)
+   Matthews-Watts d=3 contractive m=(1, 2, 4)              : theta_c = 0.630930 -> CONTRACTIVE (Korec power-saving for all theta > theta_c!)
+   Matthews-Watts d=3 contractive m=(1, 2, 5)              : theta_c = 0.698634 -> CONTRACTIVE (Korec power-saving for all theta > theta_c!)
+   Matthews-Watts d=3 critical    m=(1, 3, 9) [prod=27=3^3]: theta_c = 1.000000 -> CRITICAL
+
+[AW2-4] Positioning in Our Audited Landscape:
+   - KrasikovCert13 (committed): #{n <= X : ReachesOne n} >= c * X^{0.86} (global convergence lower bound).
+   - Korec (1994) sharp dyadic:  #{n <= X : forall k, T^k n >= n^theta} <= C * X^{H_2(theta * log 2 / log 3)}
+       * theta = 1.00: <= C * X^{0.949956} (exact Terras-Korec exponent; delta* = 0.050044 > 1/20!)
+       * theta = 0.90: <= C * X^{0.986681} (delta* = 0.013319 > 1/76!)
+       * theta = 0.85: <= C * X^{0.996197} (delta* = 0.003803 > 1/263!)
+       * theta = 0.80: <= C * X^{0.999935} (delta* = 0.000065 > 6/100000!)
+       * theta -> (log 3 / log 4)^+: delta*(theta) ~ (2 / ln 2) * (ln 2 / ln 3)^2 * (theta - log 3 / log 4)^2 = 1.1489 * (theta - theta_c)^2!
+   - Tao / CollatzSubpolynomial: inf_k T^k(n) < n^eps for ALL eps > 0 (natural density 1, O((log X)^{-A}) error, NOT power-saving!).
+   -> Korec (1994) remains the SHARPEST UNCONDITIONAL POWER-SAVING DESCENT THEOREM (all theta > log 3 / log 4 = 0.79248)!
+   [Part 2 elapsed: 0.00s]
+
+======================================================================================================================
+ALL REPORT AW PARTS COMPLETED SUCCESSFULLY in 2.00s
+======================================================================================================================
