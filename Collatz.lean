@@ -138,3 +138,10 @@ public import Collatz.MatthewsWattsMaps
 public import Collatz.Hercher91MCycles
 public import Collatz.Wall1HypercontractiveBarriers
 public import Collatz.SyracuseMeasureLpPhaseTransition
+
+-- Phase 12a Centennial: Wall-1 Diluted-Preimage Barrier, Rational Cycles & Lagarias (1990), Binary Carry Transducer, Donsker Brownian Reflection & Wirsching–Tao Predecessor Tree
+public import Collatz.Wall1DilutedPreimageBarrier
+public import Collatz.RationalCyclesAndLagarias1990
+public import Collatz.BinaryCarryTransducer
+public import Collatz.CollatzDonskerReflection
+public import Collatz.WirschingPredecessorTree

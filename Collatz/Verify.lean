@@ -93,6 +93,11 @@ import Collatz.MatthewsWattsMaps
 import Collatz.Hercher91MCycles
 import Collatz.Wall1HypercontractiveBarriers
 import Collatz.SyracuseMeasureLpPhaseTransition
+import Collatz.Wall1DilutedPreimageBarrier
+import Collatz.RationalCyclesAndLagarias1990
+import Collatz.BinaryCarryTransducer
+import Collatz.CollatzDonskerReflection
+import Collatz.WirschingPredecessorTree
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -8756,5 +8761,1197 @@ end SyracuseMeasureLpPhaseTransitionAudit
 #print axioms taoLpGrowthRate_le_three_halves_lt_one
 #print axioms taoLpGrowthRate_gt_three_halves_eventually_gt_one
 #print axioms taoNormDensityLam_Lp_exp_blowup_of_supercritical
+
+/-! ## 101. Wall-1 Diluted Preimage-Tree Barrier: Simultaneous Multi-Step Refutation of `C_α` & `M_α` Cones (`Collatz/Wall1DilutedPreimageBarrier.lean`) -/
+
+section Wall1DilutedPreimageBarrierAudit
+
+/-- Canonical check for §1: unique `D1` fixed point `3^n - 1`, unique `D3` fixed point
+`k_* = -4/5 mod 3^n` (`≡ 1 mod 9`, `(4 k_* + 2) % 3 = 0`), and universal strict branching
+`2 ≤ (klAncSet (k + 3) n {i}).card` (zero singletons for every `m ≥ 3, n ≥ 2`). -/
+theorem canonical_d1_d3_fixed_points_and_universal_branching :
+    (∀ n : ℕ, ∀ j : Fin (3 ^ n), (3 * j.val + 2) % 3 ^ n = j.val ↔ j.val = 3 ^ n - 1) ∧
+    (∀ n : ℕ, 2 ≤ n →
+      (6 * (d3FixedPoint n).val + 4) % 3 ^ n = (d3FixedPoint n).val ∧
+      (d3FixedPoint n).val % 9 = 1 ∧
+      (4 * (d3FixedPoint n).val + 2) % 3 = 0) ∧
+    (∀ k n : ℕ, 2 ≤ n → ∀ i : Fin (3 ^ (n + (k + 3))), 2 ≤ (klAncSet (k + 3) n {i}).card) := by
+  refine ⟨fun n j => ?_, fun n hn => ⟨d3FixedPoint_fixed n, d3FixedPoint_mod9 hn,
+      d3FixedPoint_next4_mod3 (by omega)⟩, fun k n hn i => two_le_card_klAncSet_ge_three k hn i⟩
+  rw [d1FixedPoint_unique]
+  exact ⟨fun h => by rw [h]; rfl, fun h => Fin.ext h⟩
+
+/-- Canonical check for §1: `klNormStepIter` matches `klNormIter`, exact `m`-step ancestor/descendant
+duality, and uniform `2^m` / `5^m` degree bounds. -/
+theorem canonical_klNormStepIter_duality_and_bounds {lam : ℝ} (hlam : 0 < lam) :
+    (∀ m n : ℕ, ∀ i : Fin (3 ^ (n + m)),
+      klNormStepIter lam m (klNormIter lam n) i = klNormIter lam (n + m) i) ∧
+    (∀ m n : ℕ, ∀ (i : Fin (3 ^ (n + m))) (a : Fin (3 ^ n)),
+      a ∈ klAncSet m n {i} ↔ i ∈ klDescSet m n {a}) ∧
+    (∀ m n : ℕ, ∀ S : Finset (Fin (3 ^ (n + m))), (klAncSet m n S).card ≤ 2 ^ m * S.card) ∧
+    (∀ m n : ℕ, ∀ S : Finset (Fin (3 ^ n)), (klDescSet m n S).card ≤ 5 ^ m * S.card) :=
+  ⟨fun m n i => klNormStepIter_klNormIter hlam m n i,
+   fun m n i a => mem_klAncSet_singleton_iff_mem_klDescSet_singleton m n i a,
+   fun m n S => card_klAncSet_le m n S,
+   fun m n S => card_klDescSet_le m n S⟩
+
+/-- Canonical check for §2: greedy existence of balanced diluted preimage trees above any level
+`N_min` and exact non-propagation outside `klDescSet (k + 2) n₀ T`. -/
+theorem canonical_dilutedTree_exists_and_non_propagation (k N_min : ℕ) :
+    ∃ (n₀ : ℕ) (_ : 2 ≤ n₀) (_ : N_min ≤ n₀) (D : Finset (Fin (3 ^ n₀))),
+      let T := klAncSet (k + 2) n₀ (targetCollisionPair (k + 2) n₀ (by omega))
+      IsDilutedTree (k + 2) n₀ T D ∧
+      (∀ i : Fin (3 ^ (n₀ + (k + 2))), i ∉ klDescSet (k + 2) n₀ T →
+        ∃ a ∈ klAncSet (k + 2) n₀ {i}, a ∉ T ∪ D) := by
+  rcases exists_level_for_target_dilution (k + 2) N_min with
+    ⟨n₀, hn₀2, hn₀N, D, hD, _, _, _, _, _⟩
+  exact ⟨n₀, hn₀2, hn₀N, D, hD, fun i hi => dilutedTree_non_propagation k hn₀2 hD i hi⟩
+
+/-- Canonical unfolded check for §3 (6th Exact Wall-1 Barrier): for EVERY `m ≥ 1`, `lam > 0`,
+`α ∈ [1, 2)`, and `B : ℝ`, there exist `n₀` and strictly positive `f : Fin (3 ^ n₀) → ℝ` lying in
+BOTH `C_{α'}` and `M_{α'}` for ALL `α' ≥ 1` (unfolded onto raw `haarMean` inequalities) whose
+`m`-step image `g = klNormStepIter lam m f` simultaneously blows up BOTH `H_α^{(D1)}(g, t) > B`
+and `M_α^{(D1)}(g, q) > B`. -/
+theorem canonical_multistep_refutes_C_alpha_and_M_alpha_simultaneous {m : ℕ} (hm : 1 ≤ m)
+    {lam α : ℝ} (hlam : 0 < lam) (hα1 : 1 ≤ α) (hα2 : α < 2) (B : ℝ) :
+    ∃ (n₀ : ℕ) (f : Fin (3 ^ n₀) → ℝ),
+      (∀ x, 0 < f x) ∧
+      (∀ α' : ℝ, 1 ≤ α' →
+        (∀ t : ℝ, 0 ≤ t →
+          haarMean (fun q => klStepD1FactorA lam f t q * klStepD1FactorB lam f t q) ≤
+            (haarMean (fun q => (klStepD1FactorA lam f t q) ^ α')) ^ (1 / α') *
+            (haarMean (fun q => (klStepD1FactorB lam f t q) ^ α')) ^ (1 / α') ∧
+          haarMean (fun q => klStepD3FactorA lam f t q * klStepD3FactorB lam f t q) ≤
+            (haarMean (fun q => (klStepD3FactorA lam f t q) ^ α')) ^ (1 / α') *
+            (haarMean (fun q => (klStepD3FactorB lam f t q) ^ α')) ^ (1 / α')) ∧
+        (∀ q_exp : ℝ, 0 < q_exp →
+          haarMean (fun q => klNegD1FactorA f q_exp q * klNegD1FactorB f q_exp q) ≤
+            (haarMean (fun q => (klNegD1FactorA f q_exp q) ^ α')) ^ (1 / α') *
+            (haarMean (fun q => (klNegD1FactorB f q_exp q) ^ α')) ^ (1 / α') ∧
+          haarMean (fun q => klNegD3FactorA f q_exp q * klNegD3FactorB f q_exp q) ≤
+            (haarMean (fun q => (klNegD3FactorA f q_exp q) ^ α')) ^ (1 / α') *
+            (haarMean (fun q => (klNegD3FactorB f q_exp q) ^ α')) ^ (1 / α'))) ∧
+      let g := klNormStepIter lam m f
+      (∃ t : ℝ, 0 < t ∧
+        B * ((haarMean (fun q => (klStepD1FactorA lam g t q) ^ α)) ^ (1 / α) *
+             (haarMean (fun q => (klStepD1FactorB lam g t q) ^ α)) ^ (1 / α)) <
+        haarMean (fun q => klStepD1FactorA lam g t q * klStepD1FactorB lam g t q)) ∧
+      (∃ q_exp : ℝ, 0 < q_exp ∧
+        B * ((haarMean (fun q => (klNegD1FactorA g q_exp q) ^ α)) ^ (1 / α) *
+             (haarMean (fun q => (klNegD1FactorB g q_exp q) ^ α)) ^ (1 / α)) <
+        haarMean (fun q => klNegD1FactorA g q_exp q * klNegD1FactorB g q_exp q)) := by
+  obtain ⟨n₀, f, hf_pos, _, _, hall, hL, hM⟩ :=
+    klNormStepIter_refutes_C_alpha_and_M_alpha_simultaneous hm hlam hα1 hα2 B
+  exact ⟨n₀, f, hf_pos, hall, hL, hM⟩
+
+/-- Canonical check for standalone multi-step `C_α` and `M_α` cone-refutation corollaries. -/
+theorem canonical_multistep_refutes_C_alpha_and_M_alpha_corollaries {m : ℕ} (hm : 1 ≤ m)
+    {lam α : ℝ} (hlam : 0 < lam) (hα1 : 1 ≤ α) (hα2 : α < 2) (B : ℝ) :
+    (∃ (n₀ : ℕ) (f : Fin (3 ^ n₀) → ℝ),
+      (∀ x, 0 < f x) ∧ InLaplaceConeAlpha lam α f ∧
+      let g := klNormStepIter lam m f
+      ∃ t : ℝ, 0 < t ∧
+        B * ((haarMean (fun q => (klStepD1FactorA lam g t q) ^ α)) ^ (1 / α) *
+             (haarMean (fun q => (klStepD1FactorB lam g t q) ^ α)) ^ (1 / α)) <
+        haarMean (fun q => klStepD1FactorA lam g t q * klStepD1FactorB lam g t q)) ∧
+    (∃ (n₀ : ℕ) (f : Fin (3 ^ n₀) → ℝ),
+      (∀ x, 0 < f x) ∧ InNegMomentConeAlpha α f ∧
+      let g := klNormStepIter lam m f
+      ∃ q_exp : ℝ, 0 < q_exp ∧
+        B * ((haarMean (fun q => (klNegD1FactorA g q_exp q) ^ α)) ^ (1 / α) *
+             (haarMean (fun q => (klNegD1FactorB g q_exp q) ^ α)) ^ (1 / α)) <
+        haarMean (fun q => klNegD1FactorA g q_exp q * klNegD1FactorB g q_exp q)) :=
+  ⟨klNormStepIter_refutes_C_alpha_cone hm hlam hα1 hα2 B,
+   klNormStepIter_refutes_M_alpha_cone hm hlam hα1 hα2 B⟩
+
+end Wall1DilutedPreimageBarrierAudit
+
+#print axioms CollatzAudit.canonical_d1_d3_fixed_points_and_universal_branching
+#print axioms CollatzAudit.canonical_klNormStepIter_duality_and_bounds
+#print axioms CollatzAudit.canonical_dilutedTree_exists_and_non_propagation
+#print axioms CollatzAudit.canonical_multistep_refutes_C_alpha_and_M_alpha_simultaneous
+#print axioms CollatzAudit.canonical_multistep_refutes_C_alpha_and_M_alpha_corollaries
+#print axioms d1FixedPoint
+#print axioms d1FixedPoint_fixed
+#print axioms d1FixedPoint_unique
+#print axioms d3FixedCoeff
+#print axioms d3FixedPoint
+#print axioms d3FixedPoint_eq_mul
+#print axioms d3FixedPoint_fixed
+#print axioms d3FixedPoint_unique
+#print axioms d3FixedPoint_mod3
+#print axioms d3FixedPoint_mod9
+#print axioms d3FixedPoint_next4_mod3
+#print axioms klNormStepIter
+#print axioms klNormStepIter_klNormIter
+#print axioms klParentU0
+#print axioms klParentD1
+#print axioms klParentD3
+#print axioms klStepParents
+#print axioms klStepChildren
+#print axioms klAncSet
+#print axioms klDescSet
+#print axioms klParentU0_mem_klStepParents
+#print axioms klParentD1_mem_klStepParents
+#print axioms klParentD3_mem_klStepParents
+#print axioms card_klStepParents_le_two
+#print axioms card_klStepChildren_le_five
+#print axioms klAncSet_biUnion
+#print axioms klAncSet_union
+#print axioms klDescSet_biUnion
+#print axioms klDescSet_union
+#print axioms mem_klAncSet_iff
+#print axioms mem_klDescSet_iff
+#print axioms mem_klAncSet_singleton_iff_mem_klDescSet_singleton
+#print axioms klAncSet_mono
+#print axioms klDescSet_mono
+#print axioms klAncSet_nonempty
+#print axioms card_klAncSet_le
+#print axioms card_klDescSet_le
+#print axioms klStepMinWeight
+#print axioms klStepMaxWeight
+#print axioms klStepMinWeight_pos
+#print axioms klStepMaxWeight_pos
+#print axioms klNormStep_nonneg
+#print axioms klNormStepIter_nonneg
+#print axioms klNormStepIter_le_of_anc_le
+#print axioms klNormStepIter_ge_of_exists_anc_ge
+#print axioms klAncSet_two_singleton_mem
+#print axioms klAncSet_ge_two_singleton_mem
+#print axioms two_le_card_klAncSet_three
+#print axioms two_le_card_klAncSet_ge_three
+#print axioms d1d3Neighbors
+#print axioms self_mem_d1d3Neighbors
+#print axioms d1_edge_mem_d1d3Neighbors
+#print axioms d3_edge_mem_d1d3Neighbors
+#print axioms card_d1d3Neighbors_le
+#print axioms badSingletonAncs
+#print axioms card_badSingletonAncs_le_three
+#print axioms IsDilutedTree
+#print axioms isDilutedTree_empty
+#print axioms exists_diluted_extend_residue
+#print axioms exists_balanced_diluted_tree
+#print axioms targetCollisionPair
+#print axioms card_targetCollisionPair_le_two
+#print axioms exists_level_for_target_dilution
+#print axioms dilutedTree_non_propagation
+#print axioms dilutedSpike
+#print axioms klNegD1FactorA
+#print axioms klNegD1FactorB
+#print axioms klNegD3FactorA
+#print axioms klNegD3FactorB
+#print axioms InLaplaceConeAlpha
+#print axioms InNegMomentConeAlpha
+#print axioms inLaplaceConeAlpha_of_one
+#print axioms inNegMomentConeAlpha_of_one
+#print axioms haarMean_two_indicator_mul_le
+#print axioms dilutedSpike_mem_C1_and_M1
+#print axioms klNormStepIter_dilutedSpike_simultaneous_blowup
+#print axioms klNormStep_singlePointSpike_negMoment_blowup
+#print axioms klNormStepIter_refutes_C_alpha_and_M_alpha_simultaneous
+#print axioms klNormStepIter_refutes_C_alpha_cone
+#print axioms klNormStepIter_refutes_M_alpha_cone
+
+/-! ## 102. Böhm–Sontacchi (1978) & Lagarias (1990): Complete Theory of Rational Periodic Orbits (`Collatz/RationalCyclesAndLagarias1990.lean`) -/
+
+section RationalCyclesAndLagarias1990Audit
+
+/-- Canonical zero-custom-definition check for Böhm–Sontacchi (1978): on `ℚ_odd = {q : ℚ | Odd q.den}`,
+the raw compressed rational map `T q = if Even q.num then q / 2 else (3 * q + 1) / 2` has exact
+`2 ^ S` periodic points of period `S` for every `S ≥ 1`, and agrees with `compStep` on `ℕ`. -/
+theorem canonical_bohm_sontacchi_bijection_and_ncard {S : ℕ} (hS : 0 < S) :
+    let T : ℚ → ℚ := fun q => if Even q.num then q / 2 else (3 * q + 1) / 2
+    {q : ℚ | Odd q.den ∧ (T^[S]) q = q}.Finite ∧
+    {q : ℚ | Odd q.den ∧ (T^[S]) q = q}.ncard = 2 ^ S ∧
+    (∀ k n : ℕ, (T^[k]) (n : ℚ) =
+      (((fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n : ℚ)) := by
+  refine ⟨(collatzQ_periodic_ncard hS).1, (collatzQ_periodic_ncard hS).2, fun k n => ?_⟩
+  exact collatzQIter_natCast k n
+
+/-- Canonical zero-custom-definition check for exact Moreau/Witt Möbius inversion and divisibility
+of primitive rational periodic orbits of minimal period `p ≥ 1`. -/
+theorem canonical_collatzQ_minimalPeriod_moebius_and_dvd {p : ℕ} (hp : 0 < p) :
+    let T : ℚ → ℚ := fun q => if Even q.num then q / 2 else (3 * q + 1) / 2
+    let M : Set ℚ := {q : ℚ | Odd q.den ∧ (T^[p]) q = q ∧ ∀ d : ℕ, 0 < d → d < p → (T^[d]) q ≠ q}
+    (M.ncard : ℤ) = ∑ d ∈ p.divisors, (ArithmeticFunction.moebius (p / d) : ℤ) * (2 ^ d : ℤ) ∧
+    p ∣ M.ncard := by
+  intro T M
+  have hM : M = {q : ℚ | IsMinimalPeriodQ p q} := by
+    ext q
+    simp only [M, Set.mem_ofPred_eq, IsMinimalPeriodQ, IsOddDen, collatzQIter, T]
+    exact ⟨fun h => ⟨hp, h⟩, fun h => h.2⟩
+  rw [hM]
+  exact ⟨collatzQ_minimalPeriod_ncard_moebius hp, collatzQ_minimalPeriod_dvd_ncard hp⟩
+
+/-- Canonical check for §3: exact Böhm–Sontacchi sign trichotomy, sharp extremal numerator sandwich
+with exact attainment at `bsWordMin`/`bsWordMax`, sparse-slope & weight-1 integer-cycle eliminations,
+and sharp `≤ -1` negative rational-cycle bound. -/
+theorem canonical_bsRat_sign_trichotomy_and_extremal_sandwich :
+    (∀ {S : ℕ}, 1 ≤ S → ∀ w : Fin S → Bool,
+      (bsRat w = 0 ↔ bsWordWeight w = 0) ∧
+      (0 < bsRat w ↔ 1 ≤ bsWordWeight w ∧ 3 ^ bsWordWeight w < 2 ^ S) ∧
+      (bsRat w < 0 ↔ 2 ^ S < 3 ^ bsWordWeight w)) ∧
+    (∀ {S : ℕ} (w : Fin S → Bool),
+      3 ^ bsWordWeight w - 2 ^ bsWordWeight w ≤ bsNum w ∧
+      bsNum w ≤ 2 ^ (S - bsWordWeight w) * (3 ^ bsWordWeight w - 2 ^ bsWordWeight w)) ∧
+    (∀ {S k : ℕ}, k ≤ S →
+      bsNum (bsWordMin S k) = 3 ^ k - 2 ^ k ∧
+      bsNum (bsWordMax S k) = 2 ^ (S - k) * (3 ^ k - 2 ^ k)) ∧
+    (∀ {S : ℕ}, 3 ≤ S → ∀ w : Fin S → Bool, bsWordWeight w = 1 →
+      0 < bsRat w ∧ bsRat w < 1 ∧ ∀ n : ℤ, bsRat w ≠ (n : ℚ)) ∧
+    (∀ {S : ℕ}, 1 ≤ S → ∀ w : Fin S → Bool, 2 ^ S < 3 ^ bsWordWeight w →
+      bsRat w ≤ -1 ∧ (bsRat w = -1 ↔ bsWordWeight w = S)) :=
+  ⟨fun hS w => bsRat_sign_trichotomy hS w,
+   fun w => bsNum_extremal_sandwich w,
+   fun hk => ⟨(bsNum_bsWordMin hk).2, (bsNum_bsWordMax hk).2⟩,
+   fun hS w hk1 => no_int_cycle_of_weight_one_ge_three hS w hk1,
+   fun hS w hlt => bsRat_neg_le_neg_one hS w hlt⟩
+
+/-- Canonical zero-custom-definition check for Lagarias (1990) denominator theory directly on
+raw `T q = if Even q.num then q / 2 else (3 * q + 1) / 2`: `d ∣ q.den` for some positive rational
+periodic point `q > 0` iff `Nat.Coprime d 6`, plus exact realizability `q.den = d` for all `1 ≤ d ≤ 35`. -/
+theorem canonical_lagarias_1990_den_dvd_iff_and_le_35 :
+    let T : ℚ → ℚ := fun q => if Even q.num then q / 2 else (3 * q + 1) / 2
+    (∀ d : ℕ, 1 ≤ d →
+      ((∃ q : ℚ, 0 < q ∧ Odd q.den ∧ d ∣ q.den ∧ ∃ S : ℕ, 1 ≤ S ∧ (T^[S]) q = q) ↔
+        Nat.Coprime d 6)) ∧
+    (∀ d : ℕ, 1 ≤ d → d ≤ 35 → Nat.Coprime d 6 →
+      ∃ q : ℚ, 0 < q ∧ Odd q.den ∧ q.den = d ∧ ∃ S : ℕ, 1 ≤ S ∧ (T^[S]) q = q) :=
+  ⟨fun _ hd => exists_pos_rat_cycle_den_dvd_iff hd,
+   fun _ hd1 hd35 hcop => exists_pos_rat_cycle_den_eq_le_35 hd1 hd35 hcop⟩
+
+/-- Canonical unfolded check for exact `ℚ_odd` equivalence of the positive Collatz cycle conjecture
+directly onto raw `fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2`. -/
+theorem canonical_no_nontrivial_pos_compCycle_iff_bsRat_den_gt_one :
+    let C : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    (∀ S n : ℕ, 1 ≤ S → 1 ≤ n → (C^[S]) n = n → n = 1 ∨ n = 2) ↔
+      (∀ (S : ℕ), 1 ≤ S → ∀ (w : Fin S → Bool),
+        1 ≤ bsWordWeight w → 3 ^ bsWordWeight w < 2 ^ S →
+          bsRat w = 1 ∨ bsRat w = 2 ∨ 1 < (bsRat w).den) :=
+  no_nontrivial_pos_compCycle_iff_bsRat_den_gt_one
+
+end RationalCyclesAndLagarias1990Audit
+
+#print axioms CollatzAudit.canonical_bohm_sontacchi_bijection_and_ncard
+#print axioms CollatzAudit.canonical_collatzQ_minimalPeriod_moebius_and_dvd
+#print axioms CollatzAudit.canonical_bsRat_sign_trichotomy_and_extremal_sandwich
+#print axioms CollatzAudit.canonical_lagarias_1990_den_dvd_iff_and_le_35
+#print axioms CollatzAudit.canonical_no_nontrivial_pos_compCycle_iff_bsRat_den_gt_one
+#print axioms IsOddDen
+#print axioms collatzQ
+#print axioms collatzQIter
+#print axioms collatzQBit
+#print axioms collatzQWord
+#print axioms collatzQIter_zero
+#print axioms collatzQIter_succ
+#print axioms collatzQIter_succ'
+#print axioms collatzQIter_add
+#print axioms rat_div_int_den_dvd
+#print axioms rat_div_odd_props
+#print axioms collatzQ_div_eq_genCompStep
+#print axioms collatzQIter_div_eq_genCompIter
+#print axioms collatzQ_den_dvd
+#print axioms collatzQ_isOddDen
+#print axioms collatzQIter_den_dvd
+#print axioms collatzQIter_isOddDen
+#print axioms collatzQ_periodic_den_const
+#print axioms collatzQ_intCast
+#print axioms collatzQIter_intCast
+#print axioms collatzQ_natCast
+#print axioms collatzQIter_natCast
+#print axioms bsWordWeight
+#print axioms bsNum
+#print axioms bsRat
+#print axioms two_pow_ne_three_pow_int
+#print axioms two_pow_sub_three_pow_ne_zero_rat
+#print axioms odd_natAbs_two_pow_sub_three_pow
+#print axioms bsRat_isOddDen
+#print axioms collatzQIter_affine
+#print axioms bsRot1
+#print axioms collatzQBit_bsRat
+#print axioms collatzQ_bsRat
+#print axioms collatzQIter_bsRat
+#print axioms collatzQIter_period_bsRat
+#print axioms collatzQWord_bsRat
+#print axioms bsRat_collatzQWord_of_periodic
+#print axioms collatzQ_periodic_equiv_words
+#print axioms collatzQ_periodic_ncard
+#print axioms IsMinimalPeriodQ
+#print axioms collatzQ_minimalPeriod_divisor_sum
+#print axioms collatzQ_minimalPeriod_ncard_moebius
+#print axioms collatzQ_minimalPeriod_dvd_ncard
+#print axioms bsNum_eq_zero_iff
+#print axioms bsNum_pos_iff
+#print axioms bsRat_sign_trichotomy
+#print axioms bsRat_all_true
+#print axioms bsWordMin
+#print axioms bsWordMax
+#print axioms bsNum_extremal_sandwich
+#print axioms bsNum_bsWordMin
+#print axioms bsNum_bsWordMax
+#print axioms bsRat_pos_sandwich
+#print axioms bsRat_neg_sandwich
+#print axioms bsRat_neg_le_neg_one
+#print axioms no_int_cycle_of_sparse_slope
+#print axioms no_int_cycle_of_weight_one_ge_three
+#print axioms collatzQ_periodic_den_coprime_six
+#print axioms lagariasFlippedWord
+#print axioms lagariasFlippedWord_bsNum
+#print axioms exists_pos_rat_cycle_den_dvd
+#print axioms exists_pos_rat_cycle_den_eq_le_35
+#print axioms no_nontrivial_pos_compCycle_iff_bsRat_den_gt_one
+#print axioms exists_pos_rat_cycle_den_dvd_iff
+
+/-! ## 103. Exact 3-State Binary Carry Transducer, Popcount Conservation, Carry Markov Chain, Zeckendorf Fibonacci Count, & `𝔽₂[X]` Carry-Suppression Bridge (`Collatz/BinaryCarryTransducer.lean`) -/
+
+section BinaryCarryTransducerAudit
+
+/-- Canonical check for §§1–2: bit-for-bit Mealy transducer reconstruction, Collatz popcount–carry
+conservation (`popcount (3n + 1) + totalCarriesFull 1 n = 3 * popcount n + 1` and true addition-carry
+law `popcount (3n + c) + addCarriesFull c n = 2 * popcount n + c`), and Mersenne/alternating extremals. -/
+theorem canonical_carry_transducer_and_popcount_conservation :
+    (∀ (c : Fin 3) (n j : ℕ), (3 * n + c.val).testBit j = outBitAt c n j) ∧
+    (∀ n : ℕ, popcount (3 * n + 1) + totalCarriesFull 1 n = 3 * popcount n + 1) ∧
+    (∀ (c : Fin 2) (n : ℕ), popcount (3 * n + c.val) + addCarriesFull c n = 2 * popcount n + c.val) ∧
+    (∀ k : ℕ, 1 ≤ k →
+      popcount (2 ^ k - 1) = k ∧ popcount (3 * (2 ^ k - 1) + 1) = k ∧
+      totalCarriesFull 1 (2 ^ k - 1) = 2 * k + 1 ∧ addCarriesFull 1 (2 ^ k - 1) = k + 1) ∧
+    (∀ r : ℕ,
+      popcount (altNum r) = r ∧ popcount (3 * altNum r + 1) = 1 ∧
+      totalCarriesFull 1 (altNum r) = 3 * r ∧ addCarriesFull 1 (altNum r) = 2 * r) :=
+  ⟨transducer_bit_eq, collatz_popcount_conservation, popcount_add_addCarriesFull,
+   fun _ hk => mersenne_popcount_and_carries hk, altNum_popcount_collapse⟩
+
+/-- Canonical check for §3: doubly-stochastic carry Markov chain, exact `2^{-k}` geometric mixing
+to `1/3`, exact finite-word pushforward on `Fin (2^k)`, and exact `∑ totalCarries 1 k n = k * 2^k`. -/
+theorem canonical_carryMarkov_spectral_pushforward_and_avg :
+    carryMarkov = Matrix.of ![![1 / 2, 1 / 2, 0], ![1 / 2, 0, 1 / 2], ![0, 1 / 2, 1 / 2]] ∧
+    (∀ (k : ℕ) (c s : Fin 3), |(carryMarkov ^ k) c s - 1 / 3| ≤ (2 / 3 : ℝ) * (1 / 2 : ℝ) ^ k) ∧
+    (∀ (c s : Fin 3) (k : ℕ),
+      ((Finset.univ.filter (fun n : Fin (2 ^ k) => carryAt c n.val k = s)).card : ℝ) / ((2 : ℝ) ^ k) =
+        (carryMarkov ^ k) c s) ∧
+    (∀ k : ℕ, ∑ n : Fin (2 ^ k), totalCarries 1 k n.val = k * 2 ^ k) ∧
+    (∀ k : ℕ, (∑ n : Fin (2 ^ k), totalCarries 0 k n.val) + (2 ^ k - 1) = k * 2 ^ k) :=
+  ⟨carryMarkov_explicit, carryMarkov_pow_sub_third_le, carryAt_card_eq_carryMarkov_pow,
+   sum_totalCarries_one_eq, sum_totalCarries_zero_eq⟩
+
+/-- Canonical zero-custom-definition check for §4–§5 Zeckendorf/Fibonacci carry-free multiplication:
+`n ^^^ (2 * n) = 3 * n ↔ n &&& (n / 2) = 0`, exact Fibonacci count `Nat.fib (k + 2)` on `Fin (2^k)`,
+and exponential density decay `≤ 2 * (5/6)^k`. -/
+theorem canonical_zeckendorf_fib_count_and_xor_iff :
+    (∀ n : ℕ, n ^^^ (2 * n) = 3 * n ↔ n &&& (n / 2) = 0) ∧
+    (∀ k : ℕ,
+      (Finset.univ.filter (fun n : Fin (2 ^ k) => n.val ^^^ (2 * n.val) = 3 * n.val)).card =
+        Nat.fib (k + 2)) ∧
+    (∀ k : ℕ,
+      ((Finset.univ.filter (fun n : Fin (2 ^ k) => n.val &&& (n.val / 2) = 0)).card : ℝ) /
+          (2 : ℝ) ^ k ≤
+        2 * (5 / 6 : ℝ) ^ k) := by
+  have hiff_all : ∀ n : ℕ, (n ^^^ (2 * n) = 3 * n ↔ addCarriesFull 0 n = 0) ∧
+      (addCarriesFull 0 n = 0 ↔ n &&& (n / 2) = 0) := fun n =>
+    ⟨xor_two_mul_eq_three_mul_iff n,
+     (addCarriesFull_zero_eq_zero_iff n).2.2.1.trans (addCarriesFull_zero_eq_zero_iff n).2.2.2⟩
+  refine ⟨fun n => (hiff_all n).1.trans (hiff_all n).2, fun k => ?_, fun k => ?_⟩
+  · have hf : Finset.univ.filter (fun n : Fin (2 ^ k) => n.val ^^^ (2 * n.val) = 3 * n.val) =
+        Finset.univ.filter (fun n : Fin (2 ^ k) => addCarriesFull 0 n.val = 0) := by
+      ext n; simp [(hiff_all n.val).1]
+    rw [hf]
+    exact card_carryFree_mul3_eq_fib k
+  · have hf : Finset.univ.filter (fun n : Fin (2 ^ k) => n.val &&& (n.val / 2) = 0) =
+        Finset.univ.filter (fun n : Fin (2 ^ k) => addCarriesFull 0 n.val = 0) := by
+      ext n; simp [(hiff_all n.val).2]
+    rw [hf]
+    exact carryFree_mul3_density_le k
+
+/-- Canonical zero-custom-definition check for exact trailing-`1`s and trailing-`0`s compressed
+Collatz runs directly on raw `fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2`. -/
+theorem canonical_trailing_bit_compIter_runs :
+    let C : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    (∀ k n : ℕ, n % 2 ^ k = 2 ^ k - 1 → (C^[k]) n = 3 ^ k * (n / 2 ^ k + 1) - 1) ∧
+    (∀ k n : ℕ, n % 2 ^ k = 0 → (C^[k]) n = n / 2 ^ k) :=
+  ⟨fun k n h => (compIter_mersenne_tail k n h).2, fun k n h => (compIter_pow2_tail k n h).2⟩
+
+/-- Canonical zero-custom-definition check for §5 Carry-Suppression Bridge to `𝔽₂[X]`:
+directly on raw `F : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else m ^^^ (2 * m) ^^^ 1`,
+every `n ≥ 1` reaches `1` in `≤ (Nat.log 2 n)^2 + 2 * Nat.log 2 n` steps, there are no nontrivial
+positive cycles, and `Nat.log 2 ((F^[k]) n) ≤ Nat.log 2 n + 1`. -/
+theorem canonical_carryFreeCollatz_reaches_one_unfolded :
+    let F : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else m ^^^ (2 * m) ^^^ 1
+    (∀ n : ℕ, 1 ≤ n → ∃ k ≤ (Nat.log 2 n) ^ 2 + 2 * Nat.log 2 n, (F^[k]) n = 1) ∧
+    (∀ n p : ℕ, 1 ≤ n → 1 ≤ p → (F^[p]) n = n → n = 1 ∨ n = 2) ∧
+    (∀ k n : ℕ, 1 ≤ n → Nat.log 2 ((F^[k]) n) ≤ Nat.log 2 n + 1) :=
+  ⟨fun _ hn => carryFreeCollatz_reaches_one_bound hn,
+   fun _ _ hn hp hper => carryFreeCollatz_no_nontrivial_cycles hn hp hper,
+   fun k _ hn => carryFreeCollatz_bitLength_le k hn⟩
+
+end BinaryCarryTransducerAudit
+
+#print axioms CollatzAudit.canonical_carry_transducer_and_popcount_conservation
+#print axioms CollatzAudit.canonical_carryMarkov_spectral_pushforward_and_avg
+#print axioms CollatzAudit.canonical_zeckendorf_fib_count_and_xor_iff
+#print axioms CollatzAudit.canonical_trailing_bit_compIter_runs
+#print axioms CollatzAudit.canonical_carryFreeCollatz_reaches_one_unfolded
+#print axioms carryNext
+#print axioms outBit
+#print axioms carryNext_outBit_eq
+#print axioms carryAt
+#print axioms outBitAt
+#print axioms carryAt_zero
+#print axioms carryAt_succ
+#print axioms carryAt_mod_two_pow
+#print axioms transducer_reconstruct
+#print axioms transducer_bit_eq
+#print axioms carryAt_eq_zero_of_lt_two_pow
+#print axioms carryAt_eq_zero_of_ge
+#print axioms addCarryAt
+#print axioms carryAt_eq_two_mul_bit_add_addCarryAt
+#print axioms popcount
+#print axioms popcount_eq_sum_range
+#print axioms popcount_zero
+#print axioms popcount_one
+#print axioms popcount_two_pow
+#print axioms popcount_two_mul
+#print axioms popcount_two_mul_add_one
+#print axioms totalCarries
+#print axioms totalCarriesFull
+#print axioms addCarries
+#print axioms addCarriesFull
+#print axioms totalCarriesFull_eq_of_lt
+#print axioms addCarriesFull_eq_of_lt
+#print axioms popcount_add_totalCarriesFull
+#print axioms collatz_popcount_conservation
+#print axioms totalCarriesFull_eq_popcount_add_addCarriesFull
+#print axioms popcount_add_addCarriesFull
+#print axioms popcount_mersenne
+#print axioms mersenne_popcount_and_carries
+#print axioms altNum
+#print axioms three_mul_altNum_add_one
+#print axioms altNum_eq_div_three
+#print axioms altNum_popcount_collapse
+#print axioms carryMarkov
+#print axioms carryProjHalf
+#print axioms carryProjNegHalf
+#print axioms carryMarkov_explicit
+#print axioms carryMarkov_row_sum
+#print axioms carryMarkov_col_sum
+#print axioms carryMarkov_symmetric
+#print axioms carryMarkov_pow_apply
+#print axioms carryMarkov_pow_sub_third_le
+#print axioms carryAt_card_eq_carryMarkov_pow
+#print axioms carryMarkov_pow_expected_val
+#print axioms sum_carryAt_fin_two_pow
+#print axioms sum_totalCarries_one_eq
+#print axioms sum_totalCarries_zero_eq
+#print axioms addCarriesFull_zero_eq_zero_iff
+#print axioms card_carryFree_mul3_eq_fib
+#print axioms carryFree_mul3_density_le
+#print axioms compIter_mersenne_tail
+#print axioms compIter_pow2_tail
+#print axioms natToF2Poly
+#print axioms natToF2Poly_coeff
+#print axioms natToF2Poly_injective
+#print axioms natToF2Poly_zero
+#print axioms natToF2Poly_one
+#print axioms natToF2Poly_eq_zero_iff
+#print axioms natToF2Poly_xor
+#print axioms natToF2Poly_two_mul
+#print axioms natToF2Poly_div_two
+#print axioms natToF2Poly_natDegree
+#print axioms xor_two_mul_eq_three_mul_iff
+#print axioms carryFreeCollatzStep
+#print axioms carryFreeCollatzIter
+#print axioms natToF2Poly_carryFreeCollatzStep
+#print axioms natToF2Poly_carryFreeCollatzIter
+#print axioms carryFreeCollatz_reaches_one_bound
+#print axioms carryFreeCollatz_reaches_one
+#print axioms carryFreeCollatz_no_nontrivial_cycles
+#print axioms carryFreeCollatz_bitLength_le
+
+/-! ## 104. Collatz Donsker Invariance Principle Tier 3: Zero-Smoothing Lindeberg Swap, André Reflection, & Brownian Extremal Laws (`Collatz/CollatzDonskerReflection.lean`) -/
+
+section CollatzDonskerReflectionAudit
+
+private theorem floor_div_log_mul_log_audit {X : ℕ} (hX : 2 ≤ X) (r : ℕ) :
+    ⌊((r : ℝ) / Real.log (X : ℝ)) * Real.log (X : ℝ)⌋₊ = r := by
+  have hlog : Real.log (X : ℝ) ≠ 0 :=
+    ne_of_gt (Real.log_pos (by exact_mod_cast (show 1 < X by omega)))
+  rw [div_mul_cancel₀ _ hlog, Nat.floor_natCast]
+
+/-- Canonical check for §§1–3: elementary De Moivre–Laplace Berry–Esseen (`≤ 600 / √N`),
+zero-smoothing single-interval Lindeberg coordinate swap, exact André reflection bijections,
+and exact alternating two-sided discrete reflection on `Fin N → Bool`. -/
+theorem canonical_ssrw_reflection_and_berry_esseen
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x) :
+    (∀ {N : ℕ}, 1 ≤ N → ∀ t : ℝ,
+      |ssrwProb N (fun w => (ssrwPos N w : ℝ) ≤ t * Real.sqrt (N : ℝ)) - Φ t| ≤
+        600 / Real.sqrt (N : ℝ)) ∧
+    (∃ C_L : ℝ, 0 < C_L ∧
+      ∀ {K d : ℕ}, 1 ≤ K → 1 ≤ d → ∀ {E : List ℝ → Prop}, IsCoordInterval K E →
+        |syrGridProb K d E - ssrwGridProb K d E| ≤ C_L * (K : ℝ) / Real.sqrt (d : ℝ)) ∧
+    (∀ (N : ℕ) {h b : ℤ}, 0 ≤ h → b ≤ h →
+      ssrwProb N (fun w => (∃ k ≤ N, h ≤ ssrwPos k w) ∧ ssrwPos N w ≤ b) =
+        ssrwProb N (fun w => 2 * h - b ≤ ssrwPos N w)) ∧
+    (∀ (N : ℕ) {h : ℤ}, 1 ≤ h →
+      ssrwProb N (fun w => ∀ k ≤ N, ssrwPos k w < h) =
+        ssrwProb N (fun w => -h ≤ ssrwPos N w ∧ ssrwPos N w < h)) ∧
+    (∀ (N : ℕ) {h : ℤ}, 1 ≤ h →
+      ssrwProb N (fun w => ∀ k ≤ N, |ssrwPos k w| < h) =
+        1 + 2 * ∑ r ∈ Finset.Icc 1 N,
+          (-1 : ℝ) ^ r * ssrwProb N (fun w => ∃ k ≤ N, ((2 * r - 1 : ℕ) : ℤ) * h ≤ ssrwPos k w)) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  exact ⟨fun hN t => ssrw_berry_esseen hN t, lindeberg_coord_interval_swap,
+    fun N {_h _b} hh hbh => ssrw_reflection_joint_max_endpoint N hh hbh,
+    fun N {_h} hh => ssrw_reflection_max N hh,
+    fun N {_h} hh => ssrw_two_sided_reflection N hh⟩
+
+/-- Canonical zero-custom-definition unfolded check for Syracuse running-maximum and running-minimum
+half-normal Brownian reflection laws on odd `[1, X]` (`0 < c < 1 / log(4/3)`), quantified over ANY
+`Φ` solving the Gaussian CDF ODE. -/
+theorem canonical_syracuse_running_max_and_min_clt
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c z : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) (hz : 0 ≤ z) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        ((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+          ∀ j ≤ ⌊c * Real.log (X : ℝ)⌋₊,
+            (Real.log (syracuseIter j N : ℝ) - Real.log (N : ℝ) +
+              (j : ℝ) * Real.log (4 / 3 : ℝ)) /
+              (Real.sqrt 2 * Real.log 2 * Real.sqrt (Real.log (X : ℝ))) ≤ z * Real.sqrt c)).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        ((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+          ∀ j ≤ ⌊c * Real.log (X : ℝ)⌋₊,
+            -(z * Real.sqrt c) ≤
+              (Real.log (syracuseIter j N : ℝ) - Real.log (N : ℝ) +
+                (j : ℝ) * Real.log (4 / 3 : ℝ)) /
+                (Real.sqrt 2 * Real.log 2 * Real.sqrt (Real.log (X : ℝ))))).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  refine ⟨?_, ?_⟩
+  · refine (syracuse_running_max_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probOddIcc_eq_filter_card fun N => forall₂_congr fun j _ => by
+      simp only [syrLogProcess, floor_div_log_mul_log_audit hX j]
+  · refine (syracuse_running_min_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probOddIcc_eq_filter_card fun N => forall₂_congr fun j _ => by
+      simp only [syrLogProcess, floor_div_log_mul_log_audit hX j]
+
+/-- Canonical zero-custom-definition unfolded check for Syracuse joint `(max, endpoint)` Brownian
+reflection law (`→ Φ(b - 2a)`) on odd `[1, X]` (`0 < c < 1 / log(4/3)`, `0 ≤ a`, `b ≤ a`),
+quantified over ANY `Φ` solving the Gaussian CDF ODE. -/
+theorem canonical_syracuse_joint_max_endpoint_clt
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c a b : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) (ha : 0 ≤ a) (hba : b ≤ a) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        ((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+          (∃ j ≤ ⌊c * Real.log (X : ℝ)⌋₊,
+            a * Real.sqrt c ≤
+              (Real.log (syracuseIter j N : ℝ) - Real.log (N : ℝ) +
+                (j : ℝ) * Real.log (4 / 3 : ℝ)) /
+                (Real.sqrt 2 * Real.log 2 * Real.sqrt (Real.log (X : ℝ)))) ∧
+          (Real.log (syracuseIter ⌊c * Real.log (X : ℝ)⌋₊ N : ℝ) - Real.log (N : ℝ) +
+            (⌊c * Real.log (X : ℝ)⌋₊ : ℝ) * Real.log (4 / 3 : ℝ)) /
+            (Real.sqrt 2 * Real.log 2 * Real.sqrt (Real.log (X : ℝ))) ≤ b * Real.sqrt c)).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ))
+      Filter.atTop (nhds (Φ (b - 2 * a))) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  refine (syracuse_joint_max_endpoint_clt hc0 hc1 ha hba).congr'
+    (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+  exact probOddIcc_eq_filter_card fun N => and_congr
+    (exists_congr fun j => and_congr_right fun _ => by
+      simp only [syrLogProcess, floor_div_log_mul_log_audit hX j])
+    (by simp only [syrLogProcess])
+
+/-- Canonical unfolded check for Syracuse two-sided supremum Brownian law on odd `[1, X]` together
+with exact alternating sandwich of `bmSupCDF z` against ANY `Φ` solving the Gaussian CDF ODE. -/
+theorem canonical_syracuse_two_sided_sup_clt
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c z : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) (hz : 0 < z) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        ((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+          ∀ j ≤ ⌊c * Real.log (X : ℝ)⌋₊,
+            |(Real.log (syracuseIter j N : ℝ) - Real.log (N : ℝ) +
+              (j : ℝ) * Real.log (4 / 3 : ℝ)) /
+              (Real.sqrt 2 * Real.log 2 * Real.sqrt (Real.log (X : ℝ)))| ≤ z * Real.sqrt c)).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ))
+      Filter.atTop (nhds (bmSupCDF z)) ∧
+    (∀ k : ℕ,
+      1 + 4 * ∑ r ∈ Finset.Icc 1 (2 * k + 1), (-1 : ℝ) ^ r * (1 - Φ (((2 * r - 1 : ℕ) : ℝ) * z)) ≤
+        bmSupCDF z ∧
+      bmSupCDF z ≤
+        1 + 4 * ∑ r ∈ Finset.Icc 1 (2 * k), (-1 : ℝ) ^ r * (1 - Φ (((2 * r - 1 : ℕ) : ℝ) * z))) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  refine ⟨?_, fun k => ?_⟩
+  · refine (syracuse_two_sided_sup_clt hc0 hc1 (le_of_lt hz)).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probOddIcc_eq_filter_card fun N => forall₂_congr fun j _ => by
+      simp only [syrLogProcess, floor_div_log_mul_log_audit hX j]
+  · simpa only [bmSupCDFTrunc] using bmSupCDF_sandwich hz k
+
+/-- Canonical zero-custom-definition unfolded check for Compressed-Collatz running-max, running-min,
+and two-sided supremum Brownian laws on ALL `[1, X]` (`0 < c_T < 2 / log(4/3)`), directly on raw
+`C m = if m % 2 = 0 then m / 2 else (3 * m + 1) / 2` and ANY `Φ` solving the Gaussian CDF ODE. -/
+theorem canonical_compressed_extremal_clts
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c_T z : ℝ} (hc0 : 0 < c_T) (hc1 : c_T < 2 / Real.log (4 / 3 : ℝ)) (hz : 0 ≤ z) :
+    let C : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_T * Real.log (X : ℝ)⌋₊,
+            (Real.log (((C^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+              (r : ℝ) * (Real.log (4 / 3 : ℝ) / 2)) /
+              ((Real.log 3 / 2) * Real.sqrt (Real.log (X : ℝ))) ≤ z * Real.sqrt c_T)).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_T * Real.log (X : ℝ)⌋₊,
+            -(z * Real.sqrt c_T) ≤
+              (Real.log (((C^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+                (r : ℝ) * (Real.log (4 / 3 : ℝ) / 2)) /
+                ((Real.log 3 / 2) * Real.sqrt (Real.log (X : ℝ))))).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_T * Real.log (X : ℝ)⌋₊,
+            |(Real.log (((C^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+              (r : ℝ) * (Real.log (4 / 3 : ℝ) / 2)) /
+              ((Real.log 3 / 2) * Real.sqrt (Real.log (X : ℝ)))| ≤ z * Real.sqrt c_T)).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (bmSupCDF z)) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  intro C
+  refine ⟨?_, ?_, ?_⟩
+  · refine (compressed_running_max_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold compLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+  · refine (compressed_running_min_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold compLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+  · refine (compressed_two_sided_sup_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold compLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+
+/-- Canonical zero-custom-definition unfolded check for Standard-Collatz running-max, running-min,
+and two-sided supremum Brownian laws on ALL `[1, X]` (`0 < c_C < 3 / log(4/3)`), directly on raw
+`T m = if m % 2 = 0 then m / 2 else 3 * m + 1` and ANY `Φ` solving the Gaussian CDF ODE. -/
+theorem canonical_standard_extremal_clts
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c_C z : ℝ} (hc0 : 0 < c_C) (hc1 : c_C < 3 / Real.log (4 / 3 : ℝ)) (hz : 0 ≤ z) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_C * Real.log (X : ℝ)⌋₊,
+            (Real.log (((T^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+              (r : ℝ) * (Real.log (4 / 3 : ℝ) / 3)) /
+              ((Real.sqrt 2 * Real.log 6 / (3 * Real.sqrt 3)) * Real.sqrt (Real.log (X : ℝ))) ≤
+              z * Real.sqrt c_C)).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_C * Real.log (X : ℝ)⌋₊,
+            -(z * Real.sqrt c_C) ≤
+              (Real.log (((T^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+                (r : ℝ) * (Real.log (4 / 3 : ℝ) / 3)) /
+                ((Real.sqrt 2 * Real.log 6 / (3 * Real.sqrt 3)) * Real.sqrt (Real.log (X : ℝ))))).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        open Classical in
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∀ r ≤ ⌊c_C * Real.log (X : ℝ)⌋₊,
+            |(Real.log (((T^[r]) n : ℕ) : ℝ) - Real.log (n : ℝ) +
+              (r : ℝ) * (Real.log (4 / 3 : ℝ) / 3)) /
+              ((Real.sqrt 2 * Real.log 6 / (3 * Real.sqrt 3)) * Real.sqrt (Real.log (X : ℝ)))| ≤
+              z * Real.sqrt c_C)).card : ℝ) /
+        (X : ℝ))
+      Filter.atTop (nhds (bmSupCDF z)) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  intro T
+  refine ⟨?_, ?_, ?_⟩
+  · refine (standard_running_max_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold collatzLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+  · refine (standard_running_min_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold collatzLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+  · refine (standard_two_sided_sup_clt hc0 hc1 hz).congr'
+      (Filter.eventually_atTop.mpr ⟨2, fun X hX => ?_⟩)
+    exact probIcc_eq_filter_card fun n => forall₂_congr fun r _ => by
+      unfold collatzLogProcess; rw [floor_div_log_mul_log_audit hX r]; rfl
+
+end CollatzDonskerReflectionAudit
+
+#print axioms CollatzAudit.canonical_ssrw_reflection_and_berry_esseen
+#print axioms CollatzAudit.canonical_syracuse_running_max_and_min_clt
+#print axioms CollatzAudit.canonical_syracuse_joint_max_endpoint_clt
+#print axioms CollatzAudit.canonical_syracuse_two_sided_sup_clt
+#print axioms CollatzAudit.canonical_compressed_extremal_clts
+#print axioms CollatzAudit.canonical_standard_extremal_clts
+#print axioms ssrwStep
+#print axioms ssrwPos
+#print axioms ssrwProb
+#print axioms ssrwExp
+#print axioms ssrwSplitEquiv
+#print axioms ssrwPos_zero
+#print axioms ssrwPos_succ
+#print axioms ssrwPos_of_ge
+#print axioms ssrwPos_neg
+#print axioms ssrwPos_eq_two_mul_card_sub
+#print axioms ssrwProb_nonneg
+#print axioms ssrwProb_le_one
+#print axioms ssrwProb_mono
+#print axioms ssrwProb_congr
+#print axioms ssrwProb_compl
+#print axioms ssrwProb_union_le
+#print axioms ssrwProb_neg
+#print axioms ssrwExp_indicator
+#print axioms ssrw_card_eq_choose
+#print axioms ssrwExp_split_add
+#print axioms ssrw_hoeffding_one_sided
+#print axioms ssrw_hoeffding
+#print axioms ssrw_etemadi_maximal
+#print axioms ssrw_berry_esseen
+#print axioms ssrw_berry_esseen_lt
+#print axioms IsCoordInterval
+#print axioms syrGridProb
+#print axioms ssrwBlocks
+#print axioms ssrwGridProb
+#print axioms ssrwBlocks_length
+#print axioms ssrwBlocks_take_sum
+#print axioms lindeberg_coord_interval_swap
+#print axioms isCoordInterval_running_max
+#print axioms isCoordInterval_running_max_lt
+#print axioms isCoordInterval_running_min
+#print axioms isCoordInterval_joint_max_lt_end_le
+#print axioms isCoordInterval_two_sided
+#print axioms ssrwReflectAt
+#print axioms ssrw_reflection_joint_max_endpoint
+#print axioms ssrw_reflection_max_ge
+#print axioms ssrw_reflection_max
+#print axioms ssrw_reflection_min
+#print axioms ssrw_two_sided_reflection
+#print axioms bmSupCDFTrunc
+#print axioms bmSupCDF
+#print axioms bmSupCDF_nonpos
+#print axioms bmSupCDF_sandwich
+#print axioms ssrw_two_sided_sup_lt_tendsto
+#print axioms bmSupCDF_lipschitz
+#print axioms syracuse_running_max_clt
+#print axioms syracuse_running_min_clt
+#print axioms syracuse_joint_max_endpoint_clt
+#print axioms syracuse_two_sided_sup_clt
+#print axioms compLogProcess
+#print axioms collatzLogProcess
+#print axioms compressed_running_max_clt
+#print axioms compressed_running_min_clt
+#print axioms compressed_two_sided_sup_clt
+#print axioms standard_running_max_clt
+#print axioms standard_running_min_clt
+#print axioms standard_two_sided_sup_clt
+
+/-! ## 105. Wirsching (1998) Predecessor Tree, Exact `(a, b)`-Counting, Pascal Conservation, & Exact Wirsching–Tao Identity (`WirschingPredecessorTree.lean`) -/
+
+section WirschingPredecessorTreeAudit
+
+private theorem wirschingPredSet_le_two_pow_mul (k n m : ℕ) (hm : m ∈ wirschingPredSet k n) :
+    m ≤ 2 ^ k * n := by
+  induction k generalizing m with
+  | zero =>
+    rw [wirschingPredSet_zero, Finset.mem_singleton] at hm
+    omega
+  | succ k ih =>
+    rw [wirschingPredSet_succ, wirschingPredStep, Finset.mem_biUnion] at hm
+    rcases hm with ⟨y, hy, hm⟩
+    have hy_le := ih y hy
+    have hpow : 2 ^ (k + 1) * n = 2 * (2 ^ k * n) := by rw [pow_succ']; ring
+    split_ifs at hm
+    · rcases Finset.mem_insert.mp hm with rfl | h2
+      · omega
+      · rw [Finset.mem_singleton.mp h2]; omega
+    · rw [Finset.mem_singleton.mp hm]; omega
+
+private theorem compOddCount_eq_filter_card (k m : ℕ) :
+    compOddCount k m =
+      ((Finset.range k).filter (fun j =>
+        ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[j]) m % 2 = 1)).card := by
+  induction k generalizing m with
+  | zero => simp [compOddCount]
+  | succ k ih =>
+    change (if m % 2 = 0 then 0 else 1) + compOddCount k (compStep m) = _
+    rw [ih (compStep m)]
+    have h1 :
+        ((Finset.range (k + 1)).filter (fun j => (compStep^[j]) m % 2 = 1)).card =
+          (if m % 2 = 0 then 0 else 1) +
+          ((Finset.range k).filter (fun j => (compStep^[j]) (compStep m) % 2 = 1)).card := by
+      rw [Finset.card_filter, Finset.sum_range_succ', Finset.card_filter]
+      have h0 : (if (compStep^[0]) m % 2 = 1 then 1 else 0) = (if m % 2 = 0 then 0 else 1) := by
+        change (if m % 2 = 1 then 1 else 0) = (if m % 2 = 0 then 0 else 1)
+        split_ifs <;> omega
+      have hs : ∀ j, (if (compStep^[j + 1]) m % 2 = 1 then 1 else 0) =
+          (if (compStep^[j]) (compStep m) % 2 = 1 then 1 else 0) := fun j => by
+        rw [Function.iterate_succ_apply]
+      rw [h0, Finset.sum_congr rfl fun j _ => hs j, add_comm]
+    exact h1.symm
+
+private theorem rawPredSet_eq_wirschingPredSet (k : ℕ) {n : ℕ} (hn : 1 ≤ n) :
+    (Finset.Icc 1 (2 ^ k * n)).filter
+      (fun m => ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[k]) m = n) =
+      wirschingPredSet k n := by
+  ext m
+  simp only [Finset.mem_filter, Finset.mem_Icc, mem_wirschingPredSet_iff k hn]
+  change (1 ≤ m ∧ m ≤ 2 ^ k * n) ∧ compIter k m = n ↔ 1 ≤ m ∧ compIter k m = n
+  constructor
+  · rintro ⟨⟨hm1, _⟩, hit⟩; exact ⟨hm1, hit⟩
+  · rintro ⟨hm1, hit⟩
+    have hmem : m ∈ wirschingPredSet k n := (mem_wirschingPredSet_iff k hn m).mpr ⟨hm1, hit⟩
+    exact ⟨⟨hm1, wirschingPredSet_le_two_pow_mul k n m hmem⟩, hit⟩
+
+private theorem rawWirschingE_eq (a b : ℕ) {n : ℕ} (hn : 1 ≤ n) :
+    ((Finset.Icc 1 (2 ^ (a + b) * n)).filter (fun m =>
+      ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[a + b]) m = n ∧
+      ((Finset.range (a + b)).filter (fun j =>
+        ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[j]) m % 2 = 1)).card = b)).card =
+      wirschingE a b n := by
+  unfold wirschingE
+  rw [← rawPredSet_eq_wirschingPredSet (a + b) hn, Finset.filter_filter]
+  refine congrArg Finset.card (Finset.filter_congr fun m _ => ?_)
+  rw [compOddCount_eq_filter_card]
+
+/-- Canonical Audit Check 105.1 (Zero Custom Defs): Exact compressed backward tree on raw
+`C(x) = if x % 2 = 0 then x / 2 else (3*x + 1) / 2`, standard Collatz equivalence, `0 mod 3`
+dead-end spine `{2^k * n}`, and Wirsching (1998) Thm 3.3 exact `(4/3)^k` average predecessor count. -/
+theorem canonical_wirsching_predecessor_tree_and_dead_end_spine :
+    let C : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else 3 * x + 1
+    let P : ℕ → ℕ → Finset ℕ := fun k n => (Finset.Icc 1 (2 ^ k * n)).filter (fun m => (C^[k]) m = n)
+    ((∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, (T^[k]) n = 1) ↔
+      ∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, m ∈ P k 1) ∧
+    (∀ k n : ℕ, 1 ≤ n → 3 ∣ n → P k n = {2 ^ k * n}) ∧
+    (∀ k : ℕ,
+      ((∑ r : Fin (3 ^ k), (P k (r.val + 1)).card : ℕ) : ℝ) / ((3 : ℝ) ^ k) = (4 / 3 : ℝ) ^ k) := by
+  intro C T P
+  refine ⟨?_, ?_, ?_⟩
+  · have hcc := collatzConjecture_iff_mem_wirschingPredSet_one
+    have h1 : CollatzConjecture ↔ ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, (T^[k]) n = 1 := by
+      constructor <;> intro h n hn
+      · exact h n (by omega)
+      · exact h n (by omega)
+    rw [← h1, hcc]
+    refine forall₂_congr fun m _ => exists_congr fun k => ?_
+    dsimp only [P, C]
+    rw [rawPredSet_eq_wirschingPredSet k le_rfl]
+  · intro k n hn h3
+    dsimp only [P, C]
+    rw [rawPredSet_eq_wirschingPredSet k hn]
+    exact wirschingPredSet_mod3_zero k h3
+  · intro k
+    have hcongr :
+        (∑ r : Fin (3 ^ k), (P k (r.val + 1)).card) =
+          ∑ r : Fin (3 ^ k), (wirschingPredSet k (r.val + 1)).card :=
+      Finset.sum_congr rfl fun r _ => congrArg Finset.card (rawPredSet_eq_wirschingPredSet k (by omega))
+    rw [hcongr]
+    exact avg_wirschingPredSet_card_exact k
+
+/-- Canonical Audit Check 105.2 (Zero Custom Defs): Exact `(a, b)`-predecessor count `E a b n` on raw
+compressed Collatz `C` is `3^b`-periodic in `n ≥ 1`, satisfies Wirsching's exact Pascal conservation
+law `∑_{n=1}^{3^b} E a b n = C(a + b, b)`, and concentrates uniquely at `-1 mod 3^b` when `a = 0`. -/
+theorem canonical_wirsching_ab_periodicity_and_pascal_conservation :
+    let C : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+    let E : ℕ → ℕ → ℕ → ℕ := fun a b n =>
+      ((Finset.Icc 1 (2 ^ (a + b) * n)).filter (fun m =>
+        (C^[a + b]) m = n ∧
+        ((Finset.range (a + b)).filter (fun j => (C^[j]) m % 2 = 1)).card = b)).card
+    (∀ a b n₁ n₂ : ℕ, 1 ≤ n₁ → 1 ≤ n₂ → n₁ % 3 ^ b = n₂ % 3 ^ b → E a b n₁ = E a b n₂) ∧
+    (∀ a b : ℕ, ∑ r : Fin (3 ^ b), E a b (r.val + 1) = Nat.choose (a + b) b) ∧
+    (∀ b : ℕ, ∀ r : Fin (3 ^ b), E 0 b (r.val + 3 ^ b) = if r.val = 3 ^ b - 1 then 1 else 0) := by
+  intro C E
+  refine ⟨?_, ?_, ?_⟩
+  · intro a b n₁ n₂ hn₁ hn₂ hmod
+    dsimp only [E, C]
+    rw [rawWirschingE_eq a b hn₁, rawWirschingE_eq a b hn₂]
+    exact wirschingE_mod_three_pow a b hn₁ hn₂ hmod
+  · intro a b
+    let ePlus : Fin (3 ^ b) ≃ Fin (3 ^ b) :=
+      { toFun := fun s => ⟨(s.val + 1) % 3 ^ b, Nat.mod_lt _ (Nat.pow_pos (by decide))⟩
+        invFun := fun s => ⟨(s.val + (3 ^ b - 1)) % 3 ^ b, Nat.mod_lt _ (Nat.pow_pos (by decide))⟩
+        left_inv := fun s => by
+          ext; dsimp only
+          have hpos : 1 ≤ 3 ^ b := Nat.one_le_pow b 3 (by decide)
+          rw [Nat.mod_add_mod, show s.val + 1 + (3 ^ b - 1) = s.val + 3 ^ b by omega,
+              Nat.add_mod_right, Nat.mod_eq_of_lt s.isLt]
+        right_inv := fun s => by
+          ext; dsimp only
+          have hpos : 1 ≤ 3 ^ b := Nat.one_le_pow b 3 (by decide)
+          rw [Nat.mod_add_mod, show s.val + (3 ^ b - 1) + 1 = s.val + 3 ^ b by omega,
+              Nat.add_mod_right, Nat.mod_eq_of_lt s.isLt] }
+    have hcongr : ∑ r : Fin (3 ^ b), E a b (r.val + 1) =
+        ∑ r : Fin (3 ^ b), wirschingEMod a b (ePlus r) := by
+      refine Finset.sum_congr rfl fun r _ => ?_
+      dsimp only [E, C]
+      rw [rawWirschingE_eq a b (by omega), wirschingE_eq_wirschingEMod a b (by omega)]
+      rfl
+    rw [hcongr, Equiv.sum_comp ePlus (wirschingEMod a b)]
+    exact sum_wirschingEMod_eq_choose a b
+  · intro b r
+    have hpos : 1 ≤ r.val + 3 ^ b := by have := Nat.pow_pos (a := 3) (n := b) (by decide); omega
+    dsimp only [E, C]
+    rw [rawWirschingE_eq 0 b hpos]
+    exact wirschingEMod_zero_eq_ite_last b r
+
+/-- Canonical Audit Check 105.3 (Non-Circular Wirsching–Tao Identity): Directly on the raw
+combinatorial `(a, b)`-predecessor count `E a b n` (no Wirsching wrappers), the generating series
+`∑_{a < A} E a b n / 2^a` converges as `A → ∞` to `2^(b+1) * syrMeasure b (n : ZMod (3^b))`,
+summing to the negative-binomial identity `∑_{a < A} C(a+b, b) / 2^a → 2^(b+1)`, and uniquely
+solving Wirsching's linear system. -/
+theorem canonical_wirsching_tao_exact_identity_and_convergence :
+    let C : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+    let E : ℕ → ℕ → ℕ → ℕ := fun a b n =>
+      ((Finset.Icc 1 (2 ^ (a + b) * n)).filter (fun m =>
+        (C^[a + b]) m = n ∧
+        ((Finset.range (a + b)).filter (fun j => (C^[j]) m % 2 = 1)).card = b)).card
+    (∀ b n : ℕ, 1 ≤ n →
+      Filter.Tendsto (fun A : ℕ => ∑ a ∈ Finset.range A, (E a b n : ℝ) / (2 : ℝ) ^ a)
+        Filter.atTop (nhds ((2 : ℝ) ^ (b + 1) * syrMeasure b ((n : ℕ) : ZMod (3 ^ b))))) ∧
+    (∀ b : ℕ,
+      Filter.Tendsto (fun A : ℕ => ∑ a ∈ Finset.range A, (Nat.choose (a + b) b : ℝ) / (2 : ℝ) ^ a)
+        Filter.atTop (nhds ((2 : ℝ) ^ (b + 1)))) ∧
+    (∀ b : ℕ, ∀ f : Fin (3 ^ (b + 1)) → ℝ,
+      (∀ r : Fin (3 ^ (b + 1)),
+        f r = (1 / 2 : ℝ) * f (mul2ModEquiv (b + 1) r) +
+          if r.val % 3 = 2 then
+            (2 : ℝ) ^ (b + 1) * syrMeasure b ((wirschingOddPredMod b r).val : ZMod (3 ^ b))
+          else 0) →
+      ∀ r : Fin (3 ^ (b + 1)),
+        f r = (2 : ℝ) ^ (b + 2) * syrMeasure (b + 1) ((r.val : ℕ) : ZMod (3 ^ (b + 1)))) := by
+  intro C E
+  refine ⟨?_, tendsto_sum_choose_div_two_pow, ?_⟩
+  · intro b n hn
+    let r : Fin (3 ^ b) := ⟨n % 3 ^ b, Nat.mod_lt _ (Nat.pow_pos (by decide))⟩
+    have hfun : (fun A : ℕ => ∑ a ∈ Finset.range A, (E a b n : ℝ) / (2 : ℝ) ^ a) =
+        fun A : ℕ => wirschingWTrunc A b r := by
+      funext A
+      unfold wirschingWTrunc
+      refine Finset.sum_congr rfl fun a _ => ?_
+      dsimp only [E, C]
+      rw [rawWirschingE_eq a b hn, wirschingE_eq_wirschingEMod a b hn]
+    have hlim : wirschingW b r = (2 : ℝ) ^ (b + 1) * syrMeasure b ((n : ℕ) : ZMod (3 ^ b)) := by
+      unfold wirschingW
+      dsimp only [r]
+      rw [ZMod.natCast_mod]
+    rw [hfun, ← hlim]
+    exact tendsto_wirschingWTrunc b r
+  · intro b f hf r
+    have heq := wirschingW_unique b f hf
+    exact congrFun heq r
+
+/-- Canonical Audit Check 105.4 (Unfolded `L^p(ℤ_3)` Phase Transition on Wirsching Predecessor
+Densities): Directly unfolding `taoHaarAvg` and `wirschingNormW` onto `wirschingW`, uniform `L^p`
+boundedness holds iff `p < 2`, critical `L^2` grows polynomially (`1 + c₁ (b - 1) ≤ · ≤ 396 b^4`)
+and diverges, supercritical `p > 2` blows up exponentially with base `3^(p-1)/(2^p - 1) > 1`, and
+subcritical `1 ≤ p < 2` is superpolynomially Cauchy. -/
+theorem canonical_wirsching_Lp_phase_transition :
+    (∀ p : ℝ, 1 ≤ p →
+      ((∃ C : ℝ, ∀ b : ℕ, ∀ hb : 1 ≤ b,
+        (∑ i : Fin (3 ^ (b - 1)),
+          ((3 / 8 : ℝ) * (3 / 2 : ℝ) ^ (b - 1) *
+            wirschingW b ⟨3 * i.val + 2, three_mul_add_two_lt_pow hb i⟩) ^ p) /
+          ((3 ^ (b - 1) : ℕ) : ℝ) ≤ C) ↔ p < 2)) ∧
+    (∃ c₁ : ℝ, 0 < c₁ ∧ ∀ b : ℕ, ∀ hb : 1 ≤ b,
+      1 + c₁ * ((b - 1 : ℕ) : ℝ) ≤
+        (∑ i : Fin (3 ^ (b - 1)),
+          ((3 / 8 : ℝ) * (3 / 2 : ℝ) ^ (b - 1) *
+            wirschingW b ⟨3 * i.val + 2, three_mul_add_two_lt_pow hb i⟩) ^ 2) /
+          ((3 ^ (b - 1) : ℕ) : ℝ) ∧
+      (∑ i : Fin (3 ^ (b - 1)),
+        ((3 / 8 : ℝ) * (3 / 2 : ℝ) ^ (b - 1) *
+          wirschingW b ⟨3 * i.val + 2, three_mul_add_two_lt_pow hb i⟩) ^ 2) /
+        ((3 ^ (b - 1) : ℕ) : ℝ) ≤ 396 * (b : ℝ) ^ 4) ∧
+    (∀ p : ℝ, 2 < p →
+      1 < (3 : ℝ) ^ (p - 1) / ((2 : ℝ) ^ p - 1) ∧
+      ∀ b : ℕ, ∀ hb : 1 ≤ b,
+        ((3 : ℝ) ^ (p - 1) / ((2 : ℝ) ^ p - 1)) ^ (b - 1) ≤
+          (∑ i : Fin (3 ^ (b - 1)),
+            ((3 / 8 : ℝ) * (3 / 2 : ℝ) ^ (b - 1) *
+              wirschingW b ⟨3 * i.val + 2, three_mul_add_two_lt_pow hb i⟩) ^ p) /
+            ((3 ^ (b - 1) : ℕ) : ℝ)) ∧
+    (∀ p : ℝ, 1 ≤ p → p < 2 → ∀ B : ℕ,
+      ∃ C : ℝ, 0 < C ∧ ∀ m n : ℕ, 2 ≤ m → ∀ hmn : m ≤ n,
+        (taoHaarAvg (fun i : Fin (3 ^ (n - 1)) =>
+          |wirschingNormW n i -
+            taoLift (by omega : m - 1 ≤ n - 1) (wirschingNormW m) i| ^ p)) ^ (1 / p) ≤
+          C * (m : ℝ) ^ (-(B : ℤ))) := by
+  have hunfold : ∀ b : ℕ, ∀ hb : 1 ≤ b, ∀ i : Fin (3 ^ (b - 1)),
+      wirschingNormW b i =
+        (3 / 8 : ℝ) * (3 / 2 : ℝ) ^ (b - 1) *
+          wirschingW b ⟨3 * i.val + 2, three_mul_add_two_lt_pow hb i⟩ := by
+    intro b hb i; unfold wirschingNormW; simp [hb]
+  have havg : ∀ (k : ℕ) (f : Fin (3 ^ k) → ℝ),
+      taoHaarAvg f = (∑ i : Fin (3 ^ k), f i) / ((3 ^ k : ℕ) : ℝ) := fun k f => by
+    unfold taoHaarAvg; ring
+  refine ⟨?_, ?_, ?_, fun _ hp1 hp2 B => wirschingNormW_Lp_cauchy_superpoly hp1 hp2 B⟩
+  · intro p hp
+    rw [← wirschingNormW_Lp_bounded_iff hp]
+    refine exists_congr fun C => forall₂_congr fun b hb => ?_
+    rw [havg]
+    simp_rw [hunfold b hb]
+  · obtain ⟨c₁, hc₁, hbd⟩ := wirschingNormW_L2_two_sided_poly
+    refine ⟨c₁, hc₁, fun b hb => ?_⟩
+    have h := hbd b hb
+    rw [havg] at h
+    simp_rw [hunfold b hb] at h
+    exact h
+  · intro p hp
+    obtain ⟨h1, h2⟩ := wirschingNormW_Lp_exp_blowup hp
+    refine ⟨h1, fun b hb => ?_⟩
+    have h := h2 b hb
+    rw [havg] at h
+    simp_rw [hunfold b hb] at h
+    exact h
+
+/-- Canonical Audit Check 105.5 (Non-Decaying `-1` Hot-Spot Concentration & Master Correspondence):
+For every `b ≥ 1`, `wirschingW b (3^b - 1) ≥ 8/3` while its Haar average decays exponentially as
+`2 * (2/3)^b`, forcing exponential concentration ratio `≥ 2 * (3/2)^(b - 1)`, together with the
+full 6-part `wirsching_tao_master_correspondence`. -/
+theorem canonical_wirsching_hotspot_and_master_correspondence :
+    (∀ b : ℕ, 1 ≤ b →
+      (8 / 3 : ℝ) ≤ wirschingW b ⟨3 ^ b - 1, Nat.sub_lt (Nat.pow_pos (by decide)) (by decide)⟩ ∧
+      (∑ r : Fin (3 ^ b), wirschingW b r) / ((3 ^ b : ℕ) : ℝ) = 2 * (2 / 3 : ℝ) ^ b ∧
+      2 * (3 / 2 : ℝ) ^ (b - 1) ≤
+        wirschingW b ⟨3 ^ b - 1, Nat.sub_lt (Nat.pow_pos (by decide)) (by decide)⟩ /
+          ((∑ r : Fin (3 ^ b), wirschingW b r) / ((3 ^ b : ℕ) : ℝ))) ∧
+    ((∀ k n : ℕ, 3 ∣ n → wirschingPredSet k n = {2 ^ k * n}) ∧
+     (∀ a b : ℕ, ∑ r : Fin (3 ^ b), wirschingEMod a b r = Nat.choose (a + b) b) ∧
+     (∀ k : ℕ,
+       ((∑ r : Fin (3 ^ k), (wirschingPredSet k (r.val + 1)).card : ℕ) : ℝ) / ((3 : ℝ) ^ k) =
+         (4 / 3 : ℝ) ^ k) ∧
+     (∀ b : ℕ, ∀ r : Fin (3 ^ b),
+       Filter.Tendsto (fun A : ℕ => wirschingWTrunc A b r) Filter.atTop
+         (nhds ((2 : ℝ) ^ (b + 1) * syrMeasure b ((r.val : ℕ) : ZMod (3 ^ b))))) ∧
+     (∀ p : ℝ, 1 ≤ p →
+       ((∃ C : ℝ, ∀ b : ℕ, 1 ≤ b →
+         taoHaarAvg (fun i : Fin (3 ^ (b - 1)) => (wirschingNormW b i) ^ p) ≤ C) ↔ p < 2)) ∧
+     (∀ b : ℕ, 1 ≤ b →
+       (8 / 3 : ℝ) ≤
+         wirschingW b ⟨3 ^ b - 1, Nat.sub_lt (Nat.pow_pos (by decide)) (by decide)⟩)) := by
+  have havg : ∀ b : ℕ, taoHaarAvg (wirschingW b) =
+      (∑ r : Fin (3 ^ b), wirschingW b r) / ((3 ^ b : ℕ) : ℝ) := fun b => by
+    unfold taoHaarAvg; ring
+  refine ⟨fun b hb => ⟨wirschingW_hotspot_lower hb, ?_, ?_⟩, wirsching_tao_master_correspondence⟩
+  · rw [← havg b]; exact wirschingW_haarAvg_eq b
+  · rw [← havg b]; exact wirschingW_hotspot_ratio_exp hb
+
+end WirschingPredecessorTreeAudit
+
+#print axioms CollatzAudit.canonical_wirsching_predecessor_tree_and_dead_end_spine
+#print axioms CollatzAudit.canonical_wirsching_ab_periodicity_and_pascal_conservation
+#print axioms CollatzAudit.canonical_wirsching_tao_exact_identity_and_convergence
+#print axioms CollatzAudit.canonical_wirsching_Lp_phase_transition
+#print axioms CollatzAudit.canonical_wirsching_hotspot_and_master_correspondence
+#print axioms wirschingPredStep
+#print axioms wirschingPredSet
+#print axioms wirschingPredSet_zero
+#print axioms wirschingPredSet_succ
+#print axioms mem_wirschingPredSet_iff
+#print axioms collatzConjecture_iff_mem_wirschingPredSet_one
+#print axioms wirschingPredSet_mod3_zero
+#print axioms wirschingPredSet_succ_top
+#print axioms wirschingE
+#print axioms wirschingPredSet_card_eq_sum_wirschingE
+#print axioms wirschingE_zero_right
+#print axioms wirschingE_zero_succ
+#print axioms wirschingE_succ_succ
+#print axioms wirschingE_mod3_zero
+#print axioms wirschingE_mod_three_pow
+#print axioms wirschingEMod
+#print axioms wirschingE_eq_wirschingEMod
+#print axioms mul2ModEquiv
+#print axioms wirschingOddPredMod
+#print axioms wirschingEMod_zero_right
+#print axioms wirschingEMod_zero_succ
+#print axioms wirschingEMod_succ_succ
+#print axioms wirschingEMod_mod3_zero
+#print axioms sum_wirschingEMod_eq_choose
+#print axioms wirschingEMod_zero_eq_ite_last
+#print axioms avg_wirschingPredSet_card_exact
+#print axioms wirschingWTrunc
+#print axioms wirschingW
+#print axioms three_mul_add_two_lt_pow
+#print axioms wirschingW_zero
+#print axioms wirschingW_nonneg
+#print axioms wirschingW_eq_syrMeasure
+#print axioms wirschingW_eq_taoDensity
+#print axioms wirschingW_linear_system
+#print axioms wirschingLinearSystem_unique
+#print axioms wirschingW_unique
+#print axioms wirschingW_mod3_zero
+#print axioms wirschingW_mod3_one_half
+#print axioms sum_wirschingW_eq
+#print axioms wirschingW_haarAvg_eq
+#print axioms wirschingW_le_pow
+#print axioms wirschingWTrunc_nonneg
+#print axioms wirschingWTrunc_mono
+#print axioms wirschingWTrunc_zero_right
+#print axioms wirschingWTrunc_recurrence
+#print axioms sum_wirschingWTrunc_eq
+#print axioms wirschingWTrunc_le_wirschingW
+#print axioms tendsto_wirschingWTrunc_uniform
+#print axioms tendsto_wirschingWTrunc
+#print axioms tendsto_sum_choose_div_two_pow
+#print axioms wirschingNormW
+#print axioms wirschingNormW_eq_taoDensity
+#print axioms wirschingNormW_pos
+#print axioms wirschingNormW_nonneg
+#print axioms wirschingNormW_avg_eq_one
+#print axioms wirschingNormW_Lp_uniform_bound
+#print axioms wirschingNormW_Lp_cauchy_superpoly
+#print axioms wirschingNormW_Lp_bounded_iff
+#print axioms wirschingNormW_L2_two_sided_poly
+#print axioms wirschingNormW_L2_tendsto_atTop
+#print axioms wirschingNormW_Lp_exp_blowup
+#print axioms wirschingNormW_Lp_tendsto_atTop
+#print axioms wirschingW_hotspot_lower
+#print axioms wirschingW_hotspot_ratio_exp
+#print axioms wirsching_tao_master_correspondence
 
 end CollatzAudit
