@@ -75,6 +75,13 @@ import Collatz.CollatzMultiBlockTV
 import Collatz.RecordRhinAndPostPNTCycles
 import Collatz.HalbeisenHungerbuhlerAndQMaps
 import Collatz.IntegerCollatzAnd3nPlusD
+import Collatz.EliahouCycleTheory
+import Collatz.PolynomialCollatz
+import Collatz.PredecessorTree
+import Collatz.ChamberlandRealDynamics
+import Collatz.TwoAdicErgodicity
+import Collatz.CollatzCLT
+import Collatz.ExtremalOrbitsAndTotalStoppingTime
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -5932,5 +5939,1012 @@ end IntegerCollatzAnd3nPlusDAudit
 #print axioms three_n_minus_one_natDensityOne
 #print axioms collatz_negative_integers_natDensityOne
 #print axioms collatz_all_integers_natDensityOne
+
+/-! ## 83. Canonical Statement Confirmation & Axiom Audit (`Collatz.EliahouCycleTheory` — **GENERAL REAL-LOG ELIAHOU UNIMODULAR THEORY, PURE-KERNEL VERIFICATION PAST ONE MILLION (`1,179,648`), NEW UNCONDITIONAL CYCLE RECORD `k ≥ 3,631 / L ≥ 9,386`, DEEP `m`-CYCLE `64×` JUMP `K ≥ 190,537`, BARINA/HERCHER `2^71` COROLLARY, & MODULAR/CATALAN OBSTRUCTIONS**) -/
+
+/-- Canonical zero-custom-definition statement check for unconditional pure-kernel Collatz
+verification past ONE MILLION (`1 ≤ n ≤ 1,179,648`), directly on raw `collatzStep`. -/
+theorem canonical_reachesOne_le_1179648 :
+    ∀ n : ℕ, 0 < n → n ≤ 1179648 →
+      ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1 :=
+  reachesOne_le_1179648
+
+/-- Canonical zero-custom-definition statement check for the new unconditional standard Collatz
+nontrivial cycle-length record (`L ≥ 9,386`), directly on raw `collatzStep`. -/
+theorem canonical_nontrivial_collatz_cycle_length_ge_9386 {n L : ℕ} (hn : 0 < n) (hL : 0 < L)
+    (hcyc : ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[L]) n = n)
+    (hnt : n ≠ 1 ∧ n ≠ 2 ∧ n ≠ 4) :
+    9386 ≤ L :=
+  nontrivial_collatz_cycle_length_ge_9386 hn hL hcyc hnt
+
+/-- Canonical statement check for the 6-digit unconditional nontrivial cycle ratio pinning
+`1.5849625 < S / k < 1.5849630` directly on `syracuseIter` and `syracuseExpSum`. -/
+theorem canonical_nontrivial_cycle_ratio_six_digits {n k : ℕ}
+    (hn : 1 < n) (hodd : Odd n) (hk : 0 < k) (hcyc : syracuseIter k n = n) :
+    (15849625 / 10000000 : ℝ) < (syracuseExpSum k n : ℝ) / (k : ℝ) ∧
+    (syracuseExpSum k n : ℝ) / (k : ℝ) < (15849630 / 10000000 : ℝ) :=
+  nontrivial_cycle_ratio_six_digits hn hodd hk hcyc
+
+/-- Canonical statement check for the unconditional deep `m`-cycle length breakthrough
+(`m ≤ 20 ⇒ K ≥ 190,537, S ≥ 301,994, L ≥ 492,531` — `64×` jump over `2,966`!). -/
+theorem canonical_mCycle_le_20_K_ge_190537 {m : ℕ} (hm20 : m ≤ 20) (C : MCycle m)
+    (hnt : 1 < C.x ⟨0, C.hm⟩) :
+    190537 ≤ C.K ∧ 301994 ≤ C.S ∧ 492531 ≤ C.K + C.S :=
+  mCycle_le_20_K_ge_190537 hm20 C hnt
+
+/-- Canonical zero-custom-definition statement check for the exact conditional Barina (2025) /
+Hercher (2023) `2^71` world-record Collatz cycle-length theorem (`L ≥ 186,265,759,595`),
+directly on raw `collatzStep`. -/
+theorem canonical_barina_2025_world_record_collatz_cycle_2_pow_71
+    (hver : ∀ x : ℕ, 0 < x → x < 2 ^ 71 →
+      ∃ t : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t]) x = 1)
+    {n L : ℕ} (hn : 0 < n) (hL : 0 < L)
+    (hcyc : ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[L]) n = n)
+    (hnt : n ≠ 1 ∧ n ≠ 2 ∧ n ≠ 4) :
+    186265759595 ≤ L :=
+  barina_2025_world_record_collatz_cycle_2_pow_71 hver hn hL hcyc hnt
+
+/-- Canonical zero-custom-definition statement check for elementary mod-8 Catalan/Mihăilescu
+`2 ^ S - 3 ^ k = 1 ↔ S = 2 ∧ k = 1`. -/
+theorem canonical_two_pow_sub_three_pow_eq_one_iff {k S : ℕ} (hk : 1 ≤ k) (hS : 1 ≤ S) :
+    2 ^ S - 3 ^ k = 1 ↔ S = 2 ∧ k = 1 :=
+  two_pow_sub_three_pow_eq_one_iff hk hS
+
+#print axioms CollatzAudit.canonical_reachesOne_le_1179648
+#print axioms CollatzAudit.canonical_nontrivial_collatz_cycle_length_ge_9386
+#print axioms CollatzAudit.canonical_nontrivial_cycle_ratio_six_digits
+#print axioms CollatzAudit.canonical_mCycle_le_20_K_ge_190537
+#print axioms CollatzAudit.canonical_barina_2025_world_record_collatz_cycle_2_pow_71
+#print axioms CollatzAudit.canonical_two_pow_sub_three_pow_eq_one_iff
+#print axioms syracuse_cycle_log_ratio_bounds
+#print axioms eliahou_unimodular_real_log
+#print axioms eliahou_unimodular_of_nat_certs
+#print axioms collatz_cycle_to_syracuse_cycle
+#print axioms reachesOne_lt_1179648
+#print axioms reachesOne_le_1179648
+#print axioms reachesOne_le_one_million
+#print axioms syracuse_no_nontrivial_cycle_le_1179648
+#print axioms nontrivial_cycle_length_ge_3631
+#print axioms no_nontrivial_syracuse_cycle_lt_3631
+#print axioms nontrivial_collatz_cycle_length_ge_9386
+#print axioms nontrivial_cycle_ratio_six_digits
+#print axioms mCycle_le_20_K_ge_190537
+#print axioms mCycle_le_27_K_ge_79335
+#print axioms mCycle_le_31_K_ge_47468
+#print axioms mCycle_le_50_K_ge_15601
+#print axioms eliahou_1993_milestone_2_pow_40
+#print axioms simons_deWeger_milestone_2_pow_50
+#print axioms oliveira_e_silva_milestone_2_pow_60
+#print axioms barina_hercher_world_record_2_pow_68
+#print axioms barina_2025_world_record_collatz_cycle_2_pow_71
+#print axioms syracuseStep_mod_three_eq_one_iff_even_val
+#print axioms syracuseStep_mod_three_eq_two_iff_odd_val
+#print axioms syracuse_cycle_not_dvd_three_and_parity_coupling
+#print axioms coprime_two_pow_sub_three_pow_six
+#print axioms prime_dvd_two_pow_sub_three_pow_ge_five_and_zmod
+#print axioms two_pow_sub_three_pow_eq_one_iff
+#print axioms nontrivial_cycle_denom_ge_five_and_mod_six
+
+/-! ## 84. Canonical Statement Confirmation & Axiom Audit (`Collatz.PolynomialCollatz` — **CARRY-FREE `𝔽₂[X]` COLLATZ CONJECTURE PROVED (`≤ d² + 2d`), `K[X]` EVENTUAL PERIODICITY, `𝔽₃[X]` INFINITE CYCLE FAMILY, & MINIMAL DEGREE-2 `𝔽₂[X]` DIVERGENT ORBIT**) -/
+
+/-- Canonical zero-custom-definition statement check for the Carry-Free `𝔽₂[X]` Collatz Conjecture
+with sharp quadratic stopping-time bound (`≤ d² + 2d`), directly on `Polynomial (ZMod 2)`. -/
+theorem canonical_polyCollatz_conjecture_F2_bound (f : Polynomial (ZMod 2)) (hf : f ≠ 0) :
+    ∃ k ≤ f.natDegree ^ 2 + 2 * f.natDegree,
+      ((fun h : Polynomial (ZMod 2) =>
+        if h.coeff 0 = 0 then h.divX else (Polynomial.X + 1) * h + 1)^[k]) f = 1 :=
+  polyCollatz_conjecture_F2_bound f hf
+
+/-- Canonical zero-custom-definition statement check for the unique nonzero cycle `{1, X}` in
+carry-free `𝔽₂[X]` Collatz (`no_nontrivial_cycles_F2`). -/
+theorem canonical_no_nontrivial_cycles_F2 {f : Polynomial (ZMod 2)} {p : ℕ} (hf : f ≠ 0)
+    (hp : 0 < p)
+    (hcyc : ((fun h : Polynomial (ZMod 2) =>
+      if h.coeff 0 = 0 then h.divX else (Polynomial.X + 1) * h + 1)^[p]) f = f) :
+    f = 1 ∨ f = Polynomial.X :=
+  no_nontrivial_cycles_F2 hf hp hcyc
+
+/-- Canonical zero-custom-definition statement check for universal eventual periodicity over EVERY
+finite field `[Field K] [Fintype K] [DecidableEq K]` (`polyCollatz_eventually_periodic`). -/
+theorem canonical_polyCollatz_eventually_periodic {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (f : Polynomial K) :
+    let T : Polynomial K → Polynomial K :=
+      fun h => if h.coeff 0 = 0 then h.divX else (Polynomial.X + 1) * h - Polynomial.C (h.coeff 0)
+    ∃ m p : ℕ, 0 < p ∧ (T^[m + p]) f = (T^[m]) f :=
+  polyCollatz_eventually_periodic f
+
+/-- Canonical zero-custom-definition statement check for the infinite `𝔽₃[X]` Frobenius cycle
+family `f_m = X^(2 * 3^m) + X^(3^m) + 1` of degree `2 * 3^m` and exact minimal period `6 * 3^m`. -/
+theorem canonical_polyCollatz_F3_infinite_cycle_family (m : ℕ) :
+    let T : Polynomial (ZMod 3) → Polynomial (ZMod 3) :=
+      fun h => if h.coeff 0 = 0 then h.divX else (Polynomial.X + 1) * h - Polynomial.C (h.coeff 0)
+    let f : Polynomial (ZMod 3) := Polynomial.X ^ (2 * 3 ^ m) + Polynomial.X ^ (3 ^ m) + 1
+    f.natDegree = 2 * 3 ^ m ∧
+      (T^[6 * 3 ^ m]) f = f ∧
+      ∀ j, 0 < j → j < 6 * 3 ^ m → (T^[j]) f ≠ f :=
+  polyCollatz_F3_infinite_cycle_family m
+
+/-- Canonical zero-custom-definition statement check for the infinite non-constant cycle family
+`(X + 1)^(2^r - 2)` (`r ≥ 2`, exact minimal period `3 * 2^r`) of `g = X^2 + X + 1` in `𝔽₂[X]`. -/
+theorem canonical_polyGenIterF2_deg2_infinite_cycles (r : ℕ) (hr : 2 ≤ r) :
+    let T : Polynomial (ZMod 2) → Polynomial (ZMod 2) :=
+      fun h => if h.coeff 0 = 0 then h.divX else (Polynomial.X ^ 2 + Polynomial.X + 1) * h + 1
+    let f : Polynomial (ZMod 2) := (Polynomial.X + 1) ^ (2 ^ r - 2)
+    f.natDegree = 2 ^ r - 2 ∧
+      (T^[3 * 2 ^ r]) f = f ∧
+      ∀ j, 0 < j → j < 3 * 2 ^ r → (T^[j]) f ≠ f :=
+  polyGenIterF2_deg2_infinite_cycles r hr
+
+/-- Canonical zero-custom-definition statement check for the explicit provably divergent orbit
+`f₀ = X^4 + X + 1` under the minimal degree-`2` multiplier `g = X^2 + 1` in `𝔽₂[X]`. -/
+theorem canonical_polyGenIterF2_explicit_divergent_orbit :
+    ∀ M : ℕ, ∃ k : ℕ,
+      M < (((fun h : Polynomial (ZMod 2) =>
+        if h.coeff 0 = 0 then h.divX else (Polynomial.X ^ 2 + 1) * h + 1)^[k])
+        (Polynomial.X ^ 4 + Polynomial.X + 1)).natDegree :=
+  polyGenIterF2_explicit_divergent_orbit
+
+#print axioms CollatzAudit.canonical_polyCollatz_conjecture_F2_bound
+#print axioms CollatzAudit.canonical_no_nontrivial_cycles_F2
+#print axioms CollatzAudit.canonical_polyCollatz_eventually_periodic
+#print axioms CollatzAudit.canonical_polyCollatz_F3_infinite_cycle_family
+#print axioms CollatzAudit.canonical_polyGenIterF2_deg2_infinite_cycles
+#print axioms CollatzAudit.canonical_polyGenIterF2_explicit_divergent_orbit
+#print axioms polyCollatzStepF2
+#print axioms polyCollatzIterF2
+#print axioms polyCollatzStep
+#print axioms polyCollatzIter
+#print axioms polyCycleF3Base
+#print axioms polyCycleF3
+#print axioms polyGenStepF2
+#print axioms polyGenIterF2
+#print axioms polyGenCycleDeg2
+#print axioms polyGenCycleDeg3
+#print axioms polyDivStateA
+#print axioms polyDivStateB
+#print axioms polyCollatzStepF2_zero
+#print axioms polyCollatzStepF2_even
+#print axioms polyCollatzStepF2_odd
+#print axioms polyCollatzStepF2_one
+#print axioms polyCollatzStepF2_X
+#print axioms polyCollatzStepF2_X_mul
+#print axioms polyCollatzIterF2_zero
+#print axioms polyCollatzIterF2_succ
+#print axioms polyCollatzIterF2_succ'
+#print axioms polyCollatzIterF2_add
+#print axioms polyCollatzIterF2_zero_poly
+#print axioms polyCollatzIterF2_X_pow_mul
+#print axioms polyCollatzIterF2_X_pow
+#print axioms polyCollatzIterF2_one_eq
+#print axioms polyCollatzIterF2_two_odd
+#print axioms polyCollatzIterF2_two_mul_one_add_X_pow
+#print axioms polyCollatzIterF2_degree_drop
+#print axioms polyCollatz_conjecture_F2_bound
+#print axioms polyCollatz_conjecture_F2
+#print axioms polyCollatzIterF2_natDegree_le
+#print axioms no_divergent_orbits_F2
+#print axioms no_nontrivial_cycles_F2
+#print axioms polyCollatzIterF2_X_pow_two_pow_add_one
+#print axioms polyCollatzIterF2_X_pow_two_pow_add_one_exact
+#print axioms polyCollatzIterF2_X_pow_two_pow_succ_add_one
+#print axioms polyCollatzIterF2_X_pow_two_pow_succ_add_one_exact
+#print axioms polyCollatzStep_zero
+#print axioms polyCollatzStep_even
+#print axioms polyCollatzStep_odd
+#print axioms polyCollatzStep_X_mul
+#print axioms polyCollatzIter_zero
+#print axioms polyCollatzIter_succ
+#print axioms polyCollatzIter_succ'
+#print axioms polyCollatzIter_add
+#print axioms polyCollatzIter_X_pow_mul
+#print axioms polyCollatzStep_ZMod2_eq
+#print axioms polyCollatzIter_ZMod2_eq
+#print axioms polyCollatzIter_two_odd
+#print axioms polyCollatzIter_natDegree_le
+#print axioms polyCollatz_no_divergent_orbits_field
+#print axioms polyCollatz_eventually_periodic
+#print axioms polyCollatzStep_C
+#print axioms polyCollatzStep_C_mul_X
+#print axioms polyCollatzIter_C_eq
+#print axioms polyCollatzIter_two_C
+#print axioms polyCollatz_constant_cycles_disjoint
+#print axioms polyCollatzIter_two_mul_C_add_X_pow
+#print axioms polyCollatzIter_expand_even
+#print axioms polyCollatzIter_expand_odd
+#print axioms polyCollatzIter_expand_of_end_odd
+#print axioms polyCollatz_expand_cycle_minimal_period
+#print axioms polyCycleF3_zero
+#print axioms polyCycleF3_succ
+#print axioms polyCollatz_F3_six_cycle_base
+#print axioms polyCollatz_F3_six_cycle_two
+#print axioms polyCollatz_F3_infinite_cycle_family
+#print axioms polyCollatz_F3_cycles_pairwise_disjoint
+#print axioms polyGenStepF2_zero
+#print axioms polyGenStepF2_even
+#print axioms polyGenStepF2_odd
+#print axioms polyGenStepF2_X_mul
+#print axioms polyGenStepF2_X_add_one
+#print axioms polyGenIterF2_zero
+#print axioms polyGenIterF2_succ
+#print axioms polyGenIterF2_succ'
+#print axioms polyGenIterF2_add
+#print axioms polyGenIterF2_X_pow_mul
+#print axioms polyGenIterF2_X_add_one
+#print axioms polyGenIterF2_two_q
+#print axioms polyGenIterF2_two_mul_q
+#print axioms polyGenIterF2_deg2_infinite_cycles
+#print axioms polyGenIterF2_deg2_concrete_12_cycle
+#print axioms polyGenIterF2_deg2_cycles_pairwise_disjoint
+#print axioms polyGenIterF2_deg3_infinite_cycles
+#print axioms polyGenIterF2_deg3_concrete_16_cycle
+#print axioms no_periodic_valuation_divergence_F2
+#print axioms polyDivStateA_one
+#print axioms polyDivStateA_natDegree
+#print axioms polyGenIterF2_divStateA_even
+#print axioms polyGenIterF2_divStateA_odd
+#print axioms polyGenIterF2_divStateB
+#print axioms polyGenIterF2_divStateA_inc
+#print axioms polyGenIterF2_divStateA_diverges
+#print axioms polyGenIterF2_explicit_divergent_orbit
+#print axioms exists_deg2_divergent_orbit_F2
+#print axioms polyGenIterF2_explicit_divergent_not_eventually_periodic
+
+/-! ## 85. Canonical Statement Confirmation & Axiom Audit (`Collatz.PredecessorTree` — **OEIS A005186 PREDECESSOR TREE FIBERS, EXACT FIBONACCI & `mod 54` SANDWICH `(5/4)^k .. (9/7)^k`, COMPRESSED `(13/10)^k .. (7/5)^k`, `0 mod 3` LEAF CHAINS, & SYRACUSE PREDECESSOR DICHOTOMY**) -/
+
+/-- Canonical zero-custom-definition statement check for the exact standard Collatz predecessor-tree
+fiber (OEIS A005186) sandwiched unconditionally between `(1/4) * (5/4)^k` and `43 * (9/7)^k`
+(and bounded above by `Nat.fib k` for `k ≥ 1`), directly on raw `collatzStep`. -/
+theorem canonical_stdPredSet_sandwich_mod54 (k : ℕ) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∃ S : Finset ℕ,
+      (∀ n : ℕ, n ∈ S ↔ (T^[k]) n = 1 ∧ ∀ j < k, (T^[j]) n ≠ 1) ∧
+      (1 / 4 : ℝ) * (5 / 4 : ℝ) ^ k ≤ (S.card : ℝ) ∧
+      (S.card : ℝ) ≤ 43 * (9 / 7 : ℝ) ^ k ∧
+      (1 ≤ k → S.card ≤ Nat.fib k) :=
+  ⟨stdPredSet k, mem_stdPredSet_iff k, stdPredSet_card_lower k, stdPredSet_card_upper_mod54 k,
+    stdPredSet_card_le_fib k⟩
+
+/-- Canonical zero-custom-definition statement check for the exact compressed Collatz predecessor
+fiber sandwiched unconditionally between `(1/4) * (13/10)^k` and `8 * (7/5)^k`, directly on raw
+`compStep`. -/
+theorem canonical_compPredSet_sandwich_mod27 (k : ℕ) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    ∃ S : Finset ℕ,
+      (∀ n : ℕ, n ∈ S ↔ (T^[k]) n = 1 ∧ ∀ j < k, (T^[j]) n ≠ 1) ∧
+      (1 / 4 : ℝ) * (13 / 10 : ℝ) ^ k ≤ (S.card : ℝ) ∧
+      (S.card : ℝ) ≤ 8 * (7 / 5 : ℝ) ^ k :=
+  ⟨compPredSet k, mem_compPredSet_iff k, compPredSet_card_lower k, compPredSet_card_upper_mod27 k⟩
+
+/-- Canonical zero-custom-definition statement check for OEIS A005186 at `k = 18` (`# = 44`),
+directly on raw `collatzStep`. -/
+theorem canonical_stdPredSet_oeis_A005186_18 :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∃ S : Finset ℕ,
+      (∀ n : ℕ, n ∈ S ↔ (T^[18]) n = 1 ∧ ∀ j < 18, (T^[j]) n ≠ 1) ∧
+      S.card = 44 :=
+  ⟨stdPredSet 18, mem_stdPredSet_iff 18, stdPredSet_card_oeis_A005186.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+/-- Canonical zero-custom-definition statement check for exponential `0 mod 3` leaf-chain growth
+(`≥ (1/20) * (5/4)^k` for all `k ≥ 7`), directly on raw `collatzStep`. -/
+theorem canonical_stdPredSet_dead_card_lower {k : ℕ} (hk : 7 ≤ k) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∃ S : Finset ℕ,
+      (∀ n : ℕ, n ∈ S ↔ ((T^[k]) n = 1 ∧ ∀ j < k, (T^[j]) n ≠ 1) ∧ n % 3 = 0) ∧
+      (1 / 20 : ℝ) * (5 / 4 : ℝ) ^ k ≤ (S.card : ℝ) :=
+  ⟨(stdPredSet k).filter (fun m => m % 3 = 0),
+    fun n => by simp only [Finset.mem_filter, mem_stdPredSet_iff]; rfl,
+    stdPredSet_dead_card_lower hk⟩
+
+/-- Canonical zero-custom-definition statement check for the Syracuse Predecessor Tree Exact
+Dichotomy directly on `{m : ℕ | Odd m ∧ stripTwos (3 * m + 1) = n}` (zero `syracusePredSet`). -/
+theorem canonical_syracusePredSet_dichotomy {n : ℕ} (hodd : Odd n) :
+    (3 ∣ n → {m : ℕ | Odd m ∧ stripTwos (3 * m + 1) = n} = ∅) ∧
+    (¬ 3 ∣ n → {m : ℕ | Odd m ∧ stripTwos (3 * m + 1) = n}.Infinite) :=
+  syracusePredSet_dichotomy hodd
+
+#print axioms CollatzAudit.canonical_stdPredSet_sandwich_mod54
+#print axioms CollatzAudit.canonical_compPredSet_sandwich_mod27
+#print axioms CollatzAudit.canonical_stdPredSet_oeis_A005186_18
+#print axioms CollatzAudit.canonical_stdPredSet_dead_card_lower
+#print axioms CollatzAudit.canonical_syracusePredSet_dichotomy
+#print axioms stdPredChildren
+#print axioms stdPredList
+#print axioms stdPredSet
+#print axioms compPredChildren
+#print axioms compPredList
+#print axioms compPredSet
+#print axioms stdUpperWeight54
+#print axioms compUpperWeight27
+#print axioms stdLowerWeight54
+#print axioms stdPredCumulative
+#print axioms shiftToTenMod18
+#print axioms deadLeafMap
+#print axioms compLowerWeight27
+#print axioms compPredCumulative
+#print axioms syracusePredSet
+#print axioms syracusePredExp
+#print axioms syracusePredParam
+#print axioms stdPredList_nodup
+#print axioms mem_stdPredSet_iff_mem_list
+#print axioms stdPredSet_card_eq_length
+#print axioms pos_of_mem_stdPredSet
+#print axioms mem_stdPredSet_iff
+#print axioms mem_stdPredSet_iff_totalStoppingTime
+#print axioms stdPredSet_disjoint
+#print axioms reachesOne_iff_exists_mem_stdPredSet
+#print axioms four_mem_stdPredSet_two
+#print axioms four_not_mem_stdPredSet_of_ge_three
+#print axioms stdPredSet_succ_eq_union
+#print axioms stdPredSet_even_odd_disjoint
+#print axioms stdPredSet_card_succ
+#print axioms stdPredSet_sum_succ
+#print axioms stdPredSet_card_oeis_A005186
+#print axioms compPredList_nodup
+#print axioms mem_compPredSet_iff_mem_list
+#print axioms compPredSet_card_eq_length
+#print axioms pos_of_mem_compPredSet
+#print axioms mem_compPredSet_iff
+#print axioms compPredSet_disjoint
+#print axioms compReachesOne_iff_exists_mem_compPredSet
+#print axioms two_mem_compPredSet_one
+#print axioms two_not_mem_compPredSet_of_ge_two
+#print axioms compPredSet_succ_eq_union
+#print axioms compPredSet_even_odd_disjoint
+#print axioms compPredSet_card_succ
+#print axioms compPredSet_sum_succ
+#print axioms compPredSet_card_exact_0_16
+#print axioms stdPredSet_card_fib_recurrence
+#print axioms stdPredSet_card_le_fib
+#print axioms stdPredSet_card_upper_mod54
+#print axioms compPredSet_card_upper_mod27
+#print axioms stdPredSet_alive_card_lower
+#print axioms stdPredSet_card_lower
+#print axioms mem_stdPredCumulative_iff
+#print axioms stdPredCumulative_card_eq_sum
+#print axioms stdPredCumulative_card_lower
+#print axioms collatzIter_seven_deadLeafMap
+#print axioms stdPredSet_alive_le_dead_shift7
+#print axioms stdPredSet_dead_card_lower
+#print axioms compPredSet_card_lower
+#print axioms compPredCumulative_card_eq_sum
+#print axioms compPredCumulative_card_lower
+#print axioms syracusePredSet_eq_empty_of_three_dvd
+#print axioms syracusePredParam_strictMono
+#print axioms syracusePredParam_bij
+#print axioms syracusePredSet_infinite_of_not_three_dvd
+#print axioms syracusePredSet_dichotomy
+
+/-! ## 86. Canonical Statement Confirmation & Axiom Audit (`Collatz.ChamberlandRealDynamics` — **CHAMBERLAND (1996) SMOOTH REAL INTERPOLATION, ATTRACTING `{1, 2}` OPEN BASIN, FULL BINARY SMALE HORSESHOE ON `[2, 5]`, ALL MINIMAL PERIODS `p ≥ 1`, & UNCOUNTABLE REAL DIVERGENT ORBITS**) -/
+
+/-- Canonical zero-custom-definition statement check for Chamberland's smooth `ℤ` & `ℕ`
+interpolation of compressed Collatz directly on
+`f x = (1 / 4) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))`. -/
+theorem canonical_chamberland_smooth_interpolation :
+    let f : ℝ → ℝ := fun x => (1 / 4 : ℝ) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))
+    Differentiable ℝ f ∧
+    (∀ n : ℕ, f (n : ℝ) = ((if n % 2 = 0 then n / 2 else (3 * n + 1) / 2 : ℕ) : ℝ)) ∧
+    (∀ n : ℤ, f (n : ℝ) = ((if n % 2 = 0 then n / 2 else (3 * n + 1) / 2 : ℤ) : ℝ)) :=
+  ⟨differentiable_chamberlandStep, chamberlandStep_nat, chamberlandStep_int⟩
+
+/-- Canonical zero-custom-definition statement check for the explicit open basin of attraction of
+the `{1, 2}` cycle under Chamberland's smooth map `f`. -/
+theorem canonical_chamberland_local_basin_12 :
+    let f : ℝ → ℝ := fun x => (1 / 4 : ℝ) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x : ℝ, |x - 1| < δ →
+      Filter.Tendsto (fun k => (f^[2 * k]) x) Filter.atTop (nhds 1) ∧
+      Filter.Tendsto (fun k => (f^[2 * k + 1]) x) Filter.atTop (nhds 2) :=
+  chamberland_local_basin_12
+
+/-- Canonical zero-custom-definition statement check for surjective symbolic dynamics on the full
+binary Smale horseshoe `I₁ = [2, 3]`, `I₂ = [4, 5]`. -/
+theorem canonical_chamberland_horseshoe_symbolic (s : ℕ → Bool) :
+    let f : ℝ → ℝ := fun x => (1 / 4 : ℝ) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))
+    ∃ x ∈ Set.Icc (2 : ℝ) 5, ∀ n : ℕ,
+      (f^[n]) x ∈ if s n then Set.Icc (4 : ℝ) 5 else Set.Icc (2 : ℝ) 3 := by
+  rcases chamberland_horseshoe_symbolic s with ⟨x, hx, hstep⟩
+  refine ⟨x, hx, fun n => ?_⟩
+  have hn := hstep n
+  cases hsn : s n <;> simp only [hsn, chamberlandBranch] at hn ⊢ <;> norm_num at hn ⊢ <;> exact hn
+
+/-- Canonical zero-custom-definition statement check for periodic points of EVERY exact minimal
+period `p ≥ 1` inside `[2, 5]` under Chamberland's smooth map `f`. -/
+theorem canonical_chamberland_periodic_all_periods (p : ℕ) (hp : 1 ≤ p) :
+    let f : ℝ → ℝ := fun x => (1 / 4 : ℝ) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))
+    ∃ x ∈ Set.Icc (2 : ℝ) 5,
+      (f^[p]) x = x ∧ ∀ j : ℕ, 0 < j → j < p → (f^[j]) x ≠ x :=
+  chamberland_periodic_all_periods p hp
+
+/-- Canonical zero-custom-definition statement check for the Continuous-Relaxation Meta-Barrier:
+uncountably many real orbits starting in `[2, 3]` diverge to `+∞`, AND an explicit real orbit in
+`[8, 9]` diverges exponentially (`≥ 8 * (4 / 3) ^ n`). -/
+theorem canonical_chamberland_divergent_orbits_uncountable :
+    let f : ℝ → ℝ := fun x => (1 / 4 : ℝ) * (4 * x + 1 - (2 * x + 1) * Real.cos (Real.pi * x))
+    (¬ {x : ℝ | x ∈ Set.Icc (2 : ℝ) 3 ∧
+        Filter.Tendsto (fun n => (f^[n]) x) Filter.atTop Filter.atTop}.Countable) ∧
+    (∃ x ∈ Set.Icc (8 : ℝ) 9, ∀ n : ℕ, 8 * (4 / 3 : ℝ) ^ n ≤ (f^[n]) x) :=
+  ⟨chamberland_divergent_orbits_uncountable, chamberland_exponential_divergent_orbit⟩
+
+#print axioms CollatzAudit.canonical_chamberland_smooth_interpolation
+#print axioms CollatzAudit.canonical_chamberland_local_basin_12
+#print axioms CollatzAudit.canonical_chamberland_horseshoe_symbolic
+#print axioms CollatzAudit.canonical_chamberland_periodic_all_periods
+#print axioms CollatzAudit.canonical_chamberland_divergent_orbits_uncountable
+#print axioms chamberlandStep
+#print axioms chamberlandIter
+#print axioms chamberlandDeriv
+#print axioms chamberlandAttracts12
+#print axioms chamberlandBasin12
+#print axioms chamberlandBranch
+#print axioms IsAdmissibleBranchSeq
+#print axioms chamberlandDivSeq
+#print axioms chamberlandExpSeq
+#print axioms chamberlandIter_zero
+#print axioms chamberlandIter_succ
+#print axioms chamberlandIter_succ'
+#print axioms chamberlandIter_add
+#print axioms chamberlandStep_int
+#print axioms chamberlandIter_int
+#print axioms chamberlandStep_nat
+#print axioms chamberlandIter_nat
+#print axioms chamberlandStep_two_mul_nat
+#print axioms chamberlandStep_two_mul_nat_add_one
+#print axioms hasDerivAt_chamberlandStep
+#print axioms differentiable_chamberlandStep
+#print axioms continuous_chamberlandStep
+#print axioms continuous_chamberlandIter
+#print axioms deriv_chamberlandStep
+#print axioms continuous_chamberlandDeriv
+#print axioms chamberlandDeriv_int
+#print axioms chamberlandStep_zero
+#print axioms chamberlandDeriv_zero
+#print axioms chamberlandStep_one
+#print axioms chamberlandStep_two
+#print axioms chamberlandDeriv_one
+#print axioms chamberlandDeriv_two
+#print axioms chamberland_cycle12_multiplier
+#print axioms chamberlandStep_contraction_zero
+#print axioms chamberland_attracts_zero_on_Icc
+#print axioms chamberland_local_basin_12
+#print axioms chamberlandAttracts12_step_iff
+#print axioms chamberlandAttracts12_iter_iff
+#print axioms isOpen_chamberlandBasin12
+#print axioms reachesOne_iff_chamberlandAttracts12
+#print axioms collatzConjecture_iff_nat_in_open_basin
+#print axioms exists_repelling_fixed_point_mu1
+#print axioms chamberlandDeriv_ge_half_on_branch
+#print axioms chamberlandStep_strictMonoOn_branch
+#print axioms chamberland_bimodal_critical_points
+#print axioms chamberland_negative_repelling_cycles
+#print axioms chamberlandStep_image_branch
+#print axioms chamberland_pullback_Icc
+#print axioms chamberland_iter_pullback_Icc
+#print axioms chamberland_realize_branch_seq
+#print axioms chamberland_horseshoe_covering
+#print axioms chamberland_horseshoe_symbolic
+#print axioms chamberland_horseshoe_uncountable
+#print axioms chamberland_periodic_all_periods
+#print axioms chamberland_divergent_orbits_uncountable
+#print axioms chamberland_exponential_divergent_orbit
+#print axioms chamberland_continuous_relaxation_barrier
+
+/-! ## 87. Canonical Statement Confirmation & Axiom Audit (`Collatz.TwoAdicErgodicity` — **DEVANEY CHAOS ON `ℤ_[2]`, EXACT `2^p` & MÖBIUS PERIODIC-POINT COUNTING, FINITE-TIME STRONG `k`-MIXING & CONTINUOUS ERGODICITY, & LAGARIAS PERIODICITY EQUIVALENCE**) -/
+
+/-- Canonical unfolded statement check for Devaney Chaos of `compStep2` on `ℤ_[2]`
+(`collatzTwoAdic_devaney_chaos`): continuity, dense orbit, dense periodic points, and sensitive
+dependence with `δ = 1`. -/
+theorem canonical_collatzTwoAdic_devaney_chaos :
+    Continuous compStep2 ∧
+    (∃ x₀ : ℤ_[2], Dense (Set.range (fun s : ℕ => (compStep2^[s]) x₀))) ∧
+    Dense {x : ℤ_[2] | ∃ p : ℕ, 0 < p ∧ (compStep2^[p]) x = x} ∧
+    (∀ (x : ℤ_[2]) {ε : ℝ}, 0 < ε →
+      ∃ y ∈ Metric.ball x ε, ∃ m : ℕ, ‖(compStep2^[m]) y - (compStep2^[m]) x‖ = 1) :=
+  ⟨collatzTwoAdic_devaney_chaos.1, ⟨champSeed, collatzTwoAdic_devaney_chaos.2.1⟩,
+   collatzTwoAdic_devaney_chaos.2.2.1, collatzTwoAdic_devaney_chaos.2.2.2⟩
+
+/-- Canonical unfolded statement check for exact periodic-point counting (`2^p`), the exact
+binary-necklace Möbius inversion formula, and Moreau/Witt divisibility directly on `compStep2`
+(eliminating `periodicPoints2`, `primitivePeriodicPoints2`, and `IsMinimalPeriod`). -/
+theorem canonical_compStep2_periodic_and_moebius {p : ℕ} (hp : 0 < p) :
+    ({x : ℤ_[2] | (compStep2^[p]) x = x}.Finite ∧
+      {x : ℤ_[2] | (compStep2^[p]) x = x}.ncard = 2 ^ p) ∧
+    (({x : ℤ_[2] | 0 < p ∧ (compStep2^[p]) x = x ∧
+        ∀ j : ℕ, 0 < j → j < p → (compStep2^[j]) x ≠ x}.ncard : ℤ) =
+      ∑ d ∈ p.divisors, (ArithmeticFunction.moebius (p / d) : ℤ) * (2 ^ d : ℤ)) ∧
+    p ∣ {x : ℤ_[2] | 0 < p ∧ (compStep2^[p]) x = x ∧
+      ∀ j : ℕ, 0 < j → j < p → (compStep2^[j]) x ≠ x}.ncard :=
+  ⟨compStep2_periodic_ncard hp, compStep2_minimalPeriod_ncard_moebius hp,
+   period_dvd_primitivePeriodic_ncard hp⟩
+
+/-- Canonical unfolded statement check for exact finite-time `k`-mixing (`∀ k ≥ m₁`) on `ℤ_[2]`
+clopen cylinders directly on `PadicInt.toZModPow` and rational Haar density `S.card / 2^m`. -/
+theorem canonical_compStep2_exact_finite_time_mixing (m₁ : ℕ) (S₁ : Finset (ZMod (2 ^ m₁)))
+    (m₂ : ℕ) (S₂ : Finset (ZMod (2 ^ m₂))) (k : ℕ) (hk : m₁ ≤ k) :
+    ∃ S_mix : Finset (ZMod (2 ^ (k + m₂))),
+      {x : ℤ_[2] | PadicInt.toZModPow m₁ x ∈ S₁} ∩
+          (compStep2^[k]) ⁻¹' {x : ℤ_[2] | PadicInt.toZModPow m₂ x ∈ S₂} =
+        {x : ℤ_[2] | PadicInt.toZModPow (k + m₂) x ∈ S_mix} ∧
+      (S_mix.card : ℚ) / (2 ^ (k + m₂) : ℚ) =
+        ((S₁.card : ℚ) / (2 ^ m₁ : ℚ)) * ((S₂.card : ℚ) / (2 ^ m₂ : ℚ)) :=
+  compStep2_exact_finite_time_mixing m₁ S₁ m₂ S₂ k hk
+
+/-- Canonical statement check for Continuous Ergodicity of `compStep2` on `ℤ_[2]`:
+every continuous `compStep2`-invariant function `f : ℤ_[2] → ℝ` is constant. -/
+theorem canonical_compStep2_continuous_invariant_const {f : ℤ_[2] → ℝ} (hcont : Continuous f)
+    (hinv : ∀ x : ℤ_[2], f (compStep2 x) = f x) :
+    ∀ x y : ℤ_[2], f x = f y :=
+  compStep2_continuous_invariant_const hcont hinv
+
+/-- Canonical unfolded statement check for the Lagarias Periodicity Equivalence
+(`lagariasPeriodicity_iff_all_genComp_bounded`) directly on raw `3n + d` compressed iteration. -/
+theorem canonical_lagariasPeriodicity_iff_all_genComp_bounded :
+    (∀ (p : ℤ) (q : ℕ), Odd q → ∃ i j : ℕ, i < j ∧
+      (compStep2^[i]) (padicRatOdd p q) = (compStep2^[j]) (padicRatOdd p q)) ↔
+    ∀ (d : ℕ), Odd d → ∀ p : ℤ, ∃ B : ℕ, ∀ k : ℕ,
+      (((fun n : ℤ => if n % 2 = 0 then n / 2 else (3 * n + (d : ℤ)) / 2)^[k]) p).natAbs ≤ B :=
+  lagariasPeriodicity_iff_all_genComp_bounded
+
+#print axioms CollatzAudit.canonical_collatzTwoAdic_devaney_chaos
+#print axioms CollatzAudit.canonical_compStep2_periodic_and_moebius
+#print axioms CollatzAudit.canonical_compStep2_exact_finite_time_mixing
+#print axioms CollatzAudit.canonical_compStep2_continuous_invariant_const
+#print axioms CollatzAudit.canonical_lagariasPeriodicity_iff_all_genComp_bounded
+#print axioms bitsPrefixNat
+#print axioms padicOfBits
+#print axioms champBitFuel
+#print axioms champWord
+#print axioms champBlockStart
+#print axioms champSeed
+#print axioms IsMinimalPeriod
+#print axioms periodicPoints2
+#print axioms primitivePeriodicPoints2
+#print axioms cylinderSet
+#print axioms haarClopen
+#print axioms shiftCylinderPreimage
+#print axioms padicRatOdd
+#print axioms LagariasPeriodicityConjecture
+#print axioms bitsPrefixNat_dvd
+#print axioms toZModPow_padicOfBits
+#print axioms appr_padicOfBits
+#print axioms norm_sub_le_two_pow_iff
+#print axioms shift2_iter_nat_add_two_pow_mul
+#print axioms shift2_iter_add_two_pow_mul
+#print axioms compStep2_topological_mixing
+#print axioms champWord_at_block
+#print axioms compStep2_dense_orbit
+#print axioms compStep2_periodic_dense
+#print axioms compStep2_sensitive_dependence
+#print axioms continuous_compStep2
+#print axioms collatzTwoAdic_devaney_chaos
+#print axioms compStep2_periodic_ncard
+#print axioms compStep2_minimalPeriod_ncard_moebius
+#print axioms period_dvd_primitivePeriodic_ncard
+#print axioms exists_primitive_rational_cycle_twoAdic
+#print axioms compStep2_preserves_haarClopen
+#print axioms compStep2_exact_finite_time_mixing
+#print axioms compStep2_continuous_invariant_const
+#print axioms mul_padicRatOdd
+#print axioms padicRatOdd_injective
+#print axioms compStep2_padicRatOdd
+#print axioms compStep2_iter_padicRatOdd
+#print axioms lagariasPeriodicity_iff_all_genComp_bounded
+#print axioms noDivergentOrbits_of_lagariasPeriodicity
+#print axioms padicRatOdd_tao_natDensityOne
+
+/-! ## 88. Canonical Statement Confirmation & Axiom Audit (`Collatz.CollatzCLT` — **ZERO-`MeasureTheory` GAUSSIAN CDF, UNIVERSAL `O(1/√m)` BERRY–ESSEEN, FULL-HORIZON LOG-ORBIT CLT, SUPERPOLYNOMIAL DIFFUSIVE CONCENTRATION, & QUANTITATIVE LAGARIAS–WEISS (1992) `O_ε((log log X)/√(log X))` GAUSSIAN CLTs**) -/
+
+section CollatzCLTAudit
+
+open scoped Classical
+
+/-- Canonical zero-custom-definition characterization of the standard Gaussian CDF `Φ`:
+unique solution of `Φ 0 = 1 / 2` and `Φ'(t) = (1 / √(2π)) * exp(-t² / 2)` with `Φ(-∞) = 0, Φ(+∞) = 1`. -/
+theorem canonical_gaussianCDF_unique_characterization :
+    ∃ Φ : ℝ → ℝ,
+      Φ 0 = 1 / 2 ∧
+      (∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) ∧
+      Filter.Tendsto Φ Filter.atTop (nhds 1) ∧
+      Filter.Tendsto Φ Filter.atBot (nhds 0) ∧
+      ∀ F : ℝ → ℝ, F 0 = 1 / 2 →
+        (∀ t : ℝ, HasDerivAt F ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) →
+        F = Φ :=
+  ⟨gaussianCDF, gaussianCDF_zero, hasDerivAt_gaussianCDF,
+   tendsto_gaussianCDF_atTop, tendsto_gaussianCDF_atBot,
+   fun _ h0 hd => gaussianCDF_unique h0 hd⟩
+
+/-- Canonical zero-custom-definition statement check for the **Quantitative Lagarias–Weiss (1992)
+Gaussian Central Limit Theorem for Standard Collatz `n^ε`-Stopping Times** across ALL integers
+`n ∈ [1, X]` (`O_ε((log log X) / √(log X))` uniform Kolmogorov rate), directly on raw `collatzStep`,
+`Finset.Icc 1 X`, explicit constants `μ_C = 3 / log(4/3)` & `σ_C = √2 log 6 / (log(4/3))^{3/2}`,
+and ANY function `Φ` satisfying the standard Gaussian CDF ODE! -/
+theorem canonical_lagarias_weiss_standard_eps_clt {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let μ : ℝ := 3 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 6 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X : ℕ}, 4 ≤ X → ∀ t : ℝ,
+        |((((Finset.Icc 1 X).filter (fun n : ℕ =>
+            ∃ k : ℕ, (k : ℝ) ≤ μ * (1 - ε) * Real.log (n : ℝ) +
+                t * σ * Real.sqrt ((1 - ε) * Real.log (n : ℝ)) ∧
+              ((T^[k]) n : ℝ) ≤ (n : ℝ) ^ ε)).card : ℝ) / (X : ℝ)) -
+          Φ t| ≤ K * Real.log (Real.log (X : ℝ)) / Real.sqrt (Real.log (X : ℝ)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_standard_eps_clt hε0 hε1
+
+/-- Canonical zero-custom-definition statement check for the **Quantitative Lagarias–Weiss (1992)
+Gaussian CLT for Compressed Collatz `n^ε`-Stopping Times** across ALL `n ∈ [1, X]`, directly on
+raw `compStep`, `Finset.Icc 1 X`, explicit `μ = 2 / log(4/3)` & `σ = √2 log 3 / (log(4/3))^{3/2}`,
+and ANY canonical Gaussian CDF `Φ`. -/
+theorem canonical_lagarias_weiss_compressed_eps_clt {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let μ : ℝ := 2 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 3 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X : ℕ}, 4 ≤ X → ∀ t : ℝ,
+        |((((Finset.Icc 1 X).filter (fun n : ℕ =>
+            ∃ k : ℕ, (k : ℝ) ≤ μ * (1 - ε) * Real.log (n : ℝ) +
+                t * σ * Real.sqrt ((1 - ε) * Real.log (n : ℝ)) ∧
+              ((T^[k]) n : ℝ) ≤ (n : ℝ) ^ ε)).card : ℝ) / (X : ℝ)) -
+          Φ t| ≤ K * Real.log (Real.log (X : ℝ)) / Real.sqrt (Real.log (X : ℝ)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_compressed_eps_clt hε0 hε1
+
+/-- Canonical zero-custom-definition statement check for the **Quantitative Lagarias–Weiss (1992)
+Gaussian CLT for Syracuse `n^ε`-Stopping Times** across odd `N ∈ [1, X]`, directly on
+`(Finset.Icc 1 X).filter Odd`, explicit `μ = 1 / log(4/3)` & `σ = √2 log 2 / (log(4/3))^{3/2}`,
+and ANY canonical Gaussian CDF `Φ`. -/
+theorem canonical_lagarias_weiss_syracuse_eps_clt {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) :
+    let μ : ℝ := 1 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 2 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X : ℕ}, 4 ≤ X → ∀ t : ℝ,
+        |((((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+            ∃ j : ℕ, (j : ℝ) ≤ μ * (1 - ε) * Real.log (N : ℝ) +
+                t * σ * Real.sqrt ((1 - ε) * Real.log (N : ℝ)) ∧
+              (syracuseIter j N : ℝ) ≤ (N : ℝ) ^ ε)).card : ℝ) /
+            (((Finset.Icc 1 X).filter Odd).card : ℝ)) -
+          Φ t)| ≤ K * Real.log (Real.log (X : ℝ)) / Real.sqrt (Real.log (X : ℝ)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_syracuse_eps_clt hε0 hε1
+
+/-- Canonical zero-custom-definition statement check for the **Tier-1 Full-Horizon Log-Orbit
+Gaussian CLT (`O(1 / √m)` Berry–Esseen Rate `4.82×` Past Terras)** across all
+`0 < c < 1 / Real.log (4 / 3)` on odd `N ∈ [1, X]` and ANY canonical Gaussian CDF `Φ`. -/
+theorem canonical_log_syracuseIter_clt_odd_Icc {c : ℝ}
+    (hc0 : 0 < c) (hclt : c < 1 / Real.log (4 / 3 : ℝ))
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t) :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ {X m : ℕ}, 2 ≤ X → 1 ≤ m → m ≤ ⌊c * Real.log (X : ℝ)⌋₊ → ∀ t : ℝ,
+        |((((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+            (Real.log (syracuseIter m N : ℝ) - (Real.log (N : ℝ) - (m : ℝ) * Real.log (4 / 3 : ℝ))) /
+              (Real.sqrt (2 * (m : ℝ)) * Real.log 2) ≤ t)).card : ℝ) /
+            (((Finset.Icc 1 X).filter Odd).card : ℝ)) -
+          Φ t)| ≤ K / Real.sqrt (m : ℝ) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact log_syracuseIter_clt_odd_Icc hc0 hclt
+
+/-- Canonical zero-custom-definition statement check for **Superpolynomial Diffusive Concentration**
+of standard Collatz `n^ε`-stopping times within `± C_0 √(log n · log log n)` of
+`(3 / log(4/3)) (1 - ε) log n`, directly on raw `collatzStep` and `Finset.Icc 1 X`. -/
+theorem canonical_lagarias_weiss_standard_diffusive_concentration {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε < 1) (A : ℕ) (hA : 1 ≤ A) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let μ : ℝ := 3 / Real.log (4 / 3 : ℝ)
+    ∃ C_0 K : ℝ, 0 < C_0 ∧ 0 < K ∧
+      ∀ {X : ℕ}, 4 ≤ X →
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          (∃ k : ℕ, (k : ℝ) ≤ μ * (1 - ε) * Real.log (n : ℝ) -
+              C_0 * Real.sqrt (Real.log (n : ℝ) * Real.log (Real.log (n : ℝ))) ∧
+            ((T^[k]) n : ℝ) ≤ (n : ℝ) ^ ε) ∨
+          (∀ k : ℕ, (k : ℝ) ≤ μ * (1 - ε) * Real.log (n : ℝ) +
+              C_0 * Real.sqrt (Real.log (n : ℝ) * Real.log (Real.log (n : ℝ))) →
+            (n : ℝ) ^ ε < ((T^[k]) n : ℝ)))).card : ℝ) / (X : ℝ) ≤
+          K * (Real.log (X : ℝ)) ^ (-(A : ℝ)) := by
+  rcases lagarias_weiss_standard_diffusive_concentration hε0 hε1 A hA with ⟨C_0, K, hC, hK, hbd⟩
+  refine ⟨C_0, K, hC, hK, fun {X} hX => le_trans (div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg X)) (hbd hX)⟩
+  exact_mod_cast Finset.card_le_card fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    exact hn
+
+end CollatzCLTAudit
+
+#print axioms CollatzAudit.canonical_gaussianCDF_unique_characterization
+#print axioms CollatzAudit.canonical_lagarias_weiss_standard_eps_clt
+#print axioms CollatzAudit.canonical_lagarias_weiss_compressed_eps_clt
+#print axioms CollatzAudit.canonical_lagarias_weiss_syracuse_eps_clt
+#print axioms CollatzAudit.canonical_log_syracuseIter_clt_odd_Icc
+#print axioms CollatzAudit.canonical_lagarias_weiss_standard_diffusive_concentration
+#print axioms gaussianPDF
+#print axioms gaussianCDFTaylor
+#print axioms gaussianCDF
+#print axioms syrMu
+#print axioms syrSigma
+#print axioms compMu
+#print axioms compSigma
+#print axioms collatzMu
+#print axioms collatzSigma
+#print axioms probIcc
+#print axioms gaussianPDF_pos
+#print axioms gaussianPDF_le
+#print axioms gaussianPDF_neg
+#print axioms hasDerivAt_gaussianPDF
+#print axioms gaussianPDF_continuous
+#print axioms tendsto_gaussianCDFTaylor
+#print axioms gaussianCDF_zero
+#print axioms gaussianCDF_neg
+#print axioms hasDerivAt_gaussianCDF
+#print axioms gaussianCDF_continuous
+#print axioms gaussianCDF_strictMono
+#print axioms gaussianCDF_mono
+#print axioms gaussianCDF_unique
+#print axioms gaussianCDF_lipschitz
+#print axioms gaussianCDF_sub_le_exp_neg_sq_half
+#print axioms gaussianCDF_sub_le_exp_neg_sq_half_neg
+#print axioms syrSumProb_peak_bounds
+#print axioms syrSumProb_succ_eq
+#print axioms tendsto_gaussianCDF_atTop
+#print axioms tendsto_gaussianCDF_atBot
+#print axioms gaussianCDF_pos_and_lt_one
+#print axioms one_sub_gaussianCDF_le
+#print axioms gaussianCDF_neg_le
+#print axioms syrSumLaw_berry_esseen
+#print axioms gaussianCDF_scale_lipschitz
+#print axioms syrVals_clt_dyadicOddMod3
+#print axioms syrVals_clt_odd_Icc
+#print axioms syrVals_clt_ap_two_three_pow
+#print axioms log_syracuseIter_clt_dyadicOddMod3
+#print axioms log_syracuseIter_clt_odd_Icc
+#print axioms log_syracuseIter_clt_ap_two_three_pow
+#print axioms syrMu_pos
+#print axioms syrSigma_pos
+#print axioms compMu_pos
+#print axioms compSigma_pos
+#print axioms collatzMu_pos
+#print axioms collatzSigma_pos
+#print axioms probIcc_nonneg
+#print axioms probIcc_le_one
+#print axioms probIcc_mono
+#print axioms probIcc_congr
+#print axioms probApIcc_le_of_probIcc
+#print axioms compIter_syracuseVals_eq
+#print axioms collatzIter_syracuseVals_eq
+#print axioms exists_compIter_le_iff_syracuseIter
+#print axioms exists_collatzIter_le_iff_syracuseIter
+#print axioms lagarias_weiss_syracuse_diffusive_concentration_odd_Icc
+#print axioms lagarias_weiss_compressed_diffusive_concentration
+#print axioms lagarias_weiss_standard_diffusive_concentration
+#print axioms lagarias_weiss_compressed_diffusive_concentration_ap
+#print axioms lagarias_weiss_standard_diffusive_concentration_ap
+#print axioms lagarias_weiss_syracuse_eps_clt
+#print axioms lagarias_weiss_syracuse_eps_clt_ap_two_three_pow
+#print axioms lagarias_weiss_compressed_eps_clt_odd_Icc
+#print axioms lagarias_weiss_standard_eps_clt_odd_Icc
+#print axioms lagarias_weiss_compressed_eps_clt
+#print axioms lagarias_weiss_standard_eps_clt
+#print axioms lagarias_weiss_compressed_eps_clt_ap_two_three_pow
+#print axioms lagarias_weiss_standard_eps_clt_ap_two_three_pow
+
+/-! ## 89. Canonical Statement Confirmation & Axiom Audit (`Collatz.ExtremalOrbitsAndTotalStoppingTime` — **QUANTITATIVE APPLEGATE–LAGARIAS `≥ (17/5) log n` TOTAL STOPPING TIMES ON `≥ c X^{43/50}` `ReachesOne` INTEGERS & EVERY AP, EXACT EXTREMAL EQUALITIES, MERSENNE SUPER-LINEAR `n^{log₂ 3}` PEAKS, & POSITIVE-DENSITY `2^{-K}` LARGE FINITE STOPPING TIMES**) -/
+
+section ExtremalOrbitsAndTotalStoppingTimeAudit
+
+open scoped Classical
+
+/-- Canonical zero-custom-definition statement check for the quantitative Applegate–Lagarias
+lower bound: `≥ c * X ^ (43 / 50)` verified `ReachesOne` integers in `[1, X]` have total stopping
+time `≥ (17 / 5) * Real.log n`, directly on raw `collatzStep`, `Finset.Icc 1 X`, and `Nat.find`. -/
+theorem canonical_exists_many_reachesOne_large_totalStoppingTime :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+      c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∃ h : ∃ k : ℕ, (T^[k]) n = 1,
+            ((17 : ℝ) / 5) * Real.log (n : ℝ) ≤ (Nat.find h : ℝ))).card : ℝ) := by
+  rcases exists_many_reachesOne_large_totalStoppingTime with ⟨c, hc, X₀, hbd⟩
+  refine ⟨c, hc, X₀, fun X hX => le_trans (hbd X hX) ?_⟩
+  exact_mod_cast Finset.card_le_card fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    rcases hn with ⟨hnIcc, hR, hlog⟩
+    have hR' : ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1 := hR
+    refine ⟨hnIcc, hR', ?_⟩
+    have hts : totalStoppingTime n = Nat.find hR' := by
+      rw [totalStoppingTime, dite_eq_left hR]
+      exact le_antisymm (Nat.find_min' hR (Nat.find_spec hR'))
+        (Nat.find_min' hR' (Nat.find_spec hR))
+    rwa [← hts]
+
+/-- Canonical zero-custom-definition statement check for the arithmetic-progression upgrade:
+inside EVERY arithmetic progression `A + B * n` (`B ≥ 1`), `≥ c * X ^ (43 / 50)` verified
+`ReachesOne` terms have total stopping time `≥ (17 / 5) * Real.log (A + B * n)`. -/
+theorem canonical_exists_many_reachesOne_ap_large_totalStoppingTime (A B : ℕ) (hB : 1 ≤ B) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+      c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤
+        (((Finset.Icc 1 X).filter (fun n : ℕ =>
+          ∃ h : ∃ k : ℕ, (T^[k]) (A + B * n) = 1,
+            ((17 : ℝ) / 5) * Real.log ((A + B * n : ℕ) : ℝ) ≤ (Nat.find h : ℝ))).card : ℝ) := by
+  rcases exists_many_reachesOne_ap_large_totalStoppingTime A B hB with ⟨c, hc, X₀, hbd⟩
+  refine ⟨c, hc, X₀, fun X hX => le_trans (hbd X hX) ?_⟩
+  exact_mod_cast Finset.card_le_card fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    rcases hn with ⟨hnIcc, hR, hlog⟩
+    have hR' : ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) (A + B * n) = 1 :=
+      hR
+    refine ⟨hnIcc, hR', ?_⟩
+    have hts : totalStoppingTime (A + B * n) = Nat.find hR' := by
+      rw [totalStoppingTime, dite_eq_left hR]
+      exact le_antisymm (Nat.find_min' hR (Nat.find_spec hR'))
+        (Nat.find_min' hR' (Nat.find_spec hR))
+    rwa [← hts]
+
+/-- Canonical zero-custom-definition statement check for the exact powers-of-two extremal equality
+`(1 ≤ n ∧ totalStoppingTime n = Nat.log 2 n) ↔ ∃ k, n = 2 ^ k`, directly on raw `collatzStep`
+and `Nat.find`. -/
+theorem canonical_totalStoppingTime_eq_natLog_two_iff (n : ℕ) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    (1 ≤ n ∧ ∃ h : ∃ k : ℕ, (T^[k]) n = 1, Nat.find h = Nat.log 2 n) ↔ ∃ k : ℕ, n = 2 ^ k := by
+  rw [← totalStoppingTime_eq_natLog_two_iff n]
+  constructor
+  · rintro ⟨hn, h, hfind⟩
+    have hR : ReachesOne n := h
+    refine ⟨hn, hR, ?_⟩
+    rw [totalStoppingTime, dite_eq_left hR]
+    exact (le_antisymm (Nat.find_min' hR (Nat.find_spec h))
+      (Nat.find_min' h (Nat.find_spec hR))).trans hfind
+  · rintro ⟨hn, hR, hts⟩
+    have h : ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1 := hR
+    refine ⟨hn, h, ?_⟩
+    rw [totalStoppingTime, dite_eq_left hR] at hts
+    exact (le_antisymm (Nat.find_min' h (Nat.find_spec hR))
+      (Nat.find_min' hR (Nat.find_spec h))).trans hts
+
+/-- Canonical zero-custom-definition statement check for the exact global `k`-step compressed
+Collatz upper bound `(compStep^[k] n : ℝ) ≤ (3 / 2) ^ k * (n + 1) - 1`, its exact Mersenne
+equality characterization `↔ n % 2 ^ k = 2 ^ k - 1`, and super-linear `n ^ (log₂ 3 - ε)` peaks. -/
+theorem canonical_compIter_global_upper_bound_and_superlinear_peaks :
+    let Tc : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    (∀ k n : ℕ, ((Tc^[k]) n : ℝ) ≤ ((3 : ℝ) / 2) ^ k * ((n : ℝ) + 1) - 1) ∧
+    (∀ k n : ℕ, ((Tc^[k]) n : ℝ) = ((3 : ℝ) / 2) ^ k * ((n : ℝ) + 1) - 1 ↔
+      n % 2 ^ k = 2 ^ k - 1) ∧
+    (∀ C : ℝ, ∀ {ε : ℝ}, 0 < ε → ∃ n : ℕ, 1 ≤ n ∧ ∃ t : ℕ,
+      C * (n : ℝ) ^ (Real.log 3 / Real.log 2 - ε) ≤ ((T^[t]) n : ℝ)) :=
+  ⟨compIter_global_upper_bound, compIter_global_upper_bound_eq_iff,
+   fun C _ hε => exists_superlinear_peak_excursion C hε⟩
+
+/-- Canonical zero-custom-definition statement check for positive lower natural density `≥ 2 ^ (-K)`
+of integers with verified finite stopping time `σ(n) > K`, directly on `Filter.liminf`,
+`Finset.Icc 1 N`, raw `compStep`, and `Nat.find`. -/
+theorem canonical_lowerNatDensity_large_finite_stoppingTime (K : ℕ) (hK : 1 ≤ K) :
+    let Tc : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    (2 : ℝ) ^ (-(K : ℤ)) ≤
+      Filter.liminf
+        (fun N : ℕ =>
+          (((Finset.Icc 1 N).filter (fun n : ℕ =>
+            2 ≤ n ∧ ∃ h : ∃ k : ℕ, (Tc^[k]) n < n, K < Nat.find h)).card : ℝ) / (N : ℝ))
+        Filter.atTop := by
+  have h := lowerNatDensity_large_finite_stoppingTime K hK
+  refine le_trans h (le_of_eq ?_)
+  unfold lowerNatDensity natRatio
+  congr 1; funext N; congr 3; ext n
+  simp only [Finset.mem_filter]
+  refine and_congr_right fun _ => and_congr_right fun _ => ?_
+  constructor
+  · rintro ⟨hf, hgt⟩
+    have hf' : ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[k]) n < n := by
+      rcases hf with ⟨k, _, hk⟩; exact ⟨k, hk⟩
+    refine ⟨hf', ?_⟩
+    rw [stoppingTime, dite_eq_left hf] at hgt
+    have heq : Nat.find hf = Nat.find hf' := by
+      refine le_antisymm ?_ ?_
+      · refine Nat.find_min' hf ⟨?_, Nat.find_spec hf'⟩
+        by_contra h0
+        have hk0 : Nat.find hf' = 0 := by omega
+        have hlt := Nat.find_spec hf'
+        rw [hk0] at hlt
+        exact Nat.lt_irrefl n hlt
+      · exact Nat.find_min' hf' (Nat.find_spec hf).2
+    rwa [← heq]
+  · rintro ⟨hf', hgt⟩
+    have hf : HasFiniteStoppingTime n := by
+      rcases hf' with ⟨k, hk⟩
+      have hk1 : 1 ≤ k := by
+        by_contra h0
+        have hk0 : k = 0 := by omega
+        rw [hk0] at hk
+        exact Nat.lt_irrefl n hk
+      exact ⟨k, hk1, hk⟩
+    refine ⟨hf, ?_⟩
+    rw [stoppingTime, dite_eq_left hf]
+    have heq : Nat.find hf = Nat.find hf' := by
+      refine le_antisymm ?_ ?_
+      · refine Nat.find_min' hf ⟨?_, Nat.find_spec hf'⟩
+        by_contra h0
+        have hk0 : Nat.find hf' = 0 := by omega
+        have hlt := Nat.find_spec hf'
+        rw [hk0] at hlt
+        exact Nat.lt_irrefl n hlt
+      · exact Nat.find_min' hf' (Nat.find_spec hf).2
+    rwa [heq]
+
+end ExtremalOrbitsAndTotalStoppingTimeAudit
+
+#print axioms CollatzAudit.canonical_exists_many_reachesOne_large_totalStoppingTime
+#print axioms CollatzAudit.canonical_exists_many_reachesOne_ap_large_totalStoppingTime
+#print axioms CollatzAudit.canonical_totalStoppingTime_eq_natLog_two_iff
+#print axioms CollatzAudit.canonical_compIter_global_upper_bound_and_superlinear_peaks
+#print axioms CollatzAudit.canonical_lowerNatDensity_large_finite_stoppingTime
+#print axioms compTotalStoppingTime
+#print axioms stdOddCount
+#print axioms stdEvenCount
+#print axioms log_nine_div_seven_lt
+#print axioms mul_log_nine_div_seven_lt
+#print axioms log_seven_div_five_lt
+#print axioms mul_log_seven_div_five_lt
+#print axioms stdPredCumulative_card_upper
+#print axioms compPredCumulative_card_upper
+#print axioms exists_many_reachesOne_large_totalStoppingTime
+#print axioms exists_many_reachesOne_large_totalStoppingTime_atTop
+#print axioms cycleFree_eight
+#print axioms reachesOneCount_ap_lower_bound_086
+#print axioms exists_many_reachesOne_ap_large_totalStoppingTime
+#print axioms exists_many_reachesOne_ap_large_totalStoppingTime_atTop
+#print axioms reachesOne_iff_exists_compIter_eq_one
+#print axioms mem_compPredSet_iff_compTotalStoppingTime
+#print axioms mem_compPredCumulative_iff
+#print axioms exists_many_reachesOne_large_compTotalStoppingTime
+#print axioms exists_many_reachesOne_large_compTotalStoppingTime_atTop
+#print axioms exists_many_reachesOne_ap_large_compTotalStoppingTime
+#print axioms exists_many_reachesOne_ap_large_compTotalStoppingTime_atTop
+#print axioms collatzIter_totalStoppingTime
+#print axioms totalStoppingTime_le_of_eq_one
+#print axioms totalStoppingTime_one
+#print axioms totalStoppingTime_step_eq_add_one
+#print axioms collatzIter_pow_two_eq_one
+#print axioms le_two_pow_totalStoppingTime
+#print axioms natLog_two_le_totalStoppingTime
+#print axioms realLog_div_log_two_le_totalStoppingTime
+#print axioms totalStoppingTime_pow_two
+#print axioms totalStoppingTime_eq_natLog_two_iff
+#print axioms odd_ge_three_natLog_le_totalStoppingTime
+#print axioms odd_ge_three_realLog_le_totalStoppingTime
+#print axioms odd_ge_three_totalStoppingTime_eq_iff
+#print axioms stdOddCount_add_stdEvenCount
+#print axioms pow_three_mul_le_pow_two_mul_collatzIter
+#print axioms pow_three_mul_lt_pow_two_mul_collatzIter
+#print axioms pow_three_mul_lt_pow_two_of_collatzIter_eq_one
+#print axioms odd_even_count_lower_bound
+#print axioms eq_two_pow_of_stdOddCount_zero
+#print axioms totalStoppingTime_odd_even_lower_bound
+#print axioms compIter_mersenne_ascent
+#print axioms collatzIter_mersenne_ascent
+#print axioms compIter_mersenne
+#print axioms collatzIter_mersenne
+#print axioms compStep_add_one_le
+#print axioms compStep_add_one_lt_of_even
+#print axioms compIter_global_upper_bound
+#print axioms compIter_global_upper_bound_eq_iff
+#print axioms collatzIter_mersenne_exact_rpow
+#print axioms collatzIter_mersenne_rpow_lower
+#print axioms exists_superlinear_peak_excursion
+#print axioms exists_unbounded_peak_ratio
+#print axioms stoppingTime_gt_of_mod_two_pow_sub_one
+#print axioms card_Icc_mod_eq_sub_one
+#print axioms mersenne_finite_stoppingTime_density_error_le
+#print axioms tendsto_natRatio_mersenne_finite_stoppingTime
+#print axioms lowerNatDensity_mersenne_finite_stoppingTime
+#print axioms upperNatDensity_mersenne_finite_stoppingTime
+#print axioms lowerNatDensity_large_finite_stoppingTime
+#print axioms infinite_large_finite_stoppingTime
 
 end CollatzAudit

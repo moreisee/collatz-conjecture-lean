@@ -112,3 +112,14 @@ public import Collatz.RecordRhinAndPostPNTCycles
 -- Halbeisen–Hungerbühler Optimal Cycle Bounds, qn+1 Maps, & Full ℤ / 3n+d Collatz Theory
 public import Collatz.HalbeisenHungerbuhlerAndQMaps
 public import Collatz.IntegerCollatzAnd3nPlusD
+
+-- Full Lagarias–Weiss (1992) Gaussian CLT Down to n^ε
+public import Collatz.CollatzCLT
+
+-- Eliahou Cycle Theory, Polynomial / Real / 2-Adic Analogues, Predecessor Trees & Extremal Orbits
+public import Collatz.EliahouCycleTheory
+public import Collatz.PolynomialCollatz
+public import Collatz.PredecessorTree
+public import Collatz.ChamberlandRealDynamics
+public import Collatz.TwoAdicErgodicity
+public import Collatz.ExtremalOrbitsAndTotalStoppingTime
