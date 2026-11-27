@@ -135,6 +135,14 @@ import Collatz.CollatzBerryEsseenAndEdgeworth
 import Collatz.LagariasBelagaMignotteCycles
 import Collatz.ConwayFractranPrimegame
 import Collatz.Wall1FourierCoboundaryBarrier
+import Collatz.RealQuadraticCollatz
+import Collatz.CollatzKoopmanAndWalshSpectrum
+import Collatz.CollatzModularExpanderAndFourierWalk
+import Collatz.RationalLocalizationAndSIntegerCollatz
+import Collatz.CollatzAffineFreeMonoidAndGroup
+import Collatz.BaseThreeHalvesAndJosephus
+import Collatz.CollatzLocalTimeAndSignChanges
+import Collatz.CollatzRenewalAndInspectionParadox
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -20190,5 +20198,2007 @@ theorem canonical_wall1_closure_theorems_and_master_raw_unfolded :
 #print axioms wall1_closure_q2_of_split_rho01_and_rho2_nonpos
 #print axioms wall1_rho_two_eq_one_of_all_q_rhoRaw_tail
 #print axioms wall1_barrier11_and_hellinger_closure_master
+
+/-!
+## 143. Real Quadratic Hyperbolic Pell-Unit Collatz Dynamics (`ℤ[√2]`, `ℤ[√3]`, `ℤ[φ]`) Audit (`Collatz/RealQuadraticCollatz.lean`)
+-/
+
+/-- Canonical Audit 1 (Exact Real Quadratic Rings, Minkowski Embeddings, Pell Units, & Divisibility):
+Verifies exact Minkowski norm products `x.embPlus * x.embMinus = (x.norm : ℝ)`, fundamental Pell unit
+inverses/norms (`ε₂ = 1 + √2`, `ε₃ = 2 + √3`, `φ = (1 + √5)/2`), `(1 + √3)^2 = 2 ε₃`, and exact
+residue-field divisibility IFFs (`√2 ∣ ⟨a, b⟩ ↔ Even a`, `(1 + √3) ∣ ⟨a, b⟩ ↔ Even (a + b)`,
+`2 ∣ ⟨a, b⟩ ↔ Even a ∧ Even b`). -/
+theorem canonical_rq_rings_embeddings_and_divisibility_raw_unfolded :
+    ((∀ x : ZSqrt2, x.embPlus * x.embMinus = (x.norm : ℝ) ∧ (z2Pi ∣ x ↔ Even x.a)) ∧
+      z2Eps * z2EpsInv = 1 ∧ z2Eps.norm = -1 ∧ z2Pi.norm = -2) ∧
+    ((∀ x : ZSqrt3, x.embPlus * x.embMinus = (x.norm : ℝ) ∧ (z3Pi ∣ x ↔ Even (x.a + x.b))) ∧
+      z3Eps * z3EpsInv = 1 ∧ z3Eps.norm = 1 ∧ z3Pi.norm = -2 ∧ z3Pi ^ 2 = (2 : ZSqrt3) * z3Eps) ∧
+    ((∀ x : ZPhi, x.embPlus * x.embMinus = (x.norm : ℝ) ∧ ((2 : ZPhi) ∣ x ↔ Even x.a ∧ Even x.b)) ∧
+      zPhiGen * zPhiGenInv = 1 ∧ zPhiGen.norm = -1 ∧ zPhiGen ^ 2 = zPhiSq ∧ zPhiSq.norm = 1) :=
+  ⟨⟨fun x => ⟨x.embPlus_mul_embMinus, z2Pi_dvd_iff x⟩, z2Eps_mul_inv, z2Eps_norm, z2Pi_norm⟩,
+   ⟨fun x => ⟨x.embPlus_mul_embMinus, z3Pi_dvd_iff x⟩, z3Eps_mul_inv, z3Eps_norm, z3Pi_norm, z3Pi_sq⟩,
+   ⟨fun x => ⟨x.embPlus_mul_embMinus, zPhiTwo_dvd_iff x⟩, zPhiGen_mul_inv, zPhiGen_norm, zPhiSq_eq, zPhiSq_norm⟩⟩
+
+/-- Canonical Audit 2 (`ℤ[√2]` Universal `(√2)`-Adic Bijection, **ZERO-CUSTOM-DEF** `T_1` Global
+Convergence on Raw `ℤ × ℤ`, Hyperbolic Anosov Saddle `T_ε`, & Expansive `T_3`):
+Unfolds `T_1` completely onto raw `ℤ × ℤ` pairs proving EVERY pair converges to and is periodic iff
+in `{(0, 0), (1, 0), (0, 1), (1, 1)}`, alongside the universal bijection, `T_ε` Lyapunov split,
+uniform `x_-` trapping, `193`-step escape `|x_+| > 10^{10}, |x_-| < 1`, and power-saving `T_ε`/`T_3`
+density expansions! -/
+theorem canonical_rq_zsqrt2_bijection_and_three_way_trichotomy_raw_unfolded :
+    (∀ α : ZSqrt2, Odd α.a → ∀ k : ℕ,
+      Function.Bijective (fun idx : Fin (2 ^ k) => z2Word α k (z2Res k idx))) ∧
+    (let f₁ : ℤ × ℤ → ℤ × ℤ := fun p => if p.1 % 2 = 0 then (p.2, p.1 / 2) else (p.2, (p.1 + 1) / 2);
+      (∀ p : ℤ × ℤ, ∃ t : ℕ,
+        (f₁^[t]) p = (0, 0) ∨ (f₁^[t]) p = (1, 0) ∨ (f₁^[t]) p = (0, 1) ∨ (f₁^[t]) p = (1, 1)) ∧
+      (∀ p : ℤ × ℤ, (∃ m : ℕ, 0 < m ∧ (f₁^[m]) p = p) ↔
+        p = (0, 0) ∨ p = (1, 0) ∨ p = (0, 1) ∨ p = (1, 1))) ∧
+    (0 < (1 / 2 : ℝ) * Real.log ((1 + Real.sqrt 2) / 2) ∧
+      (1 / 2 : ℝ) * Real.log ((Real.sqrt 2 - 1) / 2) < 0 ∧
+      (∀ x : ZSqrt2, ∃ K : ℕ, ∀ k ≥ K, |((z2Step z2Eps)^[k] x).embMinus| ≤ 3) ∧
+      (10 : ℝ) ^ 10 < |((z2Step z2Eps)^[193] ⟨-3, -2⟩).embPlus| ∧
+      |((z2Step z2Eps)^[193] ⟨-3, -2⟩).embMinus| < 1) ∧
+    (∀ k : ℕ,
+      (((Finset.univ : Finset (Fin (2 ^ k))).filter
+        (fun idx => 20 * rqBoolWeight (z2Word z2Eps k (z2Res k idx)) < 9 * k)).card : ℝ) ≤
+          (2 : ℝ) ^ k * ((300 : ℝ) / 301) ^ k ∧
+      ∀ x : ZSqrt2, 0 < x.embPlus → 9 * k ≤ 20 * rqBoolWeight (z2Word z2Eps k x) →
+        ((21 : ℝ) / 20) ^ k * x.embPlus ≤ ((z2Step z2Eps)^[k] x).embPlus ∧
+        |((z2Step z2Eps)^[k] x).embMinus| ≤ (1 / Real.sqrt 2) ^ k * |x.embMinus| + (1 + Real.sqrt 2)) ∧
+    (∀ k : ℕ,
+      (((Finset.univ : Finset (Fin (2 ^ k))).filter
+        (fun idx => 20 * rqBoolWeight (z2Word 3 k (z2Res k idx)) < 9 * k)).card : ℝ) ≤
+          (2 : ℝ) ^ k * ((300 : ℝ) / 301) ^ k ∧
+      ∀ x : ZSqrt2, 9 * k ≤ 20 * rqBoolWeight (z2Word 3 k x) →
+        (0 < x.embPlus → ((23 : ℝ) / 20) ^ k * x.embPlus ≤ ((z2Step 3)^[k] x).embPlus) ∧
+        (20 ≤ k → 2 * (Real.sqrt 2) ^ k ≤ |x.embMinus| →
+          ((11 : ℝ) / 10) ^ k * |x.embMinus| ≤ |((z2Step 3)^[k] x).embMinus|)) := by
+  refine ⟨fun _ hα k => z2Word_bijective hα k, ?_,
+    ⟨z2Teps_lyapunov_split.1, z2Teps_lyapunov_split.2, z2Teps_embMinus_eventually_bounded,
+      z2Teps_anosov_escape_witness.2.1, z2Teps_anosov_escape_witness.2.2⟩,
+    z2Teps_anosov_expansion_density, z2T3_dual_expansion_density⟩
+  intro f₁
+  have hf_step : ∀ x : ZSqrt2, ((z2Step 1 x).a, (z2Step 1 x).b) = f₁ (x.a, x.b) := by
+    intro x
+    unfold z2Step ZSqrt2.divPi
+    dsimp only [f₁]
+    by_cases hx : x.a % 2 = 0
+    · simp only [hx, ↓reduceIte]
+    · simp only [hx, ↓reduceIte, one_mul, ZSqrt2.add_a, ZSqrt2.add_b, ZSqrt2.one_a, ZSqrt2.one_b, add_zero]
+  have hf_iter : ∀ t : ℕ, ∀ x : ZSqrt2, (((z2Step 1)^[t] x).a, ((z2Step 1)^[t] x).b) = (f₁^[t]) (x.a, x.b) := by
+    intro t
+    induction t with
+    | zero => intro x; rfl
+    | succ t ih =>
+      intro x
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', hf_step, ih]
+  have hmem : ∀ y : ZSqrt2, y ∈ z2T1Attractor ↔
+      (y.a, y.b) = (0, 0) ∨ (y.a, y.b) = (1, 0) ∨ (y.a, y.b) = (0, 1) ∨ (y.a, y.b) = (1, 1) := by
+    intro ⟨a, b⟩
+    simp only [z2T1Attractor, Finset.mem_insert, Finset.mem_singleton, z2Pi, z2Eps, Prod.mk.injEq]
+    constructor
+    · rintro (h | h | h | h)
+      · left; exact ⟨congrArg ZSqrt2.a h, congrArg ZSqrt2.b h⟩
+      · right; left; exact ⟨congrArg ZSqrt2.a h, congrArg ZSqrt2.b h⟩
+      · right; right; left; exact ⟨congrArg ZSqrt2.a h, congrArg ZSqrt2.b h⟩
+      · right; right; right; exact ⟨congrArg ZSqrt2.a h, congrArg ZSqrt2.b h⟩
+    · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+      · left; rfl
+      · right; left; rfl
+      · right; right; left; rfl
+      · right; right; right; rfl
+  constructor
+  · intro ⟨a, b⟩
+    obtain ⟨t, ht⟩ := z2T1_global_attractor ⟨a, b⟩
+    refine ⟨t, ?_⟩
+    rw [← hf_iter t ⟨a, b⟩]
+    exact (hmem _).mp ht
+  · intro ⟨a, b⟩
+    have hper := z2T1_periodic_iff ⟨a, b⟩
+    rw [hmem] at hper
+    rw [← hper]
+    constructor
+    · rintro ⟨m, hm, heq⟩
+      refine ⟨m, hm, ?_⟩
+      rw [← hf_iter m ⟨a, b⟩] at heq
+      ext
+      · exact congrArg Prod.fst heq
+      · exact congrArg Prod.snd heq
+    · rintro ⟨m, hm, heq⟩
+      refine ⟨m, hm, ?_⟩
+      rw [← hf_iter m ⟨a, b⟩, heq]
+
+/-- Canonical Audit 3 (`ℤ[√3]` Pell-Unit Stabilization Reversal — **ZERO-CUSTOM-DEF** Deterministic
+Exponential Divergence of Naive `T_1` on Raw `ℤ × ℤ` vs Pell-Stabilized `T_ε` Galois Symmetrization
+& Power-Saving Simultaneous Dual-Embedding Contraction):
+Unfolds naive `T_1` on `ℤ[√3]` directly onto raw `ℤ × ℤ` integer-pair dynamics proving deterministic
+divergence `|a_k - b_k √3| → +∞` for EVERY `(a, b)` with `11/5 ≤ |a - b √3|`, in sharp contrast to
+Pell-stabilized `T_ε` (`ε₃ = 2 + √3`) whose Galois symmetrization achieves `-(1/2) log 2 < 0` and
+simultaneous `(81/100)^k` contraction in BOTH embeddings! -/
+theorem canonical_rq_zsqrt3_pell_stabilization_reversal_raw_unfolded :
+    (∀ α : ZSqrt3, Odd (α.a + α.b) → ∀ k : ℕ,
+      Function.Bijective (fun idx : Fin (2 ^ k) => z3Word α k (z3Res k idx))) ∧
+    (let f₁ : ℤ × ℤ → ℤ × ℤ := fun p =>
+        if (p.1 + p.2) % 2 = 0 then ((3 * p.2 - p.1) / 2, (p.1 - p.2) / 2)
+        else ((3 * p.2 - (p.1 + 1)) / 2, (p.1 + 1 - p.2) / 2)
+      ∀ a b : ℤ, (11 : ℝ) / 5 ≤ |(a : ℝ) - (b : ℝ) * Real.sqrt 3| →
+        ∀ B : ℝ, ∃ K : ℕ, ∀ k ≥ K,
+          B < |(((f₁^[k]) (a, b)).1 : ℝ) - (((f₁^[k]) (a, b)).2 : ℝ) * Real.sqrt 3|) ∧
+    (((Real.sqrt 3 - 1) / 2) * ((Real.sqrt 3 + 1) / 2) = 1 / 2 ∧
+      -(1 / 2 : ℝ) * Real.log 2 < 0) ∧
+    (∀ k : ℕ,
+      (((Finset.univ : Finset (Fin (2 ^ k))).filter
+        (fun idx => 5 * rqBoolWeight (z3Word z3Eps k (z3Res k idx)) < 2 * k ∨
+                    3 * k < 5 * rqBoolWeight (z3Word z3Eps k (z3Res k idx)))).card : ℝ) ≤
+          2 * (2 : ℝ) ^ k * ((125 : ℝ) / 127) ^ k ∧
+      ∀ x : ZSqrt3,
+        2 * k ≤ 5 * rqBoolWeight (z3Word z3Eps k x) →
+        5 * rqBoolWeight (z3Word z3Eps k x) ≤ 3 * k →
+        |((z3Step z3Eps)^[k] x).embPlus| ≤ ((81 : ℝ) / 100) ^ k * |x.embPlus| + 3 * ((3 : ℝ) / 2) ^ k ∧
+        |((z3Step z3Eps)^[k] x).embMinus| ≤ ((81 : ℝ) / 100) ^ k * |x.embMinus| + 3 * ((3 : ℝ) / 2) ^ k) := by
+  refine ⟨fun _ hα k => z3Word_bijective hα k, ?_,
+    ⟨z3Teps_symmetrized_multipliers.2.2.2.2.1, z3Teps_symmetrized_multipliers.2.2.2.2.2.2⟩,
+    fun k => ⟨(z3Teps_simultaneous_contraction_density k).1,
+      fun x h1 h2 => ⟨((z3Teps_simultaneous_contraction_density k).2 x h1 h2).1,
+        ((z3Teps_simultaneous_contraction_density k).2 x h1 h2).2.1⟩⟩⟩
+  intro f₁ a b hab B
+  have hf_step : ∀ x : ZSqrt3, ((z3Step 1 x).a, (z3Step 1 x).b) = f₁ (x.a, x.b) := by
+    intro x
+    unfold z3Step ZSqrt3.divPi
+    dsimp only [f₁]
+    by_cases hx : (x.a + x.b) % 2 = 0
+    · simp only [hx, ↓reduceIte]
+    · simp only [hx, ↓reduceIte, one_mul, ZSqrt3.add_a, ZSqrt3.add_b, ZSqrt3.one_a, ZSqrt3.one_b, add_zero]
+  have hf_iter : ∀ t : ℕ, ∀ x : ZSqrt3, (((z3Step 1)^[t] x).a, ((z3Step 1)^[t] x).b) = (f₁^[t]) (x.a, x.b) := by
+    intro t
+    induction t with
+    | zero => intro x; rfl
+    | succ t ih =>
+      intro x
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', hf_step, ih]
+  have hdiv := (z3T1_deterministic_exponential_divergence (z3T1_diverge_of_abs_ge_11_5 (x := ⟨a, b⟩) hab)).2 B
+  obtain ⟨K, hK⟩ := hdiv
+  refine ⟨K, fun k hk => ?_⟩
+  have h := hK k hk
+  rw [← hf_iter k ⟨a, b⟩]
+  exact h
+
+/-- Canonical Audit 4 (`ℤ[φ]` Universal `𝔽_4`-Adic Bijection, `T_1`/`T_φ` Exact Global Convergence to
+`{0, 1, φ, 1 + φ}` & `{0, φ², φ³, φ⁴}`, and `T_{φ^2}` Hyperbolic Phase Transition):
+Verifies exact global convergence and complete periodic-point characterization for both `T_1` and `T_φ`,
+plus the exact supercritical `𝔽_4` Lyapunov threshold and density-`1` hyperbolic expansion of `T_{φ^2}`. -/
+theorem canonical_rq_zphi_golden_convergence_and_phase_transition_raw_unfolded :
+    (∀ α : ZPhi, (α.norm = 1 ∨ α.norm = -1) → ∀ k : ℕ,
+      Function.Bijective (fun idx : Fin (4 ^ k) => zPhiWord α k (zPhiRes k idx))) ∧
+    ((∀ x : ZPhi, ∃ t : ℕ, (zPhiStep 1)^[t] x ∈ zPhiT1Attractor) ∧
+      ∀ x : ZPhi, (∃ p : ℕ, 0 < p ∧ (zPhiStep 1)^[p] x = x) ↔ x ∈ zPhiT1Attractor) ∧
+    ((∀ x : ZPhi, ∃ t : ℕ, (zPhiStep zPhiGen)^[t] x ∈ zPhiTphiAttractor) ∧
+      (∀ x : ZPhi, (∃ p : ℕ, 0 < p ∧ (zPhiStep zPhiGen)^[p] x = x) ↔ x ∈ zPhiTphiAttractor) ∧
+      (zPhiGen ^ 2 = ⟨1, 1⟩ ∧ zPhiGen ^ 3 = ⟨1, 2⟩ ∧ zPhiGen ^ 4 = ⟨2, 3⟩)) ∧
+    (0 < (1 / 4 : ℝ) * Real.log (1 / 2) + (3 / 4 : ℝ) * Real.log ((3 + Real.sqrt 5) / 4) ∧
+      (∀ k : ℕ, ∀ x : ZPhi, |((zPhiStep zPhiSq)^[k] x).embMinus| ≤ (1 / 2 : ℝ) ^ k * |x.embMinus| + 1) ∧
+      ∀ k : ℕ,
+        (((Finset.univ : Finset (Fin (4 ^ k))).filter
+          (fun idx => 15 * rqF4Weight (zPhiWord zPhiSq k (zPhiRes k idx)) < 11 * k)).card : ℝ) ≤
+            (4 : ℝ) ^ k * ((9375 : ℝ) / 9376) ^ k ∧
+        ∀ x : ZPhi, 0 < x.embPlus → 11 * k ≤ 15 * rqF4Weight (zPhiWord zPhiSq k x) →
+          ((101 : ℝ) / 100) ^ k * x.embPlus ≤ ((zPhiStep zPhiSq)^[k] x).embPlus) :=
+  ⟨fun _ hu k => zPhiWord_bijective hu k,
+   ⟨zPhiT1_global_attractor, zPhiT1_periodic_iff⟩,
+   ⟨zPhiTphi_global_attractor, zPhiTphi_periodic_iff,
+    ⟨zPhiTphi_fixed_points.2.2.2.2.1, zPhiTphi_fixed_points.2.2.2.2.2.1, zPhiTphi_fixed_points.2.2.2.2.2.2⟩⟩,
+   ⟨zPhiTphi2_hyperbolic_split.2.2.2.1, zPhiTphi2_hyperbolic_split.2.2.2.2,
+    fun k => ⟨(zPhiTphi2_f4_expansion_density k).1,
+      fun x hx hgood => ((zPhiTphi2_f4_expansion_density k).2 x hx hgood).1⟩⟩⟩
+
+/-- Canonical Audit 5 (Master Capstone & All Certified Finite Cycle Families Across `ℤ[√2]`, `ℤ[√3]`, `ℤ[φ]`):
+Bundles `real_quadratic_collatz_master` together with all 7 certified finite-cycle witness theorems! -/
+theorem canonical_rq_master_and_certified_cycles_raw_unfolded :
+    (z2Step 1 z2Eps = z2Eps ∧ (z2Step z2Eps)^[5] ⟨-16, -11⟩ = ⟨-16, -11⟩ ∧ (z2Step 3)^[4] 1 = 1) ∧
+    ((z3Step z3Eps)^[2] ⟨-1, 1⟩ = ⟨-1, 1⟩ ∧ (z3Step z3Eps)^[3] ⟨0, 1⟩ = ⟨0, 1⟩ ∧ (z3Step z3Eps)^[4] ⟨5, 2⟩ = ⟨5, 2⟩) ∧
+    (zPhiStep zPhiGen ⟨2, 3⟩ = ⟨2, 3⟩ ∧ (zPhiStep zPhiSq)^[3] ⟨2, 3⟩ = ⟨2, 3⟩) ∧
+    ((∀ x : ZSqrt2, ∃ t : ℕ, (z2Step 1)^[t] x ∈ z2T1Attractor) ∧
+     (∀ x : ZSqrt3, (11 : ℝ) / 5 ≤ |x.embMinus| →
+        ∀ B : ℝ, ∃ K : ℕ, ∀ k ≥ K, B < |((z3Step 1)^[k] x).embMinus|) ∧
+     (∀ x : ZPhi, ∃ t : ℕ, (zPhiStep zPhiGen)^[t] x ∈ zPhiTphiAttractor)) :=
+  ⟨⟨z2T1_attractor_cycles.2.2.2, z2Teps_cycles.2.2.2.2, z2T3_cycles.2.2.2⟩,
+   ⟨z3Teps_cycles.2.2.1, z3Teps_cycles.2.2.2.1, z3Teps_cycles.2.2.2.2⟩,
+   ⟨zPhiTphi_fixed_points.2.2.2.1, zPhiTphi2_cycles.2.2.2.2⟩,
+   ⟨real_quadratic_collatz_master.1.2.1, real_quadratic_collatz_master.2.1.2.1,
+    real_quadratic_collatz_master.2.2.2.2.1⟩⟩
+
+#print axioms canonical_rq_rings_embeddings_and_divisibility_raw_unfolded
+#print axioms canonical_rq_zsqrt2_bijection_and_three_way_trichotomy_raw_unfolded
+#print axioms canonical_rq_zsqrt3_pell_stabilization_reversal_raw_unfolded
+#print axioms canonical_rq_zphi_golden_convergence_and_phase_transition_raw_unfolded
+#print axioms canonical_rq_master_and_certified_cycles_raw_unfolded
+#print axioms rqBoolWeight
+#print axioms rqF4Weight
+#print axioms sum_pow_rqBoolWeight
+#print axioms sum_pow_rqF4Weight
+#print axioms card_low_bool_weight_le
+#print axioms card_unbalanced_bool_weight_le
+#print axioms card_low_f4_weight_le
+#print axioms ZSqrt2
+#print axioms ZSqrt2.zero_a
+#print axioms ZSqrt2.zero_b
+#print axioms ZSqrt2.one_a
+#print axioms ZSqrt2.one_b
+#print axioms ZSqrt2.add_a
+#print axioms ZSqrt2.add_b
+#print axioms ZSqrt2.sub_a
+#print axioms ZSqrt2.sub_b
+#print axioms ZSqrt2.neg_a
+#print axioms ZSqrt2.neg_b
+#print axioms ZSqrt2.mul_a
+#print axioms ZSqrt2.mul_b
+#print axioms z2Pi
+#print axioms z2Eps
+#print axioms z2EpsInv
+#print axioms ZSqrt2.conj
+#print axioms ZSqrt2.norm
+#print axioms ZSqrt2.embPlus
+#print axioms ZSqrt2.embMinus
+#print axioms ZSqrt2.divPi
+#print axioms z2Eps_mul_inv
+#print axioms z2Eps_norm
+#print axioms z2Pi_norm
+#print axioms ZSqrt2.norm_mul
+#print axioms ZSqrt2.embPlus_zero
+#print axioms ZSqrt2.embPlus_one
+#print axioms ZSqrt2.embPlus_add
+#print axioms ZSqrt2.embPlus_mul
+#print axioms ZSqrt2.embMinus_zero
+#print axioms ZSqrt2.embMinus_one
+#print axioms ZSqrt2.embMinus_add
+#print axioms ZSqrt2.embMinus_mul
+#print axioms ZSqrt2.embPlusHom
+#print axioms ZSqrt2.embMinusHom
+#print axioms ZSqrt2.embPlus_mul_embMinus
+#print axioms ZSqrt2.embPlus_conj
+#print axioms ZSqrt2.embMinus_conj
+#print axioms ZSqrt2.mul_left_cancel_pi
+#print axioms z2Pi_dvd_iff
+#print axioms z2Pi_mul_divPi
+#print axioms ZSqrt3
+#print axioms ZSqrt3.zero_a
+#print axioms ZSqrt3.zero_b
+#print axioms ZSqrt3.one_a
+#print axioms ZSqrt3.one_b
+#print axioms ZSqrt3.add_a
+#print axioms ZSqrt3.add_b
+#print axioms ZSqrt3.sub_a
+#print axioms ZSqrt3.sub_b
+#print axioms ZSqrt3.neg_a
+#print axioms ZSqrt3.neg_b
+#print axioms ZSqrt3.mul_a
+#print axioms ZSqrt3.mul_b
+#print axioms z3Pi
+#print axioms z3Eps
+#print axioms z3EpsInv
+#print axioms ZSqrt3.conj
+#print axioms ZSqrt3.norm
+#print axioms ZSqrt3.embPlus
+#print axioms ZSqrt3.embMinus
+#print axioms ZSqrt3.divPi
+#print axioms z3Eps_mul_inv
+#print axioms z3Eps_norm
+#print axioms z3Pi_norm
+#print axioms z3Pi_sq
+#print axioms ZSqrt3.norm_mul
+#print axioms ZSqrt3.embPlus_zero
+#print axioms ZSqrt3.embPlus_one
+#print axioms ZSqrt3.embPlus_add
+#print axioms ZSqrt3.embPlus_mul
+#print axioms ZSqrt3.embMinus_zero
+#print axioms ZSqrt3.embMinus_one
+#print axioms ZSqrt3.embMinus_add
+#print axioms ZSqrt3.embMinus_mul
+#print axioms ZSqrt3.embPlusHom
+#print axioms ZSqrt3.embMinusHom
+#print axioms ZSqrt3.embPlus_mul_embMinus
+#print axioms ZSqrt3.embPlus_conj
+#print axioms ZSqrt3.embMinus_conj
+#print axioms ZSqrt3.mul_left_cancel_pi
+#print axioms z3Pi_dvd_iff
+#print axioms z3Pi_mul_divPi
+#print axioms phiReal
+#print axioms phiConjReal
+#print axioms phiReal_sq
+#print axioms phiConjReal_sq
+#print axioms phiReal_add_conj
+#print axioms phiReal_mul_conj
+#print axioms ZPhi
+#print axioms ZPhi.zero_a
+#print axioms ZPhi.zero_b
+#print axioms ZPhi.one_a
+#print axioms ZPhi.one_b
+#print axioms ZPhi.add_a
+#print axioms ZPhi.add_b
+#print axioms ZPhi.sub_a
+#print axioms ZPhi.sub_b
+#print axioms ZPhi.neg_a
+#print axioms ZPhi.neg_b
+#print axioms ZPhi.mul_a
+#print axioms ZPhi.mul_b
+#print axioms zPhiGen
+#print axioms zPhiGenInv
+#print axioms zPhiSq
+#print axioms ZPhi.conj
+#print axioms ZPhi.norm
+#print axioms ZPhi.embPlus
+#print axioms ZPhi.embMinus
+#print axioms ZPhi.divTwo
+#print axioms zPhiGen_mul_inv
+#print axioms zPhiGen_norm
+#print axioms zPhiSq_eq
+#print axioms zPhiSq_norm
+#print axioms zPhiTwo_norm
+#print axioms ZPhi.norm_mul
+#print axioms ZPhi.embPlus_zero
+#print axioms ZPhi.embPlus_one
+#print axioms ZPhi.embPlus_add
+#print axioms ZPhi.embPlus_mul
+#print axioms ZPhi.embMinus_zero
+#print axioms ZPhi.embMinus_one
+#print axioms ZPhi.embMinus_add
+#print axioms ZPhi.embMinus_mul
+#print axioms ZPhi.embPlusHom
+#print axioms ZPhi.embMinusHom
+#print axioms ZPhi.embPlus_mul_embMinus
+#print axioms ZPhi.embPlus_conj
+#print axioms ZPhi.embMinus_conj
+#print axioms zPhiTwo_dvd_iff
+#print axioms zPhiTwo_mul_divTwo
+#print axioms z2IsOdd
+#print axioms z2Step
+#print axioms z2Word
+#print axioms z2Pi_mul_z2Step
+#print axioms z2Pi_pow_dvd_iff
+#print axioms z2Word_eq_iff_pi_pow_dvd
+#print axioms z2Res
+#print axioms z2Word_bijective
+#print axioms z2WordEquiv
+#print axioms z2Step_embPlus_eq
+#print axioms z2Step_embMinus_eq
+#print axioms z2T1_embPlus_bound
+#print axioms z2T1_embMinus_bound
+#print axioms z2T1_lyapunov_box
+#print axioms z2Energy
+#print axioms z2T1_energy_strict_decr
+#print axioms z2T1Attractor
+#print axioms z2T1_attractor_cycles
+#print axioms z2T1_global_attractor
+#print axioms z2T1_periodic_iff
+#print axioms z2Teps_norm_even
+#print axioms z2Teps_lyapunov_split
+#print axioms z2Teps_embMinus_contract
+#print axioms z2Teps_embMinus_iter_bound
+#print axioms z2Teps_embMinus_invariant_unit
+#print axioms z2Teps_embMinus_eventually_bounded
+#print axioms z2Teps_cycles
+#print axioms z2Teps_anosov_escape_witness
+#print axioms z2Step_embPlus_lower
+#print axioms z2Teps_anosov_expansion_density
+#print axioms z2T3_lyapunov_pos
+#print axioms z2T3_dual_expansion_density
+#print axioms z2T3_cycles
+#print axioms z3IsOdd
+#print axioms z3Step
+#print axioms z3Word
+#print axioms z3Pi_mul_z3Step
+#print axioms z3Pi_pow_two_mul_dvd_iff
+#print axioms z3Pi_pow_two_mul_add_one_dvd_iff
+#print axioms z3Word_eq_iff_pi_pow_dvd
+#print axioms z3Res
+#print axioms z3Word_bijective
+#print axioms z3WordEquiv
+#print axioms z3Step_embPlus_eq
+#print axioms z3Step_embMinus_eq
+#print axioms z3T1_embMinus_shift_expand
+#print axioms z3T1_deterministic_exponential_divergence
+#print axioms z3T1_diverge_of_abs_ge_11_5
+#print axioms z3Teps_symmetrized_multipliers
+#print axioms z3Teps_simultaneous_contraction_density
+#print axioms z3Teps_cycles
+#print axioms zPhiRem
+#print axioms zPhiDigit
+#print axioms zPhiStep
+#print axioms zPhiWord
+#print axioms zPhiTwo_mul_zPhiStep
+#print axioms zPhiWord_eq_iff_two_pow_dvd
+#print axioms zPhiRes
+#print axioms zPhiWord_bijective
+#print axioms zPhiWordEquiv
+#print axioms zPhiT1Attractor
+#print axioms zPhiT1_fixed_points
+#print axioms zPhiT1_global_attractor
+#print axioms zPhiT1_periodic_iff
+#print axioms zPhiTphi_emb_contraction
+#print axioms zPhiTphiAttractor
+#print axioms zPhiTphi_fixed_points
+#print axioms zPhiTphi_enters_box
+#print axioms zPhiTphi_global_attractor
+#print axioms zPhiTphi_periodic_iff
+#print axioms zPhiTphi2_hyperbolic_split
+#print axioms zPhiTphi2_f4_expansion_density
+#print axioms zPhiTphi2_cycles
+#print axioms real_quadratic_collatz_master
+
+/-! ## 144. 2-Adic Walsh–Collatz Koopman Basis, Countably Infinite Lebesgue Spectrum, Exact r-Fold Mixing, 3^{-k} Sawtooth Autocorrelation, & 5-Line Odd-Parity Sharp-Horizon Theorem (Stage 142) -/
+
+/-- Canonical check 1 (zero custom Collatz/Walsh definitions): literal compressed Collatz map
+`T(x) = if x % 2 = 0 then x / 2 else (3*x + 1) / 2` and Walsh–Collatz characters
+`W_S(x) = (-1)^(∑_{j ∈ S} (T^j(x) % 2))` satisfy exact Koopman shift, exact orthonormality on
+`Fin (2^m)`, and countably infinite Lebesgue spectrum indexed by anchored sets `0 ∈ S`. -/
+theorem verify_collatz_walsh_orthonormal_and_shift_raw :
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2;
+    let W : Finset ℕ → ℕ → ℚ := fun S x =>
+      (-1 : ℚ) ^ (∑ j ∈ S, if (T^[j] x) % 2 = 1 then (1 : ℕ) else 0);
+    (∀ S : Finset ℕ, ∀ x : ℕ, W S (T x) = W (S.image (· + 1)) x) ∧
+    (∀ m : ℕ, ∀ S U : Finset ℕ, S ⊆ Finset.range m → U ⊆ Finset.range m →
+      (1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m), W S x.1 * W U x.1 = if S = U then 1 else 0) ∧
+    (∀ S : Finset ℕ, S.Nonempty → ∃! p : Finset ℕ × ℕ, 0 ∈ p.1 ∧ p.1.image (· + p.2) = S) ∧
+    (Function.Injective (fun S : Finset ℕ => insert 0 (S.image (· + 1)))) := by
+  refine ⟨walshCollatz_compStep, fun _ _ _ hS hU => walshCollatz_orthonormal hS hU,
+    walshCollatz_lebesgue_spectrum.1, walshCollatz_lebesgue_spectrum.2.1.1⟩
+
+/-- Canonical check 2 (zero custom definitions): exact finite-time `r`-fold mixing of ALL orders
+`r : ℕ` for the literal compressed Collatz map `T`, on any `2^m`-periodic observables `f_0, ..., f_{r-1}`
+whose evaluation lags satisfy `k_{i+1} ≥ k_i + m` and `k_i + m ≤ M`. -/
+theorem verify_collatz_exact_r_fold_mixing_raw :
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2;
+    ∀ m r M : ℕ, ∀ f : Fin r → ℕ → ℚ, ∀ k : Fin r → ℕ,
+      (∀ i x, f i (x % 2 ^ m) = f i x) →
+      (∀ i : Fin r, ∀ hi : i.1 + 1 < r, k i + m ≤ k ⟨i.1 + 1, hi⟩) →
+      (∀ i, k i + m ≤ M) →
+      (1 / (2 ^ M : ℚ)) * ∑ x : Fin (2 ^ M), ∏ i : Fin r, f i (T^[k i] x.1) =
+        ∏ i : Fin r, ((1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m), f i x.1) :=
+  fun _ _ _ f k hf hgap hM => exact_r_fold_mixing f k hf hgap hM
+
+/-- Canonical check 3 (zero custom definitions): exact closed-form lag-`1` autocorrelation
+`(2^m + 2(-1)^m) / (3(2^m + (-1)^m))` for every `m ≥ 1` AND universal sawtooth limit
+`lim_{m→∞} Corr_m(f_m ∘ T^k, f_m) = 3^{-k}` for every `k : ℕ`, stated directly on the raw
+coordinate observable `f_m(x) = (x % 2^m) / 2^m` and literal `T`. -/
+theorem verify_collatz_coord_autocorr_exact_and_three_pow_neg_raw :
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2;
+    let f : ℕ → ℕ → ℚ := fun m x => ((x % 2 ^ m : ℕ) : ℚ) / (2 ^ m : ℚ);
+    let corr : ℕ → ℕ → ℚ := fun m k =>
+      (((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f m (T^[k] x.1) * f m x.1) -
+        ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f m (T^[k] x.1)) *
+        ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f m x.1)) /
+      (((1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m), f m x.1 * f m x.1) -
+        ((1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m), f m x.1) *
+        ((1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m), f m x.1));
+    (∀ m : ℕ, 1 ≤ m →
+      corr m 1 = ((2 : ℚ) ^ m + 2 * (-1 : ℚ) ^ m) / (3 * ((2 : ℚ) ^ m + (-1 : ℚ) ^ m))) ∧
+    (∀ k : ℕ, Filter.Tendsto (fun m => (corr m k : ℝ))
+      Filter.atTop (nhds ((3 : ℝ) ^ (-(k : ℤ))))) :=
+  ⟨fun _ hm => corr_coordObs_one_exact hm, tendsto_corr_coordObs_three_pow_neg⟩
+
+/-- Canonical check 4 (zero custom definitions): 5-line odd-parity non-vanishing theorem
+`#{r < 2^k : T^k(r) % 2 = 1} % 2 = 1` for every `k ≥ 2`, AND exact sharpness of the `k = m`
+decorrelation horizon for every `m ≥ 1` on literal `T` and raw `2^m`-periodic observables. -/
+theorem verify_collatz_odd_parity_and_sharp_horizon_raw :
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2;
+    (∀ k : ℕ, 2 ≤ k →
+      ((Finset.range (2 ^ k)).filter (fun r => (T^[k] r) % 2 = 1)).card % 2 = 1) ∧
+    (∀ m : ℕ, 1 ≤ m →
+      (∀ f g : ℕ → ℚ, (∀ x, f (x % 2 ^ m) = f x) → (∀ x, g (x % 2 ^ m) = g x) → ∀ k ≥ m,
+        (1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f (T^[k] x.1) * g x.1 =
+          ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f (T^[k] x.1)) *
+          ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), g x.1)) ∧
+      (∀ k < m, ∃ f g : ℕ → ℚ, (∀ x, f (x % 2 ^ m) = f x) ∧ (∀ x, g (x % 2 ^ m) = g x) ∧
+        (1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f (T^[k] x.1) * g x.1 ≠
+          ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), f (T^[k] x.1)) *
+          ((1 / (2 ^ (m + k) : ℚ)) * ∑ x : Fin (2 ^ (m + k)), g x.1))) := by
+  refine ⟨fun _ hk => card_odd_compIter_mod_two hk, fun m hm => ?_⟩
+  rcases decorrelation_horizon_sharp hm with ⟨hzero, hne⟩
+  refine ⟨fun f g hf hg k hk => sub_eq_zero.mp (hzero f g hf hg k hk), fun k hk => ?_⟩
+  rcases hne k hk with ⟨f, g, hf, hg, hcov⟩
+  exact ⟨f, g, hf, hg, sub_ne_zero.mp hcov⟩
+
+/-- Canonical check 5: raw Kolmogorov tail-triviality (every `2^m`-periodic observable factoring
+through `T^m` is constant), raw `{0, 1}` coordinate zero-mode (`m ≥ 2`), and exact `p = 3`
+Vilenkin–Matthews–Watts orthonormal Koopman shift on `matthewsWattsContractive3`. -/
+theorem verify_collatz_vilenkin_mw3_kolmogorov_and_zero_mode_raw :
+    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2;
+    (∀ m : ℕ, ∀ f g : ℕ → ℚ, (∀ x, f (x % 2 ^ m) = f x) → (∀ x, g (x % 2 ^ m) = g x) →
+      (∀ x, f x = g (T^[m] x)) → ∀ x, f x = (1 / (2 ^ m : ℚ)) * ∑ y : Fin (2 ^ m), f y.1) ∧
+    (∀ m : ℕ, 2 ≤ m →
+      (1 / (2 ^ m : ℚ)) * ∑ x : Fin (2 ^ m),
+        (((x.1 % 2 ^ m : ℕ) : ℚ) / (2 ^ m : ℚ)) *
+          (-1 : ℚ) ^ (∑ j ∈ ({0, 1} : Finset ℕ), if (T^[j] x.1) % 2 = 1 then (1 : ℕ) else 0) = 0) ∧
+    (∀ m : ℕ, ∀ α β : ℕ → ℕ, (∀ j < m, α j < 3) → (∀ j < m, β j < 3) →
+      (∀ x : ℤ, vilenkinChar matthewsWattsContractive3 m α (mwStep matthewsWattsContractive3 x) =
+        vilenkinChar matthewsWattsContractive3 (m + 1) (vilenkinShift α) x) ∧
+      (((3 : ℂ) ^ m)⁻¹ *
+        ∑ x : Fin (3 ^ m),
+          vilenkinChar matthewsWattsContractive3 m α (x.1 : ℤ) *
+          starRingEnd ℂ (vilenkinChar matthewsWattsContractive3 m β (x.1 : ℤ)) =
+        if (∀ j < m, α j = β j) then 1 else 0)) :=
+  ⟨fun _ _ _ hf hg heq => kolmogorov_tail_trivial hf hg heq,
+   fun _ hm => coordObs_walshCoeff_zero_one hm,
+   fun m α β hα hβ => vilenkinChar_mw3_lebesgue m α β hα hβ⟩
+
+#print axioms verify_collatz_walsh_orthonormal_and_shift_raw
+#print axioms verify_collatz_exact_r_fold_mixing_raw
+#print axioms verify_collatz_coord_autocorr_exact_and_three_pow_neg_raw
+#print axioms verify_collatz_odd_parity_and_sharp_horizon_raw
+#print axioms verify_collatz_vilenkin_mw3_kolmogorov_and_zero_mode_raw
+
+#print axioms IsPeriodic2Pow
+#print axioms exp2Avg
+#print axioms inner2Avg
+#print axioms cov2Avg
+#print axioms var2Avg
+#print axioms corrAuto2Avg
+#print axioms isPeriodic2Pow_mono
+#print axioms isPeriodic2Pow_compStep
+#print axioms isPeriodic2Pow_compIter
+#print axioms exp2Avg_scale_invariant
+#print axioms collatzParityEquiv
+#print axioms exp2Avg_compStep_invariant
+#print axioms exp2Avg_compIter_invariant
+#print axioms var2Avg_compIter_invariant
+#print axioms walshBit
+#print axioms walshCollatz
+#print axioms shiftFinset
+#print axioms walshCoeff
+#print axioms walshCollatz_empty
+#print axioms walshCollatz_compStep
+#print axioms walshCollatz_compIter
+#print axioms walshCollatz_periodic
+#print axioms walshCollatz_mul
+#print axioms exp2Avg_walshCollatz
+#print axioms walshCollatz_orthonormal
+#print axioms walshCollatz_expansion
+#print axioms walshCollatz_parseval
+#print axioms walshCollatz_cov_parseval
+#print axioms walshCoeff_scale_invariant
+#print axioms walshCoeff_eq_zero_of_not_subset
+#print axioms walshCoeff_compIter
+#print axioms IsAnchored
+#print axioms walshCollatz_lebesgue_spectrum
+#print axioms vilenkinChar
+#print axioms vilenkinShift
+#print axioms vilenkinChar_mwStep
+#print axioms vilenkinChar_orthonormal
+#print axioms vilenkinChar_mw3_lebesgue
+#print axioms exact_finite_step_decorrelation
+#print axioms exact_r_fold_mixing
+#print axioms kolmogorov_tail_trivial
+#print axioms three_fold_mixing_example
+#print axioms coordObs
+#print axioms coordObs_periodic
+#print axioms coordObs_exp
+#print axioms coordObs_var_and_parseval
+#print axioms compStep_mod_two_eq
+#print axioms coordObs_walshCoeff_zero_one
+#print axioms coordObs_unique_zero_mode_small
+#print axioms cov_coordObs_one_exact
+#print axioms corr_coordObs_one_exact
+#print axioms corr_coordObs_one_values
+#print axioms tendsto_corr_coordObs_one
+#print axioms tendsto_corr_coordObs_three_pow_neg
+#print axioms bit0Obs
+#print axioms xModObs
+#print axioms bit0Obs_periodic
+#print axioms xModObs_periodic
+#print axioms cov_bit0_xMod_exact
+#print axioms cov_bit0_xMod_even_count
+#print axioms sum_div_three_mul_add_two
+#print axioms card_odd_compIter_mod_two
+#print axioms cov_bit0_xMod_ne_zero
+#print axioms decorrelation_horizon_sharp
+#print axioms collatz_koopman_and_walsh_spectrum_master
+
+/-! ## 145. Collatz Modular Expander Digraph G_m, Exact m = 5 Golden-Ratio Eigenvalue, Quotient Spectral Inheritance, Dual Fourier Walk, & Non-Normal L^2 Cutoff (Stage 143) -/
+
+/-- Canonical check 1 (zero custom definitions): for EVERY `m ≥ 5` coprime to `6`, the raw
+complex Collatz Markov operator `P f x = (1/2) f(2⁻¹ x) + (1/2) f(2⁻¹ (3x+1))` and its raw
+adjoint `P* g y = (1/2) g(2y) + (1/2) g(3⁻¹(2y-1))` satisfy BOTH exact symmetrized identities
+`P P*` and `P* P`, and attain exact unit `1^⊥` operator norm `‖P|_{1^⊥}‖_2 = ‖P*|_{1^⊥}‖_2 = 1`
+at the branch-collapse pair `f = δ_{-4⁻¹} - 1/m, g = δ_{-2⁻¹} - 1/m`. -/
+theorem verify_modExp_symmetrized_and_oneStep_unit_norm_raw {m : ℕ} (hm5 : 5 ≤ m)
+    (hm6 : Nat.Coprime m 6) [NeZero m] :
+    let P : (ZMod m → ℂ) → (ZMod m → ℂ) := fun f x =>
+      (1 / 2 : ℂ) * f ((2 : ZMod m)⁻¹ * x) + (1 / 2 : ℂ) * f ((2 : ZMod m)⁻¹ * (3 * x + 1));
+    let Pstar : (ZMod m → ℂ) → (ZMod m → ℂ) := fun g y =>
+      (1 / 2 : ℂ) * g (2 * y) + (1 / 2 : ℂ) * g ((3 : ZMod m)⁻¹ * (2 * y - 1));
+    (∀ (f : ZMod m → ℂ) (x : ZMod m),
+      P (Pstar f) x = (1 / 2 : ℂ) * f x +
+        (1 / 4 : ℂ) * (f (3 * x + 1) + f ((3 : ZMod m)⁻¹ * (x - 1)))) ∧
+    (∀ (f : ZMod m → ℂ) (y : ZMod m),
+      Pstar (P f) y = (1 / 2 : ℂ) * f y +
+        (1 / 4 : ℂ) * (f (3 * y + (2 : ZMod m)⁻¹) +
+          f ((3 : ZMod m)⁻¹ * (y - (2 : ZMod m)⁻¹)))) ∧
+    (let f : ZMod m → ℂ := fun y => (if y = -(4 : ZMod m)⁻¹ then 1 else 0) - 1 / (m : ℂ);
+     let g : ZMod m → ℂ := fun x => (if x = -(2 : ZMod m)⁻¹ then 1 else 0) - 1 / (m : ℂ);
+     (∑ y : ZMod m, f y = 0) ∧ (∑ x : ZMod m, g x = 0) ∧
+     (0 < ∑ y : ZMod m, ‖f y‖ ^ 2) ∧
+     (P f = g) ∧ (Pstar g = f) ∧
+     (∑ x : ZMod m, ‖P f x‖ ^ 2 = ∑ y : ZMod m, ‖f y‖ ^ 2) ∧
+     (∑ y : ZMod m, ‖Pstar g y‖ ^ 2 = ∑ x : ZMod m, ‖g x‖ ^ 2)) := by
+  intro P Pstar
+  have hPstar : ∀ g : ZMod m → ℂ, Pstar g = modExpPushC m g := fun g =>
+    funext fun y => (modExpPushC_eq_inv hm6 g y).symm
+  refine ⟨fun f x => ?_, fun f y => ?_, ?_⟩
+  · rw [hPstar f]
+    exact modExpMarkovC_comp_adj hm6 f x
+  · rw [hPstar (P f)]
+    exact modExpMarkovC_adj_comp hm6 f y
+  · intro f g
+    rcases modExpMarkovC_oneStep_unit_norm_both hm5 hm6 with ⟨h1, h2, h3, h4, h5, h6, h7⟩
+    refine ⟨h1, h2, h3, h4, ?_, h6, ?_⟩
+    · rw [hPstar g]; exact h5
+    · rw [hPstar g]; exact h7
+
+/-- Canonical check 2 (zero custom definitions): exact `m = 5` spectral radius
+`ρ(P_5|_{1^⊥}) = (1 + √5) / 4 > 1 / √2` (attained at `-φ/2`), AND infinite quotient spectral
+inheritance giving a mean-zero real eigenvector with eigenvalue `-(1 + √5) / 4` on `ZMod m` for
+EVERY `m` coprime to `6` with `5 ∣ m`. -/
+theorem verify_modExp_m5_golden_spectrum_and_five_dvd_non_ramanujan_raw :
+    let P5 : (ZMod 5 → ℂ) → (ZMod 5 → ℂ) := fun f x =>
+      (1 / 2 : ℂ) * f ((2 : ZMod 5)⁻¹ * x) + (1 / 2 : ℂ) * f ((2 : ZMod 5)⁻¹ * (3 * x + 1));
+    (∀ (lam : ℂ) (f : ZMod 5 → ℂ),
+      (∑ x : ZMod 5, f x = 0) → (∃ x : ZMod 5, f x ≠ 0) →
+      (P5 f = fun x => lam * f x) → ‖lam‖ ≤ (1 + Real.sqrt 5) / 4) ∧
+    (∃ f : ZMod 5 → ℂ,
+      (∑ x : ZMod 5, f x = 0) ∧ (∃ x : ZMod 5, f x ≠ 0) ∧
+      (P5 f = fun x => (-((1 + Real.sqrt 5) / 4 : ℝ) : ℂ) * f x)) ∧
+    (1 / Real.sqrt 2 < (1 + Real.sqrt 5) / 4) ∧
+    (∀ m : ℕ, Nat.Coprime m 6 → 5 ∣ m → ∀ [NeZero m],
+      ∃ f : ZMod m → ℝ,
+        (∑ x : ZMod m, f x = 0) ∧
+        (0 < ∑ x : ZMod m, (f x) ^ 2) ∧
+        (∀ x : ZMod m,
+          (1 / 2 : ℝ) * f ((2 : ZMod m)⁻¹ * x) + (1 / 2 : ℝ) * f ((2 : ZMod m)⁻¹ * (3 * x + 1)) =
+            -((1 + Real.sqrt 5) / 4) * f x)) := by
+  refine ⟨modExpP5_orth_spectral_radius_eq.1, ?_, modExpGoldenHalf_gt_ramanujan, ?_⟩
+  · rcases modExpP5_orth_spectral_radius_eq.2.1 with ⟨f, h1, h2, h3, _⟩
+    exact ⟨f, h1, h2, h3⟩
+  · intro m hm6 h5 _
+    rcases modExp_five_dvd_non_ramanujan hm6 h5 with ⟨f, h1, h2, h3, _, _⟩
+    exact ⟨f, h1, h2, fun x => congrFun h3 x⟩
+
+/-- Canonical check 3 (zero custom definitions): universal 1-step (`1/2`) and exact 2-step cosine
+Fourier Parseval law `‖P_m^2 e_ξ‖_2^2 = 1/8 + (1/4) cos^2(π (4⁻¹ ξ).val / m) ≤ 3/8` for EVERY
+modulus `m` coprime to `6` and EVERY nontrivial additive character `e_ξ` (`ξ ≠ 0`). -/
+theorem verify_modExp_twoStep_fourier_parseval_raw {m : ℕ} (hm6 : Nat.Coprime m 6) [NeZero m]
+    {ξ : ZMod m} (hξ : ξ ≠ 0) :
+    let P : (ZMod m → ℂ) → (ZMod m → ℂ) := fun f x =>
+      (1 / 2 : ℂ) * f ((2 : ZMod m)⁻¹ * x) + (1 / 2 : ℂ) * f ((2 : ZMod m)⁻¹ * (3 * x + 1));
+    let e : ZMod m → ℂ := fun x =>
+      Complex.exp (2 * Real.pi * Complex.I * (((ξ * x).val : ℕ) : ℂ) / (m : ℂ));
+    ((1 / (m : ℝ)) * ∑ x : ZMod m, ‖P e x‖ ^ 2 = 1 / 2) ∧
+    ((1 / (m : ℝ)) * ∑ x : ZMod m, ‖P (P e) x‖ ^ 2 =
+      1 / 8 + (1 / 4 : ℝ) * (Real.cos (Real.pi * (((4 : ZMod m)⁻¹ * ξ).val : ℝ) / (m : ℝ))) ^ 2) ∧
+    ((1 / (m : ℝ)) * ∑ x : ZMod m, ‖P (P e) x‖ ^ 2 ≤ 3 / 8) :=
+  ⟨modExpMarkovC_char_oneStep_l2 hm6 hξ,
+   modExpMarkovCIter_twoStep_char_l2 hm6 hξ,
+   modExpMarkovCIter_twoStep_char_l2_le hm6 hξ⟩
+
+/-- Canonical check 4 (zero custom definitions): sharp non-normal `L^2` cutoff `lim_{m→∞} ‖P_m^k|_{1^⊥}‖_2 = 1`
+for EVERY fixed `k ≥ 1`, stated directly on the raw real Collatz Markov operator on `ZMod m → ℝ`. -/
+theorem verify_modExp_fixed_k_l2_cutoff_to_one_raw (k : ℕ) (hk : 1 ≤ k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ M : ℕ, ∀ m : ℕ, M ≤ m → ∀ hm6 : Nat.Coprime m 6,
+      letI : NeZero m := neZero_of_coprime_six hm6
+      let P : (ZMod m → ℝ) → (ZMod m → ℝ) := fun f x =>
+        (1 / 2 : ℝ) * f ((2 : ZMod m)⁻¹ * x) + (1 / 2 : ℝ) * f ((2 : ZMod m)⁻¹ * (3 * x + 1));
+      ∃ g : ZMod m → ℝ,
+        (∑ x : ZMod m, g x = 0) ∧
+        (0 < ∑ x : ZMod m, (g x) ^ 2) ∧
+        ((1 - ε) * ∑ x : ZMod m, (g x) ^ 2 ≤ ∑ x : ZMod m, ((P^[k]) g x) ^ 2) :=
+  modCompMarkov_fixed_k_l2_cutoff_to_one k hk hε
+
+/-- Canonical check 5 (unfolded raw digraph & spectral gap certification): exact self-loops `{0, -1}`,
+unique 2-cycle `{1, 2}` for `Nat.Coprime m 30`, logarithmic diameter lower bound `m + 1 ≤ 2^(d + 1)`,
+exact diameters `diam(G_5) = 4, diam(G_7) = 5, diam(G_11) = 5, diam(G_13) = 6`, and certified
+spectral-radius gap `‖λ‖ < 4 / 5` on `1^⊥` directly on the raw complex Markov operator for `m = 7, 11, 13`. -/
+theorem verify_modExp_girth_twoCycle_diam_and_small_spectral_gap_raw :
+    (∀ m : ℕ, Nat.Coprime m 6 → ∀ x : ZMod m,
+      (x = (2 : ZMod m)⁻¹ * x ∨ x = (2 : ZMod m)⁻¹ * (3 * x + 1)) ↔ x = 0 ∨ x = -1) ∧
+    (∀ m : ℕ, Nat.Coprime m 30 → ∀ x y : ZMod m, x ≠ y →
+      (y = (2 : ZMod m)⁻¹ * x ∨ y = (2 : ZMod m)⁻¹ * (3 * x + 1)) →
+      (x = (2 : ZMod m)⁻¹ * y ∨ x = (2 : ZMod m)⁻¹ * (3 * y + 1)) →
+      (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1)) ∧
+    ((modExpHasDiamLe 5 4 ∧ ¬ modExpHasDiamLe 5 3) ∧
+     (modExpHasDiamLe 7 5 ∧ ¬ modExpHasDiamLe 7 4) ∧
+     (modExpHasDiamLe 11 5 ∧ ¬ modExpHasDiamLe 11 4) ∧
+     (modExpHasDiamLe 13 6 ∧ ¬ modExpHasDiamLe 13 5)) ∧
+    (∀ (lam : ℂ) (f : ZMod 7 → ℂ),
+      (∑ y : ZMod 7, f y = 0) → (∃ y : ZMod 7, f y ≠ 0) →
+      ((fun x => (1 / 2 : ℂ) * f ((2 : ZMod 7)⁻¹ * x) +
+        (1 / 2 : ℂ) * f ((2 : ZMod 7)⁻¹ * (3 * x + 1))) = fun x => lam * f x) →
+      ‖lam‖ < 4 / 5) ∧
+    (∀ (lam : ℂ) (f : ZMod 11 → ℂ),
+      (∑ y : ZMod 11, f y = 0) → (∃ y : ZMod 11, f y ≠ 0) →
+      ((fun x => (1 / 2 : ℂ) * f ((2 : ZMod 11)⁻¹ * x) +
+        (1 / 2 : ℂ) * f ((2 : ZMod 11)⁻¹ * (3 * x + 1))) = fun x => lam * f x) →
+      ‖lam‖ < 4 / 5) ∧
+    (∀ (lam : ℂ) (f : ZMod 13 → ℂ),
+      (∑ y : ZMod 13, f y = 0) → (∃ y : ZMod 13, f y ≠ 0) →
+      ((fun x => (1 / 2 : ℂ) * f ((2 : ZMod 13)⁻¹ * x) +
+        (1 / 2 : ℂ) * f ((2 : ZMod 13)⁻¹ * (3 * x + 1))) = fun x => lam * f x) →
+      ‖lam‖ < 4 / 5) :=
+  ⟨fun _ hm6 x => modExpAdj_self_iff hm6 x,
+   fun _ hm30 _ _ hne hxy hyx => modExpDigraph_twoCycle_unique_of_coprime_30 hm30 hne hxy hyx,
+   ⟨modExpDigraph_diam_5, modExpDigraph_diam_7, modExpDigraph_diam_11, modExpDigraph_diam_13⟩,
+   modExpCert_m7.2.2.2,
+   modExpCert_m11.2.2.2,
+   modExpCert_m13.2.2.2⟩
+
+#print axioms verify_modExp_symmetrized_and_oneStep_unit_norm_raw
+#print axioms verify_modExp_m5_golden_spectrum_and_five_dvd_non_ramanujan_raw
+#print axioms verify_modExp_twoStep_fourier_parseval_raw
+#print axioms verify_modExp_fixed_k_l2_cutoff_to_one_raw
+#print axioms verify_modExp_girth_twoCycle_diam_and_small_spectral_gap_raw
+
+#print axioms modExpAdj
+#print axioms instDecidableModExpAdj
+#print axioms modExpMarkovC
+#print axioms modExpMarkovCIter
+#print axioms modExpPushC
+#print axioms modExpSphere
+#print axioms modExpReach
+#print axioms modExpHasDiamLe
+#print axioms instDecidableModExpHasDiamLe
+#print axioms modExpMarkovC_ofReal
+#print axioms modExpMarkovCIter_zero
+#print axioms modExpMarkovCIter_succ
+#print axioms modExpMarkovCIter_succ_right
+#print axioms modExpMarkovCIter_add
+#print axioms modExpMarkovCIter_ofReal
+#print axioms modExpMarkovC_add
+#print axioms modExpMarkovC_sub
+#print axioms modExpMarkovC_smul
+#print axioms modExpMarkovC_const
+#print axioms modExpMarkovC_finset_sum
+#print axioms modExpMarkovCIter_smul
+#print axioms modExpMarkovCIter_finset_sum
+#print axioms modExpMarkovC_sum_preserve
+#print axioms modExpMarkovCIter_sum_preserve
+#print axioms modExpMarkovCIter_wordSum
+#print axioms modCompMarkov_iter_wordSum
+#print axioms modExpDigraph_two_regular
+#print axioms modStep0_fixed_iff
+#print axioms modStep1_fixed_iff
+#print axioms modExpAdj_self_iff
+#print axioms modExpDigraph_selfLoop_card
+#print axioms modExpDigraph_twoCycle_one_two
+#print axioms modExpDigraph_twoCycle_unique_of_coprime_30
+#print axioms mem_modExpSphere_iff_word
+#print axioms modExpSphere_card_le
+#print axioms modExpReach_card_le
+#print axioms modExpDigraph_diam_lower_bound
+#print axioms modExpSphere_twoStep_card_ge
+#print axioms modExpDigraph_diam_upper_bound
+#print axioms modExpMaskStep
+#print axioms modExpReachMask
+#print axioms modExpDigraph_diam_5
+#print axioms modExpDigraph_diam_7
+#print axioms modExpDigraph_diam_11
+#print axioms modExpDigraph_diam_13
+#print axioms modExpShift3x1
+#print axioms modExpShift3x1Inv
+#print axioms modExpShift3yHalf
+#print axioms modExpShift3yHalfInv
+#print axioms modExpPushC_eq_inv
+#print axioms modExpMarkovC_inner_adj
+#print axioms modExpMarkovC_comp_adj
+#print axioms modExpMarkovC_adj_comp
+#print axioms modExpMarkovC_symmetrized_unitary_conj
+#print axioms modExp_threeXPlusOne_fixed_iff
+#print axioms modExp_collapse_at_neg_inv_two
+#print axioms modExpMarkovC_l2_contraction
+#print axioms modExpPushC_l2_contraction
+#print axioms modExpMarkovC_oneStep_unit_norm_both
+#print axioms modCompDist_nonneg
+#print axioms modCompDist_sum_one
+#print axioms modCompDist_support_subset_sphere
+#print axioms modCompMarkov_tv_lower_bound
+#print axioms modCompMarkov_fixed_k_l2_elem_lower
+#print axioms modExpGoldenHalf
+#print axioms modExpGoldenConjHalf
+#print axioms modExpGoldenHalf_gt_ramanujan
+#print axioms modExpMat5
+#print axioms modExpMat5_mulVec_eq
+#print axioms modExpMat5_charpoly_det
+#print axioms modExpP5_minimal_poly
+#print axioms modExpP5_fixed_is_const
+#print axioms modExpEigVec5_half
+#print axioms modExpEigVec5_zero
+#print axioms modExpEigVec5_quad
+#print axioms modExpEigVec5_negPhiHalf
+#print axioms modExpEigVec5_posConjHalf
+#print axioms modExpEigVec5_half_spec
+#print axioms modExpEigVec5_zero_spec
+#print axioms modExpEigVec5_quad_spec
+#print axioms modExpEigVec5_negPhiHalf_spec
+#print axioms modExpEigVec5_posConjHalf_spec
+#print axioms modExpP5_eigenvalue_mem
+#print axioms modExpP5_orth_spectral_radius_eq
+#print axioms modExpPullback
+#print axioms modExpPullbackR
+#print axioms zmod_castHom_modStep0
+#print axioms zmod_castHom_modStep1
+#print axioms modExpMarkovC_pullback
+#print axioms modExpMarkovCIter_pullback
+#print axioms modCompMarkov_pullback
+#print axioms modCompMarkov_iter_pullback
+#print axioms sum_zmod_pullback
+#print axioms modExpPullback_isometry
+#print axioms modExp_quotient_spectral_inheritance
+#print axioms modExp_five_dvd_non_ramanujan
+#print axioms modExpChar
+#print axioms modExpChar_comm
+#print axioms modExpChar_zero_left
+#print axioms modExpChar_zero_right
+#print axioms modExpChar_mul_left
+#print axioms modExpChar_natCast_eq
+#print axioms modExpChar_add_right
+#print axioms modExpChar_add_left
+#print axioms modExpChar_norm
+#print axioms modExpChar_conj
+#print axioms modExpChar_orthogonality
+#print axioms modExpDft_parseval_finset
+#print axioms modExpMarkovC_char_oneStep
+#print axioms modExpMarkovC_char_oneStep_l2
+#print axioms modExpMarkovCIter_char
+#print axioms modExpMarkovCIter_char_grouped
+#print axioms modExpMarkovCIter_char_parseval_distinct
+#print axioms modExpMarkovCIter_twoStep_char_l2
+#print axioms modExpMarkovCIter_twoStep_char_l2_le
+#print axioms modExpMarkovC_fixed_k_l2_cutoff_to_one
+#print axioms modCompMarkov_fixed_k_l2_cutoff_to_one
+#print axioms modExpWalkMat
+#print axioms modExpWalkMat_add
+#print axioms modExpMarkovCIter_eq_walkMat
+#print axioms modCompDist_eq_walkMat
+#print axioms modExpMarkovCIter_l2_of_frobSq
+#print axioms modCompMarkov_iter_l2_of_frobSq
+#print axioms modExpMarkovC_eigenvalue_and_tv_of_rowL1
+#print axioms modExpMatEntry
+#print axioms modExpWalkTable1
+#print axioms modExpMatSq
+#print axioms modExpCert_m5
+#print axioms modExpCert_m7
+#print axioms modExpCert_m11
+#print axioms modExpCert_m13
+#print axioms collatz_modular_expander_and_fourier_walk_master
+
+/-! ## 146. Collatz on `ℤ_{(2)}` & `ℤ[1/3]`, Exact `3`-Power Denominator Collapse, Constructive `2`-Adic Density, Pure-LTE `2^k - 1` Lower Bounds, & Record Congruence-Class Stopping-Time Lifts (Stage 144) -/
+
+/-- Canonical check 1 (zero custom definitions): literal rational Collatz map
+`T_ℚ(x) = if Even x.num then x / 2 else (3 * x + 1) / 2` satisfies the exact `ℤ_{(2)}` denominator
+dichotomy (`3 ∤ den` invariant vs `3 ∣ den` exact `/ 3` drop on every odd step) and the complete
+`ℤ[1/3]` collapse into `ℤ` with zero periodic points in `ℤ[1/3] \ ℤ`. -/
+theorem verify_ratCollatz_den_dichotomy_and_threeLocal_collapse_raw :
+    let Tq : ℚ → ℚ := fun x => if Even x.num then x / 2 else (3 * x + 1) / 2;
+    (∀ x : ℚ, x.den % 2 = 1 → ¬ 3 ∣ x.den → ∀ k : ℕ, ((Tq^[k]) x).den = x.den) ∧
+    (∀ x : ℚ, x.den % 2 = 1 → 3 ∣ x.den → ¬ Even x.num → (Tq x).den = x.den / 3) ∧
+    (∀ x : ℚ, (∃ e : ℕ, x.den = 3 ^ e) → ∃ k : ℕ, ∀ t : ℕ, ((Tq^[k + t]) x).den = 1) ∧
+    (∀ x : ℚ, (∃ e : ℕ, x.den = 3 ^ e) → x.den ≠ 1 → ∀ L : ℕ, 0 < L → (Tq^[L]) x ≠ x) :=
+  ⟨fun _ hx h3 k => ratCollatzIter_den_eq_of_not_three_dvd k hx h3,
+   fun _ hx h3 hodd => ratCollatzStep_odd_den_div_three hx h3 hodd,
+   fun _ hx => threeLocalInt_reaches_int hx,
+   fun _ hx hnotZ _ hL => no_periodic_in_threeLocalInt_diff_int hx hnotZ hL⟩
+
+/-- Canonical check 2 (zero custom definitions): strict preperiodicity of `1/7` vs period-`4` cycle
+of `5/7`, AND constructive `2`-adic density of nonnegative `T_ℚ`-periodic `2`-local rationals in
+`ℤ_[2]` stated directly via standard Mathlib `ℚ_[2]` norm `‖(x : ℚ_[2]) - (z : ℚ_[2])‖ < ε`. -/
+theorem verify_ratCollatz_periodic_density_padic_and_one_seventh_raw :
+    let Tq : ℚ → ℚ := fun x => if Even x.num then x / 2 else (3 * x + 1) / 2;
+    ((Tq^[4]) (5 / 7 : ℚ) = 5 / 7 ∧ ∀ k : ℕ, 1 ≤ k → (Tq^[k]) (1 / 7 : ℚ) ≠ 1 / 7) ∧
+    (∀ z : ℤ_[2], ∀ ε : ℝ, 0 < ε →
+      ∃ x : ℚ, x.den % 2 = 1 ∧ 0 ≤ x ∧ (∃ L : ℕ, 0 < L ∧ (Tq^[L]) x = x) ∧
+        ‖(x : ℚ_[2]) - (z : ℚ_[2])‖ < ε) := by
+  refine ⟨⟨ratCollatz_orbit_one_seventh.2.2.2.2.2.1,
+    ratCollatz_orbit_one_seventh.2.2.2.2.2.2⟩, fun z ε hε => ?_⟩
+  rcases periodic_rationals_dense_in_padicInt z hε with ⟨x, hx, hnn, hper, hnorm⟩
+  refine ⟨x, hx, hnn, hper, ?_⟩
+  have hcoe : (x : ℚ_[2]) - (z : ℚ_[2]) = ((ratToPadicInt x - z : ℤ_[2]) : ℚ_[2]) := by
+    rw [PadicInt.coe_sub, ratToPadicInt_coe_padic hx]
+  rw [hcoe]
+  exact hnorm
+
+/-- Canonical check 3 (zero custom definitions): exact Mersenne-climb formula
+`T^j(2^k m - 1) = 3^j · 2^(k - j) · m - 1`, sharp `k = 2` boundary (`σ_∞(3) = 5 < 6`), and
+unconditional pure-LTE total-stopping-time lower bound `k + ⌈k · log 3 / log 2⌉ ≤ t` &
+`2584 * k ≤ 1000 * t` for ALL `k ≥ 3` on literal compressed `T`. -/
+theorem verify_mersenne_climb_and_pure_lte_stopping_lower_raw :
+    let T : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2;
+    (∀ k m j : ℕ, 1 ≤ m → j ≤ k → (T^[j]) (2 ^ k * m - 1) = 3 ^ j * 2 ^ (k - j) * m - 1) ∧
+    ((T^[5]) (2 ^ 2 - 1) = 1 ∧ (∀ t < 5, 1 < (T^[t]) (2 ^ 2 - 1)) ∧
+      2 + Nat.ceil (2 * Real.log 3 / Real.log 2) = 6) ∧
+    (∀ k t : ℕ, 3 ≤ k → (T^[t]) (2 ^ k - 1) = 1 →
+      3 ^ k < 2 ^ (t - k) ∧ k + Nat.ceil ((k : ℝ) * Real.log 3 / Real.log 2) ≤ t ∧
+        2584 * k ≤ 1000 * t) :=
+  ⟨fun _ _ _ hm hj => compIter_mersenne_climb hm hj,
+   mersenne_two_sharp_boundary,
+   fun _ _ hk hr => mersenne_total_stopping_time_lower hk hr⟩
+
+private theorem raw_exact_stopping_of_stoppingTime {n k : ℕ}
+    (h : HasFiniteStoppingTime n ∧ stoppingTime n = k) :
+    (∀ j : ℕ, 1 ≤ j → j < k → n ≤ ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[j]) n) ∧
+    ((fun x : ℕ => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2)^[k]) n < n := by
+  rcases h with ⟨hfin, hst⟩
+  have hfind : Nat.find hfin = k := by simpa [stoppingTime, hfin] using hst
+  refine ⟨fun j hj1 hjk => ?_, hfind ▸ (Nat.find_spec hfin).2⟩
+  by_contra hlt
+  exact Nat.find_min hfin (hfind.symm ▸ hjk) ⟨hj1, Nat.lt_of_not_ge hlt⟩
+
+/-- Canonical check 4 (zero custom definitions): all five certified infinite record congruence
+classes (`2^59 m + 27 ↦ 59`, `2^56 m + 31 ↦ 56`, `2^54 m + 47 ↦ 54`, `2^54 m + 63 ↦ 54`,
+`2^81 m + 703 ↦ 81`) attain exact minimal drop time for EVERY `m : ℕ` directly on literal `T`,
+plus certified peaks and total stopping times of `27` and `703`. -/
+theorem verify_record_congruence_stopping_times_raw :
+    let T : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2;
+    let ExactStop (n k : ℕ) : Prop :=
+      (∀ j : ℕ, 1 ≤ j → j < k → n ≤ (T^[j]) n) ∧ (T^[k]) n < n;
+    (∀ m : ℕ, ExactStop (2 ^ 59 * m + 27) 59) ∧
+    (∀ m : ℕ, ExactStop (2 ^ 56 * m + 31) 56) ∧
+    (∀ m : ℕ, ExactStop (2 ^ 54 * m + 47) 54) ∧
+    (∀ m : ℕ, ExactStop (2 ^ 54 * m + 63) 54) ∧
+    (∀ m : ℕ, ExactStop (2 ^ 81 * m + 703) 81) ∧
+    ((T^[45]) 27 = 4616 ∧ (T^[70]) 27 = 1 ∧ (T^[48]) 703 = 125252 ∧ (T^[108]) 703 = 1) :=
+  ⟨fun m => raw_exact_stopping_of_stoppingTime (stoppingTime_record_27.1 m),
+   fun m => raw_exact_stopping_of_stoppingTime (stoppingTime_record_31 m),
+   fun m => raw_exact_stopping_of_stoppingTime (stoppingTime_record_47 m),
+   fun m => raw_exact_stopping_of_stoppingTime (stoppingTime_record_63 m),
+   fun m => raw_exact_stopping_of_stoppingTime (stoppingTime_record_703.1 m),
+   ⟨stoppingTime_record_27.2.2.1, stoppingTime_record_27.2.2.2,
+    stoppingTime_record_703.2.2.1, stoppingTime_record_703.2.2.2⟩⟩
+
+/-- Canonical check 5: exact positive rational periodic-point classification
+(`3 ∤ x.den ∧ IsPrimPosCycleD x.den L x.num.toNat`), exact `ℤ[1/b]` numerator conjugation to
+`genCompIter b`, and exact affine congruence-class trajectory lift. -/
+theorem verify_ratCollatz_periodic_classification_and_affine_lift_raw :
+    (∀ x : ℚ, x.den % 2 = 1 → 0 < x → ∀ L : ℕ, 0 < L →
+      (ratCollatzIter L x = x ↔ ¬ 3 ∣ x.den ∧ IsPrimPosCycleD x.den L x.num.toNat)) ∧
+    (∀ b : ℕ, Odd b → ¬ 3 ∣ b → ∀ (k : ℕ) (a : ℤ), Nat.Coprime a.natAbs b →
+      ratCollatzIter k ((a : ℚ) / (b : ℚ)) = (genCompIter (b : ℤ) k a : ℚ) / (b : ℚ)) ∧
+    (∀ k m r : ℕ, compIter k (2 ^ k * m + r) = 3 ^ compOddCount k r * m + compIter k r) :=
+  ⟨fun _ hx hpos _ hL => ratCollatz_periodic_pos_iff hx hpos hL,
+   fun _ hb hb3 k a hcop => (ratCollatzIter_div_eq_genCompIter_exact hb hb3 k a hcop).1,
+   compIter_affine_lift⟩
+
+#print axioms verify_ratCollatz_den_dichotomy_and_threeLocal_collapse_raw
+#print axioms verify_ratCollatz_periodic_density_padic_and_one_seventh_raw
+#print axioms verify_mersenne_climb_and_pure_lte_stopping_lower_raw
+#print axioms verify_record_congruence_stopping_times_raw
+#print axioms verify_ratCollatz_periodic_classification_and_affine_lift_raw
+
+#print axioms ratCollatzStep
+#print axioms ratCollatzIter
+#print axioms IsThreeLocalInt
+#print axioms ratCollatzStep_eq_collatzQ
+#print axioms ratCollatzIter_eq_collatzQIter
+#print axioms ratCollatzIter_zero
+#print axioms ratCollatzIter_succ
+#print axioms ratCollatzIter_succ'
+#print axioms ratCollatzIter_add
+#print axioms isTwoLocal_iff_odd_den
+#print axioms isTwoLocal_iff_isOddDen
+#print axioms isTwoLocal_of_isThreeLocalInt
+#print axioms ratCollatzStep_isTwoLocal
+#print axioms ratCollatzIter_isTwoLocal
+#print axioms ratCollatzStep_natCast
+#print axioms ratCollatzIter_natCast
+#print axioms ratCollatzStep_intCast
+#print axioms ratCollatzIter_intCast
+#print axioms ratCollatzStep_pos
+#print axioms ratCollatzIter_pos
+#print axioms ratCollatzStep_even_num_den
+#print axioms ratCollatzStep_den_eq_of_not_three_dvd
+#print axioms ratCollatzIter_den_eq_of_not_three_dvd
+#print axioms ratCollatzIter_div_eq_genCompIter_exact
+#print axioms ratCollatzStep_odd_den_div_three
+#print axioms ratCollatzStep_odd_padicValNat_three
+#print axioms exists_odd_step_of_den_gt_one
+#print axioms ratCollatz_three_factor_collapse
+#print axioms ratCollatzStep_isThreeLocalInt
+#print axioms threeLocalInt_reaches_int
+#print axioms no_periodic_in_threeLocalInt_diff_int
+#print axioms ratCollatz_periodic_pos_iff
+#print axioms ratCollatz_cycle_of_primPosCycleD
+#print axioms ratCollatz_disjoint_of_disjointOrbitsD
+#print axioms ratCollatz_orbit_one_seventh
+#print axioms concrete_rational_cycle_witnesses
+#print axioms padZerosWord
+#print axioms constructivePeriodicApprox
+#print axioms ratToPadicInt_coe_padic
+#print axioms constructivePeriodicApprox_spec
+#print axioms periodic_rationals_dense_in_padicInt
+#print axioms compIter_mersenne_climb
+#print axioms compIter_mersenne_climb_end
+#print axioms compIter_mersenne_three_pow
+#print axioms compOddCount_mersenne_climb
+#print axioms compIter_mersenne_climb_strictMono
+#print axioms stoppingTime_gt_of_mersenne_climb
+#print axioms padicValNat_two_three_pow_sub_one_odd
+#print axioms padicValNat_two_three_pow_sub_one_exact
+#print axioms four_mul_lt_three_pow_sub_one
+#print axioms odd_part_three_pow_sub_one_ge_three
+#print axioms mersenne_two_sharp_boundary
+#print axioms mersenne_total_stopping_time_lower
+#print axioms compOddCount_affine_mod_eq
+#print axioms compIter_affine_lift
+#print axioms compIter_affine_lift_le
+#print axioms stoppingTime_affine_lift
+#print axioms checkStoppingLiftLoop
+#print axioms checkStoppingLift
+#print axioms stoppingTime_affine_lift_of_check
+#print axioms stoppingTime_record_27
+#print axioms stoppingTime_record_31
+#print axioms stoppingTime_record_47
+#print axioms stoppingTime_record_63
+#print axioms stoppingTime_record_703
+#print axioms rational_localization_and_sinteger_collatz_master
+
+/-! ## 147. Exact Free-Monoid vs Metabelian Group Theory of Collatz in `Aff(ℚ) ≤ GL_2(ℚ)`, Countably Infinite Free Syracuse Monoid, `G_{3, 1} = ℤ[1/6] ⋊ (ℤ × ℤ)`, & Fixed-Point Cycle Conjugacy (Stage 145) -/
+
+section AffineFreeMonoidAudit
+open scoped Matrix commutatorElement
+
+private theorem evalMat_eq_affToGL2_evalGenWord (a b : ℤ) (ha : a ≠ 0) (w : List Bool) :
+    w.foldr (fun bit acc => acc * if bit then !![(a : ℚ) / 2, (b : ℚ) / 2; 0, 1]
+      else !![(1 / 2 : ℚ), 0; 0, 1]) (1 : Matrix (Fin 2) (Fin 2) ℚ) =
+    (affToGL2 (evalGenWord a b ha w) : Matrix (Fin 2) (Fin 2) ℚ) := by
+  induction w with
+  | nil =>
+    simp [evalGenWord]
+  | cons bit ws ih =>
+    cases bit with
+    | false =>
+      simp only [List.foldr_cons, Bool.false_eq_true, ↓reduceIte, ih, evalGenWord, map_mul,
+        Units.val_mul]
+      rfl
+    | true =>
+      simp only [List.foldr_cons, ↓reduceIte, ih, evalGenWord, map_mul, Units.val_mul]
+      rfl
+
+/-- Canonical check 1 (zero `AffQ`/custom wrappers): raw `2 × 2` rational matrix products
+`M_0 = !![1/2, 0; 0, 1]` and `M_1(a, b) = !![a/2, b/2; 0, 1]` generate a FREE MONOID (injective
+word evaluation on `List Bool`) for EVERY odd `a : ℤ` IF AND ONLY IF `b ≠ 0`. -/
+theorem verify_collatz_gl2_free_monoid_dichotomy_raw (a : ℤ) (ha_odd : Odd a) (b : ℤ) :
+    let M0 : Matrix (Fin 2) (Fin 2) ℚ := !![(1 / 2 : ℚ), 0; 0, 1];
+    let M1 : Matrix (Fin 2) (Fin 2) ℚ := !![(a : ℚ) / 2, (b : ℚ) / 2; 0, 1];
+    Function.Injective (fun w : List Bool =>
+      w.foldr (fun bit acc => acc * if bit then M1 else M0) (1 : Matrix (Fin 2) (Fin 2) ℚ)) ↔
+      b ≠ 0 := by
+  have ha : a ≠ 0 := by rcases ha_odd with ⟨k, rfl⟩; omega
+  have hfun : (fun w : List Bool =>
+      w.foldr (fun bit acc => acc * if bit then !![(a : ℚ) / 2, (b : ℚ) / 2; 0, 1]
+        else !![(1 / 2 : ℚ), 0; 0, 1]) (1 : Matrix (Fin 2) (Fin 2) ℚ)) =
+      (fun g : GL (Fin 2) ℚ => (g : Matrix (Fin 2) (Fin 2) ℚ)) ∘ affToGL2 ∘ evalGenWord a b ha :=
+    funext (evalMat_eq_affToGL2_evalGenWord a b ha)
+  change Function.Injective _ ↔ b ≠ 0
+  rw [hfun, ← evalGenWord_injective_iff ha_odd b]
+  constructor
+  · intro hinj w₁ w₂ h
+    exact hinj (by simp [Function.comp, h])
+  · intro hinj
+    exact Units.val_injective.comp (affToGL2_injective.comp hinj)
+
+private theorem evalSyrMat_eq_affToGL2_evalSyrWord (ws : List ℕ+) :
+    ws.foldr (fun (v : ℕ+) acc => acc * !![(3 : ℚ) / (2 : ℚ) ^ v.val, 1 / (2 : ℚ) ^ v.val; 0, 1])
+      (1 : Matrix (Fin 2) (Fin 2) ℚ) =
+    (affToGL2 (evalSyrWord ws) : Matrix (Fin 2) (Fin 2) ℚ) := by
+  induction ws with
+  | nil =>
+    simp [evalSyrWord]
+  | cons v rest ih =>
+    simp only [List.foldr_cons, ih, evalSyrWord, map_mul, Units.val_mul]
+    rfl
+
+/-- Canonical check 2 (zero `AffQ`/custom wrappers): the countably infinite family of Syracuse
+`2 × 2` rational matrices `S_v = !![3 / 2^v, 1 / 2^v; 0, 1]` (`v : ℕ+`) generates a FREE MONOID
+on countably infinitely many generators (`Function.Injective` on `List ℕ+`). -/
+theorem verify_syracuse_gl2_countably_infinite_free_monoid_raw :
+    Function.Injective (fun ws : List ℕ+ =>
+      ws.foldr (fun (v : ℕ+) acc =>
+        acc * !![(3 : ℚ) / (2 : ℚ) ^ v.val, 1 / (2 : ℚ) ^ v.val; 0, 1])
+        (1 : Matrix (Fin 2) (Fin 2) ℚ)) := by
+  have hfun : (fun ws : List ℕ+ =>
+      ws.foldr (fun (v : ℕ+) acc =>
+        acc * !![(3 : ℚ) / (2 : ℚ) ^ v.val, 1 / (2 : ℚ) ^ v.val; 0, 1])
+        (1 : Matrix (Fin 2) (Fin 2) ℚ)) =
+      (fun g : GL (Fin 2) ℚ => (g : Matrix (Fin 2) (Fin 2) ℚ)) ∘ affToGL2 ∘ evalSyrWord :=
+    funext evalSyrMat_eq_affToGL2_evalSyrWord
+  rw [hfun]
+  exact Units.val_injective.comp (affToGL2_injective.comp evalSyrWord_injective)
+
+/-- Canonical check 3: exact metabelian group structure `G_{3, 1} = ℤ[1/6] ⋊ (ℤ × ℤ)` (derived
+length `2`, non-free), exact derived subgroup `⁅G31, G31⁆ = {⟨1, t⟩ : t ∈ ℤ[1/6]}`, and exact
+`GL_2(ℚ)` matrix commutator `⁅M_0, M_1⁆ = !![1, -1/4; 0, 1]` & nontrivial identity
+`⁅⁅M_0, M_1⁆, ⁅M_0^2, M_1⁆⁆ = 1`. -/
+theorem verify_collatz_gl2_metabelian_group_and_derived_subgroup_raw :
+    (∀ g : AffQ, g ∈ G31 ↔
+      (∃ a b : ℤ, g.slope.val = (2 : ℚ) ^ a * (3 : ℚ) ^ b) ∧
+      ∃ (k : ℤ) (a b : ℕ), g.shift = (k : ℚ) / ((2 : ℚ) ^ a * (3 : ℚ) ^ b)) ∧
+    (∀ g : AffQ, g ∈ ⁅G31, G31⁆ ↔
+      g.slope = 1 ∧ ∃ (k : ℤ) (a b : ℕ), g.shift = (k : ℚ) / ((2 : ℚ) ^ a * (3 : ℚ) ^ b)) ∧
+    (⁅⁅G31, G31⁆, ⁅G31, G31⁆⁆ = ⊥) ∧
+    ((⁅affToGL2 collatzM0, affToGL2 collatzM1⁆ : GL (Fin 2) ℚ).val =
+      !![(1 : ℚ), -(1 / 4 : ℚ); 0, 1]) ∧
+    (⁅⁅affToGL2 collatzM0, affToGL2 collatzM1⁆,
+      ⁅(affToGL2 collatzM0) ^ 2, affToGL2 collatzM1⁆⁆ = (1 : GL (Fin 2) ℚ)) := by
+  refine ⟨mem_G31_iff, fun g => ?_, G31_metabelian_and_nonfree.2.2.1, ?_, ?_⟩
+  · rw [(mem_commutator_G31_iff g).2]
+    constructor
+    · rintro ⟨t, ht, rfl⟩; exact ⟨rfl, ht⟩
+    · rintro ⟨hs, ht⟩; exact ⟨g.shift, ht, by cases g; simp_all [transAff]⟩
+  · have hcomm : ⁅affToGL2 collatzM0, affToGL2 collatzM1⁆ =
+        affToGL2 ⁅collatzM0, collatzM1⁆ := (map_commutatorElement affToGL2 _ _).symm
+    rw [hcomm, commutator_collatzM0_M1]
+    rfl
+  · have h1 : ⁅affToGL2 collatzM0, affToGL2 collatzM1⁆ = affToGL2 ⁅collatzM0, collatzM1⁆ :=
+      (map_commutatorElement affToGL2 _ _).symm
+    have h2 : ⁅(affToGL2 collatzM0) ^ 2, affToGL2 collatzM1⁆ =
+        affToGL2 ⁅collatzM0 ^ 2, collatzM1⁆ := by
+      rw [← map_pow, ← map_commutatorElement]
+    rw [h1, h2, ← map_commutatorElement, G31_metabelian_and_nonfree.2.2.2, map_one]
+
+/-- Canonical check 4 (raw literal `T` & `GL_2(ℚ)` action): exact `GL_2(ℚ)` homogeneous trajectory
+agreement AND exact cycle ↔ rational fixed-point characterization on literal compressed `T`. -/
+theorem verify_collatz_cycle_iff_rational_fixed_point_raw :
+    let T : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2;
+    (∀ k n : ℕ, (affToGL2 (evalCollatzWord (parityWord k n)) : Matrix (Fin 2) (Fin 2) ℚ).mulVec
+      ![(n : ℚ), 1] = ![((T^[k]) n : ℚ), 1]) ∧
+    (∀ L : ℕ, 1 ≤ L → ∀ n : ℕ,
+      (T^[L]) n = n ↔
+        (n : ℚ) = (wordShiftNum 3 (parityWord L n) : ℚ) /
+          ((2 : ℚ) ^ L - (3 : ℚ) ^ ((parityWord L n).count true))) := by
+  refine ⟨fun k n => ?_, fun L hL n => ?_⟩
+  · rw [affToGL2_mulVec, evalCollatzWord_parityWord_apply]
+    rfl
+  · have hne : parityWord L n ≠ [] := by
+      intro h
+      have := congrArg List.length h
+      simp [parityWord_length] at this
+      omega
+    change compIter L n = n ↔ _
+    rw [collatz_cycle_iff_word_fixedPoint hL n, (evalCollatzWord_fixedPoint_spec hne).2.1,
+      parityWord_length]
+
+/-- Canonical check 5: exact `b = 0` abelianity dichotomy for `⟨M_0, M_1(a, b)⟩`, faithful
+`FreeMonoid Bool ≃* Submonoid.closure {collatzM0, collatzM1}` & `FreeMonoid ℕ+ ↪ AffQ`, and
+universal coprime `MatthewsWattsMap` free-monoid injectivity (including `d = 3`). -/
+theorem verify_general_abelian_dichotomy_and_mw_free_monoid_raw :
+    (∀ a b : ℤ, ∀ ha : a ≠ 0,
+      (∀ u ∈ Subgroup.closure ({collatzM0, genM1 a b ha} : Set AffQ),
+       ∀ v ∈ Subgroup.closure ({collatzM0, genM1 a b ha} : Set AffQ), u * v = v * u) ↔ b = 0) ∧
+    (Function.Injective (freeMonoidLiftGen 3 1 (by decide)) ∧
+     Function.Injective freeMonoidLiftSyr) ∧
+    (∀ M : MatthewsWattsMap, M.IsCoprime →
+      Function.Injective (evalMWWord M) ∧ Function.Injective (freeMonoidLiftMW M)) ∧
+    Function.Injective (evalMWWord matthewsWattsContractive3) :=
+  ⟨genGroup_abelian_iff,
+   ⟨freeMonoidLiftGen_injective (by decide : Odd (3 : ℤ)) (by decide),
+    freeMonoidLiftSyr_injective⟩,
+   fun M hcop => ⟨evalMWWord_injective M hcop, freeMonoidLiftMW_injective M hcop⟩,
+   matthewsWattsContractive3_free_monoid.1⟩
+
+end AffineFreeMonoidAudit
+
+#print axioms verify_collatz_gl2_free_monoid_dichotomy_raw
+#print axioms verify_syracuse_gl2_countably_infinite_free_monoid_raw
+#print axioms verify_collatz_gl2_metabelian_group_and_derived_subgroup_raw
+#print axioms verify_collatz_cycle_iff_rational_fixed_point_raw
+#print axioms verify_general_abelian_dichotomy_and_mw_free_monoid_raw
+
+#print axioms AffQ
+#print axioms AffQ.apply
+#print axioms transAff
+#print axioms scaleAff
+#print axioms AffQ.one_slope
+#print axioms AffQ.one_shift
+#print axioms AffQ.mul_slope
+#print axioms AffQ.mul_shift
+#print axioms AffQ.inv_slope
+#print axioms AffQ.inv_shift
+#print axioms AffQ.apply_one
+#print axioms AffQ.apply_mul
+#print axioms AffQ.apply_transAff
+#print axioms AffQ.apply_scaleAff
+#print axioms transAff_zero
+#print axioms transAff_add
+#print axioms transAff_neg
+#print axioms transAff_zpow
+#print axioms transAff_injective
+#print axioms conj_transAff
+#print axioms commutator_AffQ
+#print axioms slopeHom
+#print axioms affToGL2
+#print axioms affToGL2_injective
+#print axioms affToGL2_mulVec
+#print axioms collatzM0
+#print axioms genM1
+#print axioms collatzM1
+#print axioms collatzM0_slope
+#print axioms collatzM0_shift
+#print axioms genM1_slope
+#print axioms genM1_shift
+#print axioms collatzM1_slope
+#print axioms collatzM1_shift
+#print axioms collatzM0_apply
+#print axioms genM1_apply
+#print axioms collatzM1_apply
+#print axioms evalGenWord
+#print axioms evalCollatzWord
+#print axioms evalGenWord_append
+#print axioms parityWord
+#print axioms parityWord_length
+#print axioms parityWord_count_true
+#print axioms evalCollatzWord_parityWord_apply
+#print axioms wordShiftNum
+#print axioms evalGenWord_slope_shift
+#print axioms evalGenWord_injective
+#print axioms evalGenWord_injective_iff
+#print axioms freeMonoidLiftGen
+#print axioms freeMonoidLiftGen_injective
+#print axioms collatzSubmonoidEquivFree
+#print axioms syrGen
+#print axioms syrGen_apply
+#print axioms syrGen_eq_pow_mul
+#print axioms evalSyrWord
+#print axioms syrToBoolWord
+#print axioms evalSyrWord_injective
+#print axioms freeMonoidLiftSyr
+#print axioms freeMonoidLiftSyr_injective
+#print axioms G31
+#print axioms Z16
+#print axioms zero_mem_Z16
+#print axioms intCast_mem_Z16
+#print axioms neg_mem_Z16
+#print axioms add_mem_Z16
+#print axioms sub_mem_Z16
+#print axioms mul_mem_Z16
+#print axioms two_zpow_mul_three_zpow_mem_Z16
+#print axioms commutator_M0_genM1
+#print axioms commutator_collatzM0_M1
+#print axioms conj_transAff_collatzM0_M1
+#print axioms G31Model
+#print axioms transAff_mem_commutator_G31
+#print axioms mem_G31_iff
+#print axioms mem_commutator_G31_iff
+#print axioms two_zpow_mul_three_zpow_injective
+#print axioms G31_metabelian_and_nonfree
+#print axioms genGroup_abelian_iff
+#print axioms fixedPointAff
+#print axioms fixedPointAff_spec_and_conj
+#print axioms evalCollatzWord_fixedPoint_spec
+#print axioms collatz_cycle_iff_word_fixedPoint
+#print axioms mwAffGen
+#print axioms mwAffGen_slope
+#print axioms mwAffGen_shift
+#print axioms evalMWWord
+#print axioms mwWordMulProd
+#print axioms mwWordShiftNum
+#print axioms evalMWWord_slope_shift
+#print axioms evalMWWord_injective
+#print axioms freeMonoidLiftMW
+#print axioms freeMonoidLiftMW_injective
+#print axioms matthewsWattsContractive3_free_monoid
+#print axioms collatz_affine_free_monoid_and_group_master
+
+/-! ## 148. Akiyama–Frougny–Sakarovitch Base-`3/2` Numeration, Odlyzko–Wilf Constant `K_3`, 5-Line Myhill–Nerode Non-Regularity, & Exact Mahler–Josephus `J_3` Duality (Stage 146) -/
+
+/-- Canonical check 1 (zero custom definitions): existence and rational-valued uniqueness of
+base-`3/2` representations over digits `{0, 1, 2}` with no leading `0`, stated directly via the
+raw positional sum `∑ i : Fin w.length, w[i] * (3/2)^(w.length - 1 - i)`. -/
+theorem verify_base32_existence_uniqueness_and_integrality_raw :
+    (∀ n : ℕ, ∃ w : List ℕ, (∀ d ∈ w, d < 3) ∧ (∀ d u, w = d :: u → d ≠ 0) ∧
+      ∑ i : Fin w.length, (w[i.1] : ℚ) * (3 / 2 : ℚ) ^ (w.length - 1 - i.1) = (n : ℚ)) ∧
+    (∀ w₁ w₂ : List ℕ,
+      (∀ d ∈ w₁, d < 3) → (∀ d u, w₁ = d :: u → d ≠ 0) →
+      (∀ d ∈ w₂, d < 3) → (∀ d u, w₂ = d :: u → d ≠ 0) →
+      ∑ i : Fin w₁.length, (w₁[i.1] : ℚ) * (3 / 2 : ℚ) ^ (w₁.length - 1 - i.1) =
+        ∑ i : Fin w₂.length, (w₂[i.1] : ℚ) * (3 / 2 : ℚ) ^ (w₂.length - 1 - i.1) →
+      w₁ = w₂) := by
+  refine ⟨fun n => ?_, fun w₁ w₂ h1a h1b h2a h2b heq => ?_⟩
+  · refine ⟨rep32 n, (rep32_valid n).1.1, (rep32_valid n).1.2, ?_⟩
+    rw [← eval32_eq_sum]
+    exact rep32_eval n
+  · rw [← eval32_eq_sum, ← eval32_eq_sum] at heq
+    exact eval32_injective_on_valid ⟨h1a, h1b⟩ ⟨h2a, h2b⟩ heq
+
+/-- Canonical check 2 (zero custom definitions): unconditional DFA non-regularity of the raw
+base-`3/2` natural-number language `L_{3/2}` — NO finite automaton `(Q, q₀, δ, acc)` with
+`[Fintype Q]` recognizes the nonempty `{0, 1, 2}`-words without leading `0` whose literal base-`3/2`
+positional sum is a natural number. -/
+theorem verify_base32_not_regular_dfa_raw (Q : Type*) [Fintype Q]
+    (q₀ : Q) (δ : Q → ℕ → Q) (acc : Q → Prop) :
+    ¬ (∀ w : List ℕ, acc (w.foldl δ q₀) ↔
+      w ≠ [] ∧ (∀ d ∈ w, d < 3) ∧ (∀ d u, w = d :: u → d ≠ 0) ∧
+        ∃ n : ℕ, ∑ i : Fin w.length, (w[i.1] : ℚ) * (3 / 2 : ℚ) ^ (w.length - 1 - i.1) = (n : ℚ)) := by
+  intro hdfa
+  apply base32_not_regular_dfa Q q₀ δ acc
+  intro w
+  rw [hdfa w, isBase32Word_iff_eval32_nat, eval32_eq_sum]
+  simp [IsValidDigitWord, and_assoc]
+
+/-- Canonical check 3 (zero `owRatio`/`odlyzkoWilfK3` wrappers): existence of the certified
+Odlyzko–Wilf constant `K ∈ (16222/10000, 16224/10000)` governing BOTH `owSeq k / (3/2)^k → K`
+AND the raw length-`L` word count `#{n : (rep32 n).length = L} / (3/2)^L → (2/3) K`, plus the
+universal logarithmic length law `|(rep32 n).length - log n / log (3/2)| ≤ 3`. -/
+theorem verify_odlyzko_wilf_k3_and_word_count_limit_raw :
+    (∃ K : ℝ, (16222 / 10000 : ℝ) < K ∧ K < (16224 / 10000 : ℝ) ∧
+      Filter.Tendsto (fun k => (owSeq k : ℝ) / ((3 / 2 : ℝ) ^ k)) Filter.atTop (nhds K) ∧
+      Filter.Tendsto (fun L =>
+        ((((Finset.range (3 * owSeq (L - 1))).filter (fun n => (rep32 n).length = L)).card : ℝ) /
+          ((3 / 2 : ℝ) ^ L)))
+        Filter.atTop (nhds ((2 / 3 : ℝ) * K))) ∧
+    (∀ n : ℕ, 1 ≤ n → |((rep32 n).length : ℝ) - Real.log (n : ℝ) / Real.log (3 / 2 : ℝ)| ≤ 3) := by
+  refine ⟨⟨odlyzkoWilfK3, odlyzkoWilfK3_bounds.1, odlyzkoWilfK3_bounds.2,
+    tendsto_owRatio_odlyzkoWilfK3.1, ?_⟩, fun _ hn => len32_log_law hn⟩
+  refine tendsto_countLen32_div_pow.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop 2] with L hL
+  rcases Nat.exists_eq_add_of_le' hL with ⟨L', rfl⟩
+  have hcard := (card_len32_eq (L := L' + 2) (by omega)).1
+  have hcnt : countLen32 (L' + 2) =
+      ((Finset.range (3 * owSeq (L' + 2 - 1))).filter (fun n => (rep32 n).length = L' + 2)).card := by
+    refine hcard.symm.trans ?_
+    congr 1
+  rw [hcnt]
+
+/-- Canonical check 4: exact Mahler–Odlyzko–Wilf–Josephus `q = 3` duality
+`josephus3 n = 3 * n + 1 - owSeq (len32 (6 * n) - 1)` with `owSeq k = mahlerIter k 1`, exact
+`josephus3 (owSeq k / 3) = 1` criterion whenever `3 ∣ owSeq k`, and certified values `n = 1..20`. -/
+theorem verify_josephus3_mahler_base32_duality_raw :
+    (∀ k : ℕ, owSeq k = mahlerIter k 1) ∧
+    (∀ n : ℕ, 1 ≤ n → josephus3 n = 3 * n + 1 - owSeq ((rep32 (6 * n)).length - 1)) ∧
+    (∀ k : ℕ, 2 ≤ k → 3 ∣ owSeq k → josephus3 (owSeq k / 3) = 1) ∧
+    ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map josephus3 =
+      [1, 2, 2, 1, 4, 1, 4, 7, 1, 4, 7, 10, 13, 2, 5, 8, 11, 14, 17, 20]) :=
+  ⟨owSeq_eq_mahlerIter,
+   fun _ hn => josephus3_eq_three_mul_sub_owSeq hn,
+   fun _ hk h3 => josephus3_eq_one_of_three_dvd_owSeq hk h3,
+   josephus3_values_1_to_20⟩
+
+/-- Canonical check 5: exact length-range unification `len32 n = L ↔ 3 * owSeq (L - 2) ≤ n < 3 * owSeq (L - 1)`,
+certified word counts `L = 1..15`, and exact `2`-adic divisibility characterization of `L_{3/2}`. -/
+theorem verify_base32_length_range_and_counts_1_to_15_raw :
+    (∀ L : ℕ, 2 ≤ L → ∀ n : ℕ, (rep32 n).length = L ↔ 3 * owSeq (L - 2) ≤ n ∧ n < 3 * owSeq (L - 1)) ∧
+    ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map countLen32 =
+      [2, 3, 3, 6, 9, 12, 18, 27, 42, 63, 93, 141, 210, 315, 474]) ∧
+    (∀ w : List ℕ, IsBase32Word w ↔ w ≠ [] ∧ IsValidDigitWord w ∧ 2 ^ (w.length - 1) ∣ clearedEval32 w) :=
+  ⟨fun _ hL n => len32_eq_iff hL n,
+   countLen32_values_1_to_15,
+   isBase32Word_iff_two_pow_dvd⟩
+
+#print axioms verify_base32_existence_uniqueness_and_integrality_raw
+#print axioms verify_base32_not_regular_dfa_raw
+#print axioms verify_odlyzko_wilf_k3_and_word_count_limit_raw
+#print axioms verify_josephus3_mahler_base32_duality_raw
+#print axioms verify_base32_length_range_and_counts_1_to_15_raw
+
+#print axioms base32Step
+#print axioms base32Step_lt
+#print axioms rep32
+#print axioms rep32_zero
+#print axioms rep32_pos
+#print axioms len32
+#print axioms eval32
+#print axioms IsValidDigitWord
+#print axioms IsBase32Word
+#print axioms eval32_nil
+#print axioms eval32_singleton
+#print axioms eval32_append
+#print axioms eval32_snoc
+#print axioms eval32_eq_sum
+#print axioms clearedEval32
+#print axioms clearedEval32_eq_mul_eval32
+#print axioms rep32_eval
+#print axioms rep32_valid
+#print axioms eval32_pos_of_valid
+#print axioms eval32_injective_on_valid
+#print axioms isBase32Word_iff_eval32_nat
+#print axioms isBase32Word_iff_two_pow_dvd
+#print axioms owSeq
+#print axioms owSeq_zero
+#print axioms owSeq_succ
+#print axioms owSeq_eq_mahlerIter
+#print axioms owSeq_pos
+#print axioms owSeq_strictMono
+#print axioms owSeq_mono
+#print axioms len32_zero
+#print axioms len32_pos
+#print axioms len32_eq_one_iff
+#print axioms len32_eq_iff
+#print axioms len32_mono
+#print axioms countLen32
+#print axioms card_len32_eq
+#print axioms countLen32_values_1_to_15
+#print axioms owRatio
+#print axioms owRatio_step_sandwich
+#print axioms owRatio_mono
+#print axioms owRatio_tail_bound
+#print axioms odlyzkoWilfK3
+#print axioms owRatio_bddAbove
+#print axioms tendsto_owRatio_odlyzkoWilfK3
+#print axioms odlyzkoWilfK3_bounds
+#print axioms tendsto_countLen32_div_pow
+#print axioms len32_log_law
+#print axioms mnWord
+#print axioms mnWord_separation
+#print axioms base32_infinite_myhill_nerode
+#print axioms base32_not_regular_dfa
+#print axioms josephus3
+#print axioms josephus3_one
+#print axioms josephus3_succ
+#print axioms len32_six_mul_bracket
+#print axioms josephus3_eq_three_mul_sub_owSeq
+#print axioms josephus3_bounds
+#print axioms josephus3_eq_one_iff
+#print axioms josephus3_eq_one_of_three_dvd_owSeq
+#print axioms josephus3_values_1_to_20
+#print axioms base_three_halves_and_josephus_master
+
+/-! ## 149. Feller's (1950) Discrete Local Time, Lévy Half-Normal Zero-Crossing & Sign-Change Laws, All-Order Local-Time Moments, & Kesten's (1965) Local-Time LIL (Stage 147) -/
+
+/-- Canonical check 1 (zero `fellerLocalTimePMF`/`halfNormalCDF`/`gaussianCDF` wrappers): for ANY
+`Φ : ℝ → ℝ` solving the Gaussian CDF ODE, Feller's (1950) exact discrete local-time PMF, exact
+discrete Lévy tail identity, `√(2/π)` mean limit, and all three SSRW Half-Normal limits
+(`ssrwZeroReturns / √(2m)`, `ssrwUpZeroReturns / √(m/2)`, `ssrwSignChanges / √(m/2) → 2 Φ z - 1`). -/
+theorem verify_feller_discrete_local_time_and_half_normal_raw
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x) :
+    (∀ m r : ℕ,
+      ssrwProb (2 * m) (fun w => ((Finset.Icc 1 m).filter (fun j => ssrwPos (2 * j) w = 0)).card = r) =
+        if r ≤ m then (Nat.choose (2 * m - r) m : ℝ) / (2 : ℝ) ^ (2 * m - r) else 0) ∧
+    (∀ m r : ℕ, r ≤ m →
+      ssrwProb (2 * m) (fun w => r ≤ ((Finset.Icc 1 m).filter (fun j => ssrwPos (2 * j) w = 0)).card) =
+        ssrwProb (2 * m - r) (fun w => ∃ k ≤ 2 * m - r, (r : ℤ) ≤ ssrwPos k w)) ∧
+    Filter.Tendsto (fun m : ℕ =>
+      ssrwExp (2 * m) (fun w => (((Finset.Icc 1 m).filter (fun j => ssrwPos (2 * j) w = 0)).card : ℝ)) /
+        Real.sqrt (2 * (m : ℝ)))
+      Filter.atTop (nhds (Real.sqrt (2 / Real.pi))) ∧
+    (∀ {z : ℝ}, 0 ≤ z →
+      Filter.Tendsto (fun m : ℕ =>
+        ssrwProb (2 * m) (fun w => (ssrwZeroReturns m w : ℝ) / Real.sqrt (2 * (m : ℝ)) ≤ z))
+        Filter.atTop (nhds (2 * Φ z - 1)) ∧
+      Filter.Tendsto (fun m : ℕ =>
+        ssrwProb (2 * m) (fun w => (ssrwUpZeroReturns m w : ℝ) / Real.sqrt ((m : ℝ) / 2) ≤ z))
+        Filter.atTop (nhds (2 * Φ z - 1)) ∧
+      Filter.Tendsto (fun m : ℕ =>
+        ssrwProb (2 * m) (fun w => (ssrwSignChanges m w : ℝ) / Real.sqrt ((m : ℝ) / 2) ≤ z))
+        Filter.atTop (nhds (2 * Φ z - 1))) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  exact ⟨ssrwZeroReturns_pmf_exact,
+    fun m r hr => (ssrwZeroReturns_ge_prob m r hr).1,
+    ssrwZeroReturns_exp_tendsto,
+    fun {_} hz => ⟨ssrwZeroReturns_half_normal_tendsto hz,
+      ssrwUpZeroReturns_half_normal_tendsto hz,
+      ssrwSignChanges_half_normal_tendsto hz⟩⟩
+
+/-- Canonical check 2 (zero `probIcc`/`halfNormalCDF`/`gaussianCDF`/local-time wrappers): for ANY
+`Φ` solving the Gaussian CDF ODE and ALL `0 < c < 1 / log(4/3)` (`4.82×` past Terras), all FOUR
+raw `Finset.Icc 1 X` Collatz local-time & sign-change empirical CDFs converge to `2 * Φ z - 1`. -/
+theorem verify_collatz_four_half_normal_local_time_laws_raw
+    (Φ : ℝ → ℝ) (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ x : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(x ^ 2 / 2))) x)
+    {c z : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) (hz : 0 ≤ z) :
+    Filter.Tendsto (fun X : ℕ =>
+      let k := ⌊c * Real.log (X : ℝ)⌋₊;
+      (((Finset.Icc 1 X).filter (fun n =>
+        ((((Finset.Icc 1 k).filter (fun j => (syracuseVals j (stripTwos n)).sum = 2 * j)).card : ℝ) /
+          Real.sqrt ((k : ℝ) / 2)) ≤ z)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto (fun X : ℕ =>
+      let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (((Finset.Icc 1 X).filter (fun n =>
+        ((((Finset.Icc 1 m).filter (fun j => compOddCount (2 * j) n = j)).card : ℝ) /
+          Real.sqrt (2 * (m : ℝ))) ≤ z)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto (fun X : ℕ =>
+      let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (((Finset.Icc 1 X).filter (fun n =>
+        ((((Finset.Ioo 0 m).filter (fun j =>
+          compOddCount (2 * j) n = j ∧
+            (2 * (compOddCount (2 * j - 1) n : ℤ) - (2 * (j : ℤ) - 1)) *
+            (2 * (compOddCount (2 * j + 1) n : ℤ) - (2 * (j : ℤ) + 1)) < 0)).card : ℝ) /
+          Real.sqrt ((m : ℝ) / 2)) ≤ z)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) ∧
+    Filter.Tendsto (fun X : ℕ =>
+      let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (((Finset.Icc 1 X).filter (fun n =>
+        ((((Finset.Icc 1 m).filter (fun j => stdOddCount (3 * j) n = j)).card : ℝ) /
+          (3 * Real.sqrt ((m : ℝ) / 2))) ≤ z)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (2 * Φ z - 1)) := by
+  have hΦ : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦ
+  have hhn : halfNormalCDF z = 2 * gaussianCDF z - 1 := halfNormalCDF_of_nonneg hz
+  rw [← hhn]
+  exact ⟨syracuse_local_time_half_normal_Icc hc0 hc1 hz,
+    compressed_local_time_half_normal_Icc hc0 hc1 hz,
+    compressed_sign_changes_half_normal_Icc hc0 hc1 hz,
+    standard_local_time_half_normal_Icc hc0 hc1 hz⟩
+
+/-- Canonical check 3 (zero local-time wrappers): exact `1 : 2 : 1 : 3` `p = 1` mean crossing
+asymptotics (`1/√π`, `2/√π`, `1/√π`, `3/√π`), `p = 2` unit-variance limits, and ALL-ORDER moments
+`∀ p : ℕ, → halfNormalMoment p` across Syracuse, Compressed, Sign-Changes, and Standard Collatz
+on `Finset.Icc 1 X` for every `0 < c < 1 / log(4/3)`. -/
+theorem verify_collatz_all_order_local_time_moments_and_1213_ratio_raw
+    {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) :
+    (Filter.Tendsto (fun X : ℕ => let k := ⌊c * Real.log (X : ℝ)⌋₊;
+      (∑ n ∈ Finset.Icc 1 X,
+        ((((Finset.Icc 1 k).filter (fun j => (syracuseVals j (stripTwos n)).sum = 2 * j)).card : ℝ) /
+          Real.sqrt (k : ℝ))) / (X : ℝ))
+      Filter.atTop (nhds (1 / Real.sqrt Real.pi)) ∧
+     Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (∑ n ∈ Finset.Icc 1 X,
+        ((((Finset.Icc 1 m).filter (fun j => compOddCount (2 * j) n = j)).card : ℝ) /
+          Real.sqrt (m : ℝ))) / (X : ℝ))
+      Filter.atTop (nhds (2 / Real.sqrt Real.pi)) ∧
+     Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (∑ n ∈ Finset.Icc 1 X, (compDriftSignChanges m n : ℝ) / Real.sqrt (m : ℝ)) / (X : ℝ))
+      Filter.atTop (nhds (1 / Real.sqrt Real.pi)) ∧
+     Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+      (∑ n ∈ Finset.Icc 1 X,
+        ((((Finset.Icc 1 m).filter (fun j => stdOddCount (3 * j) n = j)).card : ℝ) /
+          Real.sqrt (m : ℝ))) / (X : ℝ))
+      Filter.atTop (nhds (3 / Real.sqrt Real.pi))) ∧
+    (∀ p : ℕ,
+      Filter.Tendsto (fun X : ℕ => let k := ⌊c * Real.log (X : ℝ)⌋₊;
+        (∑ n ∈ Finset.Icc 1 X, ((syrMeanReturns k n : ℝ) / Real.sqrt ((k : ℝ) / 2)) ^ p) / (X : ℝ))
+        Filter.atTop (nhds (halfNormalMoment p)) ∧
+      Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+        (∑ n ∈ Finset.Icc 1 X, ((compMeanReturns m n : ℝ) / Real.sqrt (2 * (m : ℝ))) ^ p) / (X : ℝ))
+        Filter.atTop (nhds (halfNormalMoment p)) ∧
+      Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+        (∑ n ∈ Finset.Icc 1 X, ((compDriftSignChanges m n : ℝ) / Real.sqrt ((m : ℝ) / 2)) ^ p) / (X : ℝ))
+        Filter.atTop (nhds (halfNormalMoment p)) ∧
+      Filter.Tendsto (fun X : ℕ => let m := ⌊c * Real.log (X : ℝ)⌋₊;
+        (∑ n ∈ Finset.Icc 1 X, ((stdMeanReturns m n : ℝ) / (3 * Real.sqrt ((m : ℝ) / 2))) ^ p) / (X : ℝ))
+        Filter.atTop (nhds (halfNormalMoment p))) :=
+  ⟨⟨syracuse_local_time_mean_asymp_Icc hc0 hc1,
+    compressed_local_time_mean_asymp_Icc hc0 hc1,
+    compressed_sign_changes_mean_asymp_Icc hc0 hc1,
+    standard_local_time_mean_asymp_Icc hc0 hc1⟩,
+   fun p => ⟨syracuse_local_time_moments_Icc hc0 hc1 p,
+    compressed_local_time_moments_Icc hc0 hc1 p,
+    compressed_sign_changes_moments_Icc hc0 hc1 p,
+    standard_local_time_moments_Icc hc0 hc1 p⟩⟩
+
+/-- Canonical check 4 (zero LIL/local-time wrappers): unconditional Kesten (1965) Local-Time LIL in
+`HasNatDensityOne` on ALL `ℕ` (`4.82×` past Terras) at literal scales `2 √(j log log j)` (Compressed)
+and `√(j log log j)` (Syracuse). -/
+theorem verify_collatz_kesten_local_time_lil_natDensityOne_raw
+    {c ε : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / Real.log (4 / 3 : ℝ)) (hε : 0 < ε) :
+    HasNatDensityOne (fun n : ℕ =>
+      (∀ j ∈ Finset.Icc ⌊(Real.log (n : ℝ)) ^ (1 / 4 : ℝ)⌋₊ ⌊c * Real.log (n : ℝ)⌋₊,
+        (((Finset.Icc 1 j).filter (fun t => compOddCount (2 * t) n = t)).card : ℝ) ≤
+          (1 + ε) * (2 * Real.sqrt ((j : ℝ) * Real.log (Real.log (j : ℝ))))) ∧
+      (∃ j ∈ Finset.Icc ⌊(Real.log (n : ℝ)) ^ (1 / 4 : ℝ)⌋₊ ⌊c * Real.log (n : ℝ)⌋₊,
+        (1 - ε) * (2 * Real.sqrt ((j : ℝ) * Real.log (Real.log (j : ℝ)))) ≤
+          (((Finset.Icc 1 j).filter (fun t => compOddCount (2 * t) n = t)).card : ℝ))) ∧
+    HasNatDensityOne (fun n : ℕ =>
+      (∀ j ∈ Finset.Icc ⌊(Real.log (n : ℝ)) ^ (1 / 4 : ℝ)⌋₊ ⌊c * Real.log (n : ℝ)⌋₊,
+        (((Finset.Icc 1 j).filter (fun t => (syracuseVals t (stripTwos n)).sum = 2 * t)).card : ℝ) ≤
+          (1 + ε) * Real.sqrt ((j : ℝ) * Real.log (Real.log (j : ℝ)))) ∧
+      (∃ j ∈ Finset.Icc ⌊(Real.log (n : ℝ)) ^ (1 / 4 : ℝ)⌋₊ ⌊c * Real.log (n : ℝ)⌋₊,
+        (1 - ε) * Real.sqrt ((j : ℝ) * Real.log (Real.log (j : ℝ))) ≤
+          (((Finset.Icc 1 j).filter (fun t => (syracuseVals t (stripTwos n)).sum = 2 * t)).card : ℝ))) :=
+  ⟨compressed_kesten_local_time_lil_natDensityOne hc0 hc1 hε,
+   syracuse_kesten_local_time_lil_natDensityOne hc0 hc1 hε⟩
+
+/-- Canonical check 5: exact renewal characterizations (`compOddCount (2j)` vs `stdOddCount (3j)`
+explaining the `2 : 3` local-time jump), exact `syrTupleLaw` coin-flip bijection to `ssrwUpZeroReturns`,
+and Syracuse Half-Normal CDF + all-order moments on `oddIcc X`. -/
+theorem verify_collatz_renewal_and_coin_bijection_raw :
+    (∀ {N : ℕ}, N % 2 = 1 → ∀ v : ℕ, ∀ {j : ℕ}, 1 ≤ j →
+      (compOddCount (2 * j) (2 ^ v * N) = j ↔
+        v + (syracuseVals (j - 1) N).sum < 2 * j ∧ 2 * j ≤ v + (syracuseVals j N).sum) ∧
+      (stdOddCount (3 * j) (2 ^ v * N) = j ↔
+        v + (syracuseVals (j - 1) N).sum ≤ 2 * j ∧ 2 * j ≤ v + (syracuseVals j N).sum)) ∧
+    (∀ (m : ℕ) (Q : ℕ → Prop),
+      syrTupleLaw m (fun u => Q (tupleShiftedReturns m 0 u)) =
+        ssrwProb (2 * m) (fun w => Q (ssrwUpZeroReturns m w))) ∧
+    (∀ {c : ℝ}, 0 < c → c < 1 / Real.log (4 / 3 : ℝ) →
+      (∀ {z : ℝ}, 0 ≤ z → Filter.Tendsto (fun X : ℕ => let k := ⌊c * Real.log (X : ℝ)⌋₊;
+        probOddIcc X (fun N => (syrMeanReturns k N : ℝ) / Real.sqrt ((k : ℝ) / 2) ≤ z))
+        Filter.atTop (nhds (2 * gaussianCDF z - 1))) ∧
+      (∀ p : ℕ, Filter.Tendsto (fun X : ℕ => let k := ⌊c * Real.log (X : ℝ)⌋₊;
+        (∑ N ∈ oddIcc X, ((syrMeanReturns k N : ℝ) / Real.sqrt ((k : ℝ) / 2)) ^ p) / ((oddIcc X).card : ℝ))
+        Filter.atTop (nhds (halfNormalMoment p)))) :=
+  ⟨fun {_} hodd v {_} hj => ⟨compOddCount_two_mul_eq_iff hodd v hj, stdOddCount_three_mul_eq_iff hodd v hj⟩,
+   syrTupleLaw_tupleMeanReturns_eq_ssrwUpZeroReturns,
+   fun {_} hc0 hc1 => ⟨fun {_} hz => by rw [← halfNormalCDF_of_nonneg hz]; exact syracuse_local_time_half_normal_odd_Icc hc0 hc1 hz,
+     syracuse_local_time_moments_odd_Icc hc0 hc1⟩⟩
+
+#print axioms verify_feller_discrete_local_time_and_half_normal_raw
+#print axioms verify_collatz_four_half_normal_local_time_laws_raw
+#print axioms verify_collatz_all_order_local_time_moments_and_1213_ratio_raw
+#print axioms verify_collatz_kesten_local_time_lil_natDensityOne_raw
+#print axioms verify_collatz_renewal_and_coin_bijection_raw
+
+#print axioms ssrwZeroReturns
+#print axioms ssrwUpZeroReturns
+#print axioms ssrwSignChanges
+#print axioms fellerLocalTimePMF
+#print axioms halfNormalCDF
+#print axioms halfNormalMoment
+#print axioms halfNormalMoment_zero
+#print axioms halfNormalMoment_one
+#print axioms halfNormalMoment_two
+#print axioms halfNormalMoment_pos
+#print axioms halfNormalCDF_nonneg
+#print axioms halfNormalCDF_le_one
+#print axioms halfNormalCDF_of_nonneg
+#print axioms ssrwZeroReturns_pmf_exact
+#print axioms ssrwZeroReturns_ge_prob
+#print axioms ssrwZeroReturns_subgaussian_tail
+#print axioms ssrwZeroReturns_exp_exact
+#print axioms ssrwZeroReturns_exp_tendsto
+#print axioms ssrwZeroReturns_half_normal_tendsto
+#print axioms ssrwUpZeroReturns_joint_pmf
+#print axioms ssrwUpZeroReturns_sub_half_zeroReturns_tendsto_zero
+#print axioms ssrwSignChanges_sub_half_zeroReturns_tendsto_zero
+#print axioms ssrwUpZeroReturns_half_normal_tendsto
+#print axioms ssrwSignChanges_half_normal_tendsto
+#print axioms halfNormalMoment_tendsto_of_cdf_and_moment
+#print axioms syrMeanReturns
+#print axioms syrMeanReturns_of_odd
+#print axioms stripTwos_two_pow_mul
+#print axioms syrMeanReturns_two_pow_mul
+#print axioms compMeanReturns
+#print axioms compDriftSignChanges
+#print axioms stdMeanReturns
+#print axioms syrMeanReturns_mono
+#print axioms compMeanReturns_mono
+#print axioms compDriftSignChanges_le_compMeanReturns
+#print axioms stdMeanReturns_mono
+#print axioms compOddCount_two_mul_eq_iff
+#print axioms compDriftSignChange_at_iff
+#print axioms stdOddCount_three_mul_eq_iff
+#print axioms tupleShiftedReturns
+#print axioms tupleCompReturns
+#print axioms tupleSignChanges
+#print axioms tupleStdReturns
+#print axioms tupleToCoins
+#print axioms syrTupleLaw_take_eq
+#print axioms syrTupleLaw_tupleToCoins_eq_ssrwProb
+#print axioms syrTupleLaw_tupleMeanReturns_eq_ssrwUpZeroReturns
+#print axioms ssrw_level_visits_subgaussian_tail
+#print axioms syrTupleLaw_shiftedReturns_tail
+#print axioms syrTupleLaw_tupleCompReturns_tail
+#print axioms syrTupleLaw_tupleStdReturns_tail
+#print axioms syracuse_local_time_half_normal_odd_Icc
+#print axioms syracuse_local_time_half_normal_Icc
+#print axioms compressed_local_time_half_normal_Icc
+#print axioms compressed_sign_changes_half_normal_Icc
+#print axioms standard_local_time_half_normal_Icc
+#print axioms syracuse_local_time_moments_odd_Icc
+#print axioms syracuse_local_time_moments_Icc
+#print axioms compressed_local_time_moments_Icc
+#print axioms compressed_sign_changes_moments_Icc
+#print axioms standard_local_time_moments_Icc
+#print axioms syracuse_local_time_mean_asymp_Icc
+#print axioms compressed_local_time_mean_asymp_Icc
+#print axioms compressed_sign_changes_mean_asymp_Icc
+#print axioms standard_local_time_mean_asymp_Icc
+#print axioms collatz_local_time_second_moments_Icc
+#print axioms compLocalTimeLILScale
+#print axioms syrLocalTimeLILScale
+#print axioms ssrwZeroReturnsPrefix
+#print axioms ssrwUpZeroReturnsPrefix
+#print axioms ssrwZeroReturns_kesten_upper_prob
+#print axioms ssrwZeroReturns_kesten_lower_prob
+#print axioms ssrwUpZeroReturns_kesten_upper_prob
+#print axioms ssrwUpZeroReturns_kesten_lower_prob
+#print axioms compressed_kesten_local_time_lil_natDensityOne
+#print axioms syracuse_kesten_local_time_lil_natDensityOne
+#print axioms collatz_local_time_and_sign_changes_master
+
+/-! ## 150. Exact Syracuse–Compressed–Standard Renewal Duality, General-p Geometric Renewal Theory, & Unconditional Collatz Inspection Paradox (Stage 148) -/
+
+/-- Canonical Check 1 (Stage 148, zero Stage-148 wrappers): exact pure-`ℕ` deterministic
+Syracuse–Compressed–Standard renewal dualities, renewal-count / hitting-time / straddle-length
+identities directly on `syracuseExpSum`, `compOddCount`, `stdOddCount`, `compIter`, and
+`syracuseVal`, plus the sharp Catch #1 witness at `n = 1` (`S_1(1) = 2`, `stdOddCount 2 1 = 1`,
+`stdOddCount 3 1 = 1`). -/
+theorem verify_syr_comp_std_renewal_duality_raw :
+    (∀ {n : ℕ}, Odd n → ∀ k t : ℕ,
+      (syracuseExpSum k n ≤ t ↔ k + 1 ≤ compOddCount (t + 1) n) ∧
+      (syracuseExpSum k n ≤ t ↔ k + 1 ≤ stdOddCount (t + k + 1) n)) ∧
+    (∀ {n t : ℕ}, Odd n → 1 ≤ t →
+      ((∃ k : ℕ, 1 ≤ k ∧ syracuseExpSum k n = t) ↔ Odd (compIter t n))) ∧
+    (∀ {n t : ℕ}, Odd n →
+      ((Finset.range (t + 1)).filter (fun k => syracuseExpSum k n ≤ t)).card - 1 =
+        ((Finset.Icc 1 t).filter (fun j => Odd (compIter j n))).card) ∧
+    (∀ {n t : ℕ}, Odd n →
+      let N := ((Finset.range (t + 1)).filter (fun k => syracuseExpSum k n ≤ t)).card - 1
+      (t - syracuseExpSum N n) + (syracuseExpSum (N + 1) n - t) = syracuseVal (syracuseIter N n) ∧
+      1 ≤ syracuseExpSum (N + 1) n - t ∧
+      t - syracuseExpSum N n ≤ t) ∧
+    (syracuseExpSum 1 1 = 2 ∧ stdOddCount 2 1 = 1 ∧ stdOddCount 3 1 = 1) := by
+  refine ⟨fun {_} hodd k t =>
+      ⟨syracuseExpSum_le_iff_compOddCount hodd, syracuseExpSum_le_iff_stdOddCount hodd⟩,
+    fun {_ _} hodd ht => syrHitsHeight_iff_odd_compIter hodd ht,
+    fun {_ _} hodd => (syrRenewalCount_eq_compOddCount_sub_one hodd).2.trans (by congr 1),
+    fun {_ _} hodd => syrStraddleVal_eq_syracuseVal hodd,
+    syr_stdOddCount_catch1_witness⟩
+
+/-- Canonical Check 2 (Stage 148, zero Stage-148 wrappers): exact general-`p` (`1 < p`) Blackwell
+renewal mass `(p - 1)/p`, exact finite-`M` truncated straddle mean, exact `M → ∞` straddle mean &
+variance limits (Catches #2 & #3), and their exact `p = 2` Collatz specialization `3 - 2^(-t)` and
+`4 - (2t + 1) 2^(-t) - 2^(-2t)`. -/
+theorem verify_general_p_geometric_renewal_and_inspection_paradox_raw :
+    (∀ {p : ℝ}, 1 < p → ∀ {t : ℕ}, 1 ≤ t →
+      ∑ k ∈ Finset.Icc 1 t,
+        (Nat.choose (t - 1) (k - 1) : ℝ) * ((p - 1) / p) ^ k * (1 / p) ^ (t - k) = (p - 1) / p) ∧
+    (∀ {p : ℝ}, 1 < p → ∀ (t : ℕ) {M : ℕ}, 1 ≤ M →
+      ∑ a ∈ Finset.range (t + 1), ∑ r ∈ Finset.Icc 1 M,
+        ((a : ℝ) + (r : ℝ)) *
+          ((if a < t then ((p - 1) / p) * p⁻¹ ^ a else if a = t then p⁻¹ ^ t else 0) *
+            (if 1 ≤ r ∧ r < M then ((p - 1) / p) * p⁻¹ ^ (r - 1)
+             else if r = M ∧ 1 ≤ M then p⁻¹ ^ (M - 1) else 0)) =
+        (p + 1) / (p - 1) - (p⁻¹ ^ t + p⁻¹ ^ (M - 1)) / (p - 1)) ∧
+    (∀ {p : ℝ}, 1 < p → ∀ t : ℕ,
+      Filter.Tendsto
+        (fun M : ℕ => (p + 1) / (p - 1) - (p⁻¹ ^ t + p⁻¹ ^ (M - 1)) / (p - 1))
+        Filter.atTop (nhds ((p + 1) / (p - 1) - (1 / (p - 1)) * p⁻¹ ^ t)) ∧
+      Filter.Tendsto
+        (fun M : ℕ =>
+          (p - (2 * (t : ℝ) * (p - 1) + p - 1) * p⁻¹ ^ t - p⁻¹ ^ (2 * t)) / (p - 1) ^ 2 +
+          (p - (2 * ((M - 1 : ℕ) : ℝ) * (p - 1) + p - 1) * p⁻¹ ^ (M - 1) -
+            p⁻¹ ^ (2 * (M - 1))) / (p - 1) ^ 2)
+        Filter.atTop
+        (nhds ((2 * p - (2 * (t : ℝ) * (p - 1) + p - 1) * p⁻¹ ^ t - p⁻¹ ^ (2 * t)) /
+          (p - 1) ^ 2))) ∧
+    (∀ t : ℕ,
+      ((2 + 1 : ℝ) / (2 - 1) - (1 / (2 - 1)) * (2 : ℝ)⁻¹ ^ t = 3 - (2 : ℝ)⁻¹ ^ t) ∧
+      ((2 * (2 : ℝ) - (2 * (t : ℝ) * (2 - 1) + 2 - 1) * (2 : ℝ)⁻¹ ^ t - (2 : ℝ)⁻¹ ^ (2 * t)) /
+          (2 - 1) ^ 2 =
+        4 - (2 * (t : ℝ) + 1) * (2 : ℝ)⁻¹ ^ t - (2 : ℝ)⁻¹ ^ (2 * t))) :=
+  ⟨fun {_} hp {_} ht => geomRenMass_eq hp ht,
+   fun {_} hp t {_} hM => (geomStraddle_mean_and_var hp t hM).1,
+   fun {_} hp t => geomStraddle_tendsto_limits hp t,
+   geomStraddle_collatz_p2⟩
+
+section RenewalAudit
+open scoped Classical
+
+/-- Canonical Check 3 (Stage 148, raw `OddRes` cylinder sums without `oddResProb`/`oddResAvg`
+wrappers): exact zero-error `2`-adic cylinder Blackwell renewal (`= 1/2`), exact Binomial renewal
+count (`= C(t,k)/2^t`), exact joint age–overshoot independence (`= 2^(-(a+1)) * 2^(-r)`), and exact
+straddle mean (`3 - 2^(-t) - 2^(-(M-1))`) & variance on `OddRes(t + M + 1)`. -/
+theorem verify_two_adic_cylinder_renewal_and_independence_raw :
+    (∀ {t : ℕ}, 1 ≤ t →
+      (((Finset.range (2 ^ t)).filter
+          (fun m => ∃ k : ℕ, 1 ≤ k ∧ syracuseExpSum k (2 * m + 1) = t)).card : ℝ) /
+        (2 : ℝ) ^ t = 1 / 2) ∧
+    (∀ t k : ℕ,
+      (((Finset.range (2 ^ t)).filter
+          (fun m =>
+            ((Finset.range (t + 1)).filter
+              (fun j => syracuseExpSum j (2 * m + 1) ≤ t)).card - 1 = k)).card : ℝ) /
+        (2 : ℝ) ^ t = (Nat.choose t k : ℝ) / (2 : ℝ) ^ t) ∧
+    (∀ (t M : ℕ) {a r : ℕ}, a < t → 1 ≤ r → r ≤ M →
+      (((Finset.range (2 ^ (t + M))).filter
+          (fun m => syrAge t (2 * m + 1) = a ∧ syrOvershoot t (2 * m + 1) = r)).card : ℝ) /
+        (2 : ℝ) ^ (t + M) = (2 : ℝ)⁻¹ ^ (a + 1) * (2 : ℝ)⁻¹ ^ r) ∧
+    (∀ (t : ℕ) {M : ℕ}, 1 ≤ M →
+      let μ := 3 - (2 : ℝ)⁻¹ ^ t - (2 : ℝ)⁻¹ ^ (M - 1)
+      ((∑ m ∈ Finset.range (2 ^ (t + M)),
+          ((syrAge t (2 * m + 1) + min (syrOvershoot t (2 * m + 1)) M : ℕ) : ℝ)) /
+        (2 : ℝ) ^ (t + M) = μ) ∧
+      ((∑ m ∈ Finset.range (2 ^ (t + M)),
+          (((syrAge t (2 * m + 1) + min (syrOvershoot t (2 * m + 1)) M : ℕ) : ℝ) - μ) ^ 2) /
+        (2 : ℝ) ^ (t + M) =
+        (2 - (2 * (t : ℝ) * (2 - 1) + 2 - 1) * (2 : ℝ)⁻¹ ^ t - (2 : ℝ)⁻¹ ^ (2 * t)) /
+          (2 - 1) ^ 2 +
+        (2 - (2 * ((M - 1 : ℕ) : ℝ) * (2 - 1) + 2 - 1) * (2 : ℝ)⁻¹ ^ (M - 1) -
+          (2 : ℝ)⁻¹ ^ (2 * (M - 1))) / (2 - 1) ^ 2)) := by
+  refine ⟨fun {_} ht => ?_, fun t k => ?_, fun t M {a r} ha hr1 hrM => ?_,
+    fun t {_} hM => oddResAvg_straddle_mean_and_var t hM⟩
+  · have h := oddResProb_syrHitsHeight ht
+    unfold oddResProb syrHitsHeight at h
+    convert h
+  · have h := oddResProb_syrRenewalCount t k
+    unfold oddResProb syrRenewalCount at h
+    convert h
+  · have h := oddResProb_syrAge_and_syrOvershoot t M (le_of_lt ha) hr1 hrM
+    unfold oddResProb geomAgePMF geomOvershootPMF at h
+    simp only [ha, hr1, ↓reduceIte] at h
+    have hr_pow : ((2 - 1 : ℝ) / 2) * (2 : ℝ)⁻¹ ^ (r - 1) = (2 : ℝ)⁻¹ ^ r := by
+      have h21 : ((2 - 1 : ℝ) / 2) = (2 : ℝ)⁻¹ := by norm_num
+      rw [h21, ← pow_succ', Nat.sub_add_cancel hr1]
+    have ha_pow : ((2 - 1 : ℝ) / 2) * (2 : ℝ)⁻¹ ^ a = (2 : ℝ)⁻¹ ^ (a + 1) := by
+      have h21 : ((2 - 1 : ℝ) / 2) = (2 : ℝ)⁻¹ := by norm_num
+      rw [h21, ← pow_succ']
+    rw [ha_pow, hr_pow] at h
+    convert h
+
+/-- Canonical Check 4 (Stage 148, raw `Finset.Icc 1 X` odd-filter probabilities without
+`probOddIcc`/`oddIcc`/`syrHitsHeight`/`syrRenewalCount` wrappers): unconditional `4.82×`-past-Terras
+(`0 < c < 1 / log(4/3)`) quantitative `O((log X)^(-A))` & limit Blackwell Renewal (`→ 1/2`),
+Elementary Renewal LLN (`→ 0`), and Joint Age–Overshoot Independence (`→ 2^(-(a+1)) * 2^(-r)`). -/
+theorem verify_collatz_blackwell_renewal_and_joint_independence_oddIcc_raw :
+    ∀ {c : ℝ}, 0 < c → c < 1 / Real.log (4 / 3 : ℝ) →
+      let t : ℕ → ℕ := fun X => ⌊c * Real.log (X : ℝ)⌋₊
+      let S : ℕ → Finset ℕ := fun X => (Finset.Icc 1 X).filter Odd
+      (∀ (A : ℕ), 1 ≤ A →
+        ∃ K : ℝ, 0 < K ∧
+          ∀ {X u : ℕ}, 2 ≤ X → 1 ≤ u → u ≤ t X →
+            |(((S X).filter (fun n => ∃ k : ℕ, 1 ≤ k ∧ syracuseExpSum k n = u)).card : ℝ) /
+                ((S X).card : ℝ) - 1 / 2| ≤
+              K * (Real.log (X : ℝ)) ^ (-(A : ℝ))) ∧
+      Filter.Tendsto
+        (fun X : ℕ =>
+          (((S X).filter (fun n => ∃ k : ℕ, 1 ≤ k ∧ syracuseExpSum k n = t X)).card : ℝ) /
+            ((S X).card : ℝ))
+        Filter.atTop (nhds (1 / 2)) ∧
+      (∀ {ε : ℝ}, 0 < ε →
+        Filter.Tendsto
+          (fun X : ℕ =>
+            (((S X).filter (fun n =>
+                ε < |((((Finset.range (t X + 1)).filter
+                  (fun k => syracuseExpSum k n ≤ t X)).card - 1 : ℕ) : ℝ) /
+                  (t X : ℝ) - 1 / 2|)).card : ℝ) / ((S X).card : ℝ))
+          Filter.atTop (nhds 0)) ∧
+      (∀ (a : ℕ) {r : ℕ}, 1 ≤ r →
+        Filter.Tendsto
+          (fun X : ℕ =>
+            (((S X).filter
+                (fun n => syrAge (t X) n = a ∧ syrOvershoot (t X) n = r)).card : ℝ) /
+              ((S X).card : ℝ))
+          Filter.atTop (nhds ((2 : ℝ)⁻¹ ^ (a + 1) * (2 : ℝ)⁻¹ ^ r))) := by
+  intro c hc0 hclt
+  have hS : ∀ X, oddIcc X = (Finset.Icc 1 X).filter Odd := fun X => by
+    unfold oddIcc; convert rfl
+  refine ⟨fun A hA => ?_, ?_, fun {_} hε => ?_, fun a {_} hr => ?_⟩
+  · obtain ⟨K, hK, hbound⟩ := probOddIcc_syrHitsHeight_quant A hA hc0 hclt
+    refine ⟨K, hK, fun {X u} hX hu hut => ?_⟩
+    have h := hbound hX hu hut
+    unfold probOddIcc syrHitsHeight at h
+    rw [hS X] at h
+    convert h
+  · exact (probOddIcc_syrHitsHeight_tendsto hc0 hclt).congr (fun X => by
+      unfold probOddIcc syrHitsHeight
+      rw [hS X])
+  · exact (probOddIcc_syrRenewalCount_lln_tendsto hc0 hclt hε).congr (fun X => by
+      unfold probOddIcc syrRenewalCount
+      rw [hS X])
+  · exact (probOddIcc_syrAge_and_syrOvershoot_tendsto hc0 hclt a hr).congr (fun X => by
+      unfold probOddIcc
+      rw [hS X]
+      convert rfl)
+
+end RenewalAudit
+
+/-- Canonical Check 5 (Stage 148, raw `∑ n ∈ (Finset.Icc 1 X).filter Odd` means & variances without
+`expOddIcc`/`varOddIcc`/`oddIcc`/`syrStraddleVal` wrappers): Unconditional Collatz Inspection
+Paradox (`4.82×`-past-Terras `0 < c < 1 / log(4/3)`), proving exact `3/2×` mean inflation (`→ 3` vs
+`→ 2`) AND exact `2×` variance inflation (`→ 4` vs `→ 2`) of the straddling Syracuse interval vs a
+typical Syracuse step. -/
+theorem verify_collatz_inspection_paradox_3to2_and_2to1_raw :
+    ∀ {c : ℝ}, 0 < c → c < 1 / Real.log (4 / 3 : ℝ) →
+      let t : ℕ → ℕ := fun X => ⌊c * Real.log (X : ℝ)⌋₊
+      let M : ℕ → ℕ := fun X => ⌊Real.log (Real.log (X : ℝ))⌋₊
+      let S : ℕ → Finset ℕ := fun X => (Finset.Icc 1 X).filter Odd
+      let μS : ℕ → ℝ := fun X =>
+        (∑ n ∈ S X, ((min (syrAge (t X) n + syrOvershoot (t X) n) (M X) : ℕ) : ℝ)) /
+          ((S X).card : ℝ)
+      let μ0 : ℕ → ℝ := fun X =>
+        (∑ n ∈ S X, ((min (syracuseVal n) (M X) : ℕ) : ℝ)) / ((S X).card : ℝ)
+      Filter.Tendsto μS Filter.atTop (nhds 3) ∧
+      Filter.Tendsto
+        (fun X : ℕ =>
+          (∑ n ∈ S X,
+            (((min (syrAge (t X) n + syrOvershoot (t X) n) (M X) : ℕ) : ℝ) - μS X) ^ 2) /
+            ((S X).card : ℝ))
+        Filter.atTop (nhds 4) ∧
+      Filter.Tendsto μ0 Filter.atTop (nhds 2) ∧
+      Filter.Tendsto
+        (fun X : ℕ =>
+          (∑ n ∈ S X, (((min (syracuseVal n) (M X) : ℕ) : ℝ) - μ0 X) ^ 2) / ((S X).card : ℝ))
+        Filter.atTop (nhds 2) := by
+  intro c hc0 hclt
+  have hS : ∀ X, oddIcc X = (Finset.Icc 1 X).filter Odd := fun X => by
+    unfold oddIcc; convert rfl
+  obtain ⟨h1, h2, h3, h4⟩ := collatz_inspection_paradox_oddIcc hc0 hclt
+  refine ⟨h1.congr (fun X => by simp only [expOddIcc, syrStraddleVal, hS]),
+    h2.congr (fun X => by simp only [varOddIcc, expOddIcc, syrStraddleVal, hS]),
+    h3.congr (fun X => by simp only [expOddIcc, hS]),
+    h4.congr (fun X => by simp only [varOddIcc, expOddIcc, hS])⟩
+
+#print axioms verify_syr_comp_std_renewal_duality_raw
+#print axioms verify_general_p_geometric_renewal_and_inspection_paradox_raw
+#print axioms verify_two_adic_cylinder_renewal_and_independence_raw
+#print axioms verify_collatz_blackwell_renewal_and_joint_independence_oddIcc_raw
+#print axioms verify_collatz_inspection_paradox_3to2_and_2to1_raw
+
+#print axioms syracuseVals_sum_eq_expSum
+#print axioms syrRenewalCount
+#print axioms syrHitsHeight
+#print axioms syrAge
+#print axioms syrOvershoot
+#print axioms syrStraddleVal
+#print axioms syrRenewalCount_spec
+#print axioms le_syrRenewalCount_iff
+#print axioms syrRenewalCount_eq_iff
+#print axioms syrRenewalCount_le
+#print axioms syrStraddleVal_eq_syracuseVal
+#print axioms compOddCount_add
+#print axioms compOddCount_mono
+#print axioms compOddCount_eq_card_odd
+#print axioms compIter_and_oddCount_syracuseExpSum
+#print axioms syracuseExpSum_le_iff_compOddCount
+#print axioms syrRenewalCount_eq_compOddCount_sub_one
+#print axioms syrHitsHeight_iff_odd_compIter
+#print axioms collatzIter_and_stdOddCount_syracuseExpSum
+#print axioms le_stdOddCount_iff_syracuseExpSum
+#print axioms syracuseExpSum_le_iff_stdOddCount
+#print axioms syr_stdOddCount_catch1_witness
+#print axioms syrAge_eq_self_iff
+#print axioms syrAge_eq_lt_iff
+#print axioms syrOvershoot_eq_iff
+#print axioms syrOvershoot_ge_iff
+#print axioms geomRenMass
+#print axioms geomBinomPMF
+#print axioms geomAgePMF
+#print axioms geomOvershootPMF
+#print axioms geomTruncOvershootPMF
+#print axioms geomAgeMean
+#print axioms geomAgeVar
+#print axioms geomRenMass_eq
+#print axioms geomBinomPMF_sum_one
+#print axioms geomBinomPMF_mean
+#print axioms geomBinomPMF_var
+#print axioms geomAgePMF_succ_sum
+#print axioms geomAgePMF_sum_one
+#print axioms geomAgePMF_mean
+#print axioms geomAgePMF_second_moment
+#print axioms geomAgePMF_var
+#print axioms geomTruncOvershoot_eq_shift_age
+#print axioms geomTruncOvershoot_sum_one
+#print axioms geomTruncOvershoot_mean
+#print axioms geomTruncOvershoot_var
+#print axioms geomStraddle_mean_and_var
+#print axioms geomStraddle_tendsto_limits
+#print axioms geomStraddle_collatz_p2
+#print axioms oddResProb
+#print axioms oddResAvg
+#print axioms oddCompParityTail
+#print axioms oddCompParityTail_bijective
+#print axioms oddResProb_eq_bool_card
+#print axioms oddResProb_syrHitsHeight
+#print axioms oddResProb_syrRenewalCount
+#print axioms oddResProb_syrAge
+#print axioms oddResProb_syrAge_and_syrOvershoot
+#print axioms oddResProb_syrAge_and_truncOvershoot
+#print axioms oddResAvg_straddle_mean_and_var
+#print axioms syrSumProb_sum_Icc_eq_half
+#print axioms syrSumLaw_eq_syrSumProb
+#print axioms syrSumExp_singleton
+#print axioms syrSumProb_mgf_le
+#print axioms syrSumLaw_chernoff_two_sided
+#print axioms probOddIcc_syrHitsHeight_eq_sum
+#print axioms probOddIcc_syrHitsHeight_quant
+#print axioms probOddIcc_syrHitsHeight_tendsto
+#print axioms probOddIcc_syrRenewalCount_lln
+#print axioms probOddIcc_syrRenewalCount_lln_tendsto
+#print axioms syracuseVal_eq_iff_mod
+#print axioms probDyadicOddMod3_syracuseVal_approx
+#print axioms probOddIcc_syracuseVal_approx
+#print axioms syrAge_and_syrOvershoot_iff_exists_k
+#print axioms probOddIcc_syrAge_and_syrOvershoot_eq_sum
+#print axioms probOddIcc_syrSum_and_nextVal_large_k
+#print axioms probOddIcc_syrAge_and_syrOvershoot_quant
+#print axioms probOddIcc_syrAge_and_syrOvershoot_tendsto
+#print axioms expOddIcc
+#print axioms varOddIcc
+#print axioms idealTruncStraddlePMF
+#print axioms idealTruncStraddlePMF_succ_sum
+#print axioms idealTruncStraddlePMF_moments
+#print axioms expOddIcc_eq_sum_probOddIcc
+#print axioms varOddIcc_eq_sub_sq
+#print axioms collatz_inspection_paradox_oddIcc
+#print axioms collatz_renewal_and_inspection_paradox_master
 
 end CollatzAudit

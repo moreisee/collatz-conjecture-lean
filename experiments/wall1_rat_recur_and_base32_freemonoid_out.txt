@@ -1,0 +1,69 @@
+Report BJ Probe: Exact K_2 Recurrences, mod-3^d PF Tower (d=1..5), Aff(Q) Free Monoid/Group, & Base-3/2 Josephus (#649)
+==================================================================================================================================
+==================================================================================================================================
+PART 1: [BJ1] EXACT K_2-RECURRENCES OF h_m(a) (m = 1..14) & VECTORIZED MOD-3^d PF TOWER (d = 1..5)
+==================================================================================================================================
+
+  1. Exact Algebraic K_2-Recurrences Verified Across m = 1..14 (overall max err 2.08e-15):
+     - h_m(-1)   == (3/2) h_{m-1}(-1) + (1/4) h_m(-2)       (max err 8.88e-16)
+       => EXACT SERIES: h_m(-1)/(3/2)^m == 1 + (1/4) sum_{k=1}^m (2/3)^k h_k(-2)  (max err 8.88e-16)!
+       => Strictly increasing: m=1: 22/21=1.047619 -> m=14: 1.096485 -> C_max == 1.096686 (+/- 1e-4)!
+     - h_m(0)    == (3/4) h_{m-1}(0)  + (1/4) h_m(2)        (max err 0.00e+00)
+       => EXACT EMA: h_m(0) == (3/4)^m + (1/4) sum_{k=1}^m (3/4)^{m-k} h_k(2)  (max err 1.11e-16)!
+       => Note: 0 -> 2 -> 1 -> 6 -> 8 -> ... is an infinite non-closing 3-adic tree, so h_m(0) >= (3/4)^m alone is trivial;
+          a uniform c_0 > 0 LB requires bounding h_k(2) >= c_2 (numerically h_k(2) in [0.36, 0.46] for k=8..14 -> h_m(0) ~ 0.38)!
+     - h_m(-1/2) == (1/4) h_m(0)                              (max err 5.83e-16)
+     - h_m(1/2)  == (3/2) h_{m-1}(0)  + (1/4) h_m(4)        (max err 2.22e-16)
+     - h_m(1)    == (1/4) h_m(6)                              (max err 3.33e-16)
+     - h_m(2)    == (3/2) h_{m-1}(1)  + (1/4) h_m(10)       (max err 4.44e-16)
+     - h_m(-2)   == (3/16) h_{m-1}(-8) + (1/16) h_m(-22)    (max err 2.08e-15)
+
+  2. Coupled mod-3^d Perron-Frobenius Tower (d = 1..5: mod 3, 9, 27, 81, 243): lambda_PF(rho=1, d) vs Z_{d+1}/Z_d & rho_crit:
+       q  | d=1 (mod 3, 2ch)      | d=2 (mod 9, 6ch)      | d=3 (mod 27, 18ch)    | d=4 (mod 81, 54ch)    | d=5 (mod 243, 162ch)
+     ----------------------------------------------------------------------------------------------------------------------------
+     0.25 | l1=1.0408(1.0353) rc=0.8953 | l1=1.0236(1.0194) rc=0.9277 | l1=1.0162(1.0126) rc=0.9451 | l1=1.0124(1.0095) rc=0.9548 | l1=1.0099(1.0075) rc=0.9613
+     0.50 | l1=1.0980(1.0837) rc=0.7732 | l1=1.0552(1.0434) rc=0.8429 | l1=1.0375(1.0279) rc=0.8805 | l1=1.0285(1.0212) rc=0.9013 | l1=1.0227(1.0167) rc=0.9151
+     1.00 | l1=1.2623(1.2159) rc=0.5144 | l1=1.1411(1.1003) rc=0.6555 | l1=1.0940(1.0643) rc=0.7356 | l1=1.0710(1.0495) rc=0.7791 | l1=1.0564(1.0391) rc=0.8077
+     2.00 | l1=1.8131(1.6342) rc=0.0746 | l1=1.4024(1.2391) rc=0.2885 | l1=1.2588(1.1594) rc=0.4354 | l1=1.1932(1.1250) rc=0.5150 | l1=1.1523(1.0968) rc=0.5655
+     -> STRICT MONOTONE CONVERGENCE lambda_PF(rho=1, d) -> 1^+ verified d=1..5 (tracking ~1 + 1.44*(Z_{d+1}/Z_d - 1) at q=1!),
+        pushing rho_crit^{(243)} to +0.9613 (q=0.25), +0.9151 (q=0.50), +0.8077 (q=1.00), +0.5655 (q=2.00)!
+
+==================================================================================================================================
+PART 2: [BJ2] BLUEPRINTS FOR CollatzAffineFreeMonoidAndGroup.lean & BaseThreeHalvesAndJosephus.lean
+==================================================================================================================================
+
+  1. Blueprint Audit: Collatz/CollatzAffineFreeMonoidAndGroup.lean (Aff(Q) Free Monoid & Metabelian Group G_{a,b}):
+     - EXACT FREE-MONOID DICHOTOMY VERIFIED (a in {1, 3, 5, 7}, b in {1, -1, 5}, all 2,047 words L <= 10):
+       <M_0, M_1> is FREE iff b != 0 (EVEN AT a = 1!), proved in 10 lines via v_2(slope) = -L & C_a(w) mod 2 == w_0!
+     - COUNTABLY INFINITE FREE SYRACUSE MONOID <S_v : v >= 1> VERIFIED: S_v = M_0^{v-1} o M_1 gives injective comma-code
+       into free <M_0, M_1> (all 216 triples in {1..6}^3 distinct -> 3-line corollary of Free-Monoid Dichotomy!).
+     - EXACT METABELIAN GROUP G_{3,1} (EXACT COMMUTATOR CATCH!):
+       * [M_0, M_1](x) = x - 1/4 (NOT x - 1/6! In general [M_0, M_1](x) = x - b/4; [M_1, M_0](x) = x + b/4)!
+       * [M_0^2, M_1](x) = x - 3/8, and EXPLICIT NON-FREE METABELIAN RELATION [[M_0, M_1], [M_0^2, M_1]] == I!
+       * Conjugation g o tau_t o g^{-1} = tau_{slope(g)*t} with slope(G_{3,1}) = 2^Z 3^Z gives EXACT EQUALITY:
+         [G_{3,1}, G_{3,1}] == ker(slope) == {x -> x + t : t in Z[1/6]} (SES: 1 -> Z[1/6] -> G_{3,1} -> Z x Z -> 1, derived length 2)!
+       * Cycle <-> Fixed Point: x_*(M_w) = C(w)/(2^L - 3^k) (M_{10}: x_* = 1) => FREE MONOID inside a NON-FREE METABELIAN GROUP!
+
+  2. Blueprint Audit: Collatz/BaseThreeHalvesAndJosephus.lean (Base-3/2 Numeration, Non-Regularity, & Josephus J_3 Duality):
+     - Exact unique base-3/2 representation verified on n = 1..500 (0 collisions, monotone length L(n)).
+     - EXACT MAHLER / ODLYZKO-WILF UNIFICATION (D_0 = 1, D_{k+1} = ceil(3 D_k / 2), K_3 = lim D_k/(3/2)^k = 1.6222705029):
+       L  | [min_n(L), max_n(L)] | 3*D_{L-2} | #L_{3/2}(L) | #L/(3/2)^L  | 3*(D_{L-1}-D_{L-2})
+      --------------------------------------------------------------------------------------
+       1  | [    1,     2]       |     (n/a) |           2 |    1.33333  |              (n/a)
+       2  | [    3,     5]       |         3 |           3 |    1.33333  |                  3
+       3  | [    6,     8]       |         6 |           3 |    0.88889  |                  3
+       4  | [    9,    14]       |         9 |           6 |    1.18519  |                  6
+       5  | [   15,    23]       |        15 |           9 |    1.18519  |                  9
+       6  | [   24,    35]       |        24 |          12 |    1.05350  |                 12
+       8  | [   54,    80]       |        54 |          27 |    1.05350  |                 27
+      10  | [  123,   185]       |       123 |          63 |    1.09252  |                 63
+      12  | [  279,   419]       |       279 |         141 |    1.08674  |                141
+      15  | [  945,  1418]       |       945 |         474 |    1.08245  |                474
+     - 5-LINE MYHILL-NERODE NON-REGULARITY PROOF VERIFIED (k = 1..15): u_k := rep_{3/2}(2^k) satisfies
+       val(u_k * 0^k) = 3^k in N (so u_k * 0^k in L_{3/2}), while val(u_j * 0^k) = 3^k / 2^{k-j} notin N for ALL 1 <= j < k!
+     - EXACT JOSEPHUS J_3 <-> BASE-3/2 DUALITY VERIFIED (ALL n = 1..500, 0 errors):
+       J_3(n) == 3n + 1 - D_{L_{3/2}(6n) - 1} == 3n + 1 - min_n(L_{3/2}(6n) + 1)/3! (J_3(1)=1, J_3(2)=2, J_3(3)=2, J_3(4)=1, J_3(5)=4, J_3(10)=4, J_3(20)=20, J_3(100)=91, J_3(500)=436)
+
+==================================================================================================================================
+ALL REPORT BJ VERIFICATIONS PASSED in 0.66s
+==================================================================================================================================

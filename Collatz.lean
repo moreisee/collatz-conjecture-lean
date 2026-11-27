@@ -193,3 +193,13 @@ public import Collatz.LagariasBelagaMignotteCycles
 public import Collatz.ConwayFractranPrimegame
 public import Collatz.Wall1FourierCoboundaryBarrier
 
+-- Phase 15b: Hyperbolic Real Quadratic Pell-Unit Collatz, Walsh–Collatz Koopman Spectrum, Modular Expander & Fourier Walk, ℤ_{(2)} / ℤ[1/3] Collapse & Record Lifts, GL_2(ℚ) Free Monoid vs Metabelian Group, Base-3/2 Non-Regularity & Josephus J_3, Feller Local Time & Kesten LIL, & Unconditional Collatz Renewal & Inspection Paradox
+public import Collatz.RealQuadraticCollatz
+public import Collatz.CollatzKoopmanAndWalshSpectrum
+public import Collatz.CollatzModularExpanderAndFourierWalk
+public import Collatz.RationalLocalizationAndSIntegerCollatz
+public import Collatz.CollatzAffineFreeMonoidAndGroup
+public import Collatz.BaseThreeHalvesAndJosephus
+public import Collatz.CollatzLocalTimeAndSignChanges
+public import Collatz.CollatzRenewalAndInspectionParadox
+
