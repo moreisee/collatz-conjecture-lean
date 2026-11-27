@@ -113,8 +113,9 @@ public import Collatz.RecordRhinAndPostPNTCycles
 public import Collatz.HalbeisenHungerbuhlerAndQMaps
 public import Collatz.IntegerCollatzAnd3nPlusD
 
--- Full Lagarias–Weiss (1992) Gaussian CLT Down to n^ε
+-- Full Lagarias–Weiss (1992) Gaussian CLT (Down to n^ε, Zero-ε-Gap Almost-Bounded, & Conditional ε = 0)
 public import Collatz.CollatzCLT
+public import Collatz.CollatzAlmostBoundedCLT
 
 -- Eliahou Cycle Theory, Polynomial / Real / 2-Adic Analogues, Predecessor Trees & Extremal Orbits
 public import Collatz.EliahouCycleTheory
@@ -123,3 +124,9 @@ public import Collatz.PredecessorTree
 public import Collatz.ChamberlandRealDynamics
 public import Collatz.TwoAdicErgodicity
 public import Collatz.ExtremalOrbitsAndTotalStoppingTime
+
+-- Wall-1 Laplace Barriers, Quantile Cycle Obstructions, 3x + 1 / Wild Semigroups & Beatty Stopping-Time Spectrum
+public import Collatz.Wall1LaplaceAndBarriers
+public import Collatz.QuantileCycleObstructions
+public import Collatz.CollatzSemigroup
+public import Collatz.StoppingTimeSpectrum

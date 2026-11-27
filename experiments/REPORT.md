@@ -1367,3 +1367,22 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
 - **Exact 5th/10th-Power Weight Brackets at literal `λ₀ = 2^{9/10}` (`γ = 9/10`, ZERO `Log23CF` needed, `W_DEN = 10000`)**:
   `w_4 = 2^{-9/5} ∈ [2871/10000, 2872/10000]` (`w_4^5 = 1/512`), `w_1 = 3^{9/10}/2^{9/5} ∈ [7718/10000, 7719/10000]` (`w_1^{10} = 19683/262144`), `w_3 = 3^{9/10}/2^{9/10} ∈ [14403/10000, 14404/10000]` (`w_3^{10} = 19683/512`).
 - **Compact Witness Sizes & Margin**: `v, u ∈ [1000, 50323]` (`729` entries, `16` bits), `p_lo ∈ [1002, 72835]` (`2,187` entries, `17` bits), `q_hi ∈ [5.05×10^{10}, 3.67×10^{12}]` (`2,187` entries, `42` bits; Check-3 max RHS `116` bits). All `2,187` Check-1 (`p_lo ≤ K v`), `2,187` Check-2 (`K(v^2 u) ≤ q_hi`), and `729` Check-3 (`(1/3) J_{7,1,v} u ≤ (995/1000) u`) pass with exact max ratio **`0.993892 ≤ 994/1000 < 995/1000`**!
+
+### 11.26 Collatz Donsker Invariance Principle & Reflection-Principle Running-Max/Min Empirical Probe (`#379`, 2026-11-27)
+- **Script & Output**: `experiments/collatz_donsker_probe.py` → `experiments/collatz_donsker_probe_out.txt` (exit `0`, `4.95s`, zero `uint64` overflow via dynamic Python-bigint fallback).
+- **`[P1]` Finite-Dimensional Brownian Increment Convergence (`K = 3, 4`, `N = 80,000`, `X ∈ {10^6, 10^7, 2^{40}, 2^{50}}`, `c ∈ {1.0, 2.0, 2.5, 3.0}`)**:
+  - At `c = 1.0, X = 2^{50}` (`m = 34`, `hit1 = 0.05%`): `K = 3, 4` max pairwise increment correlations are **`0.0058` / `0.0075`** (MC noise floor), joint CDF error vs `∏ Φ(a_r)` drops cleanly as `O(1/√m)` (`0.074 → 0.055` for `K=3`, `0.050 → 0.036` for `K=4`).
+  - Finite-`X` `1`-hitting diagnostic: at `c = 2.0`, `hit1` shrinks `23.69% (10^6) → 10.62% (2^{40}) → 6.99% (2^{50})` (`K=4` word CDF error `0.080 → 0.013`); at `c = 3.0` (near the `1/log(4/3) = 3.4761` horizon), `hit1` is still `36.74%` at `2^{50}` (word CDF error `0.140 → 0.048`).
+- **`[P2]` Syracuse Running Max / Min vs `2 Φ(z) - 1` & 2-Sided `sup |B_X|`**:
+  - Monotone `O(1/√(log X))` KS convergence across ALL `c ∈ {1.0, 2.0, 2.5, 3.0}`:
+    * `c = 2.0` (`m = 27 → 69`): `KS(max log)` drops `0.1019 → 0.0662`, `KS(-min log)` drops `0.2082 → 0.1339`, `KS(sup |B|)` drops `0.1954 → 0.1193`. At `X = 2^{50}, c = 2.0`: `z = 0.25` gives `P(max ≤ z) = 0.1996` vs `0.1974` (`+0.0021`), `z = 1.50` gives `P(-min ≤ z) = 0.8757` vs `0.8664` (`+0.0094`).
+    * `c = 3.0` (`m = 41 → 103`): `KS(max log)` drops `0.1000 → 0.0536`, `KS(-min log)` drops `0.1749 → 0.1099`.
+  - **Asymmetric Discrete Spitzer Overshoot (`O(1/√m)`)**: `√m (√(2/π) - E[max])` locks onto constant **`+0.64 ± 0.02`** across all `X, c`; `KS(-min)` is `~2×` larger than `KS(max)` at finite `m` purely due to step skewness of `2 - Geom(1/2) ∈ {+1, 0, -1, -2, ...}` (`P(X ≥ 0) = 3/4` vs `P(X ≤ 0) = 1/2`, inflating `P(-min = 0)` by `O(1/√m)`).
+- **`[P3]` Modulus of Continuity & Exact Single-Half-Line Lindeberg Swap + André Reflection**:
+  - `P(ω_X(c/K) > 1.00)` at `X = 2^{50}, c = 2.0` collapses exponentially in `K`: `0.4973 (K=4) → 0.2212 (8) → 0.0875 (16) → 0.0267 (32)`; `P(ω > 1.25)`: `0.2012 → 0.0704 → 0.0180 → 0.00387`.
+  - **Exact Single-Half-Line Identity (`0 / 800,000` mismatches)** verified for BOTH **1-sided** `{max S_j ≤ z} ⟺ pre_ok ∧ (Z_r ≤ u_r(Z_{-r}))` AND **2-sided** `{max |S_j| ≤ z} ⟺ pre_ok ∧ (l_r(Z_{-r}) ≤ Z_r ≤ u_r(Z_{-r}))`!
+  - Actual Lindeberg swap error (`NB(Δm)` vs `Bin(L, 1/2)`) is `20×–160×` tighter than `K · d_KS^{1D}` (`K = 8, Δm = 50, L = 100`: `K · d_KS = 0.318` vs actual `0.00293` for `max`, `0.00895` for `-min`).
+  - **André's discrete reflection bijection** verified exact on ALL `2^{16} = 65,536` paths for every `h = 1..16`!
+- **`[P4]` Compressed (`T^m`) & Standard (`C^m`) Collatz Running Max / Min vs `2 Φ(z) - 1`**:
+  - **Compressed `T^m`** (`c_T = 4.0 < 2/log(4/3) = 6.952`, `μ_T = -(1/2) log(4/3)`, `σ_T = (1/2) log 3`): symmetric `Bernoulli(1/2)` steps yield matching `KS(max T) = 0.06910` and `KS(-min T) = 0.06915` (`KS(sup |T|) = 0.07916`) at `X = 2^{50}` (`m_T = 138`), with symmetric overshoots `√m_T · shift(±) = +0.480 / +0.550`.
+  - **Standard `C^m`** (`c_C = 6.0 < 3/log(4/3) = 10.428`, `μ_C = -(1/3) log(4/3)`, `σ_C = √(2/27) log 6`): `X = 2^{50}` (`m_C = 207`) gives `KS(max C) = 0.06889`, `KS(-min C) = 0.06713`, **`KS(sup |C|) = 0.04626`**, with exact predicted sawtooth overshoot asymmetry `√m_C · shift(+) = -0.4205` (upward `+log 3` odd-step spikes push `E[max C] = 0.8271 > √(2/π)`) vs `shift(-) = +0.5054`.

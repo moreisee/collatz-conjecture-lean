@@ -82,6 +82,11 @@ import Collatz.ChamberlandRealDynamics
 import Collatz.TwoAdicErgodicity
 import Collatz.CollatzCLT
 import Collatz.ExtremalOrbitsAndTotalStoppingTime
+import Collatz.Wall1LaplaceAndBarriers
+import Collatz.QuantileCycleObstructions
+import Collatz.CollatzAlmostBoundedCLT
+import Collatz.CollatzSemigroup
+import Collatz.StoppingTimeSpectrum
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -6946,5 +6951,678 @@ end ExtremalOrbitsAndTotalStoppingTimeAudit
 #print axioms upperNatDensity_mersenne_finite_stoppingTime
 #print axioms lowerNatDensity_large_finite_stoppingTime
 #print axioms infinite_large_finite_stoppingTime
+
+/-! ## 90. Canonical Statement Confirmation & Axiom Audit (`Collatz.Wall1LaplaceAndBarriers` — **UNCONDITIONAL `(H1)` FOR `taoDensity`, RELAXED POLYNOMIAL-`t` THM 3.4, `Odom+`/`Odom-` `(H2)` REFUTATIONS, `b₂(λ) < 1` & REAL-SPACE TOP-SHELL DECAY, `(3/2)^{k-1}` HOT-SPOT, `mod 2^r` COLLAPSE, `L^{-q}` HÖLDER MINIMAX DUALITY, & PURE-KERNEL `m = 7` `TriTree` `γ = 9/10` EXPONENTIAL DECAY**) -/
+
+section Wall1LaplaceAndBarriersAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for unconditional `(H1)` (`LaplaceUniformTail`) of
+`taoDensity` at every `t₀ > 0`, directly on raw `Finset.univ` averages over `Fin (3^(k-1))`. -/
+theorem canonical_taoDensity_laplace_uniform_tail {t₀ : ℝ} (ht₀ : 0 < t₀) :
+    ∃ θ₀ : ℝ, 0 < θ₀ ∧ θ₀ < 1 ∧ ∀ k : ℕ, 1 ≤ k →
+      (1 / ((3 ^ (k - 1) : ℕ) : ℝ)) *
+        ∑ i : Fin (3 ^ (k - 1)), Real.exp (-t₀ * taoDensity k i) ≤ θ₀ ∧
+      taoLaplaceRes 0 k t₀ ≤ θ₀ ∧
+      taoLaplaceRes 1 k t₀ ≤ θ₀ ∧
+      taoLaplaceRes 2 k t₀ ≤ θ₀ :=
+  taoDensity_laplace_uniform_tail ht₀
+
+/-- Canonical unfolded statement check for the relaxed-slack, polynomial-`t` Conjecture 1.1
+reduction directly onto raw `collatzStep` and `Finset.Icc 1 X`. -/
+theorem canonical_reachesOneCount_all_eps_of_relaxed_poly_H2
+    (h : ∀ lam : ℝ, (7 / 4 : ℝ) < lam → lam < 2 →
+      ∃ t₀ θ₀ δ : ℝ, LaplaceUniformTail lam t₀ θ₀ ∧ 0 ≤ δ ∧ δ ≤ 14 / 100 ∧
+        ∀ N : ℕ,
+          let c := min ((-Real.log θ₀) / (16 * t₀) ^ ((1 : ℝ) / 4)) ((1 / 4 : ℝ) * t₀ ^ ((3 : ℝ) / 4))
+          LaplaceNegAssocRelaxedOn lam t₀ (max t₀ (((2 * (N : ℝ) * Real.log 3) / c) ^ 4)) δ c N) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X →
+      C * (X : ℝ) ^ (1 - ε) ≤
+        (((Finset.Icc 1 X).filter (fun n : ℕ => ∃ k : ℕ, (T^[k]) n = 1)).card : ℝ) := by
+  intro T ε hε
+  rcases reachesOneCount_all_eps_of_relaxed_poly_H2 h ε hε with ⟨C, hC, hbd⟩
+  refine ⟨C, hC, fun X hX => le_trans (hbd X hX) ?_⟩
+  unfold reachesOneCount
+  exact_mod_cast Finset.card_le_card fun n hn => by
+    simp only [Finset.mem_filter] at hn ⊢
+    exact hn
+
+/-- Canonical unfolded statement check for the `Odom+` (9-state, `> 5%`) and `Odom-` (27-state,
+`> 10%`, identical Collatz `mod 3` cycle) refutations of `(H2)`, plus the strict diagonal `L²`
+contraction `b₂(λ) < 1` on all `λ ∈ (0, 2)` directly on `Real.log 3 / Real.log 2`. -/
+theorem canonical_odom_H2_refutations_and_b2_lt_one :
+    ((105 / 100 : ℝ) * (odomLaplaceRes true 0 2 1 * odomLaplace true 2 6) <
+      odomLaplaceRes true 2 3 4) ∧
+    ((110 / 100 : ℝ) * (odomLaplaceRes false 1 3 1 * odomLaplace false 3 6) <
+      odomLaplaceRes false 2 4 4) ∧
+    (∀ n i : ℕ, ((i + 3 ^ (n + 1) - 1) % 3 ^ (n + 1)) % 3 = (4 * i + 2) % 3) ∧
+    (∀ lam : ℝ, 0 < lam → lam < 2 →
+      let α : ℝ := Real.log 3 / Real.log 2
+      let g : ℝ := lam ^ (-2 : ℝ) + (1 / 3 : ℝ) * lam ^ (α - 2) + (1 / 3 : ℝ) * lam ^ (α - 1)
+      (lam ^ (-2 : ℝ) / g) ^ 2 +
+        ((lam ^ (α - 2) / g) ^ 2 + (lam ^ (α - 1) / g) ^ 2) / 3 < 1) :=
+  ⟨odomPlus_refutes_H2_at_n2, odomMinus_refutes_H2_at_n3,
+   odomMinus_mod3_cycle_eq_collatz, fun _ hpos hlt => klDiagL2Factor_lt_one hpos hlt⟩
+
+/-- Canonical statement check for the unconditional `3`-adic hot-spot `(3/2)^(k-1)` lower bound on
+`syrMeasure k (-1)` & `taoDensity k (3^(k-1) - 1)` and the exact `mod 2^r` dual LP collapse
+`KLDualFeasible r k γ ↔ KLDualFeasible 1 k γ` for all `r ≥ 1, k ≥ 2`. -/
+theorem canonical_syrMeasure_hotspot_and_mod2r_collapse :
+    (∀ {k : ℕ}, 1 ≤ k →
+      2 * (3 / 2 : ℝ) ^ (k - 1) ≤ ((3 ^ k : ℕ) : ℝ) * syrMeasure k ((-1 : ℤ) : ZMod (3 ^ k))) ∧
+    (∀ {k : ℕ}, 1 ≤ k →
+      (3 / 2 : ℝ) ^ (k - 1) ≤
+        taoDensity k ⟨3 ^ (k - 1) - 1, Nat.sub_lt (Nat.pow_pos (by decide)) (by decide)⟩) ∧
+    (∀ {r k : ℕ}, 1 ≤ r → 2 ≤ k → ∀ gamma : ℝ,
+      KLDualFeasible r k gamma ↔ KLDualFeasible 1 k gamma) :=
+  ⟨fun hk => syrMeasure_hotspot_lower_bound hk,
+   fun hk => taoDensity_hotspot_lower_bound hk,
+   fun hr hk gamma => klDualFeasible_iff_one hr hk gamma⟩
+
+/-- Canonical unfolded statement check for the pure-kernel `m = 7` `TriTree` sparse-resolvent
+theorem proving exponential decay `E[(taoDensityLam (2^(9/10)) k)⁻¹] ≤ C * (995 / 1000)^k` for
+EVERY `k ≥ 1`, directly on raw `Finset.univ` averages. -/
+theorem canonical_taoDensityLam_inv_mean_exp_decay_gamma_nine_tenths_all :
+    ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 1 ≤ k →
+      (1 / ((3 ^ (k - 1) : ℕ) : ℝ)) *
+        ∑ i : Fin (3 ^ (k - 1)), (taoDensityLam ((2 : ℝ) ^ ((9 : ℝ) / 10)) k i)⁻¹ ≤
+      C * (995 / 1000 : ℝ) ^ k :=
+  taoDensityLam_inv_mean_exp_decay_gamma_nine_tenths_all
+
+end Wall1LaplaceAndBarriersAudit
+
+#print axioms CollatzAudit.canonical_taoDensity_laplace_uniform_tail
+#print axioms CollatzAudit.canonical_reachesOneCount_all_eps_of_relaxed_poly_H2
+#print axioms CollatzAudit.canonical_odom_H2_refutations_and_b2_lt_one
+#print axioms CollatzAudit.canonical_syrMeasure_hotspot_and_mod2r_collapse
+#print axioms CollatzAudit.canonical_taoDensityLam_inv_mean_exp_decay_gamma_nine_tenths_all
+#print axioms taoLaplace
+#print axioms taoLaplaceRes
+#print axioms LaplaceNegAssocRelaxedOn
+#print axioms odomTwoStep
+#print axioms odomTwoIter
+#print axioms odomTwoIterNatVal
+#print axioms odomLaplace
+#print axioms odomLaplaceRes
+#print axioms powScaleLoAux
+#print axioms powScaleLo
+#print axioms powScaleHiAux
+#print axioms powScaleHi
+#print axioms klNormStep
+#print axioms klDiagL2Factor
+#print axioms projMod3
+#print axioms topShellEnergy
+#print axioms klNormU0
+#print axioms klNormBranch
+#print axioms klNormWord
+#print axioms klResMean
+#print axioms KLDualFeasible
+#print axioms jensenClosureOp
+#print axioms powerMeanOp
+#print axioms taoDensity_res_mean_exact
+#print axioms exp_neg_le_secant_min
+#print axioms taoDensity_laplace_uniform_tail
+#print axioms normalized_weight_surplus_ge
+#print axioms laplace_stretched_exp_on_poly_box
+#print axioms klNormIter_min_ge_inv_cube_of_poly_laplace
+#print axioms reachesOneCount_lower_bound_of_relaxed_poly_H2
+#print axioms reachesOneCount_all_eps_of_relaxed_poly_H2
+#print axioms odomMinus_mod3_cycle_eq_collatz
+#print axioms odomTwoIter_eq_natDiv
+#print axioms odomPlus_refutes_H2_at_n2
+#print axioms odomMinus_refutes_H2_at_n3
+#print axioms klNormIter_succ
+#print axioms klNormStep_L2_exact_identity
+#print axioms klDiagL2Factor_two
+#print axioms klDiagL2Factor_lt_one
+#print axioms klResMean_recurrence
+#print axioms klResMean_ge
+#print axioms topShellEnergy_eq_fiber_var
+#print axioms topShellEnergy_klNormStep
+#print axioms topShellEnergy_klNormIter
+#print axioms projMod3_klNormWord_eq_const_one
+#print axioms finite_m_pointwise_cone_implies_klMinOp_subeig
+#print axioms taoDensity_hotspot_lower_bound
+#print axioms klNormIter_hotspot_lower_bound
+#print axioms syrMeasure_hotspot_lower_bound
+#print axioms klDualFeasible_proj_succ
+#print axioms klDualFeasible_lift_succ
+#print axioms klDualFeasible_iff_one
+#print axioms jensen_holder_minimax_duality
+#print axioms jensen_closure_implies_strict_min_subeig
+#print axioms taoDensityLam_inv_mean_exp_decay_of_sparse_cert
+#print axioms taoDensityLam_inv_mean_exp_decay_gamma_nine_tenths
+#print axioms taoDensityLam_inv_mean_exp_decay_gamma_nine_tenths_all
+
+/-! ## 91. Canonical Statement Confirmation & Axiom Audit (`Collatz.QuantileCycleObstructions` — **LOCAL `3`-ADIC SUBLEVEL MEMORY PRINCIPLE: ZERO-`n_max` QUANTILE COMPLEXITY, GEOMETRIC-MEAN ENTROPY ELIMINATIONS, & SPIKY-STRIP FINITENESS PAST `9/4` AT `C = 91/40 = 2.275` & ZERO-PNT `2249/1000`**) -/
+
+section QuantileCycleObstructionsAudit
+
+open scoped BigOperators
+
+/-- Canonical unfolded statement check for the Local `3`-Adic Sublevel Word Injection (zero `n_max`):
+for any primitive odd Syracuse `k`-cycle and `R - syrCycleMin n₀ k < 2 * 3^r`, `j ↦ syrBackwardWord n₀ k r j`
+is injective on `{j < k | syracuseIter j n₀ ≤ R}` and bounds its cardinality by `syrCycleValFactorCount`. -/
+theorem canonical_syracuse_cycle_sublevel_word_inj {n₀ k R r : ℕ}
+    (hodd : Odd n₀) (hk : 0 < k) (hcyc : syracuseIter k n₀ = n₀)
+    (hprim : ∀ i < k, ∀ j < k, syracuseIter i n₀ = syracuseIter j n₀ → i = j)
+    (hspan : R - syrCycleMin n₀ k < 2 * 3 ^ r) :
+    Set.InjOn (fun j => syrValWord n₀ r ((j + k - r % k) % k))
+      (((Finset.range k).filter (fun j => syracuseIter j n₀ ≤ R) : Finset ℕ) : Set ℕ) ∧
+    ((Finset.range k).filter (fun j => syracuseIter j n₀ ≤ R)).card ≤
+      syrCycleValFactorCount n₀ k r :=
+  ⟨syracuse_cycle_sublevel_word_inj hodd hk hcyc hprim hspan,
+   syracuse_cycle_sublevel_card_le_factorCount hodd hk hcyc hprim hspan⟩
+
+/-- Canonical unfolded statement check for Zero-`n_max` Quantile Sub-Exponential Complexity `Set.Finite`
+(any `α`-fraction below `C₀ * n_min^B` with arbitrarily large `n_max`!). -/
+theorem canonical_quantile_syracuse_cycle_subexp_complexity_finite {α C₀ B A c₁ γ : ℝ}
+    (hα : 0 < α) (hC₀ : 1 ≤ C₀) (hB : 1 ≤ B) (hA : 1 ≤ A) (hc₁ : 0 < c₁)
+    (hγ0 : 0 < γ) (hγ1 : γ < 1) :
+    Set.Finite {p : ℕ × ℕ | 1 < p.1 ∧ Odd p.1 ∧ 0 < p.2 ∧ syracuseIter p.2 p.1 = p.1 ∧
+      (∀ i < p.2, ∀ j < p.2, syracuseIter i p.1 = syracuseIter j p.1 → i = j) ∧
+      α * (p.2 : ℝ) ≤
+        (((Finset.range p.2).filter (fun j =>
+          syracuseIter j p.1 ≤ ⌊C₀ * (syrCycleMin p.1 p.2 : ℝ) ^ B⌋₊)).card : ℝ) ∧
+      (∀ r : ℕ, 1 ≤ r → (syrCycleValFactorCount p.1 p.2 r : ℝ) ≤ A * Real.exp (c₁ * (r : ℝ) ^ γ))} :=
+  quantile_syracuse_cycle_subexp_complexity_finite hα hC₀ hB hA hc₁ hγ0 hγ1
+
+/-- Canonical unfolded statement check for all three Zero-`n_max` Geometric-Mean `Set.Finite` theorems
+(`{1, B}` for `B ≥ 22`, infinite alphabet `{1} ∪ [B, ∞)` for `B ≥ 32`, and sticky `{1, 2}` with
+`syrCycleTransitionCount ≤ (28/1000) * k`), directly on `∏_{j < k} n_j ≤ (C₀ * n_min)^k`. -/
+theorem canonical_geomMean_syracuse_cycle_three_families_finite {C₀ : ℝ} (hC₀ : 1 ≤ C₀) :
+    (∀ {B : ℕ}, 22 ≤ B →
+      Set.Finite {p : ℕ × ℕ | 1 < p.1 ∧ Odd p.1 ∧ 0 < p.2 ∧ syracuseIter p.2 p.1 = p.1 ∧
+        (∀ i < p.2, ∀ j < p.2, syracuseIter i p.1 = syracuseIter j p.1 → i = j) ∧
+        (∏ j ∈ Finset.range p.2, (syracuseIter j p.1 : ℝ)) ≤ (C₀ * (syrCycleMin p.1 p.2 : ℝ)) ^ p.2 ∧
+        (∀ j < p.2, syracuseVal (syracuseIter j p.1) = 1 ∨ syracuseVal (syracuseIter j p.1) = B)}) ∧
+    (∀ {B : ℕ}, 32 ≤ B →
+      Set.Finite {p : ℕ × ℕ | 1 < p.1 ∧ Odd p.1 ∧ 0 < p.2 ∧ syracuseIter p.2 p.1 = p.1 ∧
+        (∀ i < p.2, ∀ j < p.2, syracuseIter i p.1 = syracuseIter j p.1 → i = j) ∧
+        (∏ j ∈ Finset.range p.2, (syracuseIter j p.1 : ℝ)) ≤ (C₀ * (syrCycleMin p.1 p.2 : ℝ)) ^ p.2 ∧
+        (∀ j < p.2, syracuseVal (syracuseIter j p.1) = 1 ∨ B ≤ syracuseVal (syracuseIter j p.1))}) ∧
+    Set.Finite {p : ℕ × ℕ | 1 < p.1 ∧ Odd p.1 ∧ 0 < p.2 ∧ syracuseIter p.2 p.1 = p.1 ∧
+      (∀ i < p.2, ∀ j < p.2, syracuseIter i p.1 = syracuseIter j p.1 → i = j) ∧
+      (∏ j ∈ Finset.range p.2, (syracuseIter j p.1 : ℝ)) ≤ (C₀ * (syrCycleMin p.1 p.2 : ℝ)) ^ p.2 ∧
+      (∀ j < p.2, syracuseVal (syracuseIter j p.1) = 1 ∨ syracuseVal (syracuseIter j p.1) = 2) ∧
+      (syrCycleTransitionCount p.1 p.2 : ℝ) ≤ (28 / 1000 : ℝ) * (p.2 : ℝ)} :=
+  ⟨fun hB => geomMean_syracuse_cycle_twoVal_ge22_finite hC₀ hB,
+   fun hB => geomMean_syracuse_cycle_ge32_tail_finite hC₀ hB,
+   geomMean_syracuse_cycle_sticky_binary_finite hC₀⟩
+
+/-- Canonical unfolded statement check for the Arbitrary `α`-Quantile Empirical Entropy Floor
+(zero `n_max` assumption, preserving `κ = 7.39` threshold `(100/839) log 3`). -/
+theorem canonical_quantile_syracuse_cycle_emp_entropy_lower {α C₀ ε : ℝ}
+    (hα : 0 < α) (hC₀ : 1 ≤ C₀) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {n₀ k : ℕ}, 1 < n₀ → Odd n₀ → 0 < k → syracuseIter k n₀ = n₀ →
+      (∀ i < k, ∀ j < k, syracuseIter i n₀ = syracuseIter j n₀ → i = j) →
+      N₀ ≤ syrCycleMin n₀ k →
+      α * (k : ℝ) ≤
+        (((Finset.range k).filter (fun j =>
+          syracuseIter j n₀ ≤ ⌊C₀ * (syrCycleMin n₀ k : ℝ)⌋₊)).card : ℝ) →
+      α * ((100 : ℝ) * Real.log 3 / 839) - ε ≤ syrCycleEmpEntropy n₀ k :=
+  quantile_syracuse_cycle_emp_entropy_lower hα hC₀ hε
+
+/-- Canonical unfolded statement check for Spiky-Strip Finiteness strictly past `9/4` at `C = 91/40`
+(`κ = 7.39`) and zero-PNT `C = 2249/1000` (`κ = 8.20`) with UNBOUNDED `n_max` and up to
+`k / (2 * (Nat.clog 3 (3 * n_min) + 2))` arbitrarily tall spikes, directly on raw `Finset.range k` filter. -/
+theorem canonical_syracuse_cycles_spiky_strip_91_40_and_2249_finite :
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧ ∃ k : ℕ, 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+      ((Finset.range k).filter (fun j => 91 * syrCycleMin n₀ k < 40 * syracuseIter j n₀)).card ≤
+        k / (2 * (Nat.clog 3 (3 * syrCycleMin n₀ k) + 2))} ∧
+    Set.Finite {n₀ : ℕ | 1 < n₀ ∧ Odd n₀ ∧ ∃ k : ℕ, 0 < k ∧ syracuseIter k n₀ = n₀ ∧
+      ((Finset.range k).filter (fun j => 2249 * syrCycleMin n₀ k < 1000 * syracuseIter j n₀)).card ≤
+        k / (2 * (Nat.clog 3 (3 * syrCycleMin n₀ k) + 2))} :=
+  ⟨syracuse_cycles_spiky_strip_91_40_finite, syracuse_cycles_spiky_strip_2249_explicit_finite⟩
+
+end QuantileCycleObstructionsAudit
+
+#print axioms CollatzAudit.canonical_syracuse_cycle_sublevel_word_inj
+#print axioms CollatzAudit.canonical_quantile_syracuse_cycle_subexp_complexity_finite
+#print axioms CollatzAudit.canonical_geomMean_syracuse_cycle_three_families_finite
+#print axioms CollatzAudit.canonical_quantile_syracuse_cycle_emp_entropy_lower
+#print axioms CollatzAudit.canonical_syracuse_cycles_spiky_strip_91_40_and_2249_finite
+#print axioms syrPredPos
+#print axioms syrBackwardWord
+#print axioms syrSublevelSet
+#print axioms syrCycleAvgLogRatio
+#print axioms syrCycleExceedCount
+#print axioms syrGoodWindowSet
+#print axioms syracuseIter_le_two_pow_mul
+#print axioms syracuse_cycle_n0_le_two_pow_mul_min
+#print axioms syrCycleAvgLogRatio_le_iff_prod_le
+#print axioms syracuse_cycle_sublevel_word_inj
+#print axioms syracuse_cycle_sublevel_card_le_factorCount
+#print axioms quantile_syracuse_cycle_factorCount_exp_lower
+#print axioms quantile_syracuse_cycle_subexp_complexity_period_le
+#print axioms quantile_syracuse_cycle_subexp_complexity_finite
+#print axioms quantile_syracuse_cycle_poly_complexity_stretched_exp_period_le
+#print axioms quantile_syracuse_cycle_poly_complexity_stretched_exp_finite
+#print axioms syracuse_cycle_sublevel_log_card_le_cross_entropy
+#print axioms syracuse_cycle_sublevel_log_card_le_emp_entropy
+#print axioms syracuse_cycle_sublevel_log_card_le_markov_cross_entropy
+#print axioms log_markov_sublevel_card_ge
+#print axioms geomMean_syracuse_cycle_twoVal_ge22_period_le
+#print axioms geomMean_syracuse_cycle_twoVal_ge22_finite
+#print axioms geomMean_syracuse_cycle_ge32_tail_period_le
+#print axioms geomMean_syracuse_cycle_ge32_tail_finite
+#print axioms geomMean_syracuse_cycle_sticky_binary_period_le
+#print axioms geomMean_syracuse_cycle_sticky_binary_finite
+#print axioms quantile_syracuse_cycle_emp_entropy_lower
+#print axioms syrGoodWindowSet_card_ge
+#print axioms syrGoodWindowSet_card_le_validStripWords
+#print axioms syracuse_primitive_cycles_spiky_strip_finite_of_cert
+#print axioms syracuse_cycles_spiky_strip_finite_of_cert
+#print axioms syracuse_cycles_spiky_strip_91_40_finite
+#print axioms syracuse_primitive_cycles_spiky_strip_91_40_finite
+#print axioms syracuse_cycles_spiky_strip_2249_explicit_finite
+#print axioms syracuse_primitive_cycles_spiky_strip_2249_explicit_finite
+
+/-! ## 92. Canonical Statement Confirmation & Axiom Audit (`Collatz.CollatzAlmostBoundedCLT` — **THEOREM 7.3 ZERO-`ε`-GAP ALMOST-BOUNDED LAGARIAS–WEISS GAUSSIAN CLT FOR EVERY `f(n) → ∞` WITH `log(f n) = o(√(log n))` & COROLLARY 7.4 `CollatzConjecture →` FULL `ε = 0` TOTAL-STOPPING-TIME LAGARIAS–WEISS 1992 CONJECTURE**) -/
+
+section CollatzAlmostBoundedCLTAudit
+
+open scoped Classical
+
+/-- Canonical zero-custom-definition statement check for **Theorem 7.3 (Standard Collatz Zero-`ε`-Gap
+Lagarias–Weiss Gaussian CLT)** across ALL positive integers `n ∈ [1, X]`, directly on raw
+`collatzStep`, `Finset.Icc 1 X`, explicit Lagarias–Weiss constants `μ = 3 / log(4/3)` &
+`σ = √2 log 6 / (log(4/3))^{3/2}`, and ANY canonical Gaussian CDF `Φ` solving the Gaussian ODE! -/
+theorem canonical_lagarias_weiss_almost_bounded_standard_clt {f : ℕ → ℝ}
+    (hf_top : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_slow : Filter.Tendsto (fun n : ℕ => Real.log (f n) / Real.sqrt (Real.log (n : ℝ))) Filter.atTop (nhds 0))
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let μ : ℝ := 3 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 6 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ∃ k : ℕ, (k : ℝ) ≤ μ * Real.log (n : ℝ) + t * σ * Real.sqrt (Real.log (n : ℝ)) ∧
+          ((T^[k]) n : ℝ) ≤ f n)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_almost_bounded_standard_clt hf_top hf_slow t
+
+/-- Canonical zero-custom-definition statement check for **Theorem 7.3 (Compressed Collatz Zero-`ε`-Gap
+Lagarias–Weiss Gaussian CLT)** across ALL positive integers `n ∈ [1, X]`, directly on raw `compStep`,
+`Finset.Icc 1 X`, explicit `μ = 2 / log(4/3)` & `σ = √2 log 3 / (log(4/3))^{3/2}`, and ANY `Φ`. -/
+theorem canonical_lagarias_weiss_almost_bounded_compressed_clt {f : ℕ → ℝ}
+    (hf_top : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_slow : Filter.Tendsto (fun n : ℕ => Real.log (f n) / Real.sqrt (Real.log (n : ℝ))) Filter.atTop (nhds 0))
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let Tc : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let μ : ℝ := 2 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 3 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ∃ k : ℕ, (k : ℝ) ≤ μ * Real.log (n : ℝ) + t * σ * Real.sqrt (Real.log (n : ℝ)) ∧
+          ((Tc^[k]) n : ℝ) ≤ f n)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_almost_bounded_compressed_clt hf_top hf_slow t
+
+/-- Canonical zero-custom-definition statement check for **Theorem 7.3 (Syracuse Zero-`ε`-Gap
+Lagarias–Weiss Gaussian CLT)** across odd integers `N ∈ [1, X]`, directly on `(Finset.Icc 1 X).filter Odd`,
+explicit `μ = 1 / log(4/3)` & `σ = √2 log 2 / (log(4/3))^{3/2}`, and ANY canonical Gaussian CDF `Φ`. -/
+theorem canonical_lagarias_weiss_almost_bounded_syracuse_clt {f : ℕ → ℝ}
+    (hf_top : Filter.Tendsto f Filter.atTop Filter.atTop)
+    (hf_slow : Filter.Tendsto (fun n : ℕ => Real.log (f n) / Real.sqrt (Real.log (n : ℝ))) Filter.atTop (nhds 0))
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let μ : ℝ := 1 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 2 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+        ∃ j : ℕ, (j : ℝ) ≤ μ * Real.log (N : ℝ) + t * σ * Real.sqrt (Real.log (N : ℝ)) ∧
+          (syracuseIter j N : ℝ) ≤ f N)).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ)))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact lagarias_weiss_almost_bounded_syracuse_clt hf_top hf_slow t
+
+/-- Canonical zero-custom-definition statement check for **Corollary 7.4 (Standard Collatz)**:
+assuming the raw canonical Collatz conjecture (`∀ n > 0, ∃ k, (T^[k]) n = 1`), the total stopping
+time to `1` across ALL positive integers `n ∈ [1, X]` converges in distribution to `Φ(t)`! -/
+theorem canonical_collatz_conjecture_implies_lagarias_weiss_clt
+    (hCC : ∀ n : ℕ, 0 < n → ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let T : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let μ : ℝ := 3 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 6 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ∃ k : ℕ, (k : ℝ) ≤ μ * Real.log (n : ℝ) + t * σ * Real.sqrt (Real.log (n : ℝ)) ∧
+          (T^[k]) n = 1)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact collatz_conjecture_implies_lagarias_weiss_clt hCC t
+
+/-- Canonical zero-custom-definition statement check for **Corollary 7.4 (Compressed Collatz)**:
+assuming the raw canonical Collatz conjecture, the compressed total stopping time to `1` across ALL
+positive integers `n ∈ [1, X]` converges in distribution to `Φ(t)`. -/
+theorem canonical_collatz_conjecture_implies_compressed_lagarias_weiss_clt
+    (hCC : ∀ n : ℕ, 0 < n → ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let Tc : ℕ → ℕ := fun m => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let μ : ℝ := 2 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 3 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((Finset.Icc 1 X).filter (fun n : ℕ =>
+        ∃ k : ℕ, (k : ℝ) ≤ μ * Real.log (n : ℝ) + t * σ * Real.sqrt (Real.log (n : ℝ)) ∧
+          (Tc^[k]) n = 1)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact collatz_conjecture_implies_compressed_lagarias_weiss_clt hCC t
+
+/-- Canonical zero-custom-definition statement check for **Corollary 7.4 (Syracuse)**:
+assuming the raw canonical Collatz conjecture, the Syracuse total stopping time to `1` across odd
+integers `N ∈ [1, X]` converges in distribution to `Φ(t)`. -/
+theorem canonical_collatz_conjecture_implies_syracuse_lagarias_weiss_clt
+    (hCC : ∀ n : ℕ, 0 < n → ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)
+    {Φ : ℝ → ℝ} (hΦ0 : Φ 0 = 1 / 2)
+    (hΦd : ∀ t : ℝ, HasDerivAt Φ ((1 / Real.sqrt (2 * Real.pi)) * Real.exp (-(t ^ 2 / 2))) t)
+    (t : ℝ) :
+    let μ : ℝ := 1 / Real.log (4 / 3 : ℝ)
+    let σ : ℝ := Real.sqrt 2 * Real.log 2 / (Real.log (4 / 3 : ℝ) * Real.sqrt (Real.log (4 / 3 : ℝ)))
+    Filter.Tendsto (fun X : ℕ =>
+      (((((Finset.Icc 1 X).filter Odd).filter (fun N : ℕ =>
+        ∃ j : ℕ, (j : ℝ) ≤ μ * Real.log (N : ℝ) + t * σ * Real.sqrt (Real.log (N : ℝ)) ∧
+          syracuseIter j N = 1)).card : ℝ) /
+        (((Finset.Icc 1 X).filter Odd).card : ℝ)))
+      Filter.atTop (nhds (Φ t)) := by
+  have hΦeq : Φ = gaussianCDF := gaussianCDF_unique hΦ0 hΦd
+  subst hΦeq
+  exact collatz_conjecture_implies_syracuse_lagarias_weiss_clt hCC t
+
+end CollatzAlmostBoundedCLTAudit
+
+#print axioms CollatzAudit.canonical_lagarias_weiss_almost_bounded_standard_clt
+#print axioms CollatzAudit.canonical_lagarias_weiss_almost_bounded_compressed_clt
+#print axioms CollatzAudit.canonical_lagarias_weiss_almost_bounded_syracuse_clt
+#print axioms CollatzAudit.canonical_collatz_conjecture_implies_lagarias_weiss_clt
+#print axioms CollatzAudit.canonical_collatz_conjecture_implies_compressed_lagarias_weiss_clt
+#print axioms CollatzAudit.canonical_collatz_conjecture_implies_syracuse_lagarias_weiss_clt
+#print axioms lagarias_weiss_almost_bounded_syracuse_clt
+#print axioms lagarias_weiss_almost_bounded_compressed_clt_odd_Icc
+#print axioms lagarias_weiss_almost_bounded_standard_clt_odd_Icc
+#print axioms lagarias_weiss_almost_bounded_compressed_clt
+#print axioms lagarias_weiss_almost_bounded_standard_clt
+#print axioms collatz_conjecture_implies_lagarias_weiss_clt
+#print axioms collatz_conjecture_implies_compressed_lagarias_weiss_clt
+#print axioms collatz_conjecture_implies_syracuse_lagarias_weiss_clt
+
+/-! ## 93. Canonical Statement Confirmation & Axiom Audit (`Collatz.CollatzSemigroup` — **FARKAS (2005) WEAK `3x + 1` CONJECTURE & APPLEGATE–LAGARIAS (2006) COMPLETE CLASSIFICATION OF THE `3x + 1` SEMIGROUP `S` AND WILD SEMIGROUP `W`**) -/
+
+section CollatzSemigroupAudit
+
+/-- Canonical zero-custom-definition statement check for **Applegate–Lagarias (2006) Theorem 1.1**:
+both `Submonoid.closure` and `Subsemigroup.closure` of `{2} ∪ {(2k+1)/(3k+2) | k : ℕ}` in `ℚ`
+equal `{q : ℚ | 0 < q ∧ ¬ (3 ∣ q.den)}`! -/
+theorem canonical_collatzSemigroup_eq_pos_three_local (q : ℚ) :
+    let G : Set ℚ := {(2 : ℚ)} ∪ Set.range (fun k : ℕ => ((2 * k + 1 : ℕ) : ℚ) / ((3 * k + 2 : ℕ) : ℚ))
+    (q ∈ Submonoid.closure G ↔ 0 < q ∧ ¬ (3 ∣ q.den)) ∧
+    (q ∈ Subsemigroup.closure G ↔ 0 < q ∧ ¬ (3 ∣ q.den)) :=
+  ⟨collatzSemigroup_eq_pos_three_local q,
+   mem_collatzSubsemigroup_iff.trans (collatzSemigroup_eq_pos_three_local q)⟩
+
+/-- Canonical zero-custom-definition statement check for **Farkas's Weak `3x + 1` Conjecture**:
+every positive integer `n` belongs to the multiplicative subsemigroup of `ℚ` generated by
+`{2} ∪ {(2k+1)/(3k+2) | k : ℕ}`. -/
+theorem canonical_weak_collatz_conjecture (n : ℕ) (hn : 0 < n) :
+    (n : ℚ) ∈ Subsemigroup.closure
+      ({(2 : ℚ)} ∪ Set.range (fun k : ℕ => ((2 * k + 1 : ℕ) : ℚ) / ((3 * k + 2 : ℕ) : ℚ))) :=
+  mem_collatzSubsemigroup_iff.mpr (weak_collatz_conjecture n hn)
+
+/-- Canonical zero-custom-definition statement check for **Applegate–Lagarias (2006) Theorem 1.2 &
+the Wild Numbers Conjecture**: both `Submonoid.closure` and `Subsemigroup.closure` of
+`{1/2} ∪ {(3k+2)/(2k+1) | k : ℕ}` in `ℚ` equal `{q : ℚ | 0 < q ∧ ¬ (3 ∣ q.num.natAbs)}`, and on `ℕ`
+this is `{n : ℕ | 0 < n ∧ ¬ (3 ∣ n)}`. -/
+theorem canonical_wildSemigroup_eq_pos_three_not_dvd_num :
+    let W : Set ℚ := {((2 : ℚ)⁻¹)} ∪ Set.range (fun k : ℕ => ((3 * k + 2 : ℕ) : ℚ) / ((2 * k + 1 : ℕ) : ℚ))
+    (∀ q : ℚ, q ∈ Submonoid.closure W ↔ 0 < q ∧ ¬ (3 ∣ q.num.natAbs)) ∧
+    (∀ q : ℚ, q ∈ Subsemigroup.closure W ↔ 0 < q ∧ ¬ (3 ∣ q.num.natAbs)) ∧
+    (∀ n : ℕ, (n : ℚ) ∈ Subsemigroup.closure W ↔ 0 < n ∧ ¬ (3 ∣ n)) :=
+  ⟨wildSemigroup_eq_pos_three_not_dvd_num,
+   fun q => mem_wildSubsemigroup_iff.trans (wildSemigroup_eq_pos_three_not_dvd_num q),
+   fun n => mem_wildSubsemigroup_iff.trans (wild_numbers_conjecture n)⟩
+
+/-- Canonical zero-custom-definition statement check for the exact unit group `S ∩ W` (`v₃(q) = 0`)
+and full positive-rational quotient generation `S / S = ℚ_{>0}`. -/
+theorem canonical_collatzSemigroup_unit_group_and_div :
+    let G : Set ℚ := {(2 : ℚ)} ∪ Set.range (fun k : ℕ => ((2 * k + 1 : ℕ) : ℚ) / ((3 * k + 2 : ℕ) : ℚ))
+    let W : Set ℚ := {((2 : ℚ)⁻¹)} ∪ Set.range (fun k : ℕ => ((3 * k + 2 : ℕ) : ℚ) / ((2 * k + 1 : ℕ) : ℚ))
+    (∀ q : ℚ, (q ∈ Submonoid.closure G ∧ q ∈ Submonoid.closure W) ↔
+      0 < q ∧ ¬ (3 ∣ q.num.natAbs) ∧ ¬ (3 ∣ q.den)) ∧
+    (∀ q : ℚ, 0 < q → ∃ s₁ ∈ Submonoid.closure G, ∃ s₂ ∈ Submonoid.closure G, q = s₁ / s₂) :=
+  ⟨mem_collatzSemigroup_and_wildSemigroup_iff, fun _ hq => collatzSemigroup_div_eq_pos hq⟩
+
+/-- Canonical zero-custom-definition statement check linking raw `collatzStep` reachability of `1`
+directly to membership in `Subsemigroup.closure ({2} ∪ {(2k+1)/(3k+2)})`. -/
+theorem canonical_reachesOne_mem_collatzSemigroup {n : ℕ} (hn : 0 < n)
+    (h : ∃ k : ℕ, ((fun m => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1) :
+    (n : ℚ) ∈ Subsemigroup.closure
+      ({(2 : ℚ)} ∪ Set.range (fun k : ℕ => ((2 * k + 1 : ℕ) : ℚ) / ((3 * k + 2 : ℕ) : ℚ))) :=
+  mem_collatzSubsemigroup_iff.mpr (reachesOne_mem_collatzSemigroup hn h)
+
+end CollatzSemigroupAudit
+
+#print axioms CollatzAudit.canonical_collatzSemigroup_eq_pos_three_local
+#print axioms CollatzAudit.canonical_weak_collatz_conjecture
+#print axioms CollatzAudit.canonical_wildSemigroup_eq_pos_three_not_dvd_num
+#print axioms CollatzAudit.canonical_collatzSemigroup_unit_group_and_div
+#print axioms CollatzAudit.canonical_reachesOne_mem_collatzSemigroup
+#print axioms collatzGen
+#print axioms wildGen
+#print axioms collatzGenSet
+#print axioms wildGenSet
+#print axioms collatzSemigroup
+#print axioms wildSemigroup
+#print axioms collatzSubsemigroup
+#print axioms wildSubsemigroup
+#print axioms collatzGen_zero
+#print axioms wildGen_zero
+#print axioms collatzGen_pos
+#print axioms wildGen_pos
+#print axioms collatzGen_inv
+#print axioms wildGen_inv
+#print axioms two_mem_collatzSemigroup
+#print axioms collatzGen_mem_collatzSemigroup
+#print axioms inv_two_mem_collatzSemigroup
+#print axioms inv_two_mem_wildSemigroup
+#print axioms wildGen_mem_wildSemigroup
+#print axioms two_mem_wildSemigroup
+#print axioms one_mem_collatzSubsemigroup
+#print axioms one_mem_wildSubsemigroup
+#print axioms mem_collatzSubsemigroup_iff
+#print axioms mem_wildSubsemigroup_iff
+#print axioms inv_mem_wildSemigroup_of_mem_collatzSemigroup
+#print axioms inv_mem_collatzSemigroup_of_mem_wildSemigroup
+#print axioms inv_mem_collatzSemigroup_iff
+#print axioms mem_wildSemigroup_iff_inv_mem_collatzSemigroup
+#print axioms pos_of_mem_collatzSemigroup
+#print axioms pos_of_mem_wildSemigroup
+#print axioms not_three_dvd_den_of_mem_collatzSemigroup
+#print axioms not_three_dvd_num_of_mem_wildSemigroup
+#print axioms three_not_mem_wildSemigroup
+#print axioms mem_collatzSemigroup_of_collatzStep
+#print axioms reachesOne_mem_collatzSemigroup
+#print axioms collatzConjecture_implies_weak
+#print axioms three_mem_collatzSemigroup
+#print axioms inv_five_mem_collatzSemigroup
+#print axioms wild_numbers_conjecture
+#print axioms wildSemigroup_contains_all_primes_ne_three
+#print axioms weak_collatz_conjecture
+#print axioms collatzSemigroup_eq_pos_three_local
+#print axioms wildSemigroup_eq_pos_three_not_dvd_num
+#print axioms mem_collatzSemigroup_and_wildSemigroup_iff
+#print axioms unit_mem_collatzSemigroup_iff
+#print axioms collatzSemigroup_ne_wildSemigroup
+#print axioms inv_three_mem_wildSemigroup
+#print axioms inv_three_not_mem_collatzSemigroup
+#print axioms collatzSemigroup_div_eq_pos
+#print axioms wildSemigroup_div_eq_pos
+#print axioms exists_mem_collatzSemigroup_mul_wildSemigroup
+
+/-! ## 94. Canonical Statement Confirmation & Axiom Audit (`Collatz.StoppingTimeSpectrum` — **COMPLETE BEATTY-SEQUENCE SPECTRUM DICHOTOMY OF REAL COLLATZ STOPPING TIMES `σ(n)`, PURE-KERNEL OEIS A076227 BALLOT COUNTS, RANEY CYCLE LEMMA, & EXACT SHANNON-ENTROPY DECAY RATE**) -/
+
+section StoppingTimeSpectrumAudit
+
+open scoped Classical
+
+/-- Canonical unfolded statement check for the exact Beatty-sequence support of Terras stopping-time
+densities: `0 < terrasDensity k ↔ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1`. -/
+theorem canonical_terrasDensity_pos_iff_isBeatty32 (k : ℕ) :
+    0 < terrasDensity k ↔ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1 :=
+  terrasDensity_pos_iff_isBeatty32 k
+
+/-- Canonical unfolded statement check for the complete binary spectrum dichotomy of REAL Collatz
+stopping times `σ(n)` plus exact emptiness of all `567` forbidden stopping times `k ≤ 1538`. -/
+theorem canonical_real_stoppingTime_spectrum_dichotomy :
+    (∀ k : ℕ, 1 ≤ k →
+      ((∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1) ∧ 0 < terrasDensity k ∧
+        Filter.Tendsto
+          (fun X : ℕ =>
+            (((Finset.Icc 2 X).filter
+              (fun n => HasFiniteStoppingTime n ∧ stoppingTime n = k)).card : ℝ) / (X : ℝ))
+          Filter.atTop (nhds (terrasDensity k))) ∨
+      ((¬ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1) ∧ terrasDensity k = 0 ∧
+        Set.Finite {n : ℕ | 2 ≤ n ∧ HasFiniteStoppingTime n ∧ stoppingTime n = k})) ∧
+    (∀ k : ℕ, k ≤ 1538 → (¬ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1) →
+      {n : ℕ | 2 ≤ n ∧ HasFiniteStoppingTime n ∧ stoppingTime n = k} = ∅) ∧
+    (((Finset.Icc 1 1538).filter (fun k => ¬ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1)).card = 567) :=
+  ⟨real_stoppingTime_spectrum_dichotomy,
+   fun _ hk hnot => real_stoppingTime_fiber_empty_of_not_isBeatty32_le_1538 hk hnot,
+   card_not_isBeatty32_1538⟩
+
+/-- Canonical unfolded statement check for the exact asymptotic densities of allowed (`log 2 / log 3`)
+and forbidden (`1 - log 2 / log 3`) Collatz stopping-time levels. -/
+theorem canonical_tendsto_beatty32_and_nonBeatty32_density :
+    Filter.Tendsto
+      (fun K : ℕ =>
+        (((Finset.Icc 1 K).filter (fun k => ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1)).card : ℝ) / (K : ℝ))
+      Filter.atTop (nhds (Real.log 2 / Real.log 3)) ∧
+    Filter.Tendsto
+      (fun K : ℕ =>
+        (((Finset.Icc 1 K).filter (fun k => ¬ ∃ o : ℕ, k = Nat.log 2 (3 ^ o) + 1)).card : ℝ) / (K : ℝ))
+      Filter.atTop (nhds (1 - Real.log 2 / Real.log 3)) :=
+  ⟨tendsto_beatty32_density, tendsto_nonBeatty32_density⟩
+
+/-- Canonical unfolded statement check for the Raney Cycle Lemma ballot sandwich and exact
+pure-kernel OEIS A076227 counts up to `o = 16` (`k = 26`, `108,950` classes). -/
+theorem canonical_oeis_A076227_and_raney_bounds :
+    (∀ o : ℕ, 1 ≤ o →
+      let L := Nat.log 2 (3 ^ o)
+      Nat.choose L o ≤ L * (terrasStopClasses (L + 1)).card ∧
+      (terrasStopClasses (L + 1)).card ≤ Nat.choose L o) ∧
+    (terrasStopClasses 1).card = 1 ∧
+    (terrasStopClasses 26).card = 108950 :=
+  ⟨fun _ ho => raney_ballot_bounds ho, oeis_A076227_table.1, oeis_A076227_table.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+/-- Canonical unfolded statement check for the exact Shannon-entropy logarithmic decay rate of
+Terras stopping-time densities along the Beatty spectrum `B(o) = Nat.log 2 (3 ^ o) + 1`. -/
+theorem canonical_tendsto_log_terrasDensity_div_beatty32 :
+    let θ : ℝ := Real.log 2 / Real.log 3
+    Filter.Tendsto
+      (fun o : ℕ => Real.log (terrasDensity (Nat.log 2 (3 ^ o) + 1)) / ((Nat.log 2 (3 ^ o) + 1 : ℕ) : ℝ))
+      Filter.atTop (nhds (-Real.log 2 + (-θ * Real.log θ - (1 - θ) * Real.log (1 - θ)))) :=
+  tendsto_log_terrasDensity_div_beatty32
+
+end StoppingTimeSpectrumAudit
+
+#print axioms CollatzAudit.canonical_terrasDensity_pos_iff_isBeatty32
+#print axioms CollatzAudit.canonical_real_stoppingTime_spectrum_dichotomy
+#print axioms CollatzAudit.canonical_tendsto_beatty32_and_nonBeatty32_density
+#print axioms CollatzAudit.canonical_oeis_A076227_and_raney_bounds
+#print axioms CollatzAudit.canonical_tendsto_log_terrasDensity_div_beatty32
+#print axioms beatty32
+#print axioms isBeatty32
+#print axioms boolPrefixWeight
+#print axioms boolWordWeight
+#print axioms ballotWords
+#print axioms ballotRec
+#print axioms nextBallotRowFrom
+#print axioms ballotRow
+#print axioms ballotDP
+#print axioms ballotCount32
+#print axioms binEntropy
+#print axioms terrasEntropyRate
+#print axioms beatty32_zero
+#print axioms beatty32_one
+#print axioms beatty32_pos
+#print axioms two_pow_pred_le_three_pow
+#print axioms three_pow_lt_two_pow_beatty32
+#print axioms beatty32_eq_iff
+#print axioms beatty32_strictMono
+#print axioms beatty32_injective
+#print axioms o_le_natLog_two_three_pow
+#print axioms o_lt_beatty32
+#print axioms two_pow_pred_lt_three_pow
+#print axioms even_last_step_of_mem_terrasStopClasses
+#print axioms eq_beatty32_of_mem_terrasStopClasses
+#print axioms isBeatty32_of_mem_terrasStopClasses
+#print axioms mem_terrasStopClasses_beatty32_iff
+#print axioms terrasStopClasses_eq_empty_of_not_isBeatty32
+#print axioms terrasDensity_eq_zero_of_not_isBeatty32
+#print axioms one_le_card_terrasStopClasses_beatty32
+#print axioms terrasDensity_pos_of_isBeatty32
+#print axioms terrasDensity_pos_iff_isBeatty32
+#print axioms terrasDensity_eq_zero_iff_not_isBeatty32
+#print axioms isBeatty32_coeffStoppingTime
+#print axioms lt_threshold_of_stoppingTime_eq_not_isBeatty32
+#print axioms real_stoppingTime_fiber_finite_of_not_isBeatty32
+#print axioms real_stoppingTime_ne_of_not_isBeatty32_le_1538
+#print axioms real_stoppingTime_fiber_empty_of_not_isBeatty32_le_1538
+#print axioms real_stoppingTime_spectrum_dichotomy
+#print axioms beatty32_le_iff
+#print axioms card_isBeatty32_Icc
+#print axioms card_not_isBeatty32_Icc
+#print axioms card_isBeatty32_1538
+#print axioms card_not_isBeatty32_1538
+#print axioms natLog_three_two_pow_bounds
+#print axioms tendsto_beatty32_density
+#print axioms tendsto_nonBeatty32_density
+#print axioms ballotDP_eq_ballotRec
+#print axioms card_ballotWords_eq_ballotRec
+#print axioms card_terrasStopClasses_beatty32_eq_ballotWords
+#print axioms card_terrasStopClasses_beatty32_eq_ballotCount32
+#print axioms ballotDP_0
+#print axioms ballotDP_1
+#print axioms ballotDP_2
+#print axioms ballotDP_3
+#print axioms ballotDP_4
+#print axioms ballotDP_5
+#print axioms ballotDP_6
+#print axioms ballotDP_7
+#print axioms ballotDP_8
+#print axioms ballotDP_9
+#print axioms ballotDP_10
+#print axioms ballotDP_11
+#print axioms ballotDP_12
+#print axioms ballotDP_13
+#print axioms ballotDP_14
+#print axioms ballotDP_15
+#print axioms ballotDP_16
+#print axioms oeis_A076227_table
+#print axioms raney_ballot_bounds
+#print axioms terrasDensity_raney_sandwich
+#print axioms terrasDensity_le_rhoHalf_pow
+#print axioms choose_binEntropy_sandwich
+#print axioms tendsto_log_terrasDensity_div_beatty32
 
 end CollatzAudit
