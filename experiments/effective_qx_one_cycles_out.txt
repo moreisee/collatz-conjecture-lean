@@ -1,0 +1,154 @@
+====================================================================================
+REPORT BM: UNCONDITIONAL EFFECTIVE 1-CYCLE CLASSIFICATION FOR 3x+-1, 5x+-1, 7x+-1
+           VIA MULTI-NODE REAL-VARIABLE RHIN INTEGRALS & STRICT-SIGN NON-VANISHING
+====================================================================================
+
+------------------------------------------------------------------------------------
+[BM1.1] UNCONDITIONAL 3x+-1 1-CYCLE CLASSIFICATION VIA Collatz/RhinLog23.lean
+------------------------------------------------------------------------------------
+Exact 1-cycle equation for T_{q, eps}(n) = n/2 (even) else (q*n + eps)/2 (q odd >= 3):
+  eps*(2^S - q^k) * x_0 = (q^k - 2^k) / (q - 2)
+  (q - 2)*x_0 + eps     = eps * 2^k * (2^{S - k} - 1) / (2^S - q^k)
+  Subtlety #1: divisibility by (q-2) is STRICTLY STRONGER than |2^S-q^k| | (2^{S-k}-1)
+               (e.g. q=5, eps=-1, k=1, S=1: (5-2)=3 | 0 yet x_0 = 1/3 not in Z).
+  Subtlety #2: for 3x-1, S=k gives trivial k-fold repeats (k, k, x_0=1) of {1};
+               every primitive 1-cycle with S > k satisfies |2^S - q^k| <= 2^{S-k} - 1:
+    eps = -1 (q^k > 2^S): 0 < k log q - S log 2 = log(1 + (q^k/2^S - 1)) < 2^{-k}
+    eps = +1 (2^S > q^k): 0 < S log 2 - k log q = -log(1 - (1 - q^k/2^S)) < 2^{1 - k} (k >= 1)
+
+Collatz/RhinLog23.lean explicit bound: 10^(-13) * k^(-13.3) <= |S log 2 - k log 3|:
+  3x - 1: 10^(-13) * k^(-13.3) > 2^(-k)     for ALL k >= 138  ==>  K_max(3x-1) = 137
+  3x + 1: 10^(-13) * k^(-13.3) > 2^(1 - k)  for ALL k >= 139  ==>  K_max(3x+1) = 138
+  (Note: Collatz/FrobeniusPhiRhin.lean kappa=7.995 currently states existential 'exists c > 0',
+   whereas Collatz/RhinLog23.lean already exports the explicit constant 10^(-13)!)
+
+------------------------------------------------------------------------------------
+[BM1.2] 1-LOG BEUKERS-ALLADI-ROBINSON BASELINE & 3-NODE {2,q}-SMOOTH OBSTRUCTION
+------------------------------------------------------------------------------------
+1-log BAR integrals I_n(m) = int_0^1 x^n(1-x)^n / (m+x)^{n+1} dx = A_n log((m+1)/m) + B_n:
+  m=1 (log(2/1) = log 2): d_n*B_n in Z verified n=1..6 | f=-1.7627, Q=1.7627 | mu(1.08)=5.1637, mu(PNT)=4.6221
+  m=4 (log(5/4)        ): d_n*B_n in Z verified n=1..6 | f=-2.8873, Q=2.8873 | mu(1.08)=3.1952, mu(PNT)=3.0597
+  m=7 (log(8/7)        ): d_n*B_n in Z verified n=1..6 | f=-3.4001, Q=3.4001 | mu(1.08)=2.9310, mu(PNT)=2.8333
+  (1-log measures bound |p - q log(5/4)|, NOT the 2-log homogeneous form |S log 2 - k log 5|!)
+
+3-node {2,q}-smooth Rhin LP obstruction check (pure {2,5}-smooth and {2,7}-smooth):
+  3-node q=5 (5,8,10) linear factors:          f/M = -0.95719  (gap_PNT = +0.04281, FAILS by 4.3%)
+  3-node q=5 (5,8,10) + deg-2 factors (147): f/M = -0.97092  (gap_PNT = +0.02908, FAILS by 2.9%)
+  3-node q=7 (7,8,14) + deg-2 factors ( 53): f/M = -0.67541  (gap_PNT = +0.32459, FAILS by 32.5%)
+  Structural cause: 3-node {2,q}-smooth triples have span r3/r1 >= 2 and v_2(8)=3,
+  forcing too many factors relative to M (whereas (2,3,4) only needs v_2(4)=2).
+
+------------------------------------------------------------------------------------
+[BM1.3] BREAKTHROUGH: MULTI-NODE SMOOTH RHIN INTEGRALS FOR log 5 AND log 7!
+------------------------------------------------------------------------------------
+KEY IDEA: Enlarge to 4-node {2,3,5}-smooth and 5-node {2,3,5,7}-smooth clusters!
+Adding intermediate smooth nodes shrinks the total interval span r_{k+1}/r_1 from 2
+down to 4/3 ([15,16,18,20]) and 9/7 ([35,36,40,42,45]) while sharing prime factors
+across endpoints — smashing f/M far below -1.00 with PURE LINEAR FACTORS!
+
+>>> BASELINE {1,log2,log3} [RhinLog23]
+    nodes=[2, 3, 4], exps=[6, 7, 4], D=7, deg(P)=17, M=10
+    p-adic clearing: v_2: 14>=14, v_3: 7>=7  [ALL EXACT]
+    Unimodular log basis det(A) = -1: log 2 = [1, 1].L, log 3 = [2, 1].L
+    EXACT Fraction check (n=1, shifts (w-3)^s, s=0..2):
+      ALL d_{M+s}*P_j in Z (ZERO extra dens!), EXACT (3x3) det != 0 (log10|det|=-3.24)
+    Strict concavity f''<0 on ALL 2 lobes: [2,3]:-13.2849(f''<=-52.5), [3,4]:-13.2624(f''<=-44.8)
+    EXACT f_max = -13.262392 (f_max/M = -1.326239), Q_rate = 21.896651 (saddle t* = 1.9354)
+    c_lcm = 1.080: alpha = +2.462392, beta = 32.696651 ==> kappa_hom = 13.2784, kappa_inhom = 14.2784
+    c_lcm = 1.000: alpha = +3.262392, beta = 31.896651 ==> kappa_hom = 9.7771, kappa_inhom = 10.7771
+
+>>> NEW {1,log2,log3,log5} [4-NODE CHAMPION]
+    nodes=[15, 16, 18, 20], exps=[4, 5, 8, 6], D=10, deg(P)=23, M=13
+    p-adic clearing: v_2: 40>=40, v_3: 20>=20, v_5: 10>=10  [ALL EXACT]
+    Unimodular log basis det(A) = +1: log 2 = [2, 3, 2].L, log 5 = [4, 7, 5].L
+    EXACT Fraction check (n=1, shifts (w-18)^s, s=0..3):
+      ALL d_{M+s}*P_j in Z (ZERO extra dens!), EXACT (4x4) det != 0 (log10|det|=0.10)
+    Strict concavity f''<0 on ALL 3 lobes: [15,16]:-16.6308(f''<=-37.4), [16,18]:-18.5265(f''<=-14.4), [18,20]:-17.8312(f''<=-14.7)
+    EXACT f_max = -16.630811 (f_max/M = -1.279293), Q_rate = 52.963767 (saddle t* = 13.4299)
+    c_lcm = 1.080: alpha = +2.590811, beta = 67.003767 ==> kappa_hom = 25.8621, kappa_inhom = 26.8621
+    c_lcm = 1.040: alpha = +3.110811, beta = 66.483767 ==> kappa_hom = 21.3718, kappa_inhom = 22.3718
+    c_lcm = 1.000: alpha = +3.630811, beta = 65.963767 ==> kappa_hom = 18.1678, kappa_inhom = 19.1678
+
+>>> DUAL {1,log2,log3,log5} [w <-> 720/w]
+    nodes=[36, 40, 45, 48], exps=[6, 8, 5, 4], D=13, deg(P)=23, M=13
+    p-adic clearing: v_2: 52>=52, v_3: 26>=26, v_5: 13>=13  [ALL EXACT]
+    Unimodular log basis det(A) = -1: log 2 = [2, 3, 2].L, log 5 = [5, 7, 4].L
+    EXACT Fraction check (n=1, shifts (w-42)^s, s=0..3):
+      ALL d_{M+s}*P_j in Z (ZERO extra dens!), EXACT (4x4) det != 0 (log10|det|=2.72)
+    Strict concavity f''<0 on ALL 3 lobes: [36,40]:-17.8312(f''<=-3.6), [40,45]:-18.5265(f''<=-2.3), [45,48]:-16.6308(f''<=-4.2)
+    EXACT f_max = -16.630811 (f_max/M = -1.279293), Q_rate = 52.963767 (saddle t* = 53.6117)
+    c_lcm = 1.080: alpha = +2.590811, beta = 67.003767 ==> kappa_hom = 25.8621, kappa_inhom = 26.8621
+    c_lcm = 1.040: alpha = +3.110811, beta = 66.483767 ==> kappa_hom = 21.3718, kappa_inhom = 22.3718
+    c_lcm = 1.000: alpha = +3.630811, beta = 65.963767 ==> kappa_hom = 18.1678, kappa_inhom = 19.1678
+
+>>> NEW {1,log2,log3,log5,log7} [5-NODE CHAMPION]
+    nodes=[35, 36, 40, 42, 45], exps=[2, 3, 4, 6, 2], D=8, deg(P)=17, M=9
+    p-adic clearing: v_2: 24>=24, v_3: 16>=16, v_5: 8>=8, v_7: 8>=8  [ALL EXACT]
+    Unimodular log basis det(A) = +1: log 2 = [2, 4, 3, 1].L, log 7 = [5, 11, 9, 3].L
+    EXACT Fraction check (n=1, shifts (w-40)^s, s=0..4):
+      ALL d_{M+s}*P_j in Z (ZERO extra dens!), EXACT (5x5) det != 0 (log10|det|=2.92)
+    Strict concavity f''<0 on ALL 4 lobes: [35,36]:-9.8412(f''<=-20.1), [36,40]:-9.1577(f''<=-2.4), [40,42]:-18.3722(f''<=-10.2), [42,45]:-9.3073(f''<=-3.6)
+    EXACT f_max = -9.157711 (f_max/M = -1.017523), Q_rate = 44.938762 (saddle t* = 35.4348)
+    c_lcm = 1.010: alpha = +0.067711, beta = 54.028762 ==> kappa_hom = 797.9344, kappa_inhom = 798.9344
+    c_lcm = 1.005: alpha = +0.112711, beta = 53.983762 ==> kappa_hom = 478.9583, kappa_inhom = 479.9583
+    c_lcm = 1.000: alpha = +0.157711, beta = 53.938762 ==> kappa_hom = 342.0106, kappa_inhom = 343.0106
+
+>>> DUAL {1,log2,log3,log5,log7} [w <-> 2520/w]
+    nodes=[56, 60, 63, 70, 72], exps=[2, 6, 4, 3, 2], D=9, deg(P)=17, M=9
+    p-adic clearing: v_2: 27>=27, v_3: 18>=18, v_5: 9>=9, v_7: 9>=9  [ALL EXACT]
+    Unimodular log basis det(A) = +1: log 2 = [1, 3, 4, 2].L, log 7 = [3, 9, 11, 5].L
+    EXACT Fraction check (n=1, shifts (w-64)^s, s=0..4):
+      ALL d_{M+s}*P_j in Z (ZERO extra dens!), EXACT (5x5) det != 0 (log10|det|=5.18)
+    Strict concavity f''<0 on ALL 4 lobes: [56,60]:-9.3073(f''<=-2.0), [60,63]:-18.3722(f''<=-4.5), [63,70]:-9.1577(f''<=-0.8), [70,72]:-9.8412(f''<=-5.1)
+    EXACT f_max = -9.157711 (f_max/M = -1.017523), Q_rate = 44.938762 (saddle t* = 71.1165)
+    c_lcm = 1.010: alpha = +0.067711, beta = 54.028762 ==> kappa_hom = 797.9344, kappa_inhom = 798.9344
+    c_lcm = 1.005: alpha = +0.112711, beta = 53.983762 ==> kappa_hom = 478.9583, kappa_inhom = 479.9583
+    c_lcm = 1.000: alpha = +0.157711, beta = 53.938762 ==> kappa_hom = 342.0106, kappa_inhom = 343.0106
+
+--- EXPLICIT EFFECTIVE CONSTANTS & FINITE SEARCH CUTOFFS K_max(q) ---
+  5x+-1 [15,16,18,20] c=1.08 (ALL k >= 1 (H <= 6.2*k)): |S log 2 - k log 5| >= 10^(-101.04) * k^(-25.8621)  ==>  K_max(5) = 573
+  5x+-1 [15,16,18,20] c=1.08 (k >= 20 (H <= 1.30*k)  ): |S log 2 - k log 5| >= 10^(-83.49) * k^(-25.8621)  ==>  K_max(5) = 511
+  7x+-1 [35,36,40,42,45] psi<=1.010N+5.91:        |S log 2 - k log 7| >= 10^(-4879.9) * k^(-797.93)  ==>  K_max(7) = 27999
+  7x+-1 [35,36,40,42,45] psi<=1.005N+14.05:        |S log 2 - k log 7| >= 10^(-4635.9) * k^(-478.96)  ==>  K_max(7) = 22320
+
+--- 6-LINE UNIVERSAL STRICT-SIGN (k+1) x (k+1) NON-VANISHING PROOF ---
+  For ANY 0 < r_1 < ... < r_{k+1}, P(w) = prod (w - r_i)^{e_i}, center c, and shifts s = 0..k:
+  1. Column ops give det[q_s, p_1(s), ..., p_k(s)] = det[q_s, I_1(s), ..., I_k(s)].
+  2. Any nontrivial kernel vector c_0..c_k gives R(w) = sum c_s (w - c)^s != 0, deg(R) <= k,
+     with int_{r_j}^{r_{j+1}} R(w) P(w) / w^{D+1} dw = 0 for all j = 1..k.
+  3. Since P(w)/w^{D+1} has strict constant sign on each (r_j, r_{j+1}), IVT forces k distinct
+     positive roots 0 < r_1 < xi_1 < r_2 < xi_2 < ... < xi_k < r_{k+1}, so R(w) = C prod(w - xi_j).
+  4. Every root of R(w) P(w) is strictly positive, so (-1)^{deg-D} [w^D](R(w)P(w))/C > 0,
+     contradicting sum c_s q_s = [w^D](R(w)P(w)) = 0! QED (works for ALL k >= 1, ALL n >= 1!).
+
+------------------------------------------------------------------------------------
+[BM2] EXHAUSTIVE 1-CYCLES (k <= 100,000), 2-CYCLES (k <= 18), & ORBIT SCAN (n <= 50,000)
+------------------------------------------------------------------------------------
+Exact big-int 1-cycle sweep (k = 1..5,000, 0.037s) + Legendre CF proof (k = 8..100,000):
+  3x+1: primitive 1-cycles = [(1, 2, 1)]                  | UNCONDITIONAL (all N+)
+  3x-1: primitive 1-cycles = [(1, 1, 1), (2, 3, 5)]       | UNCONDITIONAL (all N+)
+    [CF q=3: 12 convergents <= 100,000; 0 survivors for k>=8; closest q_m=12, p_m=19, err/2^(1-q_m) >= 10^(+1.44)]
+  5x+1: primitive 1-cycles = [(2, 5, 1), (3, 7, 13)]      | UNCONDITIONAL (all N+)
+  5x-1: primitive 1-cycles = [(1, 2, 1)]                  | UNCONDITIONAL (all N+)
+    [CF q=5: 12 convergents <= 100,000; 0 survivors for k>=8; closest q_m=28, p_m=65, err/2^(1-q_m) >= 10^(+6.11)]
+  7x+1: primitive 1-cycles = [(1, 3, 1)]                  | COMPLETE <= 10^5 (> K_max(7)=27,999)
+  7x-1: primitive 1-cycles = []                           | COMPLETE <= 10^5 (> K_max(7)=27,999)
+    [CF q=7: 10 convergents <= 100,000; 0 survivors for k>=8; closest q_m=26, p_m=73, err/2^(1-q_m) >= 10^(+5.31)]
+
+Exact parametric 2-circuit cycle catalog (all k = k1 + k2 <= 18):
+  3x+1: []
+  3x-1: [(17, 7, 11, (17, 25, 37, 55, 41, 61, 91))]
+  5x+1: [(17, 3, 7, (17, 43, 27))]
+  5x-1: []
+  7x+1: []
+  7x-1: []
+
+Small-orbit cycle scan (all odd n <= 50,000, max 1000 odd steps, cap 10^15):
+  3x+1: 1 cycles -> min=1(k=1,S=2,m=1)
+  3x-1: 3 cycles -> min=1(k=1,S=1,m=1), min=5(k=2,S=3,m=1), min=17(k=7,S=11,m=2)
+  5x+1: 3 cycles -> min=1(k=2,S=5,m=1), min=13(k=3,S=7,m=1), min=17(k=3,S=7,m=2)
+  5x-1: 1 cycles -> min=1(k=1,S=2,m=1)
+  7x+1: 1 cycles -> min=1(k=1,S=3,m=1)
+  7x-1: 0 cycles -> NONE
+
+Total runtime: 1.51s. ALL ASSERTIONS PASSED.

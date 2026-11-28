@@ -203,3 +203,15 @@ public import Collatz.BaseThreeHalvesAndJosephus
 public import Collatz.CollatzLocalTimeAndSignChanges
 public import Collatz.CollatzRenewalAndInspectionParadox
 
+-- Phase 16a (Half-Million-LOC Milestone): Hurwitz Quaternion Collatz, Diaconis–Fulman Carry Markov & Popcount, Wall-1 PF Renewal Tower & Anti-Coincidence Floor, Fuss–Catalan Ballot & Wald/Azuma, 2-Adic Livšic Cohomology & Gordin, Zero-PNT Effective {1, log 2, log 3, log 5, log 7} & Complete 3x±1 / 5x±1 / 7x±1 1-Cycles, Joint Benford Base-B Obstruction Trichotomy, 2-Adic Volkenborn Integrals, & Syracuse Wiener–Hopf & Spitzer Ladder
+public import Collatz.HurwitzQuaternionCollatz
+public import Collatz.CollatzCarryMarkovAndPopcount
+public import Collatz.Wall1PerronFrobeniusRenewalTower
+public import Collatz.FussCatalanStoppingTimeAndWald
+public import Collatz.TwoAdicLivsicCohomologyAndGordin
+public import Collatz.EffectiveLog235AndFiveXOneCycles
+public import Collatz.EffectiveLog2357AndSevenXOneCycles
+public import Collatz.CollatzJointBenfordBaseObstruction
+public import Collatz.TwoAdicVolkenbornIntegrals
+public import Collatz.SyracuseWienerHopfAndSpitzerLadder
+
