@@ -1,0 +1,68 @@
+==========================================================================================
+REPORT BS: WALL-1 FOURIER & HELLINGER SPECTRUM | COLLATZ INVERSE-TREE TRANSFER MATRICES |
+           2-ADIC KUBOTA-LEOPOLDT C^omega LAW  | HEXAGONAL EISENSTEIN Z[omega] COLLATZ
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+[BS1] WALL-1 ADDITIVE-FOURIER & HELLINGER DECOUPLING SPECTRUM OF h_m(y) (m = 1..12)
+------------------------------------------------------------------------------------------
+1. Empirical Hellinger rho_Hell(h_m, q) vs phase-less rho_mag vs unshifted rho(2y) vs mod-729 rho_crit:
+   q=0.5 (rc_729=0.9269) m=12: rho_Hell=-0.30040 [BEATS!] | rho_mag=0.91450 [BEATS!] | rho(2y)=-0.34140 | d<=3(mod27) E=0.751, rho=-0.2939
+   q=1.0 (rc_729=0.8331) m=12: rho_Hell=-0.31651 [BEATS!] | rho_mag=0.89984 [FAILS ] | rho(2y)=-0.32264 | d<=3(mod27) E=0.757, rho=-0.3135
+   q=2.0 (rc_729=0.6153) m=12: rho_Hell=-0.29337 [BEATS!] | rho_mag=0.89373 [FAILS ] | rho(2y)=-0.26503 | d<=3(mod27) E=0.720, rho=-0.2939
+   q=3.0 (rc_729=0.3848) m=12: rho_Hell=-0.23962 [BEATS!] | rho_mag=0.90176 [FAILS ] | rho(2y)=-0.20909 | d<=3(mod27) E=0.650, rho=-0.2409
+   DIAGNOSIS: (i) At q=0.5, pure frequency-shift magnitude rho_mag=0.9145 ALREADY beats mod-729 (0.9269) for m>=6!
+   (ii) At q>=1, rho_mag stalls near ~0.90 (since v_3(2b)=v_3(b) keeps |fhat(2b)|~|fhat(b)|), YET the +1 phase
+   e^{2pi i b/3^m} only shifts rho by ~0.01-0.04; >99% of the -0.30 Hellinger anti-correlation comes from the
+   coarse mod-27 (d<=3) intrinsic sign-flip of y -> 2y (swapping cold 1 mod 3 <-> hot 2 mod 3)!
+
+------------------------------------------------------------------------------------------
+[BS2] COLLATZ INVERSE-TREE ENUMERATION |T^{-k}(1)|, |C^{-k}(1)| & EXACT d-INVARIANT TRANSFER MATRICES
+------------------------------------------------------------------------------------------
+1. Exact Rooted Inverse-Tree Counts (excluding trivial 1<->2 / 4->2->1->4 loops):
+   Compressed T (k=0..32): N_T(20)=211, N_T(25)=885, N_T(30)=3765, N_T(32)=6,682 | N_T(32)/(4/3)^32 = 0.67122
+   Standard C   (k=0..37): N_C(20)=72, N_C(30)=732, N_C(35)=2365, N_C(37)=3,780 | N_C(37)/lam_C^37 = 0.65444
+2. EXACT d-INVARIANT PF EIGENVALUE THEOREM (5-line proof for ALL d >= 1!):
+   Compressed T mod 3^d (2*3^{d-1} live states): EVERY row sum == 1 + 1/3 = 4/3 => lam_d^(T) == 4/3 IDENTICALLY (u == 1)!
+   Standard C mod 2*3^d (4*3^{d-1} live states): even rows receive u_ev+u_odd, odd rows receive (1/3)u_ev =>
+     3*lam^2 - 3*lam - 1 = 0  ==>  lam_d^(C) == (3 + sqrt(21))/6 = 1.2637626158 IDENTICALLY for ALL d >= 1!
+   VERIFIED: M_d^(T) (d=1..5, up to 162x162) exact PF = 4/3; M_d^(C) (d=1..4, up to 108x108) exact PF = (3+sqrt(21))/6!
+
+------------------------------------------------------------------------------------------
+[BS3] 2-ADIC COLLATZ KUBOTA-LEOPOLDT C^omega ANALYTICITY (MAHLER SLOPE 3!) & MOD-256 LAW
+------------------------------------------------------------------------------------------
+Exact Integral Representation (4-line proof for ALL odd a >= 3, b):
+  Splitting Z_2 = 2*Z_2 u Z_2^x gives int_{2*Z_2} (Phi^{-1})^{2m} = 2^{2m-1}*mu_{2m}, hence:
+    f^*(m) := (1 - 2^{2m-1}) * 2*mu_{2m}(a,b) == 2 * int_{Z_2^x} (Phi_{a,b}^{-1}(w))^{2m} d mu_Volk(w)  (ALL m >= 0!)
+  Since Phi_{a,b}^{-1}(w) in Z_2^x for all w in Z_2^x, (Phi^{-1}(w))^2 = 1 + 8*psi(w) (psi in Z_2), giving:
+    f^*(m) = sum_{k>=0} a_k(f^*) * C(m, k)  with  v_2(a_k(f^*)) >= 3*k - 1  (C^omega Iwasawa analytic, radius |s|_2 < 8!)
+  TRAP CAUGHT: raw 2*mu_{2m} is NOT continuous on Z_2 (v_2(a_k) stays 1); Euler factor (1 - 2^{2m-1}) is ESSENTIAL!
+  AND exact v_2(a_k(f^*)) == 3k - 1 for a == +-3 mod 8 (e.g. a=3,5), jumping to 3k at odd k >= 3 for a == +-1 mod 8!
+   a= 3: v_2(a_0..a_9(f^*))=[0, 2, 5, 8, 11, 14, 17, 20, 23, 26] | mod-256 quad: 1 + 92*m + 32*C(m,2) | ediff v_2=[1, 3, 6, 9, 12, 15, 18, 21]
+   a= 5: v_2(a_0..a_9(f^*))=[0, 2, 5, 8, 11, 14, 17, 20, 23, 26] | mod-256 quad: 1 + 236*m + 32*C(m,2) | ediff v_2=[1, 3, 6, 9, 12, 15, 18, 21]
+   a= 7: v_2(a_0..a_9(f^*))=[0, 2, 5, 9, 11, 15, 17, 21, 23, 27] | mod-256 quad: 1 + 4*m + 224*C(m,2) | ediff v_2=[2, 5, 9, 10, 14, 16, 20, 22]
+   a= 9: v_2(a_0..a_9(f^*))=[0, 2, 5, 9, 11, 15, 17, 21, 23, 27] | mod-256 quad: 1 + 36*m + 224*C(m,2) | ediff v_2=[2, 5, 9, 10, 14, 16, 20, 22]
+   a=17: v_2(a_0..a_9(f^*))=[0, 2, 5, 9, 11, 15, 17, 21, 23, 27] | mod-256 quad: 1 + 116*m + 224*C(m,2) | ediff v_2=[3, 7, 9, 12, 15, 18, 21, 24]
+   Collatz a=3 VERIFIED: (1-2^{2m-1})*2*mu_{2m} == 1 + 76m + 16m^2 (mod 256, ALL m>=0);
+   2*mu_{2m} == 1 + 76m + 16m^2 (mod 128, ALL m>=4); ZERO-threshold v_2(f^*(m+2^{r-1})-f^*(m))==r+1 (ALL m>=0),
+   and exact-threshold raw Kummer v_2(mu_{2m+2^r}-mu_{2m}) == r (ALL 2m >= r+3, r=1..5)!
+
+------------------------------------------------------------------------------------------
+[BS4] HEXAGONAL EISENSTEIN-INTEGER COLLATZ ON Z[omega] (pi = 1 - omega [F_3] vs pi = 2 [F_4])
+------------------------------------------------------------------------------------------
+1. RIGOROUS 1-STEP GLOBAL LYAPUNOV ATTRACTORS IN ALL OF Z[omega]:
+   Model A (pi=1-w, F_3), units |u|=1 (7-pt disk N<=1): u=1 -> 3 fixed pts {0,1+w,-1-w}; u=-1 -> {0} + 2-cyc;
+     u=w -> {0} + 2-cyc {1,-1}; u=-w -> 3 fixed pts {0,1,-1}!
+   Model B (pi=2, F_4), units |u|=1 (7-pt disk N<=1): u=-1 -> UNIQUE GLOBAL FIXED POINT {0} in ALL of Z[omega]!
+     u=1 -> 4 fixed pts {0,1,w,w^2}; u=w -> {0} + hexagonal 3-cyc {1,w,w^2}!
+   Model B NON-UNIT |u|=sqrt(3) < 2 (u = 1-w and 2+w): 1-step contraction for ALL N(x) >= 14 + 55-pt disk N<=13
+     PROVES UNCONDITIONALLY in ALL of Z[omega]: exact 4 global fixed points {0, -1, -w, -w^2}!
+2. Phase Transitions & Collatz-Like Long Cycles (box [-10..10]^2 = 441):
+   Model A u=2      (N=4, avg -0.087)  : escaped=  0/441, cycles= 5, lens=[1, 1, 1, 36, 36]
+   Model A u=-2     (N=4, avg -0.087)  : escaped=  0/441, cycles= 4, lens=[1, 2, 36, 36]
+   Model A u=2w     (N=4, avg -0.087)  : escaped=  0/441, cycles= 7, lens=[1, 2, 4, 12, 12, 20, 20]
+   Model A u=2-w    (N=7, avg +0.099)  : escaped=284/441, cycles= 4, lens=[1, 1, 1, 18]
+   Model B u=2-w    (N=7, avg +0.037)  : escaped= 22/441, cycles= 5, lens=[1, 1, 1, 1, 105]
+   Model B u=3      (N=9, avg +0.131)  : escaped=228/441, cycles=40, lens=[1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+
+Total runtime: 0.18s. ALL ASSERTIONS PASSED.

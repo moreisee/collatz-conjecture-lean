@@ -1,0 +1,84 @@
+==============================================================================================
+REPORT BW: 10-LINE FINITARY BARRIER-13 AUDIT & L^{3/2} DUALITY | INVERSE-TREE BELLMAN BOUNDS
+           Z_{(2)} RATIONAL-CYCLE LEAN BLUEPRINT               | ODD-p KUBOTA-LEOPOLDT C^w
+==============================================================================================
+
+==============================================================================================
+[BW1] 10-LINE FINITARY BARRIER-13 AUDIT (m = 0..12) & EXACT L^{3/2} AFFINE DUALITY
+==============================================================================================
+
+1a. Exact Finitary Barrier-13 Inequality Audit on (d, m) pairs (ALL 7 lemmas verified m=1..12!):
+  (d=0, m=3, 3^d= 1): avg_hd==1 err=0.0e+00 | (15/8)E_m=0.52224 >= 4^-(3^d-1)E[avg*b]=5.222e-01 >= CS_LB=-3.601e-01 (OK!)
+  (d=1, m=4, 3^d= 3): avg_hd==1 err=3.3e-16 | (15/8)E_m=0.52370 >= 4^-(3^d-1)E[avg*b]=4.027e-02 >= CS_LB=-2.815e-02 (OK!)
+  (d=2, m=5, 3^d= 9): avg_hd==1 err=5.6e-16 | (15/8)E_m=0.52444 >= 4^-(3^d-1)E[avg*b]=1.092e-05 >= CS_LB=-8.245e-06 (OK!)
+  (d=3, m=6, 3^d=27): avg_hd==1 err=8.9e-16 | (15/8)E_m=0.52368 >= 4^-(3^d-1)E[avg*b]=1.651e-16 >= CS_LB=-1.384e-16 (OK!)
+  NOTE ON SHARP CONSTANT: Step 1 holds with 4^{-(3^d - 1)} (4x tighter than 4^{-3^d}), giving
+  E_m >= (4/15) * 4^{-(3^d - 1)} whenever M_m(2) - M_d(2) < 1/(16 C) (strictly positive for ALL m >= d+1!).
+
+1b. Exact L^{3/2} Affine Contraction Duality (r_{3/2} = sqrt(3)/(2*sqrt(2)-1) = 0.947290 < 1):
+  Exact identity:  M_m(3/2) == r_{3/2} * M_{m-1}(3/2) + (8/7) * E[(a+b)^(3/2) - a^(3/2) - b^(3/2)]
+  Exact pointwise: (a+b)^(3/2) - a^(3/2) - b^(3/2) <= (2*sqrt(2)-2) * (a b)^(3/4)  (sharp at a=b!)
+  Exact Jensen:    E[(a b)^(3/4)] <= (E[a b])^(3/4) == ((15/32) * E_m)^(3/4)!
+  => M_m(3/2) <= 0.947290 * M_{m-1}(3/2) + 0.946774 * ((15/32) * E_m)^(3/4)!
+    m= 1: M_m(3/2)=1.11479, exact_add=0.16750 <= E_m-bound=0.20960 (if E_m <= 2/7 => M_inf(3/2) <= 3.9766!)
+    m= 4: M_m(3/2)=1.35138, exact_add=0.13478 <= E_m-bound=0.20607 (if E_m <= 2/7 => M_inf(3/2) <= 3.9766!)
+    m= 8: M_m(3/2)=1.55100, exact_add=0.12165 <= E_m-bound=0.20645 (if E_m <= 2/7 => M_inf(3/2) <= 3.9766!)
+    m=12: M_m(3/2)=1.68567, exact_add=0.11672 <= E_m-bound=0.20743 (if E_m <= 2/7 => M_inf(3/2) <= 3.9766!)
+
+==============================================================================================
+[BW2] DETERMINISTIC UNCONDITIONAL BELLMAN UPPER BOUNDS ON |T^{-k}(1)| & |C^{-k}(1)|
+==============================================================================================
+
+2a. Compressed Collatz |T^{-k}(1)| Deterministic Bellman Upper Bounds (true 4/3 = 1.333333):
+  d=1 (mod 3^1=  3): rho_det = 1.61803399 | certified rational alpha = 1.618044 (100000/61803)
+  d=2 (mod 3^2=  9): rho_det = 1.40360212 | certified rational alpha = 1.403617 (50759/36163)
+    EXACT mod-9 minimal poly: a^6 - a^4 - a^3 - 1 = 0 (err=1.8e-15)!
+    TINY Lean cert (9 ints!): w = [1, 712, 1000, 1, 691, 508, 1, 362, 970] => |T^{-k}(1)| <= 712 * (1405/1000)^k (exact rat max=1.404494!)
+  d=3 (mod 3^3= 27): rho_det = 1.37670884 | certified rational alpha = 1.376738 (63681/46255)
+  d=4 (mod 3^4= 81): rho_det = 1.35904707 | certified rational alpha = 1.359086 (27724/20399)
+  d=5 (mod 3^5=243): rho_det = 1.34712773 | certified rational alpha = 1.347172 (2239/1662)
+
+2b. Uncompressed Collatz |C^{-k}(1)| Deterministic Bellman Upper Bounds (true (3+sqrt(21))/6 = 1.263763):
+  d=1 (mod 2*3^1=  6): rho_det = 1.41421356 | certified rational alpha = 1.414220 (70711/50000)
+  d=2 (mod 2*3^2= 18): rho_det = 1.30407716 | certified rational alpha = 1.304105 (38342/29401)
+    EXACT mod-18 minimal poly: a^6 - a^3 - a^2 - 1 = 0 (err=3.3e-15)!
+  d=3 (mod 2*3^3= 54): rho_det = 1.28181247 | certified rational alpha = 1.281836 (4580/3573)
+  d=4 (mod 2*3^4=162): rho_det = 1.27231362 | certified rational alpha = 1.272336 (34021/26739)
+  d=5 (mod 2*3^5=486): rho_det = 1.26728772 | certified rational alpha = 1.267319 (12037/9498)
+
+==============================================================================================
+[BW3] CLEAN LEAN BLUEPRINT AUDIT FOR Z_{(2)} RATIONAL COLLATZ CYCLES
+==============================================================================================
+
+3a. Unconditional Zero-1-Cycle Cutoffs (Steiner a_0 >= 2^K - d + RhinLog23 vs Family A):
+  d=17: RhinLog23 cutoff K < 143 (592 pure-Nat pairs, hits=0!) | Family-A cutoff K < 88
+  d=19: RhinLog23 cutoff K < 143 (614 pure-Nat pairs, hits=0!) | Family-A cutoff K < 89
+  d=25: RhinLog23 cutoff K < 144 (672 pure-Nat pairs, hits=0!) | Family-A cutoff K < 89
+  d=31: RhinLog23 cutoff K < 144 (715 pure-Nat pairs, hits=0!) | Family-A cutoff K < 89
+
+3b. Infinite Constructive Primitive Denom-d Families & Exact Degeneracy Boundaries:
+  Family 1 (d = 2^S - 3, S >= 3):            ALL verified exact 1-cycles (d >= 5, gcd(d,6)=1; S=2 => d=1 trap!).
+  Family 2 (general 1-cycle (K,L) != (1,1)): 125 distinct d verified exact 1-cycles (d=1 ONLY at (1,1) by Steiner!).
+  Family 3 (2-cycle (S,j), S >= 5, 1<=j<S):  22 distinct d verified exact 2-cycles (TRAP: S=4, j=2 => 7/7 = 1!).
+
+==============================================================================================
+[BW4] ODD-PRIME (p = 3, 5) COLLATZ-MATTHEWS-WATTS KUBOTA-LEOPOLDT C^omega ANALYTICITY
+==============================================================================================
+
+4a. Exact Mahler Difference Valuations v_p(Delta^k f_p^*(0)) vs Raw p*mu_{(p-1)m}:
+  p=3, a=4, b=[2,1]       : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 1, 1, 5, 3, 7, 5, 8, 7, 12, 9, 13, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..18: ==k-1 iff 2|k, >=k else | Amice margin k=18: +9 (>0 -> C^w!)
+  p=3, a=4, b=[-1,1]      : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 2, 1, 4, 3, 5, 5, 7, 7, 11, 9, 11, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..18: ==k-1 iff 2|k, >=k else | Amice margin k=18: +9 (>0 -> C^w!)
+  p=3, a=5, b=[1,2]       : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 1, 1, 4, 3, 5, 5, 7, 7, 11, 9, 11, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..18: ==k-1 iff 2|k, >=k else | Amice margin k=18: +9 (>0 -> C^w!)
+  p=3, a=7, b=[2,1]       : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 3, 1, 4, 3, 5, 5, 7, 7, 11, 9, 11, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..18: ==k-1 iff 2|k, >=k else | Amice margin k=18: +9 (>0 -> C^w!)
+  p=5, a=6, b=[4,3,2,1]   : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 1, 4, 3, 3, 6, 7, 7, 7, 9, 12]
+    EXACT Clausen-von Staudt Mahler law verified k=1..10: ==k-1 iff 4|k, >=k else | Amice margin k=10: +10 (>0 -> C^w!)
+  p=5, a=6, b=[-1,-2,2,1] : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 2, 2, 3, 3, 6, 6, 7, 7, 9, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..10: ==k-1 iff 4|k, >=k else | Amice margin k=10: +9 (>0 -> C^w!)
+  p=5, a=7, b=[3,1,4,2]   : raw_vp=[1,0,0,..] (DISCONT!) | f*_vp=[0, 3, 2, 3, 3, 6, 6, 7, 7, 9, 11]
+    EXACT Clausen-von Staudt Mahler law verified k=1..10: ==k-1 iff 4|k, >=k else | Amice margin k=10: +9 (>0 -> C^w!)
+
+ALL REPORT BW DIAGNOSTICS & ASSERTIONS PASSED in 0.21s.

@@ -153,6 +153,13 @@ import Collatz.EffectiveLog2357AndSevenXOneCycles
 import Collatz.CollatzJointBenfordBaseObstruction
 import Collatz.TwoAdicVolkenbornIntegrals
 import Collatz.SyracuseWienerHopfAndSpitzerLadder
+import Collatz.NegativeCollatzMCycles
+import Collatz.CollatzMealyTransducersAndAutomata
+import Collatz.FiveAndSevenXOneTwoAndThreeCycles
+import Collatz.TwoAdicMahlerAndVanDerPut
+import Collatz.CollatzParityRunsAndTransitionLaw
+import Collatz.CollatzBernoulliVolkenbornMoments
+import Collatz.FunctionFieldAndCyclotomicCollatz
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -24843,5 +24850,2047 @@ end SyracuseWienerHopfAudit
 #print axioms syracuse_shifted_catalan_and_overshoot_past_terras
 #print axioms syracuse_survival_decay_past_terras
 #print axioms syracuse_wiener_hopf_and_spitzer_ladder_master
+
+/-!
+## 161. `Collatz/NegativeCollatzMCycles.lean` (Stage 161 — Complete Unconditional Negative `3x + 1` / Positive `3x - 1` `m`-Cycle Classification for ALL `1 ≤ m ≤ 20`, Pure-Kernel `2^20` Sieve, Standalone `m = 2` Uniqueness, & Conditional Ladder to `m ≤ 102`)
+-/
+
+/-- Canonical Check 1 (Stage 161, ZERO custom definitions on `T3m`): exact reflection duality
+`compIterInt k (-n) = -(T3m^[k] n)`, classical negative attractors `{-1}, {-5, -7, -10}, {-17, …, -34}`,
+and unconditional pure-kernel `2^20` verification reaching `{1, 5, 17}` / `{-1, -5, -17}`. -/
+theorem verify_neg_collatz_reflection_and_two_pow_20_sieve_raw :
+    let T3m : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2
+    (∀ k n : ℕ, compIterInt k (-(n : ℤ)) = -(T3m^[k] n : ℤ)) ∧
+    (compIterInt 1 (-1) = -1 ∧ compIterInt 3 (-5) = -5 ∧ compIterInt 11 (-17) = -17) ∧
+    (∀ n : ℕ, 1 ≤ n → n ≤ 2 ^ 20 → ∃ k, T3m^[k] n = 1 ∨ T3m^[k] n = 5 ∨ T3m^[k] n = 17) ∧
+    (∀ n : ℕ, 1 ≤ n → n ≤ 2 ^ 20 → ∃ k, compIterInt k (-(n : ℤ)) ∈ ({-1, -5, -17} : Finset ℤ)) := by
+  refine ⟨compIterInt_neg_ofNat,
+    ⟨compIterInt_neg_one_period, compIterInt_neg_five_period, compIterInt_neg_seventeen_period⟩,
+    ?_, compIterInt_neg_reaches_attractors_le_two_pow_20⟩
+  intro n h1 hle
+  rcases reachesNegAttractors_le_two_pow_20 n h1 hle with ⟨k, hk⟩
+  simp only [negAttractorSeeds, Finset.mem_insert, Finset.mem_singleton] at hk
+  exact ⟨k, hk⟩
+
+/-- Canonical Check 2 (Stage 161, ZERO `NegMCycle` wrapper): standalone tiny-cutoff `m = 2`
+non-existence (`∀ i, 960 ≤ x i → False`) and unconditional uniqueness of `{-17, …, -34}` as the
+unique primitive negative `2`-cycle directly on raw Simons–de Weger valley tuples `(k, ℓ, h, x)`. -/
+theorem verify_neg_two_cycle_tiny_cutoff_and_uniqueness_raw :
+    ∀ (k ℓ h x : Fin 2 → ℕ),
+      (∀ i, 0 < k i) → (∀ i, 0 < ℓ i) → (∀ i, 0 < h i) → (∀ i, Odd (h i)) →
+      (∀ i, x i = h i * 2 ^ (k i) + 1) →
+      (∀ i : Fin 2, 2 ^ (ℓ i) * x ⟨(i.val + 1) % 2, Nat.mod_lt _ (by decide)⟩ = h i * 3 ^ (k i) + 1) →
+      ((∀ i, 960 ≤ x i) → False) ∧
+      (Function.Injective x → (x 0 = 17 ∧ x 1 = 41) ∨ (x 0 = 41 ∧ x 1 = 17)) := by
+  intro k ℓ h x hk hℓ hh hodd hx hstep
+  let C : NegMCycle 2 := ⟨by decide, k, ℓ, h, x, hk, hℓ, hh, hodd, hx, hstep⟩
+  exact ⟨no_negTwoCycle_xmin_ge_960 C, unique_primitive_negTwoCycle_unconditional C⟩
+
+/-- Canonical Check 3 (Stage 161, ZERO `NegMCycle` wrapper): complete unconditional classification
+of ALL negative `3x + 1` / positive `3x - 1` `m`-cycles for `1 ≤ m ≤ 20`, and ZERO primitive
+negative `m`-cycles for ALL `3 ≤ m ≤ 20` in `ℤ_{< 0}`, directly on raw `(k, ℓ, h, x)` tuples. -/
+theorem verify_unconditional_neg_mcycle_classification_le_20_raw :
+    ∀ {m : ℕ} (hm0 : 0 < m) (_hm20 : m ≤ 20) (k ℓ h x : Fin m → ℕ),
+      (∀ i, 0 < k i) → (∀ i, 0 < ℓ i) → (∀ i, 0 < h i) → (∀ i, Odd (h i)) →
+      (∀ i, x i = h i * 2 ^ (k i) + 1) →
+      (∀ i : Fin m, 2 ^ (ℓ i) * x ⟨(i.val + 1) % m, Nat.mod_lt _ hm0⟩ = h i * 3 ^ (k i) + 1) →
+      ((∀ i, x i = 5) ∨ (∀ i, x i = 17 ∨ x i = 41)) ∧
+      (Function.Injective x → (m = 1 ∧ ∀ i, x i = 5) ∨ (m = 2 ∧ ∀ i, x i = 17 ∨ x i = 41)) ∧
+      (3 ≤ m → Function.Injective x → False) := by
+  intro m hm0 hm20 k ℓ h x hk hℓ hh hodd hx hstep
+  let C : NegMCycle m := ⟨hm0, k, ℓ, h, x, hk, hℓ, hh, hodd, hx, hstep⟩
+  exact ⟨classify_negMCycle_le_20_unconditional hm20 C,
+    classify_primitive_negMCycle_le_20_unconditional hm20 C,
+    fun hm3 hinj => no_primitive_negMCycle_3_to_20_unconditional hm3 hm20 C hinj⟩
+
+/-- Canonical Check 4 (Stage 161, non-vacuity & exact core bounds): explicit realizations
+`negMCycle_five` (`K = 2, S = 3`) and `negMCycle_seventeen` (`K = 7, S = 11`), exact lower-side
+product/gap (`2^S < 3^K`, `0 < K log 3 - S log 2 < ∑ 1/(x_i - 1)`), factor-of-2 chain step, and
+sharp `-c₀` height bound for every `NegMCycle m`. -/
+theorem verify_neg_mcycle_product_chain_and_sharp_c0_height_raw :
+    (negMCycle_five.K = 2 ∧ negMCycle_five.S = 3 ∧
+     negMCycle_seventeen.K = 7 ∧ negMCycle_seventeen.S = 11) ∧
+    (∀ {m : ℕ} (C : NegMCycle m),
+      2 ^ C.S < 3 ^ C.K ∧
+      0 < (C.K : ℝ) * Real.log 3 - (C.S : ℝ) * Real.log 2 ∧
+      (C.K : ℝ) * Real.log 3 - (C.S : ℝ) * Real.log 2 <
+        ∑ i : Fin m, (1 : ℝ) / ((C.x i - 1 : ℕ) : ℝ) ∧
+      (∀ i : Fin m, 2 ^ (C.k i + 1) * (C.x (C.nextIdx i) - 1) < 3 ^ C.k i * (C.x i - 1)) ∧
+      (∀ i₀ : Fin m, (C.K : ℝ) * (Real.log 3 - Real.log 2) ≤
+        ((Real.log 3 / Real.log 2) ^ m - 1) * (Real.log ((C.x i₀ - 1 : ℕ) : ℝ) - negC0) +
+          (m : ℝ) * Real.log 2)) :=
+  ⟨⟨by decide, by decide, by decide, by decide⟩,
+   fun C => ⟨negMCycle_pow_lt C, negMCycle_log_gap_pos C, negMCycle_log_gap_lt_sum_inv C,
+     negMCycle_chain_step C, negMCycle_sharp_c0_height C⟩⟩
+
+/-- Canonical Check 5 (Stage 161, explicit conditional world-record ladder — never axioms):
+`2^60 ⇒ m ≤ 74`, `2^68 ⇒ m ≤ 87`, `2^71 ⇒ m ≤ 91` (matching Hercher), and `2^80 ⇒ m ≤ 102`
+(breaking 100 on the negative side), directly parameterized on raw `ReachesNegAttractors`. -/
+theorem verify_neg_mcycle_conditional_world_record_ladder_raw :
+    ((∀ n, 1 ≤ n → n ≤ 2 ^ 60 → ∃ k, negCompIter k n ∈ ({1, 5, 17} : Finset ℕ)) →
+      ∀ {m : ℕ}, m ≤ 74 → ∀ C : NegMCycle m,
+        ((∃ i, C.x i ≠ 5) ∧ (∃ i, C.x i ≠ 17 ∧ C.x i ≠ 41)) → False) ∧
+    ((∀ n, 1 ≤ n → n ≤ 2 ^ 68 → ∃ k, negCompIter k n ∈ ({1, 5, 17} : Finset ℕ)) →
+      ∀ {m : ℕ}, m ≤ 87 → ∀ C : NegMCycle m,
+        ((∃ i, C.x i ≠ 5) ∧ (∃ i, C.x i ≠ 17 ∧ C.x i ≠ 41)) → False) ∧
+    ((∀ n, 1 ≤ n → n ≤ 2 ^ 71 → ∃ k, negCompIter k n ∈ ({1, 5, 17} : Finset ℕ)) →
+      ∀ {m : ℕ}, m ≤ 91 → ∀ C : NegMCycle m,
+        ((∃ i, C.x i ≠ 5) ∧ (∃ i, C.x i ≠ 17 ∧ C.x i ≠ 41)) → False) ∧
+    ((∀ n, 1 ≤ n → n ≤ 2 ^ 80 → ∃ k, negCompIter k n ∈ ({1, 5, 17} : Finset ℕ)) →
+      ∀ {m : ℕ}, m ≤ 102 → ∀ C : NegMCycle m,
+        ((∃ i, C.x i ≠ 5) ∧ (∃ i, C.x i ≠ 17 ∧ C.x i ≠ 41)) → False) :=
+  ⟨fun hver {_} hm C hna => neg_cond_2pow60_no_mCycle_le_74 hver hm C hna,
+   fun hver {_} hm C hna => neg_cond_2pow68_no_mCycle_le_87 hver hm C hna,
+   fun hver {_} hm C hna => neg_cond_2pow71_no_mCycle_le_91 hver hm C hna,
+   fun hver {_} hm C hna => neg_cond_2pow80_no_mCycle_le_102 hver hm C hna⟩
+
+#print axioms verify_neg_collatz_reflection_and_two_pow_20_sieve_raw
+#print axioms verify_neg_two_cycle_tiny_cutoff_and_uniqueness_raw
+#print axioms verify_unconditional_neg_mcycle_classification_le_20_raw
+#print axioms verify_neg_mcycle_product_chain_and_sharp_c0_height_raw
+#print axioms verify_neg_mcycle_conditional_world_record_ladder_raw
+
+#print axioms negCompStep
+#print axioms negCompIter
+#print axioms negCompStepFast
+#print axioms negCompStepFast_eq
+#print axioms negCompIter_zero
+#print axioms negCompIter_succ
+#print axioms negCompIter_succ'
+#print axioms negCompIter_add
+#print axioms negCompStep_pos
+#print axioms negCompIter_pos
+#print axioms compStepInt_neg_ofNat
+#print axioms compIterInt_neg_ofNat
+#print axioms negCompStep_eq_genCompStep
+#print axioms negCompIter_eq_genCompIter
+#print axioms negAttractorSeeds
+#print axioms negOrbit1
+#print axioms negOrbit5
+#print axioms negOrbit17
+#print axioms negAllAttractors
+#print axioms negCompIter_one_period
+#print axioms negCompIter_five_period
+#print axioms negCompIter_seventeen_period
+#print axioms compIterInt_neg_one_period
+#print axioms compIterInt_neg_five_period
+#print axioms compIterInt_neg_seventeen_period
+#print axioms negCompStep_mem_negOrbit1
+#print axioms negCompStep_mem_negOrbit5
+#print axioms negCompStep_mem_negOrbit17
+#print axioms negCompIter_mem_negOrbit1
+#print axioms negCompIter_mem_negOrbit5
+#print axioms negCompIter_mem_negOrbit17
+#print axioms negCompIter_le_136_of_mem_seeds
+#print axioms ReachesNegAttractors
+#print axioms NegMinCounterexample
+#print axioms NegMinCounterexample.no_drop
+#print axioms reachesNegSeedFuel
+#print axioms checkNegSmallPow2
+#print axioms reachesNegAttractors_le_136
+#print axioms NegMinCounterexample.gt_136
+#print axioms NegMinCounterexample.odd
+#print axioms NegMinCounterexample.no_smaller_pred
+#print axioms NegMinCounterexample.mod_nine_filter
+#print axioms negStep3
+#print axioms advanceNegPow2
+#print axioms advanceNegPow2_sound
+#print axioms NegSieveTree
+#print axioms buildNegSieveTree
+#print axioms negSieveTree14
+#print axioms NegSieveTree.AllLeaves
+#print axioms checkNegTreeBlock
+#print axioms checkNegPow2Blocks
+#print axioms not_negMinCounterexample_of_chunk
+#print axioms reachesNegAttractors_le_two_pow_20
+#print axioms compIterInt_neg_reaches_attractors_le_two_pow_20
+#print axioms NegMCycle
+#print axioms NegMCycle.K
+#print axioms NegMCycle.S
+#print axioms NegMCycle.nextIdx
+#print axioms NegMCycle.rotate
+#print axioms NegMCycle.x_ge_three
+#print axioms NegMCycle.x_sub_one_eq
+#print axioms NegMCycle.x_sub_one_ge_two
+#print axioms NegMCycle.x_mod_two
+#print axioms NegMCycle.K_pos
+#print axioms NegMCycle.S_pos
+#print axioms NegMCycle.rotate_K
+#print axioms NegMCycle.rotate_S
+#print axioms NegMCycle.rotate_x_zero
+#print axioms NegMCycle.exists_min
+#print axioms negMCycle_five
+#print axioms negMCycle_seventeen
+#print axioms NegMCycle.negCompIter_block
+#print axioms NegMCycle.negCompIter_S
+#print axioms NegMCycle.compIterInt_neg_S
+#print axioms NegMCycle.valleys_eq_five_of_mem_orbit5
+#print axioms NegMCycle.valleys_mem_17_41_of_mem_orbit17
+#print axioms NegMCycle.attractor_or_gt
+#print axioms NegMCycle.IsNonAttractor
+#print axioms NegMCycle.x_sub_one_ge_of_reaches
+#print axioms negMCycle_pow_lt
+#print axioms negMCycle_log_gap_pos
+#print axioms negMCycle_log_gap_lt_sum_inv
+#print axioms negMCycle_chain_step
+#print axioms negC0
+#print axioms negMCycle_sharp_c0_height
+#print axioms negMCycle_sharp_c0_arc_partition
+#print axioms negMCycle_xmin_sub_one_lt_rhin
+#print axioms negMCycle_K_log_master_rhin_c0
+#print axioms real_unimodular_second_kind_min_gap_lower
+#print axioms real_farey_sandwich_step_lower
+#print axioms negMCycle_small_card_lt_c0
+#print axioms negMCycle_x_sub_one_ge_of_small_card_lt_one
+#print axioms negMCycle_rat_gap_pure
+#print axioms negMCycle_rat_gap_of_small_card
+#print axioms negMCycle_K_ge_of_second_kind_lower
+#print axioms negMCycle_K_ge_of_farey_lower
+#print axioms negMCycle_false_of_K_ge_rhin_c0
+#print axioms no_negTwoCycle_xmin_ge_1878
+#print axioms no_negTwoCycle_xmin_ge_960
+#print axioms unique_primitive_negTwoCycle_unconditional
+#print axioms no_negMCycle_le_20_of_min_ge_two_pow_20
+#print axioms no_nonAttractor_negMCycle_le_20_unconditional
+#print axioms no_nonAttractor_negMCycle_le_15_unconditional
+#print axioms classify_negMCycle_le_20_unconditional
+#print axioms classify_primitive_negMCycle_le_20_unconditional
+#print axioms no_primitive_negMCycle_3_to_20_unconditional
+#print axioms neg_cond_2pow60_no_mCycle_le_74_of_min
+#print axioms neg_cond_2pow68_no_mCycle_le_87_of_min
+#print axioms neg_cond_2pow71_no_mCycle_le_91_of_min
+#print axioms neg_cond_2pow80_no_mCycle_le_102_of_min
+#print axioms neg_cond_2pow60_no_mCycle_le_74
+#print axioms neg_cond_2pow68_no_mCycle_le_87
+#print axioms neg_cond_2pow71_no_mCycle_le_91
+#print axioms neg_cond_2pow80_no_mCycle_le_102
+#print axioms negative_collatz_mcycles_master
+
+/-!
+## 162. `Collatz/CollatzMealyTransducersAndAutomata.lean` (Stage 162 — Exact Minimal `2`-Adic Mealy Transducers, Synchronizing Words, `T^k` Prefix-Tree Coalescence Collapse, Universal Parity-Cylinder Minimal DFAs, & Certified `L_k^{coeff}` Minimal DFA Table for `k = 1..11`)
+-/
+
+section CollatzMealyAutomataAudit
+
+open CollatzMealyTransducersAndAutomata
+
+/-- Canonical Check 1 (Stage 162, raw-unfolded): universal exact LSB transduction, exact state
+minimality (`= M`), and exact synchronizing-word threshold (`= Nat.clog 2 M`) for odd-affine carry
+transducers `g_{M, c}(n) = M * n + c`, unfolding `IsSyncWord` & `mealyState` to `List.foldl`. -/
+theorem verify_odd_affine_carry_mealy_minimality_and_sync_length_raw :
+    (∀ (M : ℕ) (hM : 0 < M) (c : Fin M),
+      (∀ (w : List Bool) {L : ℕ}, Nat.clog 2 M ≤ L →
+        evalLSB (mealyOut (affCarryDelta M hM) (affCarryOut M) c (w ++ List.replicate L false)) =
+          M * evalLSB w + c.val) ∧
+      (∀ (Q : Type*) [Fintype Q] (q₀ : Q) (δ : Q → Bool → Q) (out : Q → Bool → Bool),
+        (∀ w : List Bool, mealyOut δ out q₀ w = mealyOut (affCarryDelta M hM) (affCarryOut M) c w) →
+        M ≤ Fintype.card Q) ∧
+      (∃ q_sync : Fin M, ∀ q : Fin M, (List.replicate (Nat.clog 2 M) false).foldl (affCarryDelta M hM) q = q_sync) ∧
+      (∀ w : List Bool, (∃ q_sync : Fin M, ∀ q : Fin M, w.foldl (affCarryDelta M hM) q = q_sync) →
+        Nat.clog 2 M ≤ w.length)) ∧
+    (Nat.clog 2 3 = 2 ∧ Nat.clog 2 5 = 3 ∧ Nat.clog 2 7 = 3 ∧
+      Nat.clog 2 9 = 4 ∧ Nat.clog 2 27 = 5) :=
+  ⟨fun _M hM c =>
+    ⟨fun w {_} hL => (affCarry_exact_with_flush hM c w hL).2,
+     (affCarry_minimal_state_count hM c).2,
+     (affCarry_exact_min_sync_length hM).1,
+     (affCarry_exact_min_sync_length hM).2⟩,
+   affCarry_certified_examples⟩
+
+/-- Canonical Check 2 (Stage 162, raw-unfolded): exact `2^k T^k` LSB Mealy transducer (`5, 16, 47,
+136, 395` reachable states), universal `k ≥ 4` Collatz coalescence `T^3(8m + 4) = T^3(8m + 5) = 3m + 2`,
+universal quotient minimality, and exact certified minimal counts **`5, 16, 47, 135, 390`** (`k = 1..5`). -/
+theorem verify_collatz_Tk_mealy_transducer_and_coalescence_collapse_raw :
+    (∀ k : ℕ, Fintype.card (CollatzTkState k) = (2 ^ k - 1) + (3 ^ (k + 1) - 1) / 2) ∧
+    (Fintype.card (CollatzTkState 1) = 5 ∧ Fintype.card (CollatzTkState 2) = 16 ∧
+     Fintype.card (CollatzTkState 3) = 47 ∧ Fintype.card (CollatzTkState 4) = 136 ∧
+     Fintype.card (CollatzTkState 5) = 395) ∧
+    (∀ {k : ℕ} (hk : 1 ≤ k) (w : List Bool), k ≤ w.length → ∀ {F : ℕ}, Nat.clog 2 (3 ^ k) ≤ F →
+      evalLSB (mealyOut (collatzTkDelta k) (collatzTkOut k) (collatzTkInit hk)
+        (w ++ List.replicate F false)) = 2 ^ k * compIter k (evalLSB w)) ∧
+    (∀ m : ℕ, compIter 3 (8 * m + 4) = 3 * m + 2 ∧ compIter 3 (8 * m + 5) = 3 * m + 2) ∧
+    (∀ {k : ℕ} (hk : 1 ≤ k),
+      (∃ (Q : Type) (_ : Fintype Q) (q₀ : Q) (δ : Q → Bool → Q) (out : Q → Bool → Bool),
+        Fintype.card Q = collatzTkMinStateCount k ∧
+        ∀ w : List Bool, mealyOut δ out q₀ w = mealyOut (collatzTkDelta k) (collatzTkOut k) (collatzTkInit hk) w) ∧
+      (∀ (Q : Type*) [Fintype Q] (q₀ : Q) (δ : Q → Bool → Q) (out : Q → Bool → Bool),
+        (∀ w : List Bool, mealyOut δ out q₀ w = mealyOut (collatzTkDelta k) (collatzTkOut k) (collatzTkInit hk) w) →
+        collatzTkMinStateCount k ≤ Fintype.card Q)) ∧
+    (collatzTkMinStateCount 1 = 5 ∧ collatzTkMinStateCount 2 = 16 ∧
+     collatzTkMinStateCount 3 = 47 ∧ collatzTkMinStateCount 4 = 135 ∧
+     collatzTkMinStateCount 5 = 390) :=
+  ⟨collatzTkState_card,
+   collatzTkState_card_1_to_5,
+   fun {_} hk w hlen {_} hF => collatzTk_evalLSB_correct hk w hlen hF,
+   fun m => ⟨(compIter_three_coalesce_4_5 m).1, (compIter_three_coalesce_4_5 m).2.1⟩,
+   fun {_} hk => collatzTk_quotient_exact_minimal hk,
+   collatzTkMinStateCount_1_to_5⟩
+
+/-- Canonical Check 3 (Stage 162, raw-unfolded): universal exact minimal DFA theorem for ALL parity
+cylinders `C_w = {n : compParityVec k n = w}` (`k ≥ 1`): EXACTLY `k + 2` states (LSB-first) and
+EXACTLY `k + 1` states (MSB-first KMP automaton), directly on `List.foldl`. -/
+theorem verify_parity_cylinder_exact_minimal_dfa_lsb_and_msb_raw :
+    ∀ {k : ℕ}, 1 ≤ k → ∀ (w : Fin k → Bool),
+      ((∃ (q₀ : Fin (k + 2)) (δ : Fin (k + 2) → Bool → Fin (k + 2)) (acc : Fin (k + 2) → Prop),
+          ∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ compParityVec k (evalLSB bits) = w) ∧
+       (∀ (Q : Type*) [Fintype Q] (q₀ : Q) (δ : Q → Bool → Q) (acc : Q → Prop),
+          (∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ compParityVec k (evalLSB bits) = w) →
+          k + 2 ≤ Fintype.card Q)) ∧
+      ((∃ (q₀ : Fin (k + 1)) (δ : Fin (k + 1) → Bool → Fin (k + 1)) (acc : Fin (k + 1) → Prop),
+          ∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ compParityVec k (evalMSB bits) = w) ∧
+       (∀ (Q : Type*) [Fintype Q] (q₀ : Q) (δ : Q → Bool → Q) (acc : Q → Prop),
+          (∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ compParityVec k (evalMSB bits) = w) →
+          k + 1 ≤ Fintype.card Q)) :=
+  fun hk w => ⟨parityCylinder_lsb_exact_minimal_dfa hk w, parityCylinder_msb_exact_minimal_dfa hk w⟩
+
+/-- Canonical Check 4 (Stage 162, raw-unfolded): universal dyadic-interval empty-class obstruction
+and exact emptiness (`1`-state minimal LSB & MSB DFAs) of `L_k^{coeff}` for `k ∈ {3, 6, 9, 11}`. -/
+theorem verify_coeff_stopping_time_empty_classes_raw :
+    (∀ {k : ℕ}, 1 ≤ k → (∀ o : ℕ, ¬ (2 ^ (k - 1) ≤ 3 ^ o ∧ 3 ^ o < 2 ^ k)) →
+      ∀ n : ℕ, ¬ (HasFiniteCoeffStoppingTime n ∧ coeffStoppingTime n = k)) ∧
+    ((∀ n, ¬ (HasFiniteCoeffStoppingTime n ∧ coeffStoppingTime n = 3)) ∧
+     (∀ n, ¬ (HasFiniteCoeffStoppingTime n ∧ coeffStoppingTime n = 6)) ∧
+     (∀ n, ¬ (HasFiniteCoeffStoppingTime n ∧ coeffStoppingTime n = 9)) ∧
+     (∀ n, ¬ (HasFiniteCoeffStoppingTime n ∧ coeffStoppingTime n = 11))) := by
+  have h := coeffStop_empty_k_3_6_9_11.{0, 0, 0, 0, 0, 0, 0, 0}
+  exact ⟨fun hk hno n => coeffStop_empty_of_no_pow_three_in_dyadic hk hno n,
+   ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1⟩⟩
+
+/-- Canonical Check 5 (Stage 162, raw-unfolded): complete certified minimal LSB (`3, 4, 1, 6, 9, 1,
+12, 20, 1, 33, 1`) and MSB (`2, 3, 1, 5, 10, 1, 18, 37, 1, 83, 1`) DFA table for `L_k^{coeff}`
+across ALL `k = 1..11`, unfolding `HasExactMinDFA`, `coeffStopLangLSB`, and `coeffStopLangMSB`. -/
+theorem verify_coeff_stopping_time_minimal_dfa_table_1_to_11_raw :
+    let minDFA (L : List Bool → Prop) (M : ℕ) : Prop :=
+      (∃ (q₀ : Fin M) (δ : Fin M → Bool → Fin M) (acc : Fin M → Prop),
+        ∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ L bits) ∧
+      (∀ (Q : Type*) [Fintype Q] (q₀ : Q) (δ : Q → Bool → Q) (acc : Q → Prop),
+        (∀ bits : List Bool, acc (bits.foldl δ q₀) ↔ L bits) → M ≤ Fintype.card Q)
+    let L_lsb (k : ℕ) (bits : List Bool) : Prop :=
+      HasFiniteCoeffStoppingTime (evalLSB bits) ∧ coeffStoppingTime (evalLSB bits) = k
+    let L_msb (k : ℕ) (bits : List Bool) : Prop :=
+      HasFiniteCoeffStoppingTime (evalMSB bits) ∧ coeffStoppingTime (evalMSB bits) = k
+    minDFA (L_lsb 1) 3 ∧ minDFA (L_msb 1) 2 ∧
+    minDFA (L_lsb 2) 4 ∧ minDFA (L_msb 2) 3 ∧
+    minDFA (L_lsb 3) 1 ∧ minDFA (L_msb 3) 1 ∧
+    minDFA (L_lsb 4) 6 ∧ minDFA (L_msb 4) 5 ∧
+    minDFA (L_lsb 5) 9 ∧ minDFA (L_msb 5) 10 ∧
+    minDFA (L_lsb 6) 1 ∧ minDFA (L_msb 6) 1 ∧
+    minDFA (L_lsb 7) 12 ∧ minDFA (L_msb 7) 18 ∧
+    minDFA (L_lsb 8) 20 ∧ minDFA (L_msb 8) 37 ∧
+    minDFA (L_lsb 9) 1 ∧ minDFA (L_msb 9) 1 ∧
+    minDFA (L_lsb 10) 33 ∧ minDFA (L_msb 10) 83 ∧
+    minDFA (L_lsb 11) 1 ∧ minDFA (L_msb 11) 1 :=
+  coeffStop_minimal_dfa_table_1_to_11
+
+end CollatzMealyAutomataAudit
+
+#print axioms verify_odd_affine_carry_mealy_minimality_and_sync_length_raw
+#print axioms verify_collatz_Tk_mealy_transducer_and_coalescence_collapse_raw
+#print axioms verify_parity_cylinder_exact_minimal_dfa_lsb_and_msb_raw
+#print axioms verify_coeff_stopping_time_empty_classes_raw
+#print axioms verify_coeff_stopping_time_minimal_dfa_table_1_to_11_raw
+
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_nil
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_cons
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_append
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_replicate_false
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_append_replicate_false
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_lt_two_pow
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_take_eq_mod
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_drop_eq_div
+#print axioms CollatzMealyTransducersAndAutomata.toBitsLSB
+#print axioms CollatzMealyTransducersAndAutomata.toBitsLSB_length
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_toBitsLSB
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_toBitsLSB_of_lt
+#print axioms CollatzMealyTransducersAndAutomata.toBitsLSB_add
+#print axioms CollatzMealyTransducersAndAutomata.toBitsLSB_eq_of_evalLSB
+#print axioms CollatzMealyTransducersAndAutomata.evalLSB_testBit_eq_of_lt
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_nil
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_cons
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_append
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_snoc
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_lt_two_pow
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_reverse
+#print axioms CollatzMealyTransducersAndAutomata.toBitsMSB
+#print axioms CollatzMealyTransducersAndAutomata.toBitsMSB_length
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_toBitsMSB
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_toBitsMSB_of_lt
+#print axioms CollatzMealyTransducersAndAutomata.evalMSB_replicate_bool
+#print axioms CollatzMealyTransducersAndAutomata.mealyState
+#print axioms CollatzMealyTransducersAndAutomata.mealyState_nil
+#print axioms CollatzMealyTransducersAndAutomata.mealyState_cons
+#print axioms CollatzMealyTransducersAndAutomata.mealyState_append
+#print axioms CollatzMealyTransducersAndAutomata.mealyOut
+#print axioms CollatzMealyTransducersAndAutomata.mealyOut_nil
+#print axioms CollatzMealyTransducersAndAutomata.mealyOut_cons
+#print axioms CollatzMealyTransducersAndAutomata.mealyOut_length
+#print axioms CollatzMealyTransducersAndAutomata.mealyOut_append
+#print axioms CollatzMealyTransducersAndAutomata.IsSyncWord
+#print axioms CollatzMealyTransducersAndAutomata.DFASepTree
+#print axioms CollatzMealyTransducersAndAutomata.DFASepTree.bounded
+#print axioms CollatzMealyTransducersAndAutomata.evalDFASepTree
+#print axioms CollatzMealyTransducersAndAutomata.evalDFASepTree_lt
+#print axioms CollatzMealyTransducersAndAutomata.evalDFASepTree_congr
+#print axioms CollatzMealyTransducersAndAutomata.dfa_lower_bound_of_sepTree
+#print axioms CollatzMealyTransducersAndAutomata.dfa_upper_bound_of_sepTree
+#print axioms CollatzMealyTransducersAndAutomata.allPow2
+#print axioms CollatzMealyTransducersAndAutomata.allPow2_eq_true_iff
+#print axioms CollatzMealyTransducersAndAutomata.affCarryDelta
+#print axioms CollatzMealyTransducersAndAutomata.affCarryOut
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_evalLSB_correct
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_state_replicate_false
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_exact_with_flush
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_all_states_reachable
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_zeros_distinguish
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_minimal_state_count
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_zeros_sync_iff
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_fiber_card_le_two
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_image_card_lower
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_no_shorter_sync_word
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_exact_min_sync_length
+#print axioms CollatzMealyTransducersAndAutomata.affCarry_certified_examples
+#print axioms CollatzMealyTransducersAndAutomata.compIter_lt_three_pow_oddCount
+#print axioms CollatzMealyTransducersAndAutomata.compIter_add_pow_two
+#print axioms CollatzMealyTransducersAndAutomata.CollatzTkState
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkStateEquiv
+#print axioms CollatzMealyTransducersAndAutomata.instFintypeCollatzTkState
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkState_card
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkState_card_1_to_5
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkInit
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkDelta
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkOut
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_run_state
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_run_out
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_pre_short
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_pre_exact
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_evalLSB_correct
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_all_states_reachable
+#print axioms CollatzMealyTransducersAndAutomata.CollatzTkMealyEquiv
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_run_has_true_out
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_mealy_equiv_run_run
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_mealy_not_equiv_pre_run
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_mealy_equiv_pre_pre
+#print axioms CollatzMealyTransducersAndAutomata.compIter_three_coalesce_4_5
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_pre3_4_5_equiv
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkPreEquivBool
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkPreEquivBool_eq_true_iff
+#print axioms CollatzMealyTransducersAndAutomata.instDecidableCollatzTkMealyEquiv
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkSetoid
+#print axioms CollatzMealyTransducersAndAutomata.numDistinctPreClasses
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkMinStateCount
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_quotient_exact_minimal
+#print axioms CollatzMealyTransducersAndAutomata.collatzTkMinStateCount_1_to_5
+#print axioms CollatzMealyTransducersAndAutomata.collatzTk_k5_five_coalescence_merges
+#print axioms CollatzMealyTransducersAndAutomata.cylinderResidue
+#print axioms CollatzMealyTransducersAndAutomata.compParityVec_eq_iff_mod_cylinderResidue
+#print axioms CollatzMealyTransducersAndAutomata.parityCylinderLangLSB
+#print axioms CollatzMealyTransducersAndAutomata.parityCylinderLangMSB
+#print axioms CollatzMealyTransducersAndAutomata.singletonLSBDelta
+#print axioms CollatzMealyTransducersAndAutomata.singletonLSBAcc
+#print axioms CollatzMealyTransducersAndAutomata.mod2PowSingleton_lsb_upper
+#print axioms CollatzMealyTransducersAndAutomata.mod2PowSingleton_lsb_lower
+#print axioms CollatzMealyTransducersAndAutomata.parityCylinder_lsb_exact_minimal_dfa
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatchAux
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatchAux_le
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch_le
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatchAux_spec
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatchAux_maximal
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch_spec
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch_maximal
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch_eq_k_iff
+#print axioms CollatzMealyTransducersAndAutomata.singletonMSBDelta
+#print axioms CollatzMealyTransducersAndAutomata.kmpMatch_step_eq
+#print axioms CollatzMealyTransducersAndAutomata.mod2PowSingleton_msb_upper
+#print axioms CollatzMealyTransducersAndAutomata.mod2PowSingleton_msb_lower
+#print axioms CollatzMealyTransducersAndAutomata.parityCylinder_msb_exact_minimal_dfa
+#print axioms CollatzMealyTransducersAndAutomata.HasExactMinDFA
+#print axioms CollatzMealyTransducersAndAutomata.coeffStopLangLSB
+#print axioms CollatzMealyTransducersAndAutomata.coeffStopLangMSB
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_mod_two_pow
+#print axioms CollatzMealyTransducersAndAutomata.coeffStopFastLoop
+#print axioms CollatzMealyTransducersAndAutomata.coeffStopFastLoop_eq_true_iff
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_empty_of_no_pow_three_in_dyadic
+#print axioms CollatzMealyTransducersAndAutomata.empty_lang_exact_minimal_dfa
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_empty_k_3_6_9_11
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_singleton_k_1_2_4
+#print axioms CollatzMealyTransducersAndAutomata.msbRefStep
+#print axioms CollatzMealyTransducersAndAutomata.msbRefStep_lt
+#print axioms CollatzMealyTransducersAndAutomata.mealyState_msbRefStep
+#print axioms CollatzMealyTransducersAndAutomata.lsbRefStep
+#print axioms CollatzMealyTransducersAndAutomata.lsbRefAcc
+#print axioms CollatzMealyTransducersAndAutomata.IsValidLSBState
+#print axioms CollatzMealyTransducersAndAutomata.lsbRefStep_valid
+#print axioms CollatzMealyTransducersAndAutomata.mealyState_lsbRefStep
+#print axioms CollatzMealyTransducersAndAutomata.lsbRefAcc_mealyState
+#print axioms CollatzMealyTransducersAndAutomata.checkDFACertState
+#print axioms CollatzMealyTransducersAndAutomata.checkDFACertReps
+#print axioms CollatzMealyTransducersAndAutomata.checkAllLSBPre
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_certified_k_5_7_8_10
+#print axioms CollatzMealyTransducersAndAutomata.coeffStop_minimal_dfa_table_1_to_11
+#print axioms CollatzMealyTransducersAndAutomata.collatz_mealy_transducers_and_automata_master
+
+/-!
+## 163. `Collatz/FiveAndSevenXOneTwoAndThreeCycles.lean` (Stage 163 — ZERO-PNT, ZERO-Baker Complete Unconditional Classification of ALL Positive `1`-, `2`-, and `3`-Cycles of ALL FOUR Maps `5x + 1`, `5x - 1`, `7x + 1`, `7x - 1`)
+-/
+
+section FiveAndSevenXTwoAndThreeCyclesAudit
+
+open FiveAndSevenXOneTwoAndThreeCycles
+
+/-- Canonical Check 1 (Stage 163, ZERO `AxbMCycle` / `compStepPM` wrappers — pure raw `T5p` on `ℕ`):
+concrete non-vacuity orbit `17 → 43 → 108 → 54 → 27 → 68 → 34 → 17` (`K = 3, S = 7`) plus complete
+unconditional classification of ALL raw positive `2`-cycles and `3`-cycles of `5x + 1` in `ℕ⁺`
+(`{17, 27}` is the UNIQUE primitive `2`-cycle; ZERO primitive `3`-cycles). -/
+theorem verify_five_x_plus_one_two_and_three_cycles_raw :
+    let T5p : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2
+    (T5p 17 = 43 ∧ T5p 43 = 108 ∧ T5p 108 = 54 ∧ T5p 54 = 27 ∧
+     T5p 27 = 68 ∧ T5p 68 = 34 ∧ T5p 34 = 17 ∧ T5p^[7] 17 = 17) ∧
+    (∀ (t k l : Fin 2 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T5p^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T5p^[j] (t i)) % 2 = 0) →
+      (∀ i, T5p^[k i + l i] (t i) = t ⟨(i.1 + 1) % 2, by omega⟩) →
+      ((∀ i, t i = 1) ∨ (∀ i, t i = 13) ∨
+       (((t 0 = 17 ∧ t 1 = 27) ∨ (t 0 = 27 ∧ t 1 = 17)) ∧
+         k 0 + k 1 = 3 ∧ k 0 + k 1 + (l 0 + l 1) = 7)) ∧
+      (Function.Injective t →
+        ((t 0 = 17 ∧ t 1 = 27) ∨ (t 0 = 27 ∧ t 1 = 17)) ∧
+          k 0 + k 1 = 3 ∧ k 0 + k 1 + (l 0 + l 1) = 7)) ∧
+    (∀ (t k l : Fin 3 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T5p^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T5p^[j] (t i)) % 2 = 0) →
+      (∀ i, T5p^[k i + l i] (t i) = t ⟨(i.1 + 1) % 3, by omega⟩) →
+      ((∀ i, t i = 1) ∨ (∀ i, t i = 13)) ∧ ¬ Function.Injective t) := by
+  have h5p : compStepPM 5 1 = fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2 := by
+    funext n; simp [compStepPM]
+  refine ⟨by decide, ?_, ?_⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 5 1 2 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h5p] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h5p] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h5p, nextIdx] using hclose i }
+    have hK : C.K = k 0 + k 1 := by simp [C, AxbMCycle.K, Fin.sum_univ_two]
+    have hS : C.S = k 0 + k 1 + (l 0 + l 1) := by
+      simp [C, AxbMCycle.S, AxbMCycle.K, AxbMCycle.L, Fin.sum_univ_two]
+    refine ⟨?_, fun hinj => ?_⟩
+    · simpa only [hK, hS] using five_x_plus_one_two_cycles_complete C
+    · simpa only [hK, hS] using five_x_plus_one_primitive_two_cycles C hinj
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 5 1 3 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h5p] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h5p] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h5p, nextIdx] using hclose i }
+    exact ⟨five_x_plus_one_three_cycles_complete C, five_x_plus_one_no_primitive_three_cycle C⟩
+
+/-- Canonical Check 2 (Stage 163, ZERO `AxbMCycle` / `compStepPM` wrappers — pure raw `T5m` on `ℕ`):
+complete unconditional classification of ALL raw positive `2`-cycles and `3`-cycles of `5x - 1`
+in `ℕ⁺` (only `m`-fold windings of `{1}`; ZERO primitive `2`- or `3`-cycles). -/
+theorem verify_five_x_minus_one_two_and_three_cycles_raw :
+    let T5m : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (5 * n - 1) / 2
+    (∀ (t k l : Fin 2 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T5m^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T5m^[j] (t i)) % 2 = 0) →
+      (∀ i, T5m^[k i + l i] (t i) = t ⟨(i.1 + 1) % 2, by omega⟩) →
+      (∀ i, t i = 1) ∧ ¬ Function.Injective t) ∧
+    (∀ (t k l : Fin 3 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T5m^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T5m^[j] (t i)) % 2 = 0) →
+      (∀ i, T5m^[k i + l i] (t i) = t ⟨(i.1 + 1) % 3, by omega⟩) →
+      (∀ i, t i = 1) ∧ ¬ Function.Injective t) := by
+  have h5m : compStepPM 5 (-1) = fun n => if n % 2 = 0 then n / 2 else (5 * n - 1) / 2 := by
+    funext n; simp [compStepPM]
+  refine ⟨?_, ?_⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 5 (-1) 2 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h5m] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h5m] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h5m, nextIdx] using hclose i }
+    exact ⟨five_x_minus_one_two_cycles_complete C, five_x_minus_one_no_primitive_two_cycle C⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 5 (-1) 3 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h5m] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h5m] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h5m, nextIdx] using hclose i }
+    exact ⟨five_x_minus_one_three_cycles_complete C, five_x_minus_one_no_primitive_three_cycle C⟩
+
+/-- Canonical Check 3 (Stage 163, ZERO `AxbMCycle` / `compStepPM` wrappers — pure raw `T7p` on `ℕ`):
+complete unconditional classification of ALL raw positive `2`-cycles and `3`-cycles of `7x + 1`
+in `ℕ⁺` (only `m`-fold windings of `{1}`; ZERO primitive `2`- or `3`-cycles). -/
+theorem verify_seven_x_plus_one_two_and_three_cycles_raw :
+    let T7p : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (7 * n + 1) / 2
+    (∀ (t k l : Fin 2 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T7p^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T7p^[j] (t i)) % 2 = 0) →
+      (∀ i, T7p^[k i + l i] (t i) = t ⟨(i.1 + 1) % 2, by omega⟩) →
+      (∀ i, t i = 1) ∧ ¬ Function.Injective t) ∧
+    (∀ (t k l : Fin 3 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T7p^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T7p^[j] (t i)) % 2 = 0) →
+      (∀ i, T7p^[k i + l i] (t i) = t ⟨(i.1 + 1) % 3, by omega⟩) →
+      (∀ i, t i = 1) ∧ ¬ Function.Injective t) := by
+  have h7p : compStepPM 7 1 = fun n => if n % 2 = 0 then n / 2 else (7 * n + 1) / 2 := by
+    funext n; simp [compStepPM]
+  refine ⟨?_, ?_⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 7 1 2 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h7p] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h7p] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h7p, nextIdx] using hclose i }
+    exact ⟨seven_x_plus_one_two_cycles_complete C, seven_x_plus_one_no_primitive_two_cycle C⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 7 1 3 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h7p] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h7p] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h7p, nextIdx] using hclose i }
+    exact ⟨seven_x_plus_one_three_cycles_complete C, seven_x_plus_one_no_primitive_three_cycle C⟩
+
+/-- Canonical Check 4 (Stage 163, ZERO `AxbMCycle` / `compStepPM` wrappers — pure raw `T7m` on `ℕ`):
+complete unconditional non-existence of ANY raw positive `2`-cycle or `3`-cycle of `7x - 1`
+in `ℕ⁺` (not even non-primitive windings exist). -/
+theorem verify_seven_x_minus_one_no_two_or_three_cycles_raw :
+    let T7m : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (7 * n - 1) / 2
+    (∀ (t k l : Fin 2 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T7m^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T7m^[j] (t i)) % 2 = 0) →
+      (∀ i, T7m^[k i + l i] (t i) = t ⟨(i.1 + 1) % 2, by omega⟩) → False) ∧
+    (∀ (t k l : Fin 3 → ℕ),
+      (∀ i, 1 ≤ t i) → (∀ i, t i % 2 = 1) → (∀ i, 1 ≤ k i) → (∀ i, 1 ≤ l i) →
+      (∀ i, ∀ j < k i, (T7m^[j] (t i)) % 2 = 1) →
+      (∀ i, ∀ j, k i ≤ j → j < k i + l i → (T7m^[j] (t i)) % 2 = 0) →
+      (∀ i, T7m^[k i + l i] (t i) = t ⟨(i.1 + 1) % 3, by omega⟩) → False) := by
+  have h7m : compStepPM 7 (-1) = fun n => if n % 2 = 0 then n / 2 else (7 * n - 1) / 2 := by
+    funext n; simp [compStepPM]
+  refine ⟨?_, ?_⟩
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 7 (-1) 2 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h7m] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h7m] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h7m, nextIdx] using hclose i }
+    exact seven_x_minus_one_no_two_cycle C
+  · intro t k l ht_pos ht_odd hk_pos hl_pos hodd heven hclose
+    let C : AxbMCycle 7 (-1) 3 := {
+      hm := by omega
+      t := t, k := k, l := l
+      ht_pos := ht_pos, ht_odd := ht_odd, hk_pos := hk_pos, hl_pos := hl_pos
+      hodd := fun i j hj => by simpa only [compIterPM, h7m] using hodd i j hj
+      heven := fun i j h1 h2 => by simpa only [compIterPM, h7m] using heven i j h1 h2
+      hclose := fun i => by simpa only [compIterPM, h7m, nextIdx] using hclose i }
+    exact seven_x_minus_one_no_three_cycle C
+
+/-- Canonical Check 5 (Stage 163, Farey cutoffs, `sevenStepPM` & `1`-cycle bridges, and full
+master capstone): verifies the `K ≤ 34 / 34 / 78 / 115` side-split Farey cutoffs, exact
+`sevenStepPM` / `AxbMCycle a b 1` bridges, and `five_and_seven_x_one_two_and_three_cycles_master`. -/
+theorem verify_five_and_seven_x_one_to_three_cycles_master_bridge_raw :
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 5 b 2), C.K ≤ 34) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 7 b 2), C.K ≤ 34) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 5 b 3), C.K ≤ 78) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 7 b 3), C.K ≤ 115) ∧
+    (∀ {a : ℕ} {b : ℤ} (C : AxbMCycle a b 1), IsOneCyclePM a b C.K C.S (C.t 0)) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 7 b 1), IsSevenOneCycle b C.K C.S (C.t 0)) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ t n, (sevenStepPM b)^[t] n = compIterPM 7 b t n) ∧
+    (fiveXPlusOneTwoCycle17.K = 3 ∧ fiveXPlusOneTwoCycle17.S = 7 ∧
+      fiveXPlusOneTwoCycle17.IsPrimitive) :=
+  ⟨fun hb C => five_x_two_cycle_K_le_34 hb C,
+   fun hb C => seven_x_two_cycle_K_le_34 hb C,
+   fun hb C => five_x_three_cycle_K_le_78 hb C,
+   fun hb C => seven_x_three_cycle_K_le_115 hb C,
+   fun C => C.to_isOneCyclePM,
+   fun hb C => C.to_isSevenOneCycle hb,
+   fun hb t n => sevenStepPM_iter_eq_compIterPM hb t n,
+   five_and_seven_x_one_two_and_three_cycles_master.2.1⟩
+
+end FiveAndSevenXTwoAndThreeCyclesAudit
+
+#print axioms verify_five_x_plus_one_two_and_three_cycles_raw
+#print axioms verify_five_x_minus_one_two_and_three_cycles_raw
+#print axioms verify_seven_x_plus_one_two_and_three_cycles_raw
+#print axioms verify_seven_x_minus_one_no_two_or_three_cycles_raw
+#print axioms verify_five_and_seven_x_one_to_three_cycles_master_bridge_raw
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.nextIdx
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.shiftIdx
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.shiftIdx_zero
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.shiftIdx_succ
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.shiftIdx_m
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.shiftIdx_bijective
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.nextIdx_bijective
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.nextIdx_iterate_eq_shiftIdx
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.sevenStepPM_eq_compStepPM
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.sevenStepPM_iter_eq_compIterPM
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.K
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.L
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.S
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.IsPrimitive
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.u
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.m_le_K
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.K_pos
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.m_le_L
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.S_eq_sum
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.compIterPM_blocks
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.compIterPM_S
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.to_isOneCyclePM
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.to_isSevenOneCycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.u_cast
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.u_ge_two
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.u_plus_eq
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.u_minus_eq
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.ascending_invariant
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.descending_invariant
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.peak_eq_pow_mul_next
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.block_equation
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.pow_two_dvd_u
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.pow_two_le_u
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.inter_valley_step
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.log_u_next_lt
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.log_u_shift_le
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.K_mul_log2_lt_sum_geom_mul_log_u
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.exists_min_valley
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.plus_product_and_linear_form
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.minus_product_and_linear_form
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle.abs_linear_form_lt
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.fiveXPlusOneTwoCycle17
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.fiveXPlusOneTwoCycle17_props
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.log257_bounds_15
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.geom_sum_bounds
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.pow_two_lt_u_pow_of_K_log
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.exp_lt_u_of_K_log
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.log_le_tangent
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.K_lt_of_exp_cutoff
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_two_cycle_K_le_1730
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_three_cycle_K_le_4828
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_two_cycle_K_le_223057
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_three_cycle_K_le_724317
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.side_split_farey_elim
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_two_cycle_K_le_34
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_two_cycle_K_le_34
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_three_cycle_K_le_78
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_three_cycle_K_le_115
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkTMaxPlusAux
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkTMaxMinusAux
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkTMaxPlusAux_sound
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkTMaxMinusAux_sound
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.t_min_lt_of_checkTMaxPlus
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.t_min_lt_of_checkTMaxMinus
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_5p1_m2
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_5m1_m2
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_7p1_m2
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_7m1_m2
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_5p1_m3
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_5m1_m3
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_7p1_m3
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_Tmax_7m1_m3
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2One
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2Quad
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2Fast
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2One_preserves
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2Quad_preserves
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2Fast_preserves
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.strip2Fast_eq_of_odd
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.SyrState
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.syrStep1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.syrRunPow
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.syrCheckPow
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.syrStep1_sound
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.syrRunPow_sound
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkOddRange
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.checkOddRange_sound
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddStep
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddState
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddState_lt
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddStep_advance_within
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddStep_block
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddStep_blocks
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq_K
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq_ge_min
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq_step
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.min_valley_excluded_of_checkOddRange
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.isExcl5p1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.isExcl1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.isExclNone
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_5p1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_5m1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7p1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7m1_0
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7m1_1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7m1_2
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7m1_3
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.cert_syr_7m1_full
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.axbMCycle_step_det
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_5p1_1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_5p1_13
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_5p1_17
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_5p1_27
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_5m1_1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.step_7p1_1
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.all_valleys_eq_of_fixed
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.not_primitive_of_all_eq
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_plus_one_two_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_plus_one_primitive_two_cycles
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_plus_one_three_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_plus_one_no_primitive_three_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_minus_one_two_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_minus_one_no_primitive_two_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_minus_one_three_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_x_minus_one_no_primitive_three_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_plus_one_two_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_plus_one_no_primitive_two_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_plus_one_three_cycles_complete
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_plus_one_no_primitive_three_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_minus_one_no_two_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.seven_x_minus_one_no_three_cycle
+#print axioms FiveAndSevenXOneTwoAndThreeCycles.five_and_seven_x_one_two_and_three_cycles_master
+
+/-!
+## 164. `Collatz/TwoAdicMahlerAndVanDerPut.lean` (Stage 164 — Exact `2`-Adic Mahler Series, Universal `C^ω(ℤ_2)` Decay of `T_{a,b}^m`, All-`k` Mahler `C^1`-Obstruction Rigidity of `Φ_{a,b}` & `Φ_{a,b}^{-1}`, & Universal Prime-`p` Van Der Put Isometry Basis)
+-/
+
+section TwoAdicMahlerAndVanDerPutAudit
+
+open TwoAdicMahlerAndVanDerPut Filter
+open scoped Classical
+
+/-- Canonical Check 1 (Stage 164, raw-unfolded `mahlerCoeff`): exact `2`-adic Mahler closed form
+`a_n(T_{a,b}) = (-1)^{n+1} · 2^{n-3} · ((a - 1) n + 2 b)` (`n ≥ 2`) and exact `T_{3,1}` vs `T_{5,1}`
+valuation contrast (`v_2(a_n(T)) = n - 2 + v_2(n + 1)` vs `v_2(a_n(T_{5,1})) = n - 2` identically). -/
+theorem verify_mahler_closed_form_and_valuation_contrast_raw :
+    let M2 (f : ℤ_[2] → ℤ_[2]) (n : ℕ) : ℤ_[2] :=
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ_[2]) ^ (n - j) * (Nat.choose n j : ℤ_[2]) * f (j : ℤ_[2])
+    (∀ (a b : ℤ) (ha : Odd a) (hb : Odd b) (n : ℕ), 2 ≤ n →
+      (M2 (affStep2 a b ha hb) n : ℚ_[2]) =
+        (-1 : ℚ_[2]) ^ (n + 1) * (2 : ℚ_[2]) ^ ((n : ℤ) - 3) *
+          (((a - 1 : ℤ) : ℚ_[2]) * (n : ℚ_[2]) + 2 * (b : ℚ_[2]))) ∧
+    (∀ n : ℕ, 2 ≤ n →
+      ‖M2 compStep2 n‖ = (1 / 2 : ℝ) ^ (n - 2 + multiplicity 2 (n + 1)) ∧
+      (‖M2 compStep2 n‖ = (1 / 2 : ℝ) ^ (n - 2) ↔ Even n) ∧
+      ‖M2 (affStep2 5 1 (by decide) (by decide)) n‖ = (1 / 2 : ℝ) ^ (n - 2)) := by
+  refine ⟨?_, ?_⟩
+  · intro a b ha hb n hn
+    exact (mahlerCoeff_affStep2_closed_form ha hb hn).2.2
+  · intro n hn
+    have h3 := mahlerCoeff_compStep2_exact_and_valuation hn
+    have h5 := mahlerCoeff_T51_exact_and_valuation hn
+    exact ⟨h3.2.1, h3.2.2, h5.2⟩
+
+/-- Canonical Check 2 (Stage 164, raw-unfolded `mahlerCoeff`): universal sharp `2^m`-periodic
+Mahler decay (with exact all-`m` sharpness witness) AND sharp universal `C^ω(ℤ_2)` decay
+`‖a_n(T_{a,b}^m)‖_2 ≤ 2^{2 - n / 2^{m-1}}` & `n · ‖a_n(T_{a,b}^m)‖_2 → 0` for ALL `m ≥ 1`, odd `a, b`. -/
+theorem verify_universal_Comega_mahler_decay_and_sharpness_raw :
+    let M2 (f : ℤ_[2] → ℤ_[2]) (n : ℕ) : ℤ_[2] :=
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ_[2]) ^ (n - j) * (Nat.choose n j : ℤ_[2]) * f (j : ℤ_[2])
+    (∀ (m : ℕ), 1 ≤ m →
+      (∀ (g : ℤ_[2] → ℤ_[2]), (∀ k : ℕ, g ((k + 2 ^ m : ℕ) : ℤ_[2]) = g (k : ℤ_[2])) →
+        ∀ n : ℕ, ‖M2 g n‖ ≤ (2 : ℝ) ^ ((2 : ℝ) - 1 / (2 : ℝ) ^ (m - 1) - (n : ℝ) / (2 : ℝ) ^ (m - 1))) ∧
+      (∃ g : ℤ_[2] → ℤ_[2],
+        (∀ k : ℕ, g ((k + 2 ^ m : ℕ) : ℤ_[2]) = g (k : ℤ_[2])) ∧
+        ‖M2 g (2 ^ m - 1)‖ = 1 ∧
+        ‖M2 g (2 ^ m - 1)‖ =
+          (2 : ℝ) ^ ((2 : ℝ) - 1 / (2 : ℝ) ^ (m - 1) - ((2 ^ m - 1 : ℕ) : ℝ) / (2 : ℝ) ^ (m - 1)))) ∧
+    (∀ (a b : ℤ) (ha : Odd a) (hb : Odd b) (m : ℕ), 1 ≤ m →
+      (∀ n : ℕ, ‖M2 ((affStep2 a b ha hb)^[m]) n‖ ≤ (2 : ℝ) ^ ((2 : ℝ) - (n : ℝ) / (2 : ℝ) ^ (m - 1))) ∧
+      Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 ((affStep2 a b ha hb)^[m]) n‖) atTop (nhds 0)) := by
+  refine ⟨?_, ?_⟩
+  · intro m hm
+    exact ⟨fun g hper n => (mahlerCoeff_periodic_decay hm g hper n).2.2,
+      mahlerCoeff_periodic_decay_sharp hm⟩
+  · intro a b ha hb m hm
+    exact ⟨fun n => (mahlerCoeff_affStep2_iter_decay ha hb hm n).2.2,
+      tendsto_mul_mahlerCoeff_affStep2_iter_zero ha hb hm⟩
+
+/-- Canonical Check 3 (Stage 164, raw-unfolded `mahlerCoeff`): all-`k`, all-odd-`a ≠ 1` Mahler
+`C^1`-obstruction rigidity for BOTH `Φ_{a,b}` AND `Φ_{a,b}^{-1}` (`‖a_{2^k}‖ = (1/2)^{k + 1 + v_2(a-1)}`),
+plus Collatz specialization (`(1/2)^{k+2}`, `2^k ‖a_{2^k}‖ = 1/4`) contrasting with `T^m ∈ C^ω(ℤ_2)`. -/
+theorem verify_all_k_mahler_C1_obstruction_rigidity_Phi_and_Psi_raw :
+    let M2 (f : ℤ_[2] → ℤ_[2]) (n : ℕ) : ℤ_[2] :=
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ_[2]) ^ (n - j) * (Nat.choose n j : ℤ_[2]) * f (j : ℤ_[2])
+    (∀ (a b : ℤ) (ha : Odd a) (hb : Odd b), a ≠ 1 →
+      let d := multiplicity 2 (a - 1).natAbs
+      (∀ k : ℕ, 2 ≤ k →
+        ‖M2 (affPhi a b ha hb) (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 1 + d) ∧
+        ‖M2 (affPsi a b ha hb) (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 1 + d) ∧
+        ((2 ^ k : ℕ) : ℝ) * ‖M2 (affPhi a b ha hb) (2 ^ k)‖ = (1 / 2 : ℝ) ^ (1 + d) ∧
+        ((2 ^ k : ℕ) : ℝ) * ‖M2 (affPsi a b ha hb) (2 ^ k)‖ = (1 / 2 : ℝ) ^ (1 + d)) ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 (affPhi a b ha hb) n‖) atTop (nhds 0) ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 (affPsi a b ha hb) n‖) atTop (nhds 0) ∧
+      ¬ Tendsto (fun n : ℕ => (2 : ℝ) ^ (Nat.log 2 n) * ‖M2 (affPhi a b ha hb) n‖) atTop (nhds 0) ∧
+      ¬ Tendsto (fun n : ℕ => (2 : ℝ) ^ (Nat.log 2 n) * ‖M2 (affPsi a b ha hb) n‖) atTop (nhds 0)) ∧
+    ((∀ k : ℕ, 2 ≤ k →
+        ‖M2 Phi (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 2) ∧
+        ‖M2 Psi (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 2) ∧
+        ((2 ^ k : ℕ) : ℝ) * ‖M2 Phi (2 ^ k)‖ = 1 / 4 ∧
+        ((2 ^ k : ℕ) : ℝ) * ‖M2 Psi (2 ^ k)‖ = 1 / 4) ∧
+      (∀ m : ℕ, 1 ≤ m → Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 (compStep2^[m]) n‖) atTop (nhds 0)) ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 Phi n‖) atTop (nhds 0) ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ) * ‖M2 Psi n‖) atTop (nhds 0)) := by
+  refine ⟨?_, collatz_Phi_and_Psi_two_pow_mahler_exact⟩
+  intro a b ha hb ha1
+  exact mahlerCoeff_affPhi_and_affPsi_two_pow_exact_norm ha hb ha1
+
+/-- Canonical Check 4 (Stage 164, raw-unfolded `vdpCoeff` & `vdpBasis`): universal prime-`p`
+Van Der Put finite expansion & uniqueness, exact closed-form Van Der Put series for Collatz `Psi`
+and `affPsi`, and universal all-`n ≥ 1` isometry rigidity `p^{⌊log_p n⌋} ‖B_n‖_p = 1`. -/
+theorem verify_universal_prime_p_vdp_expansion_and_isometry_rigidity_raw :
+    (∀ (p : ℕ) [Fact (Nat.Prime p)] (f : ℤ_[p] → ℤ_[p]),
+      let B (n : ℕ) : ℤ_[p] :=
+        if n = 0 then f 0 else f (n : ℤ_[p]) - f ((n % p ^ (Nat.log p n) : ℕ) : ℤ_[p])
+      let e (j : ℕ) (x : ℤ_[p]) : ℤ_[p] :=
+        if j = 0 then 1
+        else if (p : ℤ_[p]) ^ (Nat.log p j + 1) ∣ (x - (j : ℤ_[p])) then 1 else 0
+      (∀ n : ℕ, f (n : ℤ_[p]) = ∑ j ∈ Finset.range (n + 1), B j * e j (n : ℤ_[p])) ∧
+      (∀ c : ℕ → ℤ_[p],
+        (∀ n : ℕ, f (n : ℤ_[p]) = ∑ j ∈ Finset.range (n + 1), c j * e j (n : ℤ_[p])) →
+        ∀ n : ℕ, c n = B n)) ∧
+    (∀ (k m : ℕ), m < 2 ^ k →
+      ((Psi ((m + 2 ^ k : ℕ) : ℤ_[2]) - Psi (m : ℤ_[2]) : ℤ_[2]) : ℚ_[2]) =
+        -((2 : ℚ_[2]) ^ k) / (3 : ℚ_[2]) ^ (binPopcount m + 1)) ∧
+    (∀ (p : ℕ) [Fact (Nat.Prime p)] (M : MatthewsWattsMap) (hdp : M.d = p) (hcop : M.IsCoprime)
+      (n : ℕ), 1 ≤ n →
+      (p : ℝ) ^ (Nat.log p n) *
+        ‖mwPadicConj M hdp (n : ℤ_[p]) - mwPadicConj M hdp ((n % p ^ (Nat.log p n) : ℕ) : ℤ_[p])‖ = 1 ∧
+      (p : ℝ) ^ (Nat.log p n) *
+        ‖mwPadicConjInv M hdp hcop (n : ℤ_[p]) -
+          mwPadicConjInv M hdp hcop ((n % p ^ (Nat.log p n) : ℕ) : ℤ_[p])‖ = 1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro p _ f
+    exact ⟨vdp_finite_expansion f, vdpCoeff_unique f⟩
+  · intro k m hm
+    have h1 := (vdpCoeff_Psi_closed_form k m hm).2
+    have h2 : vdpCoeff 2 Psi (m + 2 ^ k) = Psi ((m + 2 ^ k : ℕ) : ℤ_[2]) - Psi (m : ℤ_[2]) := by
+      simpa using vdpCoeff_add_mul_pow (p := 2) Psi (k := k) (m := m) (d := 1) hm (by decide) (by decide)
+    rw [← h2]
+    exact h1
+  · intro p _ M hdp hcop n hn
+    have h := vdpCoeff_mwPadicConj_and_inv_isometry_rigidity M hdp hcop hn
+    have hn0 : n ≠ 0 := by omega
+    have h1 : vdpCoeff p (mwPadicConj M hdp) n =
+        mwPadicConj M hdp (n : ℤ_[p]) - mwPadicConj M hdp ((n % p ^ (Nat.log p n) : ℕ) : ℤ_[p]) := by
+      simp [vdpCoeff, hn0]
+    have h2 : vdpCoeff p (mwPadicConjInv M hdp hcop) n =
+        mwPadicConjInv M hdp hcop (n : ℤ_[p]) -
+          mwPadicConjInv M hdp hcop ((n % p ^ (Nat.log p n) : ℕ) : ℤ_[p]) := by
+      simp [vdpCoeff, hn0]
+    rw [← h1, ← h2]
+    exact ⟨h.2.2.1, h.2.2.2⟩
+
+/-- Canonical Check 5 (Stage 164, universal prime-`p` Van Der Put closed form, `C^1`-obstruction
+jump `= ‖a - 1‖_p > 0`, prime-`p` linear vanishing vs `p = 3` nonlinear Mahler trap, and master
+capstone): exercises all Part 4 prime-`p` theorems and `two_adic_mahler_and_van_der_put_master`. -/
+theorem verify_uniform_prime_vdp_jump_and_p3_nonlinear_mahler_trap_raw :
+    (∀ (p : ℕ) [Fact (Nat.Prime p)] (a : ℤ) (ha : Nat.Coprime a.natAbs p), a ≠ 1 →
+      ∀ (b : Fin p → ℤ) (hb0 : b ⟨0, prime_pos_padic⟩ = 0)
+      (hcong : ∀ i : Fin p, i.val ≠ 0 → (a * (i.val : ℤ) + b i) % (p : ℤ) = 0)
+      (d : Fin p), d.val ≠ 0 → ∀ (j k : ℕ), j < k →
+      let ψ := uniformPrimePsi p a ha b hb0 hcong
+      ‖(vdpCoeff p ψ (p ^ j + d.val * p ^ k) : ℚ_[p]) / ((d.val * p ^ k : ℕ) : ℚ_[p]) -
+        (vdpCoeff p ψ (d.val * p ^ k) : ℚ_[p]) / ((d.val * p ^ k : ℕ) : ℚ_[p])‖ =
+        ‖((a - 1 : ℤ) : ℚ_[p])‖ ∧ 0 < ‖((a - 1 : ℤ) : ℚ_[p])‖) ∧
+    (∀ (p : ℕ) [Fact (Nat.Prime p)] (a c : ℤ) (ha : Nat.Coprime a.natAbs p)
+      (b : Fin p → ℤ) (hb0 : b ⟨0, prime_pos_padic⟩ = 0)
+      (hcong : ∀ i : Fin p, i.val ≠ 0 → (a * (i.val : ℤ) + b i) % (p : ℤ) = 0),
+      (∀ r : Fin p, b r = c * (r.val : ℤ)) →
+      mahlerCoeff (uniformPrimePsi p a ha b hb0 hcong) p = 0) ∧
+    (let b : Fin 3 → ℤ := fun i => if i.val = 0 then 0 else if i.val = 1 then 2 else 1
+     let ha : Nat.Coprime (4 : ℤ).natAbs 3 := by decide
+     let hb0 : b ⟨0, by decide⟩ = 0 := rfl
+     let hcong : ∀ i : Fin 3, i.val ≠ 0 → (4 * (i.val : ℤ) + b i) % 3 = 0 := fun i hi => by
+       fin_cases i <;> simp_all [b]
+     let ψ := uniformPrimePsi 3 4 ha b hb0 hcong
+     (4 : ℤ_[3]) * mahlerCoeff ψ 3 = -9 ∧ mahlerCoeff ψ 3 ≠ 0 ∧ ‖mahlerCoeff ψ 3‖ = (1 / 3 : ℝ) ^ 2) ∧
+    (∀ k : ℕ, 2 ≤ k → ‖mahlerCoeff Phi (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 2) ∧
+      ‖mahlerCoeff Psi (2 ^ k)‖ = (1 / 2 : ℝ) ^ (k + 2)) := by
+  refine ⟨?_, ?_, mahlerCoeff_p3_nonlinear_trap, two_adic_mahler_and_van_der_put_master.2.2.2.2.1⟩
+  · intro p _ a ha ha1 b hb0 hcong d hd j k hjk
+    exact vdpQuot_uniformPrimePsi_jump ha ha1 hb0 hcong d hd hjk
+  · intro p _ a c ha b hb0 hcong hlin
+    exact mahlerCoeff_uniformPrimePsi_p_eq_zero_of_linear ha hb0 hcong hlin
+
+end TwoAdicMahlerAndVanDerPutAudit
+
+#print axioms verify_mahler_closed_form_and_valuation_contrast_raw
+#print axioms verify_universal_Comega_mahler_decay_and_sharpness_raw
+#print axioms verify_all_k_mahler_C1_obstruction_rigidity_Phi_and_Psi_raw
+#print axioms verify_universal_prime_p_vdp_expansion_and_isometry_rigidity_raw
+#print axioms verify_uniform_prime_vdp_jump_and_p3_nonlinear_mahler_trap_raw
+#print axioms TwoAdicMahlerAndVanDerPut.norm_le_p_inv_pow_of_dvd
+#print axioms TwoAdicMahlerAndVanDerPut.norm_eq_p_inv_pow_of_exact_dvd
+#print axioms TwoAdicMahlerAndVanDerPut.p_pow_dvd_intCast_iff
+#print axioms TwoAdicMahlerAndVanDerPut.p_pow_dvd_natCast_iff
+#print axioms TwoAdicMahlerAndVanDerPut.two_pow_multiplicity_exact
+#print axioms TwoAdicMahlerAndVanDerPut.norm_natCast_two_adic
+#print axioms TwoAdicMahlerAndVanDerPut.two_pow_multiplicity_int_exact
+#print axioms TwoAdicMahlerAndVanDerPut.multiplicity_two_mul
+#print axioms TwoAdicMahlerAndVanDerPut.multiplicity_two_pow
+#print axioms TwoAdicMahlerAndVanDerPut.multiplicity_two_of_odd
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_congr_nat
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_add
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_sub
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_neg
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_const_mul
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_const
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_shift
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_shift_nat
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_unique_of_interpolation
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_dvd_of_congr_affine
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affStep2_zero
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affStep2_one
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affStep2_two
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affStep2_closed_form
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_compStep2_exact_and_valuation
+#print axioms TwoAdicMahlerAndVanDerPut.norm_mahlerCoeff_affStep2_of_four_dvd
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_T51_exact_and_valuation
+#print axioms TwoAdicMahlerAndVanDerPut.multiplicity_two_pow_sub
+#print axioms TwoAdicMahlerAndVanDerPut.odd_choose_two_pow_sub_one
+#print axioms TwoAdicMahlerAndVanDerPut.multiplicity_two_choose_two_pow
+#print axioms TwoAdicMahlerAndVanDerPut.legendre_choose_two_pow_ineq
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_periodic_recurrence
+#print axioms TwoAdicMahlerAndVanDerPut.periodicDecayExp
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_periodic_decay
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_periodic_decay_sharp
+#print axioms TwoAdicMahlerAndVanDerPut.affineDecayExp
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_shift_diff_recurrence
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_locally_affine_decay
+#print axioms TwoAdicMahlerAndVanDerPut.affStep2_iter_shift_diff
+#print axioms TwoAdicMahlerAndVanDerPut.affOddCount2_add_two_pow_mul
+#print axioms TwoAdicMahlerAndVanDerPut.affSlope_half_period_sum
+#print axioms TwoAdicMahlerAndVanDerPut.slopeDecayExp
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affSlope_decay
+#print axioms TwoAdicMahlerAndVanDerPut.sharpDecayExp
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affStep2_iter_decay
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_compStep2_iter_decay
+#print axioms TwoAdicMahlerAndVanDerPut.tendsto_mul_mahlerCoeff_affStep2_iter_zero
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_zero
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_two_mul
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_two_mul_add_one
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_le
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_add_two_pow
+#print axioms TwoAdicMahlerAndVanDerPut.binPopcount_two_pow_sub_one_sub
+#print axioms TwoAdicMahlerAndVanDerPut.legendre_two_factorial
+#print axioms TwoAdicMahlerAndVanDerPut.kummer_two_choose
+#print axioms TwoAdicMahlerAndVanDerPut.affPhi_and_affPsi_mod_pow_linearity
+#print axioms TwoAdicMahlerAndVanDerPut.chebP
+#print axioms TwoAdicMahlerAndVanDerPut.chebQ
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_two_pow_dyadic_split
+#print axioms TwoAdicMahlerAndVanDerPut.chebP_and_chebQ_closed_form
+#print axioms TwoAdicMahlerAndVanDerPut.chebQ_and_diff_multiplicity
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affPsi_two
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affPhi_two
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affPsi_two_pow_step
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affPhi_two_pow_step
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_affPhi_and_affPsi_two_pow_exact_norm
+#print axioms TwoAdicMahlerAndVanDerPut.collatz_Phi_and_Psi_two_pow_mahler_exact
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff
+#print axioms TwoAdicMahlerAndVanDerPut.vdpBasis
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_zero
+#print axioms TwoAdicMahlerAndVanDerPut.vdpBasis_zero
+#print axioms TwoAdicMahlerAndVanDerPut.vdpBasis_self
+#print axioms TwoAdicMahlerAndVanDerPut.nat_log_and_mod_add_mul_pow
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_add_mul_pow
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_add
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_sub
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_const_mul
+#print axioms TwoAdicMahlerAndVanDerPut.vdpBasis_nat_eq_zero_of_lt
+#print axioms TwoAdicMahlerAndVanDerPut.vdpBasis_add_mul_pow_of_lt
+#print axioms TwoAdicMahlerAndVanDerPut.vdp_finite_expansion
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_unique
+#print axioms TwoAdicMahlerAndVanDerPut.norm_nat_sub_mod_log_pow
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_norm_le_of_lipschitz
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_norm_eq_of_isometry
+#print axioms TwoAdicMahlerAndVanDerPut.nonzeroDigits
+#print axioms TwoAdicMahlerAndVanDerPut.nonzeroDigits_zero
+#print axioms TwoAdicMahlerAndVanDerPut.nonzeroDigits_add_mul
+#print axioms TwoAdicMahlerAndVanDerPut.nonzeroDigits_two_eq_binPopcount
+#print axioms TwoAdicMahlerAndVanDerPut.uniformPrimeMW
+#print axioms TwoAdicMahlerAndVanDerPut.uniformPrimeMW_isCoprime
+#print axioms TwoAdicMahlerAndVanDerPut.uniformPrimePhi
+#print axioms TwoAdicMahlerAndVanDerPut.uniformPrimePsi
+#print axioms TwoAdicMahlerAndVanDerPut.uniformPrimePsi_functional_eqs
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_uniformPrimePsi_closed_form
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_affPsi_closed_form
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_Psi_closed_form
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_mwPadicConj_and_inv_isometry_rigidity
+#print axioms TwoAdicMahlerAndVanDerPut.vdpCoeff_affPhi_and_affPsi_isometry_rigidity
+#print axioms TwoAdicMahlerAndVanDerPut.vdpQuot_uniformPrimePsi_jump
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_uniformPrimePsi_p_eq_zero_of_linear
+#print axioms TwoAdicMahlerAndVanDerPut.mahlerCoeff_p3_nonlinear_trap
+#print axioms TwoAdicMahlerAndVanDerPut.two_adic_mahler_and_van_der_put_master
+
+/-!
+## 165. `Collatz/CollatzParityRunsAndTransitionLaw.lean` (Stage 165 — Parity Runs, Wald–Wolfowitz Joint Law, Exact `4 × 4` Digram Covariance Matrix, Eulerian Cycle Closure, & 2D Uncorrelated-Yet-Dependent Gaussian Independence `4.82×` Past Terras)
+-/
+
+section CollatzParityRunsAudit
+
+open CollatzParityRunsAndTransitionLaw Filter
+
+/-- Canonical Check 1 (Stage 165, raw-unfolded): deterministic Eulerian flow conservation
+(`|N_{01} - N_{10}| ≤ 1`), vertex degree balance, and exact periodic-orbit Eulerian closure
+(`compIter p n = n ⇒ N_{01}^{cyc} = N_{10}^{cyc} ∧ N_{11}^{cyc} - N_{00}^{cyc} = 2 O_p - p`),
+unfolding `collatzDigramCount`, `collatzSwitchCount`, `cycDigramCount`, and `boolInt`. -/
+theorem verify_eulerian_flow_and_periodic_orbit_closure_raw :
+    (∀ {k : ℕ} (hk : 2 ≤ k) (n : ℕ),
+      let w := compParityVec k n
+      let N (a b : Bool) : ℕ :=
+        ((Finset.univ : Finset (Fin (k - 1))).filter
+          (fun i => w ⟨i.val, by omega⟩ = a ∧ w ⟨i.val + 1, by omega⟩ = b)).card
+      let Sw : ℕ :=
+        ((Finset.univ : Finset (Fin (k - 1))).filter
+          (fun i => w ⟨i.val, by omega⟩ ≠ w ⟨i.val + 1, by omega⟩)).card
+      N false false + N false true + N true false + N true true = k - 1 ∧
+      Sw = N false true + N true false ∧
+      |(N false true : ℤ) - (N true false : ℤ)| ≤ 1 ∧
+      2 * (compOddCount k n : ℤ) =
+        (Sw : ℤ) + 2 * (N true true : ℤ) +
+          (if w ⟨0, by omega⟩ then 1 else 0) + (if w ⟨k - 1, by omega⟩ then 1 else 0)) ∧
+    (∀ {p n : ℕ} (hp : 1 ≤ p), compIter p n = n →
+      let w := compParityVec p n
+      let Ncyc (a b : Bool) : ℕ :=
+        ((Finset.univ : Finset (Fin p)).filter
+          (fun i => w i = a ∧ w ⟨(i.val + 1) % p, Nat.mod_lt _ hp⟩ = b)).card
+      Ncyc false true = Ncyc true false ∧
+      (Ncyc true true : ℤ) - (Ncyc false false : ℤ) = 2 * (compOddCount p n : ℤ) - (p : ℤ)) := by
+  refine ⟨fun hk n => collatz_eulerian_flow_and_degree_balance hk n, ?_⟩
+  intro p n hp hper
+  have h := periodic_orbit_eulerian_closure hp hper
+  exact ⟨h.1, h.2.1⟩
+
+/-- Canonical Check 2 (Stage 165, raw-unfolded): exact finite-`k` Wald–Wolfowitz joint cardinalities
+(both even `2m` and odd `2m + 1` runs directly on `Finset.univ.filter`), exact `Bin(k - 1, 1/2)`
+runs/switches laws, and exact zero covariance yet strict dependence between `O_k` and `Sw_k`. -/
+theorem verify_wald_wolfowitz_and_zero_cov_strict_dependence_raw :
+    (∀ {k o m : ℕ}, 2 ≤ k → 1 ≤ o → o ≤ k - 1 → 1 ≤ m →
+      ((Finset.univ : Finset (Fin k → Bool)).filter
+          (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = o ∧ wordRunCount w = 2 * m)).card =
+        2 * Nat.choose (o - 1) (m - 1) * Nat.choose (k - o - 1) (m - 1) ∧
+      ((Finset.univ : Finset (Fin k → Bool)).filter
+          (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = o ∧ wordRunCount w = 2 * m + 1)).card =
+        Nat.choose (o - 1) m * Nat.choose (k - o - 1) (m - 1) +
+          Nat.choose (o - 1) (m - 1) * Nat.choose (k - o - 1) m) ∧
+    (∀ {k r : ℕ}, 1 ≤ k → 1 ≤ r →
+      ssrwProb k (fun w => wordRunCount w = r) = (Nat.choose (k - 1) (r - 1) : ℝ) / (2 : ℝ) ^ (k - 1)) ∧
+    ((∀ {k : ℕ}, 1 ≤ k →
+        ssrwExp k (fun w => ((CollatzParityRunsAndTransitionLaw.wordOddCount w : ℝ) - (k : ℝ) / 2) *
+          ((wordSwitchCount w : ℝ) - ((k - 1 : ℕ) : ℝ) / 2)) = 0) ∧
+      (∀ {k : ℕ}, 2 ≤ k →
+        ssrwProb k (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = 0 ∧ wordSwitchCount w = 0) = 1 / (2 : ℝ) ^ k ∧
+        ssrwProb k (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = 0) * ssrwProb k (fun w => wordSwitchCount w = 0) =
+          1 / (2 : ℝ) ^ (2 * k - 1) ∧
+        ssrwProb k (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = 0 ∧ wordSwitchCount w = 0) ≠
+          ssrwProb k (fun w => CollatzParityRunsAndTransitionLaw.wordOddCount w = 0) * ssrwProb k (fun w => wordSwitchCount w = 0))) :=
+  ⟨fun hk ho1 hok hm => wald_wolfowitz_joint_card hk ho1 hok hm,
+   fun hk hr => ssrwProb_wordRunCount_eq hk hr,
+   wordOddCount_switchCount_zero_cov_yet_dependent⟩
+
+/-- Canonical Check 3 (Stage 165, raw-unfolded `digramCov`): exact `4 × 4` digram covariance matrix
+(`(5k-7)/16, (k+1)/16, (k-3)/16, -(3k-5)/16, -(k-1)/16`), exact asymptotic ratios (`5×`, `+1`,
+`-3/5`, `-1/√5`), 2D/4D Gaussian MGF limits, Berry–Esseen (`≤ 600 / √(k-1)`), and 2D product-rectangle
+CDF factorization `→ gaussianCDF x * gaussianCDF y`. -/
+theorem verify_digram_4x4_cov_matrix_and_2D_gaussian_indep_raw :
+    (∀ {k : ℕ}, 2 ≤ k →
+      let C (a b c d : Bool) : ℝ :=
+        ssrwExp k (fun w => ((wordDigramCount a b w : ℝ) - ((k - 1 : ℕ) : ℝ) / 4) *
+          ((wordDigramCount c d w : ℝ) - ((k - 1 : ℕ) : ℝ) / 4))
+      C false false false false = (5 * (k : ℝ) - 7) / 16 ∧
+      C true true true true = (5 * (k : ℝ) - 7) / 16 ∧
+      C false true false true = ((k : ℝ) + 1) / 16 ∧
+      C true false true false = ((k : ℝ) + 1) / 16 ∧
+      C false true true false = ((k : ℝ) - 3) / 16 ∧
+      C false false true true = -(3 * (k : ℝ) - 5) / 16 ∧
+      C false false false true = -((k : ℝ) - 1) / 16) ∧
+    (Tendsto (fun k : ℕ => digramCov k true true true true / digramCov k false true false true)
+        atTop (nhds 5) ∧
+      Tendsto (fun k : ℕ => digramCov k false true true false /
+          Real.sqrt (digramCov k false true false true * digramCov k true false true false))
+        atTop (nhds 1) ∧
+      Tendsto (fun k : ℕ => digramCov k false false true true /
+          Real.sqrt (digramCov k false false false false * digramCov k true true true true))
+        atTop (nhds (-(3 / 5))) ∧
+      Tendsto (fun k : ℕ => digramCov k false false false true /
+          Real.sqrt (digramCov k false false false false * digramCov k false true false true))
+        atTop (nhds (-(1 / Real.sqrt 5)))) ∧
+    (∀ t₁ t₂ : ℝ, Tendsto
+      (fun k : ℕ => ssrwExp k (fun w => Real.exp (
+        t₁ * ((2 * (CollatzParityRunsAndTransitionLaw.wordOddCount w : ℝ) - (k : ℝ)) / Real.sqrt (k : ℝ)) +
+        t₂ * ((2 * (wordSwitchCount w : ℝ) - ((k - 1 : ℕ) : ℝ)) / Real.sqrt ((k - 1 : ℕ) : ℝ)))))
+      atTop (nhds (Real.exp ((t₁ ^ 2 + t₂ ^ 2) / 2)))) ∧
+    (∀ {k : ℕ}, 2 ≤ k → ∀ x : ℝ,
+      |ssrwProb k (fun w => (2 * (wordRunCount w : ℝ) - ((k : ℝ) + 1)) / Real.sqrt ((k - 1 : ℕ) : ℝ) ≤ x) -
+        gaussianCDF x| ≤ 600 / Real.sqrt ((k - 1 : ℕ) : ℝ)) ∧
+    (∀ x y : ℝ, Tendsto
+      (fun k : ℕ => ssrwProb k (fun w =>
+        (2 * (CollatzParityRunsAndTransitionLaw.wordOddCount w : ℝ) - (k : ℝ)) / Real.sqrt (k : ℝ) ≤ x ∧
+        (2 * (wordRunCount w : ℝ) - ((k : ℝ) + 1)) / Real.sqrt ((k - 1 : ℕ) : ℝ) ≤ y))
+      atTop (nhds (gaussianCDF x * gaussianCDF y))) := by
+  refine ⟨?_, ?_, tendsto_bivariateMGF_gaussian_indep, fun hk x => ssrwProb_wordRunCount_berry_esseen hk x,
+    tendsto_ssrwProb_oddCount_and_runCount_cdf⟩
+  · intro k hk
+    have h := digram_covariance_matrix_exact hk
+    exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+  · have h := digram_asymptotic_ratios_and_correlations
+    exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/-- Canonical Check 4 (Stage 165, raw-unfolded `avgIcc`): zero-error `mod 2^k` realization via
+Terras's bijection, sharp full-Terras (`0 < c < 1 / log 2`) untruncated 2D bivariate MGF limit
+directly on `(∑ n ∈ Finset.Icc 1 X, ...) / X`, and full `HasNatDensityOne` digram & runs LLN. -/
+theorem verify_mod_two_pow_and_sharp_full_terras_parity_runs_raw :
+    (∀ (k : ℕ) (Q : (Fin k → Bool) → Prop),
+      CollatzParityRunsAndTransitionLaw.resProb k (fun r => Q (compParityVec k r)) = ssrwProb k Q) ∧
+    (∀ (k : ℕ) (f : (Fin k → Bool) → ℝ),
+      (∑ r ∈ Finset.range (2 ^ k), f (compParityVec k r)) / (2 : ℝ) ^ k = ssrwExp k f) ∧
+    (∀ {c : ℝ}, 0 < c → c < 1 / Real.log 2 → ∀ t₁ t₂ : ℝ,
+      Tendsto
+        (fun X : ℕ =>
+          let k := ⌊c * Real.log (X : ℝ)⌋₊
+          (∑ n ∈ Finset.Icc 1 X, Real.exp (
+            t₁ * ((2 * (collatzOddCount k n : ℝ) - (k : ℝ)) / Real.sqrt (k : ℝ)) +
+            t₂ * ((2 * (collatzSwitchCount k n : ℝ) - ((k - 1 : ℕ) : ℝ)) / Real.sqrt ((k - 1 : ℕ) : ℝ)))) /
+            (X : ℝ))
+        atTop (nhds (Real.exp ((t₁ ^ 2 + t₂ ^ 2) / 2)))) ∧
+    (∀ {c ε : ℝ}, 0 < c → c < 1 / Real.log 2 → 0 < ε →
+      HasNatDensityOne (fun n : ℕ =>
+        let k := ⌊c * Real.log (n : ℝ)⌋₊
+        (∀ a b : Bool, |(collatzDigramCount a b k n : ℝ) / (k : ℝ) - 1 / 4| ≤ ε) ∧
+        |(collatzRunCount k n : ℝ) / (k : ℝ) - 1 / 2| ≤ ε)) :=
+  ⟨resProb_compParityVec_eq_ssrwProb,
+   resAvg_compParityVec_eq_ssrwExp,
+   fun hc0 hclt t₁ t₂ => collatz_bivariateMGF_gaussian_indep_terras hc0 hclt t₁ t₂,
+   fun hc0 hclt hε => hasNatDensityOne_collatzDigram_and_run_lln hc0 hclt hε⟩
+
+/-- Canonical Check 5 (Stage 165, full `4.82×`-past-Terras transport on ALL `[1, X]` + master
+capstone): superpolynomial shifted-window TV coupling across `0 < c < 2 / log(4/3)`, shifted-window
+Runs CLT, 2D product-rectangle CDF factorization, windowed 2D MGF, digram LLN, empirical `4 × 4`
+digram ratios (`5×`, `+1`, `-3/5`, `-1/√5`), and `collatz_parity_runs_and_transition_law_master`. -/
+theorem verify_482x_past_terras_runs_2D_clt_and_digram_ratios_raw :
+    (∀ (A : ℕ), 1 ≤ A → ∀ {c : ℝ}, 0 < c → c < 2 / Real.log (4 / 3 : ℝ) →
+      ∃ K : ℝ, 0 < K ∧
+        ∀ {X d : ℕ}, 2 ≤ X →
+          d ≤ ⌊((1 - (c / 2) * Real.log (4 / 3 : ℝ)) / 200) * Real.log (X : ℝ) / Real.log 2⌋₊ →
+          ∀ Q : (Fin d → Bool) → Prop,
+            |probIcc X (fun n => Q (compParityVec d (compIter ⌊c * Real.log (X : ℝ)⌋₊ n))) -
+              ssrwProb d Q| ≤ K * (Real.log (X : ℝ)) ^ (-(A : ℝ))) ∧
+    (∀ {c c' : ℝ}, 0 < c → c < 2 / Real.log (4 / 3 : ℝ) →
+      0 < c' → c' < (1 - (c / 2) * Real.log (4 / 3 : ℝ)) / (200 * Real.log 2) →
+      (∀ x : ℝ, Tendsto
+        (fun X : ℕ =>
+          let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+          probIcc X (fun n =>
+            (2 * (collatzRunCount d (compIter t n) : ℝ) - ((d : ℝ) + 1)) / Real.sqrt ((d - 1 : ℕ) : ℝ) ≤ x))
+        atTop (nhds (gaussianCDF x))) ∧
+      (∀ x y : ℝ, Tendsto
+        (fun X : ℕ =>
+          let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+          probIcc X (fun n =>
+            (2 * (collatzOddCount d (compIter t n) : ℝ) - (d : ℝ)) / Real.sqrt (d : ℝ) ≤ x ∧
+            (2 * (collatzRunCount d (compIter t n) : ℝ) - ((d : ℝ) + 1)) / Real.sqrt ((d - 1 : ℕ) : ℝ) ≤ y))
+        atTop (nhds (gaussianCDF x * gaussianCDF y))) ∧
+      (∀ t₁ t₂ : ℝ, Tendsto
+        (fun X : ℕ =>
+          let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+          avgIcc X (fun n => min (Real.exp (
+            t₁ * ((2 * (collatzOddCount d (compIter t n) : ℝ) - (d : ℝ)) / Real.sqrt (d : ℝ)) +
+            t₂ * ((2 * (collatzSwitchCount d (compIter t n) : ℝ) - ((d - 1 : ℕ) : ℝ)) / Real.sqrt ((d - 1 : ℕ) : ℝ))))
+            (Real.log (X : ℝ))))
+        atTop (nhds (Real.exp ((t₁ ^ 2 + t₂ ^ 2) / 2)))) ∧
+      (∀ (a b : Bool) {ε : ℝ}, 0 < ε → Tendsto
+        (fun X : ℕ =>
+          let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+          probIcc X (fun n => ε < |(collatzDigramCount a b d (compIter t n) : ℝ) / (d : ℝ) - 1 / 4|))
+        atTop (nhds 0)) ∧
+      (Tendsto
+          (fun X : ℕ =>
+            let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+            empDigramCov X t d false false false false / empDigramCov X t d false true false true)
+          atTop (nhds 5) ∧
+        Tendsto
+          (fun X : ℕ =>
+            let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+            empDigramCov X t d false true true false /
+              Real.sqrt (empDigramCov X t d false true false true * empDigramCov X t d true false true false))
+          atTop (nhds 1) ∧
+        Tendsto
+          (fun X : ℕ =>
+            let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+            empDigramCov X t d false false true true /
+              Real.sqrt (empDigramCov X t d false false false false * empDigramCov X t d true true true true))
+          atTop (nhds (-(3 / 5 : ℝ))) ∧
+        Tendsto
+          (fun X : ℕ =>
+            let t := ⌊c * Real.log (X : ℝ)⌋₊; let d := ⌊c' * Real.log (X : ℝ)⌋₊
+            empDigramCov X t d false false false true /
+              Real.sqrt (empDigramCov X t d false false false false * empDigramCov X t d false true false true))
+          atTop (nhds (-(1 / Real.sqrt 5))))) := by
+  refine ⟨fun A hA {_} hc0 hclt => compParityVec_shifted_tv_past_terras A hA hc0 hclt, ?_⟩
+  intro c c' hc0 hclt hc'0 hc'lt
+  have hm := collatz_parity_runs_and_transition_law_master.2.2.2.2 hc0 hclt hc'0 hc'lt
+  exact ⟨hm.1, hm.2.1, hm.2.2.1,
+    fun a b {_} hε => collatz_shifted_digram_lln_past_terras hc0 hclt hc'0 hc'lt a b hε,
+    ⟨hm.2.2.2.2.1, hm.2.2.2.2.2.1, hm.2.2.2.2.2.2.1, hm.2.2.2.2.2.2.2⟩⟩
+
+end CollatzParityRunsAudit
+
+#print axioms verify_eulerian_flow_and_periodic_orbit_closure_raw
+#print axioms verify_wald_wolfowitz_and_zero_cov_strict_dependence_raw
+#print axioms verify_digram_4x4_cov_matrix_and_2D_gaussian_indep_raw
+#print axioms verify_mod_two_pow_and_sharp_full_terras_parity_runs_raw
+#print axioms verify_482x_past_terras_runs_2D_clt_and_digram_ratios_raw
+#print axioms CollatzParityRunsAndTransitionLaw.boolInt
+#print axioms CollatzParityRunsAndTransitionLaw.wordOddCount
+#print axioms CollatzParityRunsAndTransitionLaw.wordDigramCount
+#print axioms CollatzParityRunsAndTransitionLaw.wordSwitchCount
+#print axioms CollatzParityRunsAndTransitionLaw.wordRunCount
+#print axioms CollatzParityRunsAndTransitionLaw.cycDigramCount
+#print axioms CollatzParityRunsAndTransitionLaw.collatzOddCount
+#print axioms CollatzParityRunsAndTransitionLaw.collatzSwitchCount
+#print axioms CollatzParityRunsAndTransitionLaw.collatzRunCount
+#print axioms CollatzParityRunsAndTransitionLaw.collatzDigramCount
+#print axioms CollatzParityRunsAndTransitionLaw.collatzOddCount_eq_compOddCount
+#print axioms CollatzParityRunsAndTransitionLaw.wordDigram_sum_eq
+#print axioms CollatzParityRunsAndTransitionLaw.wordSwitchCount_eq_N01_add_N10
+#print axioms CollatzParityRunsAndTransitionLaw.word_eulerian_flow_conservation
+#print axioms CollatzParityRunsAndTransitionLaw.word_eulerian_abs_diff_le_one
+#print axioms CollatzParityRunsAndTransitionLaw.word_vertex_degree_balance
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_eulerian_flow_and_degree_balance
+#print axioms CollatzParityRunsAndTransitionLaw.periodic_orbit_eulerian_closure
+#print axioms CollatzParityRunsAndTransitionLaw.xorPrefixAux
+#print axioms CollatzParityRunsAndTransitionLaw.xorPrefixReconstruct
+#print axioms CollatzParityRunsAndTransitionLaw.xorDiffEquiv
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwProb_wordSwitchCount_eq
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwProb_wordRunCount_eq
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwProb_wordSwitchCount_eq_ssrwPos
+#print axioms CollatzParityRunsAndTransitionLaw.wald_wolfowitz_joint_card
+#print axioms CollatzParityRunsAndTransitionLaw.wald_wolfowitz_joint_prob
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwExp_wordOddCount_and_switchCount
+#print axioms CollatzParityRunsAndTransitionLaw.wordOddCount_switchCount_zero_cov_yet_dependent
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwExp_wordDigramCount
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwExp_wordDigram_cov_unified
+#print axioms CollatzParityRunsAndTransitionLaw.digramCov
+#print axioms CollatzParityRunsAndTransitionLaw.digram_covariance_matrix_exact
+#print axioms CollatzParityRunsAndTransitionLaw.digram_asymptotic_ratios_and_correlations
+#print axioms CollatzParityRunsAndTransitionLaw.mgfTransferMatrix
+#print axioms CollatzParityRunsAndTransitionLaw.bivariateMGF
+#print axioms CollatzParityRunsAndTransitionLaw.bivariateMGF_eq_matrix_pow
+#print axioms CollatzParityRunsAndTransitionLaw.bivariateMGF_recurrence
+#print axioms CollatzParityRunsAndTransitionLaw.centeredBivariateMGF
+#print axioms CollatzParityRunsAndTransitionLaw.centeredBivariateMGF_binet
+#print axioms CollatzParityRunsAndTransitionLaw.tendsto_bivariateMGF_gaussian_indep
+#print axioms CollatzParityRunsAndTransitionLaw.tendsto_digram_4D_mgf_rank2_gaussian
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwProb_wordRunCount_berry_esseen
+#print axioms CollatzParityRunsAndTransitionLaw.tendsto_ssrwProb_wordRunCount_clt
+#print axioms CollatzParityRunsAndTransitionLaw.binomPMF
+#print axioms CollatzParityRunsAndTransitionLaw.tendsto_ssrwProb_oddCount_and_runCount_cdf
+#print axioms CollatzParityRunsAndTransitionLaw.tendsto_ssrwProb_oddCount_and_switchCount_cdf
+#print axioms CollatzParityRunsAndTransitionLaw.resProb
+#print axioms CollatzParityRunsAndTransitionLaw.resAvg
+#print axioms CollatzParityRunsAndTransitionLaw.resProb_compParityVec_eq_ssrwProb
+#print axioms CollatzParityRunsAndTransitionLaw.resAvg_compParityVec_eq_ssrwExp
+#print axioms CollatzParityRunsAndTransitionLaw.resProb_collatz_exact_laws_mod_two_pow
+#print axioms CollatzParityRunsAndTransitionLaw.avgIcc
+#print axioms CollatzParityRunsAndTransitionLaw.avgIcc_compParityVec_sub_ssrwExp_le
+#print axioms CollatzParityRunsAndTransitionLaw.probIcc_compParityVec_sub_ssrwProb_le
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_bivariateMGF_gaussian_indep_terras
+#print axioms CollatzParityRunsAndTransitionLaw.hasNatDensityOne_collatzDigram_and_run_lln
+#print axioms CollatzParityRunsAndTransitionLaw.sliceCoins
+#print axioms CollatzParityRunsAndTransitionLaw.compParityVec_compIter_eq_sliceCoins_tupleToCoins
+#print axioms CollatzParityRunsAndTransitionLaw.ssrwProb_sliceCoins
+#print axioms CollatzParityRunsAndTransitionLaw.compParityVec_shifted_tv_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.avgIcc_compParityVec_shifted_sub_le
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_shifted_runs_clt_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_shifted_2D_indep_cdf_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_shifted_2D_windowed_mgf_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_shifted_digram_lln_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.digramCovLimit
+#print axioms CollatzParityRunsAndTransitionLaw.empDigramCov
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_shifted_digram_cov_and_ratios_past_terras
+#print axioms CollatzParityRunsAndTransitionLaw.collatz_parity_runs_and_transition_law_master
+
+/-!
+## 166. `Collatz/CollatzBernoulliVolkenbornMoments.lean` (Stage 166 — `2`-Adic Collatz–Bernoulli Volkenborn Moments `μ_n`, Cumulants `κ_n`, All-4 Universal `2`-Adic Valuation Laws, Clausen–von Staudt Denominators, & `2`-Adic Kubota–Leopoldt `C^ω` Analyticity with Mahler Slope `3`)
+-/
+
+section CollatzBernoulliVolkenbornAudit
+
+open CollatzBernoulliVolkenbornMoments
+
+/-- Canonical Check 1 (Stage 166, raw-unfolded): exact Volkenborn integral bridge
+`∫_{ℤ_2} (Φ_{a,b}^{-1}(w))^n dμ_{Volk} = μ_n(a, b)`, exact linear moment recurrence, formal EGF
+functional equations, explicit closed forms (`μ_0..μ_3`, `μ_4(3, 1) = 139 / 97750`, `κ_2, κ_3`),
+and universal `(a^2 - 1)` divisibility of cleared odd moments, centered moments, and cumulants. -/
+theorem verify_collatz_bernoulli_volkenborn_moments_and_egf_raw :
+    (∀ (a : ℕ) (ha : Odd a) (ha3 : 3 ≤ a) (b : ℤ) (hb : Odd b) (n : ℕ),
+      HasVolkenbornIntegral
+        (fun w => (affPsi (a : ℤ) b (volk_odd_int_of_nat ha) hb w : ℚ_[2]) ^ n)
+        (collatzMoment (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) n : ℚ_[2])) ∧
+    (∀ (a : ℚ) (ha : 2 ≤ a) (b : ℚ) (n : ℕ), 1 ≤ n →
+      (2 * a ^ n - (2 : ℚ) ^ n * (a ^ n + 1)) * collatzMoment a ha b n =
+        ∑ j ∈ Finset.range n,
+          (Nat.choose n j : ℚ) * (2 : ℚ) ^ j * (-b) ^ (n - j) * collatzMoment a ha b j) ∧
+    (∀ (a : ℚ) (ha : 2 ≤ a) (b : ℚ),
+      (2 : ℚ) • rawEGF a ha b =
+        scalePS 2 (rawEGF a ha b) + expSeries (-b / a) * scalePS (2 / a) (rawEGF a ha b) ∧
+      (2 : ℚ) • centeredEGF a ha b =
+        expSeries (b / 2) * scalePS 2 (centeredEGF a ha b) +
+          expSeries (-b / 2) * scalePS (2 / a) (centeredEGF a ha b) ∧
+      collatzMoment a ha b 0 = 1 ∧
+      collatzMoment a ha b 1 = b / 2 ∧
+      collatzMoment a ha b 2 = b ^ 2 / (2 * (a ^ 2 + 2)) ∧
+      collatzMoment a ha b 3 = -(a ^ 2 - 1) * b ^ 3 / ((a ^ 2 + 2) * (3 * a ^ 3 + 4)) ∧
+      collatzCumulant a ha b 2 = -a ^ 2 * b ^ 2 / (4 * (a ^ 2 + 2)) ∧
+      collatzCumulant a ha b 3 =
+        3 * a ^ 3 * b ^ 3 * (a ^ 2 - 1) / (4 * (a ^ 2 + 2) * (3 * a ^ 3 + 4))) ∧
+    collatzMoment 3 (by norm_num) 1 4 = 139 / 97750 ∧
+    (∀ (a : ℤ) (m : ℕ), 1 ≤ m →
+      (a ^ 2 - 1) ∣ (collatzMomentPoly (2 * m + 1)).eval a ∧
+      (a ^ 2 - 1) ∣ (collatzCenteredPoly (2 * m + 1)).eval a ∧
+      (a ^ 2 - 1) ∣ (collatzCumulantPoly (2 * m + 1)).eval a) := by
+  refine ⟨fun _ ha ha3 _ hb n => hasVolkenbornIntegral_affPsi_pow ha ha3 hb n,
+    fun a ha b _ hn => collatzMoment_rec a ha b hn, ?_, collatzMoment_four_three,
+    fun a m hm => ⟨sq_sub_one_dvd_cleared_odd_moment a hm,
+      sq_sub_one_dvd_cleared_odd_centered a m,
+      sq_sub_one_dvd_cleared_odd_cumulant a hm⟩⟩
+  intro a ha b
+  have hc := collatzCumulant_small_values a ha b
+  exact ⟨rawEGF_functional_eq a ha b, centeredEGF_functional_eq a ha b,
+    collatzMoment_zero a ha b, collatzMoment_one a ha b,
+    collatzMoment_two a ha b, collatzMoment_three a ha b,
+    hc.2.1, hc.2.2.1⟩
+
+/-- Canonical Check 2 (Stage 166, raw-unfolded): ALL FOUR Universal `2`-Adic Valuation Laws
+for EVERY odd `a ≥ 3`, odd `b : ℤ`, and `m ≥ 1`:
+`v_2(μ_{2m}) = -1` (`‖μ_{2m}‖_2 = 2`), `v_2(μ_{2m+1}) = v_2(a^2 - 1) + v_2(m)`,
+`v_2(μ_{2m}^c) = -2m`, `v_2(κ_{2m}) = -2 - v_2(m)`, and `v_2(κ_{2m+1}) = v_2(a^2 - 1) - 2`. -/
+theorem verify_all_four_universal_two_adic_valuation_laws_raw :
+    ∀ (a : ℕ) (ha : Odd a) (ha3 : 3 ≤ a) (b : ℤ) (hb : Odd b) (m : ℕ), 1 ≤ m →
+      let ha2 : (2 : ℚ) ≤ (a : ℚ) := by exact_mod_cast (by omega : 2 ≤ a)
+      collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m) ≠ 0 ∧
+      padicValRat 2 (collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m)) = -1 ∧
+      ‖(collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m) : ℚ_[2])‖ = 2 ∧
+      collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m + 1) ≠ 0 ∧
+      padicValRat 2 (collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m + 1)) =
+        (padicValInt 2 ((a : ℤ) ^ 2 - 1) : ℤ) + (padicValNat 2 m : ℤ) ∧
+      collatzCenteredMoment (a : ℚ) ha2 (b : ℚ) (2 * m) ≠ 0 ∧
+      padicValRat 2 (collatzCenteredMoment (a : ℚ) ha2 (b : ℚ) (2 * m)) = -(2 * (m : ℤ)) ∧
+      collatzCumulant (a : ℚ) ha2 (b : ℚ) (2 * m) ≠ 0 ∧
+      padicValRat 2 (collatzCumulant (a : ℚ) ha2 (b : ℚ) (2 * m)) = -2 - (padicValNat 2 m : ℤ) ∧
+      collatzCumulant (a : ℚ) ha2 (b : ℚ) (2 * m + 1) ≠ 0 ∧
+      padicValRat 2 (collatzCumulant (a : ℚ) ha2 (b : ℚ) (2 * m + 1)) =
+        (padicValInt 2 ((a : ℤ) ^ 2 - 1) : ℤ) - 2 := by
+  intro a ha ha3 b hb m hm
+  have h1 := padicValRat_collatzMoment_even ha ha3 hb hm
+  have h2 := padicValRat_collatzMoment_odd ha ha3 hb hm
+  have h3 := padicValRat_collatzCenteredMoment_even ha ha3 hb hm
+  have h4 := padicValRat_collatzCumulant_even ha ha3 hb hm
+  have h5 := padicValRat_collatzCumulant_odd ha ha3 hb hm
+  exact ⟨h1.1, h1.2.1, h1.2.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2, h5.1, h5.2⟩
+
+/-- Canonical Check 3 (Stage 166, raw-unfolded `collatzDenom`): Collatz Clausen–von Staudt
+Denominator Theorem — `Nat.Coprime a |2 a^n - 2^n (a^n + 1)|`, `0 ≤ v_p(μ_n(a, b))` for every
+prime `p ∣ a`, `(p - 1) ∣ n → p ∣ (2 a^n - 2^n (a^n + 1))` for odd `p ∤ a`, and `5, 7, 13 ∣ D_{12}(3)`. -/
+theorem verify_collatz_clausen_von_staudt_denominator_theorem_raw :
+    (∀ (a : ℕ), Odd a → ∀ n ≥ 1,
+      Nat.Coprime a (2 * (a : ℤ) ^ n - 2 ^ n * ((a : ℤ) ^ n + 1)).natAbs) ∧
+    (∀ (a p : ℕ) [Fact (Nat.Prime p)], Odd a → ∀ (ha3 : 3 ≤ a), p ∣ a → ∀ (b : ℤ) (n : ℕ),
+      0 ≤ padicValRat p (collatzMoment (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) n)) ∧
+    (∀ (a p n : ℕ), Nat.Prime p → p ≠ 2 → ¬(p ∣ a) → (p - 1) ∣ n →
+      (p : ℤ) ∣ (2 * (a : ℤ) ^ n - 2 ^ n * ((a : ℤ) ^ n + 1))) ∧
+    ((5 : ℤ) ∣ (2 * (3 : ℤ) ^ 12 - 2 ^ 12 * ((3 : ℤ) ^ 12 + 1)) ∧
+     (7 : ℤ) ∣ (2 * (3 : ℤ) ^ 12 - 2 ^ 12 * ((3 : ℤ) ^ 12 + 1)) ∧
+     (13 : ℤ) ∣ (2 * (3 : ℤ) ^ 12 - 2 ^ 12 * ((3 : ℤ) ^ 12 + 1))) :=
+  ⟨fun _ ha _ hn => collatzDenom_coprime_base ha hn,
+   fun _ _ _ ha ha3 hpa b n => padicValRat_collatzMoment_nonneg_of_dvd_base ha ha3 hpa b n,
+   fun _ _ _ hp h2 hnd hd => prime_dvd_collatzDenom_of_sub_one_dvd hp h2 hnd hd,
+   collatzDenom_twelve_three_primes⟩
+
+/-- Canonical Check 4 (Stage 166, raw-unfolded `collatzKL`, `mahlerDiff`, `v2Ge`): `2`-adic
+Kubota–Leopoldt unit Volkenborn integral `f^*(m) = (2 - 2^{2m}) μ_{2m}`, `C^ω` Mahler slope `3`
+(`v_2(Δ^k f^*(0)) ≥ 3k - 1`, `‖Δ^k f^*(0)‖_2 ≤ 2 · 8^{-k}`, exact `v_2(Δ^1 f^*(0)) = 2`), and
+raw discontinuity `‖2 μ_{2r} - 2 μ_0‖_2 = 1` proving the Euler factor is essential. -/
+theorem verify_two_adic_kubota_leopoldt_Comega_mahler_slope_three_raw :
+    (∀ (a : ℕ) (ha : Odd a) (ha3 : 3 ≤ a) (b : ℤ) (hb : Odd b) (m : ℕ),
+      let ha2 : (2 : ℚ) ≤ (a : ℚ) := by exact_mod_cast (by omega : 2 ≤ a)
+      HasVolkenbornIntegral
+        (fun w => (2 : ℚ_[2]) * unitInd w *
+          (affPsi (a : ℤ) b (volk_odd_int_of_nat ha) hb w : ℚ_[2]) ^ (2 * m))
+        (((2 - (2 : ℚ) ^ (2 * m)) * collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * m) : ℚ) : ℚ_[2])) ∧
+    (∀ (a : ℕ) (ha : Odd a) (ha3 : 3 ≤ a) (b : ℤ) (hb : Odd b) (k : ℕ), 1 ≤ k →
+      let ha2 : (2 : ℚ) ≤ (a : ℚ) := by exact_mod_cast (by omega : 2 ≤ a)
+      let ak : ℚ := ∑ j ∈ Finset.range (k + 1),
+        (-1 : ℚ) ^ (k - j) * (Nat.choose k j : ℚ) *
+          ((2 - (2 : ℚ) ^ (2 * j)) * collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * j))
+      (ak = 0 ∨ 3 * (k : ℤ) - 1 ≤ padicValRat 2 ak) ∧
+      ‖(ak : ℚ_[2])‖ ≤ 2 * (1 / 8 : ℝ) ^ k) ∧
+    (∀ (a : ℕ) (ha : Odd a) (ha3 : 3 ≤ a) (b : ℤ) (hb : Odd b),
+      let ha2 : (2 : ℚ) ≤ (a : ℚ) := by exact_mod_cast (by omega : 2 ≤ a)
+      padicValRat 2 (mahlerDiff (collatzKL (a : ℚ) ha2 (b : ℚ)) 1) = 2 ∧
+      ∀ r ≥ 1,
+        ‖(2 * collatzMoment (a : ℚ) ha2 (b : ℚ) (2 * r) -
+          2 * collatzMoment (a : ℚ) ha2 (b : ℚ) 0 : ℚ_[2])‖ = 1) := by
+  refine ⟨fun _ ha ha3 _ hb m => hasVolkenbornIntegral_collatzKL ha ha3 hb m,
+    fun _ ha ha3 _ hb _ hk => mahlerDiff_collatzKL_v2Ge ha ha3 hb hk, ?_⟩
+  intro a ha ha3 b hb
+  exact ⟨(mahlerDiff_collatzKL_one_v2 ha ha3 hb).2,
+    (raw_even_moment_not_twoAdic_continuous ha ha3 hb).1⟩
+
+/-- Canonical Check 5 (Stage 166, raw-unfolded `v2Ge` & `collatzKL` + master capstone): universal
+mod-`32` Kummer law (`m ≥ 3`), exact Collatz mod-`256` (`f^*`) & mod-`128` (`2 μ_{2m}`) quadratic
+law `1 + 76 m + 16 m^2`, full exact `2`-adic Kummer tower (`r + 1` and `r`), and
+`collatz_bernoulli_volkenborn_moments_master`. -/
+theorem verify_collatz_mod32_mod256_kummer_tower_and_master_raw :
+    (∀ (a : ℕ), Odd a → ∀ (ha3 : 3 ≤ a) (m : ℕ), 3 ≤ m →
+      let q : ℚ := 2 * collatzMoment (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) 1 (2 * m) -
+        (1 + ((a : ℚ) ^ 2 - 13) * (m : ℚ))
+      q = 0 ∨ 5 ≤ padicValRat 2 q) ∧
+    (∀ m : ℕ,
+      let q : ℚ := (2 - (2 : ℚ) ^ (2 * m)) * collatzMoment 3 (by norm_num) 1 (2 * m) -
+        (1 + 76 * (m : ℚ) + 16 * (m : ℚ) ^ 2)
+      q = 0 ∨ 8 ≤ padicValRat 2 q) ∧
+    (∀ m ≥ 4,
+      let q : ℚ := 2 * collatzMoment 3 (by norm_num) 1 (2 * m) -
+        (1 + 76 * (m : ℚ) + 16 * (m : ℚ) ^ 2)
+      q = 0 ∨ 7 ≤ padicValRat 2 q) ∧
+    (∀ (a : ℕ), Odd a → ∀ (ha3 : 3 ≤ a) (b : ℤ), Odd b → ∀ (r : ℕ), 1 ≤ r →
+      (∀ m : ℕ,
+        padicValRat 2
+          (collatzKL (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) (m + 2 ^ (r - 1)) -
+            collatzKL (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) m) = (r : ℤ) + 1) ∧
+      (∀ m : ℕ, r + 3 ≤ 2 * m →
+        padicValRat 2
+          (collatzMoment (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) (2 * m + 2 ^ r) -
+            collatzMoment (a : ℚ) (by exact_mod_cast (by omega : 2 ≤ a)) (b : ℚ) (2 * m)) = (r : ℤ))) :=
+  ⟨collatz_bernoulli_volkenborn_moments_master.2.2.2.2.2.2.2.2.1,
+   collatz_bernoulli_volkenborn_moments_master.2.2.2.2.2.2.2.2.2.1,
+   collatz_bernoulli_volkenborn_moments_master.2.2.2.2.2.2.2.2.2.2.1,
+   collatz_bernoulli_volkenborn_moments_master.2.2.2.2.2.2.2.2.2.2.2⟩
+
+end CollatzBernoulliVolkenbornAudit
+
+#print axioms verify_collatz_bernoulli_volkenborn_moments_and_egf_raw
+#print axioms verify_all_four_universal_two_adic_valuation_laws_raw
+#print axioms verify_collatz_clausen_von_staudt_denominator_theorem_raw
+#print axioms verify_two_adic_kubota_leopoldt_Comega_mahler_slope_three_raw
+#print axioms verify_collatz_mod32_mod256_kummer_tower_and_master_raw
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_zero
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_of_eq
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_mono
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_neg
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_add
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_sub
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_mul
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_sum
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_intCast_zero
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_natCast_zero
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_two_pow
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_two_pow
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_intCast_odd
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_natCast_odd
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_natCast_eq
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_intCast_of_dvd
+#print axioms CollatzBernoulliVolkenbornMoments.v2_add_of_gt
+#print axioms CollatzBernoulliVolkenbornMoments.v2_sub_of_gt
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_iff_norm_Q2
+#print axioms CollatzBernoulliVolkenbornMoments.padicValNat_two_le_sub_one
+#print axioms CollatzBernoulliVolkenbornMoments.padicValNat_two_mul
+#print axioms CollatzBernoulliVolkenbornMoments.padicValNat_two_odd
+#print axioms CollatzBernoulliVolkenbornMoments.padicValNat_two_pow
+#print axioms CollatzBernoulliVolkenbornMoments.padicValInt_two_ge_three_of_odd_sq_sub_one
+#print axioms CollatzBernoulliVolkenbornMoments.padicValInt_pow_even_sub_one
+#print axioms CollatzBernoulliVolkenbornMoments.choose_v2_absorption
+#print axioms CollatzBernoulliVolkenbornMoments.choose_v2_top_absorption
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenom
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenom_neg
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenom_ne_zero
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenomQ_ne_zero
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzDenom
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment
+#print axioms CollatzBernoulliVolkenbornMoments.hasVolkenbornIntegral_affPsi_pow
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_zero
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_one
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_two
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_rec
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_scale
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_three
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredMoment
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredMoment_eq_sum
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredMoment_scale
+#print axioms CollatzBernoulliVolkenbornMoments.cumulantOfMoments
+#print axioms CollatzBernoulliVolkenbornMoments.cumulantOfMoments_zero
+#print axioms CollatzBernoulliVolkenbornMoments.cumulantOfMoments_succ
+#print axioms CollatzBernoulliVolkenbornMoments.moments_eq_sum_cumulant
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulant
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulant_scale
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulant_small_values
+#print axioms CollatzBernoulliVolkenbornMoments.expSeries
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS
+#print axioms CollatzBernoulliVolkenbornMoments.egfOf
+#print axioms CollatzBernoulliVolkenbornMoments.coeff_expSeries
+#print axioms CollatzBernoulliVolkenbornMoments.coeff_scalePS
+#print axioms CollatzBernoulliVolkenbornMoments.coeff_egfOf
+#print axioms CollatzBernoulliVolkenbornMoments.constantCoeff_expSeries
+#print axioms CollatzBernoulliVolkenbornMoments.constantCoeff_scalePS
+#print axioms CollatzBernoulliVolkenbornMoments.constantCoeff_egfOf
+#print axioms CollatzBernoulliVolkenbornMoments.expSeries_zero
+#print axioms CollatzBernoulliVolkenbornMoments.expSeries_mul
+#print axioms CollatzBernoulliVolkenbornMoments.derivative_expSeries
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_add
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_sub
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_mul
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_expSeries
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_X
+#print axioms CollatzBernoulliVolkenbornMoments.scalePS_one
+#print axioms CollatzBernoulliVolkenbornMoments.derivative_scalePS
+#print axioms CollatzBernoulliVolkenbornMoments.derivative_egfOf
+#print axioms CollatzBernoulliVolkenbornMoments.coeff_egfOf_mul
+#print axioms CollatzBernoulliVolkenbornMoments.egfOf_mul_eq_egfOf
+#print axioms CollatzBernoulliVolkenbornMoments.egfOf_eq_iff
+#print axioms CollatzBernoulliVolkenbornMoments.powerSeries_ode_unique
+#print axioms CollatzBernoulliVolkenbornMoments.rawEGF
+#print axioms CollatzBernoulliVolkenbornMoments.centeredEGF
+#print axioms CollatzBernoulliVolkenbornMoments.cumulantEGF
+#print axioms CollatzBernoulliVolkenbornMoments.rawEGF_functional_eq
+#print axioms CollatzBernoulliVolkenbornMoments.centeredEGF_eq_exp_mul_rawEGF
+#print axioms CollatzBernoulliVolkenbornMoments.centeredEGF_functional_eq
+#print axioms CollatzBernoulliVolkenbornMoments.derivative_egfOf_eq_cumulant
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime_zero
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime_one
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime_even
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime_odd
+#print axioms CollatzBernoulliVolkenbornMoments.bernEGF
+#print axioms CollatzBernoulliVolkenbornMoments.one_sub_exp_mul_bernEGF
+#print axioms CollatzBernoulliVolkenbornMoments.bernEGF_functional_eq
+#print axioms CollatzBernoulliVolkenbornMoments.bernPrime_rec
+#print axioms CollatzBernoulliVolkenbornMoments.bernoulli_even_v2
+#print axioms CollatzBernoulliVolkenbornMoments.bernCumulant
+#print axioms CollatzBernoulliVolkenbornMoments.bernCumulant_eq_cumulantOfMoments
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenomPoly
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenomPoly_eval
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenomProdPoly
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenomProdPoly_eval
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMomentPoly
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMomentPoly_succ
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMomentPoly_eval_eq
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMomentPoly_eval_pm_one
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_collatzMomentPoly_odd
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_cleared_odd_moment
+#print axioms CollatzBernoulliVolkenbornMoments.bernCentered
+#print axioms CollatzBernoulliVolkenbornMoments.bernCentered_odd
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredPoly
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredPoly_eval_eq
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCenteredPoly_eval_pm_one
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_collatzCenteredPoly_odd
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_cleared_odd_centered
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulantPoly
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulantPoly_succ
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulantPoly_eval_eq
+#print axioms CollatzBernoulliVolkenbornMoments.collatzCumulantPoly_eval_pm_one
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_collatzCumulantPoly_odd
+#print axioms CollatzBernoulliVolkenbornMoments.sq_sub_one_dvd_cleared_odd_cumulant
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDelta
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDelta_zero
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDelta_one
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDelta_rec
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDelta_v2
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzMoment_even
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzMoment_odd
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_collatzMoment_neg_one
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzCenteredMoment_even
+#print axioms CollatzBernoulliVolkenbornMoments.wCoeff
+#print axioms CollatzBernoulliVolkenbornMoments.wSeries
+#print axioms CollatzBernoulliVolkenbornMoments.x_mul_wSeries
+#print axioms CollatzBernoulliVolkenbornMoments.one_add_exp_mul_wSeries
+#print axioms CollatzBernoulliVolkenbornMoments.wCoeff_odd_v2
+#print axioms CollatzBernoulliVolkenbornMoments.cumG
+#print axioms CollatzBernoulliVolkenbornMoments.cumH
+#print axioms CollatzBernoulliVolkenbornMoments.cumH_zero
+#print axioms CollatzBernoulliVolkenbornMoments.cumH_one
+#print axioms CollatzBernoulliVolkenbornMoments.cumH_succ
+#print axioms CollatzBernoulliVolkenbornMoments.cumU
+#print axioms CollatzBernoulliVolkenbornMoments.cumU_zero
+#print axioms CollatzBernoulliVolkenbornMoments.cumU_one
+#print axioms CollatzBernoulliVolkenbornMoments.cumEps
+#print axioms CollatzBernoulliVolkenbornMoments.cumEps_zero
+#print axioms CollatzBernoulliVolkenbornMoments.cumEps_one
+#print axioms CollatzBernoulliVolkenbornMoments.cumEps_identity
+#print axioms CollatzBernoulliVolkenbornMoments.cumEps_v2_master
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzCumulant_even
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzCumulant_odd
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenom_coprime_base
+#print axioms CollatzBernoulliVolkenbornMoments.padicValRat_collatzMoment_nonneg_of_dvd_base
+#print axioms CollatzBernoulliVolkenbornMoments.prime_dvd_collatzDenom_of_sub_one_dvd
+#print axioms CollatzBernoulliVolkenbornMoments.collatzDenom_twelve_three_primes
+#print axioms CollatzBernoulliVolkenbornMoments.collatzKL
+#print axioms CollatzBernoulliVolkenbornMoments.collatzKL_zero
+#print axioms CollatzBernoulliVolkenbornMoments.collatzKL_eq_euler
+#print axioms CollatzBernoulliVolkenbornMoments.unitInd
+#print axioms CollatzBernoulliVolkenbornMoments.hasVolkenbornIntegral_collatzKL
+#print axioms CollatzBernoulliVolkenbornMoments.mahlerDiff
+#print axioms CollatzBernoulliVolkenbornMoments.mahlerDiff_inversion
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional_eq_sum_of_deg_le
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional_add
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional_smul
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional_X_pow
+#print axioms CollatzBernoulliVolkenbornMoments.bernFunctional_X_add_one_pow_sub
+#print axioms CollatzBernoulliVolkenbornMoments.v2Ge_zero_bernFunctional_add_shift
+#print axioms CollatzBernoulliVolkenbornMoments.invFunctional_sub_bernFunctional_v2Ge
+#print axioms CollatzBernoulliVolkenbornMoments.mahlerDiff_collatzKL_v2Ge
+#print axioms CollatzBernoulliVolkenbornMoments.mahlerDiff_collatzKL_one_v2
+#print axioms CollatzBernoulliVolkenbornMoments.collatz_mod32_universal
+#print axioms CollatzBernoulliVolkenbornMoments.collatzMoment_four_three
+#print axioms CollatzBernoulliVolkenbornMoments.collatz_three_mod256_quadratic
+#print axioms CollatzBernoulliVolkenbornMoments.collatz_kummer_tower
+#print axioms CollatzBernoulliVolkenbornMoments.raw_even_moment_not_twoAdic_continuous
+#print axioms CollatzBernoulliVolkenbornMoments.collatz_bernoulli_volkenborn_moments_master
+
+/-!
+## 167. `Collatz/FunctionFieldAndCyclotomicCollatz.lean` (Stage 167 — Function-Field Collatz Global Termination on `𝔽_2[t]`, Non-Linear `t`-Adic Conjugacy, `𝔽_3[t]` Cycle Contrasts, & Cyclotomic `ℤ[ζ_8]` Conjugate Pell-Unit Collatz with Rigorous Multi-Embedding Lyapunov No-Go)
+-/
+
+section FunctionFieldAndCyclotomicAudit
+
+open FunctionFieldAndCyclotomicCollatz
+
+/-- Canonical Check 1 (Stage 167, ZERO custom map wrappers — directly on raw `T2` over
+`Polynomial (ZMod 2)`): exact global termination `k ≤ d(d+3)/2`, unique nonzero cycle `{1}`,
+sharp max odd run `= d` attained by `X^d + 1`, and certified sharp max stopping times `d = 0..8`
+(`0, 2, 4, 7, 9, 13, 15, 18, 21`). -/
+theorem verify_f2_collatz_global_termination_and_sharp_bounds_raw :
+    let T2 (f : Polynomial (ZMod 2)) : Polynomial (ZMod 2) :=
+      if f.coeff 0 = 0 then f.divX else ((Polynomial.X + 1) * f + 1).divX
+    (∀ f : Polynomial (ZMod 2), f ≠ 0 →
+      (∃ k : ℕ, k ≤ f.natDegree * (f.natDegree + 3) / 2 ∧ (T2^[k]) f = 1) ∧
+      (∀ p : ℕ, 1 ≤ p → (T2^[p]) f = f → f = 1)) ∧
+    (∀ d : ℕ, 1 ≤ d →
+      (∀ f : Polynomial (ZMod 2), f.natDegree = d → f.coeff 0 ≠ 0 →
+        ∃ r : ℕ, 1 ≤ r ∧ r ≤ d ∧ ((T2^[r]) f).coeff 0 = 0) ∧
+      (let f : Polynomial (ZMod 2) := Polynomial.X ^ d + 1;
+        f.natDegree = d ∧
+        (∀ j < d, ((T2^[j]) f).coeff 0 ≠ 0) ∧
+        ((T2^[d]) f).coeff 0 = 0 ∧
+        ((T2^[d + 1]) f).natDegree = d - 1)) ∧
+    (let exactMax (d m : ℕ) : Prop :=
+       (∀ f : Polynomial (ZMod 2), f ≠ 0 → f.natDegree = d → ∃ k ≤ m, (T2^[k]) f = 1) ∧
+       (∃ f : Polynomial (ZMod 2), f ≠ 0 ∧ f.natDegree = d ∧
+         (T2^[m]) f = 1 ∧ ∀ j < m, (T2^[j]) f ≠ 1)
+     exactMax 0 0 ∧ exactMax 1 2 ∧ exactMax 2 4 ∧ exactMax 3 7 ∧ exactMax 4 9 ∧
+     exactMax 5 13 ∧ exactMax 6 15 ∧ exactMax 7 18 ∧ exactMax 8 21) :=
+  ⟨fun _ hf => f2Collatz_global_termination hf,
+   fun _ hd => f2Collatz_sharp_max_odd_run hd,
+   f2Collatz_sharp_max_stopping_times_deg0_to_8⟩
+
+/-- Canonical Check 2 (Stage 167, raw-unfolded): exact bijective `t`-adic conjugacy `f2ParityWord k`
+preserving exact `t`-adic valuation YET strictly non-`𝔽_2`-linear (`k ≥ 3`), PLUS phase contrasts
+on `𝔽_2[t]` (`m(t) = t^2 + t + 1`: `4`-cycle on `1`, disjoint `8`-cycle on `1 + X^2`) and `𝔽_3[t]`
+(`t + 1`: periods `3, 9`; `2t + 1`: periods `2, 6, 18`). -/
+theorem verify_f2_nonlinear_tadic_conjugacy_and_f3_phase_contrasts_raw :
+    ((∀ k : ℕ, Function.Bijective (fun v : Fin k → ZMod 2 => f2ParityWord k (polyOfF2Vec k v))) ∧
+     (∀ (k : ℕ) (f g : Polynomial (ZMod 2)), f ≠ g →
+       (f2ParityWord k f = f2ParityWord k g ↔ k ≤ polyValX (f - g))) ∧
+     (∀ k : ℕ, 3 ≤ k →
+       f2ParityWord k (1 + Polynomial.X) ≠ f2ParityWord k 1 + f2ParityWord k Polynomial.X)) ∧
+    (let T := f2CollatzStepM (Polynomial.X ^ 2 + Polynomial.X + 1)
+     ((T^[4]) 1 = 1 ∧ T 1 ≠ 1 ∧ (T^[2]) 1 ≠ 1) ∧
+     (let w := (1 + Polynomial.X ^ 2 : Polynomial (ZMod 2));
+       (T^[8]) w = w ∧
+       (∀ j < 8, (T^[j]) w ≠ 0 ∧ (T^[j]) w ≠ 1) ∧
+       (∀ j : ℕ, 1 ≤ j → j < 8 → (T^[j]) w ≠ w))) ∧
+    (let T1 := f3CollatzStep 1 1
+     let T2 := f3CollatzStep 2 1
+     ((T1^[3]) (1 + Polynomial.X ^ 2) = 1 + Polynomial.X ^ 2 ∧
+       (∀ j : ℕ, 1 ≤ j → j < 3 → (T1^[j]) (1 + Polynomial.X ^ 2) ≠ 1 + Polynomial.X ^ 2) ∧
+       (∀ j : ℕ, (T1^[j]) (1 + Polynomial.X ^ 2) ≠ 1)) ∧
+     ((T1^[9]) (1 + Polynomial.X ^ 6) = 1 + Polynomial.X ^ 6 ∧
+       (∀ j : ℕ, 1 ≤ j → j < 9 → (T1^[j]) (1 + Polynomial.X ^ 6) ≠ 1 + Polynomial.X ^ 6)) ∧
+     ((T2^[2]) 1 = 1 ∧ T2 1 = 2 ∧ (1 : Polynomial (ZMod 3)) ≠ 2) ∧
+     ((T2^[6]) (1 + Polynomial.X ^ 2) = 1 + Polynomial.X ^ 2 ∧
+       (∀ j : ℕ, 1 ≤ j → j < 6 → (T2^[j]) (1 + Polynomial.X ^ 2) ≠ 1 + Polynomial.X ^ 2)) ∧
+     ((T2^[18]) (1 + Polynomial.X ^ 6) = 1 + Polynomial.X ^ 6 ∧
+       (∀ j : ℕ, 1 ≤ j → j < 18 → (T2^[j]) (1 + Polynomial.X ^ 6) ≠ 1 + Polynomial.X ^ 6))) :=
+  ⟨f2ParityWord_bijective_and_nonlinear,
+   f2_deg2_mult_nontrivial_cycles,
+   f3_collatz_nontrivial_cycles⟩
+
+/-- Canonical Check 3 (Stage 167, raw-unfolded `parityZ8`): cyclotomic ring `ℤ[ζ_8]` fundamental
+identities, exact `π = 1 - ζ_8` divisibility `(a0 + a1 + a2 + a3) % 2 = 0`, exact fixed-point
+miracle `T_{1 - √2}(ζ_8) = ζ_8`, balanced contraction `1/2` (`1/√2` in modulus) in BOTH embeddings,
+and all 4 exact pairwise-disjoint periodic orbits of lengths `[1, 1, 2, 3]`. -/
+theorem verify_z8_cyclotomic_fixed_point_and_four_cycles_raw :
+    (zeta8 ^ 4 = -1 ∧ zeta8 ^ 8 = 1 ∧ sqrt2Z8 ^ 2 = 2 ∧
+     pellUnit = 1 + sqrt2Z8 ∧ pellConj = 1 - sqrt2Z8 ∧
+     pellUnit * pellConj = -1 ∧ piZ8 = 1 - zeta8 ∧ piZ8 * piCofactor = 2) ∧
+    (∀ x : Zeta8, piZ8 ∣ x ↔ (x.a0 + x.a1 + x.a2 + x.a3) % 2 = 0) ∧
+    ((piZ8 - pellConj = -zeta8 ^ 3 ∧ pellConj * zeta8 + 1 = piZ8 * zeta8 ∧
+      z8PellStep zeta8 = zeta8) ∧
+     ((1 / emb0Sq piZ8) * (emb0Sq pellConj / emb0Sq piZ8) = 1 / 2 ∧
+      (1 / emb1Sq piZ8) * (emb1Sq pellConj / emb1Sq piZ8) = 1 / 2 ∧
+      (1 / emb0 piZ8) * (emb0 pellConj / emb0 piZ8) = 1 / Real.sqrt 2 ∧
+      (1 / emb1 piZ8) * (emb1 pellConj / emb1 piZ8) = 1 / Real.sqrt 2)) ∧
+    (let c0 : Zeta8 := ⟨0, 0, 0, 0⟩
+     let c1 : Zeta8 := ⟨0, 1, 0, 0⟩
+     let c2a : Zeta8 := ⟨0, 1, 1, 1⟩
+     let c2b : Zeta8 := ⟨1, 1, 0, 0⟩
+     let c3a : Zeta8 := ⟨-2, -2, -1, 1⟩
+     let c3b : Zeta8 := ⟨0, -2, -3, -2⟩
+     let c3c : Zeta8 := ⟨-1, 0, 1, 2⟩
+     z8PellStep c0 = c0 ∧ z8PellStep c1 = c1 ∧
+     (z8PellStep c2a = c2b ∧ z8PellStep c2b = c2a) ∧
+     (z8PellStep c3a = c3b ∧ z8PellStep c3b = c3c ∧ z8PellStep c3c = c3a) ∧
+     ([c0, c1, c2a, c2b, c3a, c3b, c3c] : List Zeta8).Nodup) :=
+  ⟨z8_fundamental_identities,
+   piZ8_dvd_iff_parityZ8_eq_zero,
+   z8_fixed_point_miracle_and_balanced_contraction,
+   z8_four_exact_periodic_orbits⟩
+
+/-- Canonical Check 4 (Stage 167, rigorous multi-embedding Lyapunov No-Go theorem): for EVERY
+fixed horizon `k ≥ 1`, box radius `R > 0`, `p > 0`, and `C > 0`, rules out `|σ_0|`, `|σ_1|`, `max`,
+`L^p`, clamped product, AND algebraic-norm Lyapunov certificates for `T_{1 - √2}` on `ℤ[ζ_8]`. -/
+theorem verify_z8_multi_embedding_lyapunov_nogo_raw :
+    ∀ (k : ℕ), 1 ≤ k → ∀ (R p C : ℝ), 0 < R → 0 < p → 0 < C →
+      (∃ x : Zeta8, R < emb0 x ∧
+        (∀ j < k, parityZ8 ((z8PellStep^[j]) x) = 0) ∧
+        emb0 x < emb0 ((z8PellStep^[k]) x) ∧
+        max (emb0 x) (emb1 x) < max (emb0 ((z8PellStep^[k]) x)) (emb1 ((z8PellStep^[k]) x)) ∧
+        (emb0 x ^ p + emb1 x ^ p) ^ (1 / p) <
+          (emb0 ((z8PellStep^[k]) x) ^ p + emb1 ((z8PellStep^[k]) x) ^ p) ^ (1 / p) ∧
+        max (emb0 x) C * max (emb1 x) C <
+          max (emb0 ((z8PellStep^[k]) x)) C * max (emb1 ((z8PellStep^[k]) x)) C) ∧
+      (∃ y : Zeta8, R < emb1 y ∧
+        (∀ j < k, parityZ8 ((z8PellStep^[j]) y) = 1) ∧
+        emb1 y < emb1 ((z8PellStep^[k]) y)) ∧
+      (∀ M : ℤ, ∃ u : Zeta8, normZ8 u = 1 ∧ R < emb0 u ∧ M < normZ8 (z8PellStep u)) ∧
+      (normZ8 (pellUnit ^ 10) = 1 ∧ normZ8 (z8PellStep (pellUnit ^ 10)) = 3880898) :=
+  fun _ hk _ _ _ hR hp hC => z8_multi_embedding_lyapunov_nogo hk hR hp hC
+
+/-- Canonical Check 5 (Stage 167, bit-vector isomorphism, exact `emb0Sq * emb1Sq = normZ8`,
+explicit expanding orbit families, and master capstone): exercises `f2PolyOfNat_bijective`,
+`f2PolyOfNat_f2CollatzBit_iter`, `emb0Sq_mul_emb1Sq`, `z8PellStep_{even,odd}_family`, and
+`function_field_and_cyclotomic_collatz_master`. -/
+theorem verify_function_field_and_cyclotomic_collatz_master_raw :
+    Function.Bijective f2PolyOfNat ∧
+    (∀ k n : ℕ, f2PolyOfNat ((f2CollatzBit^[k]) n) = (f2CollatzStep^[k]) (f2PolyOfNat n)) ∧
+    (∀ x : Zeta8, emb0Sq x * emb1Sq x = (normZ8 x : ℝ)) ∧
+    (∀ m k : ℕ, (z8PellStep^[k]) (pellUnit ^ m * piZ8 ^ k) = pellUnit ^ m ∧
+      (z8PellStep^[k]) (zeta8 + pellConj ^ m * piZ8 ^ k) = zeta8 + pellConj ^ (m + k)) ∧
+    (z8PellStep zeta8 = zeta8 ∧
+      (1 / emb0Sq piZ8) * (emb0Sq pellConj / emb0Sq piZ8) = 1 / 2 ∧
+      (1 / emb1Sq piZ8) * (emb1Sq pellConj / emb1Sq piZ8) = 1 / 2) :=
+  ⟨f2PolyOfNat_bijective,
+   f2PolyOfNat_f2CollatzBit_iter,
+   emb0Sq_mul_emb1Sq,
+   fun m k => ⟨(z8PellStep_even_family m k).2, (z8PellStep_odd_family m k).2⟩,
+   ⟨function_field_and_cyclotomic_collatz_master.2.2.1.2.1,
+    function_field_and_cyclotomic_collatz_master.2.2.1.2.2.1,
+    function_field_and_cyclotomic_collatz_master.2.2.1.2.2.2.1⟩⟩
+
+end FunctionFieldAndCyclotomicAudit
+
+#print axioms verify_f2_collatz_global_termination_and_sharp_bounds_raw
+#print axioms verify_f2_nonlinear_tadic_conjugacy_and_f3_phase_contrasts_raw
+#print axioms verify_z8_cyclotomic_fixed_point_and_four_cycles_raw
+#print axioms verify_z8_multi_embedding_lyapunov_nogo_raw
+#print axioms verify_function_field_and_cyclotomic_collatz_master_raw
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStepM
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep
+#print axioms FunctionFieldAndCyclotomicCollatz.polyValX
+#print axioms FunctionFieldAndCyclotomicCollatz.polyValX_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.coeff_polyValX_ne_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.coeff_eq_zero_of_lt_polyValX
+#print axioms FunctionFieldAndCyclotomicCollatz.polyValX_le_natDegree
+#print axioms FunctionFieldAndCyclotomicCollatz.polyValX_eq_of_coeff
+#print axioms FunctionFieldAndCyclotomicCollatz.one_le_polyValX_of_coeff_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.divX_spec_of_coeff_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.mul_X_add_one_natDegree_and_val
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_one
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_odd_eq
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_odd_drop
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_natDegree_le
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzStep_odd_run_and_drop
+#print axioms FunctionFieldAndCyclotomicCollatz.f2Collatz_global_termination
+#print axioms FunctionFieldAndCyclotomicCollatz.f2Collatz_sharp_max_odd_run
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_eq_add_X_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_coeff
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_injective
+#print axioms FunctionFieldAndCyclotomicCollatz.natOfF2Poly
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_natOfF2Poly
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_bijective
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_natDegree
+#print axioms FunctionFieldAndCyclotomicCollatz.f2CollatzBit
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_xor
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_two_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_one
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_f2CollatzBit
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_f2CollatzBit_iter
+#print axioms FunctionFieldAndCyclotomicCollatz.f2StopTimeFuel
+#print axioms FunctionFieldAndCyclotomicCollatz.f2StopTimeFuel_spec
+#print axioms FunctionFieldAndCyclotomicCollatz.f2Collatz_sharp_max_stopping_times_deg0_to_8
+#print axioms FunctionFieldAndCyclotomicCollatz.f2ParityWord
+#print axioms FunctionFieldAndCyclotomicCollatz.polyOfF2Vec
+#print axioms FunctionFieldAndCyclotomicCollatz.coeff_polyOfF2Vec
+#print axioms FunctionFieldAndCyclotomicCollatz.f2ParityWord_eq_iff_coeff_eq
+#print axioms FunctionFieldAndCyclotomicCollatz.f2ParityWord_bijective_and_nonlinear
+#print axioms FunctionFieldAndCyclotomicCollatz.f2Deg2Bit
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_f2Deg2Bit
+#print axioms FunctionFieldAndCyclotomicCollatz.f2PolyOfNat_f2Deg2Bit_iter
+#print axioms FunctionFieldAndCyclotomicCollatz.f2_deg2_mult_nontrivial_cycles
+#print axioms FunctionFieldAndCyclotomicCollatz.f3CollatzStep
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_eq_add_X_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_coeff
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_injective
+#print axioms FunctionFieldAndCyclotomicCollatz.f3StepFuel
+#print axioms FunctionFieldAndCyclotomicCollatz.f3StepAux
+#print axioms FunctionFieldAndCyclotomicCollatz.f3CollatzNat
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_f3CollatzNat
+#print axioms FunctionFieldAndCyclotomicCollatz.f3PolyOfNat_f3CollatzNat_iter
+#print axioms FunctionFieldAndCyclotomicCollatz.f3_collatz_nontrivial_cycles
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.zero_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.zero_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.zero_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.zero_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.one_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.one_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.one_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.one_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.add_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.add_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.add_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.add_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.neg_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.neg_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.neg_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.neg_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.sub_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.sub_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.sub_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.sub_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.mul_a0
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.mul_a1
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.mul_a2
+#print axioms FunctionFieldAndCyclotomicCollatz.Zeta8.mul_a3
+#print axioms FunctionFieldAndCyclotomicCollatz.zeta8
+#print axioms FunctionFieldAndCyclotomicCollatz.sqrt2Z8
+#print axioms FunctionFieldAndCyclotomicCollatz.pellUnit
+#print axioms FunctionFieldAndCyclotomicCollatz.pellConj
+#print axioms FunctionFieldAndCyclotomicCollatz.piZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.piCofactor
+#print axioms FunctionFieldAndCyclotomicCollatz.z8_fundamental_identities
+#print axioms FunctionFieldAndCyclotomicCollatz.coordSumZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_zero_or_one
+#print axioms FunctionFieldAndCyclotomicCollatz.coordSumZ8_add
+#print axioms FunctionFieldAndCyclotomicCollatz.coordSumZ8_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_add
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_one
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_zeta8
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_pellUnit
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_pellConj
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_piZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_pow_of_odd
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_mul_piZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.parityZ8_piZ8_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.divPi
+#print axioms FunctionFieldAndCyclotomicCollatz.divPi_piZ8_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.divPi_mul_piZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.piZ8_mul_divPi
+#print axioms FunctionFieldAndCyclotomicCollatz.piZ8_dvd_iff_parityZ8_eq_zero
+#print axioms FunctionFieldAndCyclotomicCollatz.z8CollatzStep
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_even
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_odd
+#print axioms FunctionFieldAndCyclotomicCollatz.piZ8_mul_z8PellStep_odd
+#print axioms FunctionFieldAndCyclotomicCollatz.quadA
+#print axioms FunctionFieldAndCyclotomicCollatz.quadB
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8
+#print axioms FunctionFieldAndCyclotomicCollatz.re0
+#print axioms FunctionFieldAndCyclotomicCollatz.im0
+#print axioms FunctionFieldAndCyclotomicCollatz.re1
+#print axioms FunctionFieldAndCyclotomicCollatz.im1
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0Sq
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1Sq
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0Sq_eq_re0_sq_add_im0_sq
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1Sq_eq_re1_sq_add_im1_sq
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0Sq_nonneg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1Sq_nonneg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_nonneg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_nonneg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_sq
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_sq
+#print axioms FunctionFieldAndCyclotomicCollatz.re0_add
+#print axioms FunctionFieldAndCyclotomicCollatz.im0_add
+#print axioms FunctionFieldAndCyclotomicCollatz.re1_add
+#print axioms FunctionFieldAndCyclotomicCollatz.im1_add
+#print axioms FunctionFieldAndCyclotomicCollatz.re0_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.im0_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.re1_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.im1_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0Sq_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1Sq_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_one
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_one
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_neg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_neg
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_pow
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_pow
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0Sq_mul_emb1Sq
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8_nonneg
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8_mul
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8_one
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8_pow
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_add_le
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_add_le
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_sub_le_add
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_sub_le_add
+#print axioms FunctionFieldAndCyclotomicCollatz.emb0_sub_le_sub
+#print axioms FunctionFieldAndCyclotomicCollatz.emb1_sub_le_sub
+#print axioms FunctionFieldAndCyclotomicCollatz.normZ8_special_values
+#print axioms FunctionFieldAndCyclotomicCollatz.emb_special_values
+#print axioms FunctionFieldAndCyclotomicCollatz.z8_fixed_point_miracle_and_balanced_contraction
+#print axioms FunctionFieldAndCyclotomicCollatz.z8_four_exact_periodic_orbits
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_even_family
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_odd_family
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_unit_norm_identity
+#print axioms FunctionFieldAndCyclotomicCollatz.z8PellStep_unit_norm_m10
+#print axioms FunctionFieldAndCyclotomicCollatz.z8_multi_embedding_lyapunov_nogo
+#print axioms FunctionFieldAndCyclotomicCollatz.function_field_and_cyclotomic_collatz_master
 
 end CollatzAudit

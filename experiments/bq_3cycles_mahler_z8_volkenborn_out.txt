@@ -1,0 +1,123 @@
+==========================================================================================
+REPORT BQ: ZERO-PNT 5x+-1/7x+-1 2-&3-CYCLES | ALL-k MAHLER C^1-OBSTRUCTION PROOF |
+           Z[zeta_8] PELL COLLATZ BARRIER   | 2-ADIC VOLKENBORN MOMENTS & CUMULANTS
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+[BQ1] ZERO-PNT COMPLETE 2-CYCLE & 3-CYCLE CLASSIFICATION OF 5x+-1 AND 7x+-1 IN ALL OF N+
+------------------------------------------------------------------------------------------
+1. Pure-N Small-K Valley-Minimum Certificate (ZERO Real.log needed for K <= K_small!):
+   For b=+1: 2^S * ((a-2)*t0)^m < a^K * ((a-2)*t0 + 1)^m; tested at S_min(K) = bit_length(a^K).
+   For b=-1: a^K * ((a-2)*t0 - 1)^m < 2^S * ((a-2)*t0)^m; tested at S_max(K) = bit_length(a^K) - 1.
+   Direct forward Syracuse simulation of ALL odd t0 <= T_max (up to K_small odd steps) certifies:
+   5x+1 m=2 (K<= 34, K_max=  1,730): pure-N T_max= 47 ( 24 odd starts) | COMPLETE m-cycles in N+ = [(17, 3, 7, (17, 43, 27))]
+   5x-1 m=2 (K<= 34, K_max=  1,730): pure-N T_max= 68 ( 34 odd starts) | COMPLETE m-cycles in N+ = []
+      -> 2 ZERO-failure Farey brackets covering [35..2,074] for a=5, m=2:
+         [ 35..     58]: 65/28 < log_2(5) < 72/31 (max_q=31)
+         [ 44..  2,074]: 3325/1432 < log_2(5) < 1493/643 (max_q=1,432)
+   7x+1 m=2 (K<= 34, K_max=223,057): pure-N T_max= 65 ( 33 odd starts) | COMPLETE m-cycles in N+ = []
+   7x-1 m=2 (K<= 34, K_max=223,057): pure-N T_max= 20 ( 10 odd starts) | COMPLETE m-cycles in N+ = []
+      -> 2 ZERO-failure Farey brackets covering [35..270,974] for a=7, m=2:
+         [ 35..     82]: 160/57 < log_2(7) < 73/26 (max_q=57)
+         [ 77..270,974]: 504375/179662 < log_2(7) < 256348/91313 (max_q=179,662)
+   5x+1 m=3 (K<= 78, K_max=  4,828): pure-N T_max=230 (115 odd starts) | COMPLETE m-cycles in N+ = []
+   5x-1 m=3 (K<= 78, K_max=  4,828): pure-N T_max=103 ( 52 odd starts) | COMPLETE m-cycles in N+ = []
+      -> 3 ZERO-failure Farey brackets covering [79..8,650] for a=5, m=3:
+         [ 79..     86]: 65/28 < log_2(5) < 137/59 (max_q=59)
+         [ 84..    145]: 202/87 < log_2(5) < 137/59 (max_q=87)
+         [134..  8,650]: 9297/4004 < log_2(5) < 10790/4647 (max_q=4,647)
+   7x+1 m=3 (K<=115, K_max=724,317): pure-N T_max= 98 ( 49 odd starts) | COMPLETE m-cycles in N+ = []
+   7x-1 m=3 (K<=115, K_max=724,317): pure-N T_max=513 (257 odd starts) | COMPLETE m-cycles in N+ = []
+      -> 3 ZERO-failure Farey brackets covering [116..998,514] for a=7, m=3:
+         [116..    134]: 306/109 < log_2(7) < 73/26 (max_q=109)
+         [130..    352]: 306/109 < log_2(7) < 685/244 (max_q=244)
+         [260..998,514]: 1273419/453601 < log_2(7) < 1529767/544914 (max_q=544,914)
+
+------------------------------------------------------------------------------------------
+[BQ2] UNCONDITIONAL ALL-k PROOF: v_2(a_{2^k}(Phi_{a,b})) == v_2(a_{2^k}(Phi_{a,b}^{-1})) == k + 1 + v_2(a - 1)
+------------------------------------------------------------------------------------------
+Complete 4-Step Elementary Proof Blueprint (ALL odd a >= 3, ALL odd b, ALL k >= 2):
+  Step 1 (3-line Mod-2^{d+1} Linearity, d := v_2(a - 1)):
+    Phi_{a,b}^{-1}(w) == Phi_{a,b}(w) == (2^d - b)*w (mod 2^{d+1})  ==>  v_2(a_r) >= d + 1 for ALL r >= 2!
+  Step 2 (Exact Dyadic Splitting + Closed-Form Chebyshev Coefficients):
+    q_{k,r} = C(2^k - 1 - r, r) * 2^{2^k - 2r - 1},  p_{k,r} - q_{k,r} = C(2^k - 1 - r, r - 1) * 2^{2^k - 2r}.
+    By Legendre's formula (t := 2^{k-1} - r >= 1): v_2(q_{k,r}) == v_2(p_{k,r} - q_{k,r}) == k + 2t - 2 - s_2(t-1) >= k!
+  Step 3 (Exact r = 0, 1 + const Cancellation):
+    Phi^{-1}: comb_k = -(b/a^2)*(a - 1)*(2^k - 2)*2^{2^k - 2}   =>  v_2(comb_k) == 2^k - 1 + d EXACT!
+    Phi:      comb_k = 2^{2^k - 1}*(2^{k-1} - 1)*(a_1(g)-a_1(h)) =>  v_2(comb_k) == 2^k - 1 + d EXACT!
+  Step 4 (Base Case k=2 + 1-Line Induction for k >= 3):
+    a_2 = 0;  a_4(Phi^{-1}) = -8*b*(a-1)/a^2,  a_4(Phi) = 8*(a_1(g) - a_1(h))  =>  v_2(a_4) == 3 + d.
+    For k >= 3: a_{2^k} - 2*a_{2^{k-1}} = comb_k + (sum r=2..2^{k-1}-1 with v_2 >= 1 + k + (d+1) = k + 2 + d)
+    ==>  a_{2^k} == 2*a_{2^{k-1}} (mod 2^{k+2+d})  ==>  v_2(a_{2^k}) == k + 1 + d FOR ALL k >= 2! QED.
+
+Verified across odd a in {3, 5, 7, 9, 11, 15, 17, 33} (b = 1, k = 2..6) + Collatz k = 2..10:
+   a= 3 (d=v_2(a-1)=1): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [4, 5, 6, 7, 8] (== k+1+1 EXACT!)
+   a= 5 (d=v_2(a-1)=2): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [5, 6, 7, 8, 9] (== k+1+2 EXACT!)
+   a= 7 (d=v_2(a-1)=1): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [4, 5, 6, 7, 8] (== k+1+1 EXACT!)
+   a= 9 (d=v_2(a-1)=3): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [6, 7, 8, 9, 10] (== k+1+3 EXACT!)
+   a=11 (d=v_2(a-1)=1): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [4, 5, 6, 7, 8] (== k+1+1 EXACT!)
+   a=15 (d=v_2(a-1)=1): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [4, 5, 6, 7, 8] (== k+1+1 EXACT!)
+   a=17 (d=v_2(a-1)=4): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [7, 8, 9, 10, 11] (== k+1+4 EXACT!)
+   a=33 (d=v_2(a-1)=5): v_2(a_{2^k}(Phi^-1)) == v_2(a_{2^k}(Phi)) == [8, 9, 10, 11, 12] (== k+1+5 EXACT!)
+   Collatz (a=3, b=1) k=2..10 (N=4..1024): v_2(a_{2^k}(Phi^-1)) == k+2 EXACT; v_2(a_{2^k} - 2a_{2^{k-1}}) = [(3, 6), (4, 9), (5, 13), (6, 17), (7, 21), (8, 25), (9, 29), (10, 33)]
+
+------------------------------------------------------------------------------------------
+[BQ3] CYCLOTOMIC Z[zeta_8] CONJUGATE PELL-UNIT COLLATZ (a = 1 - sqrt(2)): FIXED POINT & NO-GO BARRIER
+------------------------------------------------------------------------------------------
+1. Exact Odd-Branch Fixed-Point Miracle: pi - a = (1 - zeta_8) - (1 - sqrt(2)) = -zeta_8^3 (unit!)
+   ==> The pi-adic fixed point x_* = 1/(pi - a) = zeta_8 = (0,1,0,0) lies in Z[zeta_8] itself!
+2. HONEST RIGOROUS NO-GO BARRIER (NO fixed-k Archimedean L^p/max/clamped or |N| Lyapunov cert exists!):
+   (a) Pure-even growth family x = (1+sqrt2)^m * pi^k (m=10, k=8): 8 consecutive EVEN steps multiply
+       |sigma_0|, max(|s0|,|s1|), L^p, & clamped product by 8.493x == (1/|s0(pi)|)^8 = 1.30656^8!
+   (b) Pure-odd growth family x = zeta_8 + (1-sqrt2)^m * pi^k (m=10, k=8): 8 consecutive ODD steps multiply
+       |sigma_1| from 913944.71 to 7761797.29 (8.493x ~ 1.30656^8)!
+   (c) 1-step algebraic norm explosion x = (1+sqrt2)^10: |N(x)| = 1 -> |N(T(x))| = 3,880,898 in ONE odd step!
+3. Global Empirical Attractor (Box 9^4 = 6,561 + all adversarial witnesses): escaped = 0,
+   EXACT 4 cycles of lengths [1, 1, 2, 3] — a true 4D rank-1 unit-group Collatz analogue!
+
+------------------------------------------------------------------------------------------
+[BQ4] EXACT 2-ADIC COLLATZ-BERNOULLI VOLKENBORN MOMENTS mu_n, CENTERED EGF, & CUMULANTS kappa_n
+------------------------------------------------------------------------------------------
+1. Exact Functional Equations & Closed-Form Recurrence (odd a >= 3, odd b):
+   Raw EGF G(t) = sum mu_n t^n/n!:        2*G(t) = G(2t) + exp(-b*t/a) * G(2t/a)
+   Centered EGF H(t) = exp(-b*t/2)*G(t):  2*H(t) = exp(b*t/2)*H(2t) + exp(-b*t/2)*H(2t/a)
+   Recurrence: (2*a^n - 2^n*(a^n + 1)) * mu_n = sum_{j=0}^{n-1} C(n,j) * 2^j * (-b)^{n-j} * mu_j
+   Closed forms: mu_0=1, mu_1=b/2, mu_2=b^2/(2*(a^2+2)), mu_3=-(a^2-1)*b^3/((a^2+2)*(3*a^3+4)),
+                 kappa_2 = -a^2*b^2/(4*(a^2+2)),  kappa_3 = 3*a^3*b^3*(a^2-1)/(4*(a^2+2)*(3*a^3+4))!
+
+2. Four Universal 2-Adic Valuation Laws Verified across a in {3, 5, 7, 9, 15, 17, 31, 33} (n=0..18):
+   (i)   Even moments:     v_2(mu_{2m})     == -1                 [5-line proof; Clausen-von Staudt pole!]
+   (ii)  Odd moments:      v_2(mu_{2m+1})   == v_2(a^2-1) + v_2(m)
+   (iii) Centered even:    v_2(mu_{2m}^c)   == -2*m               [3-line proof!]
+   (iv)  Cumulants:        v_2(kappa_{2m})  == -2 - v_2(m)  AND  v_2(kappa_{2m+1}) == v_2(a^2-1) - 2 (CONST!)
+   a= 3 (v_2(a^2-1)=3): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a= 5 (v_2(a^2-1)=3): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a= 7 (v_2(a^2-1)=4): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a= 9 (v_2(a^2-1)=4): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a=15 (v_2(a^2-1)=5): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a=17 (v_2(a^2-1)=5): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a=31 (v_2(a^2-1)=6): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+   a=33 (v_2(a^2-1)=6): ALL 4 valuation laws + closed forms VERIFIED (0 exceptions, n <= 18)!
+
+3. Exact Collatz (a=3, b=1) Volkenborn Moments mu_n & Cumulants kappa_n (n = 0..8):
+   n=0: mu_n = 1                                          | kappa_n = 0
+   n=1: mu_n = 1/2                                        | kappa_n = 1/2
+   n=2: mu_n = 1/22                                       | kappa_n = -9/44
+   n=3: mu_n = -8/935                                     | kappa_n = 162/935
+   n=4: mu_n = 139/97750                                  | kappa_n = -10706499/47311000
+   n=5: mu_n = -74384/393649025                           | kappa_n = 344200266/866027855
+   n=6: mu_n = 207131891/17817342169550                   | kappa_n = -12818344466455821/14660109137105740
+   n=7: mu_n = 726954094904/175430823668687125            | kappa_n = 119056657941740803626/51551600612355630875
+   n=8: mu_n = -679251375548778149/292399325349784265593750 | kappa_n = -1237804009328701481209635034881/173909427768982945468074250000
+
+4. Collatz Clausen-von Staudt Denominator Theorem for D_n(a) = 2*a^n - 2^n*(a^n + 1):
+   (a) gcd(a, D_n(a)) == 1 ALWAYS => NO prime p | a EVER divides the denominator of mu_n(a, b)!
+   (b) For EVERY odd prime p not dividing a: (p - 1) | n  ==>  p | D_n(a) (Fermat's little theorem)!
+   n= 2: |D_n(3)| =           22 = {2: 1, 11: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: []]
+   n= 4: |D_n(3)| =         1150 = {2: 1, 5: 2, 23: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: [5]]
+   n= 6: |D_n(3)| =        45262 = {2: 1, 7: 1, 53: 1, 61: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: [7]]
+   n= 8: |D_n(3)| =      1666750 = {2: 1, 5: 3, 59: 1, 113: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: [5]]
+   n=10: |D_n(3)| =     60349102 = {2: 1, 11: 1, 23: 1, 119267: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: [11]]
+   n=12: |D_n(3)| =   2175723550 = {2: 1, 5: 2, 7: 1, 11: 1, 13: 1, 29: 1, 1499: 1}  [Clausen-von Staudt primes (p-1)|n, p!=3: [5, 7, 13]]
+
+Total runtime: 0.29s. ALL ASSERTIONS PASSED.

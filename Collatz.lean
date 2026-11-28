@@ -215,3 +215,12 @@ public import Collatz.CollatzJointBenfordBaseObstruction
 public import Collatz.TwoAdicVolkenbornIntegrals
 public import Collatz.SyracuseWienerHopfAndSpitzerLadder
 
+-- Phase 16b (10,000-Axioms Milestone): Negative 3x + 1 / Positive 3x - 1 m-Cycles (1 ≤ m ≤ 20), Minimal 2-Adic Mealy Transducers & L_k^{coeff} DFAs, Zero-PNT Complete 5x ± 1 / 7x ± 1 1..3-Cycles, 2-Adic Mahler C^ω/C^1-Obstruction & Prime-p Van Der Put, Parity Runs & Wald–Wolfowitz 4×4 Digram Law, 2-Adic Collatz–Bernoulli Volkenborn Moments / Cumulants / Kubota–Leopoldt C^ω, & Function-Field 𝔽_2[t]/𝔽_3[t] + Cyclotomic ℤ[ζ_8] Collatz & Lyapunov No-Go
+public import Collatz.NegativeCollatzMCycles
+public import Collatz.CollatzMealyTransducersAndAutomata
+public import Collatz.FiveAndSevenXOneTwoAndThreeCycles
+public import Collatz.TwoAdicMahlerAndVanDerPut
+public import Collatz.CollatzParityRunsAndTransitionLaw
+public import Collatz.CollatzBernoulliVolkenbornMoments
+public import Collatz.FunctionFieldAndCyclotomicCollatz
+
