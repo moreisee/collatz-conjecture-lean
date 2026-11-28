@@ -224,3 +224,14 @@ public import Collatz.CollatzParityRunsAndTransitionLaw
 public import Collatz.CollatzBernoulliVolkenbornMoments
 public import Collatz.FunctionFieldAndCyclotomicCollatz
 
+-- Phase 16c (Stages 169–177): Sub-Stepped 6-Factor Smooth Rhin, Wall-1 Barriers 12–13 & Min-Floor, Terras–Cramér Ballot Survival Law, Negative 3x + 1 Record m ≤ 27, Three-Basin Negative Krasikov–Lagarias X^{43/50}, 2-Adic Bit-Flip Involution & ℤ[1/3] Localization, Multi-Block TV Sharp Converse & Mod-3^m DFT, Inverse-Tree Bellman Ladder & Rational Cycles, & Syracuse Prime-Modulus Spectral Gap + a = 4 p-Adic Mutual-Singularity Phase Transition
+public import Collatz.SubsteppedSixFactorRhinLog23
+public import Collatz.Wall1Barrier12And13AndMinFloor
+public import Collatz.TerrasCramerBallotSurvivalLaw
+public import Collatz.NegativeCollatzMCyclesRecord27
+public import Collatz.ThreeBasinNegativeKrasikovLagarias
+public import Collatz.TwoAdicBitFlipInvolutionAndLocalization
+public import Collatz.CollatzMultiBlockTVSharpConverseAndDFT
+public import Collatz.CollatzInverseTreeAndRationalCycles
+public import Collatz.SyracusePrimeModulusSpectralGapAndSingularity
+

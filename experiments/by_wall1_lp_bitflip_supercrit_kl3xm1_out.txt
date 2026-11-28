@@ -1,0 +1,152 @@
+================================================================================
+PART 1 — [BY1] WALL-1 DIRECT L^p(Z_3) (1 < p < 2) CONTRACTION ATTACK
+================================================================================
+
+[BY1.1] Exact k=1 L^p Decomposition & Elementary Bound Obstructions (m = 11):
+   p  |   r_p    | M_11(p) |  cross_11  | alpha_CS(p) | mink_Lp(p) | spike1(-1)^p
+ 1.05 |  0.98686 |  1.0343 |   0.014602 |    1.025509 |   1.022378 |    1.002211
+ 1.10 |  0.97602 |  1.0736 |   0.028007 |    1.050816 |   1.043406 |    1.005686
+ 1.25 |  0.95477 |  1.2273 |   0.063475 |    1.126119 |   1.099698 |    1.022480
+ 1.50 |  0.94729 |  1.6562 |   0.117632 |    1.252042 |   1.176520 |    1.066941
+ 1.75 |  0.96443 |  2.4707 |   0.182181 |    1.381402 |   1.238751 |    1.127053
+ 1.90 |  0.98380 |  3.2988 |   0.235337 |    1.461612 |   1.271091 |    1.169382
+ 1.95 |  0.99159 |  3.6621 |   0.257043 |    1.488865 |   1.281195 |    1.184457
+
+  Exact analytic slopes at p = 1^+ (proving ALL k=1 bounds > 1 for EVERY p in (1, 2)):
+    r_p'(1^+)       = log(3/4)                     = -0.287682 < 0
+    mink_Lp'(1^+)   = (2/3) log 2                  = +0.462098 > 0
+    alpha_CS'(1^+)  = 2 log 2 / sqrt(3) + log(3/4) = +0.512695 > 0 (even *sqrt(2/3): +0.365823 > 0)
+    spike1(-1)'(1^+)= (1/2) log((27/16)/4^(1/3))   = +0.030575 > 0  [27/16 = 1.6875 > 4^(1/3) = 1.5874!]
+
+[BY1.2] Multi-Step K_2^k (k = 1..7): M_k(p) vs Worst Delta-Spike alpha_k(p) = ||K_2^k(1_{-1})||_p^p / ||1_{-1}||_p^p:
+  k | p=1.10: M_k(p) / alpha_k(p)   | p=1.25: M_k(p) / alpha_k(p)   | p=1.50: M_k(p) / alpha_k(p)
+  1 | 1.01813 / 1.00569             | 1.04999 / 1.02248             | 1.11479 / 1.06694            
+  2 | 1.03062 / 0.99702             | 1.08634 / 1.01370             | 1.20645 / 1.08397            
+  3 | 1.03998 / 0.98119             | 1.11487 / 0.98864             | 1.28430 / 1.07175            
+  4 | 1.04725 / 0.96242             | 1.13784 / 0.95643             | 1.35138 / 1.04414            
+  5 | 1.05312 / 0.94264             | 1.15693 / 0.92159             | 1.41019 / 1.00887            
+  6 | 1.05798 / 0.92275             | 1.17305 / 0.88614             | 1.46224 / 0.96982            
+  7 | 1.06207 / 0.90316             | 1.18693 / 0.85109             | 1.50889 / 0.92918            
+  Verified exact k=1 formula (err < 1e-9). Spike alpha_k(p) drops < 1 at:
+    p = 1.10: k >= 2 (and 1 - alpha_k > M_k - 1 at k >= 5!);
+    p = 1.25: k >= 3;   p = 1.50: k >= 6.
+
+[BY1.3] Zero-Mean Operator Norm ||K_2^k|_{L^p_0(Z/3^{m_in} Z)}|| (p = 1.10, m_in = 2..5):
+  m_in=2 (N=  9): k=1..4 -> [1.00632, 0.98885, 0.94242, 0.88807]
+  m_in=3 (N= 27): k=1..4 -> [1.00876, 0.99342, 0.9659, 0.92303]
+  m_in=4 (N= 81): k=1..4 -> [1.00905, 1.00277, 0.98558, 0.9627]
+  m_in=5 (N=243): k=1..4 -> [1.00915, 1.00604, 0.99393, 0.97603]
+  Honest verdict: (a) Full-space ||K_2^k||_{L^p->L^p} >= M_k(p)^{1/p} > 1 ALWAYS;
+  (b) NO k=1 L^p bound closes at ANY p in (1, 2) (exact delta-spike obstruction at x_0=-1);
+  (c) On L^p_0, k=1,2 cross > 1 at m_in >= 4 because M_k - 1 > 1 - alpha_k, whereas for k >= 5
+      at p = 1.10, 1 - alpha_k overtakes M_k - 1 (genuine multi-step L^p_0 avenue, not pointwise!).
+
+================================================================================
+PART 2 — [BY2] EXACT 2-ADIC BIT-FLIP INVOLUTION J(z) = Phi^{-1}(1 - Phi(z))
+================================================================================
+
+[BY2.1] Exact Rational Values J(n) in Z[1/3] (n = -2..20) & mod 2^16 Axioms:
+  n= -2: J(n) = -1/3                   (mod 2^16 = 21845, e= 1 => den | 3^1)
+  n= -1: J(n) = 0                      (mod 2^16 =     0, e= 0 => den | 3^0)
+  n=  0: J(n) = -1                     (mod 2^16 = 65535, e= 0 => den | 3^0)
+  n=  1: J(n) = 2                      (mod 2^16 =     2, e= 0 => den | 3^0)
+  n=  2: J(n) = 1                      (mod 2^16 =     1, e= 0 => den | 3^0)
+  n=  3: J(n) = -4/9                   (mod 2^16 = 50972, e= 2 => den | 3^2)
+  n=  4: J(n) = 1/3                    (mod 2^16 = 43691, e= 1 => den | 3^1)
+  n=  5: J(n) = -2/9                   (mod 2^16 = 58254, e= 2 => den | 3^2)
+  n=  6: J(n) = -17/27                 (mod 2^16 = 33981, e= 3 => den | 3^3)
+  n=  7: J(n) = -2344/243              (mod 2^16 =  9160, e= 5 => den | 3^5)
+  n=  8: J(n) = -1/9                   (mod 2^16 = 29127, e= 2 => den | 3^2)
+  n=  9: J(n) = -9862/729              (mod 2^16 = 34058, e= 6 => den | 3^6)
+  n= 10: J(n) = -13/27                 (mod 2^16 = 60681, e= 3 => den | 3^3)
+  n= 11: J(n) = -1172/243              (mod 2^16 =  4580, e= 5 => den | 3^5)
+  n= 12: J(n) = -61/81                 (mod 2^16 = 44499, e= 4 => den | 3^4)
+  n= 13: J(n) = -106/81                (mod 2^16 = 59062, e= 4 => den | 3^4)
+  n= 14: J(n) = -4931/729              (mod 2^16 = 49797, e= 6 => den | 3^6)
+  n= 15: J(n) = -9872/729              (mod 2^16 = 57072, e= 6 => den | 3^6)
+  n= 16: J(n) = -11/27                 (mod 2^16 = 41263, e= 3 => den | 3^3)
+  n= 17: J(n) = -586/243               (mod 2^16 = 35058, e= 5 => den | 3^5)
+  n= 18: J(n) = -20453/2187            (mod 2^16 = 22705, e= 7 => den | 3^7)
+  n= 19: J(n) = -23612/2187            (mod 2^16 =  8140, e= 7 => den | 3^7)
+  n= 20: J(n) = -53/81                 (mod 2^16 = 62299, e= 4 => den | 3^4)
+  Verified exact 2-adic isometry |J(x) - J(y)|_2 == |x - y|_2 on all 2,016 pairs in [0, 63].
+
+[BY2.2] Periodic-Orbit Sign Duality on Primitive p-Cycles (p = 1..10):
+   p | pairs | (+,+) | (+,-) | (0,-) | (-,-) | self-dual cycles (w ~ 1-w)
+   1 |     1 |     0 |     0 |     1 |     0 | 0
+   2 |     1 |     1 |     0 |     0 |     0 | 1
+   3 |     1 |     0 |     1 |     0 |     0 | 0
+   4 |     2 |     1 |     1 |     0 |     0 | 1
+   5 |     3 |     2 |     1 |     0 |     0 | 0
+   6 |     5 |     2 |     3 |     0 |     0 | 1
+   7 |     9 |     5 |     4 |     0 |     0 | 0
+   8 |    16 |    12 |     4 |     0 |     0 | 2
+   9 |    28 |    14 |    14 |     0 |     0 | 0
+  10 |    51 |    34 |    17 |     0 |     0 | 3
+  TRAP FLAGGED: J flips o_p <-> p - o_p (o_p < p/2 <-> p - o_p > p/2), NOT sign threshold theta_0 = log2/log3 = 0.63093!
+  => ZERO (-,-) pairs for ALL p >= 1 (every negative cycle maps to a positive cycle!),
+     while the middle band (1 - theta_0, theta_0) = (0.36907, 0.63093) produces exponentially many (+,+) pairs!
+
+[BY2.3] 2-Adic Volkenborn Non-Integrability & Exact Mahler Valuation Law v_2(a_{2^k}(J)) == k + 1:
+  v_2(V_k(J)) == -1 for ALL k = 1..12; v_2(V_k - V_{k-1}) for k=2..12 = [(2, 0), (3, 2), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1), (11, 1), (12, 1)]
+  => V_k(J) does NOT converge 2-adically (constant v_2(V_k - V_{k-1}) == +1 for all k = 4..12)!
+  Mahler valuations at powers of 2: (2^k, v_2(a_{2^k}(J))) = [(1, 0), (2, 2), (4, 3), (8, 4), (16, 5), (32, 6), (64, 7)]
+  => EXACT LAW: v_2(a_{2^k}(J)) == k + 1 for ALL k = 1..6 (a_1 = 0, +1 smoother than Phi's k,
+     yet v_2(a_{2^k}) - k == 1 bounded => 1-Lipschitz C^0, NOT C^1 strictly differentiable!).
+
+================================================================================
+PART 3 — [BY3] EXACT SUPERCRITICAL STOPPING-TIME SURVIVAL p_inf(a) (ax + 1)
+================================================================================
+
+[BY3.1] Exact Fuss-Catalan Ballot Survival P(forall j >= 1, d*o_j >= j) == 1 - r_d (r^d - 2r + 1 = 0):
+  d=3: ruin root r_3 = 0.618033988750, survival 1 - r_3 = 0.381966011250 (DP err 0.00e+00)
+  d=4: ruin root r_4 = 0.543689012692, survival 1 - r_4 = 0.456310987308 (DP err 2.22e-16)
+  d=5: ruin root r_5 = 0.518790063676, survival 1 - r_5 = 0.481209936324 (DP err 0.00e+00)
+  TRAP FLAGGED: phi^{-1} = 0.618033988750 is the RUIN root r_3, NOT survival!
+  Exact survival of {forall j >= 1, 3 o_j >= j} is 1 - phi^{-1} == phi^{-2} = (3 - sqrt(5))/2 = 0.381966011250 (< 1/2!).
+
+[BY3.2] Exact Supercritical Survival p_inf(a) = P(forall j >= 1, a^{o_j} >= 2^j) & Sandwich:
+   a | theta_a |  rho_a   |   p_inf(a)    | FC lower (1-r_{d-}) | FC upper (1-r_{d+}) | DP tail err
+   5 | 0.43068 | 0.990404 |  0.1760257846 |      0.00000000     |      0.38196601     | 9.05e-12
+   7 | 0.35621 | 0.958925 |  0.3007513531 |      0.00000000     |      0.38196601     | 0.00e+00
+   9 | 0.31546 | 0.932633 |  0.3861300244 |      0.38196601     |      0.45631099     | 5.55e-17
+  11 | 0.28906 | 0.912256 |  0.4002754722 |      0.38196601     |      0.45631099     | -1.11e-16
+  13 | 0.27024 | 0.896146 |  0.4172213117 |      0.38196601     |      0.45631099     | -5.55e-17
+  15 | 0.25596 | 0.883061 |  0.4196299224 |      0.38196601     |      0.45631099     | 5.55e-17
+  17 | 0.24465 | 0.872175 |  0.4563142478 |      0.45631099     |      0.48120994     | -1.11e-16
+
+[BY3.3] Exact Finite-k Decay Rate (p_k(a) - p_inf(a)) / (k^{-3/2} rho_a^k) = Theta(1):
+  a= 5 (rho_a=0.990404): k=200:16.0593, k=400:19.6738, k=600:21.3297, k=800:22.2204, k=1000:22.9692
+  a= 7 (rho_a=0.958925): k=100:3.8247, k=200:4.1033, k=400:4.3945
+  a= 9 (rho_a=0.932633): k=100:2.6020, k=200:2.3929
+  a=15 (rho_a=0.883061): k=100:1.1189
+
+================================================================================
+PART 4 — [BY4] 3x - 1 KRASIKOV-LAGARIAS SYSTEM & EXACT RATIONAL CERTIFICATES
+================================================================================
+
+[BY4.1] Exact Isomorphism 3x - 1 <-> 3x + 1 & Optimal LP Exponents gamma(K) (K = 2..6):
+  K=2 (mod 3^2=   9, N=  3): gamma_{3x-1} = 0.43658839 == gamma_{3x+1} = 0.43658839 (diff 2.10e-10)
+  K=3 (mod 3^3=  27, N=  9): gamma_{3x-1} = 0.61126220 == gamma_{3x+1} = 0.61126220 (diff 9.60e-11)
+  K=4 (mod 3^4=  81, N= 27): gamma_{3x-1} = 0.68910893 == gamma_{3x+1} = 0.68910893 (diff 8.73e-11)
+  K=5 (mod 3^5= 243, N= 81): gamma_{3x-1} = 0.73357986 == gamma_{3x+1} = 0.73357986 (diff 4.19e-10)
+  K=6 (mod 3^6= 729, N=243): gamma_{3x-1} = 0.76081881 == gamma_{3x+1} = 0.76081881 (diff 7.07e-10)
+  TRAP FLAGGED on exponent levels: mod 9 gives 0.4366 (NOT 0.50); mod 27 gives 0.6113 (NOT 0.70+);
+  mod 81 gives 0.6891; mod 243 gives 0.7336 (NOT 0.81+); mod 729 gives 0.7608;
+  0.81+ requires K = 9 (mod 19,683), 0.84 at K = 11, 0.88 at K = 15 (ALL reusable via i <-> N-1-i!).
+
+[BY4.2] Exact Arbitrary-Precision Integer/Fraction 3x - 1 Certificates (K = 2..5):
+  K=2 (gamma=43/100): EXACT Fraction PASS (min margin +0.8807, c_int[:3]=[16910, 10000, 18152])
+  K=3 (gamma=61/100): EXACT Fraction PASS (min margin +0.5835, c_int[:9]=[25200, 10000, 24516, 34727, 11399, 23297, 16327, 10523, 26555])
+  K=4 (gamma=17/25): EXACT Fraction PASS (min margin +0.2114, c_int[:6]=[43228, 10000, 43033, 44789, 11213, 25671])
+  K=5 (gamma=73/100): EXACT Fraction PASS (min margin +0.1128, c_int[:6]=[65187, 10000, 63908, 63378, 11231, 27514])
+
+[BY4.3] Three-Basin Strengthening & Zero-Overshoot Sign Subtlety:
+  Verified {2^j}, {5*2^j}, {17*2^j} EACH hit 100% of (Z/3^K Z)^x for ALL K = 1..5!
+  => ALL THREE disjoint 3x-1 basins B(1), B(5), B(17) INDIVIDUALLY satisfy #{n<=X: n in B(a)} >= c_a X^{gamma(K)}!
+  => Sign subtlety: T_{3,-1}(n) = (3n-1)/2 <= (3/2)n - 1/2 has ZERO +1/2 overshoot (even cleaner than 3x+1!);
+     odd preimage (2m+1)/3 = (2/3)m + 1/3 drops at most 1 boundary integer (absorbed into X >= X_0).
+
+================================================================================
+ALL REPORT BY PROBES PASSED (0 assertion failures) in 1.85s.
+================================================================================
