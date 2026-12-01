@@ -1,0 +1,43 @@
+======================================================================================================
+REPORT EY: p^2 LIFTS & TRIPLE COALESCENCE, m=21/22 & DR, 225K CENSUS, & ASYMPTOTIC OPT K*(B)
+======================================================================================================
+
+[EY1] PRIME-POWER & PRODUCT LIFTS P_m + TRIPLE COALESCENCE (1,000 x 1,500-bit, t <= 2,000)
+  * m=  5 (ord=  4): |lambda_2|=0.700696, |lambda_3|=0.491887, sigma_2(C^2)=0.532356
+  * m=  7 (ord=  3): |lambda_2|=0.528264, |lambda_3|=0.528264, sigma_2(C^2)=0.630602
+  * m= 11 (ord= 10): |lambda_2|=0.548062, |lambda_3|=0.548062, sigma_2(C^2)=0.579076
+  * m= 25 (ord= 20): |lambda_2|=0.700696, |lambda_3|=0.514755, sigma_2(C^2)=0.644766
+  * m= 35 (ord= 12): |lambda_2|=0.700696, |lambda_3|=0.585985, sigma_2(C^2)=0.661694
+  * m= 49 (ord= 21): |lambda_2|=0.571742, |lambda_3|=0.571742, sigma_2(C^2)=0.698867
+  * m= 55 (ord= 20): |lambda_2|=0.700696, |lambda_3|=0.620756, sigma_2(C^2)=0.714566
+  * m= 77 (ord= 30): |lambda_2|=0.577802, |lambda_3|=0.577802, sigma_2(C^2)=0.724044
+  * m=121 (ord=110): |lambda_2|=0.567168, |lambda_3|=0.567168, sigma_2(C^2)=0.767655
+  * Triple Coalescence (1,000 x 1,500-bit, t <= 2,000): c^(2)_ab=799/1000 (med=18 steps), c^(2)_bc=813/1000, c^(3)=703/1000 (med=102 steps), o_a==o_b==o_c: 703/703 (100.0%!)
+
+[EY2] UNBOUNDED m = 21 [21..31], m = 22 [5..19], & DIRECT-RETURN 9x+-1 (<=300), 11x+-1 (<=350)
+  * m=21 [21..31] (6 moduli, 12 signs; closes [5..31]): max_B_min=(254, '23x+1 (K=95)'), B>1=12, 0 primitive 21-cycles! (sub=[], 1 {1})
+  * m=22 [5..19] (8 moduli, 16 signs): max_B_min=(78, '5x-1 (K=51)'), B>1=16, 0 primitive 22-cycles! (sub=[(5, '+', 2, (1, 3))], 5 {1})
+  * DR 9x+-1 (1<=C.K<=300): max_B=(16631, '9x+1 (k=153,K=485)'), cycs=[('9x-1', [(1, (1,))])]
+  * DR 11x+-1 (1<=C.K<=350): max_B=(4711, '11x+1 (k=37,K=128)'), cycs=[]
+
+[EY3] [200,003..225,001] CENSUS (12,500 MODULI, 25,000 SIGNS, m <= 5, x_0 <= 2,000)
+  * [200,003..225,001] (12,500 moduli, 25,000 signs, B_min>1=2/25,000 [('208063x+1', 2), ('220435x+1', 2)]):
+    0/25,000 cycles (ZERO even {1}), closing 112,500 odd moduli = 225,000 signs [3..225,001]!
+
+[EY4] EXACT ASYMPTOTIC OPT K*(B) SIEVE COST CURVE ([10^5..10^{15}], CF CONVERGENTS, & B=2^{71})
+  * Survival Law (K=10..24): rho_K = |surv_K|/2^K*(2/3) drops 0.058594 -> 0.014611 (fit 0.1464 * 0.90605^K, rel_max_err=7.19%)
+  * B=10^ 5: OPT K=11, W=          6,335, leaves=          5,311, eff_frac=0.053110
+  * B=10^ 7: OPT K=17, W=        322,042, leaves=        256,506, eff_frac=0.025651
+  * B=10^ 9: OPT K=22, W=     18,908,305, leaves=     16,811,153, eff_frac=0.016811
+  * B=10^10: OPT K=24, W=    154,542,788, leaves=    146,154,180, eff_frac=0.014615
+  * B=10^12: OPT K=24, W= 14,619,477,935, leaves= 14,611,089,327, eff_frac=0.014611
+  * B=10^15: OPT K=24, W=14,611,053,952,003, leaves=14,611,045,563,395, eff_frac=0.014611
+  * Unconstrained Scaling (10^5..10^9): K*(B) ~ 2.70 * log10(B) + -2.30 (exact: [11, 14, 17, 19, 22, 24] for 10^5..10^10)
+  * Asymptotic Model @ m=15,601         (B=2.858e+08): pred K*=21, pred W=6.318e+06
+  * Asymptotic Model @ m=47,468         (B=1.448e+09): pred K*=23, pred W=2.611e+07
+  * Asymptotic Model @ m=79,335         (B=7.216e+09): pred K*=25, pred W=1.064e+08
+  * Asymptotic Model @ m=190,537        (B=9.846e+11): pred K*=31, pred W=7.842e+09
+  * Asymptotic Model @ q_15=10,781,274  (B=2.944e+14): pred K*=38, pred W=1.152e+12
+  * Asymptotic Model @ Barina 2^71      (B=2.361e+21): pred K*=58, pred W=1.275e+18
+
+ALL REPORT EY ASSERTIONS PASSED | elapsed = 6.33s (< 10.0s)

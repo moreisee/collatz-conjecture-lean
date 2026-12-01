@@ -4520,6 +4520,303 @@ Run: [dw_ladder16k_direct201_syrcorr_1251_probe.py](file:///Users/tony/math/expe
 - **Front 4 — `[EG4]` `[10,003..12,501]` Odd-Moduli Census (`1,250` Moduli, `2,500` Signs, `m \le 5, x_0 \le 2,000`)**:
   - Only `4/2,500` signs have `B_{\min} > 1`; **0/2,500 cycles (ZERO even `{1}`)**, closing ALL **`6,250` odd moduli `[3..12,501]` (`12,500` sign-cases)**.
 
+### §11.142 Report EH — Direct-Return `9/11` (`k ≤ 60`), `[21..59]` (`k ≤ 25`), `[353..551]` (`k ≤ 10`), `3^j` Coalescence Contraction Mechanism, Unbounded `m = 8` (`≤ 501`) / `m = 9` (`≤ 101`), & `[12,503..15,001]` Census (`eh_*`)
+- **Script / Output**: [`eh_direct60_3pow_mech_m8m9_15001_probe.py`](file:///Users/tony/math/experiments/eh_direct60_3pow_mech_m8m9_15001_probe.py) → [`eh_direct60_3pow_mech_m8m9_15001_out.txt`](file:///Users/tony/math/experiments/eh_direct60_3pow_mech_m8m9_15001_out.txt) (`4.16s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EH1]` Zero-Baker / Zero-PNT Direct-Return Extensions (`UInt128`-Ready, Max `112b`)**:
+  - `9x ± 1, 11x ± 1 (1 ≤ C.K ≤ 60)`: `9x+1` (`B_max=557` at `k=47,K=149`, `88b`, `[]`), `9x-1` (`B_max=1411` at `k=53,K=168`, `102b`, `[(1,(1,))]`), `11x+1` (`B_max=4711` at `k=37,K=128`, `104b`, `[]`), `11x-1` (`B_max=120` at `k=24,K=83`, `112b`, `[]`).
+  - `[21..59] (20 moduli, 40 signs, 1 ≤ C.K ≤ 25)`: `max_B=254` (`23x+1, k=21, K=95`), `max_bits=110 ≤ 128`, **ONLY `31x+1 {1}` & `33x-1 {1}`** (`38` empty).
+  - `[353..551] (100 moduli, 200 signs, 1 ≤ C.K ≤ 10)`: `max_B=11` (`439x-1, k=9, K=79`), `max_bits=74 ≤ 128`, **ONLY `511x+1 {1}` & `513x-1 {1}`**, completing ALL **`275` odd moduli (`550` sign-cases) in `[3..551]` for `1 ≤ C.K ≤ 10`**.
+- **Front 2 — `[EH2]` Why `a = 3` Sustains `11.96%` (`k=100`) / `23.62%` (`k=200`) Coalescence on `(n, n + 3^8)` While `a = 5, 7` Freeze (`MC 5,000 × 300-bit`)**:
+  - **100% `o_0 == o_1` Gate**: Every observed coalescence across `a ∈ {3, 5, 7}` occurs strictly when left and right odd-step counts equalize (`o_0 == o_1`), canceling the linear `n` term.
+  - **Subcritical `(\sqrt{3}/2)^r` Gap Collapse vs Supercritical Explosion**: On uncoalesced trajectories at `o_0 == o_1`, median separation `|T^r(n + d) - T^r(n)|` across `r = 20, 40, 100, 200` collapses for `a = 3, d = 3^8 = 6,561` (**`6,561 → 369.0 → 27.0 → 5 → 6.0`**, with `c_k = [0.0, 0.0088, 0.1196, 0.2362]`, `min_k = 23`, `mean_odd_frac = 0.4820` vs `0.5014`), matching non-`3^j` controls (`5^6=15,625: c_100=0.1082, c_200=0.2276`, `2^{13}=8,192: 0.1338 / 0.2564`, `6559: 0.1182 / 0.2306`, `6563: 0.1226 / 0.2484`). In contrast, `o_0 == o_1` differences explode for `a = 5, d = 625` (`5,823 → 53,747.0 → 4.35×10^7 → 3.06×10^{12}`) and `a = 7, d = 343` (`92,407 → 2.48×10^7 → 4.86×10^{14} → 6.41×10^{26}`), freezing coalescence at `0.0` (`5^4` / `7^3`).
+- **Front 3 — `[EH3]` Unbounded Elementary `m = 8 [253..501]` & `m = 9 [27..101]`**:
+  - `m = 8 [253..501]` (`125` moduli, `250` signs; closes `[5..501]` = `249` moduli / `498` signs): `max_B_min = (6, '279x+1 (K=65)')`, `B>1=9`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - `m = 9 [27..101]` (`38` moduli, `76` signs; closes `[5..101]` = `49` moduli / `98` signs): `max_B_min = (32, '47x+1 (K=50)')`, `B>1=20`, **`0` non-`{1}` cycles** (`4` `{1}`).
+- **Front 4 — `[EH4]` `[12,503..15,001]` Odd-Moduli Census (`1,250` Moduli, `2,500` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `3/2,500` signs have `B_min > 1` (`('13003x+1', 2), ('13777x+1', 5), ('14263x+1', 10)`); **`0/2,500` cycles (ZERO even `{1}`)**, closing **`7,500` odd moduli `[3..15,001]` (`15,000` sign-cases)**.
+
+### §11.143 Report EI — Conditional `o_0 == o_1` Drift to `r = 500`, Unbounded `m = 9/10` & `5x ± 1` (`k ≤ 200`), `[15,003..17,501]` Census, & `OPT K = 15` Lean Budgets (`ei_*`)
+- **Script / Output**: [`ei_o_eq_500_m9_m10_5x200_17501_opt15_probe.py`](file:///Users/tony/math/experiments/ei_o_eq_500_m9_m10_5x200_17501_opt15_probe.py) → [`ei_o_eq_500_m9_m10_5x200_17501_opt15_out.txt`](file:///Users/tony/math/experiments/ei_o_eq_500_m9_m10_5x200_17501_opt15_out.txt) (`4.19s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EI1]` Conditional `o_0 == o_1` Drift Out to `r = 500` (`MC 5,000 × 400-bit`, `d ∈ {1, 6561, 65537}`)**:
+  - **Theoretical Match**: Stay-step log drift on `o_0 == o_1` hits `(1/2) ln(a/4)` precisely (`-0.14715, -0.14606, -0.14319` vs `-0.14384` for `a = 3`; `+0.11103, +0.10962, +0.11188` vs `+0.11157` for `a = 5`), while full excursion-return normalized drift remains strongly negative for `a = 3` (`-0.08191, -0.11885, -0.12485`) vs positive for `a = 5` (`+0.11502, +0.11006, +0.11080`).
+  - **Asymptotic Separation to `r = 500`**: Under `a = 3`, median uncoalesced `o_0 == o_1` gap collapses to `O(1)` (`d=1: 3.0`, `d=6561: 369→5.0→4→4.0`, `d=65537: 3690→5.5→5→6.0`), driving `c_{500}` to **`0.6600` (`d=1`), `0.3800` (`d=6561`), `0.3588` (`d=65537`)**; under `a = 5`, gaps explode (`2.64×10^{25}`, `1.10×10^{28}`, `2.21×10^{28}`) and freeze permanently (`0.0084`, `0.0002`, `0.0000`).
+- **Front 2 — `[EI2]` Unbounded `m = 9 [103..251]`, `m = 10 [5..31]`, & Direct-Return `5x ± 1 (1 ≤ C.K ≤ 200)`**:
+  - `m = 9 [103..251]` (`75` moduli, `150` signs; closes `[5..251]`): `max_B_min = (42, '237x+1 (K=71)')`, `B>1=12`, **`0` primitive / `0` sub `9`-cycles** (`2` `{1}`).
+  - `m = 10 [5..31]` (`14` moduli, `28` signs): `max_B_min = (253, '13x-1 (K=37)')`, `B>1=23`, **`0` primitive `10`-cycles** (`sub=[(5,'+',2,(1,3))]`, `6` `{1}`).
+  - Direct-return `5x ± 1` (`1 ≤ C.K ≤ 200`): `5x+1` peaks `(59, 137, 2728)`, `max_bits = 133`, **ONLY `{1,3}, {13,33,83}, {17,43,27}`**; `5x-1` peaks `(146, 339, 28050)`, `max_bits = 123`, **ONLY `{1}`**.
+- **Front 3 — `[EI3]` `[15,003..17,501]` Census (`1,250` Moduli, `2,500` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `2/2,500` signs have `B_min > 1` (`16383x+1: 2`, `16385x-1: 2`); **`0` non-`{1}` cycles** (**ONLY `{1}` at `2^{14} ± 1`**), closing **`8,750` odd moduli = `17,500` signs `[3..17,501]`**.
+- **Front 4 — `[EI4]` `3x + 1` `B_min` Ladder & `OPT K = 15` (`mod 2^{15}`) Crossover**:
+  - Exact peaks: `k_crit = 6291 (K=9971): 3,331,998`; `6956 (K=11025): 3,958,809`; `7621 (K=12079): 4,686,582`; `8286 (K=13133): 5,541,847`.
+  - **`mod 2^{15}` (`OPT K = 15`) takes over at `C.K ≤ 6,955` (`W = 126,000, leaves = 109,616` vs `K=14` `127,272`)**, `C.K ≤ 7,620` (`OPT K = 15, W = 146,520, leaves = 130,136` vs `149,589`), and `C.K ≤ 8,285` (`OPT K = 15, W = 170,341, leaves = 153,957` vs `175,499`).
+
+### §11.144 Report EJ — Joint `2^K·3^M` Syracuse Spectral Gap, `Δ_r ≤ 16` Collapse Quantiles, Direct-Return `7/9`, `m = 10 ≤ 151`, `20k`-Sign Census, & `OPT K = 16` (`ej_*`)
+- **Script / Output**: [`ej_markov_syr23_gap16_dr150_20001_opt16_probe.py`](file:///Users/tony/math/experiments/ej_markov_syr23_gap16_dr150_20001_opt16_probe.py) → [`ej_markov_syr23_gap16_dr150_20001_opt16_out.txt`](file:///Users/tony/math/experiments/ej_markov_syr23_gap16_dr150_20001_opt16_out.txt) (`3.84s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EJ1]` Joint `(ℤ/2^K ℤ)^× × (ℤ/3^M ℤ)^×` Syracuse Spectral Gap & `Δ_r ≤ 16` Coupling (`MC 5,000 × 400-bit`)**:
+  - **Finite-Time Nilpotent Mixing (`|λ_2| = 0`, `gap = 1.0`)**: For `(K, M) ∈ {(4,1), (5,1), (4,2), (6,2)}` (`N = 16, 32, 48, 192`), exact Haar-induced Syracuse chains mix completely at **`t_mix = K + M - 1 = 4, 5, 5, 7`** (`TV(t_mix) = 0`), matching `200,000` `400`-bit transitions (`emp_TV = 0.00173..0.01110`). Stationary measure factors cleanly `π(r_2, r_3) = 2^{-(K-1)}·π_3(r_3)` with sharp `3`-adic bias (`M=1`: `{1: 1/3, 2: 2/3}`; `M=2`: `{1:8, 2:16, 4:11, 5:4, 7:2, 8:22}/63`, **`11×` bias `8` vs `7` mod `9`**).
+  - **Post-Collapse `Δ_r ≤ 16` Quantiles (`r = 500`)**: For `d = 6,561`, `a = 3` reaches `P(Δ_r ≤ 16) = 0.7806` (`c_{500} = 0.3800`, `q[10,25,50,75,90] = [1, 2, 4, 12, 24]`, `mean = 15.83`) vs `a = 5` (`P = 0.0032`, `c_{500} = 0.0002`, `mean = 3.68×10^{40}`, ratio **`mean(a=3)/mean(a=5) = 4.31×10^{-40}`**); across `d ∈ {1, 3, 5}`, `a=3` gives `P(Δ_r ≤ 16) = 0.9382, 0.9396, 0.9424` (`mean_d500 = 19.92, 21.31, 14.57`; `ratio = 2.61×10^{-40}, 3.00×10^{-37}, 1.66×10^{-35}`).
+- **Front 2 — `[EJ2]` Higher Direct-Return (`7x±1 k ≤ 150`, `9x±1 k ≤ 80`) & Unbounded `m = 10 [33..151]`**:
+  - `7x+1 (k ≤ 150)`: `(135, 379, 3927)`, `165b`, ONLY `{1}`; `7x-1 (k ≤ 150)`: `(109, 306, 13321)`, `176b`, `[]`.
+  - `9x+1 (k ≤ 80)`: `(47, 149, 557)`, `116b`, `[]`; `9x-1 (k ≤ 80)`: `(53, 168, 1411)`, `120b`, ONLY `{1}`.
+  - `m = 10 [33..151]` (`60` moduli, `120` signs; closes `[5..151]` = `74` moduli / `148` signs): `max_B_min = (171, '97x+1 (K=66)')`, `B>1=25`, **`0` non-`{1}` cycles** (`5` `{1}`).
+- **Front 3 — `[EJ3]` `[17,503..20,001]` Census (`1,250` Moduli, `2,500` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `2/2,500` signs have `B_min > 1` (`[('18821x-1', 2), ('19483x+1', 2)]`); **`0/2,500` cycles (ZERO even `{1}`)**, closing **`10,000` odd moduli = `20,000` signs `[3..20,001]`**.
+- **Front 4 — `[EJ4]` `3x + 1` `B_min` Ladder (`≤ 9,616`) & `OPT K = 16` (`mod 2^{16}`) Crossover**:
+  - Peaks: `k_crit = 8286 (K=13133): 5,541,847`; `8951 (K=14187): 6,561,321`; `9616 (K=15241): 7,797,317`.
+  - **`OPT K = 16` (`mod 65,536`) overtakes `K = 15` (`mod 32,768`) at `C.K ≤ 8,950` (`W = 197,231, leaves = 164,463` vs `K=15` `198,338`)** and extends at `C.K ≤ 9,615` (`OPT K = 16, W = 227,348, leaves = 194,580` vs `K=15` `231,716`).
+
+### §11.145 Report EK — Rank-1 Nilpotency (`2^K·a^M`) vs `ℤ/pℤ` Spectral Gaps, `r = 2,000` Horizon, `7/9` Direct-Return, `25k`-Sign Census, & `OPT K = 17` (`ek_*`)
+- **Script / Output**: [`ek_nilpotent_vs_zp_deep2k_25k_k17_probe.py`](file:///Users/tony/math/experiments/ek_nilpotent_vs_zp_deep2k_25k_k17_probe.py) → [`ek_nilpotent_vs_zp_deep2k_25k_k17_out.txt`](file:///Users/tony/math/experiments/ek_nilpotent_vs_zp_deep2k_25k_k17_out.txt) (`3.24s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EK1]` Rank-1 Nilpotency (`2^K · a^M`) vs Prime-to-`6` `ℤ/pℤ` Spectral Gaps**:
+  - **`2^K · a^M` Finite-Time Nilpotency (`|λ_2| = 0`, `t_mix = K + M - 1`)**: For `3x+1`, `(K, M) ∈ {(4,1), (4,2), (5,2), (4,3)}` (`N = 16, 48, 96, 144`) all reach exact `TV = 0` at `t_mix = 4, 5, 6, 6`; `M = 3` (`mod 27`) exact `Fraction` stationary weights are multiples of `1/262,143` spanning **`25 mod 27` (`1,598/262,143 = 0.00610`)** to **`26 mod 27` (`46,570/262,143 = 0.17765`, `29.14×` bias)**. Similarly, `5x+1` on `(ℤ/2^K ℤ)^× × (ℤ/5^M ℤ)^×` for `(4,1), (5,1), (4,2)` (`N = 32, 64, 160`) hits `t_mix = 4, 5, 5` with `8×` (`mod 5`) and `128×` (`mod 25`) stationary biases.
+  - **Prime-to-`6` Ergodic Contrast (`ℤ/pℤ`, `p ∈ {5, 7, 11, 13, 25, 35}`)**: Doubly-stochastic with uniform `π = 1/p` and strictly positive `|λ_2|` (`5: 0.700696`, `7: 0.528264`, `11: 0.548062`, `13: 0.616486`, `25: 0.700696`, `35: 0.700696`, gaps `0.2993..0.4717`), inherited from quotient factors.
+- **Front 2 — `[EK2]` Deep `a = 3` Coalescence Horizon Out to `r = 2,000` (`MC 2,000 × 2,000-bit`)**:
+  - `d = 1`: `c_r = [0.6595, 0.721, 0.7615, 0.7865]`, `uncond_med_T = 83` (`cond = 20, p90 = 835`), `P(Δ_{2000} ≤ 16) = 0.7865`.
+  - `d = 3^{10} = 59,049`: `c_r = [0.382, 0.489, 0.56, 0.603]`, `uncond_med_T = 1,052` (`cond = 303, p90 = 1,355`), `P = 0.6040`.
+  - `d = 65,537`: `c_r = [0.371, 0.4795, 0.5435, 0.585]`, `uncond_med_T = 1,154` (`cond = 324, p90 = 1,350`), `P = 0.5865`.
+  - `d = 2^{20}-1 = 1,048,575`: **`c_{2000} = 0.5800`** (`[0.3215, 0.4505, 0.5315, 0.58]`), **`uncond_med_T = 1,279`** (`cond = 411, p90 = 1,418`), `P = 0.5820`.
+- **Front 3 — `[EK3]` `[20,003..25,001]` (`5,000` Signs), Direct-Return `7/9`, & `m = 10 [153..251]`**:
+  - `[20,003..25,001]` (`2,500` moduli, `5,000` signs, `m ≤ 5, x_0 ≤ 2,000`): Only `4/5,000` have `B_min > 1` (`[('20643x-1', 3), ('21619x-1', 6), ('23171x-1', 2), ('24833x+1', 2)]`); **`0/5,000` cycles (ZERO `{1}`)**, closing **`12,500` odd moduli = `25,000` signs `[3..25,001]`**.
+  - Direct-return: `7x+1 (k ≤ 200)` `(135, 379, 3927, 219b, ONLY {1})`, `7x-1 (k ≤ 200)` `(109, 306, 13321, 226b, [])`, `9x+1 (k ≤ 100)` `(100, 317, 2138, 164b, [])`, `9x-1 (k ≤ 100)` `(53, 168, 1411, 149b, ONLY {1})`.
+  - `m = 10 [153..251]` (`50` moduli, `100` signs; closes `[5..251]` = `124` moduli / `248` signs): `max_B_min = (52, '181x+1 (K=75)')`, `B>1=7`, **`0` primitive `10`-cycles** (`sub = 181+ {27,611}/{35,99}`, `0` `{1}`).
+- **Front 4 — `[EK4]` `3x + 1` `B_min` Ladder (`≤ 11,000`) & `OPT K = 17` (`mod 2^{17}`) Crossover**:
+  - Peaks: `k_crit = 9616 (K=15241): 7,797,317`; `10281 (K=16295): 9,327,011`; `10946 (K=17349): 11,269,200`.
+  - **`OPT K = 16` still holds at `C.K ≤ 10,000` (`W = 263,860, leaves = 231,092` vs `K=17` `265,823`)**, while **`OPT K = 17` (`mod 131,072`) takes over decisively by `C.K ≤ 11,000` (`W = 354,433, leaves = 288,897` vs `K=16` `366,424`)**.
+
+### §11.146 Report EL — Spectral Isomorphism `2^K·3^M·p = ℤ/pℤ`, `P_5` Exact Polynomial, `S(r)` Tail to `3,200`, `m = 10/11` & Direct-Return `11..19`, `30k`-Sign Census, & `K = 17/18` (`el_*`)
+- **Script / Output**: [`el_spectral_iso_p5poly_s_r3200_dr_30k_k17_probe.py`](file:///Users/tony/math/experiments/el_spectral_iso_p5poly_s_r3200_dr_30k_k17_probe.py) → [`el_spectral_iso_p5poly_s_r3200_dr_30k_k17_out.txt`](file:///Users/tony/math/experiments/el_spectral_iso_p5poly_s_r3200_dr_30k_k17_out.txt) (`1.61s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EL1]` Spectral Isomorphism `Spec^*(2^K·3^M·p) = Spec^*(ℤ/pℤ)`, `P_5` Polynomial, & `S(r)` Tail**:
+  - **Exact `P_5` Charpoly & Traces**: `15·P_5` has exact power traces `[13, 469, 2647, 67861, 644293]` (`k = 1..5`) and exact factored characteristic polynomial **`(t - 15)(t^4 + 2t^3 - 120t^2 + 3375)`** (`|Spec(P_5)| = [1.0, 0.700696, 0.491887, 0.491887, 0.393232]`, `gap = 0.299304`).
+  - **Spectral Isomorphism Theorem**: Joint `(16·3, ℤ/5ℤ)` (`N=80`), `(16·3, ℤ/7ℤ)` (`N=112`), and `(16·9, ℤ/5ℤ)` (`N=240`) match ALL `p` eigenvalues of `ℤ/pℤ` to `4.44×10^{-16}..1.44×10^{-15}`, while ALL remaining `N - p` eigenvalues collapse to `0` (`< 4.21×10^{-4}` numerical Jordan noise).
+  - **`a = 3, d = 1` Survival `S(r) = 1 - c_r` (`MC 1,500 × 3,500-bit`)**: `[0.422, 0.3687, 0.3033, 0.238, 0.1793]` at `r = 200, 400, 800, 1600, 3200`, with octave log slopes **`[-0.1948, -0.2817, -0.3498, -0.4086]`** approaching `-1/2` (`S(r) ~ C·r^{-0.3101}`, power-law `R^2 = 0.9820` vs exp `0.9430`), and residual `P(Δ_r ≤ 16) - c_r = [0.0093, 0.0053, 0.0027, 0.0007, 0.0007]`.
+- **Front 2 — `[EL2]` Unbounded `m = 11 [5..31]`, `m = 10 [253..501]`, & Direct-Return `11x±1..19x±1`**:
+  - `m = 11 [5..31]` (`14` moduli, `28` signs): `max_B_min = (44, '15x+1 (K=43)')`, `B>1=24`, **`0` non-`{1}` cycles** (`6` `{1}`).
+  - `m = 10 [253..501]` (`125` moduli, `250` signs; closes `[5..501]` = `249` moduli / `498` signs): `max_B_min = (6, '315x+1 (K=83)')`, `B>1=11`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - Direct-Return (`max_bits = 189`): `11x±1 (k ≤ 100)` (`11+: 4711, 184b, []`; `11-: 530, 189b, []`), `13x±1 (k ≤ 60)` (`85/253, 120b/133b, []`), `15x±1 (k ≤ 60)` (`15+` ONLY `{1}` `1117, 138b`; `15-: 151, 124b, []`), `17x±1 (k ≤ 60)` (`17+: 331, 151b, []`; `17-` ONLY `{1}` `168, 145b`), `19x±1 (k ≤ 60)` (`37/33, 154b/148b, []`).
+- **Front 3 — `[EL3]` `[25,003..30,001]` Census (`2,500` Moduli, `5,000` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `3/5,000` signs have `B_min > 1` (`[('26007x+1', 2), ('27555x-1', 2), ('28527x-1', 2)]`); **`0/5,000` cycles (ZERO even `{1}`)**, closing **`15,000` odd moduli = `30,000` signs `[3..30,001]`**.
+- **Front 4 — `[EL4]` `3x + 1` `B_min` Ladder (`≤ 13,000`) & `OPT K = 17` vs `18`**:
+  - Peaks: `k_crit = 11611 (K=18403): 13,816,735`; `12276 (K=19457): 17,304,877`; `12941 (K=20511): 22,372,510`.
+  - **`OPT K = 17` (`mod 131,072`) dominates BOTH `C.K ≤ 12,000` (`W = 419,461, leaves = 353,925` vs `K=16` `441,684` & `K=18` `457,753`) and `C.K ≤ 13,000` (`W = 637,826, leaves = 572,290` vs `K=18` `658,927`)**.
+
+### §11.147 Report EM — `D_t = 0` Binary Collapse Switch, `7·P_7`/`1023·P_{11}` Exact Polynomials, `m = 11/12` & `5x ± 1 ≤ 250`, `35k`-Sign Census, & `K = 17 → 18 → 19` (`em_*`)
+- **Script / Output**: [`em_dt0_bimodal_p7p11_m11m12_35k_k19_probe.py`](file:///Users/tony/math/experiments/em_dt0_bimodal_p7p11_m11m12_35k_k19_probe.py) → [`em_dt0_bimodal_p7p11_m11m12_35k_k19_out.txt`](file:///Users/tony/math/experiments/em_dt0_bimodal_p7p11_m11m12_35k_k19_out.txt) (`3.19s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EM1]` Exact `D_t = o_a(t) - o_b(t) = 0` Binary Collapse Gate (`MC 1,500 × 3,500-bit`) & `7·P_7`/`1023·P_{11}` Polynomials**:
+  - **100.0% Binary Gap Switch**: Across `t ≤ 3,200`, **`1,231/1,231` coalescences (`100.0%`)** and **`16,373/16,373` local-gap `< 100b` events (`100.0%`)** satisfy `D_t == 0`. At `t = 800` (`455` uncoalesced), **`D_{800} == 0` puts `5/5` (`100.0%`) `< 100b`** while **`D_{800} != 0` puts `450/450` (`100.0%`) `> 3,000b`** (`0` in `[100..3000]`b!); survival `S(400, 1600, 3200) = [0.3687, 0.238, 0.1793]`.
+  - **Exact `P_7` & `P_{11}` Polynomials**: `7·P_7` traces `[7, 65, 343, 2137, 16807, 128375, 823543]` (`Tr(P_7^k) = 1` for every odd `k` ⇒ exact `±λ` symmetry!) give **`(t - 7)(t^6 - 8t^4 + 98t^2 - 2401)`** (`|λ|/7` top `[0.528264, 0.528264, 0.520027...]`). `1023·P_{11}` (`traces[1..4] = [1019, 1144753, 869076287, 1101120142081]`) yields exact `q_{11} = [1, 4, -49104, 66977856, 0, -2190445895682, 17926609210261488, 0, 0, 0, -1227102111503512992112190463]` (`|λ_2| = 0.548062`).
+- **Front 2 — `[EM2]` Unbounded `m = 11 [33..101]`, `m = 12 [5..25]`, & Direct-Return `5x±1 (k ≤ 250)`, `[21..31] (k ≤ 40)`**:
+  - `m = 11 [33..101]` (`35` moduli, `70` signs; closes `[5..101]`): `max_B_min = (43, '53x-1 (K=63)')`, `B>1=20`, **`0` non-`{1}` cycles** (`3` `{1}`).
+  - `m = 12 [5..25]` (`11` moduli, `22` signs): `max_B_min = (50, '9x-1 (K=38)')`, `B>1=20`, **`0` primitive `12`-cycles** (`sub = 5+: {13,33,83}, {17,43,27}, {1,3}`, `5` `{1}`).
+  - Direct-Return: `5x±1 (k ≤ 250)` (`max_B = 28,050` at `5x-1 (k=146,K=339)`, `158b`, ONLY `{1,3}, {13,33,83}, {17,43,27}` & `5x-1 {1}`); `[21..31] (k ≤ 40)` (`max_B = 254` at `23x+1`, `140b`, ONLY `31x+1 {1}`).
+- **Front 3 — `[EM3]` `[30,003..35,001]` Census (`2,500` Moduli, `5,000` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `2/5,000` signs have `B_min > 1` (`[('32767x+1', 2), ('32769x-1', 2)]`); **`0` non-`{1}` cycles** (**ONLY `{1}` at `2^{15} ± 1`**), closing **`17,500` odd moduli = `35,000` signs `[3..35,001]`**.
+- **Front 4 — `[EM4]` `3x + 1` `B_min` Ladder (`≤ 15,000`) & `OPT K = 17 → 18 → 19`**:
+  - Peaks: `k_crit = 13606 (K=21565): 30,406,456`; `14271 (K=22619): 45,088,847`; `14936 (K=23673): 80,497,517`.
+  - **`OPT K = 17` (`C.K ≤ 14,000`: `W = 842,877`) → `OPT K = 18` (`C.K ≤ 14,271`: `W = 1,193,081, leaves = 1,062,009`) → `OPT K = 19` (`C.K ≤ 15,000`: `W = 1,978,701, leaves = 1,716,557` vs `K=18` `2,025,679`)**.
+
+### §11.148 Report EN — Legendre `(2/p)=+1, (3/p)=-1` `±λ` Symmetry Law, `D_t = 0` `3/4` vs `5/4` Gap Bits, `15,601` CF Spike, `40k`-Sign Census, & `m = 12` / DR `300` (`en_*`)
+- **Script / Output**: [`en_leg7_17_31_dt0_15601_40k_m12_probe.py`](file:///Users/tony/math/experiments/en_leg7_17_31_dt0_15601_40k_m12_probe.py) → [`en_leg7_17_31_dt0_15601_40k_m12_out.txt`](file:///Users/tony/math/experiments/en_leg7_17_31_dt0_15601_40k_m12_out.txt) (`5.08s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EN1]` Legendre `±λ` Symmetry Law on `ℤ/pℤ` & `a = 3` vs `5` Contraction on `D_t = 0`**:
+  - **`p ≡ ±7 (mod 24)` Symmetry Law**: Since `Tr(P_p) = 1 - [3 = 2^{v_0}]·2^{-v_0}/(1 - 2^{-L})`, whenever `(2/p) = +1` and `(3/p) = -1` (`p ∈ {7, 17, 31, 41}`, `p ≡ 7, 17 mod 24`), `3^{odd} ∉ ⟨2⟩ ⊆ QR` forces `Tr(P_p^{odd}) = 1` and `Tr(C^{odd}) = 0` (`|λ_2| = 0.528264, 0.545749, 0.551113, 0.562624`), giving exact `±λ` spectral pairing; conversely `p ∈ {5, 11, 13, 19, 23}` (`|λ_2| = 0.700696, 0.548062, 0.616486, 0.618692, 0.593906`) all have `3 ∈ ⟨2⟩` and nonzero odd traces (`Tr(C) = -0.133333, -0.003910, -0.062515, -0.000122, -0.003908`).
+  - **`D_t = 0` Separation (`MC 1,000 × 1,500-bit`, `t ∈ [50..600]`)**: On `D_t = 0` visits, `a = 3` collapses gaps to `med = 3b, p90 = 6b, max = 12b` (`665/1,000` coalesce, `5,339` visits), whereas `a = 5` expands to `med = 44b, p90 = 88b, max = 150b` (`12/1,000` coalesce, `19,042` visits).
+- **Front 2 — `[EN2]` `3x + 1` `15,601` Eliahou/CF Convergent Spike & `OPT K = 20` Crossover**:
+  - `B_min` jumps **`3.55×`** from `C.K ≤ 15,600` peak `m = 14,936 (K = 23,673): 80,497,517` (`OPT K = 19, W = 1,978,701, leaves = 1,716,557`) to **`k = 15,601 (K = 24,727): B_min = 285,817,587`**, where **`OPT K = 20` (`mod 1,048,576`) takes over (`W = 6,294,510, leaves = 5,770,222` vs `K=19` `6,349,376` & `K=21` `6,421,680`)**.
+- **Front 3 — `[EN3]` `40k`-Sign Census `[35,003..40,001]` (`2,500` Moduli, `5,000` Signs, `m ≤ 5`)**:
+  - Only `2/5,000` signs have `B_min > 1` (`[('37641x-1', 3), ('38967x+1', 2)]`); **`0/5,000` cycles (ZERO even `{1}`)**, closing **`20,000` odd moduli = `40,000` signs `[3..40,001]`**.
+- **Front 4 — `[EN4]` Unbounded `m = 12 [27..61]` & Direct-Return `5x±1 (k ≤ 300)`, `7x±1 (k ≤ 250)`**:
+  - `m = 12 [27..61]` (`18` moduli, `36` signs; closes `[5..61]` = `29` moduli / `58` signs): `max_B_min = (58, '57x+1 (K=70)')`, `B>1=16`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - Direct-Return: `5x+1 (k ≤ 300)` `(205, 476, 12478, 187b, ONLY {1,3},{13,33,83},{17,43,27})`, `5x-1 (k ≤ 300)` `(146, 339, 28050, 194b, ONLY {1})`, `7x+1 (k ≤ 250)` `(244, 685, 9315, 273b, ONLY {1})`, `7x-1 (k ≤ 250)` `(109, 306, 13321, 270b, [])`.
+
+### §11.149 Report EO — Coset-Order `±λ` Theorem (`a^{odd} ∉ ⟨2⟩`), `D_t = 0` Capture, `m = 13`/`12` & `5x±1 ≤ 350`, `50k`-Sign Census, & `20k` Ladder (`eo_*`)
+- **Script / Output**: [`eo_coset_order_dt0_capture_m13_50k_20k_probe.py`](file:///Users/tony/math/experiments/eo_coset_order_dt0_capture_m13_50k_20k_probe.py) → [`eo_coset_order_dt0_capture_m13_50k_20k_out.txt`](file:///Users/tony/math/experiments/eo_coset_order_dt0_capture_m13_50k_20k_out.txt) (`3.13s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EO1]` General Group-Theoretic `±λ` Spectrum Law & `D_t = 0` Capture Rate**:
+  - **`a^{odd} ∉ ⟨2⟩ (mod p)` Law**: `Spec(P_p^{(a)} - J/p)` is `±λ`-paired (`Tr(C^{odd}) = 0`) iff `2 | ord_{𝔽_p^×/⟨2⟩}([a])`: verified across `3x+1` `p ∈ {7, 17, 31, 41, 73}` (`p = 73 ≡ 1 mod 24` has `ord([3])=4` ⇒ `pair_err = 5.22×10^{-15}`, while `23, 47, 71` have `ord([3])=1` ⇒ `pair_err = 0.0758..0.186`) and `5x+1` (`p ∈ {7, 17}` `ord([5])=2, pair_err ≤ 1.22×10^{-15}` vs `3, 11, 13` `pair_err ≥ 0.0591`).
+  - **`D_t = 0` 1-Hit Capture (`MC 1,000 × 1,500-bit`, `t ≤ 1,500`)**: `751/1,000` coalesce with `P(coal ≤ 10 | entry at t ≥ 50) = 423/4353 = 0.0972` (`P(≤ 10 | visit) = 676/7845 = 0.0862`) and `returns_before_coal` `med = 2, mean = 4.53`.
+- **Front 2 — `[EO2]` Unbounded `m = 13 [5..25]`, `m = 12 [63..125]`, & Direct-Return `5x±1 (≤ 350)`, `11x±1 (≤ 150)`**:
+  - `m = 13 [5..25]` (`11` moduli, `22` signs): `max_B_min = (63, '11x+1 (K=45)')`, `B>1=21`, **`0` non-`{1}` cycles** (`5` `{1}`).
+  - `m = 12 [63..125]` (`32` moduli, `64` signs; closes `[5..125]`): `max_B_min = (6, '121x-1 (K=83)')`, `B>1=13`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - Direct-Return (`< 300b`): `5x+1 (k ≤ 350)` `(205, 476, 12478, 201b, ONLY {1,3},{13,33,83},{17,43,27})`, `5x-1 (k ≤ 350)` `(146, 339, 28050, 213b, ONLY {1})`, `11x+1 (k ≤ 150)` `(37, 128, 4711, 298b, [])`, `11x-1 (k ≤ 150)` `(135, 467, 761, 262b, [])`.
+- **Front 3 — `[EO3]` `50k`-Sign Census `[40,003..50,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5`)**:
+  - Only `4/10,000` signs have `B_min > 1` (`[('41285x+1', 11), ('43237x+1', 2), ('46341x-1', 21), ('49667x+1', 2216)]`); **`0/10,000` cycles (ZERO `{1}`)**, closing **`25,000` odd moduli = `50,000` signs `[3..50,001]`**.
+- **Front 4 — `[EO4]` `3x + 1` `[15,601..20,000]` `B_min` Ladder & `OPT K = 20` Scaling**:
+  - `k_crit = 15,601 (K = 24,727, B_min = 285,817,587)` remains the **sole global `B_min` peak across ALL `C.K ∈ [15,601..20,000]`**, so **uniform `OPT K = 20` (`W = 6,294,510, leaves = 5,770,222`) governs all `C.K ≤ 20,000`**.
+
+### §11.150 Report EP — `d`-Fold Rotational DFT Block-Shift Theorem, Big-Gap `D_t = 0`, `m = 13/14` & DR, `60k`-Sign Census, & `K = 14..20` Ladder (`ep_*`)
+- **Script / Output**: [`ep_dft_rot_dt0_bigd_m14_60k_26k_probe.py`](file:///Users/tony/math/experiments/ep_dft_rot_dt0_bigd_m14_60k_26k_probe.py) → [`ep_dft_rot_dt0_bigd_m14_60k_26k_out.txt`](file:///Users/tony/math/experiments/ep_dft_rot_dt0_bigd_m14_60k_26k_out.txt) (`3.43s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EP1]` `d`-Fold Rotational DFT Block-Shift Theorem & Huge-Gap `D_t = 0` Binary Collapse**:
+  - **DFT Coset Shift**: In unitary DFT `C_hat = F^* (P_p - J/p) F`, nonzero transitions occur ONLY along the cyclic coset shift `[k] ↦ [3k] (mod ⟨2⟩)` (`off_block ≤ 5.81×10^{-15}`), forcing `Tr(C_p^1..C_p^{d-1}) = 0` and exact `ζ_d·Spec(C_p) = Spec(C_p)` across all `d = ord_{𝔽_p^×/⟨2⟩}([3])`: `p = 7 (d=2, rot_err=6.69e-16)`, `17 (d=2, 9.45e-16)`, **`31 (d=6, 1.28e-15)`**, `41 (d=2, 1.46e-15)`, **`43 (d=3, 2.48e-15)`**, **`73 (d=4, 5.00e-15)`**.
+  - **Huge-Gap `D_t = 0` Collapse (`MC 1,000 × 1,500b, t ≤ 1,000`)**: Both `d = 3^{12} = 531,441` (`c_{1000} = 0.4730`, `473/473` at `D_t=0`, post-50 `D_t=0` `<100b = 13,414/13,414`) and `d = 2^{20}-1 = 1,048,575` (`c_{1000} = 0.4890`, `489/489`, post-50 `13,261/13,261`) retain `100%` bimodal `t = 800` separation (`D_0 < 100b`: `5/5, 2/2` vs `D!=0 > 700b`: `567/567, 558/558`).
+- **Front 2 — `[EP2]` Unbounded `m = 13 [27..51]`, `m = 14 [5..21]`, & Direct-Return `7x±1 (≤ 300)`, `[13..19] (≤ 80)`**:
+  - `m = 13 [27..51]` (`13` moduli, `26` signs; closes `[5..51]`): `max_B_min = (44, '49x+1 (K=73)')`, `B>1=14`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - `m = 14 [5..21]` (`9` moduli, `18` signs): `max_B_min = (10, '7x-1 (K=39)')`, `B>1=18`, **`0` primitive `14`-cycles** (`sub = [(5,'+',2,(1,3))]`, `5` `{1}`).
+  - DR: `7x±1 (k ≤ 300)` (`max_B = 13,321` at `7x-1`, `319b`, ONLY `7x+1 {1}`); `[13..19] (k ≤ 80)` (`max_B = 2,284` at `17x+1`, `213b`, ONLY `15x+1 {1}` & `17x-1 {1}`).
+- **Front 3 — `[EP3]` `60k`-Sign Census `[50,003..60,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5`)**:
+  - Only `3/10,000` signs have `B_min > 1` (`[('52015x+1', 2), ('55109x-1', 80), ('57053x-1', 2)]`); **`0/10,000` cycles (ZERO `{1}`)**, closing **`30,000` odd moduli = `60,000` signs `[3..60,001]`**.
+- **Front 4 — `[EP4]` `3x + 1` `[20,001..26,000]` `B_min` Ladder & `OPT K = 14..20` Crossover Curve**:
+  - `k_crit = 15,601 (K = 24,727, B_min = 285,817,587)` stays unchallenged all the way through **`C.K ≤ 26,000`** (`20,000` & `26,000` give `B_min = 12,825`); full crossover curve: `6,290: K=14 (107,845)` → `6,955: K=15 (126,000)` → `8,950: K=16 (197,231)` → `11,000: K=17 (354,433)` → `14,271: K=18 (1,193,081)` → `15,000: K=19 (1,978,701)` → **`15,601..26,000: K=20 (W = 6,294,510, leaves = 5,770,222)`**.
+
+### §11.151 Report EQ — 37-Prime Expander Gap, `σ_2 = 1.0` Spike, `m = 14 ≤ 41` & DR `9/11`, `70k`-Sign Census, & `200k` Peaks to `984.6B` (`eq_*`)
+- **Script / Output**: [`eq_zp37_sig2_m14_dr_70k_200k_k22_probe.py`](file:///Users/tony/math/experiments/eq_zp37_sig2_m14_dr_70k_200k_k22_probe.py) → [`eq_zp37_sig2_m14_dr_70k_200k_k22_out.txt`](file:///Users/tony/math/experiments/eq_zp37_sig2_m14_dr_70k_200k_k22_out.txt) (`4.20s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[EQ1]` Uniform Expander Gap Across 37 Primes (`[5..151]` + `{193, 251, 257}`)**:
+  - **Rank-1 `σ_2 = 1.0` vs Contractive `|λ_2| ≤ 0.7007`**: Every `p` has exact singular norm `σ_2(P_p) = ‖P_p - J/p‖_2 = 1.000000` (from the deterministic rank-1 preimage `(-3^{-1}) ↦ 0`), while `|λ_2(P_p)|` stays strictly `< 0.701` (spectral gap `≥ 0.299304`, median `0.568632`): top-5 slowest `5 (0.700696)`, `71 (0.629643)`, `19 (0.618692)`, `13 (0.616486)`, `73 (0.609360)`; fastest `7 (0.528264)`, `17 (0.545749)`, `103 (0.547089)`. Sparse-`⟨2⟩` primes `127 (ord=7, 0.553802)`, `257 (ord=16, 0.570155)`, `31 (ord=5, 0.551113)`, `43 (ord=14, 0.569143)` show NO spectral slowdown.
+- **Front 2 — `[EQ2]` Unbounded `m = 14 [23..41]` & Direct-Return `9x±1 (≤ 120)`, `11x±1 (≤ 180)`**:
+  - `m = 14 [23..41]` (`10` moduli, `20` signs; closes `[5..41]` = `19` moduli / `38` signs): `max_B_min = (119, '39x+1 (K=74)')`, `B>1=14`, **`0` non-`{1}` cycles** (`2` `{1}`).
+  - DR: `9x±1 (k ≤ 120)` (`max_B = 2,138` at `9x+1`, `187b`, ONLY `9x-1 {1}`); `11x±1 (k ≤ 180)` (`11+: (37,128,4711,313b,[])`, `11-: (172,595,1015,309b,[])`).
+- **Front 3 — `[EQ3]` `70k`-Sign Census `[60,003..70,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5`)**:
+  - Only `2/10,000` signs have `B_min > 1` (`[('65535x+1', 2), ('65537x-1', 2)]`); **`0` non-`{1}` cycles** (**ONLY `{1}` at `2^{16} ± 1`**), closing **`35,000` odd moduli = `70,000` signs `[3..70,001]`**.
+- **Front 4 — `[EQ4]` `3x + 1` Record `B_min` Curve Through `C.K ≤ 200,000` & `K = 20..22` Scaling**:
+  - Exact integer-verified record peaks: `15,601 (K=24,727): 285,817,587` → `47,468 (K=75,235): 1,447,682,233` → `79,335 (K=125,743): 7,216,102,493` → **`190,537 (K=301,994): 984,572,810,981`**.
+  - `K = 20..22` leaf scaling cuts `47,468` to `W = 26,427,488 (leaves = 24,330,336)`, `79,335` to `W = 123,312,698`, and `190,537` from `19.86B (K=20)` to `16.54B (K=22)`.
+
+### §11.152 Report ER — Multi-Step `σ_2(P_p^k) < 1` Contraction, `m = 14/15` & DR `400`, `80k`-Sign Census, & `1M`-Step Ladder (`er_*`)
+- **Script / Output**: [`er_sigma2_k4_m14m15_dr400_80k_1m_probe.py`](file:///Users/tony/math/experiments/er_sigma2_k4_m14m15_dr400_80k_1m_probe.py) → [`er_sigma2_k4_m14m15_dr400_80k_1m_out.txt`](file:///Users/tony/math/experiments/er_sigma2_k4_m14m15_dr400_80k_1m_out.txt) (`3.67s`, `EXIT=0`, 100% assertions).
+- **Front 1 — `[ER1]` Multi-Step Singular Norm `σ_2(P_p^k) = ‖P_p^k - J/p‖_2` (`k = 1..4`) Across `37` Primes (`[5..257]`)**:
+  - **Coset-Index Multiplicity at `k = 1`**: For EVERY `p`, `mult(σ_2(C_p) == 1.0) = [𝔽_p^× : ⟨2⟩] = (p-1)/ord_p(2)` (`1` at `p=5`, `16` at `p=257`, `18` at `p=127`; `#sv > 0.75` spans `1..55`).
+  - **Uniform Contraction for `k ≥ 2`**: The `+1` affine step shatters all coset isometries at `k = 2`: `k=2` `max = 0.839437 (p=257), med = 0.731924, min = 0.532356 (p=5)`; `k=3` `max = 0.603343, med = 0.444289, min = 0.307869 (p=19)`; `k=4` **`max = 0.340512 (p=257), med = 0.250885, min = 0.174879 (p=11)`**.
+- **Front 2 — `[ER2]` Unbounded `m = 14 [43..61]`, `m = 15 [5..25]`, & Direct-Return `5x±1 (≤ 400)`, `[13..19] (≤ 120)`**:
+  - `m = 14 [43..61]` (`10` moduli, `20` signs; closes `[5..61]`): `max_B_min = (15, '43x+1 (K=76)')`, `B>1=8`, **`0` non-`{1}` cycles** (`0` `{1}`).
+  - `m = 15 [5..25]` (`11` moduli, `22` signs): `max_B_min = (29, '7x-1 (K=42)')`, `B>1=22`, **`0` primitive `15`-cycles** (`sub = 5+:{13,33,83},{17,43,27}`, `5` `{1}`).
+  - DR: `5x±1 (k ≤ 400)` (`max_B = 31,271` at `5x+1 (k=351,K=815)`, `231b`, ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`); `[13..19] (k ≤ 120)` (`max_B = 2,284` at `17x+1`, `320b`, ONLY `15x+1 {1}` & `17x-1 {1}`).
+- **Front 3 — `[ER3]` `80k`-Sign Census `[70,003..80,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5`)**:
+  - Only `2/10,000` signs have `B_min > 1` (`[('75281x+1', 11), ('77935x+1', 2)]`); **`0/10,000` cycles (ZERO even `{1}`)**, closing **`40,000` odd moduli = `80,000` signs `[3..80,001]`**.
+- **Front 4 — `[ER4]` `C.K ≤ 47,467 vs 47,468` & `B_min` Record Scan Through `C.K ≤ 1,000,000`**:
+  - **`190,537 (K=301,994, B_min = 984,572,810,981)` remains UNCHALLENGED all the way through `C.K ≤ 1,000,000`** (`m = 1,000,000: B_min = 963,186`).
+  - `C.K ≤ 47,467` (`B=285,817,587`): `OPT K=20` (`W=6,294,510, leaves=5,770,222`) → `C.K ≤ 47,468` (`B=1,447,682,233`): **`OPT K=22`** (`W=26,427,488, leaves=24,330,336` vs `K=20` `29,733,985`).
+
+### §11.153 Report ES (`es_coset_iso_601_m16_dr450_90k_15m_probe.py`) — Coset-Isometry Theorem Verification & `p ≤ 601` Spectra, `m = 15 [27..41]` / `m = 16 [5..19]` & Direct-Return `450`, `90k`-Sign Census `[80,003..90,001]`, & Exact Semiconvergent `15M` (`q_{15}`) Ladder (`8.40s`, `EXIT=0`)
+- **Script & Output**: [es_coset_iso_601_m16_dr450_90k_15m_probe.py](file:///Users/tony/math/experiments/es_coset_iso_601_m16_dr450_90k_15m_probe.py) → [es_coset_iso_601_m16_dr450_90k_15m_out.txt](file:///Users/tony/math/experiments/es_coset_iso_601_m16_dr450_90k_15m_out.txt).
+- **Front 1 — `[ES1]` Coset-Isometry Mechanism (`‖(P_p - J/p)u - u ∘ τ‖_2 = 0`) & High-Prime Spectra through `p = 601`**:
+  - On `V_{coset} ∩ 1^⊥` (`dim = d = (p-1)/ord_p(2)`), `(P_p - J/p)u = u ∘ τ` (`τ(x) = 3x+1 mod p`) holds to machine precision (`< 7e-16`), confirming `mult(σ_2(C_p) = 1) = d`: `p=31` (`d=6`, err `6.707e-16`), `p=73` (`d=8`, `5.439e-16`), `p=127` (`d=18`, `2.719e-16`), `p=257` (`d=16`, `5.088e-16`).
+  - Across `9` high primes `[199..601]`, `+1` shift breaks the isometry at `k ≥ 2`: `|λ_2(P_p)| ≤ 0.618429`, `σ_2(C_p^2) ≤ 0.839437`, `σ_2(C_p^4) ≤ 0.438264` (at `p=601, ord=25, d=24`: `|λ_2| = 0.618429, σ_2(C^2) = 0.839116, σ_2(C^4) = 0.438264`; at `p=199`: `|λ_2| = 0.583427, σ_2(C^2) = 0.792517, σ_2(C^4) = 0.308875`; at `p=257`: `|λ_2| = 0.570155, σ_2(C^2) = 0.839437, σ_2(C^4) = 0.340512`).
+- **Front 2 — `[ES2]` Unbounded `m = 15 [27..41]` (`[5..41]` Closure), `m = 16 [5..19]`, & Direct-Return `5x±1 (≤ 450)`, `9x±1 (≤ 150)`, `11x±1 (≤ 220)`**:
+  - `m = 15 [27..41]` (`8` moduli, `16` signs; closes `[5..41]`): `max_B_min = (11, '35x+1 (K=77)')`, `B>1=11`, **`0` primitive `15`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 16 [5..19]` (`8` moduli, `16` signs): `max_B_min = (40, '7x+1 (K=45)')`, `B>1=16`, **`0` primitive `16`-cycles** (`sub=[(5, '+', 2, (1, 3))]`, `5 {1}`).
+  - DR: `5x±1 (1 ≤ C.K ≤ 450)` (`max_B = 31,271` at `5x+1 (k=351,K=815)`, `268b`, ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`); `9x±1 (1 ≤ C.K ≤ 150)` (`max_B = 2,138` at `9x+1 (k=100,K=317)`, `222b`, ONLY `9x-1 {1}`); `11x±1 (1 ≤ C.K ≤ 220)` (`max_B = 4,711` at `11x+1 (k=37,K=128)`, `375b`, `0` cycles).
+- **Front 3 — `[ES3]` `90k`-Sign Census `[80,003..90,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `2/10,000` signs have `B_min > 1` (`[('82571x-1', 2), ('86475x+1', 4)]`); **`0/10,000` cycles (ZERO even `{1}`)**, closing **`45,000` odd moduli = `90,000` signs `[3..90,001]`**.
+- **Front 4 — `[ES4]` Exact Semiconvergent `15M` (`q_{15} = 10,781,274`) Ladder & `OPT K = 21..24` Leaf Scaling**:
+  - `log_2(3)` CF `[1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55, 1, 4]` gives `q_{14} = 10,590,737`, **`q_{15} = 10,781,274`**; semiconvergent peaks `≥ 15,601` through `15,000,000`: `(15601, 24727, 285817587)` → `(47468, 75235, 1447682233)` → `(79335, 125743, 7216102493)` → `(190537, 301994, 984572810981)` → **`(10781274, 17087915, 294401824310230)`** (`299.01×` jump over `190,537`; `m=15,000,000: B_min = 14,745,975`).
+  - Drop-sieve counts `K=21..24`: `[(21, 59059), (22, 105670), (23, 198892), (24, 367699)]`. Both **`m=190,537` (`B=984,572,810,981`)** and **`q_{15}=10,781,274` (`B=294,401,824,310,230`)** hit `OPT K=24` (`W = 14,394,070,518, leaves = 14,385,681,910` vs `W = 4,301,526,888,383, leaves = 4,301,518,499,775`; `K=21..24` monotone downward scaling at `~1.461%` surviving fraction).
+
+### §11.154 Report ET (`et_spectral_a_inv_1093_m17_dr500_100k_5x_probe.py`) — `C_p^2` `a`-Invariance & `p ≤ 1093` Spectra, `m = 16 [21..41]` / `m = 17 [5..19]` & Direct-Return `500 / 350`, **`100,000`-Sign Milestone Census `[90,003..100,001]`**, & Symmetric `5x ± 1` `200k` Semiconvergent Ladders (`9.03s`, `EXIT=0`)
+- **Script & Output**: [et_spectral_a_inv_1093_m17_dr500_100k_5x_probe.py](file:///Users/tony/math/experiments/et_spectral_a_inv_1093_m17_dr500_100k_5x_probe.py) → [et_spectral_a_inv_1093_m17_dr500_100k_5x_out.txt](file:///Users/tony/math/experiments/et_spectral_a_inv_1093_m17_dr500_100k_5x_out.txt).
+- **Front 1 — `[ET1]` `V_{coset}^2` Overlap Kernel, `p ≤ 1093` Slow-Coset Climb, & Exact `a`-Invariance of `C_p(ax+1)^2`**:
+  - **Exact `a`-Invariance Theorem**: Writing `C_p(a, 1) = D_a S_1 (P_0 - J)` where scaling `D_a` (`x ↦ a x`) is unitary and commutes with `P_0 - J` gives `C_p(a, 1)^2 = (D_a S_1 D_a)(P_0 - J) S_1 (P_0 - J)`, making **all `p` singular values of `C_p(ax+1)^2` identical for every `a ≢ 0 mod p` (`1x+1 == 3x+1 == 5x+1`, `max|sv_diff| ≤ 7.88e-15` across `{7, 31, 127, 257, 601}`)**, whereas `k = 4` (`σ_2(C_p^4)`) separates `5x+1` vs `3x+1` (`0.382975` vs `0.178196` at `p=7`; `0.369940` vs `0.438264` at `p=601`).
+  - **Overlap & `ord_p(2)` mechanism**: While `‖Π_V v_1‖ = ‖Π_{τ(V)} u_1‖` stays `0.889..0.909` for `ord_p(2) ≤ 16` (`p ∈ {31, 127, 257}`), the slowest non-constant `⟨2⟩`-orbit Fourier mode `|λ_1(P_{0,⊥})| = 1 / √(5 - 4 cos(2π/ord_p(2)))` climbs from `0.515441` (`p=31`) → `0.942530` (`p=601`, dropping `‖Π_V v_1‖` to `0.565406`) → `0.999702` (`p=1093`), lifting `σ_2(C_p^2)` past `0.839`: `p=631` (`0.840979, σ_2(C^4)=0.445919`), `p=683` (`0.848880, 0.457836`), `p=751` (`0.848640, 0.464496`), `p=881` (`0.855768, 0.481546`), `p=1093 (ord=364, d=3)` (**`|λ_2|=0.563366, σ_2(C^2)=0.859717, σ_2(C^4)=0.507258`**).
+- **Front 2 — `[ET2]` Unbounded `m = 16 [21..41]` (`[5..41]` Closure), `m = 17 [5..19]`, & Direct-Return `5x±1 (≤ 500)`, `7x±1 (≤ 350)`**:
+  - `m = 16 [21..41]` (`11` moduli, `22` signs; closes `[5..41]`): `max_B_min = (11, '27x-1 (K=76)')`, `B>1=18`, **`0` primitive `16`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 17 [5..19]` (`8` moduli, `16` signs): `max_B_min = (25, '9x+1 (K=54)')`, `B>1=16`, **`0` primitive `17`-cycles** (`sub=[]`, `5 {1}`).
+  - DR: `5x±1 (1 ≤ C.K ≤ 500)` (`max_B = (82,566, '5x+1 (k=497,K=1154)')`, `284b`, ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`); `7x±1 (1 ≤ C.K ≤ 350)` (`max_B = (13,321, '7x-1 (k=109,K=306)')`, `365b`, ONLY `7x+1 {1}`).
+- **Front 3 — `[ET3]` `100,000`-Sign Milestone Census `[90,003..100,001]` (`5,000` Moduli, `10,000` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `2/10,000` signs have `B_min > 1` (`[('92681x+1', 2), ('99335x-1', 2)]`); **`0/10,000` cycles (ZERO even `{1}`)**, closing **`50,000` odd moduli = `100,000` signs `[3..100,001]`**!
+- **Front 4 — `[ET4]` Symmetric `5x ± 1` Exact `B_min(k)` Ladders Through `C.K ≤ 200,000` (`log_2(5)` CF `[2, 3, 9, 2, 2, 4, 6, 2, 1, 1, 3, 1, 18, 1, 6]`)**:
+  - **`5x + 1` (upper/odd CF)**: `13` peaks (`100%` semiconvergents), crossing `B_min > 10^5` right above DR `k=500` at **`q_5 = 643` (`K=1493, B_min = 789,534`)**, then climbing through `(4647, 10790, 9372680)`, `(8651, 20087, 48820240)`, `(21306, 49471, 595130371)` to **`q_{11} = 97,879` (`K=227,268, B_min = 54,325,912,140`)** (`m=200k: B_min = 151,455`).
+  - **`5x - 1` (lower/even CF)**: `23` peaks (`100%` semiconvergents), crossing `B_min > 10^5` at **`789 = q_4 + q_5` (`K=1832, B_min = 179,702`)**, then `(12655, 29384, 89497539)`, `(33961, 78855, 321600449)`, `(55267, 128326, 791797432)`, `(76573, 177797, 2252222639)` to **`174,452 = q_{10} + q_{11}` (`K=405,065, B_min = 5,418,242,034`)** (`m=200k: B_min = 93,231`).
+
+### §11.155 Report EU (`eu_asymptotic_8191_m18_125k_7x9x_probe.py`) — Matrix-Free `σ_2(C_p^2)` Through `p = 8,191` (`M_{13}`), `m = 17 [21..41]` / `m = 18 [5..19]` & Direct-Return, **`125k`-Sign Census `[100,003..125,001]`**, & Symmetric `7x / 9x` `200k` Ladders (`5.42s`, `EXIT=0`)
+- **Script & Output**: [eu_asymptotic_8191_m18_125k_7x9x_probe.py](file:///Users/tony/math/experiments/eu_asymptotic_8191_m18_125k_7x9x_probe.py) → [eu_asymptotic_8191_m18_125k_7x9x_out.txt](file:///Users/tony/math/experiments/eu_asymptotic_8191_m18_125k_7x9x_out.txt).
+- **Front 1 — `[EU1]` Matrix-Free FFT Coset Convolution `σ_2(C_p^2)` Through `p = 8,191` (`M_{13}`, `ord=13`)**:
+  - Validated against dense `p=127` (`diff = 0.00e+00`, `res = 3.85e-16`), block subspace iteration refutes the `< 0.90` plateau: `σ_2(C_p^2)` climbs steadily across doublings `0.859717` (`p=1093, ord=364, d=3`) → `0.868146` (`1279, ord=639`) → `0.865399` (`1321, ord=60`) → `0.868559` (`1499, ord=1498`) → `0.881103` (`2039, ord=1019`) → `0.897649` (`4093, ord=4092`) → `0.897594` (`4099, ord=4098`, since `4099 ≡ 3 mod 8`) → **`0.922357`** at **`p = 8,191 = M_{13}` (`ord=13, d=630`, `res=4.35e-07`)**.
+  - `k = 4` separation (`3x+1` vs `5x+1` `σ_2(C^4)`): `1093` (`0.507258` vs `0.446042`), `2039` (`0.573302` vs `0.521202`), **`8191` (`0.690458` vs `0.650875`)**.
+- **Front 2 — `[EU2]` Unbounded `m = 17 [21..41]` (`[5..41]` Closure), `m = 18 [5..19]`, & DR `9x±1 (≤ 180)`, `11x±1 (≤ 250)`, `[13..19] (≤ 150)`**:
+  - `m = 17 [21..41]` (`11` moduli, `22` signs; closes `[5..41]`): `max_B_min = (18, '25x+1 (K=79)')`, `B>1=19`, **`0` primitive `17`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 18 [5..19]` (`8` moduli, `16` signs): `max_B_min = (50, '9x-1 (K=57)')`, `B>1=16`, **`0` primitive `18`-cycles** (`sub=[(5, '+', 3, (13, 33, 83)), (5, '+', 3, (17, 43, 27)), (5, '+', 2, (1, 3))]`, `5 {1}`).
+  - DR: `9x±1 (≤ 180)` (`max_B = 16,631` at `9x+1 (k=153,K=485)`, `273b`, ONLY `9x-1 {1}`); `11x±1 (≤ 250)` (`max_B = 4,711` at `11x+1 (k=37,K=128)`, `447b`, `0` cycles); `[13..19] (≤ 150)` (`max_B = 11,919` at `19x+1 (k=121,K=514)`, `380b`, ONLY `15x+1 {1}` & `17x-1 {1}`).
+- **Front 3 — `[EU3]` `125k`-Sign Census `[100,003..125,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5, x_0 ≤ 2,000`)**:
+  - Only `3/25,000` signs have `B_min > 1` (`[('104031x+1', 2), ('110217x+1', 2), ('114105x-1', 6)]`); **`0/25,000` cycles (ZERO even `{1}`)**, closing **`62,500` odd moduli = `125,000` signs `[3..125,001]`**.
+- **Front 4 — `[EU4]` Symmetric `7x ± 1` & `9x ± 1` Exact `B_min(k)` CF Record Ladders (`1 ≤ C.K ≤ 200,000`)**:
+  - `log_2(7)` CF `[2, 1, 4, 5, 4, 5, 4, 1, 29, 1, 4, 8, 1, 1]`: `7x+1` (`13` peaks): top `[(353, 991, 19597), (462, 1297, 46998), (571, 1603, 346631), (2964, 8321, 55427258), (91313, 256348, 8737037308)]` (`m=200k: 2,644,252`); `7x-1` (`42` peaks): top `[(79457, 223064, 390546662), (82421, 231385, 549564094), (85385, 239706, 884821097), (88349, 248027, 2053470345), (179662, 504375, 5515675015)]` (`m=200k: 41,873`).
+  - `log_2(9) = 2 log_2(3)` CF `[3, 5, 1, 7, 1, 2, 4, 11, 1, 2, 2, 3, 27, 1]`: `9x+1` (`28` peaks): top `[(15601, 49454, 47636265), (23734, 75235, 241280373), (79335, 251486, 1202683749), (134936, 427737, 4020373164), (190537, 603988, 164095468497)]` (`m=200k: 32,070`, halving `47,468/2 = 23,734` & hitting exact `B_{3x+1}(190,537)/6` resonance at `190,537`); `9x-1` (`10` peaks): top `[(512, 1623, 51273), (665, 2108, 846300), (8133, 25781, 35494251), (31867, 101016, 243689610), (55601, 176251, 1715978637)]` (`m=200k: 111,140,592`, hitting exact `q_{12}(log_2 3)/2 = 55,601` half-convergent).
+
+### §11.156 Report EV (`ev_pseudospec_131071_m19_150k_11x13x_probe.py`) — Non-Normal Pseudospectral Transient Through `M_{17} = 131,071`, `v_1(C_{8191}^2)` Dyadic-DFT Anatomy, `m = 18 [21..41]` / `m = 19 [5..19]`, **`150k`-Sign Census `[125,003..150,001]`**, & `11x / 13x` `200k` Ladders (`6.47s`, `EXIT=0`)
+- **Script & Output**: [ev_pseudospec_131071_m19_150k_11x13x_probe.py](file:///Users/tony/math/experiments/ev_pseudospec_131071_m19_150k_11x13x_probe.py) → [ev_pseudospec_131071_m19_150k_11x13x_out.txt](file:///Users/tony/math/experiments/ev_pseudospec_131071_m19_150k_11x13x_out.txt).
+- **Front 1 — `[EV1]` Non-Normal Pseudospectral Transient vs Flat `|λ_2(P_p)|` & `v_1(C_{8191}^2)` Anatomy**:
+  - Exact `|λ_2(P_p)|` remains flat in `0.557975..0.579819` through `p = 2,039`: `p=503` (`0.577544`), `751` (`0.579819`), `881` (`0.565308`), `1093` (`0.563366`), `1279` (`0.557975`), `2039` (`0.565804`).
+  - Meanwhile, matrix-free FFT Lanczos `σ_2(C_p^2)` and `σ_2(C_p^4)` climb monotonically toward `1` across `16,381 → 131,071`: `p=16381 (ord=16380, d=1)` (`0.920933`, `C^4 = 0.727649`), `32749 (ord=32748, d=1)` (`0.928645`, `C^4 = 0.762977`), `65521 (ord=1170, d=56)` (`0.936797`, `C^4 = 0.793131`), **`p=131071 (M_{17}, ord=17, d=7710)` (`σ_2(C^2) = 0.949903`, `σ_2(C^4) = 0.820101`)**.
+  - `v_1(C_{8191}^2)` anatomy (`H = 11.925/13.000 bits`, `IPR = 0.000400 = 3.27×` uniform): top sites sit at `{0}` and `±2^{-k} mod 8191` (`0, 2048, 4095, 6143, 1024, 4096, 7167, 8190`), whose **top DFT modes concentrate strictly along the dyadic ladder `k = ±64, ±128, ±256` (`|f_hat[128]| = 0.25735`, `|f_hat[256]| = 0.25448`, `|f_hat[64]| = 0.24948` around `√p ≈ 90.5`)**, where `+1` shift `e^{2πi k/p} ≈ 1` fails to dephase low frequencies `k ≪ p` while `P_0` translates dyadic indices `j ↦ j ± v`.
+- **Front 2 — `[EV2]` Unbounded `m = 18 [21..41]` (`[5..41]` Closure), `m = 19 [5..19]`, & DR `9x±1 (≤ 220)`, `11x±1 (≤ 300)`**:
+  - `m = 18 [21..41]` (`11` moduli, `22` signs; closes `[5..41]`): `max_B_min = (21, '21x-1 (K=79)')`, `B>1=20`, **`0` primitive `18`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 19 [5..19]` (`8` moduli, `16` signs): `max_B_min = (48, '5x-1 (K=44)')`, `B>1=16`, **`0` primitive `19`-cycles** (`sub=[]`, `5 {1}`).
+  - DR: `9x±1 (≤ 220)` (`max_B = 16,631` at `9x+1 (k=153,K=485)`, `340b`, ONLY `9x-1 {1}`); `11x±1 (≤ 300)` (`max_B = 4,711` at `11x+1 (k=37,K=128)`, `525b`, `0` cycles).
+- **Front 3 — `[EV3]` `150k`-Sign Census `[125,003..150,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5`)**:
+  - Only `2/25,000` signs have `B_min > 1` (`[('131071x+1', 2), ('131073x-1', 2)]`); **`0/25,000` non-`{1}` cycles (ONLY `{1}` at `(2^{17}-1)x+1` & `(2^{17}+1)x-1`), closing `75,000` odd moduli = `150,000` signs `[3..150,001]`**.
+- **Front 4 — `[EV4]` Symmetric `11x ± 1` & `13x ± 1` Exact `B_min(k)` CF Ladders (`1 ≤ C.K ≤ 200,000`)**:
+  - `log_2(11)` CF `[3, 2, 5, 1, 1, 1, 25, 1, 1, 2, 3, 25, 3, 1]`: `11x+1` (`18` peaks, top `(186389, 644800, 722971162)`, `m=200k: 38,788`); `11x-1` (`36` peaks, top `(16503, 57091, 912757077)`, `m=200k: 81,028`).
+  - `log_2(13)` CF `[3, 1, 2, 2, 1, 22, 23, 1, 9, 149, 1, 2, 1, 9]`: `13x+1` (`29` peaks, top `(168517, 623587, 1037955250)`, `m=200k: 393,731`); **`13x-1` (`35` peaks, top `(54353, 201130, 49126895091)` = `49.13B` driven by `a_9 = 149`, `m=200k: 23,522`)**.
+
+### §11.157 Report EW (`ew_cutoff_131071_m20_dr600_175k_15_23x_probe.py`) — Pseudospectral Cutoff Curve Through `M_{17} = 131,071`, `m = 19 [21..41]` / `m = 20 [5..19]` & Direct-Return `600`, **`175k`-Sign Census `[150,003..175,001]`**, & `15x..23x` `200k` Ladders (`9.37s`, `EXIT=0`)
+- **Script & Output**: [ew_cutoff_131071_m20_dr600_175k_15_23x_probe.py](file:///Users/tony/math/experiments/ew_cutoff_131071_m20_dr600_175k_15_23x_probe.py) → [ew_cutoff_131071_m20_dr600_175k_15_23x_out.txt](file:///Users/tony/math/experiments/ew_cutoff_131071_m20_dr600_175k_15_23x_out.txt).
+- **Front 1 — `[EW1]` Pseudospectral Cutoff Curve `σ_2(C_p^k)` (`k ∈ {2, 4, 6, 8, 10, 12, 16}`) Across `[127..131,071]`**:
+  - Using exact `O(p)` IIR (`ord ≥ 80`) / FFT Lanczos (`adj_err < 1e-13`), the discrete `L^2` mixing horizon `t_{1/2}(p) = min { k : σ_2(C_p^k) < 1/2 }` scales cleanly as **`k_{1/2}(p) = 0.3547 · log_2(p) + 0.3623`** (`t_{1/2}: 4 → 4 → 6 → 6 → 6 → 8`, `k_{1/2}: 2.93 → 3.50 → 4.25 → 4.85 → 5.74 → 6.44`):
+    `p=127`: `[0.812822, 0.287128, 0.084133, 0.031626, 0.010295, 0.003417, 0.000307]` (`s16/s12=0.0898`); `p=509`: `[0.839202, 0.419952, ..., 0.004519, 0.000418]` (`0.0925`); `p=2,039`: `[0.881103, 0.573302, 0.187779, ..., 0.006869, 0.000597]` (`0.0869`); `p=8,191`: `[0.922357, 0.690458, 0.322633, ..., 0.009930, 0.001525]` (`0.1536`); `p=32,749`: `[0.928645, 0.762977, 0.469053, 0.151205, 0.047346, 0.018579, 0.002116]` (`0.1139`); **`p=131,071 (M_{17})`: `[0.949903, 0.820101, 0.592612, 0.273795, 0.079778, 0.023094, 0.004667]` (`0.2021`)**.
+  - Post-transient large-`ord` decay `σ_2(C_p^{16})/σ_2(C_p^{12}) = 0.0869..0.1139` matches `(0.57)^4 = 0.1056`!
+- **Front 2 — `[EW2]` Unbounded `m = 19 [21..41]` (`[5..41]` Closure), `m = 20 [5..19]`, & DR `5x±1 (≤ 600)`, `9x±1 (≤ 260)`, `[13..19] (≤ 180)`**:
+  - `m = 19 [21..41]` (`11` moduli, `22` signs; closes `[5..41]`): `max_B_min = (37, '37x+1 (K=99)')`, `B>1=20`, **`0` primitive `19`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 20 [5..19]` (`8` moduli, `16` signs): `max_B_min = (253, '13x-1 (K=74)')`, `B>1=16`, **`0` primitive `20`-cycles** (`sub=[(5, '+', 2, (1, 3))]`, `5 {1}`).
+  - DR: `5x±1 (≤ 600)` (`max_B = 82,566` at `5x+1 (k=497,K=1154)`, ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`); `9x±1 (≤ 260)` (`max_B = 16,631` at `9x+1`, ONLY `9x-1 {1}`); `[13..19] (≤ 180)` (`max_B = 11,919` at `19x+1`, ONLY `15x+1 {1}, 17x-1 {1}`).
+- **Front 3 — `[EW3]` `175k`-Sign Census `[150,003..175,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5`)**:
+  - Only `4/25,000` signs have `B_min > 1` (`[('150563x-1', 2), ('155871x+1', 2), ('165141x-1', 2), ('172951x-1', 3)]`); **`0/25,000` cycles (ZERO even `{1}`)**, closing **`87,500` odd moduli = `175,000` signs `[3..175,001]`**.
+- **Front 4 — `[EW4]` `15x ± 1..23x ± 1` Exact `B_min(k)` CF Ladders (`1 ≤ C.K ≤ 200,000`)**:
+  - `a=15` (`CF=[3,1,9,...]`): `15x+1` (`21` pks, top `(92053, 359641, 3615136256)`), `15x-1` (`16` pks, top `(140104, 547371, 1888366444)`).
+  - `a=17` (`CF=[...,215,...]`): `17x+1` (`22` pks, top `(179299, 732878, 570845224)`), **`17x-1` (`18` pks, top `(36667, 149875, 24658040662)`)**.
+  - `a=19` (`CF=[4,4,29,...,45,1]`): **`19x+1` (`20` pks, top `(163451, 694328, 93663031614)` = `93.66B`!)**, `19x-1` (`43` pks, top `(84319, 358181, 1058311720)`).
+  - `a=21` (`CF=[4,2,1,1,4,...]`): `21x+1` (`24` pks, top `(118580, 520841, 1181564146)`), **`21x-1` (`12` pks, top `(133601, 586818, 13798858650)`)**.
+  - `a=23` (`CF=[4,1,1,10,9,15,...]`): `23x+1` (`26` pks, top `(35969, 162708, 872696933)`), `23x-1` (`19` pks, top `(194848, 881407, 885855523)`).
+
+### §11.158 Report EX (`ex_m19_524287_m21_dr700_200k_31x_probe.py`) — `M_{19} = 524,287` Cutoff Test (`k_{1/2} = 7.23` vs `7.10`), `m = 20 [21..41]` / `m = 21 [5..19]` & Direct-Return `700` (`k=643` Cliff `789,534`), **`200,000`-Sign Milestone `[175,003..200,001]`**, & `25x..31x` Ladders (`9.52s`, `EXIT=0`)
+- **Script & Output**: [ex_m19_524287_m21_dr700_200k_31x_probe.py](file:///Users/tony/math/experiments/ex_m19_524287_m21_dr700_200k_31x_probe.py) → [ex_m19_524287_m21_dr700_200k_31x_out.txt](file:///Users/tony/math/experiments/ex_m19_524287_m21_dr700_200k_31x_out.txt).
+- **Front 1 — `[EX1]` `M_{19} = 524,287` (`ord=19, d=27,594`) Cutoff Test & `5x+1` vs `3x+1` `37`-Prime Expander Gap**:
+  - BLAS `dgemm` coset Lanczos on **`M_{19} = 524,287` (`log_2 p = 19.00`)** gives `[(2, 0.958511), (4, 0.857826), (6, 0.684070), (8, 0.410248), (10, 0.139875), (12, 0.045423), (16, 0.007151)]` (`s16/s12=0.1574`, `res=1.6e-03`), landing **`t_{1/2} = 8`**, **`k_{1/2} = 7.23`** right on top of the `[EW1]` prediction **`7.10`**!
+  - `37`-prime `[5..151] U {193, 251, 257}` `|λ_2(P_p)|`: `5x+1` `(max = 0.757719 @ p=7, med = 0.575574, min = 0.000000 @ p=5)` vs `3x+1` `(max = 0.700696 @ p=5, med = 0.568632, min = 0.528264 @ p=7)`.
+- **Front 2 — `[EX2]` Unbounded `m = 20 [21..41]` (`[5..41]` Closure), `m = 21 [5..19]`, & DR `5x±1 (≤ 700)`, `7x±1 (≤ 400)`**:
+  - `m = 20 [21..41]` (`11` moduli, `22` signs; closes `[5..41]`): `max_B_min = (12, '31x-1 (K=99)')`, `B>1=20`, **`0` primitive `20`-cycles** (`sub=[]`, `2 {1}`).
+  - `m = 21 [5..19]` (`8` moduli, `16` signs): `max_B_min = (95, '7x+1 (K=59)')`, `B>1=16`, **`0` primitive `21`-cycles** (`sub=[(5, '+', 3, (13, 33, 83)), (5, '+', 3, (17, 43, 27))]`, `5 {1}`).
+  - DR: **`5x±1 (1 ≤ C.K ≤ 700)`** crosses `k = 643` (`B_min = 789,534`, verified via exact `2^{14}` drop-sieve on `[82,566..789,533]` + vectorized `B=18` NumPy multi-limb + exhaustive `[1..82,565]`): **`max_B = (789,534, '5x+1 (k=643,K=1493)')`**, ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`; **`7x±1 (1 ≤ C.K ≤ 400)`**: `max_B = (19,597, '7x+1 (k=353,K=991)')`, ONLY `7x+1 {1}`.
+- **Front 3 — `[EX3]` `200,000`-Sign Milestone `[175,003..200,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5`)**:
+  - Only `2/25,000` signs have `B_min > 1` (`[('185363x+1', 2), ('198669x-1', 2)]`); **`0/25,000` cycles (ZERO even `{1}`)**, closing **`100,000` odd moduli = `200,000` signs `[3..200,001]`**!
+- **Front 4 — `[EX4]` Complete `25x ± 1..31x ± 1` Exact `B_min(k)` CF Ladders (`1 ≤ C.K ≤ 200,000`)**:
+  - `a=25`: `25x+1` (`20` pks, top `(97879, 454536, 5432591214)` = exact `B_{5x+1}(97879)/10`), `25x-1` (`18` pks, top `(185105, 859601, 1294723099)`).
+  - `a=27`: **`27x+1` (`26` pks, top `(190537, 905982, 36465659666)` = `36.47B` = exact `B_{3x+1}(190537)/27`)**, `27x-1` (`16` pks, top `(164092, 780239, 1750831036)`).
+  - `a=29`: `29x+1` (`30` pks, top `(67667, 328725, 1245590646)`), `29x-1` (`17` pks, top `(187320, 909997, 1277108140)`).
+  - `a=31`: `31x+1` (`12` pks, top `(31766, 157375, 347802818)`), `31x-1` (`44` pks, top `(194111, 961664, 1640472372)`).
+
+### §11.159 Report EY (`ey_lifts_triplecoal_m22_225k_optk_probe.py`) — `p^2` Lifts & Triple Coalescence (`1,000 × 1,500`-bit), `m = 21 [21..31]` / `m = 22 [5..19]` & Direct-Return, **`225k`-Sign Census `[200,003..225,001]`**, & Asymptotic `OPT K*(B)` Through `2^{71}` (`6.33s`, `EXIT=0`)
+- **Script & Output**: [ey_lifts_triplecoal_m22_225k_optk_probe.py](file:///Users/tony/math/experiments/ey_lifts_triplecoal_m22_225k_optk_probe.py) → [ey_lifts_triplecoal_m22_225k_optk_out.txt](file:///Users/tony/math/experiments/ey_lifts_triplecoal_m22_225k_optk_out.txt).
+- **Front 1 — `[EY1]` Prime-Power & Product Lifts `|λ_2(P_m)|` (`{5..121}`) & Triple Coalescence `(x, x+1, x+2)`**:
+  - `p`-adic lifts introduce strictly slower modes than base primes: **`|λ_2(P_{49})| = 0.571742 > |λ_2(P_7)| = 0.528264`**, **`|λ_2(P_{121})| = 0.567168 > |λ_2(P_{11})| = 0.548062`**, and coupled product **`|λ_2(P_{77})| = 0.577802 > max(P_7, P_{11})`** (while `m ∈ {25, 35, 55}` inherit `P_5 = 0.700696` and climb monotonically in `|λ_3|`: `0.491887 (5) < 0.514755 (25) < 0.585985 (35) < 0.620756 (55)`; `σ_2(C_m^2)` climbs `0.532356 (5) → 0.767655 (121)`).
+  - Across `1,000 × 1,500`-bit compressed triples `(x, x+1, x+2)` up to `t ≤ 2,000`: `c^{(2)}_{ab} = 799/1000` (med `18` steps), `c^{(2)}_{bc} = 813/1000`, **`c^{(3)}_{2000} = 703/1000` (med `102` steps)**, and **`o_a == o_b == o_c` holds for `703/703 = 100.0%` of triple coalescences**.
+- **Front 2 — `[EY2]` Unbounded `m = 21 [21..31]` (`[5..31]` Closure), `m = 22 [5..19]`, & DR `9x±1 (≤ 300)`, `11x±1 (≤ 350)`**:
+  - `m = 21 [21..31]` (`6` moduli, `12` signs; closes `[5..31]`): `max_B_min = (254, '23x+1 (K=95)')`, `B>1=12`, **`0` primitive `21`-cycles** (`sub=[]`, `1 {1}`).
+  - `m = 22 [5..19]` (`8` moduli, `16` signs): `max_B_min = (78, '5x-1 (K=51)')`, `B>1=16`, **`0` primitive `22`-cycles** (`sub=[(5, '+', 2, (1, 3))]`, `5 {1}`).
+  - DR: `9x±1 (≤ 300)` (`max_B = 16,631` at `9x+1 (k=153,K=485)`, ONLY `9x-1 {1}`); `11x±1 (≤ 350)` (`max_B = 4,711` at `11x+1 (k=37,K=128)`, `0` cycles).
+- **Front 3 — `[EY3]` `225k`-Sign Census `[200,003..225,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5`)**:
+  - Only `2/25,000` signs have `B_min > 1` (`[('208063x+1', 2), ('220435x+1', 2)]`); **`0/25,000` cycles (ZERO even `{1}`)**, closing **`112,500` odd moduli = `225,000` signs `[3..225,001]`**.
+- **Front 4 — `[EY4]` Exact Asymptotic `OPT K*(B)` Sieve Cost Curve (`[10^5..10^{15}]` & `2^{71}`)**:
+  - Drop-sieve effective density `rho_K = |surv_K|/2^K · (2/3)` decays `0.058594 (K=10) → 0.014611 (K=24)` (fit `0.1464 · 0.90605^K`, max rel err `7.19%`), yielding exact `OPT K*(B) = [11, 14, 17, 19, 22, 24]` over `B = 10^5..10^{10}` (`K*(B) ~ 2.70 · log_{10}(B) - 2.30`, saturating at `K=24` `eff_frac = 0.014611` through `10^{15}` `W = 14,611,053,952,003`).
+  - Unconstrained model across the `3x+1` CF ladder to Barina `2^{71}`: `15,601` (`pred K*=21, W=6.318e6`), `47,468` (`23, 2.611e7`), `79,335` (`25, 1.064e8`), `190,537` (`31, 7.842e9`), `q_{15}=10,781,274` (`38, 1.152e12`), **`Barina 2^{71} = 2.361e21` (`pred K*=58, W=1.275e18`)**.
+
+### §11.160 Report EZ (`ez_tower343_coal4_m23_250k_mod2p25_probe.py`) — `P_{343} / P_{169}` Towers & `4`-Point Coalescence (`800 × 1,500`-bit), `m = 22 [21..31]` / `m = 23 [5..19]` & Direct-Return `800`, **`250,000`-Sign Quarter-Million Milestone `[225,003..250,001]`**, & Vectorized `mod 2^{25}` Sieve (`9.61s`, `EXIT=0`)
+- **Script & Output**: [ez_tower343_coal4_m23_250k_mod2p25_probe.py](file:///Users/tony/math/experiments/ez_tower343_coal4_m23_250k_mod2p25_probe.py) → [ez_tower343_coal4_m23_250k_mod2p25_out.txt](file:///Users/tony/math/experiments/ez_tower343_coal4_m23_250k_mod2p25_out.txt).
+- **Front 1 — `[EZ1]` Prime-Power Towers `P_{7,49,343}` & `P_{13,169}` + `4`-Point Quadruple Coalescence**:
+  - `7`-adic tower saturates sharply `< 0.60`: `P_7 (ord=3)`: `|λ_2|=0.528264, σ_2(C^2)=0.630602` → `P_{49} (21)`: `0.571742, 0.698867` (`+0.043478`) → **`P_{343} (147)`: `|λ_2|=0.581010, σ_2(C^2)=0.816040`** (`+0.009268`); `13`-adic tower locks immediately: `P_{13} (12)` & **`P_{169} (156)` BOTH have `|λ_2|=0.616486, |λ_3|=0.595653`** while `σ_2(C^2)` climbs `0.579105 → 0.779078`.
+  - Across `800 × 1,500`-bit compressed quadruples `(x, x+1, x+2, x+3)` up to `t ≤ 2,000`: `c^{(2)} = 647/800`, `c^{(3)} = 568/800`, **`c^{(4)} = 499/800` (med `256` steps)**, and **`o_a == o_b == o_c == o_d` holds for `499/499 = 100.0%` of 4-point coalescences**.
+- **Front 2 — `[EZ2]` Unbounded `m = 22 [21..31]` (`[5..31]` Closure), `m = 23 [5..19]`, & DR `5x±1 (≤ 800)`, `11x±1 (≤ 400)`**:
+  - `m = 22 [21..31]` (`6` moduli, `12` signs; closes `[5..31]`): `max_B_min = (134, '31x+1 (K=109)')`, `B>1=12`, **`0` primitive `22`-cycles** (`sub=[]`, `1 {1}`).
+  - `m = 23 [5..19]` (`8` moduli, `16` signs): `max_B_min = (168, '17x-1 (K=94)')`, `B>1=16`, **`0` primitive `23`-cycles** (`sub=[]`, `5 {1}`).
+  - DR: **`5x±1 (1 ≤ C.K ≤ 800)`** (`max_B = (789,534, '5x+1 (k=643,K=1493)')`, plus `5x-1` `k=789` cliff `B_min = 179,702` cleared via `B=18` NumPy multi-limb): ONLY `{1,3},{13,33,83},{17,43,27}` & `5x-1 {1}`; **`11x±1 (1 ≤ C.K ≤ 400)`**: `max_B = (4,711, '11x+1 (k=37,K=128)')`, `0` cycles.
+- **Front 3 — `[EZ3]` `250,000`-Sign Quarter-Million Milestone `[225,003..250,001]` (`12,500` Moduli, `25,000` Signs, `m ≤ 5`)**:
+  - Only `1/25,000` signs has `B_min > 1` (`[('228209x+1', 2)]`); **`0/25,000` cycles (ZERO even `{1}`)**, closing **`125,000` odd moduli = `250,000` quarter-million signs `[3..250,001]`**!
+- **Front 4 — `[EZ4]` Vectorized `3x+1 mod 2^{25}` Drop-Sieve (`33,554,432` States)**:
+  - Survivors `K=21..25 = [(21, 59059), (22, 105670), (23, 198892), (24, 367699), (25, 654280)]`, yielding **`exact rho_{25} = 0.012999`** (`1.300%` of `[1..B]`, `-11.03%` vs `K=24`'s `0.014611`) and `K=10..25` exponential fit `rho_K ~ 0.1443 · 0.90695^K`; at `B = 10^{12}`, `K=24 W = 14,619,477,935` drops to **`K=25 W = 13,016,250,940` (`-1,603,226,995` work)**.
+
+
+
+
+
+
+
+
+
 
 
 

@@ -268,3 +268,23 @@ public import Collatz.SupercriticalElementaryCyclesMod1024SieveAndRealGliders
 public import Collatz.ThousandOddStepCyclesMod1024AndHundredFiftyThreeToThreeHundredOneZeroPNT
 public import Collatz.HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles
 
+-- Phase 19 (Stages 210–227 — 830,575-Library-LOC & 19,139-Axioms Checkpoint): Zero-PNT Higher Odd-Step Barriers (`mod 16384` `C.K ≤ 4,000` / `5,000` / `6,290` & `mod 32768` `OPT K = 15` `C.K ≤ 8,285`), Complete `[303..1,251]` Odd-`a` Route-C Censuses, Unbounded Elementary `k = 3..12` & `[10,003..30,001]` / Direct-Return `≤ 200` Closures, Mersenne & Gap-Binomial Pair Coalescence (`c_24` / `AP(443)`), Haar–Lyapunov / Barina CF Barriers & Ternary Sidebands, Two-Point Valuation Coupling & Dual Syracuse `3^m`-Nilpotency, Nilpotent `B_{back}` Mixing & `𝔽_p` Coset Rotational DFT Symmetries, Class-Number-1 Heegner Repellers / Stark–Heegner Lattice / Real Quadratic Pell Indefiniteness, & Complete `24`-Element Binary Tetrahedral `2T` + `D_4` Quaternionic Critical Radius
+public import Collatz.FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT
+public import Collatz.MersenneGateCoalescencePhaseTransitionAndAPDensity
+public import Collatz.UnboundedThreeOddStepThousandAndDirectHundredZeroPNT
+public import Collatz.GapBinomialCoalescenceOrderBoundAndSporadicGates
+public import Collatz.FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT
+public import Collatz.UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT
+public import Collatz.HaarLyapunovBarinaCFBarriersAndSidebands
+public import Collatz.TwoPointValuationCouplingDriftAndDualSyracuseDuality
+public import Collatz.SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT
+public import Collatz.UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT
+public import Collatz.HeegnerClassOneObstructionAndCriticalRepeller
+public import Collatz.NilpotentModularMixingAndAdicBiasDuality
+public import Collatz.StarkHeegnerCompleteLatticeAndPrimeSplittingDuality
+public import Collatz.RealQuadraticPellUnitNormIndefinitenessAndConductorDuality
+public import Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius
+public import Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation
+public import Collatz.EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT
+public import Collatz.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT
+

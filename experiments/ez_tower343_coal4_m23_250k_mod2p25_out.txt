@@ -1,0 +1,27 @@
+======================================================================================================
+REPORT EZ: P_{343}/P_{169} TOWERS & 4-PT COALESCENCE, m=22/23 & DR800, 250K-SIGN CENSUS, & mod 2^{25}
+======================================================================================================
+
+[EZ1] PRIME-POWER TOWERS P_{p^e} & 4-POINT COALESCENCE (800 x 1,500-bit, t <= 2,000)
+  * m=  7 (ord=  3): |lambda_2|=0.528264, |lambda_3|=0.528264, sigma_2(C^2)=0.630602
+  * m= 49 (ord= 21): |lambda_2|=0.571742, |lambda_3|=0.571742, sigma_2(C^2)=0.698867
+  * m=343 (ord=147): |lambda_2|=0.581010, |lambda_3|=0.581010, sigma_2(C^2)=0.816040
+  * m= 13 (ord= 12): |lambda_2|=0.616486, |lambda_3|=0.595653, sigma_2(C^2)=0.579105
+  * m=169 (ord=156): |lambda_2|=0.616486, |lambda_3|=0.595653, sigma_2(C^2)=0.779078
+  * 4-Point Coalescence (800 x 1,500-bit, t <= 2,000): c^(2)=647/800, c^(3)=568/800, c^(4)=499/800 (med=256 steps), o_a==o_b==o_c==o_d: 499/499 (100.0%!)
+
+[EZ2] UNBOUNDED m = 22 [21..31], m = 23 [5..19], & DIRECT-RETURN 5x+-1 (<=800), 11x+-1 (<=400)
+  * m=22 [21..31] (6 moduli, 12 signs; closes [5..31]): max_B_min=(134, '31x+1 (K=109)'), B>1=12, 0 primitive 22-cycles! (sub=[], 1 {1})
+  * m=23 [5..19] (8 moduli, 16 signs): max_B_min=(168, '17x-1 (K=94)'), B>1=16, 0 primitive 23-cycles! (sub=[], 5 {1})
+  * DR 5x+-1 (1<=C.K<=800): max_B=(789534, '5x+1 (k=643,K=1493)'), cycs=[('5x+1', [(2, (1, 3)), (3, (13, 33, 83)), (3, (17, 43, 27))]), ('5x-1', [(1, (1,))])]
+  * DR 11x+-1 (1<=C.K<=400): max_B=(4711, '11x+1 (k=37,K=128)'), cycs=[]
+
+[EZ3] [225,003..250,001] 250,000-SIGN QUARTER-MILLION MILESTONE (12,500 MODULI, 25,000 SIGNS)
+  * [225,003..250,001] (12,500 moduli, 25,000 signs, B_min>1=1/25,000 [('228209x+1', 2)]):
+    0/25,000 cycles (ZERO even {1}), CLOSING 125,000 ODD MODULI = 250,000 QUARTER-MILLION SIGNS [3..250,001]!!
+
+[EZ4] VECTORIZED 3x+1 mod 2^{25} DROP-SIEVE (33,554,432 STATES -> EXACT rho_{25})
+  * K=21..25 Survivors: [(21, 59059), (22, 105670), (23, 198892), (24, 367699), (25, 654280)] | exact rho_25 = 0.012999 (1.300% of [1..B]; -11.03% vs K=24's 0.014611)
+  * K=10..25 Exponential Fit: rho_K ~ 0.1443 * 0.90695^K | B=10^12: K=24 W=14,619,477,935 -> K=25 W=13,016,250,940 (-1,603,226,995 work!)
+
+ALL REPORT EZ ASSERTIONS PASSED | elapsed = 9.61s (< 10.0s)

@@ -198,6 +198,24 @@ import Collatz.QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC
 import Collatz.SupercriticalElementaryCyclesMod1024SieveAndRealGliders
 import Collatz.ThousandOddStepCyclesMod1024AndHundredFiftyThreeToThreeHundredOneZeroPNT
 import Collatz.HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles
+import Collatz.FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT
+import Collatz.MersenneGateCoalescencePhaseTransitionAndAPDensity
+import Collatz.UnboundedThreeOddStepThousandAndDirectHundredZeroPNT
+import Collatz.GapBinomialCoalescenceOrderBoundAndSporadicGates
+import Collatz.FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT
+import Collatz.UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT
+import Collatz.HaarLyapunovBarinaCFBarriersAndSidebands
+import Collatz.TwoPointValuationCouplingDriftAndDualSyracuseDuality
+import Collatz.SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT
+import Collatz.UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT
+import Collatz.HeegnerClassOneObstructionAndCriticalRepeller
+import Collatz.NilpotentModularMixingAndAdicBiasDuality
+import Collatz.StarkHeegnerCompleteLatticeAndPrimeSplittingDuality
+import Collatz.RealQuadraticPellUnitNormIndefinitenessAndConductorDuality
+import Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius
+import Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation
+import Collatz.EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT
+import Collatz.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -38911,5 +38929,8730 @@ private theorem verify208_master_capstone_raw :
 #print axioms HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.unbounded_k3_3_to_101_classification
 #print axioms HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.unbounded_3xpm1_k3_to_7_classification
 #print axioms HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz_half_int_fixed_points_and_elementary_unbounded_cycles_master
+
+-- ============================================================================
+-- Section 210: Elementary mod 16384 (3x+1 ≤ 4,295) & [303..551] Route-C Census
+-- ============================================================================
+
+private theorem verify210_mod16384_3x_plus_1_4295_raw :
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4295 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 3630 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 2965 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 2300 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4295 →
+      ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) :=
+  ⟨FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_4295_odd_steps_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_3630_odd_steps_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_2965_odd_steps_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_2300_odd_steps_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_4295_odd_steps_all_iterates_one⟩
+
+private theorem verify210_mCycle_le_4295_raw :
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 4295 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 3630 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 2965 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 2300 → ∀ i, C.x i = 1) :=
+  ⟨FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_4295_odd_steps_all_one_zero_pnt,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_3630_odd_steps_all_one_zero_pnt,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_2965_odd_steps_all_one_zero_pnt,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_2300_odd_steps_all_one_zero_pnt⟩
+
+private theorem verify210_511p1_and_513m1_classification_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 1, ∀ i, C.t i = 1) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 2 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 3 → False) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 1, ∀ i, C.t i = 1) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 2 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 3 → False) :=
+  ⟨FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m1_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m2_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m3_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m2_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m3_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m1_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m2_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m3_only_one,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m2_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m3_empty⟩
+
+private theorem verify210_303_to_551_census_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 (-1) 3 → False) :=
+  ⟨FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_minus_m3_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_minus_m3_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_minus_m3_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_minus_m3_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_plus_m1_empty,
+   FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_minus_m3_empty⟩
+
+private theorem verify210_master_capstone_raw :
+    ((∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 2300 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 2965 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 3630 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4295 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4295 → ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 2300 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 2965 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 3630 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 4295 → ∀ i, C.x i = 1)) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 303 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 305 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 307 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 309 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 311 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 313 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 315 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 317 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 319 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 321 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 323 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 325 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 327 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 329 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 331 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 333 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 335 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 337 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 339 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 341 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 343 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 345 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 347 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 349 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 351 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 353 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 355 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 357 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 359 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 361 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 363 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 365 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 367 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 369 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 371 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 373 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 375 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 377 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 379 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 381 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 383 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 385 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 387 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 389 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 391 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 393 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 395 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 397 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 399 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 401 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 403 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 405 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 407 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 409 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 411 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 413 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 415 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 417 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 419 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 421 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 423 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 425 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 427 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 429 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 431 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 433 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 435 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 437 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 439 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 441 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 443 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 445 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 447 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 449 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 451 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 453 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 455 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 457 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 459 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 461 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 463 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 465 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 467 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 469 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 471 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 473 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 475 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 477 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 479 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 481 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 483 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 485 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 487 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 489 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 491 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 493 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 495 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 497 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 499 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 501 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 503 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 505 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 507 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 509 (-1) 3 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 1, ∀ i, C.t i = 1) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 1 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 2 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 1 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 511 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 1 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 1, ∀ i, C.t i = 1) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 2 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 1 3 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 513 (-1) 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 515 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 517 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 519 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 521 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 523 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 525 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 527 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 529 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 531 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 533 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 535 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 537 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 539 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 541 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 543 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 545 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 547 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 549 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 551 (-1) 3 → False))) :=
+  FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_thousand_odd_step_cycles_and_303_to_551_master
+
+#print axioms verify210_mod16384_3x_plus_1_4295_raw
+#print axioms verify210_mCycle_le_4295_raw
+#print axioms verify210_511p1_and_513m1_classification_raw
+#print axioms verify210_303_to_551_census_boundaries_raw
+#print axioms verify210_master_capstone_raw
+
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.cycle_not_dvd_three
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.fpGapOkPlus
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.fpGapOkMinus
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.strip2FastDrop
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrFuelUnif
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.checkOddTreeFuel
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrDropFuel_sound
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.strip2Raw
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrMinRawP
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.stripPairEven
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrMod16384Drop
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrMod16384Drop_sound
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.syrMinRawP_sound
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.dropMask16384
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.checkDropMask16384
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.checkOddMin16384Tree
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.cycle_odd_product_eq_plus
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.elementary_3x_plus_1_odd_step_barrier
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.binPow
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.checkBarrierPlusAux
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_4295_odd_steps_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_2300_odd_steps_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_2965_odd_steps_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_3630_odd_steps_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_x_plus_one_le_4295_odd_steps_all_iterates_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_2300_odd_steps_all_one_zero_pnt
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_2965_odd_steps_all_one_zero_pnt
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_3630_odd_steps_all_one_zero_pnt
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.mCycle_le_4295_odd_steps_all_one_zero_pnt
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eleven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventeen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_nineteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_twenty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_thirty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_forty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_fifty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_sixty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_seventy_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_eighty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.three_hundred_ninety_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eleven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventeen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_nineteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_twenty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_thirty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_forty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_fifty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_sixty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_seventy_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_eighty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_hundred_ninety_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m1_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m2_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_plus_m3_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_eleven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m1_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m2_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirteen_minus_m3_only_one
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_seventeen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_nineteen_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_twenty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_thirty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_three_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_five_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_seven_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_forty_nine_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_plus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_minus_m1_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_plus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_minus_m2_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_plus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.five_hundred_fifty_one_minus_m3_empty
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.elem_mod16384_cycles_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.census_303_to_351_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.census_353_to_401_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.census_403_to_451_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.census_453_to_501_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.census_503_to_551_master
+#print axioms FourThousandOddStepCyclesMod16384AndThreeHundredThreeToFiveHundredFiftyOneZeroPNT.four_thousand_odd_step_cycles_and_303_to_551_master
+
+-- ============================================================================
+-- Section 211: Mersenne Gate Coalescence Phase Transition & Minimal AP Density
+-- ============================================================================
+
+private theorem verify211_universal_mersenne_o1_o2_raw :
+    let cp : ℕ → ℕ → ℕ := fun a n => if n % 2 = 0 then n / 2 else (a * n + 1) / 2
+    let cm : ℕ → ℕ → ℕ := fun a n => if n % 2 = 0 then n / 2 else (a * n - 1) / 2
+    (∀ {a : ℕ}, a % 2 = 1 → 1 ≤ a → ∀ x y : ℕ,
+      (x ≠ y ∧ cp a x = cp a y ↔ ∃ u : ℕ, u % 2 = 1 ∧ ((x = u ∧ y = a * u + 1) ∨ (x = a * u + 1 ∧ y = u))) ∧
+      (x ≠ y ∧ cm a x = cm a y ↔ ∃ u : ℕ, u % 2 = 1 ∧ ((x = u ∧ y = a * u - 1) ∨ (x = a * u - 1 ∧ y = u)))) ∧
+    (∀ {r : ℕ}, 2 ≤ r → ∀ m : ℕ,
+      let a := 2 ^ r - 1
+      ((cp a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r) = (cp a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r + 1)) ∧
+      ((cm a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r - 1) = (cm a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r)) ∧
+      ((cp a)^[2 * r] (m * 2 ^ (2 * r) + 2 ^ (r - 1)) = a ^ 2 * m + 2 ^ (r - 1) ∧
+       (cp a)^[2 * r] (m * 2 ^ (2 * r) + 2 ^ (r - 1) + 1) = a ^ 2 * m + 2 ^ (r - 1))) ∧
+    (∀ {r : ℕ}, 2 ≤ r →
+      let a := 2 ^ r - 1
+      ((2 ^ (r - 1) + 1 : ℕ) : ℝ) / ((2 ^ (2 * r) : ℕ) : ℝ) ≤
+        _root_.lowerNatDensity (fun n : ℕ => ∃ k : ℕ, (cp a)^[k] n = (cp a)^[k] (n + 1)) ∧
+      (1 : ℝ) / ((2 ^ (r + 1) : ℕ) : ℝ) ≤
+        _root_.lowerNatDensity (fun n : ℕ => ∃ k : ℕ, (cm a)^[k] n = (cm a)^[k] (n + 1))) :=
+  ⟨fun ha1 ha2 x y => MersenneGateCoalescencePhaseTransitionAndAPDensity.axb_one_step_collision_iff_gate ha1 ha2 x y,
+   fun hr m => ⟨(MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_gate_coalescence_universal hr m).1,
+                (MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_gate_coalescence_universal hr m).2,
+                MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_compStepPlus_o2_coalesce hr m⟩,
+   fun hr => ⟨(MersenneGateCoalescencePhaseTransitionAndAPDensity.lowerNatDensity_mersenne_coalesce_ge hr).1,
+              (MersenneGateCoalescencePhaseTransitionAndAPDensity.lowerNatDensity_mersenne_coalesce_ge hr).2.2⟩⟩
+
+private theorem verify211_nonmersenne_obstruction_and_separation_raw :
+    (∀ {a : ℤ}, 3 ≤ a → a % 4 = 1 →
+      (¬ ∃ k r, ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair a 1 k r ∧
+        ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 k r = 1) ∧
+      (¬ ∃ k r, ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair a (-1) k r ∧
+        ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a (-1) k r = 1)) ∧
+    (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 1 16 = 6881 ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 (-1) 16 = 6881 ∧
+     (1 : ℝ) / 10 < (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 1 16 : ℝ) / (2 ^ 16 : ℝ)) ∧
+    (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 16 = 161 ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 (-1) 16 = 161 ∧
+     (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 16 : ℝ) / (2 ^ 16 : ℝ) < 3 / 1000 ∧
+     (∀ k, 1 ≤ k → k ≤ 10 →
+       ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 k = 0 ∧
+       ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 (-1) k = 0) ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair 5 1 11 909 ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair 5 (-1) 11 1138) ∧
+    (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 15 1 20 = 40120 ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 15 (-1) 20 = 40120 ∧
+     (3 : ℝ) / 80 < (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 15 1 20 : ℝ) / (2 ^ 20 : ℝ)) ∧
+    (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 13 1 20 = 0 ∧
+     ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 13 (-1) 20 = 0) :=
+  ⟨fun ha3 ha4 => ⟨(MersenneGateCoalescencePhaseTransitionAndAPDensity.non_mersenne_v2_one_no_o1_gate ha3 ha4).1,
+                   (MersenneGateCoalescencePhaseTransitionAndAPDensity.non_mersenne_v2_one_no_o1_gate ha3 ha4).2.1⟩,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_vs_nonmersenne_coalescence_separation⟩
+
+private theorem verify211_ap443_density_and_gates_raw :
+    (19 : ℝ) / 50 < (3113 : ℝ) / 8192 ∧
+    (3113 : ℝ) / 8192 ≤ _root_.lowerNatDensity (fun n : ℕ => ∃ k : ℕ, _root_.compIter k n = _root_.compIter k (n + 1)) ∧
+    (19 : ℝ) / 50 < _root_.lowerNatDensity (fun n : ℕ => ∃ k : ℕ, _root_.compIter k n = _root_.compIter k (n + 1)) ∧
+    (19 : ℝ) / 50 < _root_.lowerNatDensity (fun n : ℕ => ∃ t : ℕ, _root_.collatzIter t n = _root_.collatzIter t (n + 1)) ∧
+    (19 : ℝ) / 50 < _root_.lowerNatDensity (fun n : ℕ => _root_.totalStoppingTime n = _root_.totalStoppingTime (n + 1)) :=
+  ⟨MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50.2.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50.2.2.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50.2.2.2.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50.2.2.2.2.1⟩
+
+private theorem verify211_syr_adjacent_odd_s3_gate_raw :
+    (∀ m : ℕ, _root_.syracuseIter 1 (2 * m + 1) ≠ _root_.syracuseIter 1 (2 * m + 3)) ∧
+    (∀ m : ℕ, (_root_.syracuseIter 2 (2 * m + 1) = _root_.syracuseIter 2 (2 * m + 3) ↔ m = 0 ∨ m = 1)) ∧
+    (∀ k r s : ℕ, 1 ≤ k → 1 ≤ s → s ≤ 2 →
+      ¬ ∀ q : ℕ, _root_.syracuseIter s (2 * (2 ^ k * q + r) + 1) =
+        _root_.syracuseIter s (2 * (2 ^ k * q + r) + 3)) ∧
+    (∀ q : ℕ,
+      _root_.syracuseIter 3 (2 * (64 * q + 24) + 1) = _root_.stripTwos (27 * q + 11) ∧
+      _root_.syracuseIter 3 (2 * (64 * q + 24) + 3) = _root_.stripTwos (27 * q + 11) ∧
+      _root_.syracuseIter 3 (2 * (64 * q + 24) + 1) = _root_.syracuseIter 3 (2 * (64 * q + 24) + 3)) ∧
+    ((1 : ℝ) / 64 ≤ _root_.lowerNatDensity (fun m : ℕ =>
+      ∃ s : ℕ, 1 ≤ s ∧ s ≤ 3 ∧ _root_.syracuseIter s (2 * m + 1) = _root_.syracuseIter s (2 * m + 3))) :=
+  ⟨MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_no_s1_s2.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_no_s1_s2.2.1,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_no_s1_s2.2.2.2,
+   fun q => (MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_s3_m24_mod64.1 q).2.2,
+   MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_s3_m24_mod64.2⟩
+
+private theorem verify211_master_capstone_raw :
+    -- (1) General G_+- gate equivalence & Universal Mersenne o=1, o=2 coalescence + density
+    ((∀ {a : ℕ}, a % 2 = 1 → 1 ≤ a → ∀ x y : ℕ,
+        (x ≠ y ∧ MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a x = MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a y ↔ MersenneGateCoalescencePhaseTransitionAndAPDensity.IsPlusGate a x y) ∧
+        (x ≠ y ∧ MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a x = MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a y ↔ MersenneGateCoalescencePhaseTransitionAndAPDensity.IsMinusGate a x y)) ∧
+      (∀ {r : ℕ}, 2 ≤ r → ∀ m : ℕ,
+        let a := 2 ^ r - 1
+        (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r) =
+          (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r + 1) ∧
+        (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r - 1) =
+          (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a)^[r + 1] (m * 2 ^ (r + 1) + 2 ^ r) ∧
+        (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[2 * r] (m * 2 ^ (2 * r) + 2 ^ (r - 1)) =
+          (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[2 * r] (m * 2 ^ (2 * r) + 2 ^ (r - 1) + 1)) ∧
+      (∀ {r : ℕ}, 2 ≤ r →
+        let a := 2 ^ r - 1
+        ((2 ^ (r - 1) + 1 : ℕ) : ℝ) / ((2 ^ (2 * r) : ℕ) : ℝ) ≤
+          _root_.lowerNatDensity (fun n => ∃ k, (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[k] n = (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus a)^[k] (n + 1)) ∧
+        (1 : ℝ) / ((2 ^ (r + 1) : ℕ) : ℝ) ≤
+          _root_.lowerNatDensity (fun n => ∃ k, (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a)^[k] n = (MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus a)^[k] (n + 1)))) ∧
+    -- (2) Non-Mersenne v_2(a+1)=1 obstruction & 7/15 vs 5/13 separation
+    ((∀ {a : ℤ}, 3 ≤ a → a % 4 = 1 →
+        (¬ ∃ k r, ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair a 1 k r ∧ ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 k r = 1) ∧
+        (¬ ∃ k r, ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair a (-1) k r ∧ ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a (-1) k r = 1)) ∧
+      (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 1 16 = 6881 ∧ (1 : ℝ) / 10 < (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 1 16 : ℝ) / (2 ^ 16 : ℝ)) ∧
+      (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 16 = 161 ∧ (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 16 : ℝ) / (2 ^ 16 : ℝ) < 3 / 1000) ∧
+      (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 15 1 20 = 40120 ∧ (3 : ℝ) / 80 < (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 15 1 20 : ℝ) / (2 ^ 20 : ℝ)) ∧
+      (ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 13 1 20 = 0 ∧ ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 13 (-1) 20 = 0)) ∧
+    -- (3) Minimal 443-AP certificate (> 19/50 = 38%)
+    (MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443List.length = 443 ∧
+      MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie.mass 16 = 24904 ∧
+      (3113 : ℝ) / 8192 ≤ _root_.lowerNatDensity (fun n => ∃ k, _root_.compIter k n = _root_.compIter k (n + 1)) ∧
+      (19 : ℝ) / 50 < _root_.lowerNatDensity (fun n => ∃ k, _root_.compIter k n = _root_.compIter k (n + 1)) ∧
+      (19 : ℝ) / 50 < _root_.lowerNatDensity (fun n => _root_.totalStoppingTime n = _root_.totalStoppingTime (n + 1))) ∧
+    -- (4) Syr^s (2m+1, 2m+3) zero s=1,2 APs & earliest s=3 family m ≡ 24 mod 64
+    ((∀ m : ℕ, _root_.syracuseIter 1 (2 * m + 1) ≠ _root_.syracuseIter 1 (2 * m + 3)) ∧
+      (∀ m : ℕ, 2 ≤ m → _root_.syracuseIter 2 (2 * m + 1) ≠ _root_.syracuseIter 2 (2 * m + 3)) ∧
+      (∀ q : ℕ, _root_.syracuseIter 3 (2 * (64 * q + 24) + 1) = _root_.syracuseIter 3 (2 * (64 * q + 24) + 3)) ∧
+      ((1 : ℝ) / 64 ≤ _root_.lowerNatDensity (fun m : ℕ =>
+        ∃ s : ℕ, 1 ≤ s ∧ s ≤ 3 ∧ _root_.syracuseIter s (2 * m + 1) = _root_.syracuseIter s (2 * m + 3)))) :=
+  MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_gate_coalescence_phase_transition_and_ap_density_master
+
+#print axioms verify211_universal_mersenne_o1_o2_raw
+#print axioms verify211_nonmersenne_obstruction_and_separation_raw
+#print axioms verify211_ap443_density_and_gates_raw
+#print axioms verify211_syr_adjacent_odd_s3_gate_raw
+#print axioms verify211_master_capstone_raw
+
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepMinus
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepPlus_three_eq
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.IsPlusGate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.IsMinusGate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.axb_one_step_collision_iff_gate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.axb_coalesce_passes_through_gate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_compStepPlus_coalesce
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_compStepMinus_coalesce
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_gate_coalescence_universal
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_compStepPlus_o2_coalesce
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.lowerNatDensity_mersenne_coalesce_ge
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.lowerNatDensity_seven_and_fifteen_coalesce
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.er_o_gate_implies_two_pow_dvd
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.non_mersenne_v2_one_no_o1_gate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.five_nine_thirteen_seventeen_no_o1_gate
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.fastAffStepNat
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.fastAffCoalCount
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.fastAffCoalCount_eq_card
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.coalPairCount_eq_fastAffCoalCount
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_vs_nonmersenne_coalescence_separation
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compStepFast
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compIterFast
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.compOddCountFast
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.isCoalAPEntry
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.insert
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.insertAll
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.mem
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.mass
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.depthLe
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.APTrie.merge
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C0
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C1
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C2
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C3
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C4
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C5
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C6
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443C7
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443List
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie0
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie1
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie2
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie3
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie4
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie5
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie6
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie7
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie01
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie23
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie45
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie67
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie03
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie47
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443Trie
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_sound_and_disjoint
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.ap443_lowerNatDensity_gt_19_50
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_no_s1_s2
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.syr_adjacent_odd_s3_m24_mod64
+#print axioms MersenneGateCoalescencePhaseTransitionAndAPDensity.mersenne_gate_coalescence_phase_transition_and_ap_density_master
+
+-- ============================================================================
+-- Section 212: Unbounded 3-Odd-Step [3..1,001], Direct-Return [5..201], & mod 8192 Sieve
+-- ============================================================================
+
+private theorem verify212_unbounded_k3_3_to_1001_raw :
+    (∀ a : ℕ, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b 3,
+        a = 5 ∧ b = 1 ∧
+        ((∃ i₀, c.x i₀ = 13 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 33 ∧
+            c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 83) ∨
+         (∃ i₀, c.x i₀ = 17 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 43 ∧
+            c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 27))) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 5 ∧ b = 1) → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b 3 → False) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        a = 5 ∧ b = 1) :=
+  ⟨UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_three_odd_step_3_to_1001_complete.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_three_odd_step_3_to_1001_complete.2,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_axbMCycle_K3_3_to_1001_complete⟩
+
+private theorem verify212_direct_return_5_to_59_raw :
+    (∀ k : ℕ, 1 ≤ k → k ≤ 100 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 5 1 k,
+      (k = 2 ∧ ∃ i₀, c.x i₀ = 1 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 3) ∨
+      (k = 3 ∧ ∃ i₀, c.x i₀ = 13 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 33 ∧
+        c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 83) ∨
+      (k = 3 ∧ ∃ i₀, c.x i₀ = 17 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 43 ∧
+        c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 27)) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ 100 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 5 (-1) k, k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 9 1 k → False) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ 40 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 9 (-1) k, k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 11 1 k → False) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 11 (-1) k → False) ∧
+    (∀ a : ℕ, 21 ≤ a → a ≤ 59 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 15 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k,
+        ((a = 31 ∧ b = 1) ∨ (a = 33 ∧ b = -1)) ∧ k = 1 ∧ ∃ i₀, c.x i₀ = 1) :=
+  ⟨UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.five_plus_one_le_100_complete,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.five_minus_one_le_100_complete,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.nine_eleven_le_40_complete.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.nine_eleven_le_40_complete.2.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.nine_eleven_le_40_complete.2.2.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.nine_eleven_le_40_complete.2.2.2,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.twenty_one_to_fifty_nine_le_15_complete.1⟩
+
+private theorem verify212_direct_return_61_to_201_axb_raw :
+    (∀ a : ℕ, 61 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k,
+        ((a = 63 ∧ b = 1) ∨ (a = 65 ∧ b = -1)) ∧ k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∧
+    (∀ a : ℕ, 103 ≤ a → a ≤ 201 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k,
+        (((a = 127 ∧ b = 1) ∨ (a = 129 ∧ b = -1)) ∧ k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∨
+        (a = 181 ∧ b = 1 ∧ k = 2 ∧
+          ((∃ i₀, c.x i₀ = 27 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 611) ∨
+           (∃ i₀, c.x i₀ = 35 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 99)))) ∧
+    (∀ a, 103 ≤ a → a ≤ 201 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k, 1 ≤ k → k ≤ 10 → ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      (((a = 127 ∧ b = 1) ∨ (a = 129 ∧ b = -1)) ∧ C.K = 1) ∨
+      (a = 181 ∧ b = 1 ∧ C.K = 2)) :=
+  ⟨UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.sixty_one_to_one_hundred_one_le_10_complete.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.one_hundred_three_to_two_hundred_one_le_10_complete.1,
+   UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.direct_return_sixty_to_two_hundred_axbMCycle_summary.2⟩
+
+private theorem verify212_mod4096_and_8192_sieve_raw :
+    (((Finset.range 2048).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 4096 (2 * i + 1) = true)).card = 1766 ∧
+     ((Finset.range 2048).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 4096 (2 * i + 1) = false)).card = 282) ∧
+    (((Finset.range 2048).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine false 4096 (2 * i + 1) = true)).card = 1766 ∧
+     ((Finset.range 2048).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine false 4096 (2 * i + 1) = false)).card = 282) ∧
+    (((Finset.range 4096).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 8192 (2 * i + 1) = true)).card = 3588 ∧
+     ((Finset.range 4096).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 8192 (2 * i + 1) = false)).card = 508) ∧
+    (((Finset.range 4096).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine false 8192 (2 * i + 1) = true)).card = 3588 ∧
+     ((Finset.range 4096).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine false 8192 (2 * i + 1) = false)).card = 508) ∧
+    (∀ b : ℤ, b = 1 ∨ b = -1 → ∀ x : ℕ, 4097 ≤ x → x % 2 = 1 →
+      UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine (decide (b = 1)) 4096 (x % 4096) = true →
+      ∃ t : ℕ, 1 ≤ t ∧ _root_.compIterPM 3 b t x < x) ∧
+    (∀ b : ℤ, b = 1 ∨ b = -1 → ∀ x : ℕ, 8193 ≤ x → x % 2 = 1 →
+      UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine (decide (b = 1)) 8192 (x % 8192) = true →
+      ∃ t : ℕ, 1 ≤ t ∧ _root_.compIterPM 3 b t x < x) :=
+  UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.mod4096_and_8192_drop_sieve_sound
+
+private theorem verify212_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 5 ∧ b = 1) → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b 3 → False) ∧
+    (∀ k, 1 ≤ k → k ≤ 100 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 5 1 k,
+      (k = 2 ∧ ∃ i₀, c.x i₀ = 1 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 3) ∨
+      (k = 3 ∧ ∃ i₀, c.x i₀ = 13 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 33 ∧
+        c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 83) ∨
+      (k = 3 ∧ ∃ i₀, c.x i₀ = 17 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 43 ∧
+        c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 27)) ∧
+    (∀ k, 1 ≤ k → k ≤ 100 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 5 (-1) k, k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∧
+    (∀ k, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 9 1 k → False) ∧
+    (∀ k, 1 ≤ k → k ≤ 40 → ∀ c : UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 9 (-1) k, k = 1 ∧ ∃ i₀, c.x i₀ = 1) ∧
+    (∀ k, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 11 1 k → False) ∧
+    (∀ k, 1 ≤ k → k ≤ 40 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny 11 (-1) k → False) ∧
+    (∀ a, 21 ≤ a → a ≤ 59 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ ((a = 31 ∧ b = 1) ∨ (a = 33 ∧ b = -1)) →
+      ∀ k, 1 ≤ k → k ≤ 15 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k → False) ∧
+    (∀ a, 61 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ ((a = 63 ∧ b = 1) ∨ (a = 65 ∧ b = -1)) →
+      ∀ k, 1 ≤ k → k ≤ 10 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k → False) ∧
+    (∀ a, 103 ≤ a → a ≤ 201 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ ((a = 127 ∧ b = 1) ∨ (a = 129 ∧ b = -1) ∨ (a = 181 ∧ b = 1)) →
+      ∀ k, 1 ≤ k → k ≤ 10 → UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny a b k → False) ∧
+    (((Finset.range 2048).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 4096 (2 * i + 1) = false)).card = 282 ∧
+     ((Finset.range 4096).filter (fun i => UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine true 8192 (2 * i + 1) = false)).card = 508 ∧
+     (∀ b : ℤ, b = 1 ∨ b = -1 → ∀ x : ℕ, 8193 ≤ x → x % 2 = 1 →
+      UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine (decide (b = 1)) 8192 (x % 8192) = true →
+      ∃ t : ℕ, 1 ≤ t ∧ _root_.compIterPM 3 b t x < x)) :=
+  UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_three_odd_step_thousand_and_direct_hundred_zero_pnt_master
+
+#print axioms verify212_unbounded_k3_3_to_1001_raw
+#print axioms verify212_direct_return_5_to_59_raw
+#print axioms verify212_direct_return_61_to_201_axb_raw
+#print axioms verify212_mod4096_and_8192_sieve_raw
+#print axioms verify212_master_capstone_raw
+
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.SyrOddCycleAny
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.oddPartFuel
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrStepFast
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.oddPartFuel_pow_two_mul
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrOddCycleAny_step_syrStepFast
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.xSeqAny
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.vSeqAny
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.sSumAny
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.ceilLog2PairAux
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkBminAt
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrOddCycleAny_min_lt_at
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkBminRangeExceptAux
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkBminRangeExcept
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrOddCycleAny_min_lt_except
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.directChunk
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.directMacro
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.allTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.allTree_sound
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkOddTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkOddTree_sound
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrOddCycleAny_min_band_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.syrOddCycleAny_period_eq_of_orbit
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.compIterPM_pos_of_pos
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.compIterPM_pow2_mul
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.length_filter_range_add
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.length_filter_range_all_true
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.length_filter_range_all_false
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.axbMCycle_to_syrOddCycleAny_of_minPeriod
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.isPrimitiveOneCyclePM_to_syrOddCycleAny
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.findBmin3
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.direct3CandidateOk
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkDirect3Odds
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkThreeOddSign
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkThreeOddSign_sound
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_three_odd_step_3_to_1001_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.fixed_point_one_3_to_1001_exact
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_axbMCycle_K3_3_to_1001_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.coversOddRange
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.ceilLog2Jump16
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.ceilLog2Fast
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.fastPow
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkBminFast
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkBminRangeExceptFast
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.findBminBin
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.maxTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.maxBminTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkOddPrefixTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkDirectSignAuto
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.checkOddTiles
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.five_plus_one_le_100_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.five_minus_one_le_100_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.nine_eleven_le_40_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.twenty_one_to_fifty_nine_le_15_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.direct_return_hundred_axbMCycle_summary
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.allowed61To101
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.check61ModIdx
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.sixty_one_to_one_hundred_one_le_10_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.allowed103To201
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.check103ModIdx
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.one_hundred_three_to_two_hundred_one_le_10_complete
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.direct_return_sixty_to_two_hundred_axbMCycle_summary
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.halveBothWhileEven
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffineAux
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropsStrictAffine_sound
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.sumTree
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.sumTree_eq_sum
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.dropInd
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.mod4096_and_8192_drop_sieve_sound
+#print axioms UnboundedThreeOddStepThousandAndDirectHundredZeroPNT.unbounded_three_odd_step_thousand_and_direct_hundred_zero_pnt_master
+
+-- ============================================================================
+-- Section 213: Binomial Gap Coalescence, Universal ord_a(2)+1 Bound, & Sporadic Gates
+-- ============================================================================
+
+private theorem verify213_binomial_gap_decomposition_raw :
+    (∀ {a : ℕ}, a % 2 = 1 → ∀ {k : ℕ}, 1 ≤ k →
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k 2 = (1 / 2 : ℚ) * (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) 1 + GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) a) ∧
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) a = 2 * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k 2 - GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) 1) ∧
+    (∀ {a : ℕ}, a % 2 = 1 → ∀ {r k : ℕ}, r ≤ k →
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k (2 ^ r) =
+        (1 / (2 : ℚ) ^ r) *
+          ∑ j ∈ Finset.range (r + 1), (Nat.choose r j : ℚ) * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - r) (a ^ j)) ∧
+    (∀ {a : ℕ}, a % 2 = 1 → ∀ {k : ℕ}, 2 ≤ k →
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k 4 =
+        (1 / 4 : ℚ) * (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 2) 1 + 2 * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 2) a + GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 2) (a ^ 2))) :=
+  ⟨fun {_} ha {_} hk =>
+     ⟨GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_two_eq ha hk,
+      (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_odd_pair_eq ha hk).2⟩,
+   fun {_} ha {_ _} hrk =>
+     GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_pow_two_binomial ha hrk,
+   fun {_} ha {_} hk =>
+     (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_four_and_eight_eq ha).1 hk⟩
+
+private theorem verify213_universal_ord2_lower_bound_raw :
+    let cp : ℕ → ℕ → ℕ := fun a n => if n % 2 = 0 then n / 2 else (a * n + 1) / 2
+    (∀ {a k x : ℕ}, a % 2 = 1 → 3 ≤ a → 1 ≤ k →
+      (cp a)^[k] x = (cp a)^[k] (x + 1) →
+      (∀ j < k, (cp a)^[j] x ≠ (cp a)^[j] (x + 1)) →
+      orderOf (2 : ZMod a) + 1 ≤ k) ∧
+    (∀ {a d k x : ℕ}, a % 2 = 1 → 3 ≤ a → 1 ≤ d → 1 ≤ k →
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal a d k x →
+      (∀ j < k, (cp a)^[j] x ≠ (cp a)^[j] (x + d)) →
+      orderOf (2 : ZMod a) + 1 ≤ k) :=
+  ⟨fun ha ha3 hk hc hm => by
+     rcases GapBinomialCoalescenceOrderBoundAndSporadicGates.coalesce_step_ge_ord2_add_one ha ha3 hk hc hm with ⟨_, _, _, _, _, _, _, _, _, hord⟩
+     exact hord,
+   fun ha ha3 hd hk hg hm => GapBinomialCoalescenceOrderBoundAndSporadicGates.gap_ap_coalesce_step_ge_ord2_add_one ha ha3 hd hk hg hm⟩
+
+private theorem verify213_ramanujan_nagell_91_and_sporadic_o2_raw :
+    let cp : ℕ → ℕ → ℕ := fun a n => if n % 2 = 0 then n / 2 else (a * n + 1) / 2
+    (((2 * 91 - 1) ^ 2 + 7 = 2 ^ 15 ∧ 91 ^ 2 - 91 + 2 = 2 ^ 13) ∧
+     orderOf (2 : ZMod 91) = 12 ∧
+     (∀ m : ℕ, (cp 91)^[14] (m * 2 ^ 14 + 90) = (cp 91)^[14] (m * 2 ^ 14 + 91)) ∧
+     ((1 : ℝ) / 2 ^ 14 ≤ _root_.lowerNatDensity (fun n : ℕ => ∃ t : ℕ, (cp 91)^[t] n = (cp 91)^[t] (n + 1)))) ∧
+    (orderOf (2 : ZMod 21) = 6 ∧
+     (∀ m : ℕ, (cp 21)^[8] (m * 2 ^ 8 + 176) = (cp 21)^[8] (m * 2 ^ 8 + 177)) ∧
+     ((1 : ℝ) / 2 ^ 8 ≤ _root_.lowerNatDensity (fun n : ℕ => ∃ t : ℕ, (cp 21)^[t] n = (cp 21)^[t] (n + 1)))) ∧
+    (orderOf (2 : ZMod 51) = 8 ∧
+     (∀ m : ℕ, (cp 51)^[11] (m * 2 ^ 11 + 1184) = (cp 51)^[11] (m * 2 ^ 11 + 1185)) ∧
+     ((1 : ℝ) / 2 ^ 11 ≤ _root_.lowerNatDensity (fun n : ℕ => ∃ t : ℕ, (cp 51)^[t] n = (cp 51)^[t] (n + 1)))) :=
+  ⟨⟨GapBinomialCoalescenceOrderBoundAndSporadicGates.ramanujan_nagell_91_sporadic_o2_bridge.1,
+    GapBinomialCoalescenceOrderBoundAndSporadicGates.ramanujan_nagell_91_sporadic_o2_bridge.2.1,
+    fun m => (GapBinomialCoalescenceOrderBoundAndSporadicGates.ramanujan_nagell_91_sporadic_o2_bridge.2.2.1 m).2.2,
+    GapBinomialCoalescenceOrderBoundAndSporadicGates.ramanujan_nagell_91_sporadic_o2_bridge.2.2.2.2⟩,
+   ⟨GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.1.1,
+    fun m => (GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.1.2.1 m).2.2,
+    GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.1.2.2.2⟩,
+   ⟨GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.2.1,
+    fun m => (GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.2.2.1 m).2.2,
+    GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges.2.2.2.2⟩⟩
+
+private theorem verify213_inversions_and_three_pow_spectrum_raw :
+    (orderOf (2 : ZMod 5) = 4 ∧
+      (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 5 5 8 (m * 256 + 230)) ∧
+      (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 5 2 9 (m * 512 + 399)) ∧
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 5 16 1 = 161 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 5 16 2 = 416 ∧
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 1 < GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 2 ∧
+      2 * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 1 < GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 2) ∧
+    (orderOf (2 : ZMod 11) = 10 ∧
+      (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 11 11 14 (m * 16384 + 12520)) ∧
+      (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 11 2 15 (m * 32768 + 11213)) ∧
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 11 16 1 = 0 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 11 16 2 = 2 ∧
+      GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 11 16 1 < GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 11 16 2) ∧
+    (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 1 = 25241 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 3 = 9103 ∧
+     GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 9 = 4960 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 27 = 2160 ∧
+     GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 81 = 605 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 243 = 93 ∧
+     GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 729 = 11) :=
+  by
+    rcases GapBinomialCoalescenceOrderBoundAndSporadicGates.five_and_eleven_gap_inversion_witnesses with
+      ⟨⟨h5o, h5g1, _, h5g2, _, _, _, h5c1, h5c2, _, _, h5lt1, h5lt2⟩,
+       ⟨h11o, h11g1, _, h11g2, _, _, _, h11c1, h11c2, _, h11lt⟩⟩
+    rcases GapBinomialCoalescenceOrderBoundAndSporadicGates.three_pow_spectrum_k16 with
+      ⟨t1, t3, t9, t27, t81, t243, t729, _⟩
+    exact ⟨⟨h5o, h5g1, h5g2, h5c1, h5c2, h5lt1, h5lt2⟩,
+      ⟨h11o, h11g1, h11g2, h11c1, h11c2, h11lt⟩,
+      ⟨t1, t3, t9, t27, t81, t243, t729⟩⟩
+
+private theorem verify213_master_capstone_raw :
+    -- (1) Exact 1-step & arbitrary-r binomial decomposition [ED1] + [EF2]
+    ((∀ {a : ℕ}, a % 2 = 1 → ∀ {k : ℕ}, 1 ≤ k →
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k 2 = (1 / 2 : ℚ) * (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) 1 + GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) a) ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) a = 2 * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k 2 - GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - 1) 1) ∧
+      (∀ {a : ℕ}, a % 2 = 1 → ∀ {r k : ℕ}, r ≤ k →
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a k (2 ^ r) =
+          (1 / (2 : ℚ) ^ r) *
+            ∑ j ∈ Finset.range (r + 1), (Nat.choose r j : ℚ) * GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb a (k - r) (a ^ j))) ∧
+    -- (2) Universal algebraic ord_a(2) + 1 lower bound [EA1] + [EE1]
+    ((∀ {a k x : ℕ}, a % 2 = 1 → 3 ≤ a → 1 ≤ k →
+        (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[k] x = (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[k] (x + 1) →
+        (∀ j < k, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[j] x ≠ (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[j] (x + 1)) →
+        orderOf (2 : ZMod a) + 1 ≤ k) ∧
+      (∀ {a d k x : ℕ}, a % 2 = 1 → 3 ≤ a → 1 ≤ d → 1 ≤ k →
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal a d k x →
+        (∀ j < k, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[j] x ≠ (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus a)^[j] (x + d)) →
+        orderOf (2 : ZMod a) + 1 ≤ k)) ∧
+    -- (3) Ramanujan-Nagell 91 + sporadic o=2 (21, 51) + inversions (5, 11) + a=3 spectrum
+    (((2 * 91 - 1) ^ 2 + 7 = 2 ^ 15 ∧ 91 ^ 2 - 91 + 2 = 2 ^ 13 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.ord2Mod 91 = 12 ∧
+        (∀ m : ℕ, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 91)^[14] (m * 2 ^ 14 + 90) = (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 91)^[14] (m * 2 ^ 14 + 91)) ∧
+        (1 : ℝ) / 2 ^ 14 ≤
+          _root_.lowerNatDensity (fun n : ℕ => ∃ t : ℕ, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 91)^[t] n = (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 91)^[t] (n + 1))) ∧
+      (GapBinomialCoalescenceOrderBoundAndSporadicGates.ord2Mod 21 = 6 ∧
+        (∀ m : ℕ, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 21)^[8] (m * 2 ^ 8 + 176) = (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 21)^[8] (m * 2 ^ 8 + 177)) ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.ord2Mod 51 = 8 ∧
+        (∀ m : ℕ, (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 51)^[11] (m * 2 ^ 11 + 1184) = (GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus 51)^[11] (m * 2 ^ 11 + 1185))) ∧
+      ((∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 5 5 8 (m * 256 + 230)) ∧ (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 5 2 9 (m * 512 + 399)) ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 5 16 1 = 161 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 5 16 2 = 416 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 1 < GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 5 16 2) ∧
+      ((∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 11 11 14 (m * 16384 + 12520)) ∧ (∀ m : ℕ, GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal 11 2 15 (m * 32768 + 11213)) ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 11 16 1 = 0 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 11 16 2 = 2 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 11 16 1 < GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb 11 16 2) ∧
+      (GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 1 = 25241 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 3 = 9103 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 9 = 4960 ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 27 = 2160 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 81 = 605 ∧ GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 243 = 93 ∧
+        GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount 3 16 729 = 11)) :=
+  GapBinomialCoalescenceOrderBoundAndSporadicGates.gap_binomial_coalescence_order_bound_and_sporadic_gates_master
+
+#print axioms verify213_binomial_gap_decomposition_raw
+#print axioms verify213_universal_ord2_lower_bound_raw
+#print axioms verify213_ramanujan_nagell_91_and_sporadic_o2_raw
+#print axioms verify213_inversions_and_three_pow_spectrum_raw
+#print axioms verify213_master_capstone_raw
+
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddCountPlus
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddStepsPlus
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.IsGapCoal
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus_three_eq
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus_eq_affCompStep
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus_iter_eq_affCompIter
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddCountPlus_eq_affCompOddCount
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddStepsPlus_eq_affCompOddSteps
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddStepsPlus_length
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddCountPlus_succ_right
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddCountPlus_add
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compOddCountPlus_add_two_pow_mul
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.compStepPlus_iter_add_two_pow_mul
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.isGapCoal_add_two_pow_mul
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.isGapCoal_mod
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.isGapCoal_mono
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount_one_eq_coalPairCount
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.lowerNatDensity_ge_of_coalGapProb
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount_two_mul
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_two_eq
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_odd_pair_eq
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount_pow_two_mul
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_pow_two_binomial
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapProb_four_and_eight_eq
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.ord2Mod
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.two_pow_mul_compStepPlus_iter
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalesce_step_ge_ord2_add_one
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.gap_ap_coalesce_step_ge_ord2_add_one
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.fastGapStepNat
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.fastGapCoalCount
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.fastGapCoalCount_eq_card
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.coalGapCount_eq_fastGapCoalCount
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.ramanujan_nagell_91_sporadic_o2_bridge
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.sporadic_o2_twenty_one_and_fifty_one_bridges
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.five_and_eleven_gap_inversion_witnesses
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.three_pow_spectrum_k16
+#print axioms GapBinomialCoalescenceOrderBoundAndSporadicGates.gap_binomial_coalescence_order_bound_and_sporadic_gates_master
+
+-- ============================================================================
+-- Section 214: Elementary mod 16384 (3x+1 ≤ 5,625) & [553..751] Route-C Census
+-- ============================================================================
+
+private theorem verify214_mod16384_3x_plus_1_5625_raw :
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4960 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 5625 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4960 →
+      ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 5625 →
+      ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) :=
+  ⟨FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_4960_odd_steps_only_one,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_5625_odd_steps_only_one,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_4960_odd_steps_all_iterates_one,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_5625_odd_steps_all_iterates_one⟩
+
+private theorem verify214_mCycle_le_5625_raw :
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 4960 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 5625 → ∀ i, C.x i = 1) :=
+  ⟨FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.mCycle_le_4960_odd_steps_all_one_zero_pnt,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.mCycle_le_5625_odd_steps_all_one_zero_pnt⟩
+
+private theorem verify214_553_to_651_census_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 (-1) 3 → False) :=
+  ⟨FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_plus_m1_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_minus_m3_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_plus_m1_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_minus_m3_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_plus_m1_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_minus_m3_empty⟩
+
+private theorem verify214_653_to_751_census_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 1 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 (-1) 3 → False) :=
+  ⟨FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_plus_m1_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_minus_m3_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_plus_m1_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_plus_m3_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_minus_m3_empty,
+   FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_minus_m3_empty⟩
+
+private theorem verify214_master_capstone_raw :
+    ((∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4960 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 5625 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 4960 → ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 5625 → ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 4960 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 5625 → ∀ i, C.x i = 1)) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 553 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 555 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 557 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 559 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 561 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 563 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 565 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 567 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 569 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 571 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 573 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 575 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 577 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 579 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 581 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 583 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 585 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 587 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 589 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 591 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 593 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 595 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 597 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 599 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 601 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 603 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 605 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 607 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 609 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 611 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 613 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 615 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 617 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 619 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 621 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 623 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 625 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 627 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 629 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 631 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 633 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 635 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 637 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 639 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 641 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 643 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 645 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 647 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 649 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 651 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 653 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 655 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 657 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 659 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 661 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 663 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 665 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 667 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 669 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 671 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 673 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 675 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 677 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 679 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 681 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 683 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 685 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 687 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 689 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 691 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 693 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 695 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 697 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 699 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 701 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 703 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 705 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 707 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 709 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 711 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 713 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 715 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 717 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 719 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 721 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 723 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 725 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 727 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 729 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 731 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 733 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 735 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 737 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 739 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 741 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 743 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 745 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 747 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 749 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 751 (-1) 3 → False))) :=
+  FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_thousand_odd_step_cycles_and_553_to_751_master
+
+#print axioms verify214_mod16384_3x_plus_1_5625_raw
+#print axioms verify214_mCycle_le_5625_raw
+#print axioms verify214_553_to_651_census_boundaries_raw
+#print axioms verify214_653_to_751_census_boundaries_raw
+#print axioms verify214_master_capstone_raw
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.cycle_not_dvd_three
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.SCALE50
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.pow2Chunk50
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.checkFareyBracket50
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.fpGapOkPlus
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.fpGapOkMinus
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.strip2FastDrop
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrFuelUnif
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.checkOddTreeFuel
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrDropFuel_sound
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.strip2Raw
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrMinRawP
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.stripPairEven
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrMod16384Drop
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrMod16384Drop_sound
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.syrMinRawP_sound
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.dropMask16384
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.checkDropMask16384
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.checkOddMin16384Tree
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.cycle_odd_product_eq_plus
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.elementary_3x_plus_1_odd_step_barrier
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.binPow
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.checkBarrierPlusAux
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_5625_odd_steps_only_one
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_4960_odd_steps_only_one
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_4960_odd_steps_all_iterates_one
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.three_x_plus_one_le_5625_odd_steps_all_iterates_one
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.mCycle_le_4960_odd_steps_all_one_zero_pnt
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.mCycle_le_5625_odd_steps_all_one_zero_pnt
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_fifty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_sixty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_seventy_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_eighty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_hundred_ninety_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eleven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventeen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_nineteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_twenty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_thirty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_forty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_fifty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_sixty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_seventy_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_eighty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.six_hundred_ninety_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_eleven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_seventeen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_nineteen_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_twenty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_thirty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_three_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_five_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_seven_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_forty_nine_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_plus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_minus_m1_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_plus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_minus_m2_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_plus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.seven_hundred_fifty_one_minus_m3_empty
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.elem_mod16384_5625_master
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.census_553_to_601_master
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.census_603_to_651_master
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.census_653_to_701_master
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.census_703_to_751_master
+#print axioms FiveThousandOddStepCyclesAndFiveHundredFiftyThreeToSevenFiftyOneZeroPNT.five_thousand_odd_step_cycles_and_553_to_751_master
+
+-- ============================================================================
+-- Section 215: Unbounded k=4..8 & Direct-Return [13..19], [203..351] (Zero-PNT)
+-- ============================================================================
+
+private theorem verify215_unbounded_k4_k5_raw :
+    (∀ a : ℕ, 3 ≤ a → a ≤ 2001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 4 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 2001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧
+        (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨ C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 5 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 5 → C.t ⟨0, C.hm⟩ = 1) :=
+  ⟨UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_odd_step_3_to_2001_complete,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_odd_step_axbMCycle_3_to_2001.2,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_five_odd_step_3_to_1001_complete,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_five_odd_step_axbMCycle_3_to_1001.2⟩
+
+private theorem verify215_unbounded_k6_k7_k8_raw :
+    (∀ a : ℕ, 3 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 6 → False) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 7,
+        a = 3 ∧ b = -1 ∧
+        ∃ i₀ : Fin 7, ∀ j : Fin 7,
+          c.x (FiveAndSevenXOneTwoAndThreeCycles.shiftIdx c.hk i₀ j.1) = [17, 25, 37, 55, 41, 61, 91][j.1]) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 7 → False) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 8 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 8 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ = 3)) :=
+  ⟨UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_six_odd_step_3_to_501_complete,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_seven_odd_step_3_to_501_complete,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_seven_odd_step_5_to_501_empty,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_eight_odd_step_5_to_101_complete,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_eight_odd_step_axbMCycle_5_to_101.2⟩
+
+private theorem verify215_direct_return_13_19_and_203_351_raw :
+    (∀ a : ℕ, 13 ≤ a → a ≤ 19 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 35 → ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k,
+        ((a = 15 ∧ b = 1) ∨ (a = 17 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 203 ≤ a → a ≤ 351 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k,
+        ((a = 255 ∧ b = 1) ∨ (a = 257 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) :=
+  ⟨UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.thirteen_to_nineteen_le_35_complete.1,
+   UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.two_hundred_three_to_three_fifty_one_le_10_complete.1⟩
+
+private theorem verify215_axb_syrOddCycleAny_bridge_raw :
+    ∀ a k : ℕ, 3 ≤ a → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩)) :=
+  fun _ _ ha ha_odd _ hb hne =>
+    UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle ha ha_odd hb hne
+
+private theorem verify215_master_capstone_raw :
+    (∀ a : ℕ, 3 ≤ a → a ≤ 2001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 4 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 2001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧
+        (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨ C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 5 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 5 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 6 → False) ∧
+    (∀ a : ℕ, 3 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 7,
+        a = 3 ∧ b = -1 ∧
+        ∃ i₀ : Fin 7, ∀ j : Fin 7,
+          c.x (FiveAndSevenXOneTwoAndThreeCycles.shiftIdx c.hk i₀ j.1) = [17, 25, 37, 55, 41, 61, 91][j.1]) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 7 → False) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b 8 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 8 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ = 3)) ∧
+    (∀ a : ℕ, 13 ≤ a → a ≤ 19 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 35 → ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k,
+        ((a = 15 ∧ b = 1) ∨ (a = 17 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 203 ≤ a → a ≤ 351 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k,
+        ((a = 255 ∧ b = 1) ∨ (a = 257 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a k : ℕ, 3 ≤ a → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩))) :=
+  UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_to_eight_cycles_and_two_hundred_to_three_fifty_master
+
+#print axioms verify215_unbounded_k4_k5_raw
+#print axioms verify215_unbounded_k6_k7_k8_raw
+#print axioms verify215_direct_return_13_19_and_203_351_raw
+#print axioms verify215_axb_syrOddCycleAny_bridge_raw
+#print axioms verify215_master_capstone_raw
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.SyrOddCycleAny
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.oddPartFuel
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrStepFast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.oddPartFuel_pow_two_mul
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_step_syrStepFast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.xSeqAny
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.vSeqAny
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.sSumAny
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.ceilLog2Jump16
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.ceilLog2PairAux
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.ceilLog2Fast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.fastPow
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkBminFast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_min_lt_fast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allTree
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allTree_sound
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.maxTree
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkBminRangeFast
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.walkExactK
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.directExactK
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.directExactK_sound
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.findBminBin
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkFixedKSign
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkFixedKSign_sound
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.directChunk
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.directMacro
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.maxBminTree
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkOddPrefixTree
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkDirectSignAuto
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkDirectSignAuto_sound
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_period_eq_of_orbit
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_k1_min_one
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.compIterPM_pos_of_pos
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.compIterPM_pow2_mul
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.length_filter_range_add
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.length_filter_range_all_true
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.length_filter_range_all_false
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.axbMCycle_to_syrOddCycleAny_minOrbit
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.axbMCycle_to_syrOddCycleAny_of_minPeriod
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_k1_3_to_2001_exact
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allowedK2
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK2ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_k2_3_to_2001_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK4ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_odd_step_3_to_2001_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_odd_step_axbMCycle_3_to_2001
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK5ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_five_odd_step_3_to_1001_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_five_odd_step_axbMCycle_3_to_1001
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allowedK3
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK3ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_k3_3_to_501_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK6ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_six_odd_step_3_to_501_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_six_odd_step_axbMCycle_3_to_501
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allowedK7
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK7ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_seven_odd_step_3_to_501_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_seven_odd_step_5_to_501_empty
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_seven_odd_step_axbMCycle_3_to_501
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.checkK8ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_eight_odd_step_5_to_101_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_eight_odd_step_axbMCycle_5_to_101
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allowed13_19
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.check13_19ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.thirteen_to_nineteen_le_35_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.allowed203_351
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.check203_351ModIdx
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.two_hundred_three_to_three_fifty_one_le_10_complete
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_exists_v_ge_two_of_ne_3m_1
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_to_axbMCycle
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle
+#print axioms UnboundedFourToEightCyclesAndTwoHundredToThreeFiftyZeroPNT.unbounded_four_to_eight_cycles_and_two_hundred_to_three_fifty_master
+
+-- ============================================================================
+-- Section 216: General q-Adic Haar Drift, Barina-Eliahou CF Barriers & Sidebands
+-- ============================================================================
+
+private theorem verify216_haar_thresholds_raw :
+    (∀ {q d : ℕ}, 2 ≤ q → 1 ≤ d →
+      (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift q d < 0 ↔ d ^ (q ^ 2 - 1) < q ^ (2 * q ^ 2)) ∧
+      (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift q d ↔ q ^ (2 * q ^ 2) < d ^ (q ^ 2 - 1))) ∧
+    (∀ {d : ℕ}, 1 ≤ d →
+      (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 d < 0 ↔ d ≤ 6) ∧
+      (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 d ↔ 7 ≤ d)) ∧
+    (∀ {d : ℕ}, 1 ≤ d →
+      (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 d < 0 ↔ d ≤ 11) ∧
+      (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 d ↔ 12 ≤ d)) :=
+  ⟨fun {_ _} hq hd =>
+      ⟨HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_lt_zero_iff hq hd,
+       HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_pos_iff hq hd⟩,
+   fun {_} hd => HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_mod2_dichotomy hd,
+   fun {_} hd => HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_mod3_dichotomy hd⟩
+
+private theorem verify216_cf_barriers_eliahou_barina_raw :
+    ((3 * (294401824310230 : ℝ) + 1) ^ 10781274 <
+        (2 : ℝ) ^ 17087915 * (294401824310230 : ℝ) ^ 10781274) ∧
+    ((3 * ((2 ^ 71 : ℕ) : ℝ) + 1) ^ 6586818670 <
+        (2 : ℝ) ^ 10439860591 * ((2 ^ 71 : ℕ) : ℝ) ^ 6586818670) ∧
+    ((2 : ℝ) ^ 114208327604 * ((2 ^ 71 : ℕ) : ℝ) ^ 72057431991 <
+        (3 * ((2 ^ 71 : ℕ) : ℝ) + 1) ^ 72057431991) ∧
+    ((∀ x, 0 < x → x < 2 ^ 71 → _root_.ReachesOne x) →
+      ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → _root_.syracuseIter k n = n →
+        72057431991 ≤ k ∧ 114208327604 ≤ _root_.syracuseExpSum k n ∧
+          186265759595 ≤ _root_.syracuseCollatzSteps k n) :=
+  HaarLyapunovBarinaCFBarriersAndSidebands.haar_lyapunov_barina_cf_barriers_and_sidebands_master.2.1
+
+private theorem verify216_binomial_065_decay_raw :
+    (∀ (r : ℕ) (f : ℕ → ℝ) (C ρ : ℝ),
+      (∀ j ≤ r, f j ≤ C * ρ ^ j) →
+      HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum r f ≤ C * ((1 + ρ) / 2) ^ r) ∧
+    (∀ (r : ℕ) (f : ℕ → ℝ) (C : ℝ),
+      (∀ j ≤ r, f j ≤ C * ((3 : ℝ) / 10) ^ j) →
+      HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum r f ≤ C * ((13 : ℝ) / 20) ^ r) ∧
+    (∀ f : ℕ → ℝ,
+      HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum 1 f - f 0 = (f 1 - f 0) / 2) :=
+  ⟨fun _ _ _ _ hf => HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_le_of_geom_bound hf,
+   HaarLyapunovBarinaCFBarriersAndSidebands.binomial_three_adic_065_decay_and_eg1_spectrum.2.1,
+   HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_one_sub_zero⟩
+
+private theorem verify216_dr2_sideband_cascade_raw :
+    (∀ (m : ℕ) (ξ : ZMod (3 ^ (m + 1))),
+      ‖(2 : ℂ) * PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) (2 * ξ) -
+          PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) ξ‖ =
+        ‖PairCoalescenceGatesAndFourierTransferLaw.cSyr m (_root_.projThree m ξ)‖) ∧
+    ((2 : ℂ) * PairCoalescenceGatesAndFourierTransferLaw.cSyr 13 ((3 ^ 12 - 2 ^ 16 : ℕ) : ZMod (3 ^ 13)) -
+        PairCoalescenceGatesAndFourierTransferLaw.cSyr 13 (1030114 : ZMod (3 ^ 13)) =
+      _root_.e3 13 (-(1030114 : ZMod (3 ^ 13))) *
+        PairCoalescenceGatesAndFourierTransferLaw.cSyr 12 (498673 : ZMod (3 ^ 12))) :=
+  ⟨fun m ξ => (HaarLyapunovBarinaCFBarriersAndSidebands.cSyr_sideband_amplitude_eq m ξ).1,
+   HaarLyapunovBarinaCFBarriersAndSidebands.report_dr2_m13_sidebands.2.1.2.2⟩
+
+private theorem verify216_master_capstone_raw :
+    ((∀ {q d : ℕ}, 2 ≤ q → 1 ≤ d →
+        (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift q d < 0 ↔ d ^ (q ^ 2 - 1) < q ^ (2 * q ^ 2)) ∧
+        (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift q d ↔ q ^ (2 * q ^ 2) < d ^ (q ^ 2 - 1))) ∧
+      (∀ {d : ℕ}, 1 ≤ d → (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 d < 0 ↔ d ≤ 6) ∧ (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 d ↔ 7 ≤ d)) ∧
+      (∀ {d : ℕ}, 1 ≤ d → (HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 d < 0 ↔ d ≤ 11) ∧ (0 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 d ↔ 12 ≤ d)) ∧
+      -(180 : ℝ) / 1000 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 5 ∧ HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 2 5 < -(179 : ℝ) / 1000 ∧
+      -(151 : ℝ) / 1000 < HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 10 ∧ HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift 3 10 < -(150 : ℝ) / 1000) ∧
+    (((3 * (294401824310230 : ℝ) + 1) ^ 10781274 <
+        (2 : ℝ) ^ 17087915 * (294401824310230 : ℝ) ^ 10781274) ∧
+      ((3 * ((2 ^ 71 : ℕ) : ℝ) + 1) ^ 6586818670 <
+        (2 : ℝ) ^ 10439860591 * ((2 ^ 71 : ℕ) : ℝ) ^ 6586818670) ∧
+      ((2 : ℝ) ^ 114208327604 * ((2 ^ 71 : ℕ) : ℝ) ^ 72057431991 <
+        (3 * ((2 ^ 71 : ℕ) : ℝ) + 1) ^ 72057431991) ∧
+      ((∀ x, 0 < x → x < 2 ^ 71 → _root_.ReachesOne x) →
+        ∀ {n k : ℕ}, 1 < n → Odd n → 0 < k → _root_.syracuseIter k n = n →
+          72057431991 ≤ k ∧ 114208327604 ≤ _root_.syracuseExpSum k n ∧
+            186265759595 ≤ _root_.syracuseCollatzSteps k n)) ∧
+    ((∀ (r : ℕ) (f : ℕ → ℝ) (C ρ : ℝ),
+        (∀ j ≤ r, f j ≤ C * ρ ^ j) → HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum r f ≤ C * ((1 + ρ) / 2) ^ r) ∧
+      (∀ (r : ℕ) (f : ℕ → ℝ) (C : ℝ),
+        (∀ j ≤ r, f j ≤ C * ((3 : ℝ) / 10) ^ j) → HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum r f ≤ C * ((13 : ℝ) / 20) ^ r) ∧
+      (∀ f : ℕ → ℝ, HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum 1 f - f 0 = (f 1 - f 0) / 2)) ∧
+    ((∀ (m : ℕ) (ξ : ZMod (3 ^ (m + 1))),
+        ‖(2 : ℂ) * PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) (2 * ξ) -
+            PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) ξ‖ =
+          ‖PairCoalescenceGatesAndFourierTransferLaw.cSyr m (_root_.projThree m ξ)‖) ∧
+      (∀ (m b j : ℕ) (ξ : ZMod (3 ^ (m + 1))),
+        (2 : ZMod (3 ^ (m + 1))) * ξ =
+          (b : ZMod (3 ^ (m + 1))) * (3 : ZMod (3 ^ (m + 1))) ^ m -
+            PairCoalescenceGatesAndFourierTransferLaw.dyadRayPos (m + 1) (j + 1) →
+        (2 : ℂ) * PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) (2 * ξ) -
+            PairCoalescenceGatesAndFourierTransferLaw.cSyr (m + 1) ξ =
+          Complex.exp (-2 * Real.pi * Complex.I * (ξ.val : ℂ) / ((3 ^ (m + 1) : ℕ) : ℂ)) *
+            PairCoalescenceGatesAndFourierTransferLaw.cSyr m
+              (PairCoalescenceGatesAndFourierTransferLaw.dyadRayNeg m j)) ∧
+      ((2 : ℂ) * PairCoalescenceGatesAndFourierTransferLaw.cSyr 13 ((3 ^ 12 - 2 ^ 16 : ℕ) : ZMod (3 ^ 13)) -
+          PairCoalescenceGatesAndFourierTransferLaw.cSyr 13 (1030114 : ZMod (3 ^ 13)) =
+        _root_.e3 13 (-(1030114 : ZMod (3 ^ 13))) *
+          PairCoalescenceGatesAndFourierTransferLaw.cSyr 12 (498673 : ZMod (3 ^ 12)))) :=
+  HaarLyapunovBarinaCFBarriersAndSidebands.haar_lyapunov_barina_cf_barriers_and_sidebands_master
+
+#print axioms verify216_haar_thresholds_raw
+#print axioms verify216_cf_barriers_eliahou_barina_raw
+#print axioms verify216_binomial_065_decay_raw
+#print axioms verify216_dr2_sideband_cascade_raw
+#print axioms verify216_master_capstone_raw
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_eq_weighted_sum
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_lt_zero_iff
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_pos_iff
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_mod2_dichotomy
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_mod3_dichotomy
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haarDrift_z_sqrt_minus5_and_plus10_brackets
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.exp_barrier_of_log_margin
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.nat_cert_implies_exp_barrier
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.exp_barrier_fails_of_nat_certs
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.cf_convergent_exp_barriers_and_barina_calibration
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_zero
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_succ
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_mono
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_geom
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_const
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_le_of_geom_bound
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_ge_of_geom_bound
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomialCoalSum_one_sub_zero
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.binomial_three_adic_065_decay_and_eg1_spectrum
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.cSyr_sideband_amplitude_eq
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.sideband_projThree_dyadRay
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.cSyr_dyadRay_sideband_eq
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.report_dr2_m13_sidebands
+#print axioms HaarLyapunovBarinaCFBarriersAndSidebands.haar_lyapunov_barina_cf_barriers_and_sidebands_master
+
+-- ============================================================================
+-- Section 217: 2-Point 2-Adic Coupling, Haar vs Diag Drift & Backward mod 3 Lock
+-- ============================================================================
+
+private theorem verify217_two_point_ultrametric_coupling_raw :
+    (∀ {a s : ℤ}, 0 < a → ∀ {vs : List ℕ} {x₀ x_r y₀ y_r : ℤ}, y₀ ≠ x₀ →
+      TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs x₀ x_r →
+      TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs y₀ y_r →
+      (2 : ℤ) ^ vs.sum * (y_r - x_r) = a ^ vs.length * (y₀ - x₀) ∧
+      (|y_r - x_r| < |y₀ - x₀| ↔ a ^ vs.length < (2 : ℤ) ^ vs.sum)) ∧
+    (∀ {a s x y u : ℤ} {v : ℕ}, a % 2 = 1 → u % 2 = 1 → a * x + s = (2 : ℤ) ^ v * u →
+      (∀ {k : ℕ} {w : ℤ}, v < k → w % 2 = 1 → y - x = (2 : ℤ) ^ k * w →
+        ∃ u' : ℤ, u' % 2 = 1 ∧ a * y + s = (2 : ℤ) ^ v * u' ∧ u' - u = (2 : ℤ) ^ (k - v) * (a * w) ∧ (a * w) % 2 = 1) ∧
+      (∀ {w : ℤ}, w % 2 = 1 → y - x = (2 : ℤ) ^ v * w → (2 : ℤ) ^ (v + 1) ∣ a * y + s) ∧
+      (∀ {k : ℕ} {w : ℤ}, k < v → w % 2 = 1 → y - x = (2 : ℤ) ^ k * w →
+        ∃ u' : ℤ, u' % 2 = 1 ∧ a * y + s = (2 : ℤ) ^ k * u' ∧ (2 : ℤ) ^ k ∣ a * y + s ∧ ¬ ((2 : ℤ) ^ (k + 1) ∣ a * y + s))) :=
+  ⟨fun {_ _} ha {_ _ _ _ _} hne hx hy =>
+      ⟨TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrStepSeq_gap_eq hx hy,
+       (TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrStepSeq_abs_gap_contraction_iff ha hne hx hy).2.1⟩,
+   fun {_ _ _ _ _ _} ha hu hx => (TwoPointValuationCouplingDriftAndDualSyracuseDuality.two_adic_gap_trichotomy ha hu hx).2⟩
+
+private theorem verify217_haar_vs_diag_drift_raw :
+    (∀ {a : ℕ}, 1 ≤ a →
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift a < 0 ↔ a ≤ 3) ∧
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrHaarDrift a < 0 ↔ a ≤ 3) ∧
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift a < 0 ↔ a ≤ 2) ∧
+      (0 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift a ↔ 3 ≤ a)) ∧
+    (-(144 : ℝ) / 1000 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 3 ∧
+      TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 3 < -(143 : ℝ) / 1000) ∧
+    ((111 : ℝ) / 1000 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 5 ∧
+      TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 5 < (112 : ℝ) / 1000) ∧
+    (0 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift 3) :=
+  ⟨fun {_} ha =>
+     ⟨(TwoPointValuationCouplingDriftAndDualSyracuseDuality.drift_sign_dichotomies ha).2.1,
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.drift_sign_dichotomies ha).2.2.2.1,
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.drift_sign_dichotomies ha).2.2.2.2.2.2.1,
+      (TwoPointValuationCouplingDriftAndDualSyracuseDuality.drift_sign_dichotomies ha).2.2.2.2.2.2.2⟩,
+   TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift_ei1_brackets.1,
+   TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift_ei1_brackets.2.1,
+   TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift_ei1_brackets.2.2⟩
+
+private theorem verify217_backward_mod3_parity_lock_raw :
+    (∀ {x y : ℤ} {v : ℕ}, 3 * x + 1 = (2 : ℤ) ^ v * y →
+      (y ≡ 1 [ZMOD 3] ↔ Even v) ∧ (y ≡ 2 [ZMOD 3] ↔ Odd v) ∧ ¬ ((3 : ℤ) ∣ y)) ∧
+    (∀ {x y : ℤ} {v : ℕ}, 3 * x - 1 = (2 : ℤ) ^ v * y →
+      (y ≡ 2 [ZMOD 3] ↔ Even v) ∧ (y ≡ 1 [ZMOD 3] ↔ Odd v) ∧ ¬ ((3 : ℤ) ∣ y)) ∧
+    (∀ (x y : ℤ) (v : ℕ), 3 * x + 1 = (2 : ℤ) ^ v * y ↔ 3 * (-x) - 1 = (2 : ℤ) ^ v * (-y)) ∧
+    (∀ (n : ℕ),
+      (_root_.syracuseStep n % 3 = 1 ↔ Even (_root_.syracuseVal n)) ∧
+      (_root_.syracuseStep n % 3 = 2 ↔ Odd (_root_.syracuseVal n)) ∧
+      ¬ (3 ∣ _root_.syracuseStep n)) :=
+  ⟨fun {_ _ _} h => TwoPointValuationCouplingDriftAndDualSyracuseDuality.backward_syr_plus_mod3_parity_lock h,
+   fun {_ _ _} h => TwoPointValuationCouplingDriftAndDualSyracuseDuality.backward_syr_minus_mod3_parity_lock h,
+   TwoPointValuationCouplingDriftAndDualSyracuseDuality.dual_syracuse_conjugation_and_forward_lock.1,
+   TwoPointValuationCouplingDriftAndDualSyracuseDuality.dual_syracuse_conjugation_and_forward_lock.2⟩
+
+private theorem verify217_nilpotency_and_decoupling_raw :
+    (∀ a m : ℕ, (a : ZMod (a ^ m)) ^ m = 0) ∧
+    (∀ m : ℕ, (3 : ZMod (3 ^ m)) ^ m = 0) ∧
+    (∀ {a k m : ℕ}, m ≤ k → ∀ (x₁ x₂ c : ℤ),
+      ((a ^ k * x₁ + c : ℤ) : ZMod (a ^ m)) = ((a ^ k * x₂ + c : ℤ) : ZMod (a ^ m))) ∧
+    (∀ {k m : ℕ}, m ≤ k → ∀ (x₁ x₂ c : ℤ) {y₁ y₂ : ℤ} {V₁ V₂ : ℕ},
+      (3 : ℤ) ^ k * x₁ + c = (2 : ℤ) ^ V₁ * y₁ →
+      (3 : ℤ) ^ k * x₂ + c = (2 : ℤ) ^ V₂ * y₂ →
+      (((2 : ℤ) ^ V₁ * y₁ : ℤ) : ZMod (3 ^ m)) = (((2 : ℤ) ^ V₂ * y₂ : ℤ) : ZMod (3 ^ m))) :=
+  TwoPointValuationCouplingDriftAndDualSyracuseDuality.pow_nilpotent_and_backward_decoupling
+
+private theorem verify217_master_capstone_raw :
+    ((∀ {a s : ℤ}, 0 < a → ∀ {vs : List ℕ} {x₀ x_r y₀ y_r : ℤ}, y₀ ≠ x₀ →
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs x₀ x_r →
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs y₀ y_r →
+        (2 : ℤ) ^ vs.sum * (y_r - x_r) = a ^ vs.length * (y₀ - x₀) ∧
+        (|y_r - x_r| < |y₀ - x₀| ↔ a ^ vs.length < (2 : ℤ) ^ vs.sum)) ∧
+      (∀ {a s : ℤ}, a % 2 = 1 → ∀ {vs : List ℕ} {x₀ x_r y₀ y_r : ℤ},
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs x₀ x_r →
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq a s vs y₀ y_r → (2 : ℤ) ^ vs.sum ∣ (y₀ - x₀)) ∧
+      (∀ {a s x y u : ℤ} {v : ℕ}, a % 2 = 1 → u % 2 = 1 → a * x + s = (2 : ℤ) ^ v * u →
+        (∀ {k : ℕ} {w : ℤ}, v < k → w % 2 = 1 → y - x = (2 : ℤ) ^ k * w →
+          ∃ u' : ℤ, u' % 2 = 1 ∧ a * y + s = (2 : ℤ) ^ v * u' ∧ u' - u = (2 : ℤ) ^ (k - v) * (a * w)) ∧
+        (∀ {w : ℤ}, w % 2 = 1 → y - x = (2 : ℤ) ^ v * w → (2 : ℤ) ^ (v + 1) ∣ a * y + s) ∧
+        (∀ {k : ℕ} {w : ℤ}, k < v → w % 2 = 1 → y - x = (2 : ℤ) ^ k * w →
+          (2 : ℤ) ^ k ∣ a * y + s ∧ ¬ ((2 : ℤ) ^ (k + 1) ∣ a * y + s)))) ∧
+    ((∀ N : ℕ,
+        ∑ v ∈ Finset.range N, (3 : ℝ) * ((v + 1 : ℕ) : ℝ) / (4 : ℝ) ^ (v + 1) =
+          (4 / 3 : ℝ) - ((3 * N + 4 : ℕ) : ℝ) / (3 * (4 : ℝ) ^ N)) ∧
+      (∀ {a : ℕ}, 1 ≤ a →
+        (TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift a < 0 ↔ a ≤ 3) ∧
+        (TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift a < 0 ↔ a ≤ 2) ∧
+        (0 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift a ↔ 3 ≤ a)) ∧
+      (-(144 : ℝ) / 1000 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 3 ∧
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 3 < -(143 : ℝ) / 1000 ∧
+        (111 : ℝ) / 1000 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 5 ∧
+        TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift 5 < (112 : ℝ) / 1000 ∧
+        0 < TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift 3)) ∧
+    ((∀ {x y : ℤ} {v : ℕ}, 3 * x + 1 = (2 : ℤ) ^ v * y →
+        (y ≡ 1 [ZMOD 3] ↔ Even v) ∧ (y ≡ 2 [ZMOD 3] ↔ Odd v) ∧ ¬ ((3 : ℤ) ∣ y)) ∧
+      (∀ {x y : ℤ} {v : ℕ}, 3 * x - 1 = (2 : ℤ) ^ v * y →
+        (y ≡ 2 [ZMOD 3] ↔ Even v) ∧ (y ≡ 1 [ZMOD 3] ↔ Odd v) ∧ ¬ ((3 : ℤ) ∣ y)) ∧
+      (∀ m : ℕ, (3 : ZMod (3 ^ m)) ^ m = 0) ∧
+      (∀ {k m : ℕ}, m ≤ k → ∀ (x₁ x₂ c : ℤ) {y₁ y₂ : ℤ} {V₁ V₂ : ℕ},
+        (3 : ℤ) ^ k * x₁ + c = (2 : ℤ) ^ V₁ * y₁ →
+        (3 : ℤ) ^ k * x₂ + c = (2 : ℤ) ^ V₂ * y₂ →
+        (((2 : ℤ) ^ V₁ * y₁ : ℤ) : ZMod (3 ^ m)) = (((2 : ℤ) ^ V₂ * y₂ : ℤ) : ZMod (3 ^ m)))) :=
+  TwoPointValuationCouplingDriftAndDualSyracuseDuality.two_point_valuation_coupling_drift_and_dual_syracuse_master
+
+#print axioms verify217_two_point_ultrametric_coupling_raw
+#print axioms verify217_haar_vs_diag_drift_raw
+#print axioms verify217_backward_mod3_parity_lock_raw
+#print axioms verify217_nilpotency_and_decoupling_raw
+#print axioms verify217_master_capstone_raw
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syracuse_one_step_gap_eq
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.SyrStepSeq
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrStepSeq_gap_eq
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrStepSeq_abs_gap_contraction_iff
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrStepSeq_pow_two_dvd
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.two_adic_gap_trichotomy
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrHaarDrift
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.finite_haar_and_diag_valuation_sums
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.finite_drift_truncations_exact
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.drift_sign_dichotomies
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift_lt_zero_iff
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.syrHaarDrift_lt_zero_iff
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.diagCondDrift_lt_zero_iff
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.parityHaarDrift_ei1_brackets
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.no_syracuse_preimage_three_dvd
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.no_syracuse_preimage_three_dvd_nat
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.backward_syr_plus_mod3_parity_lock
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.backward_syr_minus_mod3_parity_lock
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.dual_syracuse_conjugation_and_forward_lock
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.three_pow_nilpotent_zmod
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.pow_nilpotent_and_backward_decoupling
+#print axioms TwoPointValuationCouplingDriftAndDualSyracuseDuality.two_point_valuation_coupling_drift_and_dual_syracuse_master
+
+-- ============================================================================
+-- Section 218: Elementary mod 16384 (3x+1 ≤ 6,290) & [753..1,001] Route-C Census
+-- ============================================================================
+
+private theorem verify218_mod16384_3x_plus_1_6290_raw :
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 6290 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 6290 →
+      ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) :=
+  ⟨SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.three_x_plus_one_le_6290_odd_steps_only_one,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.three_x_plus_one_le_6290_odd_steps_all_iterates_one⟩
+
+private theorem verify218_mCycle_le_6290_raw :
+    ∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 6290 → ∀ i, C.x i = 1 :=
+  SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.mCycle_le_6290_odd_steps_all_one_zero_pnt
+
+private theorem verify218_753_to_851_census_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 1 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 (-1) 3 → False) :=
+  ⟨SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_plus_m1_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_minus_m3_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_plus_m1_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_minus_m3_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_plus_m3_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_minus_m3_empty⟩
+
+private theorem verify218_853_to_1001_census_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 (-1) 3 → False) :=
+  ⟨SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_plus_m1_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_minus_m3_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_plus_m1_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_minus_m3_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_plus_m1_empty,
+   SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_minus_m3_empty⟩
+
+private theorem verify218_master_capstone_raw :
+    ((∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 6290 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 6290 → ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 6290 → ∀ i, C.x i = 1)) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 753 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 755 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 757 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 759 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 761 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 763 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 765 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 767 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 769 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 771 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 773 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 775 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 777 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 779 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 781 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 783 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 785 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 787 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 789 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 791 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 793 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 795 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 797 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 799 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 801 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 803 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 805 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 807 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 809 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 811 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 813 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 815 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 817 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 819 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 821 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 823 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 825 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 827 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 829 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 831 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 833 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 835 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 837 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 839 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 841 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 843 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 845 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 847 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 849 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 851 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 853 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 855 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 857 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 859 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 861 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 863 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 865 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 867 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 869 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 871 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 873 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 875 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 877 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 879 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 881 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 883 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 885 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 887 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 889 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 891 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 893 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 895 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 897 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 899 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 901 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 903 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 905 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 907 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 909 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 911 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 913 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 915 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 917 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 919 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 921 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 923 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 925 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 927 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 929 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 931 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 933 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 935 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 937 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 939 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 941 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 943 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 945 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 947 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 949 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 951 (-1) 3 → False))) ∧
+    (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 953 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 955 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 957 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 959 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 961 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 963 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 965 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 967 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 969 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 971 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 973 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 975 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 977 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 979 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 981 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 983 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 985 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 987 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 989 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 991 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 993 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 995 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 997 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 999 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1001 (-1) 3 → False))) :=
+  SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.six_thousand_two_hundred_ninety_odd_step_and_thousand_one_master
+
+#print axioms verify218_mod16384_3x_plus_1_6290_raw
+#print axioms verify218_mCycle_le_6290_raw
+#print axioms verify218_753_to_851_census_boundaries_raw
+#print axioms verify218_853_to_1001_census_boundaries_raw
+#print axioms verify218_master_capstone_raw
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.cycle_not_dvd_three
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.SCALE50
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.pow2Chunk50
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.checkFareyBracket50
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.fpGapOkPlus
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.fpGapOkMinus
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.strip2FastDrop
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrFuelUnif
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.checkOddTreeFuel
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrDropFuel_sound
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.strip2Raw
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrMinRawP
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.stripPairEven
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrMod16384Drop
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrMod16384Drop_sound
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.syrMinRawP_sound
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.dropMask16384
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.checkDropMask16384
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.checkOddMin16384Tree
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.cycle_odd_product_eq_plus
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.elementary_3x_plus_1_odd_step_barrier
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.binPow
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.checkBarrierPlusAux
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.three_x_plus_one_le_6290_odd_steps_only_one
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.three_x_plus_one_le_6290_odd_steps_all_iterates_one
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.mCycle_le_6290_odd_steps_all_one_zero_pnt
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_fifty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_sixty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_seventy_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_eighty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.seven_hundred_ninety_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eleven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventeen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_nineteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_twenty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_thirty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_forty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_fifty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_sixty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_seventy_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_eighty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.eight_hundred_ninety_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eleven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventeen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_nineteen_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_twenty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_thirty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_forty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_fifty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_sixty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_seventy_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_eighty_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_three_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_five_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_seven_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.nine_hundred_ninety_nine_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_plus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_minus_m1_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_plus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_minus_m2_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_plus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.one_thousand_one_minus_m3_empty
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.elem_mod16384_6290_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.census_753_to_801_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.census_803_to_851_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.census_853_to_901_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.census_903_to_951_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.census_953_to_1001_master
+#print axioms SixThousandTwoHundredNinetyOddStepAndThousandOneZeroPNT.six_thousand_two_hundred_ninety_odd_step_and_thousand_one_master
+
+-- ============================================================================
+-- Section 219: Unbounded k=3,4 ≤ 10,001, k=8,9 Closures & Direct-Return K ≤ 60
+-- ============================================================================
+
+private theorem verify219_unbounded_k3_k4_10001_raw :
+    (∀ a : ℕ, 1003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 3 → False) ∧
+    (∀ a, 1003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+      C.t ⟨0, C.hm⟩ = 1 ∧
+      ((a = 1023 ∧ b = 1) ∨ (a = 1025 ∧ b = -1) ∨
+       (a = 2047 ∧ b = 1) ∨ (a = 2049 ∧ b = -1) ∨
+       (a = 4095 ∧ b = 1) ∨ (a = 4097 ∧ b = -1) ∨
+       (a = 8191 ∧ b = 1) ∨ (a = 8193 ∧ b = -1))) ∧
+    (∀ a : ℕ, 2003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 4 → False) ∧
+    (∀ a, 2003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+      C.t ⟨0, C.hm⟩ = 1 ∧
+      ((a = 2047 ∧ b = 1) ∨ (a = 2049 ∧ b = -1) ∨
+       (a = 4095 ∧ b = 1) ∨ (a = 4097 ∧ b = -1) ∨
+       (a = 8191 ∧ b = 1) ∨ (a = 8193 ∧ b = -1))) :=
+  ⟨UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_three_odd_step_1003_to_10001_complete,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_three_odd_step_axbMCycle_1003_to_10001.2,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_four_odd_step_2003_to_10001_complete,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_four_odd_step_axbMCycle_2003_to_10001.2⟩
+
+private theorem verify219_unbounded_k8_k9_raw :
+    (∀ a : ℕ, 103 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 8 → False) ∧
+    (∀ a, 253 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 8 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 9 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 9 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) :=
+  ⟨UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_eight_odd_step_103_to_501_complete,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_eight_odd_step_axbMCycle_103_to_501.2.2,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_nine_odd_step_5_to_101_complete,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_nine_odd_step_axbMCycle_5_to_101.2⟩
+
+private theorem verify219_direct_return_9_11_21_353_raw :
+    (∀ a : ℕ, a = 9 ∨ a = 11 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 60 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        a = 9 ∧ b = -1 ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 21 ≤ a → a ≤ 59 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 25 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        ((a = 31 ∧ b = 1) ∨ (a = 33 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 353 ≤ a → a ≤ 551 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        ((a = 511 ∧ b = 1) ∨ (a = 513 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) :=
+  ⟨UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.nine_eleven_le_60_complete.1,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.twenty_one_to_fifty_nine_le_25_complete.1,
+   UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.three_hundred_fifty_three_to_five_fifty_one_le_10_complete.1⟩
+
+private theorem verify219_axb_syrOddCycleAny_bridge_raw :
+    ∀ a k : ℕ, 3 ≤ a → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩)) :=
+  fun _ _ ha ha_odd _ hb hne =>
+    UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle ha ha_odd hb hne
+
+private theorem verify219_master_capstone_raw :
+    (∀ a : ℕ, 1003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 3 → False) ∧
+    (∀ a, 1003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+      C.t ⟨0, C.hm⟩ = 1 ∧
+      ((a = 1023 ∧ b = 1) ∨ (a = 1025 ∧ b = -1) ∨
+       (a = 2047 ∧ b = 1) ∨ (a = 2049 ∧ b = -1) ∨
+       (a = 4095 ∧ b = 1) ∨ (a = 4097 ∧ b = -1) ∨
+       (a = 8191 ∧ b = 1) ∨ (a = 8193 ∧ b = -1))) ∧
+    (∀ a : ℕ, 2003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 4 → False) ∧
+    (∀ a, 2003 ≤ a → a ≤ 10001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+      C.t ⟨0, C.hm⟩ = 1 ∧
+      ((a = 2047 ∧ b = 1) ∨ (a = 2049 ∧ b = -1) ∨
+       (a = 4095 ∧ b = 1) ∨ (a = 4097 ∧ b = -1) ∨
+       (a = 8191 ∧ b = 1) ∨ (a = 8193 ∧ b = -1))) ∧
+    (∀ a : ℕ, 103 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 8 → False) ∧
+    (∀ a, 253 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 8 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b 9 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 9 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a : ℕ, a = 9 ∨ a = 11 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 60 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        a = 9 ∧ b = -1 ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 21 ≤ a → a ≤ 59 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 25 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        ((a = 31 ∧ b = 1) ∨ (a = 33 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a : ℕ, 353 ≤ a → a ≤ 551 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ k : ℕ, 1 ≤ k → k ≤ 10 → ∀ c : UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k,
+        ((a = 511 ∧ b = 1) ∨ (a = 513 ∧ b = -1)) ∧ k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+    (∀ a k : ℕ, 3 ≤ a → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩))) :=
+  UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_up_to_ten_thousand_and_direct_sixty_master
+
+#print axioms verify219_unbounded_k3_k4_10001_raw
+#print axioms verify219_unbounded_k8_k9_raw
+#print axioms verify219_direct_return_9_11_21_353_raw
+#print axioms verify219_axb_syrOddCycleAny_bridge_raw
+#print axioms verify219_master_capstone_raw
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.SyrOddCycleAny
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.oddPartFuel
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrStepFast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.oddPartFuel_pow_two_mul
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_step_syrStepFast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.xSeqAny
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.vSeqAny
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.sSumAny
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.ceilLog2Jump16
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.ceilLog2PairAux
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.ceilLog2Fast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.fastPow
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkBminFast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_min_lt_fast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allTree
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allTree_sound
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.maxTree
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkBminRangeFast
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.walkExactK
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.directExactK
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.directExactK_sound
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.findBminBin
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkFixedKSign
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkFixedKSign_sound
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.empty_fixedK_of_range
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.directChunk
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.directMacro
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.maxBminTree
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkOddPrefixTree
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkOddPrefixChunk
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkDirectSignAuto
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkDirectSignAuto_sound
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkDirectChunked_sound
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_period_eq_of_orbit
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_k1_min_one
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.compIterPM_pos_of_pos
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.compIterPM_pow2_mul
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.length_filter_range_add
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.length_filter_range_all_true
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.length_filter_range_all_false
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.axbMCycle_to_syrOddCycleAny_minOrbit
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.axbMCycle_to_syrOddCycleAny_of_minPeriod
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_exists_v_ge_two_of_ne_3m_1
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_to_axbMCycle
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_k1_1003_to_10001_exact
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK2_10k
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_k2_2003_to_10001_empty
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK3_10k
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_three_odd_step_1003_to_10001_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_three_odd_step_axbMCycle_1003_to_10001
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK4_10k
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_four_odd_step_2003_to_10001_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_four_odd_step_axbMCycle_2003_to_10001
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allowedK2_103
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK2_103
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_k2_103_to_501_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK4_103
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_k4_103_to_501_empty
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK8_103
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_eight_odd_step_103_to_501_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_eight_odd_step_axbMCycle_103_to_501
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allowedK3_5_101
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK3_5_101
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_k3_5_to_101_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.checkK9_5_101
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_nine_odd_step_5_to_101_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_nine_odd_step_axbMCycle_5_to_101
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.nine_eleven_le_60_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allowed21_59
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.check21_59
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.twenty_one_to_fifty_nine_le_25_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.allowed353_551
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.check353_551
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.three_hundred_fifty_three_to_five_fifty_one_le_10_complete
+#print axioms UnboundedUpToTenThousandAndDirectSixtyCyclesZeroPNT.unbounded_up_to_ten_thousand_and_direct_sixty_master
+
+-- ============================================================================
+-- Section 220: Heegner h=1 Rings, Z[√-6] Repeller Paradox & Chiral _root_.Hurwitz
+-- ============================================================================
+
+private theorem verify220_heegner_d19_d43_d67_cond2_raw :
+    (∀ {k : ℤ}, 5 ≤ k → ∀ x r : ℤ × ℤ,
+      (2 ∣ (x.1 + r.1) ∧ 2 ∣ (x.2 + r.2) →
+        HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k (HeegnerClassOneObstructionAndCriticalRepeller.repHeegner2 x) ≤
+          HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k r) ∧
+      (3 ∣ (x.1 + r.1) ∧ 3 ∣ (x.2 + r.2) →
+        HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k (HeegnerClassOneObstructionAndCriticalRepeller.repHeegner3 x) ≤
+          HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k r)) ∧
+    (∀ z : ℤ × ℤ, ∃ k : ℕ, (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 5 (0, 1))^[k] z = (0, 0)) ∧
+    (∀ z : ℤ × ℤ, ∃ k : ℕ, (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 11 (1, 0))^[k] z = (0, 0)) ∧
+    (HeegnerClassOneObstructionAndCriticalRepeller.d43_m3_w_cycles.map List.length = [1, 10, 10, 10]) ∧
+    ((10 : ℤ) ^ 50 < HeegnerClassOneObstructionAndCriticalRepeller.normHeegner 17
+      ((HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 17 (-1, 2))^[60] (-3, 1))) :=
+  by
+    rcases HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master with
+      ⟨⟨hrep, hd19, _, _, hd43u, ⟨_, hd43len, _, _⟩, ⟨_, hd67, _, _⟩⟩, _, _⟩
+    exact ⟨fun {_} hk x r => hrep hk x r, hd19, hd43u, hd43len, hd67⟩
+
+private theorem verify220_z6_haar_repeller_paradox_raw :
+    ((6 / 4 : ℚ) ^ 3 * (1 / 4 : ℚ) = 27 / 32 ∧
+      (6 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+      (283 : ℝ) / 1500 < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.pCrit 2 6 ∧
+      (4 : ℝ) < (6 : ℝ) ^ (1 - (283 : ℝ) / 1500)) ∧
+    ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[1500] (-1, -5) =
+        (105240376389387259534806, -4640681573362290827173) ∧
+      (10 : ℤ) ^ 46 < HeegnerClassOneObstructionAndCriticalRepeller.normImag 6
+        ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[1500] (-1, -5)) ∧
+      ((List.range 1500).countP fun j =>
+        decide ((((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[j] (-1, -5)).1 % 2 = 0 ∧
+          ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[j] (-1, -5)).2 % 2 = 0))) = 283) :=
+  ⟨HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master.2.1.1,
+   HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master.2.1.2.1⟩
+
+private theorem verify220_z14_glider_raw :
+    (HeegnerClassOneObstructionAndCriticalRepeller.stepImag3 14 (0, 1))^[50] (-2, -2) = (131269, -19085) ∧
+    HeegnerClassOneObstructionAndCriticalRepeller.normImag 14
+      ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag3 14 (0, 1))^[50] (-2, -2)) = 22330871511 ∧
+    HeegnerClassOneObstructionAndCriticalRepeller.z14_m3_cycles.map List.length = [1, 5, 5, 5, 5, 24] ∧
+    (1 : ℝ) / 50 < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.pCrit 3 14 :=
+  HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master.2.1.2.2
+
+private theorem verify220_chiral_and_threshold_chain_raw :
+    (∀ u q : _root_.Hurwitz,
+      HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig
+        (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL u q) =
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig u)
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig q) ∧
+      HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ
+        (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL u q) =
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepR
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ u)
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ q) ∧
+      (u.IsLipschitz → q.IsLipschitz →
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL u q) =
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig u)
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig q) ∧
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL u q) =
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepR
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ u)
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ q))) ∧
+    ((5 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+      (6 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 < (7 : ℝ) ∧
+      (11 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 < (13 : ℝ) ∧
+      (14 : ℝ) > QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+      (17 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 3 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 3 < (19 : ℝ)) :=
+  HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master.2.2
+
+private theorem verify220_master_capstone_raw :
+    -- Pillar 1: Maximal h=1 Heegner rings (d = 19, 43, 67) vs conductor-2 Z[sqrt(-19)]
+    ((∀ {k : ℤ}, 5 ≤ k → ∀ x r : ℤ × ℤ,
+        (2 ∣ (x.1 + r.1) ∧ 2 ∣ (x.2 + r.2) → HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k (HeegnerClassOneObstructionAndCriticalRepeller.repHeegner2 x) ≤ HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k r) ∧
+        (3 ∣ (x.1 + r.1) ∧ 3 ∣ (x.2 + r.2) → HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k (HeegnerClassOneObstructionAndCriticalRepeller.repHeegner3 x) ≤ HeegnerClassOneObstructionAndCriticalRepeller.normHeegner k r)) ∧
+      (∀ z : ℤ × ℤ, ∃ k : ℕ, (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 5 (0, 1))^[k] z = (0, 0)) ∧
+      (∀ c ∈ HeegnerClassOneObstructionAndCriticalRepeller.d19_m2_negW_cycles, HeegnerClassOneObstructionAndCriticalRepeller.IsMinimalCycleList (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep2 5 (0, -1)) c) ∧
+      (10 : ℤ) ^ 19 < HeegnerClassOneObstructionAndCriticalRepeller.normHeegner 5 ((HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 5 (-1, 2))^[60] (2, -2)) ∧
+      (∀ z : ℤ × ℤ, ∃ k : ℕ, (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 11 (1, 0))^[k] z = (0, 0)) ∧
+      ((∀ c ∈ HeegnerClassOneObstructionAndCriticalRepeller.d43_m3_w_cycles, HeegnerClassOneObstructionAndCriticalRepeller.IsMinimalCycleList (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 11 (0, 1)) c) ∧
+        HeegnerClassOneObstructionAndCriticalRepeller.d43_m3_w_cycles.map List.length = [1, 10, 10, 10] ∧
+        (HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 11 (1, 1))^[60] (-1, 1) = (-567, 97) ∧
+        (10 : ℤ) ^ 36 < HeegnerClassOneObstructionAndCriticalRepeller.normHeegner 11 ((HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 11 (-1, 2))^[60] (-3, -2))) ∧
+      ((10 : ℤ) ^ 26 < HeegnerClassOneObstructionAndCriticalRepeller.normHeegner 17 ((HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep2 17 (0, 1))^[60] (-3, 1)) ∧
+        (10 : ℤ) ^ 50 < HeegnerClassOneObstructionAndCriticalRepeller.normHeegner 17 ((HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3 17 (-1, 2))^[60] (-3, 1)) ∧
+        (10 : ℤ) ^ 30 < HeegnerClassOneObstructionAndCriticalRepeller.normImag 19 ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 19 (0, 1))^[60] (-3, 3)) ∧
+        (10 : ℤ) ^ 9 < HeegnerClassOneObstructionAndCriticalRepeller.normImag 19 ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag3 19 (0, 1))^[60] (-3, -2)))) ∧
+    -- Pillar 2: Subcritical Haar Repeller Paradox in Z[sqrt(-6)] mod 2 & Z[sqrt(-14)] mod 3
+    (((6 / 4 : ℚ) ^ 3 * (1 / 4 : ℚ) = 27 / 32 ∧
+        (6 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+        (283 : ℝ) / 1500 < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.pCrit 2 6 ∧
+        (4 : ℝ) < (6 : ℝ) ^ (1 - (283 : ℝ) / 1500)) ∧
+      ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[1500] (-1, -5) =
+          (105240376389387259534806, -4640681573362290827173) ∧
+        (10 : ℤ) ^ 46 < HeegnerClassOneObstructionAndCriticalRepeller.normImag 6 ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[1500] (-1, -5)) ∧
+        ((List.range 1500).countP fun j =>
+          decide ((((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[j] (-1, -5)).1 % 2 = 0 ∧
+            ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag2 6 (0, 1))^[j] (-1, -5)).2 % 2 = 0))) = 283) ∧
+      ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag3 14 (0, 1))^[50] (-2, -2) = (131269, -19085) ∧
+        HeegnerClassOneObstructionAndCriticalRepeller.normImag 14 ((HeegnerClassOneObstructionAndCriticalRepeller.stepImag3 14 (0, 1))^[50] (-2, -2)) = 22330871511 ∧
+        HeegnerClassOneObstructionAndCriticalRepeller.z14_m3_cycles.map List.length = [1, 5, 5, 5, 5, 24] ∧
+        (1 : ℝ) / 50 < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.pCrit 3 14)) ∧
+    -- Pillar 3: _root_.Hurwitz-vs-Lipschitz C_3/swapIJ chiral symmetry & quadratic threshold chain
+    ((∀ u q : _root_.Hurwitz,
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL u q) =
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig u)
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig q) ∧
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL u q) =
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepR
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ u)
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ q) ∧
+        (u.IsLipschitz → q.IsLipschitz →
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL u q) =
+            HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL
+              (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig u)
+              (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.cycSig q) ∧
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ
+            (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL u q) =
+            HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepR
+              (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ u)
+              (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.swapIJ q))) ∧
+      (5 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+      (6 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 2 < (7 : ℝ) ∧
+      (11 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 < (13 : ℝ) ∧
+      (14 : ℝ) > QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+      (17 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 3 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCrit 3 < (19 : ℝ)) :=
+  HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master
+
+#print axioms verify220_heegner_d19_d43_d67_cond2_raw
+#print axioms verify220_z6_haar_repeller_paradox_raw
+#print axioms verify220_z14_glider_raw
+#print axioms verify220_chiral_and_threshold_chain_raw
+#print axioms verify220_master_capstone_raw
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.runDiv
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.runDiv_add
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.runDiv_fst_snd
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.runDiv_count_eq
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkChain
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkChain_sound
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkChain_sound_eq
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkCycleChain
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.isExactCycle
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.IsMinimalCycleList
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.isExactCycle_sound
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.isMinimalCycleList_periodic
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkDisjointCycles
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.checkDisjointCycles_sound
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.wellFounded_descent_box
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.reachesIn
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.reachesIn_sound
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.mulHeegner
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normHeegner
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.four_mul_normHeegner
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normHeegner_nonneg
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normHeegner_mul
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normHeegner_cauchy_schwarz
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_coord_box
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.repHeegner2
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.repHeegner3
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep2
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegnerStep3
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.repHeegner2_spec
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.repHeegner3_spec
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.repHeegner_minimal_norm
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_step_norm_lt
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.boxInt
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_d19_global_contraction
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.d19_m2_negW_cycles
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_d19_subcritical_mod2_vs_norm19_escape
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_d43_mod3_units_global_contraction
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.d43_m3_w_cycles
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_d43_sharp_threshold_transition
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.mulImag
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normImag
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normImag_nonneg
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.normImag_mul
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.stepImag2
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.stepImag3
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_d67_and_cond2_z19_supercritical_atlas
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.z6_mod2_haar_subcritical_and_exponent
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.z6_mod2_repeller_1500_paradox
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.z14_m3_cycles
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.z14_mod3_glider_and_h2_h4_contrast
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.halfInt_cycSig_swapIJ_chiral_bridge
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.hurwitz_chiral_and_quadratic_contrast
+#print axioms HeegnerClassOneObstructionAndCriticalRepeller.heegner_class_one_obstruction_and_critical_repeller_master
+
+-- ============================================================================
+-- Section 221: Nilpotent Modular Mixing & Adic vs Prime Bias Duality
+-- ============================================================================
+
+private theorem verify221_a_pow_annihilation_and_bit_ker_raw :
+    (∀ (a M : ℕ) (s : ℤ) (vs : List ℕ) (_ : M ≤ vs.length) (y₁ y₂ : ZMod (a ^ M)),
+      _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod a M s vs y₁ = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod a M s vs y₂) ∧
+    (∀ {a M v : ℕ} {s n q : ℤ}, Odd a → (2 : ℤ) ^ v * q = (a : ℤ) * n + s →
+      (q : ZMod (a ^ M)) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrStepMod a M s v (n : ZMod (a ^ M))) ∧
+    ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 2) ^ 1 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 2 ∧
+     (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 3) ^ 2 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 4 ∧
+     (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 4) ^ 3 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 8 ∧
+     (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 5) ^ 4 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 16) :=
+  ⟨_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod_indep_of_le_length,
+   fun {_ _ _ _ _ _} ha hs => _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrStepMod_realizes ha hs,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.nilpotent_modular_mixing_and_adic_bias_duality_master.2.1⟩
+
+private theorem verify221_joint_bit_mod_collapse_raw :
+    ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 2 1) ^ 2 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProdM1Num 2 j : ℚ) / 6)) ∧
+    ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 3 1) ^ 3 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProdM1Num 3 j : ℚ) / 12)) ∧
+    ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 4 1) ^ 4 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProdM1Num 4 j : ℚ) / 24)) ∧
+    ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 2 2) ^ 3 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProd22Num j : ℚ) / 126)) :=
+  ⟨_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_2_1.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_3_1.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_4_1.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_2_2.2⟩
+
+private theorem verify221_stationary_biases_3pow_5pow_raw :
+    (∑ i, _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi i = 1 ∧ Matrix.vecMul _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer 3 3 2) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi 2 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi 1 = 2) ∧
+    (∑ i, _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi i = 1 ∧ Matrix.vecMul _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer 3 9 6) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi 8 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi 7 = 11) ∧
+    (∑ i, _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi i = 1 ∧ Matrix.vecMul _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer 3 27 18) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi ∧
+      _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 25 = 1598 / 262143 ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 26 = 46570 / 262143 ∧ (29 : ℚ) < _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 26 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 25) ∧
+    (∑ i, _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi i = 1 ∧ Matrix.vecMul _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer 5 5 4) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi 3 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi 1 = 8) ∧
+    (∑ i, _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi i = 1 ∧ Matrix.vecMul _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer 5 25 20) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi ∧
+      _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 11 = 2206 / 1048575 ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 8 = 282368 / 1048575 ∧ _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 8 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 11 = 128) :=
+  ⟨_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3_stationary.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9_stationary.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27_stationary.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5_stationary.2,
+   _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25_stationary.2⟩
+
+private theorem verify221_prime_p5_p7_spectral_contrast_raw :
+    Matrix.vecMul (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 5) (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 5 ∧
+    Matrix.vecMul (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 7) (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 7 ∧
+    (∑ i : Fin 5, ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 5) ^ 2) i i) = 244 / 225 ∧
+    (∑ i : Fin 7, ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 7) ^ 2) i i) = 16 / 49 ∧
+    (∀ k : ℕ, (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 5) ^ k ≠ 0) ∧
+    (∀ k : ℕ, (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 7) ^ k ≠ 0) ∧
+    (∃ lam : ℝ, ∃ v : Fin 5 → ℝ,
+      v ≠ 0 ∧ (∑ i, v i = 0) ∧ Matrix.mulVec (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4)) v = lam • v ∧
+        (7 / 10 : ℝ) < |lam| ∧ |lam| ≤ 1) ∧
+    (∃ lam : ℝ, ∃ v : Fin 7 → ℝ,
+      v ≠ 0 ∧ (∑ i, v i = 0) ∧ Matrix.mulVec (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3)) v = lam • v ∧
+        (52 / 100 : ℝ) < |lam| ∧ |lam| ≤ 1) :=
+  _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.nilpotent_modular_mixing_and_adic_bias_duality_master.2.2.2.2
+
+private theorem verify221_master_capstone_raw :
+    (∀ (a M : ℕ) (s : ℤ) (vs : List ℕ) (_ : M ≤ vs.length) (y₁ y₂ : ZMod (a ^ M)),
+        _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod a M s vs y₁ = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod a M s vs y₂) ∧
+      ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 2) ^ 1 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 2 ∧
+       (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 3) ^ 2 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 4 ∧
+       (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 4) ^ 3 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 8 ∧
+       (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer 3 5) ^ 4 = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 16) ∧
+      ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 4 1) ^ 4 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProdM1Num 4 j : ℚ) / 24) ∧
+       (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer 2 2) ^ 3 = Matrix.of (fun _ j => (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProd22Num j : ℚ) / 126)) ∧
+      (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi 2 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi 1 = 2 ∧
+       _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi 8 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi 7 = 11 ∧
+       (29 : ℚ) < _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 26 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi 25 ∧
+       _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi 3 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi 1 = 8 ∧
+       _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 8 / _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi 11 = 128) ∧
+      (Matrix.vecMul (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 5) (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 5 ∧
+       Matrix.vecMul (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 7) (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3) = _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec 7 ∧
+       (∑ i : Fin 5, ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 5) ^ 2) i i) = 244 / 225 ∧
+       (∑ i : Fin 7, ((_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 7) ^ 2) i i) = 16 / 49 ∧
+       (∀ k : ℕ, (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 5) ^ k ≠ 0) ∧
+       (∀ k : ℕ, (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3 - _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat 7) ^ k ≠ 0) ∧
+       (∃ lam : ℝ, ∃ v : Fin 5 → ℝ,
+         v ≠ 0 ∧ (∑ i, v i = 0) ∧ Matrix.mulVec (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 5 4)) v = lam • v ∧
+           (7 / 10 : ℝ) < |lam| ∧ |lam| ≤ 1) ∧
+       (∃ lam : ℝ, ∃ v : Fin 7 → ℝ,
+         v ≠ 0 ∧ (∑ i, v i = 0) ∧ Matrix.mulVec (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal (_root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP 7 3)) v = lam • v ∧
+           (52 / 100 : ℝ) < |lam| ∧ |lam| ≤ 1)) :=
+  _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.nilpotent_modular_mixing_and_adic_bias_duality_master
+
+#print axioms verify221_a_pow_annihilation_and_bit_ker_raw
+#print axioms verify221_joint_bit_mod_collapse_raw
+#print axioms verify221_stationary_biases_3pow_5pow_raw
+#print axioms verify221_prime_p5_p7_spectral_contrast_raw
+#print axioms verify221_master_capstone_raw
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.intMatMul
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.intMatPow
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifRankOneMat
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.powModNat
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.powModNat_eq
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat_one
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat_mul
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat_pow
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat_rowSum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.scaledIntMat_colSum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.vecMul_scaledIntMat
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal_pow
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.matRatToReal_mulVec_zero_of_eq
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrStepMod
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrStepMod_sub
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod_sub
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrWordMod_indep_of_le_length
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.two_mul_inv_zmod_pow
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrStepMod_realizes
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.twoValBounded
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKerNum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitCenteredNum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer_sub_unif
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer_collapse_K2
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer_collapse_K3
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer_collapse_K4
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.dyadicBitKer_collapse_K5
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unitThreePowOfFin
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointDenom
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKerNum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProdM1Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointProd22Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_2_1
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_3_1
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_4_1
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.jointBitModKer_collapse_2_2
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.geomCosetWeight
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.geomCosetPartialSum_eq
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.geomCosetPartialSum_tendsto
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.sum_geomCosetWeight_eq_one
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKerNum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Num
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3Pi
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9Pi
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27Pi
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5Pi
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25Pi
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrPowKer_vecMul_eq_of_push
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod3_stationary
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod9_stationary
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr3Mod27_stationary
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod5_stationary
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syr5Mod25_stationary
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimePNum
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.unifVec
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_doublyStochastic_5
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_doublyStochastic_7
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_trace_center_sq_5
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_trace_center_sq_7
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_spectral_and_nonNilpotent_5
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.syrModPrimeP_spectral_and_nonNilpotent_7
+#print axioms _root_.Collatz.NilpotentModularMixingAndAdicBiasDuality.nilpotent_modular_mixing_and_adic_bias_duality_master
+
+-- ============================================================================
+-- Section 222: Complete Stark-Heegner Lattice & Prime-Splitting Collatz Duality
+-- ============================================================================
+
+private theorem verify222_mod2_mod3_splitting_laws_raw :
+    (∀ d : ℤ, d % 4 = 3 → ((∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y % 2 = 0 → 2 ∣ x ∧ 2 ∣ y) ↔ d % 8 = 3)) ∧
+    (∀ d : ℤ, d % 4 = 3 → ((∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y % 3 = 0 → 3 ∣ x ∧ 3 ∣ y) ↔ d % 3 = 1)) ∧
+    (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.oddHeegnerDiscs.map (fun d => (1 + d) / 4) = [1, 2, 3, 5, 11, 17, 41]) ∧
+    (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 7 0 1 = 2) ∧
+    (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 3 (-1) 2 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 3 (-1, 2) (-1, 2) = (-3, 0)) ∧
+    (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 11 0 1 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 11 (-1) 1 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 11 (0, 1) (1, -1) = (3, 0)) :=
+  StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master.2.1
+
+private theorem verify222_euler_163_floor_and_cycles_raw :
+    (∀ p ∈ ([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] : List ℤ), ∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 163 x y ≠ p) ∧
+    (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm163N z + 4 ∧ (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (-1, 0))^[k] z = (0, 0)) ∧
+    ((StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (0, 1))^[60] (0, 1) = (-803235893314605869, -236881342041318767) ∧
+      (10 : ℤ) ^ 36 < StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 163 (-803235893314605869) (-236881342041318767)) ∧
+    EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (3, 0)) (-2, 0) 2 ∧
+    EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (-3, 0)) (7, 3) 19 :=
+  by
+    rcases StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master.2.2 with
+      ⟨_, _, _, _, _, _, hfloor, hu1, hw60, hc19⟩
+    exact ⟨hfloor, hu1, hw60, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg163_certified_cycles.1, hc19⟩
+
+private theorem verify222_d11_and_d3_d7_duality_raw :
+    (∀ z w : ℤ × ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 3 z.1 z.2 = (_root_.eisenNorm (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen z) : ℤ) ∧
+      StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 3 z w) = _root_.eisenMul (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen z) (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen w)) ∧
+    (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k,
+      k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 6 ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k,
+      k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 10 ∧
+      (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7StepConj ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ d ∈ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.oddHeegnerDiscs, (d % 8 = 3 ∧ d % 3 = 2) ↔ d = 11) ∧
+    (∀ d ∈ ([19, 43, 67, 163] : List ℤ), ∀ x y : ℤ, y ≠ 0 → 4 < StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y) :=
+  by
+    rcases StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master.2.2 with
+      ⟨hd3, hz7a, hz7b, _, hd11, hgt4, _⟩
+    exact ⟨hd3, hz7a, hz7b, hd11, hgt4⟩
+
+private theorem verify222_d1_d2_foundation_raw :
+    (∀ z : _root_.GaussInt, _root_.gaussNorm z ≠ 3) ∧
+    _root_.gaussNorm _root_.gaussPi = 2 ∧
+    _root_.sn2Norm ⟨0, 1⟩ = 2 ∧
+    (∀ z : _root_.SqrtNeg2Int, ∃ k : ℕ, k ≤ _root_.sn2Norm z + 5 ∧
+      (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) :=
+  by
+    rcases StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master.1 with
+      ⟨hg3, hgpi, _, _, hsn2, hsn2c, _⟩
+    exact ⟨hg3, hgpi, hsn2, hsn2c⟩
+
+private theorem verify222_master_capstone_raw :
+    -- 1. d = 1 (Z[i]) & d = 2 (Z[sqrt(-2)])
+    ((∀ z : _root_.GaussInt, _root_.gaussNorm z ≠ 3) ∧
+      _root_.gaussNorm _root_.gaussPi = 2 ∧
+      (∀ z : _root_.GaussInt, ∃ k : ℕ, k ≤ 3 * Nat.log 2 (_root_.gaussNorm z + 1) + 18 ∧
+        (_root_.gaussContractiveIter k z = ⟨0, 0⟩ ∨ _root_.gaussContractiveIter k z = ⟨0, 1⟩) ∧
+        _root_.gaussNorm (_root_.gaussContractiveIter k z) ≤ 2) ∧
+      (∀ k : ℕ, Function.Bijective (fun idx : Fin (2 ^ k) => _root_.gaussExpWord k (_root_.gaussRes k idx))) ∧
+      _root_.sn2Norm ⟨0, 1⟩ = 2 ∧
+      (∀ z : _root_.SqrtNeg2Int, ∃ k : ℕ, k ≤ _root_.sn2Norm z + 5 ∧
+        (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle
+        (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩) ⟨7, -4⟩ 13 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle
+        (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, -1⟩) ⟨1, 0⟩ 3) ∧
+    -- 2. Universal odd Stark-Heegner splitting laws mod 2 & mod 3
+    ((∀ d : ℤ, d % 4 = 3 → ((∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y % 2 = 0 → 2 ∣ x ∧ 2 ∣ y) ↔ d % 8 = 3)) ∧
+      (∀ d : ℤ, d % 4 = 3 → ((∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y % 3 = 0 → 3 ∣ x ∧ 3 ∣ y) ↔ d % 3 = 1)) ∧
+      StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.oddHeegnerDiscs.map (fun d => (1 + d) / 4) = [1, 2, 3, 5, 11, 17, 41] ∧
+      StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 7 0 1 = 2 ∧
+      (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 3 (-1) 2 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 3 (-1, 2) (-1, 2) = (-3, 0)) ∧
+      (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 11 0 1 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 11 (-1) 1 = 3 ∧ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 11 (0, 1) (1, -1) = (3, 0))) ∧
+    -- 3. d = 3, 7, 11, 163 Collatz dynamics
+    ((∀ z w : ℤ × ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 3 z.1 z.2 = (_root_.eisenNorm (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen z) : ℤ) ∧
+        StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul 3 z w) = _root_.eisenMul (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen z) (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen w)) ∧
+      (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k,
+        k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 6 ∧
+        (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+      (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k,
+        k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 10 ∧
+        (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7StepConj ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle
+        (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩) ⟨11, -26⟩ 126 ∧
+      (∀ d ∈ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.oddHeegnerDiscs, (d % 8 = 3 ∧ d % 3 = 2) ↔ d = 11) ∧
+      (∀ d ∈ ([19, 43, 67, 163] : List ℤ), ∀ x y : ℤ, y ≠ 0 → 4 < StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm d x y) ∧
+      (∀ p ∈ ([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] : List ℤ),
+        ∀ x y : ℤ, StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 163 x y ≠ p) ∧
+      (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm163N z + 4 ∧ (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (-1, 0))^[k] z = (0, 0)) ∧
+      ((StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (0, 1))^[60] (0, 1) = (-803235893314605869, -236881342041318767) ∧
+        (10 : ℤ) ^ 36 < StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm 163 (-803235893314605869) (-236881342041318767)) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2 (-3, 0)) (7, 3) 19) :=
+  StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master
+
+#print axioms verify222_mod2_mod3_splitting_laws_raw
+#print axioms verify222_euler_163_floor_and_cycles_raw
+#print axioms verify222_d11_and_d3_d7_duality_raw
+#print axioms verify222_d1_d2_foundation_raw
+#print axioms verify222_master_capstone_raw
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegAdd
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegMul
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.oddHeegnerDiscs
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.four_mul_heegNorm
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_nonneg
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_eq_zero_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_mul
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_cauchy_schwarz
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_non_int_ge
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.four_mul_heegNorm_div2
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.nine_mul_heegNorm_div3
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg_mod2_inert_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg_mod2_norm_div_four
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg_mod2_split_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg_mod3_inert_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg_mod3_norm_div_nine
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_seven_discs_splitting_classification
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.euler_163_norm_ge_41
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.repHeeg163Mod2
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.repHeeg163Mod2_div
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.repHeeg163Mod2_norm_le_41
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.repHeeg163Mod2_minimal_norm
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm163N
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm163N_cast
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2_unit_norm_lt
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg163Ball41
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg163Ball41_length
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg163_units_global_classification
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegStep163Mod2_w_supercritical_escape
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg163_certified_cycles
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg11ToZ11
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg11_ring_bridge
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg11_unique_inert2_split3_and_contrast
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heegNorm_3_eq_one_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3ToEisen
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.eisenToHeeg3
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg3_C6_eisenstein_bridge
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg7ToZ7
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg7_ring_bridge
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7PiConj_dvd_iff
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7StepConj
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.two_mul_z7Norm_conjDiv
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7StepConj_mul
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.z7StepConj_unit_norm_lt
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.heeg7_split2_dual_atlas
+#print axioms StarkHeegnerCompleteLatticeAndPrimeSplittingDuality.stark_heegner_complete_lattice_and_prime_splitting_master
+
+-- ============================================================================
+-- Section 223: Real-Quadratic Pell-Unit Norm Indefiniteness & Conductor-2 Duality
+-- ============================================================================
+
+private theorem verify223_pell_zero_norm_drift_and_height_unbounded_raw :
+    (∀ (d u v : ℤ),
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d u v = 1 ∨
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d u v = -1) →
+      ∀ (z : ℤ × ℤ) (n : ℕ),
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).1
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).2).natAbs =
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d z.1 z.2).natAbs) ∧
+    (∀ (d u v : ℤ), 2 ≤ d → 1 ≤ u → 1 ≤ v →
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d u v = 1 ∨
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d u v = -1) →
+      ∀ (z : ℤ × ℤ), z ≠ (0, 0) → ∀ M : ℕ, ∃ N : ℕ, ∀ n ≥ N,
+        (M : ℤ) < RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).1
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).2) ∧
+    (∀ d : ℤ, 1 ≤ d →
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d (1, 1) (1, -1)).1
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d (1, 1) (1, -1)).2 <
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d 1 1 *
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d 1 (-1)) ∧
+    RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pellTable.length = 8 :=
+  ⟨fun _ _ _ h z n => RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_unit_zero_norm_drift h z n,
+   fun _ _ _ hd hu hv hunit _ hz M => RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_height_unbounded hd hu hv hunit hz M,
+   fun _ hd => RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight_non_multiplicative hd,
+   RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_eight_discs_unit_classification.1⟩
+
+private theorem verify223_conductor2_and_eight_discs_splitting_raw :
+    ((∀ d ∈ ([5, 13] : List ℤ),
+        (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd d x y % 2 = 0 → 2 ∣ x ∧ 2 ∣ y) ∧
+        (4 ∣ RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d 1 1 ∧ ¬ (2 ∣ (1 : ℤ) ∧ 2 ∣ (1 : ℤ))) ∧
+        (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ 2 ∧
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ -2)) ∧
+      (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd 5 x y % 3 = 0 → 3 ∣ x ∧ 3 ∣ y) ∧
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd 13 0 1 = -3 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd 13 (-1) 1 = -3)) ∧
+    (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ 2 ∧
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ -2 ∧
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ 3 ∧
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ -3) ∧
+    ((RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 2 0 1 = -2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 3 1 1 = -2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 6 2 1 = -2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 7 3 1 = 2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 11 3 1 = -2) ∧
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 3 0 1 = -3 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 6 3 1 = 3 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 7 2 1 = -3 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 13 4 1 = 3) ∧
+      (∀ d ∈ ([2, 5, 11] : List ℤ), ∀ x y : ℤ,
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ 3 ∧
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ -3)) :=
+  RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.conductor_two_and_eight_discs_splitting_atlas
+
+private theorem verify223_real10_and_real6_global_attractors_raw :
+    (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 2 ∧
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (1, 0))^[k] z = (0, 0)) ∧
+    (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 2 ∧
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (-1, 0))^[k] z = (0, 0)) ∧
+    ((∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 4 ∧
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (-1, 0))^[k] z = (0, 0)) ∧
+      (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 3 ∧
+        let w := (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (1, 0))^[k] z
+        (w = (0, 0) ∨ w = (1, 0) ∨ w = (2, 1) ∨ w = (3, 1)) ∧
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (1, 0) w = w)) :=
+  ⟨RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real10_mod3_unit_global_zero (Or.inl rfl),
+   RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real10_mod3_unit_global_zero (Or.inr rfl),
+   RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real6_mod2_unit_global_attractor⟩
+
+private theorem verify223_real10_real6_cycles_pell_escape_and_ncrit_raw :
+    ((RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (3, 1))^[20] (13, 4) = (3712119, 1173875) ∧
+      (10 : ℤ) ^ 13 < RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight 10 3712119 1173875) ∧
+    (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (0, 1) (-16, -5) = (-16, -5) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (0, 1)) (-19, -5) 2 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (0, 1)) (-7, -1) 4 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (0, 1)) (12, 8) 21) ∧
+    (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 6 (-5) (-2) = 1 ∧
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1) (-5, -2) = (-5, -2) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1)) (-3, -1) 2 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1)) (2, 1) 3 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1)) (-21, -7) 5 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1)) (13, 5) 8 ∧
+      RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod3 (0, 1) (0, 0) = (0, 0) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod3 (0, 1)) (-2, 1) 2) ∧
+    ((10 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+      QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 < (12 : ℝ)) ∧
+    (∀ k : ℕ, ∃ a' : ℤ, 14 ≤ a' ∧
+      (ClassNumberTwoGlidersAndBackwardSyracuseNilpotency.T_Z10^[4 * k] (14, 2) = (a', 2))) :=
+  RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real10_and_real6_cycles_vs_imag_and_ncrit
+
+private theorem verify223_master_capstone_raw :
+    ((∀ entry ∈ RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pellTable,
+        let (d, u, v, nrm) := entry
+        2 ≤ d ∧ 1 ≤ u ∧ 1 ≤ v ∧ RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d u v = nrm ∧ (nrm = 1 ∨ nrm = -1) ∧
+        (∀ z : ℤ × ℤ, ∀ n : ℕ,
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+              (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).1
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+              (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).2).natAbs =
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d z.1 z.2).natAbs) ∧
+        (∀ z : ℤ × ℤ, z ≠ (0, 0) → ∀ M : ℕ, ∃ N : ℕ, ∀ n ≥ N,
+          (M : ℤ) < RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+              (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).1
+            (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d
+              (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow d (u, v) n) z).2)) ∧
+      (∀ d : ℤ, 1 ≤ d →
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d (1, 1) (1, -1)).1
+          (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul d (1, 1) (1, -1)).2 <
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d 1 1 *
+            RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight d 1 (-1))) ∧
+    ((∀ d ∈ ([5, 13] : List ℤ),
+        (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd d x y % 2 = 0 → 2 ∣ x ∧ 2 ∣ y) ∧
+        (4 ∣ RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d 1 1 ∧ ¬ (2 ∣ (1 : ℤ) ∧ 2 ∣ (1 : ℤ))) ∧
+        (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ 2 ∧
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ -2)) ∧
+      (∀ x y : ℤ, RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ 2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ -2 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ 3 ∧
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm 10 x y ≠ -3) ∧
+      (∀ d ∈ ([2, 5, 11] : List ℤ), ∀ x y : ℤ,
+        RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ 3 ∧
+          RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm d x y ≠ -3)) ∧
+    ((∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 2 ∧
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (1, 0))^[k] z = (0, 0)) ∧
+      (∀ z : ℤ × ℤ, ∃ k : ℕ, k ≤ z.1.natAbs + 2 * z.2.natAbs + 4 ∧
+        (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (-1, 0))^[k] z = (0, 0)) ∧
+      ((RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (3, 1))^[20] (13, 4) = (3712119, 1173875) ∧
+        (10 : ℤ) ^ 13 < RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight 10 3712119 1173875) ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3 (0, 1)) (12, 8) 21 ∧
+      (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1) (-5, -2) = (-5, -2) ∧
+        EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2 (0, 1)) (13, 5) 8) ∧
+      ((10 : ℝ) < QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 ∧
+        QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC.nCritUniformMod3 < (12 : ℝ)) ∧
+      (∀ x : ZPhi, ∃ t : ℕ, (zPhiStep 1)^[t] x ∈ zPhiT1Attractor) ∧
+      (∀ x : ZPhi, ∃ t : ℕ, (zPhiStep zPhiGen)^[t] x ∈ zPhiTphiAttractor) ∧
+      (∀ b : ℤ, 0 ≤ b ∨ b ≤ -5 →
+        ∀ M : ℤ, ∃ k : ℕ, M < |RealQuadraticGlidersMultifractalTauAndBackwardSyracuseKL.normSqrt5
+          (RealQuadraticGlidersMultifractalTauAndBackwardSyracuseKL.T_Sqrt5^[k] (-7, b))|) ∧
+      (∀ a : ℤ, 5 ≤ a →
+        ∀ M : ℤ, ∃ k : ℕ, M < RealQuadraticGlidersMultifractalTauAndBackwardSyracuseKL.normZ13
+          (RealQuadraticGlidersMultifractalTauAndBackwardSyracuseKL.T_Z13^[k] (a, 1))) ∧
+      (∀ x : ZSqrt2, ∃ t : ℕ, (z2Step 1)^[t] x ∈ z2T1Attractor) ∧
+      (z3Step z3Eps 0 = 0 ∧ (z3Step z3Eps)^[4] ⟨5, 2⟩ = ⟨5, 2⟩)) :=
+  RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real_quadratic_pell_unit_and_conductor_duality_master
+
+#print axioms verify223_pell_zero_norm_drift_and_height_unbounded_raw
+#print axioms verify223_conductor2_and_eight_discs_splitting_raw
+#print axioms verify223_real10_and_real6_global_attractors_raw
+#print axioms verify223_real10_real6_cycles_pell_escape_and_ncrit_raw
+#print axioms verify223_master_capstone_raw
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqAdd
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pellDiscs
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pellTable
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul_one_left
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul_one_right
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqMul_assoc
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqPow_add
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm_mul
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm_pow
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_unit_zero_norm_drift
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_height_unbounded
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqHeight_non_multiplicative
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.pell_eight_discs_unit_classification
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.normMaxOdd
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm_mod2_laws
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.rqNorm_mod3_laws
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.conductor_two_and_eight_discs_splitting_atlas
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal10Mod3
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal10Mod3_sub_div
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal10Mod3_bounds
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal10Mod3
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal6Mod2
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal6Mod2_sub_div
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal6Mod2_bounds
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod2
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.repReal6Mod3
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.stepReal6Mod3
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real10_mod3_unit_global_zero
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real6_mod2_unit_global_attractor
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real10_and_real6_cycles_vs_imag_and_ncrit
+#print axioms RealQuadraticPellUnitNormIndefinitenessAndConductorDuality.real_quadratic_pell_unit_and_conductor_duality_master
+
+-- ============================================================================
+-- Section 224: Binary Tetrahedral Group 2T, Chiral (1+i) Conjugation, & D4 Critical Radius
+-- ============================================================================
+
+private theorem verify224_binary_tetrahedral_2T_order_partition_raw :
+    (hurwitzUnits24List.Nodup ∧ hurwitzUnits24List.length = 24 ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List.Nodup ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List.length = 16 ∧
+      (∀ q : Hurwitz, q.norm = 1 ↔ (q.IsLipschitz ∧ q ∈ lipschitzUnits8List) ∨
+        (¬ q.IsLipschitz ∧ q ∈ _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List)) ∧
+      (∀ u ∈ hurwitzUnits24List, ∀ v ∈ hurwitzUnits24List, u * v ∈ hurwitzUnits24List) ∧
+      (∀ u ∈ hurwitzUnits24List, u.conj ∈ hurwitzUnits24List ∧ u * u.conj = 1 ∧ u.conj * u = 1) ∧
+      (Hurwitz.hI * Hurwitz.hJ ≠ Hurwitz.hJ * Hurwitz.hI) ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 1)).length = 1 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 2)).length = 1 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 4)).length = 6 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 3)).length = 8 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 6)).length = 8) ∧
+    (∀ u ∈ hurwitzUnits24List,
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u = 3 →
+        u ∈ _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List ∧
+          (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4Coords u).1 = -1 ∧
+          _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder (-u) = 6 ∧
+          (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4Coords (-u)).1 = 1) :=
+  ⟨_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_binary_tetrahedral_and_d4_crit_radius_master.1,
+   _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.binary_tetrahedral_order_partition.2.2.2.2.2.2.2.1⟩
+
+private theorem verify224_chiral_conjugation_and_nonconjugacy_raw :
+    (∀ u q : Hurwitz, (hurwitzStepL u q).conj =
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u.conj q.conj) ∧
+    (∀ u q : Hurwitz, ∀ k : ℕ, ((hurwitzStepL u)^[k] q).conj =
+      (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u.conj)^[k] q.conj) ∧
+    (∀ (u q : Hurwitz), u.norm = 1 → 6 ≤ q.norm →
+      (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u q).norm < q.norm) ∧
+    (∀ (u : Hurwitz), u.norm = 1 → ∀ q : Hurwitz, ∃ k : ℕ,
+      ((_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u)^[k] q).norm ≤ 5) ∧
+    (¬ ∃ φ : Hurwitz ≃ Hurwitz, ∀ q : Hurwitz, φ (hurwitzStepL Hurwitz.hJ q) = hurwitzStepR Hurwitz.hJ (φ q)) :=
+  ⟨_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_conj_eq_stepConjR,
+   _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_iter_conj,
+   fun _ _ hu hq => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_chiral_unit_duality_and_non_conjugacy.1 hu hq,
+   fun _ hu q => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_chiral_unit_duality_and_non_conjugacy.2.1 hu q,
+   _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_chiral_unit_duality_and_non_conjugacy.2.2⟩
+
+private theorem verify224_order_class_global_classification_raw :
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-1))^[k] q = 0) ∧
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hOmegaSq)^[k] q = 0) ∧
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-Hurwitz.hOmega))^[k] q = 0) ∧
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-Hurwitz.hOmegaSq))^[k] q = 0) ∧
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hI)^[k] q ∈
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10) ∧
+    (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hK)^[k] q ∈
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9) ∧
+    (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10.Nodup ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10.length = 10 ∧
+      (∀ z ∈ _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10, (hurwitzStepL Hurwitz.hI)^[2] z = z)) ∧
+    (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9.Nodup ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9.length = 9 ∧
+      (∀ z ∈ _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9, (hurwitzStepL Hurwitz.hK)^[4] z = z)) :=
+  _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_order_class_global_classification
+
+private theorem verify224_d4_quaternionic_critical_radius_trichotomy_raw :
+    (∀ m : Hurwitz, m.norm = 4 →
+      (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitzHalf m).norm = 1 ∧
+      m = 2 * HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitzHalf m ∧
+      (∀ q : Hurwitz, ¬(2 ∣ q.a ∧ 2 ∣ q.b ∧ 2 ∣ q.c ∧ 2 ∣ q.d) →
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m q =
+          HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitzHalf m * q ∧
+          (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m q).norm = q.norm) ∧
+      (∀ k : ℕ,
+        let qk : Hurwitz := ⟨2 * (k : ℤ) + 1, 0, 0, 0⟩
+        qk.norm = (2 * k + 1) ^ 2 ∧
+        HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL (2 : Hurwitz) qk = qk ∧
+        ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL ⟨0, 0, 0, 2⟩)^[6] qk = qk ∧
+          ∀ j : ℕ, ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL ⟨0, 0, 0, 2⟩)^[j] qk).norm = qk.norm))) ∧
+    (let m3 : Hurwitz := ⟨1, 1, 1, 0⟩
+     let m4 : Hurwitz := ⟨0, 0, 0, 2⟩
+     let m5 : Hurwitz := ⟨2, 1, 0, 0⟩
+     (m3.norm = 3 ∧
+       ∀ q : Hurwitz,
+         (28 ≤ q.norm → (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m3 q).norm < q.norm) ∧
+         (q.norm ≤ 27 → (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m3 q).norm ≤ 27)) ∧
+     (m4.norm = 4 ∧
+       (∀ m : Hurwitz, m.norm = 4 → 2 ∣ m.a ∧ 2 ∣ m.b ∧ 2 ∣ m.c ∧ 2 ∣ m.d) ∧
+       (∀ k : ℕ, ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m4)^[6] ⟨2 * (k : ℤ) + 1, 0, 0, 0⟩ = ⟨2 * (k : ℤ) + 1, 0, 0, 0⟩)) ∧
+       (∀ k : ℕ,
+         let qk := Hurwitz.ofLipschitz (2 * (k : ℤ) + 1) 0 0 0
+         (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL m4 qk).norm = qk.norm + (4 * k + 3) ∧
+         qk.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL m4 qk).norm)) ∧
+     (m5.norm = 5 ∧
+       (∀ q : Hurwitz, 41 ≤ q.norm → ¬(2 ∣ q.a ∧ 2 ∣ q.b ∧ 2 ∣ q.c ∧ 2 ∣ q.d) →
+         q.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5 q).norm ∧
+         q.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepR m5 q).norm) ∧
+       (((⟨3, 2, 2, 0⟩ : Hurwitz)).norm = 17 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[1] ⟨3, 2, 2, 0⟩).norm = 25 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[2] ⟨3, 2, 2, 0⟩).norm = 33 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[3] ⟨3, 2, 2, 0⟩).norm = 39 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[4] ⟨3, 2, 2, 0⟩).norm = 53 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[5] ⟨3, 2, 2, 0⟩).norm = 67 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[6] ⟨3, 2, 2, 0⟩).norm = 83 ∧
+         ((HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m5)^[7] ⟨3, 2, 2, 0⟩).norm = 101))) :=
+  ⟨fun _ hm => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz2Step_norm4_isometry hm,
+   _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4_quaternionic_critical_radius_trichotomy⟩
+
+private theorem verify224_master_capstone_raw :
+    (hurwitzUnits24List.Nodup ∧ hurwitzUnits24List.length = 24 ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List.Nodup ∧
+      _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List.length = 16 ∧
+      (∀ q : Hurwitz, q.norm = 1 ↔ (q.IsLipschitz ∧ q ∈ lipschitzUnits8List) ∨
+        (¬ q.IsLipschitz ∧ q ∈ _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List)) ∧
+      (∀ u ∈ hurwitzUnits24List, ∀ v ∈ hurwitzUnits24List, u * v ∈ hurwitzUnits24List) ∧
+      (∀ u ∈ hurwitzUnits24List, u.conj ∈ hurwitzUnits24List ∧ u * u.conj = 1 ∧ u.conj * u = 1) ∧
+      (Hurwitz.hI * Hurwitz.hJ ≠ Hurwitz.hJ * Hurwitz.hI) ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 1)).length = 1 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 2)).length = 1 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 4)).length = 6 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 3)).length = 8 ∧
+      (hurwitzUnits24List.filter (fun u => _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder u == 6)).length = 8) ∧
+    ((∀ u q : Hurwitz, (hurwitzStepL u q).conj =
+        _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u.conj q.conj) ∧
+      (¬ ∃ φ : Hurwitz ≃ Hurwitz, ∀ q : Hurwitz, φ (hurwitzStepL Hurwitz.hJ q) = hurwitzStepR Hurwitz.hJ (φ q)) ∧
+      (∀ {u q : Hurwitz}, u.norm = 1 → 6 ≤ q.norm →
+        (_root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR u q).norm < q.norm) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-1))^[k] q = 0) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hOmegaSq)^[k] q = 0) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-Hurwitz.hOmega))^[k] q = 0) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL (-Hurwitz.hOmegaSq))^[k] q = 0) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hI)^[k] q ∈
+        _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10) ∧
+      (∀ q : Hurwitz, ∃ k : ℕ, (hurwitzStepL Hurwitz.hK)^[k] q ∈
+        _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9)) ∧
+    ((∀ m : Hurwitz, m.norm = 4 → 2 ∣ m.a ∧ 2 ∣ m.b ∧ 2 ∣ m.c ∧ 2 ∣ m.d) ∧
+      (∀ {m : Hurwitz}, m.norm = 4 → ∀ q : Hurwitz, ¬(2 ∣ q.a ∧ 2 ∣ q.b ∧ 2 ∣ q.c ∧ 2 ∣ q.d) →
+        (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m q).norm = q.norm) ∧
+      (∀ k : ℕ,
+        let qk := Hurwitz.ofLipschitz (2 * (k : ℤ) + 1) 0 0 0
+        qk.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.lipschitz2StepL (Hurwitz.ofLipschitz 1 1 1 1) qk).norm) ∧
+      (∀ {m q : Hurwitz}, m.norm = 3 → 28 ≤ q.norm →
+        (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m q).norm < q.norm) ∧
+      (∀ {m q : Hurwitz}, m.norm = 5 → 41 ≤ q.norm → ¬(2 ∣ q.a ∧ 2 ∣ q.b ∧ 2 ∣ q.c ∧ 2 ∣ q.d) →
+        q.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepL m q).norm ∧
+        q.norm < (HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles.hurwitz2StepR m q).norm)) :=
+  _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_binary_tetrahedral_and_d4_crit_radius_master
+
+#print axioms verify224_binary_tetrahedral_2T_order_partition_raw
+#print axioms verify224_chiral_conjugation_and_nonconjugacy_raw
+#print axioms verify224_order_class_global_classification_raw
+#print axioms verify224_d4_quaternionic_critical_radius_trichotomy_raw
+#print axioms verify224_master_capstone_raw
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4Coords
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4Coords_norm_and_parity
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.halfIntUnits16List_nodup_and_length
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.mem_halfIntUnits16List
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4_unit_dichotomy
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4_unit_doubled_signatures
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnits_group_closure_and_inv
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzUnitOrder_exact
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.binary_tetrahedral_order_partition
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzDivConjR
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzDivConjR_mul_hPiConj
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzModPi_conj_zero_iff
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzModPi_conj_frobenius
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepConjR
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_conj_eq_stepConjR
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_iter_conj
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_chiral_unit_duality_and_non_conjugacy
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.iLPeriodic10
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.kLPeriodic9
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitzStepL_order_class_global_classification
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_norm_four_dvd_two
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz2Step_norm4_isometry
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.lipschitz2Step_norm4_unbounded_growth
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz2Step_norm5_expansion
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.d4_quaternionic_critical_radius_trichotomy
+#print axioms _root_.Collatz.HurwitzBinaryTetrahedralGroupAndD4CollatzCritRadius.hurwitz_binary_tetrahedral_and_d4_crit_radius_master
+
+-- ============================================================================
+-- Section 225: Fourier Coset Rotational Symmetry & D_t = 0 Binary Cancellation
+-- ============================================================================
+
+private theorem verify225_doubly_stochastic_trace_and_char_rot_raw :
+    (∀ (p a L : ℕ) [NeZero p], 0 < L → Nat.Coprime a p → Nat.Coprime 2 p →
+      (∀ x : ZMod p, ∑ y : ZMod p, _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC p a L x y = 1) ∧
+      (∀ y : ZMod p, ∑ x : ZMod p, _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC p a L x y = 1)) ∧
+    (∀ (p a L : ℕ) [Fact p.Prime], 0 < L → Nat.Coprime 2 p →
+      Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC p a L) =
+        1 - ∑ v ∈ Finset.Icc 1 L,
+          (if (2 : ZMod p) ^ v = (a : ZMod p) then _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrGeomWt L v else 0) ∧
+      Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L) =
+        - ∑ v ∈ Finset.Icc 1 L,
+          (if (2 : ZMod p) ^ v = (a : ZMod p) then _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrGeomWt L v else 0)) ∧
+    (∀ (p a L : ℕ) [Fact p.Prime], 0 < L → (ha : Nat.Coprime a p) → (h2 : Nat.Coprime 2 p) →
+      ∀ (ψ : (ZMod p)ˣ →* ℂˣ), (ψ ((ZMod.isUnit_iff_coprime 2 p).mpr h2).unit : ℂ) = 1 →
+        let c : ℂ := (ψ ((ZMod.isUnit_iff_coprime a p).mpr ha).unit : ℂ)
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charDiagZMod p ψ *
+            _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT p a L =
+          c • (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT p a L *
+            _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charDiagZMod p ψ) ∧
+        (∀ k : ℕ, c ^ k ≠ 1 → Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L ^ k) = 0) ∧
+        (∀ (lam : ℂ) (v : ZMod p → ℂ), v ≠ 0 →
+          Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L) v = lam • v →
+          ∃ w : ZMod p → ℂ, w ≠ 0 ∧
+            Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L) w = (c * lam) • w)) :=
+  ⟨fun _ _ _ _ hL ha h2 => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC_doublyStochastic hL ha h2,
+   fun _ _ _ _ hL h2 => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC_and_centered_trace hL h2,
+   fun _ _ _ _ hL ha h2 ψ hψ2 =>
+     ⟨_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT_char_conj hL ha h2 ψ hψ2,
+      _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_trace_and_rot_of_char hL ha h2 ψ hψ2⟩⟩
+
+private theorem verify225_skew_spectral_isomorphism_and_P5_raw :
+    (∀ {R : Type*} [CommRing R] [IsDomain R] {m r : ℕ}
+        (A : Matrix (Fin m) (Fin m) R) (B : Matrix (Fin m) (Fin r) R)
+        (N : Matrix (Fin r) (Fin r) R) (k : ℕ), N ^ k = 0 →
+      (Matrix.fromBlocks A B 0 N).charpoly = A.charpoly * Polynomial.X ^ r) ∧
+    (∀ {R : Type*} [CommRing R] [IsDomain R] {n m r : ℕ}
+        (M S T : Matrix (Fin n) (Fin n) R)
+        (A : Matrix (Fin m) (Fin m) R) (B : Matrix (Fin m) (Fin r) R)
+        (N : Matrix (Fin r) (Fin r) R) (e : Fin n ≃ (Fin m ⊕ Fin r)),
+      M = S * (Matrix.reindex e e).symm (Matrix.fromBlocks A B 0 N) * T →
+      S * T = 1 → T * S = 1 → ∀ k : ℕ, N ^ k = 0 →
+      M.charpoly = A.charpoly * Polynomial.X ^ r ∧
+        (∀ lam : R, lam ≠ 0 → (M.charpoly.eval lam = 0 ↔ A.charpoly.eval lam = 0))) ∧
+    (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Int.charpoly =
+      (Polynomial.X - 15) *
+        (Polynomial.X ^ 4 + 2 * Polynomial.X ^ 3 - 120 * Polynomial.X ^ 2 + 3375)) ∧
+    (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10 *
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10Inv = 1 ∧
+      _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10Inv *
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10 = 1 ∧
+      _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5.charpoly =
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Q.charpoly * Polynomial.X ^ 5 ∧
+      (∀ k : ℕ, 1 ≤ k →
+        Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ k) =
+          Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Q ^ k)) ∧
+      (15 : ℚ) ^ 1 * Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ 1) = 13 ∧
+      (15 : ℚ) ^ 2 * Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ 2) = 469 ∧
+      (15 : ℚ) ^ 3 * Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ 3) = 2647 ∧
+      (15 : ℚ) ^ 4 * Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ 4) = 67861 ∧
+      (15 : ℚ) ^ 5 * Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ 5) = 644293) :=
+  ⟨fun A B N k hN => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charpoly_fromBlocks_nilpotent A B N k hN,
+   fun M S T A B N e hconj h1 h2 k hN =>
+     _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spec_nonzero_eq_of_conj_fromBlocks_nilpotent M S T A B N e hconj h1 h2 k hN,
+   _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Int_charpoly,
+   _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5_skew_spectral_isomorphism⟩
+
+private theorem verify225_gram_spike_preimage_law_raw :
+    (∀ (p L : ℕ) [Fact p.Prime], 5 ≤ p → 0 < L → Nat.Coprime 3 p → Nat.Coprime 2 p →
+      (3 : ZMod p) * _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.xStar p + 1 = 0 ∧
+      (∀ y : ZMod p, _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatR p 3 L
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.xStar p) y = if y = 0 then 1 else 0) ∧
+      (∀ x : ZMod p, _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatR p 3 L x 0 =
+        if x = _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.xStar p then 1 else 0) ∧
+      (∑ z : ZMod p, _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p z = 0) ∧
+      0 < ∑ z : ZMod p, (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p z) ^ 2 ∧
+      Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR p 3 L)
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p) =
+        (fun x => (if x = _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.xStar p then 1 else 0) - 1 / (p : ℝ)) ∧
+      (∑ x : ZMod p, (Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR p 3 L)
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p) x) ^ 2 =
+        ∑ z : ZMod p, (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p z) ^ 2) ∧
+      Matrix.mulVec (Matrix.transpose (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR p 3 L) *
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR p 3 L)
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p) =
+        _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec p) :=
+  fun _ _ _ hp5 hL h3 h2 => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR_gram_spike_norm hp5 hL h3 h2
+
+private theorem verify225_compState_dt_zero_cancellation_raw :
+    (∀ (a : ℕ) (s x0 : ℤ), a % 2 = 1 → s % 2 = 1 → ∀ t : ℕ,
+      let st := _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t
+      (2 : ℤ) ^ t * st.1 = (a : ℤ) ^ st.2.1 * x0 + st.2.2) ∧
+    (∀ (a : ℕ) (s x0 y0 : ℤ), a % 2 = 1 → s % 2 = 1 → ∀ t : ℕ,
+      (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.1 =
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).2.1 →
+      (2 : ℤ) ^ t * ((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).1 -
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).1) =
+        (a : ℤ) ^ (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.1 * (y0 - x0) +
+          ((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).2.2 -
+            (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.2)) ∧
+    (∀ (a : ℕ) (s x0 : ℤ) (t : ℕ) {ρ : ℝ}, 0 ≤ ρ → ρ < 1 →
+      (∀ u ∈ Finset.range t,
+        ((a : ℝ) ^ ((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.1 -
+          (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 (u + 1)).2.1)) /
+          (2 : ℝ) ^ (t - 1 - u) ≤ ρ ^ (t - 1 - u)) →
+      |((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.2 : ℝ) / (2 : ℝ) ^ t| ≤
+        |(s : ℝ)| / (2 * (1 - ρ))) ∧
+    (∀ (o t : ℕ), 2 * o ≤ t → ∀ d : ℝ, ((3 : ℝ) ^ o / (2 : ℝ) ^ t) * |d| ≤ (3 / 4 : ℝ) ^ (t / 2) * |d|) ∧
+    (∀ (a o_a o_b : ℕ), 2 ≤ a → o_a ≠ o_b →
+      ((a : ℤ) - 1) * (a : ℤ) ^ min o_a o_b ≤ |(a : ℤ) ^ o_b - (a : ℤ) ^ o_a|) :=
+  ⟨_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_invariant,
+   _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_gap_of_dt_zero,
+   fun a s x0 t _ hρ0 hρ1 hsuf =>
+     _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compCarry_norm_bound_of_suffix_ratio a s x0 t hρ0 hρ1 hsuf,
+   fun _ _ ho d => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.balanced_gap_contraction_a3 ho d,
+   fun _ _ _ ha hne => _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_imbalance_lower_bound ha hne⟩
+
+private theorem verify225_master_capstone_raw :
+    ((∀ m : ℕ, Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3 ^ (2 * m + 1)) = 0) ∧
+     (∀ m : ℕ, Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8 ^ (2 * m + 1)) = 0) ∧
+     (∀ k ∈ Finset.Icc 1 5, Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5 ^ k) = 0) ∧
+     (Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 1) = 0 ∧
+      Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 2) = 0) ∧
+     (Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 73 3 9 ^ 1) = 0 ∧
+      Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 73 3 9 ^ 2) = 0 ∧
+      Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 73 3 9 ^ 3) = 0) ∧
+     Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 5 3 4) = -(2 / 15 : ℂ) ∧
+     Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 23 3 11) = -(8 / 2047 : ℂ)) ∧
+    (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Int.charpoly =
+      (Polynomial.X - 15) *
+        (Polynomial.X ^ 4 + 2 * Polynomial.X ^ 3 - 120 * Polynomial.X ^ 2 + 3375) ∧
+     _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5.charpoly =
+       _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Q.charpoly * Polynomial.X ^ 5 ∧
+     (∀ k : ℕ, 1 ≤ k →
+       Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5 ^ k) =
+         Matrix.trace (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Q ^ k)) ∧
+     (∑ x : ZMod 5, (Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 5 3 4)
+       (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec 5) x) ^ 2 =
+       ∑ z : ZMod 5, (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec 5 z) ^ 2) ∧
+     (∑ x : ZMod 7, (Matrix.mulVec (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 7 3 3)
+       (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec 7) x) ^ 2 =
+       ∑ z : ZMod 7, (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec 7 z) ^ 2)) ∧
+    ((∀ (a : ℕ) (s x0 y0 : ℤ) (_ : a % 2 = 1) (_ : s % 2 = 1) (t : ℕ),
+        (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.1 =
+          (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).2.1 →
+        (2 : ℤ) ^ t * ((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).1 -
+          (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).1) =
+          (a : ℤ) ^ (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.1 * (y0 - x0) +
+            ((_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s y0 t).2.2 -
+              (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState a s x0 t).2.2)) ∧
+     (∀ (o t : ℕ) (_ : 2 * o ≤ t) (d : ℝ),
+        ((3 : ℝ) ^ o / (2 : ℝ) ^ t) * |d| ≤ (3 / 4 : ℝ) ^ (t / 2) * |d|) ∧
+     (∀ (a o_a o_b : ℕ) (_ : 2 ≤ a) (_ : o_a ≠ o_b),
+        ((a : ℤ) - 1) * (a : ℤ) ^ min o_a o_b ≤ |(a : ℤ) ^ o_b - (a : ℤ) ^ o_a|)) :=
+  _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.fourier_coset_rotational_symmetry_and_binary_cancellation_master
+
+#print axioms verify225_doubly_stochastic_trace_and_char_rot_raw
+#print axioms verify225_skew_spectral_isomorphism_and_P5_raw
+#print axioms verify225_gram_spike_preimage_law_raw
+#print axioms verify225_compState_dt_zero_cancellation_raw
+#print axioms verify225_master_capstone_raw
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrGeomWt
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.sum_syrGeomWt
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC_doublyStochastic
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC_and_centered_trace
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodOmega
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodChar
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodOmega_pow_card
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodOmega_pow_mod
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodChar_add_right
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodChar_neg_left
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.zmodOmega_pow_val_ne_one
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.sum_zmodChar
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.dftF
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.dftFinv
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.dftFinv_mul_dftF
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.dftF_mul_dftFinv
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatC_mulVec_char
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_eq_dft_conj
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT_entry
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT_blockShift
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charDiagZMod
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charDiagZModInv
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charDiagZMod_mul_inv
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredDFT_char_conj
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_trace_and_rot_of_char
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.quadCharZMod
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.cyclicQuotientChar
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p7_neg_pairing
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p7_a5_neg_pairing
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p17_neg_pairing
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p41_neg_pairing
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p31_sixFold_rot
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p43_threeFold_rot
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_p73_fourFold_rot
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC_contrast_p5_p23
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charpoly_conj
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charpoly_fromBlocks_nilpotent
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.charpoly_fromBlocks_zero₁₂_nilpotent
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spec_nonzero_eq_of_conj_fromBlocks_nilpotent
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Int
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5IntNum
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Q
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.P5Int_charpoly
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5Num
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10Num
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10InvNum
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.skewBasis10Inv
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrJoint4x5_skew_spectral_isomorphism
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrModMatR
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.xStar
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.spikeVec
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR_gram_spike_norm
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compStep
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_invariant
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_pair_gap
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_gap_of_dt_zero
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compCarry_eq_sum
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compCarry_norm_bound_of_suffix_ratio
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.balanced_gap_contraction_a3
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.compState_imbalance_lower_bound
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR_gram_spike_5
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR_gram_spike_7
+#print axioms _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.fourier_coset_rotational_symmetry_and_binary_cancellation_master
+
+-- ============================================================================
+-- Section 226: mod 32768 3x+1 (C.K <= 8285) Barrier & [1003..1251] Route-C Census
+-- ============================================================================
+
+private theorem verify226_mod32768_3x_plus_1_8285_raw :
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 8285 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 8285 →
+      ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 8285 → ∀ i, C.x i = 1) ∧
+    (∀ {a m : ℕ} {b : ℤ}, a % 2 = 1 → 3 ∣ a → (b = 1 ∨ b = -1) →
+      ∀ (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m) (i : Fin m), ¬ (3 ∣ C.t i)) :=
+  ⟨EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.three_x_plus_one_le_8285_odd_steps_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.three_x_plus_one_le_8285_odd_steps_all_iterates_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.mCycle_le_8285_odd_steps_all_one_zero_pnt,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.cycle_not_dvd_three⟩
+
+private theorem verify226_1023_plus_and_1025_minus_only_one_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 1, ∀ i, C.t i = 1) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 1, ∀ i, C.t i = 1) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) :=
+  ⟨EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m1_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m2_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m3_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m1_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m2_only_one,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m3_only_one⟩
+
+private theorem verify226_census_1003_to_1125_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 (-1) 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 1 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 1 3 → False) :=
+  ⟨EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_plus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_minus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_plus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_plus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_plus_m3_empty⟩
+
+private theorem verify226_census_1127_to_1251_boundaries_raw :
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 (-1) 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 1 3 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 1 1 → False) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 (-1) 3 → False) :=
+  ⟨EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_plus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_minus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_plus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_plus_m3_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_plus_m1_empty,
+   EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_minus_m3_empty⟩
+
+private theorem verify226_master_capstone_raw :
+    ((∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 8285 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 8285 → ∀ i j, j < C.k i → _root_.compIterPM 3 1 j (C.t i) = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 8285 → ∀ i, C.x i = 1)) ∧
+    ((((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1003 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1005 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1007 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1009 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1011 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1013 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1015 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1017 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1019 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1021 (-1) 3 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 1, ∀ i, C.t i = 1) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 (-1) 1 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 (-1) 2 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 1 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1023 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 1 1 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 1, ∀ i, C.t i = 1) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 1 2 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 2, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 1 3 → False) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1025 (-1) 3, (∀ i, C.t i = 1) ∧ ¬ C.IsPrimitive) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1027 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1029 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1031 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1033 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1035 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1037 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1039 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1041 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1043 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1045 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1047 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1049 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1051 (-1) 3 → False))) ∧
+     (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1053 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1055 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1057 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1059 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1061 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1063 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1065 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1067 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1069 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1071 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1073 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1075 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1077 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1079 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1081 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1083 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1085 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1087 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1089 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1091 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1093 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1095 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1097 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1099 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1101 (-1) 3 → False))) ∧
+     (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1103 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1105 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1107 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1109 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1111 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1113 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1115 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1117 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1119 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1121 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1123 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1125 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1127 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1129 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1131 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1133 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1135 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1137 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1139 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1141 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1143 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1145 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1147 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1149 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1151 (-1) 3 → False))) ∧
+     (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1153 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1155 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1157 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1159 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1161 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1163 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1165 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1167 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1169 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1171 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1173 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1175 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1177 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1179 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1181 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1183 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1185 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1187 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1189 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1191 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1193 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1195 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1197 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1199 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1201 (-1) 3 → False))) ∧
+     (((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1203 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1205 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1207 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1209 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1211 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1213 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 (-1) 1 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1215 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1217 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1219 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1221 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1223 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1225 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 (-1) 2 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1227 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1229 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1231 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1233 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1235 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1237 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1239 (-1) 3 → False)) ∧
+    ((FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1241 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1243 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1245 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1247 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1249 (-1) 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 1 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 (-1) 1 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 1 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 1 3 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 1251 (-1) 3 → False)))) :=
+  EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.eight_thousand_two_hundred_eighty_five_odd_step_and_one_two_five_one_master
+
+#print axioms verify226_mod32768_3x_plus_1_8285_raw
+#print axioms verify226_1023_plus_and_1025_minus_only_one_raw
+#print axioms verify226_census_1003_to_1125_boundaries_raw
+#print axioms verify226_census_1127_to_1251_boundaries_raw
+#print axioms verify226_master_capstone_raw
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.cycle_not_dvd_three
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.SCALE55
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.pow2Chunk55
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkFareyBracket55
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkFareyChain55
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.fpGapOkPlus
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.fpGapOkMinus
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.strip2FastDrop
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrFuelUnif
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkOddTreeFuel
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrDropFuel_sound
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrMinFastP
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.stripPairEven
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrMod32768Drop
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrMod32768Drop_sound
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.syrMinFastP_sound
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.dropMask32768
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkDropMask32768
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkOddMin32768Tree
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.cycle_odd_product_eq_plus
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.elementary_3x_plus_1_odd_step_barrier
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.binPow
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.checkBarrierPlusAux
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.three_x_plus_one_le_8285_odd_steps_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.three_x_plus_one_le_8285_odd_steps_all_iterates_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.mCycle_le_8285_odd_steps_all_one_zero_pnt
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eleven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventeen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_nineteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m1_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m2_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_plus_m3_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m1_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m2_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_five_minus_m3_only_one
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_twenty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_thirty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_forty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_fifty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_sixty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_seventy_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_eighty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_ninety_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eleven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventeen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_nineteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_twenty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_thirty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_forty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_fifty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_sixty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_seventy_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_eighty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_one_hundred_ninety_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_eleven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_seventeen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_nineteen_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_twenty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_thirty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_three_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_five_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_seven_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_forty_nine_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_plus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_minus_m1_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_plus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_minus_m2_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_plus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.one_thousand_two_hundred_fifty_one_minus_m3_empty
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.elem_mod32768_8285_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1003_to_1051_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1053_to_1101_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1103_to_1151_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1153_to_1201_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1203_to_1251_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.census_1003_to_1251_master
+#print axioms EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT.eight_thousand_two_hundred_eighty_five_odd_step_and_one_two_five_one_master
+
+-- ============================================================================
+-- Section 227: Unbounded C.K=9..12, Deep DR (<=200), & K=3,4 [10003..30001]
+-- ============================================================================
+
+private theorem verify227_unbounded_k9_k10_closures_raw :
+    (∀ a : ℕ, 5 ≤ a → a ≤ 251 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 9 → False) ∧
+    ((∀ a, 5 ≤ a → a ≤ 251 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 9 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 5 ≤ a → a ≤ 251 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 9 →
+        C.t ⟨0, C.hm⟩ = 1 ∨
+        (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27]))) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 10 → False) ∧
+    ((∀ a, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 10 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 10 →
+        C.t ⟨0, C.hm⟩ = 1 ∨
+        (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ = 3) ∨
+        (a = 181 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [27, 611, 35, 99])) ∧
+      (∀ a, 5 ≤ a → a ≤ 501 → a ≠ 181 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 10 →
+        C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ = 3))) :=
+  ⟨UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_5_to_251_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_axbMCycle_5_to_251,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_ten_odd_step_5_to_501_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_ten_odd_step_axbMCycle_5_to_501⟩
+
+private theorem verify227_unbounded_k11_k12_and_bridge_raw :
+    (∀ a : ℕ, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 11 → False) ∧
+    ((∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 11 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 11 →
+        C.t ⟨0, C.hm⟩ = 1 ∧
+        ((a = 5 ∧ b = -1) ∨ (a = 7 ∧ b = 1) ∨ (a = 9 ∧ b = -1) ∨
+         (a = 15 ∧ b = 1) ∨ (a = 17 ∧ b = -1) ∨ (a = 31 ∧ b = 1) ∨
+         (a = 33 ∧ b = -1) ∨ (a = 63 ∧ b = 1) ∨ (a = 65 ∧ b = -1)))) ∧
+    (∀ a : ℕ, 5 ≤ a → a ≤ 61 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 12 → False) ∧
+    ((∀ a, 5 ≤ a → a ≤ 61 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 12 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 5 ≤ a → a ≤ 61 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 12 →
+        C.t ⟨0, C.hm⟩ = 1 ∨
+        (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [3, 13, 33, 83, 17, 43, 27]))) ∧
+    (∀ (a k : ℕ) (b : ℤ), 3 ≤ a → a % 2 = 1 → (b = 1 ∨ b = -1) →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩))) :=
+  ⟨UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_eleven_odd_step_5_to_101_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_eleven_odd_step_axbMCycle_5_to_101,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_twelve_odd_step_5_to_61_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_twelve_odd_step_axbMCycle_5_to_61,
+   fun _ _ _ ha ha_odd hb hne =>
+     UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle ha ha_odd hb hne⟩
+
+private theorem verify227_direct_return_5_7_9_11_raw :
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 200 → ∀ c : UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 5 1 k,
+        (k = 2 ∧ ∃ i₀, c.x i₀ = 1 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 3) ∨
+        (k = 3 ∧
+          ((∃ i₀, c.x i₀ = 13 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 33 ∧
+              c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 83) ∨
+           (∃ i₀, c.x i₀ = 17 ∧ c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀) = 43 ∧
+              c.x (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk (FiveAndSevenXOneTwoAndThreeCycles.nextIdx c.hk i₀)) = 27)))) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 m, 1 ≤ C.K → C.K ≤ 200 →
+        C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 m, 4 ≤ C.K → C.K ≤ 200 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM 5 1 t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False) ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 200 → ∀ c : UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 5 (-1) k,
+        k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) m, 1 ≤ C.K → C.K ≤ 200 → C.t ⟨0, C.hm⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) m, 2 ≤ C.K → C.K ≤ 200 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM 5 (-1) t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False)) ∧
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 150 → ∀ c : UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 7 1 k,
+        k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 m, 1 ≤ C.K → C.K ≤ 150 → C.t ⟨0, C.hm⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 m, 2 ≤ C.K → C.K ≤ 150 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM 7 1 t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False) ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 150 → UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 7 (-1) k → False) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) m, 1 ≤ C.K → C.K ≤ 150 → False)) ∧
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 80 → UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 9 1 k → False) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 9 1 m, 1 ≤ C.K → C.K ≤ 80 → False) ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 80 → ∀ c : UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 9 (-1) k,
+        k = 1 ∧ c.x ⟨0, c.hk⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 9 (-1) m, 1 ≤ C.K → C.K ≤ 80 → C.t ⟨0, C.hm⟩ = 1) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 9 (-1) m, 2 ≤ C.K → C.K ≤ 80 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM 9 (-1) t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False)) ∧
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 100 → UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 11 1 k → False) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 11 1 m, 1 ≤ C.K → C.K ≤ 100 → False) ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 100 → UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny 11 (-1) k → False) ∧
+      (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 11 (-1) m, 1 ≤ C.K → C.K ≤ 100 → False)) :=
+  ⟨UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.five_x_pm_one_le_200_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.seven_x_pm_one_le_150_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.nine_x_pm_one_le_80_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.eleven_x_pm_one_le_100_complete⟩
+
+private theorem verify227_unbounded_k3_k4_10003_to_30001_raw :
+    (∀ a : ℕ, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 2 → False) ∧
+    (∀ a : ℕ, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 3 → False) ∧
+    ((∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+        C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 16383 ∧ b = 1) ∨ (a = 16385 ∧ b = -1)))) ∧
+    (∀ a : ℕ, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 4 → False) ∧
+    ((∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+        (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+        False) ∧
+      (∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+        ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+        C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 16383 ∧ b = 1) ∨ (a = 16385 ∧ b = -1)))) :=
+  ⟨UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k2_10003_to_30001_empty,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_three_odd_step_10003_to_30001_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_three_odd_step_axbMCycle_10003_to_30001,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_four_odd_step_10003_to_30001_complete,
+   UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_four_odd_step_axbMCycle_10003_to_30001⟩
+
+private theorem verify227_master_capstone_raw :
+    (∀ a, 103 ≤ a → a ≤ 251 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 9 →
+      C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 127 ∧ b = 1) ∨ (a = 129 ∧ b = -1))) ∧
+    (∀ a, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 10 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 10 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ = 3) ∨
+      (a = 181 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [27, 611, 35, 99])) ∧
+    (∀ a, 5 ≤ a → a ≤ 101 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 11 →
+      C.t ⟨0, C.hm⟩ = 1 ∧
+      ((a = 5 ∧ b = -1) ∨ (a = 7 ∧ b = 1) ∨ (a = 9 ∧ b = -1) ∨
+       (a = 15 ∧ b = 1) ∨ (a = 17 ∧ b = -1) ∨ (a = 31 ∧ b = 1) ∨
+       (a = 33 ∧ b = -1) ∨ (a = 63 ∧ b = 1) ∨ (a = 65 ∧ b = -1))) ∧
+    (∀ a, 5 ≤ a → a ≤ 61 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 12 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 m, 1 ≤ C.K → C.K ≤ 200 →
+      C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) m, 1 ≤ C.K → C.K ≤ 200 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 m, 1 ≤ C.K → C.K ≤ 150 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) m, 1 ≤ C.K → C.K ≤ 150 → False) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 9 1 m, 1 ≤ C.K → C.K ≤ 80 → False) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 9 (-1) m, 1 ≤ C.K → C.K ≤ 80 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 11 1 m, 1 ≤ C.K → C.K ≤ 100 → False) ∧
+    (∀ m : ℕ, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 11 (-1) m, 1 ≤ C.K → C.K ≤ 100 → False) ∧
+    (∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 3 →
+      C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 16383 ∧ b = 1) ∨ (a = 16385 ∧ b = -1))) ∧
+    (∀ a, 10003 ≤ a → a ≤ 30001 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 4 →
+      C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 16383 ∧ b = 1) ∨ (a = 16385 ∧ b = -1))) ∧
+    (∀ a k : ℕ, 3 ≤ a → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ¬ (a = 3 ∧ b = -1 ∧ k = 1) →
+      (Nonempty (UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k) ↔
+        ∃ m : ℕ, ∃ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = k ∧
+          (∀ t : ℕ, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩))) :=
+  UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_to_twelve_and_two_hundred_direct_master
+
+#print axioms verify227_unbounded_k9_k10_closures_raw
+#print axioms verify227_unbounded_k11_k12_and_bridge_raw
+#print axioms verify227_direct_return_5_7_9_11_raw
+#print axioms verify227_unbounded_k3_k4_10003_to_30001_raw
+#print axioms verify227_master_capstone_raw
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.oddPartFuel
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrStepFast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.oddPartFuel_pow_two_mul
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_step_syrStepFast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.xSeqAny
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.vSeqAny
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.sSumAny
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.ceilLog2Jump16
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.ceilLog2PairAux
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.ceilLog2Fast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.fastPow
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkBminFast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_min_lt_fast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.allTree
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.allTree_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.maxTree
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkBminRangeFast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.walkExactK
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.directExactK
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.directExactK_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.findBminBin
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkFixedKSign
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkFixedKSign_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.empty_fixedK_of_range
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.directChunk
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.directMacro
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.maxBminTree
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkOddPrefixTree
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkOddPrefixChunk
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkDirectSignAuto
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkDirectSignAuto_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkDirectChunked_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_period_eq_of_orbit
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_k1_min_one
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.compIterPM_pos_of_pos
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.compIterPM_pow2_mul
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.length_filter_range_add
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.length_filter_range_all_true
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.length_filter_range_all_false
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.axbMCycle_to_syrOddCycleAny_minOrbit
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.axbMCycle_to_syrOddCycleAny_of_minPeriod
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_exists_v_ge_two_of_ne_3m_1
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkBminRangeExcl2Fast
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkOddPrefixRangeChunk
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkOddPrefixRangeChunk_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkDirectSplit2_sound
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_to_axbMCycle
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.syrOddCycleAny_iff_exists_minPeriod_axbMCycle
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k1_103_to_251_exact
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k1_5_to_251_exact
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK3_103_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k3_103_to_251_empty
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.allowedK3_5_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK3_5_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k3_5_to_251_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK9_5_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_5_to_251_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_103_to_251_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_axbMCycle_103_to_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_odd_step_axbMCycle_5_to_251
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k1_5_to_501_exact
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.allowedK2_5_501
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK2_5_501
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k2_5_to_501_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK5_5_501
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k5_5_to_501_empty
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK10_5_501
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_ten_odd_step_5_to_501_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_ten_odd_step_axbMCycle_5_to_501
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k1_5_to_101_exact
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK11_5_101
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_eleven_odd_step_5_to_101_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_eleven_odd_step_axbMCycle_5_to_101
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK4_5_61
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK6_5_61
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK12_5_61
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k4_5_to_61_empty
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k6_5_to_61_empty
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_twelve_odd_step_5_to_61_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_twelve_odd_step_axbMCycle_5_to_61
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.five_x_pm_one_le_200_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.seven_x_pm_one_le_150_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.nine_x_pm_one_le_80_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.eleven_x_pm_one_le_100_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k1_10003_to_30001_exact
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK2_30k
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK3_30k
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.checkK4_30k
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_k2_10003_to_30001_empty
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_three_odd_step_10003_to_30001_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_three_odd_step_axbMCycle_10003_to_30001
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_four_odd_step_10003_to_30001_complete
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_four_odd_step_axbMCycle_10003_to_30001
+#print axioms UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.unbounded_nine_to_twelve_and_two_hundred_direct_master
 
 end CollatzAudit
