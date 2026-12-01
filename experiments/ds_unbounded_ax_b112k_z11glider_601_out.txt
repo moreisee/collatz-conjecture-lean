@@ -1,0 +1,51 @@
+==============================================================================================
+REPORT DS: UNBOUNDED ax+-1 (5..19), 3x+-1 LEAF BENCHMARK, BIG-BOX QUAD & [503..601]
+==============================================================================================
+
+[DS1] ELEMENTARY x_min < B_min(a, s, k) DIRECT-RETURN CLASSIFIER (a = 5..19, ZERO BAKER/PNT)
+  5x+1 : k<= 40 B_max=443 (at k=31,K=72), peak_100=2728 (at k=59), bits=36, cycs=[(2, (1, 3)), (3, (13, 33, 83)), (3, (17, 43, 27))]
+  5x-1 : k<= 40 B_max=578 (at k=28,K=65), peak_100=3242 (at k=87), bits=36, cycs=[(1, (1,))]
+  7x+1 : k<= 40 B_max=611 (at k=26,K=73), peak_100= 611 (at k=26), bits=47, cycs=[(1, (1,))]
+  7x-1 : k<= 40 B_max=229 (at k=31,K=87), peak_100=1636 (at k=83), bits=52, cycs=[]
+  9x+1 : k<= 20 B_max= 25 (at k=17,K=54), peak_40= 107 (at k=35), bits=31, cycs=[]
+  9x-1 : k<= 20 B_max= 50 (at k= 6,K=19), peak_40=  50 (at k= 6), bits=34, cycs=[(1, (1,))]
+  11x+1: k<= 20 B_max= 63 (at k=13,K=45), peak_40=4711 (at k=37), bits=40, cycs=[]
+  11x-1: k<= 20 B_max= 27 (at k=11,K=38), peak_40= 120 (at k=24), bits=38, cycs=[]
+  13x+1: k<= 20 B_max= 21 (at k=17,K=63), peak_40=  50 (at k=37), bits=38, cycs=[]
+  13x-1: k<= 20 B_max=253 (at k=10,K=37), peak_40= 253 (at k=10), bits=57, cycs=[]
+  15x+1: k<= 20 B_max= 44 (at k=11,K=43), peak_40=  44 (at k=11), bits=35, cycs=[(1, (1,))]
+  15x-1: k<= 20 B_max= 14 (at k=10,K=39), peak_40= 151 (at k=32), bits=55, cycs=[]
+  17x+1: k<= 20 B_max= 25 (at k=11,K=45), peak_40= 110 (at k=34), bits=45, cycs=[]
+  17x-1: k<= 20 B_max= 21 (at k=12,K=49), peak_40= 168 (at k=23), bits=34, cycs=[(1, (1,))]
+  19x+1: k<= 20 B_max= 37 (at k= 4,K=17), peak_40=  37 (at k= 4), bits=60, cycs=[]
+  19x-1: k<= 20 B_max=  7 (at k=17,K=72), peak_40=  17 (at k=37), bits=47, cycs=[]
+  * UNBOUNDED x_0 IN N CERTIFIED ZERO-BAKER/PNT: max intermediate width = 60 bits (UInt64!), 0 unknown cycles!
+
+[DS2] 3x +- 1 MOD-1024 SURVIVING LEAF BENCHMARK (3 !| x)
+  B=27,114 (C.K<= 305): odd_cop3= 9,037 -> mod-1024 leaves = 1,527 (q>=1) + 340 (<1024) = 1,867 total (4.84x prune)
+  B=99,781 (C.K<= 358): odd_cop3=33,260 -> mod-1024 leaves = 5,786 (q>=1) + 340 (<1024) = 6,126 total (5.43x prune)
+  B=112,270 (C.K<= 664): odd_cop3=37,422 -> mod-1024 leaves = 6,518 (q>=1) + 340 (<1024) = 6,858 total (5.46x prune)
+  B=330,750 (C.K<=1000): odd_cop3=110,249 -> mod-1024 leaves = 19,318 (q>=1) + 340 (<1024) = 19,658 total (5.61x prune)
+
+[DS3] LARGE-BOX |a|, |b| <= 50 (10,200 NONZERO PTS) & Z[sqrt(+11)] mod 3 META-GLIDER
+  imag d=5  mod 2: esc =  0 / 10200
+  imag d=5  mod 3: esc =  0 / 10200
+  imag d=7  mod 3: esc =  0 / 10200
+  imag d=8  mod 3: esc =  0 / 10200
+  real d=2  mod 3: esc =  0 / 10200
+  real d=3  mod 3: esc =  0 / 10200
+  real d=5  mod 3: esc =  0 / 10200
+  real d=6  mod 3: esc =  0 / 10200
+  real d=7  mod 3: esc =  0 / 10200
+  real d=8  mod 3: esc =  0 / 10200
+  real d=10 mod 3: esc =  0 / 10200
+  real d=11 mod 3: esc = 60 / 10200
+  * Z[sqrt(+11)] mod 3 glider (-7, -25): escapes >10^12 at step 309 with 18 divs (0.0583 < crit 0.0837)!
+  * Z[sqrt(+11)] mod 3 glider (-50, 34): escapes >10^12 at step 126 with 3 divs (0.0238 < crit 0.0837)!
+
+[DS4] [503..601] CENSUS (m <= 5, x_0 <= 20,000) & [503..551] ROUTE-C BUDGETS (B = 9 -> 10)
+  * Sweep [503..601] (50 odd moduli, 100 signs, m <= 5, x_0 <= 20,000): 0 non-{1} cycles! ONLY m=1 {1} at [(511, '+'), (513, '-')]!
+  * Route-C C_4^* = 7,000 B^2 ([503..551], B=9->10, 2^66->2^69, 150 cases m=1..3): ALL 150/150 verified!
+    max K_sm=1829, max brackets=7, max T=2862 (537x+1 m=3), max_st=21, ONLY {1} at 511+/513-!
+
+ALL REPORT DS ASSERTIONS PASSED | elapsed = 2.32s (< 10.0s)

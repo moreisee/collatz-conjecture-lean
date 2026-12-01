@@ -1,0 +1,54 @@
+==============================================================================================
+REPORT DR: m<=1000 BARRIERS + DROP AUDIT, 3q SIDEBANDS, REAL QUAD ATLAS, [453..501] + m=6
+==============================================================================================
+
+[DR1] ELEMENTARY 3x +- 1 BARRIERS (1 <= m <= 1,000), [3..99,785] AUDIT & 2-ADIC SIEVES
+  * 3x+1 records (1<=m<=1000): [(1, 2, 2), (3, 5, 6), (5, 8, 32), (17, 27, 147), (29, 46, 387), (41, 65, 1193), (94, 149, 3343), (147, 233, 6725), (200, 317, 12825), (253, 401, 27114), (306, 485, 99781), (971, 1539, 330750)]
+  * 3x-1 records (1<=m<=1000): [(1, 1, 2), (2, 3, 6), (7, 11, 36), (12, 19, 296), (53, 84, 8461), (359, 569, 112270), (665, 1054, 5077797)]
+  * Thresholds [1..358]:  3x+1 B>=99,781, 3x-1 B>=8,461 (both B>=99,781)
+  * Thresholds [1..664]:  3x+1 B>=99,781, 3x-1 B>=112,270 (both B>=112,270)
+  * Thresholds [1..1000]: 3x+1 B>=330,750 (m=971), 3x-1 B>=5,077,797 (m=665)
+  * 3x+1 [3..99,785] drop audit (0 fails): max_steps[1195]=(51, 703), [27115]=(66, 10087), [99785]=(85, 35655)
+  * 3x-1 [3..99,785] drop audit (0 fails): max_steps[1195]=(31, 321), [27115]=(79, 21657), [99785]=(82, 54081)
+  * 3x+1 2-adic fast-drop leaves (q>=1): mod 256 -> 33/128 (25.78%), mod 1024 -> 90/512 (17.58%)
+  * 3x-1 2-adic fast-drop leaves (q>=1): mod 256 -> 33/128 (25.78%), mod 1024 -> 90/512 (17.58%)
+
+[DR2] EXACT ALGEBRAIC 3q SIDEBAND FEED-IN MECHANISM AT m = 12, 13 ([DQ2] + [DG2])
+  * Exact Fourier functional equation max |c_13(xi) - [0.5 c_13(xi/2) + 0.5 e(-xi/2N) c_12(3xi/2)]| (20k modes): 3.925e-17 (< 1e-14)
+    r=0:  2^16            : |c13|=0.022052 | |fb|=0.010887, |feed|=0.012473 (from c12[ 32768]), phase= 38.6deg
+    r=1:  3^12 - 2^16     : |c13|=0.015736 | |fb|=0.005575, |feed|=0.012473 (from c12[498673]), phase= 64.0deg
+    r=1:  3^12 - 2^15     : |c13|=0.015524 | |fb|=0.005264, |feed|=0.013229 (from c12[515057]), phase= 74.0deg
+    r=1:  3^12 + 2^15     : |c13|=0.011149 | |fb|=0.006483, |feed|=0.013229 (from c12[ 16384]), phase=122.7deg
+    r=2:  4*3^11 + 2^15   : |c13|=0.012811 | |fb|=0.003546, |feed|=0.009608 (from c12[370678]), phase= 29.7deg
+    r=3:  8*3^10 + 2^15   : |c13|=0.011032 | |fb|=0.003070, |feed|=0.007964 (from c12[252580]), phase=  2.4deg
+    harm: 11*2^13         : |c13|=0.011139 | |fb|=0.005086, |feed|=0.006479 (from c12[ 45056]), phase= 31.5deg
+
+[DR3] REAL QUADRATIC Z[sqrt(d)] (2 <= d <= 50, 43 NONSQUARE) mod 2 & mod 3 ATLAS
+    d= 2: mod 2 esc=  0/424 (cyc=424) | mod 3 esc=  0/424 (cyc=424)
+    d= 3: mod 2 esc=  0/424 (cyc=424) | mod 3 esc=  0/424 (cyc=424)
+    d= 5: mod 2 esc= 89/424 (cyc=335) | mod 3 esc=  0/424 (cyc=424)
+    d= 6: mod 2 esc=354/424 (cyc= 31) | mod 3 esc=  0/424 (cyc=424)
+    d= 7: mod 2 esc= 35/424 (cyc=388) | mod 3 esc=  0/424 (cyc=424)
+    d= 8: mod 2 esc=312/424 (cyc=112) | mod 3 esc=  0/424 (cyc=424)
+    d=10: mod 2 esc=401/424 (cyc= 23) | mod 3 esc=  0/424 (cyc=424)
+    d=11: mod 2 esc=383/424 (cyc= 41) | mod 3 esc=  0/424 (cyc=424)
+    d=12: mod 2 esc=409/424 (cyc= 15) | mod 3 esc=101/424 (cyc=321)
+    d=13: mod 2 esc=358/424 (cyc= 66) | mod 3 esc=  2/424 (cyc=422)
+    d=14: mod 2 esc=420/424 (cyc=  4) | mod 3 esc=175/424 (cyc=249)
+    d=15: mod 2 esc=373/424 (cyc= 51) | mod 3 esc=309/424 (cyc=115)
+    d=18: mod 2 esc=421/424 (cyc=  3) | mod 3 esc=418/424 (cyc=  6)
+    d=28: mod 2 esc=424/424 (cyc=  0) | mod 3 esc=318/424 (cyc=106)
+    d=44: mod 2 esc=424/424 (cyc=  0) | mod 3 esc=424/424 (cyc=  0)
+  * 0-escape sets (424-pt box): mod 2 -> [2, 3]; mod 3 -> [2, 3, 5, 6, 7, 8, 10, 11] (d<=8: global W=a^2+d*b^2 contraction d/9 < 1).
+  * Exact closed forms verified: d=8 mod 2 T^2(-3, b)==(-3, 2b+1) & T^2(2k+1,-1)==(4k+5,-1); d=18 mod 3 T^2(1,b)==(1,2b).
+  * d=10 vs d=11 mod 3: d=10 has 9|(d-1) => T(9k,1)=(3,3k)->(1,k) div-by-3 collapse (0/6560 even on |a|,|b|<=40), while d=11 escapes 26/6560 via (-7,-25)->(-93,-2)->(-7,-31)!
+
+[DR4] [453..501] CENSUS (m<=5), ROUTE-C B=9 (2^66) & UNBOUNDED m=6 [3..19]
+  * Sweep [453..501] (25 odd moduli, 50 signs, m <= 5, x_0 <= 20,000): 0/50 cycles (ZERO even {1})!
+  * FULL [3..501] CUMULATIVE CENSUS (250 odd moduli, 500 sign-cases, m <= 5, x_0 <= 20,000): CLOSED!
+  * Route-C C_4^* = 7,000 B^2 ([453..501], B=9, 2^66, 150 cases m=1..3): ALL 150/150 EMPTY!
+    max K_sm=1460, max brackets=7, max T=268 (487x-1 m=3), max_st=17; top T: [(487, 1, 268), (497, 9, 210), (469, 4, 148), (475, 4, 134), (467, 133, 11)]
+  * Elementary unbounded-x_0 m = 6 across odd a in [3..19] (18 signs, B_min <= 50): 0/18 genuine primitive 6-cycles!
+    Sub-period cycles (m | 6) inside [1..B_min): [('3x+1', 6, [(1,)]), ('3x-1', 6, [(1,), (5, 7)]), ('5x+1', 26, [(1, 3), (13, 33, 83), (17, 43, 27)]), ('5x-1', 2, [(1,)]), ('7x+1', 8, [(1,)]), ('9x-1', 50, [(1,)]), ('15x+1', 2, [(1,)]), ('17x-1', 2, [(1,)])]
+
+ALL REPORT DR ASSERTIONS PASSED | elapsed = 1.83s (< 15.0s)

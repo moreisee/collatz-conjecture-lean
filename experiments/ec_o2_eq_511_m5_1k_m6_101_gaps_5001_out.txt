@@ -1,0 +1,23 @@
+==================================================================================================
+REPORT EC: o=2 BRIDGE EQ & [257..511], m=5<=1K & m=6<=101, GAP (n,n+2^r) & [4003..5001]
+==================================================================================================
+
+[EC1] SPORADIC o = 2 BRIDGE EQUATION & [257..511] CENSUS (128 MODULI, k<=22 / o<=3 k<=24 / o=2 k<=32)
+  * Bridge eq: q*2^{t'_2} + (2^{t_1}-2^{t'_1}) = a (q=(2^w-1)/a); q=3,t'_2=1 forces 2^{2m-4}-1=3*2^k => m=3 (a=21) UNIQUE (85,341 fail!)
+  * [257..511] (128 moduli, 12 with ord<=21): k<=22 ONLY [(511, 9, 10, 1)]; o<=3 (k<=24) ONLY [(511, 9, 10, 1)]; o=2 (k<=32) ONLY [(511, 9, 18)]!
+
+[EC2] UNBOUNDED m = 5 [203..1,001] (800 SIGNS) & UNBOUNDED m = 6 [21..101] (82 SIGNS)
+  * Unbounded m=5 [203..1,001] (400 moduli, 800 signs): max_B_min=(8, '223x-1 (K=39)'), 0 primitive 5-cycles! (4 {1} fixed points)
+  * Unbounded m=6 [21..101] (41 moduli, 82 signs): max_B_min=(58, '57x+1 (K=35)'), 0 primitive 6-cycles! (4 {1} fixed points)
+
+[EC3] HIGHER-GAP (n, n + d) (d = 1, 2, 4) COALESCENCE IN 7x+1, 15x+1 vs 5x+1
+  *  7x+1: exact c_16={1: 0.104996, 2: 0.056351, 4: 0.029831} | MC(5k,k=100)={1: 0.1158, 2: 0.0572, 4: 0.0302}
+  * 15x+1: exact c_16={1: 0.038162, 2: 0.019135, 4: 0.009583} | MC(5k,k=100)={1: 0.0372, 2: 0.0164, 4: 0.0104}
+  *  5x+1: exact c_16={1: 0.002457, 2: 0.006348, 4: 0.005585} | MC(5k,k=100)={1: 0.0092, 2: 0.0108, 4: 0.0122}
+  * Cause: 7,15 rely on (n,n+1) E^r O=O E^r, so (n,n+2^s) drops ~2^-s via E^s reduction;
+      5x+1 (O,O) turns gap=2 into gap=5, yielding k=9 (x=399 mod 512, o=3) 2.58x above (n,n+1)!
+
+[EC4] [4,003..5,001] CENSUS (500 MODULI, 1,000 SIGNS, m <= 5, x_0 <= 5,000)
+  * [4,003..5,001] (500 moduli, 1,000 signs, B_min>1 count=4/1,000): ONLY [(4095, 1, 1, 1), (4097, -1, 1, 1)] (4,095+/4,097- {1}, closes 5,000 sign-cases [3..5,001]!)
+
+ALL REPORT EC ASSERTIONS PASSED | elapsed = 7.43s (< 10.0s)

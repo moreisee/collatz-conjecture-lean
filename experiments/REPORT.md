@@ -3785,7 +3785,740 @@ Measured directly with `lake env lean --stdin` on this 18-core Mac (default `max
     * `u = 1 - i` flips `i \to 1` and splits `(1-i+j-k)/2` (LEFT) vs `(1-i-j+k)/2` (RIGHT)!
   - **Coprime unit `u = 1 + i + j` (`N(u) = 3 < 4`, surjects onto all `16` cosets)**: Exact 1-step contraction radius **`N(q) \ge 28`** (`2(2+\sqrt{3})^2 = 27.86`, `max_nc = 26` across all `7,921` pts in `\{N \le 28\}`!), ZERO nonzero fixed points, and **`0` + TWO DISJOINT CHIRAL `6`-CYCLES OF PURE HURWITZ UNITS** (completely distinct sets Left vs Right)!
 
+#### 11.109 Report DA — **Chiral Norm-`{2, 3}` `6`-Cycles on `1+i-j` LEFT / `1-i+j` RIGHT (`ℍ_H`, `N \le 28`) & `\mathrm{Div}_a` Box Dimension (`k = 1..20`)**, **`K_2` Feedback-Shift Transfer (`j = 0 \to +2`) & `k = +3` (`0.7506/\text{step}`) Pullback**, Higher-`m` Cycle Budgets (`3x+1 m=9`, `9x\pm 1 m=6`, `7x-1 m=9`), and **`100\%` Algebraic Saturation of `\sigma_\infty` Equalities (`[1..200,000]`)** (`#896`)
+- **Script / Output**: [`da_hurwitz_pullback_m9_sat_probe.py`](file:///Users/tony/math/experiments/da_hurwitz_pullback_m9_sat_probe.py) → [`da_hurwitz_pullback_m9_sat_out.txt`](file:///Users/tony/math/experiments/da_hurwitz_pullback_m9_sat_out.txt) (`1.45s`, exit `0`, 100% assertions passed).
+- **Front 1 — `[DA1]` Exhaustive `{N \le 28}` (`7,921` pts) Hurwitz `ℍ_H` (`u = 1 \pm i \pm j`, LEFT & RIGHT) + `\mathrm{Div}_a \subset \mathbb{Z}_2` Box Dimension (`k = 1..20`)**:
+  - All `8` maps (`1 \pm i \pm j` L/R) share sharp contraction radius `N \ge 28` (`max_nc = 26`, `100\%` of `N = 28` drops) and reach their global attractors in `\le 28` steps (`max_st`: `22` for `1+i+j`, `23`/`28` for `1+i-j`, `28`/`23` for `1-i+j`, `27` for `1-i-j`).
+  - **SURPRISE CHIRAL NORM-`{2, 3}` `6`-CYCLES**: While `1+i+j L/R`, `1-i-j L/R`, `1+i-j R`, and `1-i+j L` all have `[1, 6, 6]` (`N \le 1`), **`1+i-j` LEFT and `1-i+j` RIGHT acquire TWO EXTRA norm-`{2, 3}` `6`-cycles** (`[1, 6, 6, 6, 6]`, basins `[1, 5268, 1742, 548, 362]`; `910/7,921` pts, e.g. `(-1,0,0,1) \to (0,-1,0,1) \to (1,-1,0,0) \to (3,1,-1,-1)/2 \to (1,3,-1,-1)/2 \to (-1,3,-1,1)/2`, `norms = [2,2,2,3,3,3]`).
+  - **`\mathrm{Div}_a \subset \mathbb{Z}_2` Level-Set Box Dimension (`k = 1..20`, DP verified 100% against `2^{16}` brute force)**: `d_k(a) = \log_2(N_k)/k` climbs monotonically across `k = 1..20` (`k=20`: `a=5: 232,912` [`d_{20} = 0.8915 \to 0.9950` at `k=500`], `a=7: 324,884` [`0.9155 \to 0.9965`], `a=9: 409,052` [`0.9321 \to 0.9973`], `a=11: 422,288` [`0.9344 \to 0.9974`]), cleanly separating fat Cantor `\dim_B = 1` from subcritical `a = 3` (`27,328`, `d_{20} = 0.7369 \to H_2(\log_3 2) = 0.94996 < 1`).
+- **Front 2 — `[DA2]` `K_2` Pullback Fixed Point `k = +3` (`j = +1`, `3/4` factor) & `\mathbb{E}[\Delta_m(x)\Delta_m(4x+j)]` (`j \in \{-4..+4\}`, `m = 4..12`)**:
+  - **Feedback-Shift Transfer (`< 10^{-13}`)**: Because `K_2 f(x) = \frac{1}{4}(K_2 f)(4x+2) + (Bf)(x)` has `+2` shift (vs `4x` in `K_3^{\mathrm{Syr}}`), the non-decaying `\frac{1}{4}\|\Delta_m\|_2^2` spike SHIFTS from `j = 0` (`+0.02964 \to +0.00466`) to **`j = +2`** (`+0.07120` vs `\frac{1}{4}\|\Delta_{12}\|_2^2 = +0.07044`, `98.9\%`!).
+  - **Exact `K_2` Pullback Identities (`err \le 2.8 \times 10^{-17}`)**:
+    $$\mathbb{E}[b_m(x)b_m(4x+3)] \equiv \tfrac{3}{4}\mathbb{E}[\Delta_{m-1}(u)\Delta_{m-1}(4u+3)] + \tfrac{3}{16}\mathbb{E}[\Delta_{m-1}(u)\Delta_{m-1}(4u+4)],$$
+    $$\mathbb{E}[b_m(x)b_m(4x-3)] \equiv \tfrac{3}{4}\mathbb{E}[\Delta_{m-1}(u)\Delta_{m-1}(4u-1)] + \tfrac{3}{16}\mathbb{E}[\Delta_{m-1}(u)\Delta_{m-1}(4u-4)].$$
+  - Across all `8` decaying shifts `j \in \{-4..+4\}\setminus\{+2\}` at `m = 12`, **`j = +3` (`+0.00669`) is STRICTLY LARGEST** (`2.77\times E_{-3} = +0.00242`, `1.43\times E_0 = +0.00466`), captured `97.6\%` by `\mathbb{E}[b_m(x)b_m(4x+3)] = +0.00654`, decaying at **`0.7506/\text{step}` (`m = 8 \to 12`, `\approx 3/4`!)** (`0.7349/\text{step}` for `m = 6 \to 12`).
+- **Front 3 — `[DA3]` Higher-`m` ZERO-PNT / ZERO-`N_0` Cycle Feasibility (`0` `set_option`, exact `syr_check_drop` verified)**:
+  - **`3x + 1, m = 9` (`FamA`)**: `D = 106.20`, `K_{\max} = 16,442 \to` 1-sided **`K_{\mathrm{sm}} = 1,348` (`3` br)** (2-sided `1,728 / 2` br) `\to` **`T_{\max}^+ = 9,196`** (`\le 35` st, `3,064` odds `∤ 3`; 2-sided `9,625`) — **100% READY** (`syrDropRunPow 6`, ONLY `9\times\{1\}`).
+  - **`9x \pm 1, m = 6` (`FamA`)**: `D = 467.11`, `K_{\max} = 86,072 \to` 2-sided **`K_{\mathrm{sm}} = 8,320` (`2` br)** `\to` **`T_{\max}^+ = 13,858`** (`\le 29` st, `4,619` odds, EMPTY!), **`T_{\max}^- = 33,666`** (`\le 33` st, `11,221` odds, ONLY `6\times\{1\}`) — **100% READY** (`syrDropRunPow 6`).
+  - **`7x - 1, m = 9` (`EffLog2357`)**: `D = 5,992.28`, `K_{\max} = 483,213,242 \to` 1-sided **`K_{\mathrm{sm}} = 120,079` (`3` br)** (2-sided `131,793 / 2` br; `\min\text{gap} = 6.15\times 10^{-6} \gg 10^{-12}`) `\to` **`T_{\max}^- = 292,858`** (at `K = 88,349`, `27.7\times` jump over `m = 8`): EMPTY (`0` cycles!), `\le 45` st (`syrDropRunPow 6`), `125,511` odds `∤ 7` (`\bmod\, 2^{12}` drop-sieve cuts to `81,019 = 64.6\%`).
+- **Front 4 — `[DA4]` Empirical Saturation of `\sigma_\infty` Equalities on `[1..200,000]` by Coalescing Horizon**:
+  - **`100.0000\%` (`91,938 / 91,938 = 45.9690\%` pairs; `45,550 / 45,550 = 22.7750\%` triples)** come from genuine algebraic equal-time coalescence before `1` (`0` accidental `o_k \neq o_k'` hits; only `3` early-hit-1 pair exceptions `[2, 4, 5]` and `1` triple `[4]`):
+    * **Pairs (`91,938`)**: `75,960` (`k \le 15`, `37.980\%` | `82.62\%` of eq) `+ 4,404` (`16..20`, `2.202\%`, cumul `40.182\%` vs `c_{20}^{(2)} = 40.211\%`) `+ 2,664` (`21..24`, `1.332\%`, cumul `41.514\%` vs `c_{24}^{(2)} = 41.524\%`) `+ 8,910` (`> 24`, `4.455\%`, `\max k = 143`) `\implies k \le 24` captures **`90.31\%`**.
+    * **Triples (`45,550`)**: `27,536` (`k \le 15`, `13.768\%` | `60.45\%` of eq) `+ 5,006` (`16..20`, `2.503\%`, cumul `16.271\%` vs `c_{20}^{(3)} = 16.310\%`) `+ 3,020` (`21..24`, `1.510\%`, cumul `17.781\%` vs `c_{24}^{(3)} = 17.800\%`) `+ 9,988` (`> 24`, `4.994\%`, `\max k = 143`) `\implies k \le 24` captures **`78.07\%`**.
+  - Prefix curve (`N_{\mathrm{cut}} = 1\text{k} \to 10\text{k} \to 50\text{k} \to 100\text{k} \to 200\text{k}`): pairs `36.50\% \to 41.61\% \to 44.05\% \to 45.02\% \to 45.97\%`; triples `12.50\% \to 17.82\% \to 20.61\% \to 21.72\% \to 22.78\%`.
 
+#### 11.110 Report DB — **Complete `48`-Map `N(u) = 3` Pure-Integer Hurwitz `ℍ_H` Atlas (`C_3 \times \tau_{ab}` Exact Conjugacy)**, **Zero Non-Coalescent Equal-Stopping Hits on `[6..500,000]` + `c_{28}^{(2)} = 0.42617` (`268\text{M}` Residues)**, **Exact `j = +2` Feedback Conservation Law on `K_2`**, and **`11x\pm 1 m=6`, `13x\pm 1 m=6`, `17x\pm 1 m=5` Route-C Budgets** (`#900`)
+- **Script / Output**: [`db_hurwitz_atlas_coal500k_k2cons_routec_probe.py`](file:///Users/tony/math/experiments/db_hurwitz_atlas_coal500k_k2cons_routec_probe.py) → [`db_hurwitz_atlas_coal500k_k2cons_routec_out.txt`](file:///Users/tony/math/experiments/db_hurwitz_atlas_coal500k_k2cons_routec_out.txt) (`3.98s`, exit `0`, 100% assertions passed).
+- **Front 1 — `[DB1]` Complete `N(u) = 3` Pure-Integer Hurwitz `ℍ_H` (`\pi = 2`) Atlas (All `24` Multipliers `\times` `{L, R}` = `48` Maps on `\{N \le 28\}`)**:
+  - **Exact 2-Symmetry Theorem**: (1) Cyclic `C_3` automorphism `\sigma(i, j, k) = (j, k, i)` fixes `REPS_STD` and commutes with `T_{u, L/R}`; (2) Coordinate-swap `\tau_{ab}` (`e_a \leftrightarrow e_b` for `e_a e_b = +e_c`) is a ring anti-automorphism fixing `REPS_STD` yielding **exact conjugacy `T_{u, L}(q) \equiv \tau_{ab}(T_{\tau_{ab}(u), R}(\tau_{ab}(q)))`**!
+  - Hence `L` vs `R` splits **iff `\varepsilon_1 \neq \varepsilon_2`** in `u = \varepsilon_0 + \varepsilon_1 e_a + \varepsilon_2 e_b`:
+    * **`\varepsilon_0 = +1`**: `(+,+)` & `(-,-)` give `[1, 6, 6]` (`N \le 1`, `maxSt = 22, 27`); `(+1,+e_a,-e_b)` LEFT & `(+1,-e_a,+e_b)` RIGHT acquire `[1, 6, 6, 6, 6]` (`N \le 3`, `maxSt = 23`), opposite chiralities stay `[1, 6, 6]` (`N \le 1`, `maxSt = 28`).
+    * **`\varepsilon_0 = -1`**: `(-1,+e_a,+e_b)` L/R, `(-1,+e_a,-e_b)` LEFT, & `(-1,-e_a,+e_b)` RIGHT give **`[1, 3, 3, 8, 8]`** (`N \le 3`, `maxSt = 19`); opposite chiralities `(-1,+e_a,-e_b)` RIGHT & `(-1,-e_a,+e_b)` LEFT collapse to **`[1, 8, 10]`** (`N \le 1`, `maxSt = 22`); `(-1,-e_a,-e_b)` L/R give **`[1, 3, 3, 8]`** (`N \le 3`, `maxSt = 26`).
+- **Front 2 — `[DB2]` `[6..500,000]` Accidental Coalescence Audit & `c_k^{(2)}` Exact Tree (`k = 1..28`)**:
+  - Across ALL `499,995` consecutive pairs and triples in `[6..500,000]`: **`100.0000\%` of `\sigma_\infty(n) = \sigma_\infty(n+1)` (`235,189 / 499,995 = 47.0383\%`) AND triples (`120,123 / 499,995 = 24.0248\%`)** arise from algebraic equal-time coalescence before `1` (**`0` unequal-`o` / `0` non-coalescent accidental hits**!).
+    * Pairs `[6..500k]`: `189,951` (`k \le 15`) `+ 11,079` (`16..20`) `+ 6,525` (`21..24`) `+ 27,634` (`> 24`, `\max k = 154`).
+    * Triples `[6..500k]`: `68,878` (`k \le 15`) `+ 12,655` (`16..20`) `+ 7,447` (`21..24`) `+ 31,143` (`> 24`, `\max k = 154`).
+  - **Exact `2`-adic tree (`k = 1..28`, `268,435,456` residues)**: `c_{26}^{(2)} = 0.4209207`, `c_{27}^{(2)} = 0.4235966`, **`c_{28}^{(2)} = 0.4261748`** (`\Delta c_{28} = 0.0025782`). **NO `0.45\text{--}0.55` plateau**: local decay exponent `\alpha_k = -\mathrm{d}\log(\Delta c_k)/\mathrm{d}\log k` falls monotonically **`1.6779 (k=16) \to 1.3539 (20) \to 1.1197 (24) \to 1.0236 (28)`** with `k\,\Delta c_k \to \sim 0.072` (pre-crossover shoulder of `\mathrm{erfcx}(0.0351\sqrt{k})`, `t_c \sim 813 \implies c_\infty^{(2)} = 1`).
+- **Front 3 — `[DB3]` Exact `j = +2` Feedback Conservation Law on `K_2` (`< 1.2 \times 10^{-16}` across `m = 4..12`)**:
+  - Combining `\Delta_m = \frac{1}{4} T_{4,+2}\Delta_m + b_m` with `[CT1]`'s `B^* B \equiv \frac{15}{16} I` proves identically:
+    $$\langle B\Delta_{m-1}, T_{4,+2}\Delta_m\rangle \equiv \tfrac{15}{8}\big(\|\Delta_m\|_2^2 - \|\Delta_{m-1}\|_2^2\big),\qquad \frac{\mathbb{E}[\Delta_m(x)\Delta_m(4x+2)]}{\tfrac{1}{4}\|\Delta_m\|_2^2} \equiv 1 + \tfrac{15}{2}\,\frac{\|\Delta_m\|_2^2 - \|\Delta_{m-1}\|_2^2}{\|\Delta_m\|_2^2}.$$
+    At `m = 12`: `\|\Delta_{12}\|_2^2 = 0.281769`, `\delta = +0.000404 \implies \frac{15}{8}\delta = +0.000758`, explaining exact ratio **`1.010757`** (`+0.071200 / +0.070442`) and proving `ratio \to 1.000000` as `m \to \infty` (vs `j = +3`'s `0.7506/\text{step}` decay)!
+- **Front 4 — `[DB4]` Route-C Higher-`m` Feasibility (`11x\pm 1 m=6`, `13x\pm 1 m=6`, `17x\pm 1 m=5`, `0` `set_option`)**:
+  - Both Uniform Parameterized Route-C (`C_4 = 15,000 B^2`) and Tight Route-C yield identical `K_{\mathrm{sm}}` & `T_{\max}`:
+    * **`11x \pm 1, m = 6`**: `K_{\mathrm{sm}} = 11,880` (`3` br) `\to T_{\max}^+ = 16,057` (`\le 31` st, `8,029` odds), `T_{\max}^- = 15,445` (`\le 31` st, `7,723` odds) — **BOTH EMPTY!**
+    * **`13x \pm 1, m = 6`**: `K_{\mathrm{sm}} = 16,401` (`3` br) `\to T_{\max}^+ = 42,800` (`\le 35` st, `21,400` odds, `syrDropRunPow 6`), `T_{\max}^- = 6,108` (`\le 28` st, `3,054` odds) — **BOTH EMPTY!**
+    * **`17x \pm 1, m = 5`**: `K_{\mathrm{sm}} = 6,404` (`3` br) `\to T_{\max}^+ = 2,204` (`\le 27` st, `1,102` odds, EMPTY!), `T_{\max}^- = 17,624` (`\le 27` st, `8,811` odds, ONLY `5\times\{1\}`!).
+
+#### 11.111 Report DC — **Complete Half-Integer `N(u) = 3` Hurwitz Atlas (`16` Fixed Points for `(3\pm i\pm j\pm k)/2` + `7`/`11`-Cycles) & Lipschitz `\mathbb{Z}[i,j,k]`**, **Exact `c_{29}^{(2)} > 3/7` & `y_8 = 3x_8 + 1` Branch Collapse**, **Unitary `K_2^{(-)} \equiv R K_2 R` Conjugation (`3x - 1`)**, and **`2.14\times` Sharpened Route-C (`C_4^*(B) = 7,000 B^2`) + `m = 4` (`a = 25..33`) Budgets** (`#901`)
+- **Script / Output**: [`dc_hurwitz_halfint_c29_k2minus_probe.py`](file:///Users/tony/math/experiments/dc_hurwitz_halfint_c29_k2minus_probe.py) → [`dc_hurwitz_halfint_c29_k2minus_out.txt`](file:///Users/tony/math/experiments/dc_hurwitz_halfint_c29_k2minus_out.txt) (`6.84s`, exit `0`, 100% assertions passed).
+- **Front 1 — `[DC1]` Complete `64` Half-Integer `N(u) = 3` Hurwitz Multipliers (`128` Maps on `\{N \le 28\}`) & Lipschitz `\mathbb{Z}[i, j, k]`**:
+  - **`u = (+3 \pm i \pm j \pm k)/2` (`16` L/R maps)**: Because `2 - u = (1 \mp i \mp j \mp k)/2` is a **Hurwitz unit (`N(2 - u) = 1`)**, `(2 - u) q = r` solves uniquely for all `16` cosets `r \in \mathrm{REPS\_STD}`, giving **EXACTLY `16` fixed points `[1]*16` (`N \le 2`, ZERO cycles `\ge 2`!)** (`max_st = 16..19`).
+  - **`u = (-3 \pm i \pm j \pm k)/2` (`16` maps)**: `[1, 5, 5, 5, 5]` (`N \le 1`); **Imag-`3` (`48` multipliers, `96` maps)** produce `7`- and `11`-cycles: `[1, 7, 7]` (`N \le 1`, `12` maps), `[1, 3, 7]` (`6` maps), `[1, 3, 7, 7]` (`24` maps), `[1, 3, 7, 11]` (`6` maps), `[1, 5, 5, 5, 5]` (`24` maps), `[1, 5, 5, 5, 5, 5]` (`24` maps).
+  - **Lipschitz `\mathbb{Z}[i, j, k]` (`\pi = 2`)**: Coset norms split `1 + 4 + 6 + 4 + 1` (`maxN = 4` vs Hurwitz `2`), forcing contraction radius `N(q) \ge 12` (`max_nc = 10` on `u = 1\pm i, 1+j, 1+k`), `max_st = 8`, and `[1, 1, 1, 1]` chiral fixed points.
+- **Front 2 — `[DC2]` `2`-Adic Branch Structure of `c_{20}^{(2)}` (`\bmod\, 8` & `\bmod\, 256`) & Exact `c_{29}^{(2)} > 3/7` (`536.87\text{M}` Residues)**:
+  - **`\bmod\, 8` contribution to `c_{20}^{(2)} = 421,643/1,048,576`**: `r \equiv 4 \pmod 8` contributes `131,072` (`100\%` cond, `12.500\%` abs, `31.09\%` of `c_{20}`), followed by `2` (`55.25\%`), `5` & `6` (tied `71,630 / 131,072 = 54.65\%`), `1` (`24.21\%`), `3` (`18.34\%`), `0` (`11.02\%`), `7` (`3.58\%`).
+  - **`\bmod\, 256` & 1-Step `y_8 = 3x_8 + 1` Collapse**: `82/256` classes (`32.031\%`) coalesce at `k \le 8` (`335,872` leaves = `79.66\%` of `c_{20}`); ALL top `6` surviving classes `\{35, 65, 112, 125, 126, 209\}` tie identically at **`2,197 / 4,096` (`53.64\%`, `k_{\min} = 9`)** because `(T^8(r), T^8(r+1), \Delta o)` lands on **`(x, 3x + 1, -1)`** (or swapped `+1`), triggering **`50\%` (`2,048/4,096`) 1-step coalescence at `k = 9`**!
+  - **Exact `k = 29` milestone**: `new_{29} = 1,336,125 \implies` **`c_{29}^{(2)} = 0.4286636 > 3/7 = 0.4285714`** (first crossing!).
+- **Front 3 — `[DC3]` Negative `3x - 1` Transfer Operator `K_2^{(-)}` (`4y - 2` Shift) vs `K_2`**:
+  - Proves exact unitary reflection **`K_2^{(-)} \equiv R K_2 R`** (`(Rf)(x) = f(-x)`, max err `0.00` across `m = 1..12`): identical `\|K_2^{(-)}\|_2 = 3/\sqrt{7} = 1.1338934`, `R_{\mathrm{dec}}(p)` (`\Delta_{12}(3/2)` ratio `0.91888 < 0.94729 < 1`), Kesten–Goldie `\kappa = 2`, `j = -2` feedback conservation (`ratio_{12} = 1.010757`), and `k = -3` pullback decay (`0.7506/\text{step}`), while the physical `(3/2)^m` hot spot flips from `x = -1` to **`x = +1` (`h_{12}^{(-)}(+1) = 142.23201`)**.
+- **Front 4 — `[DC4]` `2.14\times` Sharpened Route-C (`C_4^*(B) = 7,000 B^2`) & `m = 4` (`a = 25..33`) Budgets (`0` `set_option`)**:
+  - Keeping exact Lean 3-piece slopes `(1.06, 1.65)` with tightened `(S_0, R, L, X) = (15K, 19BK, 112BK, 34BK)` (`R_1 S_1 = 224 BK^2 \equiv 2 KL`, `F_3 + F_4 = 6,807.8 < 7,000`, `U_0/(B^2 K^4) \le -188.59 < 0`) halves `C_4(B)` from `15,000 B^2` to **`7,000 B^2`**.
+  - **Exact `m = 4` budgets (`a = 25..33`, identical `K_{\mathrm{sm}}, T_{\max}` under both `15,000 B^2` & `7,000 B^2`, all `\le 20` syr steps)**:
+    * `25`: `K_{\mathrm{sm}} = 2,027` (`3` br) `\to 533 / 2,729` (BOTH EMPTY); `27`: `1,826` (`3` br) `\to 210 / 1,221` (BOTH EMPTY); `29`: `1,969` (`3` br) `\to 1,112 / 258` (BOTH EMPTY); `31`: `1,624` (`5` br) `\to 702` (ONLY `4\times\{1\}`) / `46` (EMPTY); `33`: `2,231` (`3` br) `\to 864` (EMPTY) / `398` (ONLY `4\times\{1\}`).
+
+---
+
+### §11.112 Report DD — `S^k` Phase Cancellation, `J^{(-)}` Involution, `Z[i]/Z[\omega]/Z[\sqrt{5}]`, Route-C `C_4^*`, & 24-Digit `a=5,7` DP (`experiments/dd_phase_k2_jminus_quad57_dp57_probe.py`)
+
+Verified in `1.71s` (`< 15s` budget, `100%` assertions passing; raw log in [dd_phase_k2_jminus_quad57_dp57_out.txt](file:///Users/tony/math/experiments/dd_phase_k2_jminus_quad57_dp57_out.txt)):
+
+- **Front 1 — `[DD1]` `S^k` (`(4x+1)^k`) Phase-Shift Cancellation on `\Delta_m^{\mathrm{Syr}}`'s `2^j` Spikes (`m = 4..12`)**:
+  - Exact Parseval identity `\langle \Delta_m, S^k \Delta_m\rangle == \sum_{3 \nmid \xi} \mathrm{Re}(e(-2\pi c_k \xi / 3^m) \hat{\Delta}_m(4^k \xi) \overline{\hat{\Delta}_m(\xi)})` (`c_k = (4^k - 1)/3`) holds to `\le 2.17 \times 10^{-17}` (`m = 4..12`, `k = 1`) and `< 10^{-12}` (`k = 1..6`).
+  - Unphased `U_{m,1} \approx +0.1210 \to +0.1187` suffers **`96.684\%` (`m=4`) `\to 98.731\%` (`m=11`) `\to 98.829\%` (`m=12`) destructive cancellation**, reducing `P_{12,1} = +0.0013897` (`Cos>0 = +0.039050`, `Cos<0 = -0.036711`, `Sin = -0.000950`); higher shifts oscillate (`m = 12`: `k=2: -0.0000868`, `k=3: -0.0003952`, `k=4: +0.0001518`, `k=5: +0.0004783`, `k=6: -0.0004629`).
+  - Along `\xi = \pm 2^j`, `S` maps `2^j \mapsto 2^{j+2}` while phase `-360^\circ \cdot 2^j / 3^m` rotates past `-90^\circ`: at `m = 11` (`N = 177,147`), unphased `2\mathrm{Re}(\text{prod})` peaks at `j = 11` (`+0.001136, -4.16^\circ`), turning negative at `j = 15..17` (`-66.59^\circ, -133.18^\circ, +93.63^\circ`); at `m = 12` (`N = 531,441`), peak is at `j = 13` (`+0.000853, -5.55^\circ`) and destructive flip occurs at `j = 16..18` (`-44.39^\circ \to -88.79^\circ \to -177.58^\circ`).
+
+- **Front 2 — `[DD2]` `3x - 1` `J^{(-)}`-Involution (`b = -1`) `2`-Adic Conjugacy & Signed-Band Theorem (`p \le 12`)**:
+  - Across ALL `65,536` residues `\bmod\, 2^{16}`: `\Phi_{3,-1}` is a bijection on `\mathbb{Z}/2^{16}\mathbb{Z}`, `\Phi_{3,-1}(z) == \Phi_{3,+1}(-z)`, `J^{(-)}(z) == -J^{(+)}(-z)`, `J^{(-)}(J^{(-)}(z)) == z`, and `T_{3,-1}(J^{(-)}(z)) \equiv J^{(-)}(T_{3,-1}(z)) \pmod{2^{15}}`.
+  - Exact rational duals: `{1} \to {0}` (`den=1`), preperiodic `2 \to 1/3` (`T_{3,-1}(1/3)=0`), `{5, 7, 10} \leftrightarrow {-4/5, -2/5, -1/5}` (`den=5`), and `{17..91..136}` (`p=11, o=7`) `\to J^{(-)}(17) = -5296/1967` (`den = 1967 = 7 \times 281`).
+  - Across ALL `747` primitive rational `p`-cycles (`p \le 12`): `{'--': 425, '-+': 160, '+-': 160, '0+': 1, '+0': 1}`, proving **`++ == 0` IDENTICALLY** (exact reflection of `3x + 1`'s `-- == 0` law since `z(-1, w) > 0 \iff o/p > \log_3 2` and `2\log_3 2 > 1`).
+
+- **Front 3 — `[DD3]` Prime-`5` `\mathbb{Z}[i]`, Prime-`7` `\mathbb{Z}[\omega]`, & Conductor-`2` `\mathbb{Z}[\sqrt{5}]` vs `\mathbb{Z}[\phi]`**:
+  - **Gaussian `\mathbb{Z}[i] \bmod (2+i)` (`N = 5`, `\mathbb{F}_5` reps `{0, \pm 1, \pm i}`)**: units `\{\pm 1, \pm i\}` give `max\_nc = 0` (`[1]`); `N(u) = 2` (`max\_nc = 1, max\_st = 4`): `1+i` fixes all `5` reps, `\pm(1-i)` gives `[1, 4]`, `-1-i` gives `[1, 2, 2]`; `N(u) = 4` (`max\_nc = 17, max\_st = 14, out = 0`): `+2` `[1]*5`, `-2` `[1, 2, 2]`, `\pm 2i` `[1, 4]`.
+  - **Eisenstein `\mathbb{Z}[\omega] \bmod (2-\omega)` (`\omega^2+\omega+1=0, N=7`, `\mathbb{F}_7` reps `{0, \pm 1, \pm\omega, \pm(1+\omega)}`)**: all `6` units give `max\_nc = 0, max\_st = 3` (`[1]`); `N(u) = 3` (`max\_st = 4`) & `N(u) = 4` (`max\_st = 7`) share `max\_nc = 1, out = 0`: `(1-\omega), +2 \to [1]*7`; `-(1-\omega), -2 \to [1, 2, 2, 2]`; `(1+2\omega), -2(1+\omega), 2\omega \to [1, 3, 3]`; `-(1+2\omega), (2+\omega), -2\omega \to [1, 6]`.
+  - **Conductor-`2` `\mathbb{Z}[\sqrt{5}]` vs Maximal `\mathbb{Z}[\phi]`**: mod `2`, `\mathbb{Z}[\sqrt{5}]/(2)` is non-reduced (`(1+\sqrt{5})^2 \in (2)`, `u = \pm 1` contract with `Q_1 \le 6`, while `\sqrt{5}, 1+\sqrt{5}` escape vs `\mathbb{Z}[\phi]/(2) \cong \mathbb{F}_4` where `\pm\phi, 1-\phi` contract globally); conductor ideal `\pi = 1+\sqrt{5}` (`|N|=4`) yields `\mathbb{Z}[\sqrt{5}]/(1+\sqrt{5}) \cong \mathbb{Z}/4\mathbb{Z}` (`u = \pm 1` contract `out=0`, `[1, 2]` vs `[1]*4`); mod `\sqrt{5}` (`\mathbb{F}_5`), `u = \pm 2` globally contracts (`out = 0, max\_st = 6`) with **`11` orbits `[1]*5 + [2]*6`**; mod `3` (`\mathbb{F}_9`), `\mathbb{Z}[\sqrt{5}]` adds global contractor **`u = \pm\sqrt{5}`** (`|N|=5 < 9`, `max\_nc = 9`, `[1,1,1,2,2,2]`).
+
+- **Front 4 — `[DD4]` Route-C `C_4^*(B) = 7,000 B^2` Extended Targets & 24+ Digit `a = 5, 7` DP**:
+  - **ALL `12` new signs (`35, 37, 39, 41` `m=4`, `k \ge 2^{57}` & `19, 23` `m=5`, `k \ge 2^{54}`) are 100% EMPTY (`0` cycles, even `{1}` absent; `0` `set\_option`)**:
+    * `35` (`m=4, K_{\mathrm{sm}}=2,241`, `4` br): `576` (`\le 17` st) / `333` (`\le 21`); `37` (`2,410`, `4` br): `305` (`\le 19`) / `908` (`\le 21`);
+    * `39` (`2,854`, `3` br, `3 \nmid x`): `1,488` (`\le 18`) / `563` (`\le 22`); `41` (`4,276`, `2` br): `217,021` (`\le 30`, convergent `K=3,317, S=17,771`) / `491` (`\le 22`);
+    * `19` (`m=5, 7,899`, `2` br): `2,391` (`\le 23`) / `34,689` (`\le 31`, `stepDepth=5`); `23` (`8,816`, `4` br): `6,130` (`\le 29`) / `2,474` (`\le 27`). (`C_4^* = 7,000 B^2` lowers `routeC\_ind\_step` `E_{\min}` by `1` bit: `50 \to 49` for `m=4 B=6`, `51 \to 50` for `m=5 B=5`.)
+  - **24+ Digit `O(K^2)` DP (`\sigma_{\mathrm{coeff}}^{(a)} \mid < \infty`, exact-int `K=600` diff `< 10^{-40}`, tail stability `< 2.4 \times 10^{-24}`)**:
+    * **`a = 5`** (`K = 7,500`): `P_{\mathrm{fin}} = 0.82397421543787730487095140`, `\mathbb{E} = 5.55996792727913643341180587`, **`\mathrm{Var} = 258.152964471327584177100213`** (`\mathrm{SD} = 16.0671392746601777932862517`), **`\gamma_1 = 9.71769606701472492646607245`**.
+    * **`a = 7`** (`K = 2,200`): `P_{\mathrm{fin}} = 0.69924864690499742428442661`, `\mathbb{E} = 2.59328496251410362609902107`, **`\mathrm{Var} = 24.6637523818067102267222819`** (`\mathrm{SD} = 4.96626140892791810626546563`), **`\gamma_1 = 7.38751359165362758718516539`**.
+
+---
+
+### §11.113 Report DE — `\mathbb{Z}[1/3]/\mathbb{Z}` Fourier Equations, `m=4,5` Route-C Extensions, `h=2` `\mathbb{Z}[\sqrt{-6}]/\mathbb{Z}[\sqrt{-10}]`, & `3x+d` Universality (`experiments/de_fourier_routec_h2_d3x_probe.py`)
+
+Verified in `0.45s` (`< 15s` budget, `100%` assertions passing; raw log in [de_fourier_routec_h2_d3x_out.txt](file:///Users/tony/math/experiments/de_fourier_routec_h2_d3x_out.txt)):
+
+- **Front 1 — `[DE1]` Exact `\mathbb{Z}[1/3]/\mathbb{Z}` Fourier Functional Equations & `M_m(2)` Parseval Identities (`m = 3..10`)**:
+  - For `c(q) := \hat{h}_m(\xi)` (`q = \xi/3^m \in \mathbb{Z}[1/3]/\mathbb{Z}`, `c(3q) = \hat{h}_{m-1}(\xi)`):
+    * **`K_3^{\mathrm{Syr}}`**: **`c(2q) - \tfrac{1}{2} c(q) == \tfrac{1}{2} e(-q) c(3q)`** (`err \le 4.31 \times 10^{-16}` across `m = 3..10`), giving exact `M_m(2)` Parseval identity `\|\Delta_m^{\mathrm{Syr}}\|_2^2 = M_m(2) - M_{m-1}(2) == \tfrac{2}{3}\mathrm{Re}\sum_q e(q) c(q) \overline{c(3q)}` (`err \le 1.61 \times 10^{-15}`, `0.461575 \to 0.467387`);
+    * **`K_2`**: **`c(4q) - \tfrac{1}{4} e(2q) c(q) == \tfrac{1}{4} c(3q) + \tfrac{1}{2} e(-2q) c(6q)`** (`err \le 5.66 \times 10^{-16}`), where `(1/4)^2 \cdot 3 + (1/2)^2 \cdot 3 = 15/16 = 1 - 1/16` gives exact `(15/16)\|\Delta_m^{K_2}\|_2^2` cross identity (`err \le 1.50 \times 10^{-15}`, `0.278529 \to 0.280901`).
+
+- **Front 2 — `[DE2]` Sharp Route-C `C_4^*(B) = 7,000 B^2` Budgets (`25..33 m = 5`, `43..49 m = 4`, `0` `set_option`)**:
+  - **`m = 5` (`25..31` `k \ge 2^{54}`, `33` `k \ge 2^{57}`)**: `25` (`K_{\mathrm{sm}} = 11,440`, `3` br): `30,361` (`33` st) / `3,411` (`23` st) BOTH EMPTY; `27` (`10,739`, `3` br, `3\nmid x`): `2,498` (`24`) / `7,855` (`25`) BOTH EMPTY; `29` (`11,541`, `4` br): `3,594` (`28`) / `4,534` (`26`) BOTH EMPTY; `31` (`12,104`, `3` br): `1,307` (`24`, **ONLY `5\times\{1\}`**) / `8,021` (`25`, EMPTY); `33` (`12,936`, `4` br, `3\nmid x`): `1,645` (`25`, EMPTY) / `6,294` (`23`, **ONLY `5\times\{1\}`**).
+  - **`m = 4` (`43, 45, 47, 49`, `k \ge 2^{57}`, ALL `\le 27` st, ALL `8` SIGNS 100% EMPTY)**: `43` (`3,002`, `3` br): `3,282` (`22`) / `145` (`24`); `45` (`2,837`, `4` br, `3\nmid x`): `517` (`16`) / `417` (`16`); `47` (`2,973`, `4` br): `557` (`21`) / `415` (`23`); `49` (`3,795`, `2` br): `11,140` (`27`) / `186` (`15`).
+
+- **Front 3 — `[DE3]` Class-Number-`2` `\mathbb{Z}[\sqrt{-6}]`, `\mathbb{Z}[\sqrt{-10}]` & `3x + d` Criticality**:
+  - **`\mathbb{Z}[\sqrt{-6}]` (`h = 2`)**: mod `2` (`N=4`), `u = \pm 1` globally contract (`max\_nc=7`, `[1]*4`/`[1]`), while `u = \pm\sqrt{-6}` (`N(u)/N(2) = 1.500` locally supercritical, avg drift `0.9584 < 1`) exits `N \le 100` (`out\_box=75`) yet shows `0/129` escapes at `500` steps across `12` finite cycles `[1, 5^5, 21, 26^2, 31^3]`; mod `3` (`N=9`), ALL `u \in \{\pm 1, \pm 2, \pm\sqrt{-6}, \pm(1\pm\sqrt{-6})\}` (`N \le 7 < 9`) globally contract (`out\_box=0`: `\pm\sqrt{-6}` gives `[1,4,4]`, `1\pm\sqrt{-6}` uniquely fixes `[1]`).
+  - **`\mathbb{Z}[\sqrt{-10}]` (`h = 2`)**: mod `2` (`N=4`), `u = \pm 1` contracts (`max\_nc=11`) while `u = \pm\sqrt{-10}` (`ratio=2.500`, avg drift `1.406 > 1`) escapes (`52/103` `inf@500`, cycles `[1, 20, 53, 53]`); mod `3` (`N=9`), `u = \pm 1, \pm 2` contract (`out\_box=0`), while `u = \pm\sqrt{-10}` (`N=10 > 9`, avg drift `(1/9)^{1/9}(10/9)^{8/9} = 0.860 < 1`) stays bounded on `N \le 100` (`[1, 4^5]`) **yet harbors an unconditional constructive 4-step divergent glider starting at `(-14, -2)` (`N = 236`), preserving `(a<0,-2) \to (7,b<0) \to (c>0,+2) \to (-7,d>0) \to (a'<a,-2)` FOREVER without ever entering `(3)` (`N = 851,969` at step `76`)**!
+  - **Integer `3x + d` cycles (`[1..20,000]`)**: `3x+1: [1]`; `3x+5: 6` cycles (`{1}, {5}, 3`-cycles `min 19, 23`, `17`-cycles `min 187, 347`); `3x+7: [{5,11}, {7}]`; `3x+11: [{1,7}, {11}, 8`-cyc `min 13]`.
+
+- **Front 4 — `[DE4]` Exact `\mathbb{Z}_3` Dilation Conjugacy & `3x + d` Spectral Universality (`d \in \{1, 5, 7, 11\}`)**:
+  - For EVERY odd `d` with `3 \nmid d`, `(D_d f)(y) := f(d^{-1} y)` is a Haar-measure-preserving `L^p(\mathbb{Z}_3)` isometry satisfying **`K_{3,d} == D_d K_{3,1} D_d^{-1}`** (`\max|h_{10}^{(d)}(d x) - h_{10}^{(1)}(x)| == 0.00 \times 10^{0}` for BOTH `K_3^{\mathrm{Syr}}` and `K_2^{(d)}`).
+  - Hence `D_d == D_1` is **IDENTICAL** (`\|\Delta_{10}^{\mathrm{Syr}}\|_2^2 = 0.46738742`, `\|\Delta_{10}^{K_2}\|_2^2 = 0.28090118`, `j=+2d` feedback `0.071104`, `k=+3d` shift `0.011229`, `M_{10}(1.5)=1.624226`, `M_{10}(2.0)=3.800375`), `\|K_2^{(d)}\|_2 = 1.13389342 == 3/\sqrt{7}` (`\sigma_{\min} = 0.888350`), `R_{\mathrm{dec}}(p)^p = 3^{p-1}/(2^p-1)`, **`p_c == 2.000`**, and `\kappa == 2` Pareto tail are **100% invariant across all `3 \nmid d`**!
+
+---
+
+### §11.114 Report DF — `c(a/3^m)` Spectrum, Class-Number `\ge 2` Gliders, Sparse-Trie `k=21..24`, & `m=10 / m=8` Frontiers (`experiments/df_cq_gliders_sparsetrie_highm_probe.py`)
+
+Verified in `0.44s` (`< 15s` budget, `100%` assertions passing; raw log in [df_cq_gliders_sparsetrie_highm_out.txt](file:///Users/tony/math/experiments/df_cq_gliders_sparsetrie_highm_out.txt)):
+
+- **Front 1 — `[DF1]` High-Frequency `q = a/3^m` & Rational Spectrum of `c(q)` (`m = 1..12`)**:
+  - Fixed Archimedean modes `|c(a/3^m)|` (`a \in \{1,2,4,5,7,8\}`) decay faster than `3^{-m/2}`: `K_3^{\mathrm{Syr}}` mean `0.08594` (`m=4`) `\to 0.02101` (`m=6`) `\to 0.00952` (`m=8`) `\to 0.00190` (`m=10`) `\to 0.00078` (`m=12` vs `3^{-6}=0.00137`), and `K_2` mean `0.07845` (`m=4`) `\to 0.00053` (`m=12`); rational neighborhoods `(1/2, 1/4, 1/5)` drop symmetrically from `0.00785/0.00744/0.01991` (`m=8`) to `\le 0.00104` (`m=12`).
+  - Exact `(2/3)\mathrm{Re}\sum e(q) c(q)\overline{c(3q)} = \|\Delta_m^{\mathrm{Syr}}\|_2^2` (`m=12`: `0.468941`) splits algebraically into `q = 0` (`+2/3 = 0.6667`), `u > 0.25` (`-0.21235`), `3 \mid \xi \equiv \|\Delta_{m-1}^{\mathrm{Syr}}\|_2^2` (`0.468169`), and `3 \nmid \xi \equiv \|\Delta_m\|_2^2 - \|\Delta_{m-1}\|_2^2` (`+0.000773`).
+
+- **Front 2 — `[DF2]` Constructive Infinite Gliders in Class-Number `\ge 2` Quadratic Rings**:
+  - **`\mathbb{Z}[\sqrt{-10}] \bmod 3, u = \sqrt{-10}` (`h=2`, avg drift `0.860 < 1`)**: 2-step anti-symmetric recurrence `(a, -2) \mapsto (7, b_1) \mapsto (a_2, +2) = -(a', -2)` gives **`|a'| \ge (10|a|-13)/9 > |a| \iff |a| \ge 14`** (`3 \nmid 7, 3 \nmid 2` forever, NEVER hitting `(3)`!): `a \in \{-7, -10, -13\}` form `4`-cycles, while `(-14, -2)` (`N=236`) grows at rate `(10/9)^{k/2}` (`N = 851,969` at `76` steps!).
+  - **`\mathbb{Z}[\sqrt{-6}] \bmod 2, u = \sqrt{-6}` (`h=2`, avg drift `0.958 < 1`)**: `17/517` points (`N \le 400`) fail to cycle by `400` steps (`min = (-1, -5)` at `N = 151`); `(-1, -5)` hits `div0 = 283/1500 = 0.189 < \log(3/2)/\log 6 = 0.226`, reaching `N \sim 10^{46.05}` at `1,500` steps!
+  - **`\mathbb{Z}[\sqrt{-14}] \bmod 3, u = \sqrt{-14}` (`h=4`, avg `1.160 > 1`)**: `160/343` escape (`min = (-2, -2)` `N=60`, reaching `N = 22,330,871,511` at step `50`). In sharp contrast, **`\mathbb{Z}[\sqrt{-5}] \bmod 2, u = \sqrt{-5}`** (`h=2`, avg `0.836 < 1`) has **`0/1,407` escapes** across ALL `N \le 1,000` (`[1, 14^8]`).
+
+- **Front 3 — `[DF3]` Sparse-Trie Leaf Compression Frontier (`L = 2 k \le 24` & `L = 3 k \le 22`)**:
+  - **Exact `L = 2` milestones** (`c_{20} = 421,643/1,048,576` `[DC2]` verified exact):
+    * **`k = 21`**: **`16,089` leaves (`\le 25,000` Lean `rfl` sweet spot!)** `\implies` **`c_{21}^{(2)} = 850,737 / 2,097,152 = 0.4056630 > 0.405`**;
+    * `k = 22..24`: `30,161` leaves (`0.4090180`), `56,860` (`0.4122008`), `107,773` (`6,966,495/16,777,216 = 0.4152355 > 0.415`).
+  - **Exact `L = 3` milestones**:
+    * **`k = 21`**: **`18,286` leaves (`\le 25,000` Lean `rfl` sweet spot!)** `\implies` **`c_{21}^{(3)} = 350,510 / 2,097,152 = 0.1671362 > 1/6`** (`0.1666667`);
+    * `k = 22`: `34,275` leaves (`717,009/4,194,304 = 0.1709483 > 0.170`).
+
+- **Front 4 — `[DF4]` Higher-`m` Frontier (`3x+1 m=10 FamA`, `5x\pm 1 m=8 EffLog235`) & `51..59` (`m = 1..3`)**:
+  - **`3x + 1 m = 10` (ZERO-`N_0` FamA)**: `K_{\max} = 27,341 \to` 1-side `K_{\mathrm{sm}} = 2,194` (`4` br) `\to T_{\max}^+ = 10,695` (`\le 37` syr st, `syrDropRunPow 6`; 2-side `2,674` / `2` br `\to 11,219`), **ONLY `10\times\{1\}`**!
+  - **`5x \pm 1 m = 8` (`EffLog235`)**: `K_{\max} = 446,380 \to K_{\mathrm{sm}} = 11,121` (`3` br) `\to T_{\max}^+ = 75,244` (`\le 39` st, **`\{1\}` & `4\times\{17, 27\}`**, `13` excl `3 \nmid 8`), `T_{\max}^- = 41,849` (`\le 46` st, **ONLY `8\times\{1\}`**)!
+  - **`51..59` (`m = 1..3`, `C_4^* = 7,000 B^2, B = 6, k \ge 2^{57}`)**: ALL `30` signs **100% EMPTY** (`K_{\mathrm{sm}} \le 519`, `T_{\max} \le 169`, `\le 16` syr steps!).
+
+---
+
+### §11.115 Report DG — `h=2` `\mathbb{Z}[\sqrt{-5}]` Zero-Escape `N\le 10^4`, `c(2^L q)` `\ell^\infty` Spine, Motif Gates `G_\pm`, & `[51..101]` Sweep (`experiments/dg_gliders_fourierinf_motifs_cyc101_probe.py`)
+
+Verified in `0.75s` (`< 15s` budget, `100%` assertions passing; raw log in [dg_gliders_fourierinf_motifs_cyc101_out.txt](file:///Users/tony/math/experiments/dg_gliders_fourierinf_motifs_cyc101_out.txt)):
+
+- **Front 1 — `[DG1]` `\mathbb{Z}[(1+\sqrt{-15})/2]` (`h=2`), `\mathbb{Z}[\sqrt{-15}]`, `\mathbb{Z}[\sqrt{-6}]` Repeller, & Deep `\mathbb{Z}[\sqrt{-5}]` (`N \le 10,000`)**:
+  - **`\mathbb{Z}[(1+\sqrt{-15})/2]` vs conductor-2 `\mathbb{Z}[\sqrt{-15}]`**: mod `2`, maximal `u = \pm\omega` (`N(\omega)=4==N(2)` exact critical) yields `0/659` escapes (`[1]`), while `u = \sqrt{-15}` (`N=15`) escapes heavily (`658/659` mod `2`; `426/659` mod `3`, `[1, 5^{10}]`) vs `\mathbb{Z}[\sqrt{-15}]` (`264/331` `[1, 31]` mod `2`; `132/331` `[1, 5^{20}]` mod `3`).
+  - **`\mathbb{Z}[\sqrt{-6}] \bmod 2, u = \sqrt{-6}`**: `(-1, -5)` behaves as a chaotic low-division repeller (`283/1500 = 0.1887 < \log(3/2)/\log 6 = 0.2263`, max run `28` steps without `(0,0) \bmod 2`, mean gap `5.30` vs `4.00`, reaching `\log_{10} N = 46.05`).
+  - **Deep `\mathbb{Z}[\sqrt{-5}] \bmod 2, u = \sqrt{-5}`**: **`0/7,023` (`N \le 5,000`, `0.004s`) and `0/14,037` (`N \le 10,000`, `0.008s`) escapes**, ALL settling into `[1, 14^8]` (`\max N \le 54.64\text{M}`): critical `div0` threshold `\log(5/4)/\log 5 = 0.1386 \ll 0.2500` plus mod-`2` parity toggling forbids fixed-small-coordinate gliders.
+
+- **Front 2 — `[DG2]` Iterated `\times 2` Convolution `c_{\mathrm{Syr}}(2^L q)` & `\ell^\infty` Spine Amplification (`m = 3..11`)**:
+  - Exact telescoping law `c(2^L q) - 2^{-L} c(q) == \sum_{j=1}^L 2^{-(L+1-j)} e(-2^{j-1} q) c(3 \cdot 2^{j-1} q)` holds to `\le 3.94 \times 10^{-16}` (`L = 6`), and full-order `L = 2\cdot 3^{m-1}` solves `c(q)` purely from level `m-1` to `\le 2.15 \times 10^{-16}` (`m = 3..5`).
+  - Unlike fixed-`a` Archimedean decay `3^{-m/2}`, `I_m := \max_{3\nmid a} |c(a/3^m)|` attains its peak **exclusively on `\xi = \pm 2^j`** (`+8, -16, +32, -64, +256, -512, -1024, +4096, +8192`), decaying slowly `0.252237` (`m=3`) `\to 0.031944` (`m=11`, step ratio `0.7017 \to 0.8345`), reaching **`13.44\times` above `3^{-m/2}` (`0.00238`)**!
+
+- **Front 3 — `[DG3]` Exact Algebraic Motif Grammar of `2`-Adic Coalescence (`k \le 20`)**:
+  - **EXACT GATE THEOREM**: **100.00%** (`8,638/8,638` minimal sparse leaves & `421,643/421,643` coalesced residues up to `k = 20`) merge **ONLY through two 1-step gates** `G_- := (x, 3x + 1, -1)` and `G_+ := (3x + 1, x, +1)`:
+    * `k = 8`: `G_-` `100.00%` (`82`, `13` leaves) vs `G_+` `0.00%` (`0`);
+    * `k = 12`: `G_-` `96.68%` (`1,427`, `57` leaves) vs `G_+` `3.32%` (`49`, `26` leaves);
+    * `k = 16`: `G_-` `93.57%` (`23,619`, `385` leaves) vs `G_+` `6.43%` (`1,622`, `395` leaves);
+    * `k = 20`: `G_-` **`91.56%` (`386,068`**, `3,999` leaves) vs `G_+` **`8.44%` (`35,575`**, `4,639` leaves — `G_+` overtakes in raw leaves!).
+  - At `k = 12`, `2,620` survivors span `516` distinct motifs led by `(x, 3x-1, -1)` (`2.71%`), `(x, 3x-2, -1)` (`2.67%`), `(x, 3x-4, -1)` (`2.52%`), `(x, 9x-1, -2)` (`2.18%`), `(3x+2, x, +1)` (`2.10%` `\to G_+` on even `x`).
+
+- **Front 4 — `[DG4]` Complete `[51..101]` Sweep (`x_0 \le 20,000, m \le 5`) & `61, 63, 65` (`B=7!`) Route-C**:
+  - **ALL `26` odd moduli (`52` signs, `m \le 5, x_0 \le 20,000`) have ZERO non-`\{1\}` primitive cycles** (`0.42s`); ONLY `63x + 1` and `65x - 1` (`= 2^6`) carry `{1}`!
+  - **Route-C `C_4^* = 7,000 B^2` (`m = 1..3`, `\le 15` syr st, `0` `set_option`)**: `61` (`B=6, k\ge 2^{57}`): `m=2,3 \to K_{\mathrm{sm}} = 52, 526` (`T = 5/2, 19/225` EMPTY); `63` (`B=6, 3 \nmid x`): `85, 444` (`T = 2/149, 3/224`, `+`: `{1}`, `-`: EMPTY); **`65` (FIRST `B = 7` modulus, `k \ge 2^{60}`)**: `58, 488` (`T = 2/6, 43/61`, `+`: EMPTY, `-`: `{1}`).
+
+---
+
+### §11.116 Report DH — `c(q)` `3^{-0.205 m}` Scaling, Gate Preimages & `c_k^{(2)} > 1/2`, Lean `Z[\sqrt{-10}]` Glider, & `m=11..14` (`experiments/dh_cscaling_gateinv_gliderthm_highm_probe.py`)
+
+Verified in `3.37s` (`< 15s` budget, `100%` assertions passing; raw log in [dh_cscaling_gateinv_gliderthm_highm_out.txt](file:///Users/tony/math/experiments/dh_cscaling_gateinv_gliderthm_highm_out.txt)):
+
+- **Front 1 — `[DH1]` Scaling Law of `|c_{\mathrm{Syr}}(\pm 2^j / 3^m)|`, `\alpha` Exponent, & `\ell^{1,2,\infty}` Norms (`m = 3..12`)**:
+  - Peak `I_m := \max_{3 \nmid a} |c_m(a/3^m)|` (`100%` on `\pm 2^{j^*}`) scales as **`I_m \sim C \cdot 3^{-0.2048 m}`** (`0.252237` at `m=3` `\to 0.026458` at `m=12`, `j^* = 14, \xi^* = +16,384, t^* = 2^{j^*}/3^m = 0.2963 \to 0.03083`, step ratio `0.7017 \to 0.8283`), far slower than Archimedean `3^{-0.5 m}`.
+  - Parseval energy stays stationary (`E_m = \|\Delta_m\|_2^2 = 0.461575 \to 0.468941`), while Wiener `\ell^1` norm grows sub-Cauchy–Schwarz as **`W_m = \|c_m\|_1 \sim C' \cdot 3^{+0.4838 m}`** (`2.746 \to 321.753`, `W_m / \sqrt{3^m} = 0.52848 \to 0.44136`).
+
+- **Front 2 — `[DH2]` `2`-Adic Gate Preimage Hierarchy `T^{-r}(G_\pm)` & High-`k` `c_k^{(2)}` Crossover (`k \le 128`)**:
+  - Direct preimage feeders `F_- := (x, 3x+2, -1) \to G_-` and `F_+ := (3x+2, x, +1) \to G_+` carry `P_{\mathrm{coal}}(\le 4) = 0.4375`, while the top surviving motifs `#2 \leftrightarrow #10 \leftrightarrow #1 \leftrightarrow #3 \leftrightarrow #4` (`(x, 3x-2,-1), (x, x-1,0), (x, 3x-1,-1), (x, 3x-4,-1), (x, 9x-1,-2)`) form a slow-leaking trap (`P_{\mathrm{coal}}(\le 4) = 0.0000..0.0625`) venting into `G_+` via odd `(#10) \to F_+`.
+  - Exact **`c_{27}^{(2)} = 56,854,178 / 134,217,728 = 0.423597`** + `128`-bit dual-prime stratified MC (`644,720` paths from `k = 16`, calibrating `\le 0.5\,\mathrm{CI}_{99}` against `k = 20, 24, 26, 27, 29`): **`c_k^{(2)}` FIRST crosses `1/2` at `k = 77` (`0.50039 \pm 0.00077`)**, reaching `0.54140 \pm 0.00086` at `k = 128`, well-fitted by **`1 - c_k^{(2)} \sim 0.72\,\mathrm{erfcx}(0.041\sqrt{k})`** (`RMS = 0.00158`).
+
+- **Front 3 — `[DH3]` Lean-Ready `\mathbb{Z}[\sqrt{-10}] \bmod 3` Glider Theorem & `h \ge 2` Structural Census**:
+  - **2-Step Anti-Symmetric Theorem** (verified across ALL `a \in [14..5,000]` for BOTH `u = \pm\sqrt{-10}` since `u^2 = -10 < 0` and `T` is odd): on `z_a = (a, +2)` (`a \ge 14`), `T^2(a, 2) = -(a', 2)` with `a' \ge \lceil(10a - 13)/9\rceil > a`, hence **`T^4(a, 2) = (a_4, 2)`** grows at `(10/9)^2 = 100/81` per `4` steps with ZERO `(3)` visits!
+  - Deep **`\mathbb{Z}[\sqrt{-5}] \bmod 2, u = \sqrt{-5}`**: **`0/35,125` escapes up to `N \le 25,000`** (`10` cycles); contrast `\mathbb{Z}[\sqrt{-13}] \bmod 3` (`312/867` escapes, `(-5, -1)` glider) & `\mathbb{Z}[\sqrt{-14}] \bmod 3` (`468/843`, `(-2, -2)`).
+
+- **Front 4 — `[DH4]` Higher-`m` Frontiers (`3x+1 m=11..14`, `5x\pm 1 m=9`, `7x-1 m=9`, `9x\pm 1 m=7`) & `43..49 + 67..101`**:
+  - **`3x + 1` ZERO-`N_0` `FamA`** (`ONLY m\times\{1\}`, ALL `\le 56` syr st, `syrDropRunPow 6`): `m=11`: `3,694 \to 13,682` (`39` st); `m=12`: `6,003 \to 17,830` (`41`); `m=13`: `10,105 \to 31,623` (`43`); `m=14`: `20,635 \to 769,459` (`56` st!).
+  - **`5x \pm 1 m = 9` (`EffLog235`)**: `K_{\mathrm{sm}} = 29,365` (`2` br) `\to T^+ = 418,987` (`\le 43` st: `{1}, 3\times\{13,33,83\}, 3\times\{17,43,27}` since `3 \mid 9`!), `T^- = 106,081` (`\le 48` st, ONLY `9\times\{1\}`); **`7x-1 m=9`**: `120,079` (`3` br) `\to T^- = 292,858` (`\le 45` st, EMPTY!); **`9x\pm 1 m=7`**: `28,210` (`3` br) `\to T^+ = 91,494` (`\le 40` st, EMPTY) / `T^- = 39,278` (`\le 34` st, ONLY `7\times\{1\}`).
+  - **Route-C `C_4^* = 7,000 B^2`**: `43, 45, 47, 49 m = 4` (`K_{\mathrm{sm}} \le 3,795, T \le 11,140, \le 27` st) ALL `8` EMPTY; **`67..101` (`18` moduli `B = 7, k \ge 2^{60}`, `108` sign-cases `m = 1..3`)**: **ALL `108` EMPTY** (`T_{\max} \le 235`, `\le 20` syr steps)!
+
+---
+
+### §11.117 Report DI — Self-Similar `c_{\mathrm{Syr}}`, `\mathbb{Z}[\sqrt{-5}]` Parity vs `\mathbb{Z}[\sqrt{-19}]`, `3x+1 FamA` `m=15..18`, & Backward Tree `T^{-L}` (`experiments/di_scaling_z19_fama_backtree_probe.py`)
+
+Verified in `10.77s` (`< 15.0s` budget, `100%` assertions passing; raw log in [di_scaling_z19_fama_backtree_out.txt](file:///Users/tony/math/experiments/di_scaling_z19_fama_backtree_out.txt)):
+
+- **Front 1 — `[DI1]` Self-Similar Scaling Profile `\Phi(j - j^*)` & Odd-Base Harmonics (`m = 4, 6..13`, `3^{13} = 1,594,323`)**:
+  - Peak `I_m := \max_{3 \nmid a} |c_{\mathrm{Syr}}(a / 3^m)|` lies strictly on `\pm 2^{j^*} / 3^m` across all evaluated `m`: `m = 4` (`I_4 = 0.176999`, `j^* = 4`, `+24.88^\circ`), `m = 6` (`0.096106`, `j^* = 6`, `-4.81^\circ`), `m = 7` (`0.075870`, `j^* = 8`, `-30.37^\circ`), `m = 8` (`0.060891`, `j^* = 9`, `-27.66^\circ`), `m = 9` (`0.048026`, `j^* = 10`, `-21.73^\circ`), `m = 10` (`0.038278`, `j^* = 12`, `-38.93^\circ`), `m = 11` (`0.031944`, `j^* = 13`, `-29.64^\circ`), `m = 12` (`0.026458`, `j^* = 14`, `-20.43^\circ`), **`m = 13` (`I_{13} = 0.022052`, `j^* = 16`, `-32.91^\circ`)**.
+  - Normalizing `|c_m(2^{j^*+d}/3^m)| / I_m` at offsets `d \in \{-2, -1, 0, +1, +2\}` yields a stable ridge around the peak (at `m = 13`: **`0.838, 0.987, 1.000, 0.854, 0.589`**; compare `m = 10`: `0.810, 0.986, 1.000, 0.766, 0.462`; `m = 12`: `0.690, 0.888, 1.000, 0.943, 0.738`), with peak phase `\arg c_m(2^{j^*}/3^m)` staying in `-20.43^\circ .. -38.93^\circ` for `m \ge 7`.
+  - Odd-base harmonic ridges `\pm 5 \cdot 2^j / 3^m` and `\pm 7 \cdot 2^j / 3^m` decay smoothly relative to `I_m`, settling to `0.330..0.362 I_m` (`5 \cdot 2^j`) and `0.380..0.483 I_m` (`7 \cdot 2^j`) over `m = 8..13` (at `m = 13`: `5 \cdot 2^j` peak `0.007984 = 0.362 I_{13}`, `7 \cdot 2^j` peak `0.008391 = 0.380 I_{13}`).
+
+- **Front 2 — `[DI2]` `\mathbb{Z}[\sqrt{-5}]` Parity Obstruction, `\mathbb{Z}[(1+\sqrt{-19})/2]` (`h = 1`) vs `\mathbb{Z}[\sqrt{-19}]` (`h = 3`), & Motif Gap (`k = 14`)**:
+  - **`\mathbb{Z}[\sqrt{-5}] \bmod 2, u = \sqrt{-5}` parity-toggling bound**: exhaustively across all `10,201` lattice points `|a|, |b| \le 50`, **EVERY** orbit reaches the `(0, 0) \bmod 2` divisor within **`\le 27` consecutive non-`2`-divisible steps** (`< 30`), blocking gliders. Passing to the **principal ideal `(2 + \sqrt{-5})` (`N = 9`)** restores `100%` contraction (**`0/833` escapes**, `max_nc \le 9`, `cycs = [1]` for `u = \pm 1, 2`, `[1, 1, 1]` for `u = \sqrt{-5}`, `[1, 2]` for `u = -\sqrt{-5}`).
+  - **Maximal order (`h = 1`) vs conductor-`2` suborder (`h = 3`)**: in `\mathbb{Z}[(1+\sqrt{-19})/2]` (`h = 1`), `\bmod 2` (`N(\pi) = 4`, `871` pts `N \le 600`) STILL has **`0/871` escapes** for `u = \pm w` (`N(u) = 5 > 4`, `max_nc = 595`, `cycs = [1]` and `[1, 8, 8, 25]`), whereas `\bmod 3` (`N(\pi) = 9`) escapes on `u = -1 + 2w` (`N = 19`: **`776/871` escapes**, min `(-2, 1)`). In conductor-`2` `\mathbb{Z}[\sqrt{-19}]` (`h = 3`, `435` pts), `u = \sqrt{-19}` (`N = 19`) escapes both **`\bmod 2` (`418/435` escapes**, min `(-1, 0)`) and `\bmod 3` (**`188/435` escapes**, min `(-2, -2)`).
+  - **Motif Markov `k = 14` (`1,278` surviving states)**: top `5` `|\lambda| = [0.95978, 0.89721, 0.8391, 0.76623, 0.76623]`, spectral gap **`1 - \lambda_1 = 0.04022`**.
+
+- **Front 3 — `[DI3]` `3x + 1 FamA` Ceiling (`m = 15..18`), Route-C `11..17` Next-`m`, & `[103..151]` Sweep**:
+  - **`3x + 1 FamA ZERO-N_0` (`-8\ln 10 - 8.86\ln K`, `ONLY m\times\{1\}`)**:
+    * `m = 15`: `K_{\max} = 331,465 \to K_{\mathrm{sm}} = 31,827` (`3` br) `\to T^+ = 824,420` (**`\le 58` syr st**, `syrDropRunPow 6`);
+    * `m = 16`: `542,894 \to 54,925` (`2` br) `\to T^+ = 1,463,907` (**`\le 62` syr st**);
+    * `m = 17`: `888,065 \to 94,071` (`2` br) `\to T^+ = 4,638,825` (**`\le 68` syr st**);
+    * `m = 18`: `1,451,054 \to 191,017` (`1` br) `\to T^+ = 279,037,309` — hits the `q = 191,017` convergent spike wall!
+  - **Route-C `C_4^* = 7,000 B^2` Next-`m` (ALL `8` sign-cases exhaustively verified by `audit_syr`)**:
+    * `11x \pm 1 m = 7` (`B = 4, 2^{51}`, `K_{\mathrm{sm}} = 49,281`, `3` br): `T^+ = 20,344` (`33` st, EMPTY) | `T^- = 473,195` (`41` st, EMPTY);
+    * `13x \pm 1 m = 7` (`B = 4, 2^{51}`, `K_{\mathrm{sm}} = 89,943`, `2` br): `T^+ = 50,269` (`38` st, EMPTY) | `T^- = 7,477,294` (`46` st, EMPTY);
+    * `15x \pm 1 m = 6` (`B = 4, 2^{51}`, `K_{\mathrm{sm}} = 19,948`, `4` br): `T^+ = 4,697` (`29` st, ONLY `6\times\{1\}`) | `T^- = 30,799` (`28` st, EMPTY);
+    * `17x \pm 1 m = 6` (`B = 5, 2^{54}`, `K_{\mathrm{sm}} = 39,168`, `2` br): `T^+ = 21,247` (`34` st, EMPTY) | `T^- = 4,572,904` (`41` st, ONLY `6\times\{1\}`).
+  - **Complete `[103..151]` Sweep (`25` odd moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO non-`\{1\}` primitive cycles** (`[]` across all `50` signs); **ONLY `{1}` at `127x + 1` and `129x - 1` (`= 2^7`)**.
+
+- **Front 4 — `[DI4]` Backward Syracuse Tree `T^{-L}(\{1\})` Joint Entropy `\bmod (3^m \times 2^k)` (`80,000` nodes, `v \le 8` BFS, `53,325` with `3 \nmid x`)**:
+  - Odd-residue joint coverage across `(3^m, 2^k)`: **`100.0%`** at `(27, 16)`, **`97.2%`** at `(27, 32)`, **`97.7%`** at `(81, 16)`, **`91.0%`** at `(81, 32)`.
+  - Joint `3^m \times 2^k` independence holds cleanly: `MI = 0.00080` bits `(27, 16)`, `0.00215` bits `(27, 32)`, `0.00418` bits `(81, 16)`, `0.00911` bits `(81, 32)`, while `2`-adic parity skew `\mathrm{std}(P(1 \bmod 4 \mid r \bmod 3^m))` is `0.00327` (`m = 3`) and `0.00945` (`m = 4`).
+  - Unweighted `3 \nmid x` backward-tree residue histogram correlates strongly with exact Syracuse fixed density `h_m^{\mathrm{Syr}}`: **`corr = 0.5611`** (`m = 3`) and **`0.4945`** (`m = 4`).
+
+---
+
+### §11.118 Report DJ — Wavelet-Ray Saddle `0.9465`, `\mathbb{Z}[\sqrt{-5}]` Lyapunov, Backward `B_{\mathrm{back}}` Uniformity, & Route-C `[103..151]` (`experiments/dj_wavelet_z5_backeq_routec151_probe.py`)
+
+Verified in `3.05s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dj_wavelet_z5_backeq_routec151_out.txt](file:///Users/tony/math/experiments/dj_wavelet_z5_backeq_routec151_out.txt)):
+
+- **Front 1 — `[DJ1]` Exact Wavelet-Ray Operator `T_{\mathrm{ray}}` & Why `I_m` Decays Slower Than `3^{-0.17 m}` (`[DI1]`'s `5/6` Resolved)**:
+  - **Exact Fourier ray recurrence** (`max_err = 8.183 \times 10^{-18}` at `m=11, j=1..20`): `c_m(t) = \frac{1}{4} c_m(t/4) + \frac{1}{4} e^{-2\pi i t/4} c_{m-1}(3t/4) + \frac{1}{2} e^{-2\pi i t/2} c_{m-1}(3t/2)` along `t = 2^j / 3^m` (`j \ge 2`), decoupling from bulk modulo tiny `j = 0, 1` wrap terms.
+  - **`5/6` (`0.833`) at `m = 11..13` is a transient plateau**: exact `m = 14` FFT (`3^{14} = 4,782,969`) already climbs to **`I_{14} = 0.019128`, `I_{14}/I_{13} = 0.8674`, `\delta_{\mathrm{loc}} = 0.1295 < 0.17`** (`j^* = 17, t^* = 0.02740, -23.51^\circ`). Discrete-`j` ray propagation from exact `m = 10` reproduces `I_{14}` to `rel_err = 0.00018`, then climbs **`0.90467` (`m=20`), `0.91361` (`m=40`), `0.93110` (`m=50`, `\delta = 0.06499`, `t^* = 0.01316`)**.
+  - **1D continuous `T_{\mathrm{ray}}` (`u = \log_2 t \in [-24, +5]`)** vs parity-map `T_C` & `[DG2]` naive `T_B`: `T_{\mathrm{ray}}` yields `|\lambda_0| = 0.93579` at `t_{\mathrm{pk}} = 0.01105` (matching `T_C`: `0.93552` at `0.01105`, since `T_{\mathrm{ray}}` is two parity steps; vs `T_B` hitting `u_{\mathrm{pk}} = -20.00` wall). Analytically, as `t \to 0`, `\lambda(s) = (\frac{1}{4}(3/4)^s + \frac{1}{2}(3/2)^s)/(1 - \frac{1}{4} \cdot 4^{-s})` hits a unique **convective saddle point at `s^* = 0.43803`**: **`\lambda(s^*) = 0.946505`, asymptotic exponent `\delta_\infty = -\log_3 \lambda^* = 0.050044 < 0.17`**!
+
+- **Front 2 — `[DJ2]` `\mathbb{Z}[\sqrt{-5}] \bmod 2` Lyapunov Box (`|a|,|b| \le 200`) & Heegner `h = 1` Inert Crossover**:
+  - **All `160,801` lattice points `|a|, |b| \le 200`** in `\mathbb{Z}[\sqrt{-5}] \bmod 2, u = \sqrt{-5}` contract with **`0/160,801` escapes** into the same `10` cycles (`[1, 14^8, 65]`, max cycle norm `4,714,884`), despite excursions up to **`50` consecutive non-`2`-divisible steps** (`(-181, 168)`, **`max N / N_0 = 70,265.27\times`**) — killed by **subcritical geometric Lyapunov drift `(5/4)^{3/4}(1/4)^{1/4} = 0.83593 < 1`** (`N_{\mathrm{crit}}(\bmod 2) = 4 \cdot 4^{1/3} = 6.350 > 5`).
+  - **Remaining Heegner `h = 1` rings (`d = 43, 67`) sharply verify `N_{\mathrm{crit}}(4) = 6.350`, `N_{\mathrm{crit}}(9) = 11.845`**:
+    * `d = 43` (`575` pts): `\bmod 2` (`N=4`) contracts for `u=1` (`0/575`), escapes for `u=w` (`N=11`: `565/575`); **`\bmod 3` (`N=9`) contracts for `u=2` (`N=4`: `0/575`) AND `u=w` (`N=11 < 11.845`: `0/575`)**, then jumps to **`509/575` escapes at `u=1+w` (`N=13 > 11.845`)** and `550/575` (`N=43`).
+    * `d = 67` (`449` pts): `\bmod 2` escapes for `u=w` (`N=17`: `423/449`); `\bmod 3` escapes for `u=w` (`N=17 > 11.845`: `392/449`), `1+w` (`N=19`: `374/449`), `-1+2w` (`N=67`: `448/449`), with `0/449` at `u=2`.
+
+- **Front 3 — `[DJ3]` Backward Tree `T^{-L}(\{1\})` (`200k` Nodes) Equilibrates to Uniform, Not `h_m^{\mathrm{Syr}}`**:
+  - On `(\mathbb{Z}/3^m\mathbb{Z})^*` (`3 \nmid x`, `m = 3, 4, 5`; `200,000` BFS nodes, `L = 11` has `54,184` nodes / `36,145` with `3 \nmid x`): **unweighted BFS sits within `KL(P \| \mathrm{Unif}) = 0.00005, 0.00018, 0.00062` bits of Uniform**, remaining `KL(P \| h_m^{\mathrm{Syr}}) = 0.57091, 0.66828, 0.73381` bits away (`corr(3 \nmid x) = -0.0897, -0.0731, -0.0915`; `[DI4]`'s `+0.5611/+0.4945` correlation was driven solely by the `3 \mid x` zeros!).
+  - Both `2^{-v}` and conditional `P(v|y)` weighted `L = 11` distributions stay far from `h_m^{\mathrm{Syr}}` (`KL(\cdot \| h_m) = 1.24520, 1.93307, 2.88530` and `1.07357, 1.56770, 2.45701`), and the **exact `3`-adic backward Perron–Frobenius matrix `B_{\mathrm{back}}^T |_{3 \nmid x}` (`m = 3, 4`)** proves top eigenvalue **`0.666667` (`= 2/3`)** with **exact Uniform stationary distribution `q_{\mathrm{stat}} = \mathrm{Unif}_{3\nmid x}` (`KL(q_{\mathrm{stat}} \| \mathrm{Unif}) = 0.000000`**, `KL(q_{\mathrm{stat}} \| h_m) = 0.57021, 0.66645`).
+
+- **Front 4 — `[DJ4]` Route-C `C_4^* = 7,000 B^2` Budgets `[103..151]` (`m = 1..3`) & `3x+1 FamA` `m = 11..15` Chunks**:
+  - **ALL `25` moduli `[103..151]` (`B = 7` / `2^{60}` for `103..127`, `B = 8` / `2^{63}` for `129..151`, `150` sign-cases `m = 1..3`)**: `max K_{\mathrm{sm}} = 964` (`\le 6` brackets), `max T = 1,000` (peak `135x+1 m=3`; `127x-1: 470`, `133x+1: 338`, `111x+1: 267`, `147x+1: 151`), **`max_syr_st <= 20` (`syrDropRunPow 5`)**, **ZERO non-`\{1\}` cycles**, ONLY `{1}` at `127x + 1` & `129x - 1` (`m = 1, 2, 3`).
+  - **`3x + 1 FamA m = 11..15` Leaf/Chunk Benchmark** (`mod 256` exact fast-drop sieve retains **`20/128 = 15.62%`** odd classes):
+    * `m = 11` (`T^+ = 13,682`): `4,560` `3 \nmid x` leaves (`14/4` chunks of `512/2048`), `15,464` syr steps (`avg 3.39, max 39`);
+    * `m = 12` (`17,830`): `5,942` leaves (`18/5` chunks), `20,181` steps (`avg 3.40, max 41`);
+    * `m = 13` (`31,623`): `10,540` leaves (`31/8` chunks), `36,202` steps (`avg 3.43, max 43`);
+    * `m = 14` (`769,459`): `256,486` leaves (`752/188` chunks), `884,852` steps (`avg 3.45, max 56`) `\to` **`40,073` leaves under `mod 256` (`15.6%`)**;
+    * `m = 15` (`824,420`): `274,806` leaves (`806/202` chunks), `949,708` steps (`avg 3.46, max 58`) `\to` **`42,937` leaves under `mod 256`**.
+
+---
+
+### §11.119 Report DK — `m=300` Mellin Ballot Scaling `0.946504`, `B_{\mathrm{back}}` Nilpotency, `a_{\mathrm{crit}} = 4` (`5x+1, 7x+1`), & `181x + 1` `2`-Cycles (`experiments/dk_mellin_bback_ax_cyc201_probe.py`)
+
+Verified in `0.80s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dk_mellin_bback_ax_cyc201_out.txt](file:///Users/tony/math/experiments/dk_mellin_bback_ax_cyc201_out.txt)):
+
+- **Front 1 — `[DK1]` Analytic Mellin Saddle `M(s^*) = 0.946505` with `m^{-3/2}` Ballot Prefactor (`m = 10..300`)**:
+  - Pushing the exact ray `c_m(\pm 2^j / 3^m)` out to `m = 300`: peak location locks around `t^*(m) \in [0.0078, 0.0132]` (`j^* = 469`, `t^*(300) = 0.01114`, `I_{300} = 4.3644 \times 10^{-11}`), while the `[200 \to 300]` geometric step ratio `0.940765` (`\delta = 0.055581`), rescaled by the absorbing-wall **ballot prefactor `m^{-3/2}`**, yields **`0.946504` vs exact `M(s^*) = 0.946505` (`\delta_\infty = 0.050044`)** — verifying **`I_m \sim C \cdot m^{-3/2} \cdot M(s^*)^m`** to `6` digits!
+  - Odd-base rays `\pm a \cdot 2^j / 3^m` (`a \in \{5, 7, 11\}`) share the same `[200 \to 300]` saddle slope (`0.940582, 0.940863, 0.940427`), while `a = 1` strictly dominates at every scale (`8.8503 \times 10^{-3}` vs `3.6335 \times 10^{-3}` at `m = 20`; `4.3644 \times 10^{-11}` vs `1.2811 \times 10^{-11}` at `m = 300`, `> 3.4\times` above `a = 5, 7, 11`).
+
+- **Front 2 — `[DK2]` Exact Nilpotent Mixing & Uniform Spectral Gap `1.00000` of `B_{\mathrm{back}}|_{(\mathbb{Z}/3^m\mathbb{Z})^*}` (`m = 2..6`)**:
+  - Across `m = 2..6` (`\dim = 6, 18, 54, 162, 486`), `tr(\mathrm{Sub}^k) = (2/3)^k` holds to **`\le 3.33 \times 10^{-16}`** for `k = 1..m+1` AND **`(\mathrm{Sub}^T)^m` equals exact Uniform on `(\mathbb{Z}/3^m\mathbb{Z})^*` to `\le 2.78 \times 10^{-17}`** in **`m` steps**!
+  - By Newton's identities, `B_{\mathrm{back}}|_{3 \nmid x}` has **exact spectrum `\{2/3\text{ (mult }1\text{)},\; 0\text{ (mult }2 \cdot 3^{m-1} - 1\text{)\}`** (rank-`1` plus nilpotent of index `m`; tiny `0.00003..0.00062` `eigvals` output at `m = 4..6` is pure machine-epsilon Jordan splitting), giving a **uniformly bounded normalized spectral gap `1 - |\lambda_2| / (2/3) = 1.00000` for ALL `m \ge 1`**.
+
+- **Front 3 — `[DK3]` Generalized `ax + 1` (`5x + 1, 7x + 1`) Resonance & `a_{\mathrm{crit}} = 4` Phase Transition**:
+  - **Coset lock onto `\pm(a - 2) \cdot 2^j / a^m`**: unlike `3x + 1`'s `\pm 1 \cdot 2^j / 3^m`, `5x + 1` (`m = 3..8`, `5^8 = 390,625`) locks **100%** of global Fourier peaks onto **`\pm 3 \cdot 2^j / 5^m`** (`I_8 = 0.117937` at `-6144 = -3 \cdot 2^{11}` vs `0.083433` on `\pm 2^j`), and `7x + 1` (`m = 3..7`, `7^7 = 823,543`) locks onto **`\pm 5 \cdot 2^j / 7^m`** (`I_7 = 0.203923` at `+10240 = +5 \cdot 2^{11}` vs `0.135940` on `\pm 2^j`), with exact Fourier ray identities verified to `2.80 \times 10^{-17}` (`a=5`) and `3.22 \times 10^{-17}` (`a=7`).
+  - **Exact `a_{\mathrm{crit}} = 4` Mellin phase transition**: for general `a`, `M^{(a)}(0) = 1` and `(M^{(a)})'(0) = \ln(a / 4)`:
+    * `a = 3 < 4` (`\ln(3/4) < 0`): interior positive saddle `s^* = +0.43803 > 0`, trapping `t^* \approx 0.011` with true decay `0.946505^m` (`\delta_\infty^{(3)} = 0.050044`).
+    * `a = 5 > 4` (`+0.22314`) and `a = 7 > 4` (`+0.55962`): saddle crosses to **`s^* < 0` (`-0.18732` and `-0.36466`)**, driving `t^*(m) \propto (4/a)^m \to 0` (`2.43 \times 10^{-6}` at `m=38` for `a=5`; `1.59 \times 10^{-10}` at `m=37` for `a=7`) so `rat \to 1` (`0.97911` and `0.98300`, `\delta \to 0`).
+
+- **Front 4 — `[DK4]` Complete `[153..201]` Sweep (Discovers `181x + 1` `2`-Cycles!) & Lean Chunk Feasibility**:
+  - **Complete `[153..201]` Sweep (`25` moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **`49/50` sign-cases are completely EMPTY** (ZERO cycles, even for `{1}`, sitting strictly between `2^7 \pm 1 = 127, 129` and `2^8 \pm 1 = 255, 257`), while **`181x + 1` exhibits TWO primitive `2`-cycles from `2^{15} - 181^2 = 32,768 - 32,761 = 7`**: **`\{27, 611\}`** (`v = (3, 12)`) and **`\{35, 99\}`** (`v = (6, 9)`), both below Route-C `181x + 1 m = 2` threshold `T^+ = 52`.
+  - **Lean `512`-odd `rfl` chunk & `mod 256` counts**: `15x+1 m=6` (`5` chunks / `1,565` leaves), `11x+1 m=7` (`20` / `10,171`), `15x-1 m=6` (`31` / `10,266`), `9x-1 m=7` (`39` / `13,092`), `9x+1 m=7` (`90` / `30,497` `\to 50` chunks via `mod 256`), `7x-1 m=9` (`286` / `146,428` `\to 197` chunks, `68.8%` `mod 256`), `11x-1 m=7` (`463` / `236,597` `\to 383` chunks, `82.8%`).
+
+---
+
+### §11.120 Report DL — `B_{\mathrm{back}}` Subgroup Uniformity Proof, `x_* = -1/(a-2)` Coset Law (`a \le 13`), Ramanujan–Nagell `2`-Cycles (`a \le 501`), & `m=11..13` Brackets (`experiments/dl_nilpotency_coset_ramannagell_farey_probe.py`)
+
+Verified in `0.78s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dl_nilpotency_coset_ramannagell_farey_out.txt](file:///Users/tony/math/experiments/dl_nilpotency_coset_ramannagell_farey_out.txt)):
+
+- **Front 1 — `[DL1]` Exact Algebraic Proof of `(\mathrm{Sub}_{\mathrm{act}}^T)^m = \mathrm{Unif}` Across `a = 3, 5, 7`**:
+  - On the active preimage subgroup `A_m = \{y \bmod a^m : y \bmod a \in \langle 2 \rangle\}` (`d = \mathrm{ord}_a(2)`): fixing `x \in A_m` maps `(a x + 1) 2^{-v} \bmod a^{m+1}` to a unique pair `(y \bmod a^m, k_a \in \{0..a-1\})` for every `v \ge 1`, and sorting `v = r + k d` (`1 \le r \le d`) sums `\frac{1}{a} \sum_{r=1}^d 1 = d/a` identically for every column, while right-division by `a` shifts out one base-`a` digit per step and injects an independent uniform top digit `k_a`.
+  - **Exact rational & matrix verification**: for `a = 3, m = 2` (`6\times 6` `Fraction` arithmetic), column sums are all `2/3`, row sums are `[20/21, 20/21, 17/21, 5/21, 5/21, 17/21]`, and **`\mathrm{Sub}^2 = \mathbf{r} \cdot [1/9, \dots, 1/9]`** (`4/9` column sum, exact rank-1 Uniform `1/6`). Numerically across `m = 2, 3` (`a = 3, 5, 7`, `d/a = 2/3, 4/5, 3/7`): `max_tr_err \le 3.33 \times 10^{-16}` and **`|(\mathrm{Sub}_{\mathrm{act}}^T)^m - \mathrm{Unif}| \le 2.78 \times 10^{-17}`**.
+
+- **Front 2 — `[DL2]` Why `\pm(a - 2)\cdot 2^j / a^m` Locks Every `ax + 1` (`a \le 13`) & `m = 500` Ballot Constant**:
+  - Under `ax + 1`, the dominant `v = 1` contraction `x \mapsto (ax + 1)/2` (`|a/2|_a = 1/a`) has a **unique `a`-adic fixed point `x_* = -1/(a - 2) \in \mathbb{Z}_a`**, which generates the global spike of `h_m` across **ALL five primes `a \in \{3, 5, 7, 11, 13\}`** (`argmax(h_m) = 242, 208, 480, 6507, 23368 \equiv -1/(a-2)`, reaching `10.978\times, 42.337\times, 171.517\times, 915.957\times, 1785.716\times` the mean). Evaluating `\xi \cdot x_*` cancels `1/(a - 2)` identically **if and only if `\xi = \pm(a - 2) \cdot 2^j`**, explaining why `100%` of FFT peaks (`a = 3, 5, 7, 11, 13`, `m \ge 3`) lock onto `+(1)\cdot 2^5`, `-(3)\cdot 2^5`, `-(5)\cdot 2^6`, `+(9)\cdot 2^6`, `-(11)\cdot 2^8`!
+  - Extending `3x + 1`'s ray propagation out to **`m = 500`** (`I_{500} = 3.38205 \times 10^{-16}`, `t^* = 0.01119`): the normalized ballot amplitude **`I_m \cdot m^{3/2} / 0.946505^m` stabilizes tightly at `c_\infty \approx 3.283`** (`3.30980 \to 3.30225 \to 3.30212 \to 3.28732 \to 3.28304` over `m = 100..500`).
+
+- **Front 3 — `[DL3]` Route-C `[153..201]` + `181x\pm 1` (`m = 1..5`) + Unbounded `a \le 501` `2`-Cycles**:
+  - **Route-C `C_4^* = 7,000 B^2` `[153..201]` (`B = 8, 2^{63}`, `150` sign-cases `m = 1..3`)**: **`148/150` sign-cases EMPTY** (`max K_{\mathrm{sm}} = 1,194`, `max_br = 6`, `max_T = 4,273` at `171x+1`, `max_st \le 20`); ONLY `(181, '+', 2, [27, 35])` and `(181, '+', 3, [27, 35])`. Dedicated `181x \pm 1` (`m = 1..5`): `181x - 1` is `100%` EMPTY (`T^- \le 2,306, st \le 24`), and `181x + 1` up through `m = 5` (`T^+ = 26,673, st \le 30`) has ONLY `{27, 611}` and `{35, 99}`.
+  - **Complete unbounded-`x_0` Diophantine `2`-cycle census (`3 \le a \le 501`, all `S \le 20`)**: **ONLY `4` primitive positive `2`-cycles exist in `[3..501]`**: `3x - 1: \{5, 7\}` (`2^3 - 3^2 = -1`), plus the **complete Ramanujan–Nagell `2^n - a^2 = 7` family (`x^2 + 7 = 2^n`)**: **`5x + 1: \{1, 3\}`** (`2^5 - 5^2 = 7`), **`181x + 1: \{27, 611\}`** (`v=(3,12)`), and **`181x + 1: \{35, 99\}`** (`v=(6,9)`) (with `181^2 + 7 = 2^{15}` being the terminal solution in `\mathbb{N}`!).
+
+- **Front 4 — `[DL4]` Exact Farey Brackets `3x+1 FamA` (`m = 11..13`) & Route-C `[61..101]` (`126` Cases)**:
+  - **`3x + 1 FamA`** (`T^+` & `512`-odd `rfl` chunks): `m = 11` (`K_{\mathrm{sm}} = 3,694`, `3` brackets `[3,695..4,295]`, `[4,277..10,280]`, `[8,571..10,781,273]`, `T^+ = 13,682`, `14` chunks); `m = 12` (`6,003`, `4` brackets, `T^+ = 17,830`, `18` chunks); `m = 13` (`10,105`, `6` brackets, `T^+ = 31,623`, `31` chunks).
+  - **Route-C `[61..101]`**: all **`126/126`** sign-cases (`m = 1..3`) verified with `max K_{\mathrm{sm}} = 685`, `max T = 235`, `max_st \le 20`, ONLY `{1}` at `63+` and `65-`.
+
+---
+
+### §11.121 Report DM — Unbounded `2`-Cycles (`a \le 5,001`), `ax-1` Conjugation, Multi-Coset `B_{\mathrm{back}}` (`a = 23`), & `[203..257]` (`experiments/dm_unbounded2cyc_minus_multicoset_257_probe.py`)
+
+Verified in `1.37s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dm_unbounded2cyc_minus_multicoset_257_out.txt](file:///Users/tony/math/experiments/dm_unbounded2cyc_minus_multicoset_257_out.txt)):
+
+- **Front 1 — `[DM1]` Unbounded-`x_0` `2`-Cycle Census (`3 \le a \le 5,001`) & `181x+1` `m=3..5` Verification**:
+  - **Clarification on `[DL3]`**: `181x + 1` has **`0` primitive `1, 3, 4, 5`-cycles up to `x_0 \le 26,673`** (`[]` across `m \in \{1, 3, 4, 5\}`); the `[27, 35]` failure at `m = 3..5` is solely the two `m = 2` Ramanujan–Nagell `2`-cycles `{27, 611}` and `{35, 99}`.
+  - **Unbounded-`x_0` Diophantine scan across ALL `2,500` odd moduli `3 \le a \le 5,001` (`5,000` signs)**: **ONLY `4` primitive positive `2`-cycles exist in `[3..5,001]`**: `3x - 1: \{5, 7\}` (`2^3 - 3^2 = -1`), `5x + 1: \{1, 3\}` (`2^5 - 5^2 = 7`), and `181x + 1: \{27, 611\}, \{35, 99\}` (`2^{15} - 181^2 = 7`); **ALL `2,410` odd moduli in `[183..5,001]` have ZERO positive primitive `2`-cycles**.
+
+- **Front 2 — `[DM2]` Exact `ax - 1` Conjugation Symmetry & Ballot Diffusion (`\sigma_{\log_2}^2 = 0.92716`)**:
+  - Across `a \in \{3, 5, 7, 11\}`, **`h_m^{(a,-)}(x) == h_m^{(a,+)}(-x \bmod a^m)` to `0.00 \times 10^0`**, implying exact Fourier conjugation **`c_m^{(a,-)}(\xi/a^m) == \overline{c_m^{(a,+)}(\xi/a^m)}`** (`max_err \le 3.33 \times 10^{-16}`), peaking at **`x_*^{(-)} = +1/(a - 2)`** (`1, 417, 1921, 148`) and locking onto the same `\pm(a-2)\cdot 2^j / a^m` cosets (`+32, +96, +320, +144`).
+  - Under `T_{\mathrm{ray}}` (`3x + 1`), the saddle-point step variance in `\log_2 t` is `\sigma_{\log_2}^2 = 0.92716` bits²/step (`std_1step = 0.9629` bits), and the Doob `s^*`-tilted packet `2^{-s^* u} |g_m(u)|` spreads diffusively (`tilted_std = 6.303 \to 8.693 \to 10.342 \to 11.239 \to 11.625`, `ratio/\sqrt{m} = 0.6303 \to 0.5971` over `m = 100..300`, matching Rayleigh half-line ballot width `\approx 0.58\sqrt{m}` before hitting the `u_4 = -60` grid cutoff at `m=400..500`), yielding `c_{\mathrm{est}} \to 3.28304` at `m = 500`.
+
+- **Front 3 — `[DM3]` Multi-Coset `B_{\mathrm{back}}` Decomposition (`a = 3, 5, 7, 11, 17, 23; ax \pm 1`)**:
+  - For non-primitive-root moduli (`a = 7, 17, 23`, `2` cosets of `\langle 2 \rangle`), the inactive coset (`|GoE| = 21, 136, 253`) consists `100%` of Garden-of-Eden leaves with **identically zero rows**, making full `B_{\mathrm{back}}|_{(\mathbb{Z}/a^m\mathbb{Z})^*}` upper-triangular `[Sub_{\mathrm{act}}, Sub_{12}; 0, 0]` with exact spectrum **`\{d/a\text{ (mult }1\text{)},\; 0\}`** (`tr_err \le 3.33 \times 10^{-16}`, `|(Sub_{\mathrm{act}}^T)^m - \mathrm{Unif}| \le 4.16 \times 10^{-17}`).
+  - Reflection symmetry `ax + 1 \leftrightarrow ax - 1` preserves the active coset `\langle 2 \rangle` when `-1 \in \langle 2 \rangle` (`a = 3, 5, 11, 17`) and flips `\langle 2 \rangle \leftrightarrow -\langle 2 \rangle` when `-1 \notin \langle 2 \rangle` (`a = 7, 23`). In `Decimal(prec=100)` (`a = 23, m = 2, d = 11`), even `23x + 1`'s `2^{-44}`-suppressed `y = 1` row (`row_sum = 5.682 \times 10^{-14}` from `2^{11} - 1 = 23 \cdot 89, 89 \in -\langle 2 \rangle`) satisfies exact rank-1 uniformity `|(Sub^2)[0, :] - r_0(11/23)/253| = 9.00 \times 10^{-115}` (`5.00 \times 10^{-102}` on `23x - 1`).
+
+- **Front 4 — `[DM4]` Complete `[203..257]` Sweep (`m \le 5`) & `168`-Case Route-C Budgets (`B = 8 \to 9`)**:
+  - **Sweep `[203..257]` (`28` moduli, `56` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO non-`\{1\}` primitive cycles**; ONLY `{1}` at `255x + 1` & `257x - 1` (`= 2^8`).
+  - **Route-C `C_4^* = 7,000 B^2` (`B = 8 / 2^{63}` up to `255`, `B = 9 / 2^{66}` at `257`)**: all **`168/168`** cases (`m = 1..3`) verified with `max K_{\mathrm{sm}} = 1,259` (`\le 6` brackets), `max T = 1,775` (at `223x - 1 m = 3`; `255: T^+ = 5, T^- = 30`; **`257 (B=9): K_{\mathrm{sm}} = 1,025, 3\text{ br}, T^+ = 17, T^- = 75`**), `max_st \le 22` (`syrDropRunPow 5`), ONLY `{1}` hits at `255+` and `257-`.
+
+---
+
+### §11.122 Report DN — Elementary Unbounded Cycles (`2`-Cyc `a \le 25,001`, `3x\pm 1` `m \le 10`), `[259..301]` Route-C, `\mathbb{Z}[\sqrt{-11}]` Glider, & Wavelet Energy (`experiments/dn_unbounded_cycles_quad_spectral_probe.py`)
+
+Verified in `1.32s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dn_unbounded_cycles_quad_spectral_out.txt](file:///Users/tony/math/experiments/dn_unbounded_cycles_quad_spectral_out.txt)):
+
+- **Front 1 — `[DN1]` Pure Elementary Unbounded-`x_0` Cycle Solver (ZERO Baker / ZERO Rhin / ZERO PNT!)**:
+  - **Elementary product bounds**: around any positive `m`-cycle of `ax \pm 1`, `2^K = \prod_{i=0}^{m-1} (a \pm 1/x_i)` confines `K` to `(m \log_2 a,\; m \log_2(a+1)]` (`ax+1`) and `[m \log_2(a-1),\; m \log_2 a)` (`ax-1`) with ZERO transcendence!
+  - **`m = 2` up to `a \le 25,001` (`12,500` moduli, `25,000` signs, unbounded `x_0 \in \mathbb{N}`, `0.0415s`)**: **ONLY `4` primitive positive `2`-cycles exist**: `3x-1: \{5, 7\}` (`2^3 - 3^2 = -1`), `5x+1: \{1, 3\}` (`2^5 - 5^2 = 7`), and `181x+1: \{27, 611\}, \{35, 99\}` (`2^{15} - 181^2 = 7`).
+  - **`m = 3` across `[3..101]` (`100` signs, `\le 2` values of `K` per sign, unbounded `x_0 \in \mathbb{N}`)**: **`98/100` signs are `100%` EMPTY**; ONLY `5x + 1` hits `{13, 33, 83}` & `{17, 43, 27}`.
+  - **`3x \pm 1` across `m = 3..10` (unbounded `x_0`)**: **`3x + 1` has ZERO primitive `m`-cycles for all `3 \le m \le 10` (`K \in [5..20]`)**; `3x - 1` hits ONLY `{17, 25, 37, 55, 41, 61, 91}` at `m = 7` (`K \in [7..11]`), empty for `m \in \{3..6, 8..10\}`.
+
+- **Front 2 — `[DN2]` Complete `[259..301]` Sweep (`m \le 5`) & `132`-Case Route-C Budgets (`B = 9, 2^{66}`)**:
+  - **Sweep `[259..301]` (`22` moduli, `44` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO primitive cycles (even ZERO `{1}`!)**.
+  - **Route-C `C_4^* = 7,000 B^2` (`B = 9, 2^{66}`, `132` cases `m = 1..3`)**: **ALL `132/132` EMPTY**, with `max K_{\mathrm{sm}} = 1,156` (`\le 7` brackets), `max T = 560` (at `281x - 1 m = 3`; `263x - 1: 254`, `293x - 1: 185`), **`max_st \le 18`** (`syrDropRunPow 5`).
+
+- **Front 3 — `[DN3]` Imaginary Quadratic Phase Diagram (`d = 5..35`) & New Subcritical `\mathbb{Z}[\sqrt{-11}] \bmod 3` Glider Theorem**:
+  - Across `19` discriminants `d \in [5..35]` (`\mathbb{Z}[\sqrt{-d}]` + maximal `\mathcal{O}_K` when `d \equiv 3 \bmod 4`) with `u = \sqrt{-d}` or `w`: every non-periodic norm below `N_{\mathrm{crit}}(4) = 6.350` (`d=5: 0/833`; `O_K(11): 0/1135`; `O_K(19): 0/871`) and `N_{\mathrm{crit}}(9) = 11.845` (`d=5: 0/833`; `d=7: 0/719`; `O_K(7): 0/1259`; `O_K(15): 0/973`; `O_K(19): 0/871`; `O_K(31): 0/669`) gives **`0` escapes** — EXCEPT conductor-2 subcritical gliders `d = 10` (`120/591`) and **`d = 11` (`N = 11 < 11.845`: `252/575` escapes `\bmod 3`!)**. All `N > N_{\mathrm{crit}}` cases (`d \ge 13`, `O_K(35) \bmod 2` `N=9`: `471/641`) escape heavily.
+  - **New `\mathbb{Z}[\sqrt{-11}] \bmod 3` Subcritical `4`-Step Glider Theorem**: verified across **ALL `a \in [11..2,000]`**: starting at `(a, 2)`, `T(a, 2) = (-7, b_1)`, `T^2 = (-a_2, -2)`, `T^3 = (7, -b_3)`, `T^4(a, 2) = (a_4, 2)` with `a_4 > a` and ZERO `(3)` visits!
+
+- **Front 4 — `[DN4]` `\bmod 3^m` Parseval Orthogonality & Ray Energy Share of `\|\Delta_m\|_2^2` (`m = 8..13`)**:
+  - Exact Parseval identity `\|\Delta_m\|_2^2 = \|h_m - h_{m-1}\|_2^2 = \sum_{3 \nmid \xi} |c_m(\xi/3^m)|^2` (`0.46592 \to 0.46961` across `m = 8..13`, while cumulative `\|h_m - 1\|_2^2 = 3.93174 \to 6.27251`, and `B_{\mathrm{back}}` kills all nonzero modes in `m` steps).
+  - The dyadic-ray family `\{\pm a \cdot 2^j / 3^m\}` decays exponentially relative to stationary `\|\Delta_m\|_2^2`: `\pm 2^j` falls **`6.25%` (`m=8`) `\to 0.96%` (`m=13`)**, and `\{\pm 1, \pm 5, \pm 7, \pm 11\}\cdot 2^j` falls **`12.24%` `\to 1.38%`** (with `~98.6%` of new wavelet energy cascading into bulk `3`-adic cosets).
+
+---
+
+### §11.123 Report DO — Elementary Unbounded Cycles (`3x\pm 1` `m \le 13`, `2`-Cyc `a \le 100,001`), `\mathbb{Z}[\sqrt{-11}]` Proof, & `D_2 \approx 0.64` Multifractality (`experiments/do_elem_bounds_ipr_100k_351_probe.py`)
+
+Verified in `1.90s` (`< 15.0s` budget, `100%` assertions passing; raw log in [do_elem_bounds_ipr_100k_351_out.txt](file:///Users/tony/math/experiments/do_elem_bounds_ipr_100k_351_out.txt)):
+
+- **Front 1 — `[DO1]` Elementary Composition-Divisibility Unbounded-`x_0` Frontier (ZERO Baker/Rhin/PNT!)**:
+  - Choosing the minimal-element rotation `x_0 = \min_i x_i` enforces prefix bounds `2^{s_r} < (a + 1)^r` (`ax+1`) and `2^{s_r} < a^r` (`ax-1`) for all `1 \le r \le m - 1` (with `2^{v_0} \le a`, hence `v_0 = 1` for `a = 3`), passing regression checks `181x+1 m=2` (`[(27, 611), (35, 99)]`) and `3x-1 m=7` (`[(17, 25, 37, 55, 41, 61, 91)]`):
+  - **`m = 3` unbounded `x_0 \in \mathbb{N}` across `[3..201]` (`200` signs, `0.0003s`)**: **`198/200` EMPTY**; ONLY `5x + 1: [(13, 33, 83), (17, 43, 27)]`.
+  - **`m = 4` unbounded `x_0 \in \mathbb{N}` across `[3..41]` (`40` signs, `0.0004s`)**: **`40/40` COMPLETELY EMPTY** across all `x_0 \in \mathbb{N}`.
+  - **`3x \pm 1` unbounded `x_0 \in \mathbb{N}` pushed to `m = 11..13`**: `m = 11` (`0.031s`, `K \in [18..22]`/`[11..17]`), `m = 12` (`0.109s`, `[20..24]`/`[12..19]`), **`m = 13` (`0.411s`, `[21..26]`/`[13..20]`)** — **ALL EMPTY for BOTH `3x + 1` and `3x - 1`**!
+
+- **Front 2 — `[DO2]` Closed-Form `\mathbb{Z}[\sqrt{-11}] \bmod 3` Glider Proof & Conductor-`2` Bypass Mechanism**:
+  - **Exact `4`-step theorem verified for ALL `a \in [11..5,000]` (`u = \pm\sqrt{-11}`)**:
+    * Step 1: `T(a, 2) = (-7, b_1)` (`b_1 = \lfloor(a + 1)/3\rfloor`, since `-22 + 1 = -7 \cdot 3`);
+    * Step 2: `T(-7, b_1) = (-a_2, -2)` (`a_2 = \lfloor(11 b_1 + 1)/3\rfloor`, since `-7 + 1 = -2 \cdot 3`), satisfying **`9 a_2 \ge 11 a - 14`** (min slack `0`), hence `a_2 \ge a + 2 > a`;
+    * Steps 3–4 (by `T(-z) = -T(z)`): `T^4(a, 2) = (a_4, 2)` with **`81 a_4 \ge 121 a - 280`**.
+  - **Why conductor-`2` `\mathbb{Z}[\sqrt{-d}]` bypasses `\mathcal{O}_K`'s `N_{\mathrm{crit}}(9)`**: orthogonal `{1, \sqrt{-d}}` coordinate swapping `(a, b) \mapsto (-d b, a)` locks onto a `2`-step fixed-coordinate channel whenever `b_0 \in \{1, 2\}` gives `3 \nmid \operatorname{round}(d b_0 / 3)` (`d = 10: b_0 = 2 \mapsto C = 7`; `d = 11: b_0 = 2 \mapsto 7`; `d = 13: b_0 = 1 \mapsto 4`), while `d = 14` (`3 \mid 9`) switches to a `6`-step expanding ray `(-2, -2) \to (9, -1) \to \dots \to (14, 8)`.
+
+- **Front 3 — `[DO3]` Wavelet Participation Ratio `\mathrm{PR}_m` & Multifractal Dimension `D_2` (`m = 4..13`)**:
+  - Computing `\mathrm{IPR}_m := \sum_{3\nmid\xi} |c_m|^4 / (\sum |c_m|^2)^2` and effective dimension `\mathrm{PR}_m = 1 / \mathrm{IPR}_m` against `N_m = 2 \cdot 3^{m-1}` across `m = 4..13`: **`\|\Delta_m\|_2^2` stays `0.464214 \to 0.469615` while `\|c_m\|_4^4` drops `0.006459 \to 0.000004` (`\mathrm{PR}_m = 33.4 \to 51,680.0`)**.
+  - Neither full delocalization (`\mathrm{PR}_m / N_m` decays **`0.61783 \to 0.04862`**) nor `O(1)` ray localization (`51,680` active modes at `m = 13` vs `0.96%` on `\pm 2^j / 3^m`): the local spectral exponent **`D_{2,\mathrm{loc}} := \log_3(\mathrm{PR}_m / \mathrm{PR}_{m-1})`** trends smoothly **`0.8461` (`m=5`) `\to 0.7257` (`m=10`) `\to 0.6416` (`m=13`)**, revealing a genuine multifractal spectral dimension `D_2 \approx 0.64 < 1`.
+
+- **Front 4 — `[DO4]` Unbounded `m = 2` Up to `a \le 100,001` & `[303..351]` Complete Census**:
+  - **`m = 2` unbounded `x_0 \in \mathbb{N}` across `50,000` odd moduli `[3..100,001]` (`0.1803s`)**: **ZERO new `2`-cycles across ALL `49,910` moduli `[183..100,001]`** (still ONLY the `4` hits: `3x-1: \{5, 7\}`, `5x+1: \{1, 3\}`, `181x+1: \{27, 611\}, \{35, 99\}`).
+  - **Sweep `[303..351]` (`25` moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO cycles (even ZERO `{1}`)!**
+  - **Route-C `C_4^* = 7,000 B^2` (`B = 9, 2^{66}`, `150` cases `m = 1..3`)**: **ALL `150/150` EMPTY**, with `max K_{\mathrm{sm}} = 1,448` (`\le 7` brackets), `max T = 1,802` (`313x-1`; `327x+1: 1,684`, `343x+1: 1,151`), `max_st \le 20`.
+
+---
+
+### §11.124 Report DP — Unbounded `3x\pm 1` (`m \le 18`) & `2`-Cyc (`a \le 250,001`), Renyi `D_q` Spectrum, Real vs Imag Quadratic, & `[353..401]` (`experiments/dp_elem18_multifractal_realquad_401_probe.py`)
+
+Verified in `4.65s` (`< 15.0s` budget, `100%` assertions passing; raw log in [dp_elem18_multifractal_realquad_401_out.txt](file:///Users/tony/math/experiments/dp_elem18_multifractal_realquad_401_out.txt)):
+
+- **Front 1 — `[DP1]` Elementary Unbounded-`x_0` Prover Pushed to `3x\pm 1 m = 18` & `2`-Cyc `a \le 250,001`**:
+  - **`m = 4` unbounded `x_0 \in \mathbb{N}` across `[43..101]` (`60` signs, `0.0007s`)**: **`60/60` COMPLETELY EMPTY** (combined with `[DO1]`: ALL `100/100` signs `3 \le a \le 101` have ZERO positive `4`-cycles across all `x_0 \in \mathbb{N}`!).
+  - **`3x \pm 1` unbounded `x_0 \in \mathbb{N}` pushed through `m = 14..18` (using `x_i \ge 5 \implies 2^K \in (3^m, 3.2^m]` / `[2.8^m, 3^m)`, ZERO Baker/Rhin/PNT!)**:
+    * `m = 14` (`0.023s`), `m = 15` (`0.077s`), `m = 16` (`0.152s`), `m = 17` (`0.585s`), **`m = 18` (`1.778s`, `3x+1 K \in \{29, 30\}`, `3x-1 K \in \{27, 28\}`)** — **ALL EMPTY**, cleanly leaping past `FamA`'s `m = 18` `279M` convergent wall (`3x-1 m=7` `{17..91}` & `181x+1 m=2` regression-verified!).
+  - **`m = 2` unbounded `x_0 \in \mathbb{N}` up to `a \le 250,001` (`125,000` moduli, `0.4442s`)**: **ZERO new `2`-cycles across `[183..250,001]`** (still ONLY the `4` hits), plus verified for ALL `r \in [3..39]` that `a = 2^r \pm 1` admits ONLY `v_1 = r` (fixed point `{1}`).
+
+- **Front 2 — `[DP2]` Renyi Multifractal Spectrum `D_q` (`q = 1..4, \infty`) & Ternary Intermodulation (`m = 7..13`)**:
+  - Probability weights `p_\xi = |c_m(\xi/3^m)|^2 / \|\Delta_m\|_2^2` on `N_m = 2 \cdot 3^{m-1}` satisfy a sharp multifractal hierarchy at `m = 13`: **`D_1 = 0.9198` (steady `0.9142..0.9201` over `m = 7..13`!) `> D_2 = 0.6416 > D_3 = 0.4628 > D_4 = 0.4065 > D_\infty = 0.3329`**.
+  - Top-`50%` energy mode count `k_{50} / N_m` tightens smoothly from `223 / 1,458` (`15.29%`, `m = 7`) `\to 4,280 / 39,366` (`10.87%`, `m = 10`) **`\to 84,468 / 1,062,882` (`7.95%`, `m = 13`)**.
+  - At every scale `m \in \{10, 12, 13\}`, ranks `9`–`10` right behind the binary peak ray `\pm 2^{j^*}` are ALWAYS the **`3^{m-1}` ternary intermodulation `\pm(3^{m-1} - 2^{j^*})`** (`\pm 15,587` at `m=10`, `\pm 160,763` at `m=12`, `\pm 465,905` at `m=13`).
+
+- **Front 3 — `[DP3]` Complete Imaginary (`5 \le d \le 50`) & Real (`d \le 15`) Quadratic Escape Laws**:
+  - Across ALL nonsquare imaginary `\mathbb{Z}[\sqrt{-d}]` (`5 \le d \le 50`), the **ONLY `0`-escape orders** are **`d \in \{5\}` `\bmod 2`** and **`d \in \{5, 7, 8\}` `\bmod 3`**, with `d = 10, 11` harboring subcritical gliders (`< N_{\mathrm{crit}}(9)`) and ALL `d \ge 13` escaping heavily.
+  - **Real `\mathbb{Z}[\sqrt{+d}]` (`d \le 15`, `425`-pt box `|a| \le 12, |b| \le 8`)**: Pell-unit minimal-`|N|` representatives flip signs relative to imaginary orders — **`\mathbb{Z}[\sqrt{+5}] \bmod 2` (`N=5`) escapes `89/425`**, `\mathbb{Z}[\sqrt{+7}] \bmod 2` `36/425`, while **`\mathbb{Z}[\sqrt{+10}], \mathbb{Z}[\sqrt{+11}] \bmod 3` contract with `0/425` escapes (`41` & `21` cycles)** and `\mathbb{Z}[\sqrt{+14}] \bmod 3` escapes `175/425`.
+
+- **Front 4 — `[DP4]` Complete `[353..401]` Sweep (`m \le 5`) & `150`-Case Route-C Budgets (`B = 9, 2^{66}`)**:
+  - **Sweep `[353..401]` (`25` moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO cycles (even ZERO `{1}`)**!
+  - **Route-C `C_4^* = 7,000 B^2` (`B = 9, 2^{66}`, `150` cases `m = 1..3`)**: **ALL `150/150` EMPTY**, with `max K_{\mathrm{sm}} = 1,362` (`\le 6` brackets), `max T = 500` (`395x+1 m=3`; `391x+1: 182`, `377x-1: 109`), **`max_st \le 18`**!
+
+### 11.125 Report DQ — Elementary `m \le 350` Barriers (`3x \pm 1`), Multifractal `f(\alpha)` & Top-`50` Modes, Real/Imag Exponential Gliders, `[403..451]` Census & Unbounded `m = 5` (`[3..29]`)
+
+Run: [dq_elem_barrier350_falpha_realglider_451_probe.py](file:///Users/tony/math/experiments/dq_elem_barrier350_falpha_realglider_451_probe.py) (`6.38s`, exit `0`, 100% assertions) → [dq_elem_barrier350_falpha_realglider_451_out.txt](file:///Users/tony/math/experiments/dq_elem_barrier350_falpha_realglider_451_out.txt).
+
+- **Front 1 — `[DQ1]` Elementary `(aB \pm 1)^m` vs `2^K B^m` Cycle Barriers Across `1 \le m \le 350` (`3x \pm 1`, ZERO Rhin/Baker/PNT)**:
+  - **Record-setting convergent barriers `B_{\min}(m)` (`1 \le m \le 350`)**:
+    - `3x + 1` (`(3B + 1)^m < 2^{K_0} B^m`, `K_0 = \lceil m \log_2 3 \rceil`): **`m = 1 (2), 3 (6), 5 (32), 17 (147), 29 (387), 41 (1,193), 94 (3,343), 147 (6,725), 200 (12,825), 253 (27,114), 306 (99,781)`** (`m = 347` gives `9,265`).
+    - `3x - 1` (`(3B - 1)^m > 2^{K_1} B^m`, `K_1 = \lfloor m \log_2 3 \rfloor`): **`m = 1 (2), 2 (6), 7 (36), 12 (296), 53 (8,461)`** (multiples `106, 159, 212, 265, 318` tie `8,461`).
+  - **Single uniform thresholds killing BOTH signs**: **`B \ge 1,193`** clears ALL `1 \le m \le 52`; **`B \ge 27,114`** clears ALL `1 \le m \le 305`; **`B \ge 99,781`** clears ALL `1 \le m \le 350`!
+  - **`5x \pm 1` & `7x \pm 1` (`1 \le m \le 40`)**: `5x + 1` max `B_{\min} = 443` (`m=31`, `K_0=72`), `5x - 1` max `578` (`m=28`, `K_1=65`); `7x + 1` max `611` (`m=26`, `K_0=73`), `7x - 1` max `229` (`m=31`, `K_1=87`).
+
+- **Front 2 — `[DQ2]` Multifractal `\tau(q)` / Legendre `f(\alpha)` Spectrum (`m = 8..13`) & Top-`50` Modes Near `x_* = -1`**:
+  - **`L^1` shell discrepancy `|\Delta_m^{\mathrm{Syr}}|` (`\Delta_m^{\mathrm{Syr}} = h_m^{\mathrm{Syr}} - h_{m-1}^{\mathrm{Syr}}`)**: across `m = 8..13`, `D_q` climbs monotonically cleanly; at **`m = 13`**: `D(0.2) = 0.9522, D(0.5) = 0.9229, D_1 = 0.8728, D_{1.5} = 0.8227, D_2 = 0.7775, D_3 = 0.7108, D_4 = 0.6696, D_6 = 0.6245, D_8 = 0.6006, D_\infty = 0.5285`, with Legendre identity `\tau(q) = q \alpha(q) - f(\alpha(q))` verified to `< 10^{-12}` (`\alpha(0.2) = 1.0298, f = 0.9677` → `\alpha(8) = 0.5367, f = 0.0897`).
+  - **`L^2` Parseval energy `(\Delta_m^{\mathrm{Syr}})^2` at `m = 13`**: `D(0.2) = 0.8939, D(0.5) = 0.7775, D_1 = 0.6116, D_{1.5} = 0.5108, D_2 = 0.4538, D_3 = 0.3949, D_4 = 0.3647, D_6 = 0.3341, D_8 = 0.3191, D_\infty = 0.2795`.
+  - **Top-`50` Fourier modes (`25/25` conjugate pairs `\pm k` at BOTH `m = 12` and `m = 13`)**: **100% (`50/50`)** lie in the dyadic-ternary cascade `\pm (b \cdot 3^{m-r} \pm a \cdot 2^j)` with `b \in \{0, 1, 4, 8, 16\}` (`2^{r-1} \cdot 3^{m-r}` up to `-` conjugate modulo `3^m`) and `a \in \{1, 11\}` — specifically at `m = 13`: ranks `1–8` are pure `\pm 2^j` (`j=16,15,17,14`), ranks `9–12, 15–16, 19–20` are `\pm(3^{12} - 2^j)` (`j=16,15,17,14`), ranks `21–24` are `\pm(4\cdot 3^{11} + 2^{15,16})`, and ranks `27–28, 37–38` are `\pm 11 \cdot 2^{13,12}`.
+
+- **Front 3 — `[DQ3]` Exact Exponential Gliders in Real `\mathbb{Z}[\sqrt{+5}] \bmod 2` & Imaginary `\mathbb{Z}[\sqrt{-13}] \bmod 3`**:
+  - **Real `\mathbb{Z}[\sqrt{+5}] \bmod 2`**: Exact `2`-step invariant identity **`T^2(-7, b) = (-7, b + \lfloor b/4 \rfloor + 1)`** holds for **ALL `b \in \mathbb{Z}`** (verified on `|b| \le 2,000`), fixing `b \in \{-4,-3,-2,-1\}` while diverging exponentially at rate `(5/4)^{k/2} = (\sqrt{5}/2)^k` for ALL `b \ge 0` (`\to +\infty`) and `b \le -5` (`\to -\infty`), funneling **`89 / 89` (`100%`)** of all `89/424` box escapes (`|a|\le 12, |b|\le 8`).
+  - **Imaginary `\mathbb{Z}[\sqrt{-13}] \bmod 3`**: Exact `2`-step central-symmetric identity `T(-z) = -T(z)` and **`T^2(a, 1) = (-\lfloor (13\lfloor (a+1)/3 \rfloor + 1)/3 \rfloor, -1) = -(a', 1)`** with `a' > a` holds for **ALL `a \ge 5`** (verified across `a \in [5..5,000]`), diverging exponentially at rate `(13/9)^{k/2} = (\sqrt{13}/3)^k` and funneling **`204 / 204` (`100%`)** of all `204/516` (`N \le 600`, `517` incl. origin) escapes!
+
+- **Front 4 — `[DQ4]` Complete `[403..451]` Census, Route-C `B = 9` (`2^{66}`) Budgets & Unbounded `m = 5` (`[3..29]`)**:
+  - **Sweep `[403..451]` (`25` moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO** cycles (`0/50`, zero even `{1}`)!
+  - **Route-C `C_4^* = 7,000 B^2` (`B = 9, 2^{66}`, `150` cases `m = 1..3`)**: **ALL `150/150` EMPTY**, with `max K_{\mathrm{sm}} = 1,438` (`\le 6` brackets), `max T = 210` (`447x+1 m=3`; `429x-1: 165`, `441x-1: 146`, `415x+1: 146`), `max_st \le 15`!
+  - **Elementary unbounded-`x_0` `m = 5` solver (`[3..29]`, `28` signs)**: **ALL `28/28` EMPTY of genuine primitive `5`-cycles** (`6,359` rational multisets filtered: `3x+1` `5,696`, `7x-1` `625`, `5x+1` `27`, `3x-1` `3`, `11x-1` `2`, and `1` each for `5x-1, 7x+1, 9x-1, 15x+1, 17x-1, 19x-1`; ONLY trivial `{1}` fixed points when `a \pm 1 = 2^k`).
+
+### 11.126 Report DR — Elementary `m \le 1,000` Barriers & `[3..99,785]` Drop Audit, Exact `3q` Sideband Mechanism, Real `\mathbb{Z}[\sqrt{d}]` Atlas (`d \le 50`), `[453..501]` Closure (`[3..501]`) & Unbounded `m = 6` (`[3..19]`)
+
+Run: [dr_elem1000_sideband_realatlas_501_probe.py](file:///Users/tony/math/experiments/dr_elem1000_sideband_realatlas_501_probe.py) (`1.83s`, exit `0`, 100% assertions) → [dr_elem1000_sideband_realatlas_501_out.txt](file:///Users/tony/math/experiments/dr_elem1000_sideband_realatlas_501_out.txt).
+
+- **Front 1 — `[DR1]` Elementary `3x \pm 1` Barriers (`1 \le m \le 1,000`), `[3..99,785]` Drop Audit & `2`-Adic Fast-Drop Sieves**:
+  - **Record convergent barriers `B_{\min}(m)` (`1 \le m \le 1,000`)**:
+    - `3x + 1`: `1(2), 3(6), 5(32), 17(147), 29(387), 41(1,193), 94(3,343), 147(6,725), 200(12,825), 253(27,114), 306(99,781), 971(330,750)`.
+    - `3x - 1`: `1(2), 2(6), 7(36), 12(296), 53(8,461), 359(112,270), 665(5,077,797)`.
+    - **Uniform both-sign thresholds**: **`B \ge 99,781`** (`1 \le m \le 358`), **`B \ge 112,270`** (`1 \le m \le 664`), and **`B \ge 330,750`** (`3x+1`, `1 \le m \le 1,000`) / **`B \ge 5,077,797`** (`3x-1`, `1 \le m \le 1,000`).
+  - **Odd `[3..99,785]` drop audit & `2`-adic fast-drop sieves**: **ZERO failures** across all odd `3 \le x \le 99,785` (`3x+1` `max_steps = 51` at `703` for `\le 1,195`, `66` at `10,087` for `\le 27,115`, `85` at `35,655` for `\le 99,785`; `3x-1` excluding `{5,7}` & `{17..91}`: `max_steps = 31` at `321`, `79` at `21,657`, `82` at `54,081`). Symbolic fast-drop sieves (`q \ge 1`) prune to **`33/128` (`25.78%`)** odd leaves `\bmod 256` and **`90/512` (`17.58%`)** `\bmod 1,024` for both `3x+1` and `3x-1`.
+
+- **Front 2 — `[DR2]` Exact Algebraic `3q` Sideband Feed-In Mechanism (`m = 12, 13`)**:
+  - Verified `c_{13}(\xi) = \frac{1}{2} c_{13}(\xi/2) + \frac{1}{2} e(-\xi / (2\cdot 3^{13})) c_{12}(3\xi/2)` to **`3.925 \times 10^{-17}`** across `20,000` modes (`< 10^{-14}`).
+  - Quantitatively explains `[DQ2]`'s `r = 0 \to 1 \to 2 \to 3` Top-`50` cascade: at `r = 1` (`3^{12} - 2^{16}`, `3^{12} - 2^{15}`), `3\xi/2 \bmod 3^{12}` maps directly to `-2^{15}` / `-2^{14}`, injecting `|\mathrm{feed}| = 0.012473` / `0.013229` constructively (`64.0^\circ` / `74.0^\circ` vs `fb`), whereas `3^{12} + 2^{15}` suffers `122.7^\circ` destructive cancellation (`0.011149`); `r = 2` (`4\cdot 3^{11} + 2^{15}`) feeds from `c_{12}[370678]` (`29.7^\circ`), `r = 3` (`8\cdot 3^{10} + 2^{15}`) from `c_{12}[252580]` (`2.4^\circ` collinear), and `11 \cdot 2^{13}` from `c_{12}[45056]` (`31.5^\circ`).
+
+- **Front 3 — `[DR3]` Complete Real `\mathbb{Z}[\sqrt{d}]` (`2 \le d \le 50`, `43` Nonsquare) `\bmod 2` & `\bmod 3` Atlas**:
+  - **`0`-escape sets (`424`-pt box)**: **`\bmod 2 \to \{2, 3\}`**; **`\bmod 3 \to \{2, 3, 5, 6, 7, 8, 10, 11\}`** (`d \le 8` contracts globally under `W(a,b) = a^2 + d b^2` scaling `d/9 < 1`).
+  - **Exact closed-form exponential channels**: **`d = 8 \bmod 2`** satisfies `T^2(-3, b) = (-3, 2b + 1)` (`1 \le b \le 2,000`) & `T^2(2k+1, -1) = (4k+5, -1)` (`k < 1,000`); **`d = 18 \bmod 3`** satisfies `T^2(1, b) = (1, 2b)` (`|b| \le 1,000`).
+  - **`d = 10` vs `d = 11` `\bmod 3`**: `d = 10` has `9 \mid (d - 1)`, forcing `T(9k, 1) = (3, 3k) \to (1, k)` (`\div 3` collapse) and **`0 / 6,560`** escapes on `|a|, |b| \le 40`, whereas `d = 11` escapes **`26 / 6,560`** once `|b| \ge 25` via `(-7, -25) \to (-93, -2) \to (-7, -31)`.
+
+- **Front 4 — `[DR4]` `[453..501]` Census (Completing `[3..501]`), Route-C `B = 9` (`2^{66}`) & Unbounded `m = 6` (`[3..19]`)**:
+  - **Sweep `[453..501]` (`25` moduli, `50` signs, `x_0 \le 20,000, m \le 5`)**: **ZERO** cycles (`0/50`), completing the full **`[3..501]` (`250` odd moduli, `500` signs)** census!
+  - **Route-C `C_4^* = 7,000 B^2` (`[453..501], B = 9, 2^{66}`, `150` cases `m = 1..3`)**: **ALL `150/150` EMPTY**, with `max K_{\mathrm{sm}} = 1,460` (`\le 7` brackets), `max T = 268` (`487x-1 m=3`; `497x-1: 210`, `469x-1: 148`), `max_st = 17`!
+  - **Elementary unbounded-`x_0` `m = 6` (`[3..19]`, `18` signs, `B_{\min} \le 50`)**: **ALL `18/18` EMPTY of genuine primitive `6`-cycles** (capturing all `m \mid 6` sub-cycles: `{1}`, `3x-1:\{5,7\}`, `5x+1:\{1,3\}, \{13,33,83\}, \{17,43,27\}`).
+
+### 11.127 Report DS — Elementary Unbounded `ax \pm 1` (`[5..19]`, `k \le 20..40`), `3x \pm 1` `B = 112,270` / `330,750` Leaf Benchmark, Big-Box `|a|, |b| \le 50` Quadratic Scan & `[503..601]` Sweep
+
+Run: [ds_unbounded_ax_b112k_z11glider_601_probe.py](file:///Users/tony/math/experiments/ds_unbounded_ax_b112k_z11glider_601_probe.py) (`2.32s`, exit `0`, 100% assertions) → [ds_unbounded_ax_b112k_z11glider_601_out.txt](file:///Users/tony/math/experiments/ds_unbounded_ax_b112k_z11glider_601_out.txt).
+
+- **Front 1 — `[DS1]` Elementary `x_{\min} < B_{\min}(a, s, k)` Direct-Return Classifier (`a \in [5..19]`, ZERO Baker/Rhin/PNT)**:
+  - **Certified ALL `x_0 \in \mathbb{N}` (`5x \pm 1, 7x \pm 1` through `k \le 40` + `k \le 100` `B_{\min}` peak; `9x \pm 1..19x \pm 1` through `k \le 20` + `k \le 40` `B_{\min}` peak)** via direct `axbSyrStep^[t](x_0) == x_0`:
+    - `5x + 1 (k \le 40, B_{\max} = 443 at k = 31; peak_{100} = 2,728 at k = 59)`: **ONLY** `{1, 3}` (`m=2`), `{13, 33, 83}` (`m=3`), `{17, 43, 27}` (`m=3`) (`36` bits).
+    - `5x - 1 (B_{\max} = 578, peak_{100} = 3,242)`, `7x + 1 (B_{\max} = 611, peak_{100} = 611)`, `9x - 1 (B_{\max} = 50)`, `15x + 1 (B_{\max} = 44)`, `17x - 1 (B_{\max} = 21)`: **ONLY** `{1}` (`m = 1`).
+    - All remaining `10` sign-cases (`7x-, 9x+, 11x\pm, 13x\pm, 15x-, 17x+, 19x\pm`): **EMPTY (`0` cycles anywhere in `\mathbb{N}`)**; max intermediate width across all `16` sign-cases is **`60` bits (`\le` `UInt64`)**!
+
+- **Front 2 — `[DS2]` `3x \pm 1` `mod 1,024` Surviving Leaf Benchmark (`3 \nmid x`)**:
+  - `B = 27,114` (`C.K \le 305`): `9,037` odd `3 \nmid x` `\to` `1,527` (`q \ge 1`) `+ 340` (`< 1,024`) = **`1,867`** leaves (`4.84\times` prune).
+  - `B = 99,781` (`C.K \le 358`): `33,260` `\to` **`6,126`** leaves (`5.43\times`).
+  - `B = 112,270` (`C.K \le 664`, BOTH `3x \pm 1`!): `37,422` `\to` **`6,858`** leaves (`5.46\times`).
+  - `B = 330,750` (`C.K \le 1,000`, `3x + 1`): `110,249` `\to` **`19,658`** leaves (`5.61\times`).
+
+- **Front 3 — `[DS3]` Large-Box `|a|, |b| \le 50` (`10,200` Nonzero Pts) & `\mathbb{Z}[\sqrt{+11}] \bmod 3` Meta-Glider**:
+  - **ALL `11` remaining `0`-escape survivors** (`\mathbb{Z}[\sqrt{-5}] \bmod 2`, `\mathbb{Z}[\sqrt{-d}]` `d \in \{5,7,8\} \bmod 3`, and real `\mathbb{Z}[\sqrt{d}]` `d \in \{2,3,5,6,7,8,10\} \bmod 3`) stay **`0 / 10,200`** (`0/10,201` w/ origin) on `|a|, |b| \le 50` (confirming `\mathbb{Z}[\sqrt{+10}] \bmod 3` remains `0`-escape!).
+  - **`\mathbb{Z}[\sqrt{+11}] \bmod 3` (`60 / 10,200` escapes)**: Exact mod-`3` spine equations `T(-7, b) = ((11b - s_0)/3, -2)` (`\forall b \in \mathbb{Z}`) and `T(3q, -2) = (-7, q)`, `T(3q \pm 1, -2) = (-6, q \pm 1/0)`; trajectories with div-by-`3` hit rate `< p_{\mathrm{crit}} = 1 - \log 9 / \log 11 = 0.0837` (e.g., `(-7,-25)` `18/309 = 0.0583`, `(-50,34)` `3/126 = 0.0238`) escape `> 10^{12}`.
+
+- **Front 4 — `[DS4]` Complete `[503..601]` Census (`m \le 5`) & `[503..551]` Route-C Budgets (`B = 9 \to 10`)**:
+  - **Sweep `[503..601]` (`50` odd moduli, `100` signs, `m \le 5`, `x_0 \le 20,000`)**: **ZERO non-`{1}` cycles**; ONLY `{1}` (`m = 1`) at **`511x + 1`** and **`513x - 1`**!
+  - **Route-C `C_4^* = 7,000 B^2` (`[503..551]`, `B = 9 \to 10`, `2^{66} \to 2^{69}`, `150` cases `m = 1..3`)**: **ALL `150/150` verified**, with `max K_{\mathrm{sm}} = 1,829` (`\le 7` brackets), `max T = 2,862` (`537x+1 m=3`; `525x+1: 318`, `521x+1: 227`), `max_st = 21`, and ONLY `{1}` at `511+` & `513-`!
+
+### 11.128 Report DT — Direct-Return `5,7` (`k \le 100`) & `[21..41]` (`k \le 15`), `m \le 2,500` Barriers + `\bmod 4096` Sieve, Deep `\mathbb{Z}[\sqrt{+10}]` & `[603..751]` Closure
+
+Run: [dt_direct100_m2500_z10deep_751_probe.py](file:///Users/tony/math/experiments/dt_direct100_m2500_z10deep_751_probe.py) (`5.67s`, exit `0`, 100% assertions) → [dt_direct100_m2500_z10deep_751_out.txt](file:///Users/tony/math/experiments/dt_direct100_m2500_z10deep_751_out.txt).
+
+- **Front 1 — `[DT1]` Supercritical Direct-Return Classifier (`5x \pm 1, 7x \pm 1` for `k \le 100`; `[21..41]` for `k \le 15`, ZERO Baker/Rhin/PNT)**:
+  - **`5x \pm 1, 7x \pm 1` (`1 \le C.K \le 100`, ALL `x_0 \in \mathbb{N}`, fitting inside `UInt128` `\le 118` bits!)**:
+    - `5x + 1 (B_{\max} = 2,728 at k = 59, K = 137; 68b)`: **ONLY `{1, 3}, {13, 33, 83}, {17, 43, 27}`**.
+    - `5x - 1 (B_{\max} = 3,242 at k = 87, K = 202; 73b)` & `7x + 1 (B_{\max} = 611 at k = 26, K = 73; 118b)`: **ONLY `{1}`**.
+    - `7x - 1 (B_{\max} = 1,636 at k = 83, K = 233; 117b)`: **EMPTY (`0` cycles anywhere in `\mathbb{N}`)**!
+  - **`21x \pm 1 .. 41x \pm 1` (`11` moduli, `22` signs, `1 \le C.K \le 15`, max `B_{\max} = 119` at `39x+1 k=7`, max `65` bits)**: **ONLY `{1}` at `31x+1` & `33x-1` (`m=1`)**; all other `20` sign-cases **EMPTY (`0` cycles in `\mathbb{N}`)**!
+
+- **Front 2 — `[DT2]` Elementary `3x \pm 1` Barriers (`1 \le C.K \le 2,500`) & `\bmod 4096` Sieve**:
+  - **Extended record barriers `B_{\min}(m)` (`1 \le m \le 2,500`)**: `3x + 1` adds `971(330,750)`, `1,636(583,288)`, `2,301(860,564)` (`+665` semiconvergent chain); `3x - 1` peaks at `665(5,077,797)`. Thus **`B \ge 330,750`** clears `3x + 1` through **`C.K \le 1,635`**, `B \ge 583,288` through **`C.K \le 2,300`**, and `B \ge 860,564` through **`C.K \le 2,500`**.
+  - **`\bmod 4096` (`12`-bit) fast-drop sieve (`282/2,048 = 13.77%` surviving odd classes)**:
+    - `B = 112,270` (`C.K \le 664`, BOTH `3x \pm 1`): `37,422` `\to` `4,962` (`q \ge 1`) `+ 1,364` = `6,326` raw (**`5,482`** w/ `\bmod 1024` small-box, `6.83\times` prune).
+    - `B = 330,750` (`C.K \le 1,635`, `3x + 1`): `110,249` `\to` `14,989` (`q \ge 1`) `+ 1,364` = `16,353` raw (**`15,509`** w/ `\bmod 1024` small-box, `7.11\times` prune).
+
+- **Front 3 — `[DT3]` Deep Box `|a|, |b| \le 150` (`90,600` Nonzero Pts) on `0`-Escape Quadratics**:
+  - **Real `\mathbb{Z}[\sqrt{+10}] \bmod 3`**: **`0 / 90,600`** escapes across `56` cycles (lengths `[1, 2, 4, 21, 22, 23, 25, 44, 65, 109]`), exhibiting **`331.102\times`** transient excursions (`(32, 137)` climbing to `45,361` before `9 \mid (10 - 1)` `\div 3` collisions pull `100%` back into bounded cycles).
+  - **Imaginary `\bmod 3` (`90,600` pts each)**: `\mathbb{Z}[\sqrt{-5}]` `0/90,600` (`3` cycles, `1.679\times` max exc.), `\mathbb{Z}[\sqrt{-7}]` `0/90,600` (`7` cycles, `2.357\times`), `\mathbb{Z}[\sqrt{-8}]` `0/90,600` (`17` cycles, `2.750\times`).
+
+- **Front 4 — `[DT4]` `[603..751]` Cycle Census (`75` Moduli, `150` Signs) & Full `450`-Case Route-C Budgets (`B = 10, 2^{69}`)**:
+  - **Sweep `[603..751]` (`75` moduli, `150` signs, `m \le 5`, `x_0 \le 20,000`)**: **ZERO** cycles (`0/150`, zero even `{1}`)!
+  - **Route-C `C_4^* = 7,000 B^2` (`[603..751]`, `B = 10, 2^{69}`, `450` cases `m = 1..3`)**: **ALL `450/450` EMPTY**, with `max K_{\mathrm{sm}} = 1,739` (`\le 6` brackets), `max T = 5,459` (`639x+1 m=3`; `671x+1: 680`, `661x+1: 333`, `623x-1: 217`), `max_st = 20`!
+
+### 11.129 Report DU — `9 \mid (d - 1)` Real Quadratic Law (`|a|, |b| \le 250`), `m \le 20,000` Barriers + `\bmod 8192` Sieve, `[9..59]` Direct-Return & Full `[3..1,025]` Closure
+
+Run: [du_9div_d1_m20k_sieve8192_1025_probe.py](file:///Users/tony/math/experiments/du_9div_d1_m20k_sieve8192_1025_probe.py) (`3.61s`, exit `0`, 100% assertions) → [du_9div_d1_m20k_sieve8192_1025_out.txt](file:///Users/tony/math/experiments/du_9div_d1_m20k_sieve8192_1025_out.txt).
+
+- **Front 1 — `[DU1]` `9 \mid (d - 1)` Real `\mathbb{Z}[\sqrt{+d}] \bmod 3` Contraction vs Hyperbolic Escape Law**:
+  - **`d = 10 \bmod 3` (`|a|, |b| \le 250`, `251,000` nonzero pts)**: **STILL `0 / 251,000` (`0 / 251,001` w/ origin)** across `57` distinct cycles, with `max_excursion = 331.70\times` (`(168, 206)` reaching `68,331`) trapped by `p_{\mathrm{crit}} = 1 - \log 9/\log 10 = 0.0458` + `(9k, 1) \to (3, 3k) \to (1, k)` `\div 3` collapse.
+  - **`d = 19, 28, 37 \bmod 3` (`|a|, |b| \le 50`, `10,200` pts)**: `9 \mid (d - 1)` still enforces `T(9k, 1) \to ((d-1)/3, 3k) \to \div 3`, **but** bulk hyperbolic drift (`d/9 = 2.111, 3.111, 4.111`) lifts `p_{\mathrm{crit}}` to `0.2538, 0.3406, 0.3915`, overflowing `93.4%` (`9,527/10,200`, `30` cycs), `93.5%` (`9,542/10,200`, `70` cycs), and **`100.0%` (`10,200/10,200`, `0` cycs)**!
+
+- **Front 2 — `[DU2]` Elementary `3x \pm 1` Barriers (`1 \le C.K \le 20,000`) & `\bmod 4096 / 8192` Sieves**:
+  - **`3x + 1` `+665` semiconvergent ladder (`306` through `15,601`)**: climbs from `306(99,781)`, `971(330,750)`, `1,636(583,288)` cleanly up to `14,936(80,497,517)` and **`15,601(285,817,587)`** (`K_0 = 24,727`, unchallenged through `20,000`!).
+  - **`3x - 1` record heights (`1 \le m \le 20,000`)**: `1(2), 2(6), 7(36), 12(296), 53(8,461), 359(112,270), 665(5,077,797), 16,266(212,965,505)` — so **`B \ge 5,077,797`** clears `3x - 1` ALL THE WAY to **`C.K \le 16,265`**!
+  - **`\bmod 8192` fast-drop sieve (`508/4,096 = 12.40%` surviving odd classes)**: cuts `B = 330,750` (`C.K \le 1,635`) from `110,249` `\to` `15,509` (`\bmod 4096`) `\to` **`14,042` leaves (`7.85\times`)**, and cuts `B = 583,288` (`C.K \le 2,300`) from `194,428` `\to` `27,104` (`\bmod 4096`) `\to` **`24,483` leaves (`7.94\times`)**!
+
+- **Front 3 — `[DU3]` Supercritical Direct-Return: `9x \pm 1, 11x \pm 1` (`k \le 40`) & `[21..59]` (`k \le 15`, ZERO Baker/Rhin/PNT)**:
+  - **`9x \pm 1, 11x \pm 1` (`1 \le C.K \le 40`, ALL `x_0 \in \mathbb{N}`, fitting inside `UInt128 \le 91` bits!)**: `9x + 1 (B_{\max}=107, 59b)`, `11x + 1 (4,711 at k=37, 91b)`, `11x - 1 (120, 73b)` **EMPTY**; `9x - 1 (50, 63b)` **ONLY `{1}`**!
+  - **`[43..59]` (`9` moduli, `18` signs, `1 \le C.K \le 15`, max `B_{\max} = 58` at `57x+1`, `65b`)**: **18/18 EMPTY** (completing `[21..59]` `20` moduli / `40` signs: ONLY `31x+1, 33x-1` `{1}`).
+
+- **Front 4 — `[DU4]` `[753..1,025]` Complete Sweep (`137` Moduli Crossing `2^{10} \pm 1`) & Full `[3..1,025]` Closure**:
+  - **Sweep `[753..1,025]` (`137` moduli, `274` signs, `m \le 5, x_0 \le 10,000`)**: **0/274 non-`{1}` cycles**; ONLY `{1}` (`m = 1`) at **`1,023x + 1`** and **`1,025x - 1`**, completing the **`[3..1,025]` (`512` odd moduli, `1,024` sign-cases)** census!
+
+### 11.130 Report DV — Optimal `(K, B)` Cost Curve, `(n, n + 2^r)` / Odd Coalescence, Haar-Markov Drift & `[5..101]` Direct-Return Push
+
+Run: [dv_cost_paircoal_lyapunov_direct150_probe.py](file:///Users/tony/math/experiments/dv_cost_paircoal_lyapunov_direct150_probe.py) (`2.40s`, exit `0`, 100% assertions) → [dv_cost_paircoal_lyapunov_direct150_out.txt](file:///Users/tony/math/experiments/dv_cost_paircoal_lyapunov_direct150_out.txt).
+
+- **Front 1 — `[DV1]` Optimal Total-Leaf `(K, B)` Lean Cost Curve (`K \in [10..17]`, `3 \nmid x`)**:
+  - `K = 10..17` fast-drop survival drops smoothly from `17.58%` (`90/512`) `\to` `15.04%` (`154/1,024`) `\to` `13.77%` (`282/2,048`) `\to` `12.40%` (`508/4,096`) `\to` `10.68%` (`875/8,192`) `\to` **`7.66%` (`5,018/65,536` at `K = 17`)**.
+  - **Exact global minimum total checks `W(B, K) = 2^{K-1} + \mathrm{surv}_3(2^K, B)`**:
+    - `3x - 1` (`C.K \le 664, B = 112,270`): **OPT `K = 11`** (`1,024` mask `+ 5,926` leaves = **`6,950`**).
+    - `3x + 1` (`C.K \le 1,635, B = 330,750`): **OPT `K = 12`** (`2,048` `+ 15,492` = **`17,540`**).
+    - `3x + 1` (`C.K \le 2,300, B = 583,288`): **OPT `K = 13`** (`4,096` `+ 24,466` = **`28,562`**).
+    - `3x + 1` (`C.K \le 2,965, B = 860,564`): **OPT `K = 14`** (`8,192` `+ 31,090` = **`39,282`** — under half of `Stage 200`'s `86,334`!).
+
+- **Front 2 — `[DV2]` Dyadic `(n, n + 2^r)` (`r = 0..4`) vs Odd `(2m+1, 2m+3)` Coalescence & `G_{\pm}` Invariance**:
+  - **Exact `T^k` (`k \le 24`, ALL `2^{24}` classes)**: **`100%` of coalescing pairs pass strictly through `G_{\pm} = \{u, 3u+1\}`** across ALL `r = 0..4` AND odd `(2m+1, 2m+3)`, with `c_{24} = 0.41524` (`r=0`), `0.29802` (`r=1`), `0.22023` (`r=2`), `0.16401` (`r=3`), `0.12066` (`r=4`).
+  - **Odd `(2m+1, 2m+3)`**: under compressed `T^k`, coalesces `2.26\times` slower (`c_{24} = 0.18383`, `c_8 = 0.03125, c_{12} = 0.08740, c_{16} = 0.13031, c_{20} = 0.16090`); under **un-normalized Syracuse `Syr^s`** (`200k` pairs), strips even steps to hit `s_4 = 0.04885, s_8 = 0.13495, s_{12} = 0.18654` (`>` `T^{24}`!), `s_{16} = 0.21980, s_{20} = 0.24799, s_{24} = 0.27622`.
+
+- **Front 3 — `[DV3]` Quotient Haar-Markov & Empirical Transient Lyapunov Drift**:
+  - **Real `\mathbb{Z}[\sqrt{+10}] \bmod 3` (`Q = 27`)**: exact Haar-Markov stationary law (`p_{\mathrm{div}} = 1/9 = 0.11111`) yields **`E_{\mathrm{Haar}}[\Delta \log W] = -0.15048`**, matching empirical transient (`154,624` steps): `p_{\mathrm{div}} = 0.10689`, **`E[\Delta \log W] = -0.14322`**, **`E[\Delta \log |N|] = -0.14506`**.
+  - **Imag `\mathbb{Z}[\sqrt{-5}] \bmod 2` (`Q = 16`, `0 / 160,800` escapes on `|a|, |b| \le 200` = `0 / 160,801` w/ origin)**: exact Haar-Markov (`p_{\mathrm{div}} = 1/4 = 0.25000`) gives **`E_{\mathrm{Haar}}[\Delta \log N] = -0.17922`**, matching empirical transient (`176,280` steps): `p_{\mathrm{div}} = 0.26632`, `E[\Delta \log W] = -0.18770`, **`E[\Delta \log |N|] = -0.19305`**.
+
+- **Front 4 — `[DV4]` Supercritical Direct-Return Expansion (`5,7` `k \le 150`; `[13..19]` `k \le 35`; `[61..101]` `k \le 10`, ZERO Baker/PNT)**:
+  - **`5x \pm 1, 7x \pm 1` (`1 \le C.K \le 150`)**: `5x + 1 (2,728, 100b)` ONLY `{1,3}, {13,33,83}, {17,43,27}`; `5x - 1 (28,050, 122b)` & `7x + 1 (3,927, 165b)` ONLY `{1}`; `7x - 1 (13,321, 176b)` **EMPTY** (`5\pm` fit inside `UInt128`!).
+  - **`[13..19]` (`8` signs, `1 \le C.K \le 35`, max `101b \le UInt128`)**: ONLY `15x+1, 17x-1` `{1}`; other `6` EMPTY.
+  - **`[61..101]` (`21` moduli, `42` signs, `1 \le C.K \le 10`, max `B_{\max} = 441` at `83x-1 k=8`, max `61b \le UInt64`)**: ONLY `63x+1, 65x-1` `{1}`; other `40` **EMPTY**.
+
+### 11.131 Report DW — `3x+1` `16K` Ladder & `K = 14` (`C.K \le 4,295`) Optimal Cost, Direct-Return `[21..201]`, Syracuse Decorrelation & Unbounded `m = 3` (`[203..1,001]`)
+
+Run: [dw_ladder16k_direct201_syrcorr_1251_probe.py](file:///Users/tony/math/experiments/dw_ladder16k_direct201_syrcorr_1251_probe.py) (`2.12s`, exit `0`, 100% assertions) → [dw_ladder16k_direct201_syrcorr_1251_out.txt](file:///Users/tony/math/experiments/dw_ladder16k_direct201_syrcorr_1251_out.txt).
+
+- **Front 1 — `[DW1]` Full `3x+1` `34`-Step Barrier Ladder (`1 \le C.K \le 16,000`) & Optimal `K = 14` Leaf Curve**:
+  - Full `+665` semiconvergent ladder verified up to `15,601(285,817,587)`, with `K = 14` (`8,192` mask) globally optimal across all three ultra-high elementary thresholds:
+    - `C.K \le 2,965` (`B = 860,564`): **OPT `K = 14`** (`8,192 + 31,090` = **`39,282`** checks).
+    - `C.K \le 3,630` (`B = 1,166,400`): **OPT `K = 14`** (`8,192 + 41,974` = **`50,166`** checks).
+    - `C.K \le 4,295` (`B = 1,505,449`): **OPT `K = 14`** (`8,192 + 54,045` = **`62,237`** checks — still below `Stage 200`'s `86,334` leaves!).
+
+- **Front 2 — `[DW2]` ZERO-Baker Direct-Return Push: `[103..201]` (`k \le 10`) & `[21..59]` (`k \le 20`)**:
+  - **`[103..201]` (`50` moduli, `100` signs, `1 \le C.K \le 10`, `B_{\max} = 342` at `105x+1 k=7`, `67b`)**: ONLY `127x+1, 129x-1` `{1}` and Ramanujan–Nagell **`181x+1` `{27, 611}, {35, 99}`**; all other `96` signs **EMPTY in `\mathbb{N}`**!
+  - **`[21..59]` (`20` moduli, `40` signs, `1 \le C.K \le 20`, `B_{\max} = 119` at `39x+1 k=7`, `90b`)**: ONLY `31x+1, 33x-1` `{1}`; all other `38` signs **EMPTY in `\mathbb{N}`**!
+
+- **Front 3 — `[DW3]` Why `Syr^s` Overtakes `T^k` & Pre-Gate Parity / `v_2` Decorrelation**:
+  - **`Syr^s (2m+1, 2m+3)` (`100k` stratified `2^{35}`)**: grows cleanly `s=4: 0.04841 \to s=8: 0.13473 \to s=12: 0.18649 \to s=24: 0.26436 \to s=40: 0.32015` (doubled clock rate `\mathbb{E}[v_2]=2` vs compressed `T^k`).
+  - **Pre-gate decorrelation (`200k` pairs)**: compressed `T` parity corr `(n, n+1)` decays from `-1.0000` (`r=1`), `-0.4969` (`r=3`), `-0.3858` (`r=5`), `-0.0983` (`r=8`) down to `-0.0307` (`r=20`), while Syracuse `v_2(3x+1)` corr `(2m+1, 2m+3)` drops from `-0.4984` (`r=1`) `\to` `+0.0310` (`r=2`) `\to` **`\le 0.0142` for ALL `3 \le r \le 20`** (`r=3: -0.0014`)!
+
+- **Front 4 — `[DW4]` `[1,027..1,251]` Census (`113` Moduli) & Unbounded `m = 3` Hunt Across `[203..1,001]` (`800` Signs)**:
+  - **Unbounded `m = 3` (`[203..1,001]`, `400` moduli, `800` signs, max `B_{\min} = 13` at `645x+1`)**: **0/800 primitive `3`-cycles anywhere in `\mathbb{N}`**; ONLY `{1}` at `255+, 257-, 511+, 513-`.
+  - **Sweep `[1,027..1,251]` (`113` moduli, `226` signs, `m \le 5, x_0 \le 10,000`)**: **0/226 cycles** (zero `{1}`).
+
+### 11.132 Report DX: Unbounded `m=3` to `10,001`, Optimal `W(B,K)` at `K<=5,625`, Shortest `G_±` AP Cover, `a_crit=4` Coalescence Freeze & `[1,253..1,501]` (Script: `experiments/dx_m3_10k_coalfreeze_acrit4_1501_probe.py` → `experiments/dx_m3_10k_coalfreeze_acrit4_1501_out.txt`, `6.06s`, 100% pass)
+- **Front 1 — `[DX1]` Unbounded `m = 3` (`x_0 \in \mathbb{N}`) Across `[1,003..10,001]` (`9,000` Signs) & Direct-Return `[203..351]` (`150` Signs, `k \le 10`)**:
+  - **Unbounded `m = 3` (`[1,003..10,001]`, `4,500` moduli, `9,000` signs, `max B_{\min} = 378` at `3251x - 1`)**: Exact `(v_0, v_1)` formula proves **0/9,000 primitive 3-cycles anywhere in `\mathbb{N}`**; ONLY `{1}` at `[(1023, '+'), (1025, '-'), (2047, '+'), (2049, '-'), (4095, '+'), (4097, '-'), (8191, '+'), (8193, '-')]`.
+  - **Direct-return `[203..351]` (`75` moduli, `150` signs, `1 \le C.K \le 10`)**: **`max_B = 42`** (`237x+1` at `k=9`), **`max_bits = 70`**, and **ONLY `255+/257-` `{1}`**.
+- **Front 2 — `[DX2]` Optimal `W(B, K) = 2^{K-1} + \text{surv}_3(2^K, B)` Leaf Curve for `3x + 1` `C.K \le 4,960` & `C.K \le 5,625` (`K = 13..17`)**:
+  - **`C.K \le 4,960` (`B = 1,883,432`)**: **`OPT K = 14`** (`mask = 8,192 + leaves = 67,502 = 75,694`); `K13..17 = [(13, 82310), (14, 75694), (15, 78579), (16, 89153), (17, 114887)]`.
+  - **`C.K \le 5,625` (`B = 2,307,463`)**: **`OPT K = 14`** still beats `K = 15` (`mask = 8,192 + leaves = 82,594 = 90,786` vs `92,455`); `K13..17 = [(13, 99837), (14, 90786), (15, 92455), (16, 101677), (17, 125700)]`.
+- **Front 3 — `[DX3]` Shortest Disjoint `G_\pm` AP Cover (`> 3/8` & `> 0.405`) & `Syr^s(2m+1, 2m+3)` (`s \le 64`)**:
+  - **Shortest disjoint `G_\pm` APs**: **`278` `k \le 15` APs** reach **`0.375031 > 3/8`**; **`780` total `k \le 16` APs** reach **`0.385147`**; **`14,699` `k \le 21` APs** cross **`0.4050002 > 0.405`** (`c_{21} = 0.405663`).
+  - **`Syr^s(2m+1, 2m+3)` (`25k` `50`-bit pairs, `s = 8..64`)**: `{8: 0.137, 16: 0.22268, 24: 0.2672, 32: 0.29656, 40: 0.31888, 48: 0.34012, 56: 0.35644, 64: 0.37204}`.
+- **Front 4 — `[DX4]` Critical Phase Transition `a_{\text{crit}} = 4` in Coalescence & `[1,253..1,501]` Sweep (`250` Signs)**:
+  - **Exact 2-adic tree (`k \le 20`) + `10k` `300`-bit MC (`k \le 200`)** confirms `3x \pm 1` climbs while `5x \pm 1` and `7x \pm 1` freeze `< 1`:
+    - `3x + 1`: `exact_2adic = {4: 0.1875, 8: 0.32031, 12: 0.36035, 16: 0.38515, 20: 0.40211}` | `MC`: `c_{24}=0.4213, c_{50}=0.4713, c_{100}=0.5252, c_{200}=0.5830`.
+    - `3x - 1`: same `exact_2adic` up to `k=20` | `MC`: `c_{24}=0.4066, c_{50}=0.4574, c_{100}=0.5185, c_{200}=0.5784`.
+    - `5x + 1`: `exact_2adic = {4: 0.0, 8: 0.0, 12: 0.00073, 16: 0.00246, 20: 0.00383}` | `MC` FREEZES: `c_{24}=0.0043, c_{50}=0.0064, c_{100}=0.0070, c_{200}=0.0072`.
+    - `5x - 1`: same `exact_2adic` up to `k=20` | `MC` FREEZES: `c_{24}=0.0046, c_{50}=0.0072, c_{100}=0.0076, c_{200}=0.0076`.
+    - `7x + 1`: `exact_2adic = {4: 0.0625, 8: 0.08984, 12: 0.10083, 16: 0.105, 20: 0.10679}` | `MC` FREEZES: `c_{24}=0.1079, c_{50}=0.1089, c_{100}=0.1090, c_{200}=0.1090`.
+    - `7x - 1`: same `exact_2adic` up to `k=20` | `MC` FREEZES: `c_{24}=0.1110, c_{50}=0.1119, c_{100}=0.1119, c_{200}=0.1119`.
+  - **Sweep `[1,253..1,501]` (`125` odd moduli, `250` signs, `m \le 5, x_0 \le 10,000`)**: **0/250 cycles (ZERO even `{1}`)**.
+
+### 11.133 Report DY: `7x±1` vs `5x±1` `15×` Coalescence Anomaly & `a ∈ [9..17]` Spectrum, Unbounded `m=3 ≤ 50,001`, `[353..501]` (`k ≤ 10`), Minimal `0.380` / `Syr^s` AP Families & `[1,503..2,001]` (Script: `experiments/dy_coalfreeze_m3_50k_syr_ap_2001_probe.py` → `experiments/dy_coalfreeze_m3_50k_syr_ap_2001_out.txt`, `6.97s`, 100% pass)
+- **Front 1 — `[DY1]` Cracking `7x \pm 1` (`~11%`) vs `5x \pm 1` (`~0.7%`) `15\times` Coalescence & `a \in \{9,11,13,15,17\}` Spectrum**:
+  - **Algebraic root cause (`E^r O = O E^r \iff a + 1 = 2^r`)**:
+    - `7x + 1` (`a = 2^3 - 1`, `125` APs `k \le 16`, `c_{16} = 0.104996`): shortest leaf is **`k = 4, o = 1`** (`EEEO` vs `OEEE`, `x \equiv 8 \pmod{16}`, single-leaf mass `1/16 = 0.0625`), followed by `(6, 4 \pmod{64}, o=2), (7, 9 \pmod{128}, o=2), (8, 148 \pmod{256}, o=3), (9, 266 \pmod{512}, o=3), (9, 297 \pmod{512}, o=3)`.
+    - `7x - 1` (`125` APs `k \le 16`, `c_{16} = 0.104996`): exact `x \mapsto -(x+1)` mirror duality across all `k \le 16` leaves (`OEEE` vs `EEEO`, `x \equiv 7 \pmod{16}`, `(6, 59 \pmod{64}), (7, 118 \pmod{128}), (8, 107 \pmod{256}), \dots`).
+    - `5x + 1` (`a = 2^2 + 1`, `48` APs `k \le 16`, `c_{16} = 0.002457`): ZERO `o \le 3` leaves; shortest leaf is **`k = 11, o = 4`** (`OOOEEEEEEEO` vs `EOEOOEOEEEE`, `x \equiv 909 \pmod{2048}`), followed by `(12, 999 \pmod{4096}, o=4)` and five `k = 13, o = 5` leaves (`5642, 5773, 6481, 6952, 8185 \pmod{8192}`). Dual `5x - 1` (`48` APs, `c_{16} = 0.002457`) mirrors via `x \mapsto -(x+1)` (`1138 \pmod{2048}, 3096 \pmod{4096}, \dots`).
+  - **`a \in \{9,11,13,15,17\}` (`10` signs: exact `c_{20}` + `5k` `300`-bit MC `k=100, 200`)** confirms the 3-tier hierarchy **`2^r - 1 \gg 2^r + 1 \gg \text{other}`**:
+    - `a = 9` (`2^3 + 1`): `first_k = 11, exact c_{20} = 0.002084` | `+1 MC=(0.0024, 0.0024)`, `-1 MC=(0.0020, 0.0020)`.
+    - `a = 11` (`other`): `first_k = 18, exact c_{20} = 0.000012` | `+1/-1 MC=(0.0000, 0.0000)`.
+    - `a = 13` (`other`): `first_k = None, exact c_{20} = 0.000000` | `+1/-1 MC=(0.0000, 0.0000)`.
+    - **`a = 15` (`2^4 - 1` Mersenne SPIKE)**: **`first_k = 5, exact c_{20} = 0.038261`** (`x \equiv 16 \pmod{32}`, `o=1`) | **`+1 MC=(0.0372, 0.0372)`, `-1 MC=(0.0384, 0.0384)`** (`> 18\times` `9x \pm 1`, `> 3,000\times` `11x \pm 1`!).
+    - `a = 17` (`2^4 + 1`): `first_k = 13, exact c_{20} = 0.000201` | `+1 MC=(0.0000, 0.0000)`, `-1 MC=(0.0002, 0.0002)`.
+- **Front 2 — `[DY2]` Unbounded `m = 3` (`x_0 \in \mathbb{N}`) Across `[3..50,001]` (`50,000` Signs) & Direct-Return `[353..501]` (`150` Signs, `k \le 10`)**:
+  - **Unbounded `m = 3` (`[3..50,001]`, `25,000` moduli, `50,000` signs)**: `max_B_all = (378, '3251x-1 (K=35)')`, `max_B_tail[10,003..50,001] = (11, '41285x+1 (K=46)')`. Across ALL `50,000` signs (`x_0 \in \mathbb{N}`), primitive `3`-cycles occur **ONLY** in `5x + 1` (`{13, 33, 83}` and `{17, 43, 27}` — **0 in `[7..50,001]`**!), plus `29` trivial `{1}` fixed-point signs up to `32767+, 32769-`.
+  - **Direct-return `[353..501]` (`75` moduli, `150` signs, `1 \le C.K \le 10`; closes ALL `250` odd moduli `[3..501]`)**: **`max_B = 11`** (`439x - 1` at `k = 9`), **`max_bits = 73`**, and **0/150 cycles (ZERO even `{1}`)**.
+- **Front 3 — `[DY3]` Minimal AP Benchmark (`0.380`) & Exact `Syr^s(2m+1, 2m+3)` vs `T^k(n, n+1)` AP Families (`k \le 16`)**:
+  - **`T^k(3x+1, n, n+1)`**: **`278` APs** cross `3/8` (`0.375031`); **`443` shortest `k \le 16` APs** cross **`0.3800049 = 3113/8192 > 0.380`**; `780` total `k \le 16` APs reach `0.385147`; shortest APs: `[(3, 4, 8), (4, 2, 16), (5, 22, 32), (5, 5, 32), (6, 14, 64), (6, 45, 64), ...]`.
+  - **`Syr^s(2m+1, 2m+3)` (`k \le 16`)**: Exact `2`-adic tree (with zero-rem boundary matching, `100%` verified against brute-force `mod 1024`) yields **`1,236` APs** covering **`0.138901 = 9103/65536`** (vs `T^k` `0.385147` at `k \le 16`), because `s = 1, 2` are empty and the shortest leaf starts at **`k = 6, s = 3, m \equiv 24 \pmod{64}` (`2m+1 \equiv 49 \pmod{128}`)**, followed by `(7, 3, 49 \pmod{128}), (7, 4, 72 \pmod{128}), (8, 4, 32 \pmod{256}), (8, 5, 104 \pmod{256}), ...`; depth counts `k=3..16`: `T^k={3:1, 4:1, 5:2, 6:2, 7:3, 8:4, 9:6, 10:11, 11:19, 12:34, 13:60, 14:106, 15:190, 16:341}` vs `Syr^s={6:1, 7:2, 8:4, 9:7, 10:14, 11:27, 12:49, 13:92, 14:169, 15:308, 16:563}`.
+- **Front 4 — `[DY4]` `[1,503..2,001]` Census (`250` Moduli, `500` Signs, `m \le 5, x_0 \le 10,000`)**:
+  - **0/500 cycles**, closing the complete **`1,000`-odd-modulus `[3..2,001]` (`2,000` sign-cases)** census!
+
+### 11.134 Report DZ: Universal `o=1`/`o=2` Mersenne Coalescence (`r=2..7`), Complete `3..63` Gate Census (`k \le 22`), Unbounded `m=3 \le 100,001` (`100k` Signs) + `K=14` Histogram & `[2,003..2,501]` (Script: `experiments/dz_mersenne_gate_m3_100k_k14hist_2501_probe.py` → `experiments/dz_mersenne_gate_m3_100k_k14hist_2501_out.txt`, `7.55s`, 100% pass)
+- **Front 1 — `[DZ1]` Universal `E^r O = O E^r` (`o = 1`) & `o = 2` (`\bmod 2^{2r}`) Mersenne Families (`r = 2..7`, `a = 2^r - 1`)**:
+  - **Exact algebraic identities verified across `r = 2..7` (`a = 3, 7, 15, 31, 63, 127`)**:
+    - `o = 1`: `T_{a,+}^{r+1}(m \cdot 2^{r+1} + 2^r) = T_{a,+}^{r+1}(m \cdot 2^{r+1} + 2^r + 1) = 2^{r-1}(2m+1) - m`.
+    - `o = 2`: `T_{a,+}^{2r}(m \cdot 2^{2r} + 2^{r-1}) = T_{a,+}^{2r}(m \cdot 2^{2r} + 2^{r-1} + 1) = a^2 m + 2^{r-1}` (plus exact `-1` mirror `(m+1) \cdot 2^{2r} - 1 - 2^{r-1} \mapsto a^2(m+1) - 2^{r-1}`), and BFS confirms `x \equiv 2^{r-1} \pmod{2^{2r}}` is the UNIQUE shortest `o = 2` leaf for `r = 2..5` (`k = 4, 6, 8, 10`).
+  - **MC plateau `c_{200}^{(2^r - 1)} \cdot 2^{r+1}` (`10k` `300`-bit pairs, `r = 3..7`)**: `r=3 (a=7): 0.1069 (\times 16 = 1.710)`, `r=4 (a=15): 0.0356 (\times 32 = 1.139)`, `r=5 (a=31): 0.0158 (\times 64 = 1.011)`, `r=6 (a=63): 0.0082 (\times 128 = 1.050)`, `r=7 (a=127): 0.0031 (\times 256 = 0.794)`.
+- **Front 2 — `[DZ2]` Complete `(first_k(a), min_o(a))` Minimal-Gate Census Across ALL `31` Odd Moduli `a \in [3..63]` (`k \le 22`)**:
+  - **Proven universal lower bound `k \ge \text{ord}_a(2) + 1`**: holds with **0 exceptions** across `[3..63]`. Every modulus with `\text{ord}_a(2) \le 11` coalesces within `k \le 19`.
+  - **`16/31` hit within `k \le 22`** `[(a, \text{ord}_2, first_k, min_o)]`: `[(3,2,3,1), (5,4,11,4), (7,3,4,1), (9,6,11,3), (11,10,18,5), (15,4,5,1), (17,8,13,4), (21,6,8,2), (23,11,18,4), (31,5,6,1), (33,10,19,4), (35,12,16,3), (39,12,21,4), (45,12,17,3), (51,8,11,2), (63,6,7,1)]`; remaining `15` (`13, 19, 25, 27, 29, 37, 41, 43, 47, 49, 53, 55, 57, 59, 61`) all have `first_k > 22`. `o=1` holds iff `a = 2^r - 1`; `o=2` hits low-quotient `a \mid (2^w - 1)` spikes `21 = (2^6-1)/3` (`k=8`) and `51 = (2^8-1)/5` (`k=11`).
+- **Front 3 — `[DZ3]` Unbounded `m = 3` (`x_0 \in \mathbb{N}`) Through `a \le 100,001` (`100,000` Signs) & `K = 14` Leaf Breakdown**:
+  - **Unbounded `m = 3` (`[3..100,001]`, `50,000` moduli, `100,000` signs)**: `max_B_all = (378, '3251x-1 (K=35)')`, `max_B_tail[50,003..100,001] = (2, '52015x+1 (K=47)')`; across ALL `100,000` signs, primitive `3`-cycles exist **ONLY** in `5x+1` (`{13,33,83}` & `{17,43,27}` — **0 in `[7..100,001]`**!), plus `31` `{1}` signs up to `65535+, 65537-`.
+  - **`mod 2^{14}` exact leaf histogram (`K = 14`)**:
+    - `B = 860,564` (`C.K \le 2,965`, `39,282 = 8,192 + 31,090`): `max_comp = 175` & `max_syr = 110` at `x = 667,375`, `mode_s = (10, 4,170)`, `syr_buckets = {'1..10': 12585, '11..20': 13077, '21..40': 4593, '41..80': 807, '>80': 28}`.
+    - `B = 1,505,449` (`C.K \le 4,295`, `62,237 = 8,192 + 54,045`): `max_comp = 224` & `max_syr = 141` at `x = 1,126,015`, `mode_s = (10, 7,294)`, `syr_buckets = {'1..10': 21673, '11..20': 22883, '21..40': 8091, '41..80': 1352, '>80': 46}`.
+- **Front 4 — `[DZ4]` `[2,003..2,501]` Odd-Moduli Census (`250` Moduli, `500` Signs, `m \le 5, x_0 \le 10,000`)**:
+  - Only `4/500` signs have `B_{\min} > 1`; exact sweep returns **ONLY `{1}` at `2,047x+1` and `2,049x-1`** (`2^{11} \pm 1`), closing `[3..2,501]` (`1,250` odd moduli = `2,500` sign-cases) with **0 extra non-`{1}` cycles**.
+
+### 11.135 Report EA: Proof `k_min \ge ord_a(2) + 1`, `[65..129]` Census & Ramanujan–Nagell `a=91` Gate, Unbounded `m=4 \le 2,001`, Everett `surv_3(2^K)` (`K \le 18`) & `[2,503..3,001]` (Script: `experiments/ea_ord_proof_129_m4_2k_everett_3001_probe.py` → `experiments/ea_ord_proof_129_m4_2k_everett_3001_out.txt`, `6.52s`, 100% pass)
+- **Front 1 — `[EA1]` Algebraic Proof `k_{\min}(a) \ge \text{ord}_a(2) + 1`, Gate Inspections (`21, 51, 35, 45, 91, 127`) & `[65..129]` Census (`k \le 22`)**:
+  - **Proof & exact tightness (`|t_o - t'_o| = \text{ord}_a(2)`)**: Equating `2^k T_a^k(x) = 2^k T_a^k(x+1)` yields `\sum_{j < o} a^{o-j}(2^{t_j} - 2^{t'_j}) + (2^{t_o} - 2^{t'_o}) = a^o`; minimality forces step `k-1` to be `(E,O)` or `(O,E)`, so `1 \le |t_o - t'_o| \le k-1` and `2^{t_o} \equiv 2^{t'_o} \pmod a`, proving `k \ge \text{ord}_a(2) + 1`. Checked directly across `a = 21` (`k=8, r=176, o=2, |t_o-t'_o|=6`), `51` (`k=11, r=1184, o=2, |t_o-t'_o|=8`), `35` (`k=16, r=42986, o=3, |t_o-t'_o|=12`), `45` (`k=17, r=10712, o=3, |t_o-t'_o|=12`), `91` (`k=14, r=90, o=2, |t_o-t'_o|=12`), `127` (`k=8, r=128, o=1, |t_o-t'_o|=7`).
+  - **`[65..129]` (`33` odd moduli, `k \le 22`)**: ONLY `2/33` hit within `k \le 22` — **`(91, \text{ord}=12, k=14, o=2)`** (Ramanujan–Nagell identity `91^2 - 91 + 2 = 2^{13}`, `181^2 + 7 = 2^{15}` yielding `EOEEEEEEEEEEEO` vs `OOEEEEEEEEEEEE` at `x \equiv 90 \pmod{2^{14}}`!) and **`(127, \text{ord}=7, k=8, o=1)`** (`2^7 - 1`); ALL `31` others (`73` `ord=9`, `85` `ord=8`, `93` `ord=10`, ...) stay `> 22`.
+- **Front 2 — `[EA2]` Unbounded Elementary `m = 4` (`C.K = 4, x_0 \in \mathbb{N}`) Across `[3..2,001]` (`1,000` Moduli, `2,000` Signs)**:
+  - **`max_B_min = (52, '181x+1 (K=30)')`**: **0/2,000 primitive `4`-cycles anywhere in `\mathbb{N}`**! Automatically recovers all `4` `m=2^2` repeats `[(3,'-',(5,7)), (5,'+',(1,3)), (181,'+',(27,611)), (181,'+',(35,99))]` plus `19` `{1}` signs.
+- **Front 3 — `[EA3]` Stopping-Time Asymptotics `surv_3(2^K)` (`K = 8..18`) & Optimal `W(B, K)` Through `C.K \le 6,290`**:
+  - **`surv_3(2^K)` counts `K = 8..18`**: `[(8, 33), (9, 52), (10, 90), (11, 154), (12, 282), (13, 508), (14, 875), (15, 1609), (16, 2904), (17, 5018), (18, 9246)]`.
+  - **Everett exponential fit (`K = 8..18`)**: **`\gamma = 0.17763`** (`2^{-\gamma} = 0.88415`, `C_{\text{all}} = 0.3103`, `C_{\text{odd}} = 0.6206`), step ratios `[0.78788, 0.86538, 0.85556, 0.91558, 0.90071, 0.86122, 0.91943, 0.90242, 0.86398, 0.92128]`.
+  - **`W(B, K)` (`K = 13..18`)**: `C.K \le 4,960` (`B = 1,883,432`): `OPT K = 14 (75,694)`; `C.K \le 5,625` (`B = 2,307,463`): `OPT K = 14 (90,786)`; **`C.K \le 6,290` (`B = 2,786,502` at `m = 5,626`)**: **`OPT K = 14 (107,845)`** STILL leads `K = 15 (108,137)` by just `292` checks (`K13..18 = [(13, 119643), (14, 107845), (15, 108137), (16, 115834), (17, 137927), (18, 198392)]`).
+- **Front 4 — `[EA4]` `[2,503..3,001]` Odd-Moduli Census (`250` Moduli, `500` Signs, `m \le 5, x_0 \le 10,000`)**:
+  - Only `3/500` signs have `B_{\min} > 1`; **0/500 cycles (ZERO even `{1}`)**, closing ALL **`1,500` odd moduli `[3..3,001]` (`3,000` sign-cases)**.
+
+### 11.136 Report EB: `[3..255]` (`k \le 20`) Audit & Complete `o=2` Bridges (`k \le 32`), Unbounded `m=4 \le 10,001` & `m=5 \le 201`, Joint `mod 3 \times 2^{14}` Filter (`1.88M..4.9M`) & `[3,003..4,001]` (Script: `experiments/eb_o2_bridges_255_m4_10k_m5_201_mod3x2k14_4001_probe.py` → `experiments/eb_o2_bridges_255_m4_10k_m5_201_mod3x2k14_4001_out.txt`, `4.38s`, 100% pass)
+- **Front 1 — `[EB1]` `[3..255]` (`127` Moduli, `k \le 20`) Audit & Complete `o = 2` Coalescence Classification (`k \le 32`)**:
+  - **`[3..255]` (`39/127` with `\text{ord}_a(2) \le 19`)**: **0 violations** of `k \ge \text{ord}_a(2) + 1`; **ONLY `18/127` hit within `k \le 20`** (`[3..129]`'s `16` `\le 20` hits plus `127` at `k=8` and `255` at `k=9, o=1` — **ZERO non-`255` hits in `[131..255]`**!).
+  - **ALL `o = 2` hits up to `k \le 32` across `[3..255]`**: `[(3,2,4), (7,3,6), (15,4,8), (21,6,8), (31,5,10), (51,8,11), (63,6,12), (91,12,14), (127,7,14), (255,8,16)]` — splitting cleanly into the `7` Mersenne `2^r - 1` (`k = 2r`) infinite laws (`r = 2..8`) and **ONLY `3` sporadic non-Mersenne `o = 2` bridges**: `21 = (2^6-1)/3` (`k=8`, `21(2^4-1)+(2^7-2)=21^2`), `51 = (2^8-1)/5` (`k=11`, `51(2^5-1)+(2^{10}-4)=51^2`), and `91` (`k=14`, Ramanujan–Nagell `91^2-91+2=2^{13}`). Moduli `5, 85, 219` all have `0` `o=2` gates `k \le 32` (`5^2+5+2=32` fails `2^{t_1} = 0`).
+- **Front 2 — `[EB2]` Unbounded Elementary `m = 4` `[3..10,001]` (`10,000` Signs) & `m = 5` `[3..201]` (`200` Signs)**:
+  - **Unbounded `m = 4` (`[3..10,001]`, `5,000` moduli, `10,000` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (131, '4871x-1 (K=49)')`; **0/10,000 primitive `4`-cycles** (`25` `{1}` fixed points).
+  - **Unbounded `m = 5` (`[3..201]`, `100` moduli, `200` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (171, '97x+1 (K=33)')`; **0/200 primitive `5`-cycles**.
+- **Front 3 — `[EB3]` Stopping-Time CDF (`K = 8..18`) & Joint `mod 3 \times 2^{14}` Filter (`1.88M, 2.31M, 4.9M`)**:
+  - **Odd-integer fast-drop CDF `P(\text{drop} \le K)` (`K = 8..18`)**: `[(8, 0.74219), (9, 0.79688), (10, 0.82422), (11, 0.84961), (12, 0.8623), (13, 0.87598), (14, 0.89319), (15, 0.90179), (16, 0.91138), (17, 0.92343), (18, 0.92946)]`.
+  - **`surv_3(2^{14})` (`875` classes) `mod 3` split**: `{0: 284, 1: 300, 2: 291}`; since `2^{14} \equiv 1 \pmod 3`, `1 \pmod 3` vs `2 \pmod 3` leaves balance evenly with near-identical Syracuse drop means:
+    - `B = 1,883,432 (4,960)`: `67,502` leaves | `1 mod 3`: `33,752` (`mean=15.008, max=141`) vs `2 mod 3`: `33,750` (`mean=14.960, max=140`) | `OPT = (14, 75,694)`.
+    - `B = 2,307,463 (5,625)`: `82,594` leaves | `1 mod 3`: `41,292` (`mean=15.035, max=141`) vs `2 mod 3`: `41,302` (`mean=14.990, max=140`) | `OPT = (14, 90,786)`.
+    - `B = 4,900,000 (\le 8,285)`: `174,902` leaves | `1 mod 3`: `87,444` (`mean=15.120, max=141`) vs `2 mod 3`: `87,458` (`mean=15.079, max=140`) | **`OPT = (15, 177,329)`** (`K = 15` overtakes `K = 14`!).
+- **Front 4 — `[EB4]` `[3,003..4,001]` Odd-Moduli Census (`500` Moduli, `1,000` Signs, `m \le 5, x_0 \le 5,000`)**:
+  - Only `4/1,000` signs have `B_{\min} > 1`; **0/1,000 cycles (ZERO even `{1}`)**, closing **`2,000` odd moduli `[3..4,001]` (`4,000` sign-cases)**.
+
+### 11.137 Report EC: `o=2` Bridge Equation & `[257..511]` Census, Unbounded `m=5 \le 1,001` & `m=6 \le 101`, Gap `(n, n+2^r)` Coalescence & `[4,003..5,001]` (Script: `experiments/ec_o2_eq_511_m5_1k_m6_101_gaps_5001_probe.py` → `experiments/ec_o2_eq_511_m5_1k_m6_101_gaps_5001_out.txt`, `7.43s`, 100% pass)
+- **Front 1 — `[EC1]` Solving the `o = 2` Bridge Equation & `[257..511]` Census (`128` Moduli)**:
+  - **Algebraic equation**: reducing `(2^{t_1}-2^{t'_1})a + 2^{t'_2}(2^w - 1) = a^2` gives **`q \cdot 2^{t'_2} + (2^{t_1} - 2^{t'_1}) = a`** (`q = (2^w - 1)/a`, `w = m \cdot \text{ord}_a(2)`). For `q = 3, t'_2 = 1` across `a = (2^{2m}-1)/3`, `2^{2m-4} - 1 = 3 \cdot 2^k` has ONLY `m = 3` (`a = 21`) — proving `85` and `341` impossible (`51 = 5\cdot 4 + 32 - 1` and `91 = 45\cdot 2 + 2 - 1` exhaust the remaining sporadic bridges).
+  - **`[257..511]` (`128` moduli; `12` with `\text{ord}_a(2) \le 21`)**: `k \le 22` hits **ONLY `(511, \text{ord}=9, k=10, o=1)`**; `o \le 3` (`k \le 24`) hits **ONLY `(511, 9, 10, 1)`**; `o = 2` (`k \le 32`) hits **ONLY `(511, 9, 18)`** — zero new sporadic gates!
+- **Front 2 — `[EC2]` Unbounded `m = 5` `[203..1,001]` (`800` Signs) & `m = 6` `[21..101]` (`82` Signs)**:
+  - **`m = 5` (`[203..1,001]`, `400` moduli, `800` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (8, '223x-1 (K=39)')`, **0/800 primitive `5`-cycles** (`4` `{1}`; closes `[3..1,001]` = `1,000` signs EMPTY!).
+  - **`m = 6` (`[21..101]`, `41` moduli, `82` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (58, '57x+1 (K=35)')`, **0/82 primitive `6`-cycles** (`4` `{1}`).
+- **Front 3 — `[EC3]` Higher-Gap `(n, n + 2^r)` Coalescence in `7x+1, 15x+1` vs `5x+1`**:
+  - **`7x + 1`**: `exact c_{16} = {1: 0.104996, 2: 0.056351, 4: 0.029831}` | `MC(5k, k=100) = {1: 0.1158, 2: 0.0572, 4: 0.0302}` (scales `~2^{-s}` via `(E^s, E^s)` reduction to `(n, n+1)`).
+  - **`15x + 1`**: `exact c_{16} = {1: 0.038162, 2: 0.019135, 4: 0.009583}` | `MC = {1: 0.0372, 2: 0.0164, 4: 0.0104}` (exact `1/2, 1/4` drop!).
+  - **`5x + 1` INVERTS THE TREND**: `exact c_{16} = {1: 0.002457, 2: 0.006348, 4: 0.005585}` | `MC = {1: 0.0092, 2: 0.0108, 4: 0.0122}` — `(n, n+2)` leaps `2.58\times` above `(n, n+1)` because `(O, O)` maps gap `2 \mapsto 5`, producing the `k = 9, o = 3` AP `x \equiv 399 \pmod{512}`!
+- **Front 4 — `[EC4]` `[4,003..5,001]` Odd-Moduli Census (`500` Moduli, `1,000` Signs, `m \le 5, x_0 \le 5,000`)**:
+  - Only `4/1,000` signs have `B_{\min} > 1`; **ONLY `{1}` at `4,095x+1` & `4,097x-1`**, closing ALL **`2,500` odd moduli `[3..5,001]` (`5,000` sign-cases)** with `0` extra cycles.
+
+### 11.138 Report ED: `a \equiv 1 \pmod 4` Gap-Inversion Test (`a=3..17`), Unbounded `m=6 \le 501` & `m=7 \le 51`, `C.K \le 50,000` Barrier Ladder / `mod 9` Sieve & `[5,003..6,001]` (Script: `experiments/ed_1mod4_inversion_m6_501_m7_51_50k_ladder_6001_probe.py` → `experiments/ed_1mod4_inversion_m6_501_m7_51_50k_ladder_6001_out.txt`, `3.42s`, 100% pass)
+- **Front 1 — `[ED1]` Non-Mersenne `a \equiv 1 \pmod 4` Coalescence Inversion Test (`a \in \{3,5,7,9,11,13,15,17\}`, 4 Gaps)**:
+  - **Exact identity `c_k(2m+1, 2m+3) = c_{k-1}(n, n+a) = 2 c_k(n, n+2) - c_{k-1}(n, n+1)`**:
+    - `a=3 (3mod4)`: `ex16=(g1:0.38515, g2:0.25513, g4:0.16901, 2m+1:0.13031)` | `MC100=(0.5200, 0.4417, 0.3765, 0.3545)`.
+    - **`a=5 (1mod4)` (`4.30\times` inversion)**: `ex16=(0.00246, 0.00635, 0.00558, 0.01056)` | `MC100=(0.0095, 0.0105, 0.0118, 0.0150)`.
+    - `a=7 (3mod4)`: `ex16=(0.10500, 0.05635, 0.02983, 0.00836)` | `MC100=(0.1065, 0.0592, 0.0325, 0.0100)`.
+    - `a=9 (1mod4)` (`NO` inversion): `ex16=(0.00179, 0.00108, 0.00060, 0.00049)` | `MC100=(0.0018, 0.0010, 0.0008, 0.0000)`.
+    - `a=11 (3mod4)` (`k\le 16` inversion): `ex16=(0.00000, 0.00003, 0.00003, 0.00006)` | `MC100=(0.0000, 0.0000, 0.0000, 0.0000)`.
+    - `a=13 (1mod4)`: `0.00000` across all `4` gaps (`ex16` & `MC100`).
+    - `a=15 (3mod4)`: `ex16=(0.03816, 0.01913, 0.00958, 0.00012)` | `MC100=(0.0387, 0.0187, 0.0103, 0.0005)`.
+    - `a=17 (1mod4)` (`NO` inversion): `ex16=(0.00017, 0.00008, 0.00003, 0.00000)` | `MC100=(0.0000, 0.0000, 0.0000, 0.0000)`.
+  - Refutes `1 \pmod 4` as a universal driver: `9, 17` fail to invert; inversion occurs iff `k_{\min}(\text{gap}=a) + 1 < k_{\min}(\text{gap}=1)` (`5x+1` & `11x+1`).
+- **Front 2 — `[ED2]` Unbounded Elementary `m = 6` `[3..501]` (`500` Signs) & `m = 7` `[5..51]` (`48` Signs)**:
+  - **`m = 6` (`[3..501]`, `250` moduli, `500` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (58, '57x+1 (K=35)')`, **0/500 primitive `6`-cycles** (`15` `{1}`).
+  - **`m = 7` (`[5..51]`, `24` moduli, `48` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (119, '39x+1 (K=37)')`, **0/48 primitive `7`-cycles** (`7` `{1}`).
+- **Front 3 — `[ED3]` `3x + 1` Barrier Ladder Through `C.K \le 50,000` & `(mod 2^{14..16} \times mod 9)` Sieve**:
+  - **`35`-step ladder (`1 \le C.K \le 50,000`)**: `m = 15,601 (285,817,587)` holds flat across `[15,601..47,467]`; next continued-fraction convergent hits **`m = 47,468 (K = 75,235, B = 1,447,682,233)`**.
+  - **`(mod 2^{14..16} \times mod 9)`**: `K=14`: `591/875 (0.6754)`; `K=15`: `1,075/1,609 (0.6681)`; `K=16`: `1,932/2,904 (0.6653)`; at `B=1,883,432` leaf Syracuse drop means across `{1,2,4,5,7,8} mod 9` are uniform `{1: 15.092, 2: 15.071, 4: 14.982, 5: 15.052, 7: 15.184, 8: 14.992}`.
+- **Front 4 — `[ED4]` `[5,003..6,001]` Odd-Moduli Census (`500` Moduli, `1,000` Signs, `m \le 5, x_0 \le 5,000`)**:
+  - Only `3/1,000` signs have `B_{\min} > 1`; **0/1,000 cycles (ZERO even `{1}`)**, closing **`3,000` odd moduli `[3..6,001]` (`6,000` sign-cases)**.
+
+### 11.139 Report EE: `(n, n+2)` Decomposition & `[3..101]` Inversions (`k \le 18`), Unbounded `m=7 \le 201` & `m=8 \le 31`, `3x+1` CF Barrier Ladder Through `C.K \le 500,000` & `[6,003..7,501]` (Script: `experiments/ee_gap_a_101_m7_201_m8_31_cf500k_7501_probe.py` → `experiments/ee_gap_a_101_m7_201_m8_31_cf500k_7501_out.txt`, `1.72s`, 100% pass)
+- **Front 1 — `[EE1]` Exact `(n, n+2)` Decomposition & Gap-`a` Inversion Census Across `a \in [3..101]` (`k \le 18`)**:
+  - Verified `c_{16}(n, n+2) = \frac{1}{2}(c_{15}(n, n+1) + c_{15}(n, n+a))` (`< 10^{-12}`) across all `a \in \{3,5,7,9,11,13,15,17\}`.
+  - Across ALL `50` odd moduli `a \in [3..101]`, `8` hit `k_{\min}(\text{gap}=a) \le 17` (`3: k_a=6, 5: k_a=8, 7: k_a=8, 9: k_a=12, 11: k_a=14, 15: k_a=13, 17: k_a=17, 31: k_a=16`, zero exceptions to `k_a \ge \text{ord}_a(2) + 1`), yielding **EXACTLY TWO inversions (`k_a + 1 < k_1`)**:
+    - **`a = 5` (`ord=4`)**: `gap=5` `k=8` (`gap=2` `k=9, o=3`) `< gap=1` `k=11` | witnesses `230 \pmod{256}` (`gap=5`), `399 \pmod{512}` (`gap=2`).
+    - **`a = 11` (`ord=10`)**: `gap=11` `k=14` (`gap=2` `k=15, o=4`) `< gap=1` `k=18` | witnesses `12,520 \pmod{16,384}` (`gap=11`), `11,213 \pmod{32,768}` (`gap=2`).
+- **Front 2 — `[EE2]` Unbounded Elementary `m = 7` `[3..201]` (`200` Signs) & `m = 8` `[5..31]` (`28` Signs)**:
+  - **`m = 7` (`[3..201]`, `100` moduli, `200` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (342, '105x+1 (K=47)')`; across ALL `200` signs, ONLY **`3x-1: {17, 25, 37, 55, 41, 61, 91}`** (`13` `{1}` fixed points; **`[5..201]` `0/198` EMPTY**!).
+  - **`m = 8` (`[5..31]`, `14` moduli, `28` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (37, '19x+1 (K=34)')`, **0/28 primitive `8`-cycles** (`6` `{1}`).
+- **Front 3 — `[EE3]` Exact Continued-Fraction Convergent Barrier Table for `3x + 1` (`1 \le C.K \le 500,000`)**:
+  - **CF of `\log_2(3)`**: `[1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55]`, convergents `p_9/q_9..p_{13}/q_{13} = ['24727/15601', '50508/31867', '125743/79335', '176251/111202', '301994/190537']`.
+  - **Complete `37`-step record ladder (`1 \le C.K \le 500,000`)**:
+    - Steps `1..19`: `[(1,2), (3,6), (5,32), (17,147), (29,387), (41,1193), (94,3343), (147,6725), (200,12825), (253,27114), (306,99781), (971,330750), (1636,583288), (2301,860564), (2966,1166400), (3631,1505449), (4296,1883432), (4961,2307463), (5626,2786502)]`.
+    - Steps `20..37`: `[(6291,3331998), ..., (15601,285817587), (47468,1447682233), (79335,7216102493), (190537,984572810981)]` (`m = 190,537` reaches `9.85 \times 10^{11}` right before `a_{14} = 55` and holds all the way to `500,000`!).
+- **Front 4 — `[EE4]` `[6,003..7,501]` Odd-Moduli Census (`750` Moduli, `1,500` Signs, `m \le 5, x_0 \le 3,000`)**:
+  - Only `4/1,500` signs have `B_{\min} > 1`; **0/1,500 cycles (ZERO even `{1}`)**, closing **`3,750` odd moduli `[3..7,501]` (`7,500` sign-cases)**.
+
+### 11.140 Report EF: Elementary `3x+1` Barriers Through `C.K \le 12,000,000` & Barina `2^{68}, 2^{71}`, Binomial `c_k(n, n+2^r)` Theorem, Unbounded `m=7 \le 501` / `m=8 \le 101` & `[7,503..10,001]` (`10,000` Signs) (Script: `experiments/ef_barina_cf12m_binomial_gaps_m7_501_m8_101_10k_probe.py` → `experiments/ef_barina_cf12m_binomial_gaps_m7_501_m8_101_10k_out.txt`, `0.29s`, 100% pass)
+- **Front 1 — `[EF1]` Elementary `3x + 1` Barriers Through `C.K \le 12,000,000` & Barina `2^{68}, 2^{71}` Calibration**:
+  - **Exhaustive `[1..12,000,000]` (`69` NumPy candidates `> 984.57B`)**: unique `38th` barrier step at **`q_{15} = 10,781,274`, `K = 17,087,915`** (`B_{\min} = 294,401,824,310,230`, `49` bits — matching Eliahou's `1993` `17,087,915` benchmark).
+  - **CF convergent/semiconvergent continuation (`i = 13..23`)**: `(190537, 301994, 984572810981, 40b)` `\to` `(10781274, 17087915, 294401824310230, 49b)` `\to` `(171928773, 272500658, 3.203\times 10^{16}, 55b)` `\to` `(397573379, 630138897, 1.252\times 10^{18}, 61b)` `\to` `q_{21} = (6586818670, 10439860591, 216890155340527007303, 68b < 2^{68})` `\to` `i=23` semi **`(72057431991, 114208327604, 4358487209795430953243, 72b > 2^{71})`** `\to` `q_{23} = (137528045312, 217976794617, 5.101\times 10^{22}, 76b)`. Thus pure elementary `(3B+1)^k < 2^K B^k` (ZERO Baker/Rhin) implies BOTH Barina `2^{68}` (`2021`) and `2^{71}` (`2025`) clear `q_{21}` and force **`C.K \ge 72,057,431,991`** (`186.3B` total steps, matching Hercher)!
+- **Front 2 — `[EF2]` Recursive & Binomial `c_k(n, n + 2^r)` Decomposition Theorem (`a \in \{3, 5, 7\}, k = 4..16`)**:
+  - Verified **`c_k(n, n + 2^r) = 2^{-r} \sum_{j=0}^r \binom{r}{j} c_{k-r}(n, n + a^j)`** (plus 1-step recursions `n+4` & `n+8`) to **`< 10^{-12}`** across ALL `k = 4..16`:
+    - `a=3`: `g1=0.385147, g2=0.255127, g4=0.169006, g8=0.109238` (`c_{13}(1,a,a^2,a^3) = (0.36768, 0.11060, 0.05225, 0.01770)`).
+    - `a=5`: `g1=0.002457, g2=0.006348, g4=0.005585, g8=0.003876` (`c_{13} = (0.00134, 0.00940, 0.00049, 0.00000)` — `g8 > g1` by `1.58\times`!).
+    - `a=7`: `g1=0.104996, g2=0.056351, g4=0.029831, g8=0.015579` (`c_{13} = (0.10229, 0.00745, 0.00000, 0.00000)`).
+- **Front 3 — `[EF3]` Unbounded Elementary `m = 7` `[203..501]` (`300` Signs) & `m = 8` `[33..101]` (`70` Signs)**:
+  - **`m = 7` (`[203..501]`, `150` moduli, `300` signs)**: `max_B_min = (3, '283x-1 (K=57)')`, **0/300 primitive `7`-cycles** (`2` `{1}`; closes `[5..501]` EMPTY!).
+  - **`m = 8` (`[33..101]`, `35` moduli, `70` signs)**: `max_B_min = (441, '83x-1 (K=51)')`, **0/70 primitive `8`-cycles** (`3` `{1}`; closes `[5..101]` EMPTY!).
+- **Front 4 — `[EF4]` `[7,503..10,001]` Odd-Moduli Census (`1,250` Moduli, `2,500` Signs, `m \le 5, x_0 \le 2,000`)**:
+  - Only `4/2,500` signs have `B_{\min} > 1`; **ONLY `{1}` at `8,191x+1` & `8,193x-1`**, closing **`5,000` odd moduli `[3..10,001]` (`10,000` sign-cases)**!
+
+### 11.141 Report EG: Power-of-`a` Coalescence Spectrum `c_k(n, n + a^j)` (`j=0..8, a=3,5,7`), Unbounded `m=8 \le 251` & `m=9 \le 25`, Unbounded `m=4 \le 50,001` (`50k` Signs) & `[10,003..12,501]` (Script: `experiments/eg_pow_spectrum_m8_251_m9_25_m4_50k_12501_probe.py` → `experiments/eg_pow_spectrum_m8_251_m9_25_m4_50k_12501_out.txt`, `2.45s`, 100% pass)
+- **Front 1 — `[EG1]` Power-of-`a` Coalescence Spectrum `c_k(n, n + a^j)` (`a \in \{3, 5, 7\}`) Explaining `(0.65)^r`**:
+  - **`a = 3` (`3^j`, subcritical)**: `exact_c16(j=0..6) = [0.385147, 0.138901, 0.075684, 0.032959, 0.009232, 0.001419, 0.000168]`; **`MC(5k, k=100, j=0..8) = [0.524, 0.3552, 0.292, 0.2544, 0.226, 0.1904, 0.1588, 0.1386, 0.1196]`** — sustains **`11.96%`** coalescence even at `3^8 = 6,561`, driving `(0.65)^r` via `[EF2]`'s binomial weights!
+  - **`a = 5` (`5^j`, supercritical)**: `exact_c16(j=0..6) = [0.002457, 0.010864, 0.00119, 9.2e-05, 0.0, 0.0, 0.0]`; `MC(5k, k=100, j=0..8) = [0.0092, 0.0188, 0.003, 0.0012, 0.0, 0.0, 0.0002, 0.0, 0.0]` (`j=1` spikes `4.4\times` exact / `2.0\times` MC, then collapses `\le 0.0002` for `j \ge 4`).
+  - **`a = 7` (`7^j`, supercritical)**: `exact_c16(j=0..6) = [0.104996, 0.008698, 0.000183, 0.0, 0.0, 0.0, 0.0]`; `MC(5k, k=100, j=0..8) = [0.1158, 0.0108, 0.0006, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]` (identically `0.0` for all `j \ge 3`, `7^3 = 343`).
+- **Front 2 — `[EG2]` Unbounded Elementary `m = 8` `[103..251]` (`150` Signs) & `m = 9` `[5..25]` (`22` Signs)**:
+  - **`m = 8` (`[103..251]`, `75` moduli, `150` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (52, '181x+1 (K=60)')`, **0/150 primitive `8`-cycles** (`2` `{1}`; closes `[5..251]` EMPTY!).
+  - **`m = 9` (`[5..25]`, `11` moduli, `22` signs, `x_0 \in \mathbb{N}`)**: `max_B_min = (26, '5x+1 (K=21)')`, **0/22 primitive `9`-cycles** (`5` `{1}`).
+- **Front 3 — `[EG3]` Unbounded Elementary `m = 4` Extended Through `[10,003..50,001]` (`40,000` Signs!)**:
+  - `max_B_min = (21, '46341x-1 (K=62)')` (`46,341^2 \approx 2^{31}`): **0/40,000 primitive `4`-cycles anywhere in `\mathbb{N}`** (`4` `{1}`; combined `[3..50,001] = 0/50,000`!).
+- **Front 4 — `[EG4]` `[10,003..12,501]` Odd-Moduli Census (`1,250` Moduli, `2,500` Signs, `m \le 5, x_0 \le 2,000`)**:
+  - Only `4/2,500` signs have `B_{\min} > 1`; **0/2,500 cycles (ZERO even `{1}`)**, closing ALL **`6,250` odd moduli `[3..12,501]` (`12,500` sign-cases)**.
 
 
 

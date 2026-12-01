@@ -1,0 +1,25 @@
+==================================================================================================
+REPORT EG: a^j COALESCENCE SPECTRUM, m=8<=251/m=9<=25, m=4<=50K (50K SIGNS) & [10003..12501]
+==================================================================================================
+
+[EG1] POWER-OF-a COALESCENCE SPECTRUM c_k(n, n + a^j) (exact c_16 j=0..6 & MC k=100 j=0..8)
+  * a=3: exact_c16(j=0..6)=[0.385147, 0.138901, 0.075684, 0.032959, 0.009232, 0.001419, 0.000168]
+         MC(5k,k=100,j=0..8)=[0.524, 0.3552, 0.292, 0.2544, 0.226, 0.1904, 0.1588, 0.1386, 0.1196]
+  * a=5: exact_c16(j=0..6)=[0.002457, 0.010864, 0.00119, 9.2e-05, 0.0, 0.0, 0.0]
+         MC(5k,k=100,j=0..8)=[0.0092, 0.0188, 0.003, 0.0012, 0.0, 0.0, 0.0002, 0.0, 0.0]
+  * a=7: exact_c16(j=0..6)=[0.104996, 0.008698, 0.000183, 0.0, 0.0, 0.0, 0.0]
+         MC(5k,k=100,j=0..8)=[0.1158, 0.0108, 0.0006, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  * Subcritical a=3 sustains >12% k=100 coalescence even at 3^8=6,561, driving ~(0.65)^r for (n,n+2^r);
+      supercritical a=5,7 vanish completely to 0.0 once a^j >= 625 (5^4) / 343 (7^3)!
+
+[EG2] UNBOUNDED ELEMENTARY m = 8 [103..251] (150 SIGNS) & m = 9 [5..25] (22 SIGNS)
+  * Unbounded m=8 [103..251] (75 moduli, 150 signs; closes [5..251]): max_B_min=(52, '181x+1 (K=60)'), 0 primitive 8-cycles! (2 {1} fixed points)
+  * Unbounded m=9 [5..25] (11 moduli, 22 signs): max_B_min=(26, '5x+1 (K=21)'), 0 primitive 9-cycles! (5 {1} fixed points)
+
+[EG3] UNBOUNDED ELEMENTARY m = 4 [10,003..50,001] (20,000 MODULI, 40,000 SIGNS)
+  * Unbounded m=4 [10,003..50,001] (40,000 signs): max_B_min=(21, '46341x-1 (K=62)'), 0/40,000 primitive 4-cycles! (4 {1}; combined [3..50,001] = 0/50,000!)
+
+[EG4] [10,003..12,501] CENSUS (1,250 MODULI, 2,500 SIGNS, m <= 5, x_0 <= 2,000)
+  * [10,003..12,501] (1,250 moduli, 2,500 signs, B_min>1 count=4/2,500): 0/2,500 cycles (ZERO even {1}, closes 6,250 odd moduli / 12,500 signs [3..12,501]!)
+
+ALL REPORT EG ASSERTIONS PASSED | elapsed = 2.45s (< 10.0s)

@@ -1,0 +1,37 @@
+==============================================================================================
+REPORT DT: DIRECT-RETURN k<=100, m<=2500 BARRIERS + mod4096, DEEP Z[sqrt(10)] & [603..751]
+==============================================================================================
+
+[DT1] SUPERCRITICAL DIRECT-RETURN CLASSIFIER (5, 7 k <= 100; [21..41] k <= 15)
+  5x+1  (k<=100): B_max=2728 (k=59,K=137), bits_60=61, bits_all= 68, cycs=[(2, (1, 3)), (3, (13, 33, 83)), (3, (17, 43, 27))]
+  5x-1  (k<=100): B_max=3242 (k=87,K=202), bits_60=60, bits_all= 73, cycs=[(1, (1,))]
+  7x+1  (k<=100): B_max= 611 (k=26,K= 73), bits_60=81, bits_all=118, cycs=[(1, (1,))]
+  7x-1  (k<=100): B_max=1636 (k=83,K=233), bits_60=89, bits_all=117, cycs=[]
+  25x-1 (k<= 15): B_max=  58 (k=14,K= 65), bits_60=53, bits_all= 53, cycs=[]
+  29x-1 (k<= 15): B_max=  60 (k= 7,K= 34), bits_60=53, bits_all= 53, cycs=[]
+  31x+1 (k<= 15): B_max=   2 (k= 1,K=  5), bits_60= 1, bits_all=  1, cycs=[(1, (1,))]
+  33x-1 (k<= 15): B_max=   2 (k= 1,K=  5), bits_60= 1, bits_all=  1, cycs=[(1, (1,))]
+  39x+1 (k<= 15): B_max= 119 (k= 7,K= 37), bits_60=62, bits_all= 62, cycs=[]
+  41x-1 (k<= 15): B_max=  87 (k=14,K= 75), bits_60=65, bits_all= 65, cycs=[]
+  * CERTIFIED ZERO-BAKER/PNT: 5,7 (k<=100) fit in UInt128 (max 118b <= 128b); [21..41] (k<=15, 22 signs) max 65b, ONLY 31+/33- {1}!
+
+[DT2] 3x +- 1 BARRIERS (1 <= C.K <= 2,500) & MOD-4096 DROP SIEVE
+  * 3x+1 records [1..2500]: [(1, 2, 2), (3, 5, 6), (5, 8, 32), (17, 27, 147), (29, 46, 387), (41, 65, 1193), (94, 149, 3343), (147, 233, 6725), (200, 317, 12825), (253, 401, 27114), (306, 485, 99781), (971, 1539, 330750), (1636, 2593, 583288), (2301, 3647, 860564)]
+  * 3x-1 records [1..2500]: [(1, 1, 2), (2, 3, 6), (7, 11, 36), (12, 19, 296), (53, 84, 8461), (359, 569, 112270), (665, 1054, 5077797)]
+  * Milestone thresholds: B>=330,750 clears 3x+1 up to C.K<=1,635; B>=583,288 up to 2,300; B>=860,564 up to 2,500 (3x-1 needs B>=5,077,797 at m=665).
+  * Symbolic 2-adic fast-drop mask: mod 4096 leaves 282/2048 (13.77%) odd classes vs 90/512 (17.58%) mod 1024.
+  * B=112,270 (C.K<= 664): 37,422 odd_cop3 -> mod-4096 leaves = 4,962 (q>=1) + 1,364 (<4096) =  6,326 raw ( 5,482 w/ mod-1024 small-box, 6.83x prune)
+  * B=330,750 (C.K<=1635): 110,249 odd_cop3 -> mod-4096 leaves = 14,989 (q>=1) + 1,364 (<4096) = 16,353 raw (15,509 w/ mod-1024 small-box, 7.11x prune)
+
+[DT3] DEEP BOX |a|, |b| <= 150 (90,600 NONZERO PTS) ON Z[sqrt(+10)] mod 3 & IMAG SURVIVORS
+  real Z[sqrt(+10)] mod 3  : esc = 0/90600, distinct_cycles = 56 (lens=[1, 2, 4, 21, 22, 23, 25, 44, 65, 109]), max_excursion = 331.102x at ((32, 137), 45361)
+  imag Z[sqrt(-5)]  mod 3  : esc = 0/90600, distinct_cycles =  3 (lens=[1, 4]), max_excursion =   1.679x at ((1, -28), 47)
+  imag Z[sqrt(-7)]  mod 3  : esc = 0/90600, distinct_cycles =  7 (lens=[1, 4]), max_excursion =   2.357x at ((0, 14), 33)
+  imag Z[sqrt(-8)]  mod 3  : esc = 0/90600, distinct_cycles = 17 (lens=[1, 4]), max_excursion =   2.750x at ((2, -4), 11)
+
+[DT4] [603..751] CENSUS (75 MODULI, m <= 5, x_0 <= 20,000) & FULL 450-CASE ROUTE-C (B = 10, 2^69)
+  * Sweep [603..751] (75 odd moduli, 150 signs, m <= 5, x_0 <= 20,000): 0/150 cycles (ZERO even {1})!
+  * Route-C C_4^* = 7,000 B^2 ([603..751], B=10, 2^69, 450 cases m=1..3): ALL 450/450 EMPTY!
+    max K_sm=1739, max brackets=6, max T=5459 (639x+1 m=3), max_st=20; top T: [(639, 5459, 0), (671, 680, 4), (661, 333, 4), (623, 1, 217), (615, 159, 8)]
+
+ALL REPORT DT ASSERTIONS PASSED | elapsed = 5.67s (< 10.0s)

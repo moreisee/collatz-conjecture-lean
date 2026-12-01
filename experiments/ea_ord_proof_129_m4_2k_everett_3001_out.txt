@@ -1,0 +1,29 @@
+==================================================================================================
+REPORT EA: k_min >= ord_a(2)+1 & [65..129], m=4<=2K, EVERETT surv_3(2^K) K<=18 & [2503..3001]
+==================================================================================================
+
+[EA1] ALGEBRAIC PROOF k_min >= ord_a(2)+1, MINIMAL GATES & [65..129] CENSUS (k <= 22)
+  * Gate a= 21 (ord= 6): k= 8, r=  176 (mod 2^8), o=2, |t_o-t'_o|=6 | pat=(EEEEOEEO vs OOEEEEEE)
+  * Gate a= 51 (ord= 8): k=11, r= 1184 (mod 2^11), o=2, |t_o-t'_o|=8 | pat=(EEEEEOEEEEO vs OEOEEEEEEEE)
+  * Gate a= 35 (ord=12): k=16, r=42986 (mod 2^16), o=3, |t_o-t'_o|=12 | pat=(EOEEEEEEOEEEEEEO vs OOEOEEEEEEEEEEEE)
+  * Gate a= 45 (ord=12): k=17, r=10712 (mod 2^17), o=3, |t_o-t'_o|=12 | pat=(EEEOEEEEOEEEEEEEO vs OOEEOEEEEEEEEEEEE)
+  * Gate a= 91 (ord=12): k=14, r=   90 (mod 2^14), o=2, |t_o-t'_o|=12 | pat=(EOEEEEEEEEEEEO vs OOEEEEEEEEEEEE)
+  * Gate a=127 (ord= 7): k= 8, r=  128 (mod 2^8), o=1, |t_o-t'_o|=7 | pat=(EEEEEEEO vs OEEEEEEE)
+  * Proof: 2^k T_a^k(x) - 2^k T_a^k(x+1) = 0 => sum_{j<o} a^{o-j}(2^{t_j}-2^{t'_j}) + (2^{t_o}-2^{t'_o}) = a^o;
+      minimality enforces step (k-1) is (E,O) or (O,E) so 1<=|t_o-t'_o|<=k-1 & 2^{t_o}==2^{t'_o} (mod a) => k >= ord_a(2)+1!
+  * [65..129] (33 moduli, k<=22): ONLY 2/33 hit! [(91, 12, 14, 2), (127, 7, 8, 1)]; ALL 31 others >22 (73 ord=9, 85 ord=8, 93 ord=10 all >22!)
+
+[EA2] UNBOUNDED m = 4 (C.K = 4, x_0 in N) ACROSS [3..2,001] (1,000 MODULI, 2,000 SIGNS)
+  * [3..2,001] (1,000 moduli, 2,000 signs, x_0 in N): max_B_min=(52, '181x+1 (K=30)'), 0/2,000 primitive 4-cycles! (Re-detects m=2^2: [(3, '-', (5, 7)), (5, '+', (1, 3)), (181, '+', (27, 611)), (181, '+', (35, 99))] + 19 {1}!)
+
+[EA3] STOPPING-TIME ASYMPTOTICS surv_3(2^K) (K=8..18) & OPTIMAL W(B, K) UP TO C.K <= 6,290
+  * surv_3(2^K) K=8..18 counts: [(8, 33), (9, 52), (10, 90), (11, 154), (12, 282), (13, 508), (14, 875), (15, 1609), (16, 2904), (17, 5018), (18, 9246)]
+  * Everett fit K=8..18: gamma=0.17763 (2^-gamma=0.88415), C_all=0.3103 (C_odd=0.6206) | step ratios=[(8, 0.78788), (9, 0.86538), (10, 0.85556), (11, 0.91558), (12, 0.90071), (13, 0.86122), (14, 0.91943), (15, 0.90242), (16, 0.86398), (17, 0.92128)]
+  * 3x+1 C.K<=4960 (B=1,883,432): OPT K=14 (W=75,694) | K13..18=[(13, 82310), (14, 75694), (15, 78579), (16, 89153), (17, 114887), (18, 177153)]
+  * 3x+1 C.K<=5625 (B=2,307,463): OPT K=14 (W=90,786) | K13..18=[(13, 99837), (14, 90786), (15, 92455), (16, 101677), (17, 125700), (18, 187126)]
+  * 3x+1 C.K<=6290 (B=2,786,502): OPT K=14 (W=107,845) | K13..18=[(13, 119643), (14, 107845), (15, 108137), (16, 115834), (17, 137927), (18, 198392)]
+
+[EA4] [2,503..3,001] CENSUS (250 MODULI, 500 SIGNS, m <= 5, x_0 <= 10,000)
+  * [2,503..3,001] (250 moduli, 500 signs, B_min>1 count=3/500): 0/500 cycles (ZERO even {1}, closes 3,000 sign-cases [3..3,001]!)
+
+ALL REPORT EA ASSERTIONS PASSED | elapsed = 6.52s (< 10.0s)

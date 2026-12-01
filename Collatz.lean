@@ -249,3 +249,22 @@ public import Collatz.CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt
 public import Collatz.Wall1Barriers15To19AndCRTDecoupling
 public import Collatz.ParameterizedOddACycleEliminationZeroPNT
 
+-- Phase 17–18 (Stages 192–208 — 200-Module Milestone, 688,729-Library-LOC & 15,289-Axioms Checkpoint): Zero-PNT Higher m-Cycles (3x + 1 m ≤ 13 & C.K ≤ 1,635, 3x - 1 ≤ 664, 5x ± 1 m ≤ 8, 7x - 1 m = 8, 9x ± 1 m = 6..7, 15x ± 1 m = 5, 181x + 1 Ramanujan–Nagell, & Odd-a 31..301), Elementary Unbounded k = 2 (a ≤ 501) / k = 3 (a ≤ 101) / 3x ± 1 (k = 3..7), Scaled Krasikov/Korec & 3-Basin 5x + 1 Drops, Pair Coalescence & c_20 World Records + Fat Cantor Div_a, Half-Int & π = 2 Hurwitz 128-/48-Map Atlases, Wall-1 Barrier 20–21 / Poisson [3/5, 5/3] & [5/7, 9/7] / Affine L^2→L^p / L^2→L^{3/2} & KL > 0, Class-Number-2 & Real Quadratic Exponential Gliders / Multifractal τ(q), Backward Syracuse Nilpotency & Coset-Lock, & Mod-1024 Sieves / Sharpened Route-C 7000
+public import Collatz.RecordEightCyclesFiveSevenAndFifteenZeroPNT
+public import Collatz.HigherOddACyclesAndNineCyclesZeroPNT
+public import Collatz.ScaledKrasikovAndKorecDropExponents
+public import Collatz.PairCoalescenceGatesAndFourierTransferLaw
+public import Collatz.TenCyclesRouteCThirtyFiveToFiftyNineZeroPNT
+public import Collatz.HurwitzQuaternionChiralSixCyclesAndFatCantorDiv
+public import Collatz.Wall1AffineL2ToLpBridgeAndPoissonIsometry
+public import Collatz.ClassNumberTwoGlidersAndBackwardSyracuseNilpotency
+public import Collatz.ElevenTwelveCyclesAndSixtyOneToHundredOneZeroPNT
+public import Collatz.MellinWaveletRayObstructionAndRenyiSpectrum
+public import Collatz.MultiCosetNilpotencyZ11GlidersAndElementaryHighMCycles
+public import Collatz.ThreeHundredFiveOddStepThirteenValleyCyclesZeroPNT
+public import Collatz.RealQuadraticGlidersMultifractalTauAndBackwardSyracuseKL
+public import Collatz.QuadraticDriftThresholdsMersenneTwoCyclesAndRouteC
+public import Collatz.SupercriticalElementaryCyclesMod1024SieveAndRealGliders
+public import Collatz.ThousandOddStepCyclesMod1024AndHundredFiftyThreeToThreeHundredOneZeroPNT
+public import Collatz.HurwitzHalfIntFixedPointsAndElementaryUnboundedCycles
+
