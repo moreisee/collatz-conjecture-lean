@@ -1,0 +1,84 @@
+==============================================================================================
+[CX1] SCALE-BY-SCALE COSINE-DIPOLE CANCELLATION INSIDE [CW1]'S MOD-3 LIFT IDENTITY (m = 4..12)
+==============================================================================================
+
+(1A) TWO-STAGE DETERMINISTIC COSINE-DIPOLE MECHANISM (NOT White Noise!):
+  * Without shift phase e(-xi/N), k=1 real correlation 0.5*sum Re(Dhat(4xi)conj(Dhat(xi))) is
+    NON-DECAYING & POSITIVE (~+0.0593), split ~2:1 between high (|xi|_sym >= N/6) & low (|xi|_sym < N/6).
+  * The shift phase e(-xi/N) (from '+1' in 4x+1!) multiplies by cos(2*pi*xi/N) (mean +0.8270 on low 1/3,
+    -0.4135 on high 2/3), creating TWO HUGE +-0.017 OPPOSITE-SIGN LOBES that cancel by 97.7%-98.8%!
+  * Randomizing e(-c_k xi / N) DESTROYS the +-0.017 dipole completely (white-noise +-0.0002 per tier)!
+
+   m |  exact diff  LOW(|xi|<N/6)  HIGH(|xi|>=N/6)  dipole% |  k=1 Re(no-ph)  HI/LO |    rand_ph
+   6 |  +0.0006538     +0.0213291       -0.0206753   98.44% |      +0.059409  2.044 | -0.0077217
+   8 |  +0.0004297     +0.0182185       -0.0177889   98.81% |      +0.057551  1.609 | -0.0010779
+  10 |  +0.0007283     +0.0174652       -0.0167370   97.87% |      +0.059024  2.015 | -0.0035138
+  11 |  +0.0007812     +0.0178831       -0.0171019   97.77% |      +0.059106  1.867 | +0.0025878
+  12 |  +0.0007727     +0.0174064       -0.0166337   97.73% |      +0.059253  1.904 | -0.0000987
+
+(1B) Detailed Raw-Tier Breakdown 3^{r-1} <= xi < 3^r at m = 12 (N = 3^11 = 177,147):
+  tier r    [3^{r-1}, 3^r) | L2 mass%    exact T_r    |no_ph|  cancel% |     rand_ph
+       7       [729,2,187) |    0.91%   +0.0009022   0.002909   68.99% |  -0.0003422
+       8     [2,187,6,561) |    2.51%   +0.0018007   0.007053   74.47% |  +0.0003289
+       9    [6,561,19,683) |    7.34%   +0.0036815   0.018510   80.11% |  -0.0001887
+      10   [19,683,59,049) |   22.27%   +0.0009534   0.052255   98.18% |  -0.0001533
+      11  [59,049,177,147) |   66.55%   -0.0070326   0.149053   95.28% |  +0.0002098
+
+==============================================================================================
+[CX2] EXACT a-ADIC DECODER FOR COMPOSITE a in {25, 27} (TO 2^37 = 137.4B!) & a = 19 (o=5..7)
+==============================================================================================
+
+(2A) EXHAUSTIVE COMPOSITE ONSETS (100% Exact Mod-a Decoder — Same O(2^{k-ord_a(2)}) Proof Holds for Composite Odd a!):
+  * a = 27 = 3^3 (ord_27(2) = 18): ZERO pairs in k <= 28 (268.4M); UNIQUE FIRST at k_min = 29, o = 6 (2^29 = 536.9M):
+      r_min = 327,400,794 (EVEN)  ==>  T_27^29(327,400,794) == T_27^29(327,400,795) == 236,261,219!
+      A = (1, 7, 9, 10, 20, 28), B = (0, 1, 6, 8, 9, 10)  (28 - 10 = 18 = ord_27(2); C_27(A) - C_27(B) == 27^6 = 387,420,489!)
+  * a = 25 = 5^2 (ord_25(2) = 20): ZERO pairs in k <= 36 (68.72B!); UNIQUE FIRST at k_min = 37, o = 8 (2^37 = 137.44B!):
+      r_min = 133,623,303,941 (ODD!)  ==>  T_25^37(133,623,303,941) == T_25^37(133,623,303,942) == 148,351,668,663!
+      A = (0, 1, 4, 5, 21, 23, 31, 36), B = (1, 3, 5, 8, 10, 11, 12, 16)  (36 - 16 = 20 = ord_25(2); C_25(A) - C_25(B) == 25^8 = 152,587,890,625!)
+  * a = 19 (ord_19(2) = 18) FIXED-o CHECK: ZERO coalescing pairs for o in {5, 6, 7} across ALL k <= 40 (1.10 TRILLION residues!),
+    confirming [CW4]'s k_min(19, 2) = 33 (o = 8) has NO smaller-o shadow even 7 depths higher!
+
+==============================================================================================
+[CX3] UNIVERSAL ODD-a SUPERCRITICAL KRASIKOV-LAGARIAS (9x +- 1, 11x +- 1, 13x +- 1)
+==============================================================================================
+
+(3A) Mean-Field Dimension gamma_MF(a) > 0 (2^g = 1 + a^{g-1}) & Certified Pure-Integer Witnesses for 9, 11, 13:
+  * For composite a = 9 = 3^2, the smallest unit-closed modulus is N = 27 (M = 3, ONLY 18 vars — smaller than 5x+-1's 20!)!
+  * ALL 6 pure-integer certificates (W_lhs = 100,000) pass STRICTLY for BOTH ax+1 (B_0=0) & ax-1 (O(1) B_0),
+    proving UNCONDITIONAL n^theta drop >= c X^{theta + gamma_a*(1-theta)} / (log_2 X + 1) even for 9x, 11x, 13x +- 1!
+
+      map gamma_MF      (N, M) |dom| | exact g_*   cert g  (q,d_a) (xmin,tmin) |  min(RHS-LHS) sqrt(n) exp
+    9x+-1  0.25811      (27,3)    18 |   0.12231     3/25   (6,13)     (50,34) |      +774,390      0.5600
+    9x+-1  0.25811    (243,27)   162 |   0.15410     3/20   (6,13)     (50,34) |      +842,875      0.5750
+   11x+-1  0.19585    (121,11)   110 |   0.09018    9/100  (11,27)     (27,53) |        +5,952      0.5450
+   11x+-1  0.19585  (1331,121) 1,210 |   0.11733   11/100  (11,27)     (27,53) |      +933,104      0.5550
+   13x+-1  0.15721    (169,13)   156 |   0.07361    7/100  (10,27)    (253,80) |      +911,369      0.5350
+   13x+-1  0.15721  (2197,169) 2,028 |   0.09810    9/100  (10,27)    (253,80) |    +1,217,632      0.5450
+
+==============================================================================================
+[CX4] MISSING 2-ADIC VALUATIONS OF S_a(z) vs CENTERED D_a(z) = (a-2)(J^{(a)}(z)+z)+1 (Z/2^{16}Z)
+==============================================================================================
+
+(4A) CRITICAL TRAP ON NAIVE S_a(z) = J^{(a)}(z) + z + 1 & MASTER IDENTITY FOR CENTERED D_a(z):
+  * Because J^{(a)}(0) = -1/(a-2) != -1 for a > 3:
+      - For ALL a == 1 (mod 4) (5, 9, 13, 17): Phi_a swaps 1 <-> 3 (mod 4) ==> J^{(a)}(z) + z == 1 (mod 4),
+        so v_2(S_a(z)) == 1 FOR 100% OF Z_2 (65,536/65,536 — ALL v_2 != 1 are forbidden!)!
+      - For a == 3 (mod 4), a > 3 (7, 11, 15): S_a(0) = (a-3)/(a-2) has finite valuation v_2(a-3) (11,15: ONLY {2,3}!).
+  * TRUE CENTERED GENERALIZATION D_a(z) := (a - 2)*(J^{(a)}(z) + z) + 1 (D_a(0) == 0, D_a(J^{(a)}(z)) == D_a(z)):
+      a^m * D_a(2^m * w) == 2^m * D_a(w) + 2^m * (a^m - 1) * (a - 2) * w   (verified 100% on Z/2^{16}Z, m=1..6!)
+    With e := v_2(a - 1), f := v_2(a + 1):
+      1. UNIVERSAL PREFIX + GAP: {0, ..., e} AND e + 2 NEVER occur (first 50% atom ALWAYS at v_2 = e + 1)!
+      2. SECOND GAP WHENEVER max(e, f) >= 3: e + 4 NEVER occurs (a=7,9,15,17 skip 5, 7, 5, 8!)
+      3. SAME (e, f) = (1, 2) => IDENTICAL GAPS: a = 11 has the EXACT SAME 4 gaps [0, 1, 3, 7] as a = 3!
+
+   a  (e,f) |   naive S_a occurring v_2 |  centered D_a missing v_2 in [0..15] | first 3 D_a atoms
+   3  (1,2) |        [2, 4, 5, 6]..(12) |                         [0, 1, 3, 7] | 2:1/2, 4:1/4, 5:1/8
+   5  (2,1) |                       [1] |                     [0, 1, 2, 4, 10] | 3:1/2, 5:1/4, 6:1/8
+   7  (1,3) |         [2, 4, 6, 8]..(7) |                  [0, 1, 3, 5, 7, 13] | 2:1/2, 4:1/4, 6:1/8
+   9  (3,1) |                       [1] |               [0, 1, 2, 3, 5, 7, 13] | 4:1/2, 6:1/4, 8:1/8
+  11  (1,2) |                    [2, 3] |                         [0, 1, 3, 7] | 2:1/2, 4:1/4, 5:1/8
+  13  (2,1) |                       [1] |                 [0, 1, 2, 4, 10, 12] | 3:1/2, 5:1/4, 6:1/8
+  15  (1,4) |                    [2, 3] |                  [0, 1, 3, 5, 9, 13] | 2:1/2, 4:1/4, 6:1/8
+  17  (4,1) |                       [1] |            [0, 1, 2, 3, 4, 6, 8, 14] | 5:1/2, 7:1/4, 9:1/8
+
+[ALL ASSERTIONS PASSED] Total runtime: 1.22s

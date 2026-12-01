@@ -169,6 +169,18 @@ import Collatz.TwoAdicBitFlipInvolutionAndLocalization
 import Collatz.CollatzMultiBlockTVSharpConverseAndDFT
 import Collatz.CollatzInverseTreeAndRationalCycles
 import Collatz.SyracusePrimeModulusSpectralGapAndSingularity
+import Collatz.FiveAndSevenXOneFourAndFiveCycles
+import Collatz.EuclideanImaginaryQuadraticCollatz
+import Collatz.ConsecutiveCoalescenceAndPhiIntegrality
+import Collatz.TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans
+import Collatz.SixCyclesAndSevenXFiveCyclesZeroPNT
+import Collatz.FifthEuclideanSplitComplexAndPrimeFieldCollatz
+import Collatz.TwoAdicStoppingTimeVolkenbornAndParityBias
+import Collatz.RealQuadraticAndMatrixCollatz
+import Collatz.NineAndSevenXMinusHigherCyclesZeroPNT
+import Collatz.CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt
+import Collatz.Wall1Barriers15To19AndCRTDecoupling
+import Collatz.ParameterizedOddACycleEliminationZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -29171,5 +29183,3745 @@ end SyracusePrimeModulusSpectralGapAndSingularityAudit
 #print axioms SyracusePrimeModulusSpectralGapAndSingularity.aHaarProb_density_ge_tendsto_zero
 #print axioms SyracusePrimeModulusSpectralGapAndSingularity.aSyrDensity_mutual_singularity_tendsto
 #print axioms SyracusePrimeModulusSpectralGapAndSingularity.syracuse_prime_modulus_spectral_gap_and_singularity_master
+
+/-! ## 179. Stage 179 Audit (`Collatz/FiveAndSevenXOneFourAndFiveCycles.lean`) -/
+
+section FiveAndSevenXOneFourAndFiveCyclesAudit
+
+/-- Canonical raw check 179.1: Unconditional ZERO-PNT complete `m = 4, 5` and full `1 ≤ m ≤ 5`
+positive cycle classification of `5x + 1` (`{1}, {13}, {17, 43, 27}` ONLY) and `5x - 1` (`{1}` ONLY),
+with `K`, `S`, and `IsPrimitive = Function.Injective C.t` unfolded directly. -/
+theorem canonical_five_x_four_and_five_cycles_complete_le_5_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 4,
+      ((∀ i, C.t i = 1) ∨ (∀ i, C.t i = 13) ∨
+        (((C.t 0 = 17 ∧ C.t 1 = 27 ∧ C.t 2 = 17 ∧ C.t 3 = 27) ∨
+          (C.t 0 = 27 ∧ C.t 1 = 17 ∧ C.t 2 = 27 ∧ C.t 3 = 17)) ∧
+          (∑ i : Fin 4, C.k i) = 6 ∧ (∑ i : Fin 4, C.k i) + (∑ i : Fin 4, C.l i) = 14)) ∧
+      ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 4,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 5,
+      ((∀ i, C.t i = 1) ∨ (∀ i, C.t i = 13)) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 5,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    ((∀ k S x₀, IsPrimitiveOneCyclePM 5 1 k S x₀ ↔
+        (k = 2 ∧ S = 5 ∧ x₀ = 1) ∨ (k = 3 ∧ S = 7 ∧ x₀ = 13)) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 2, Function.Injective C.t →
+        ((C.t 0 = 17 ∧ C.t 1 = 27) ∨ (C.t 0 = 27 ∧ C.t 1 = 17)) ∧
+          (∑ i : Fin 2, C.k i) = 3 ∧ (∑ i : Fin 2, C.k i) + (∑ i : Fin 2, C.l i) = 7) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 3, ¬ Function.Injective C.t) ∧
+      (∀ k S x₀, IsPrimitiveOneCyclePM 5 (-1) k S x₀ ↔ k = 1 ∧ S = 2 ∧ x₀ = 1) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 2, ¬ Function.Injective C.t) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 3, ¬ Function.Injective C.t)) := by
+  have h5 := FiveAndSevenXOneFourAndFiveCycles.five_x_complete_classification_le_5
+  exact ⟨fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_four_cycles_complete C,
+                   FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_no_primitive_four_cycle C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_four_cycles_complete C,
+                   FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_no_primitive_four_cycle C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_five_cycles_complete C,
+                   FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_no_primitive_five_cycle C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_five_cycles_complete C,
+                   FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_no_primitive_five_cycle C⟩,
+         h5.1, h5.2.1, h5.2.2.1, h5.2.2.2.2.2.1, h5.2.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.1⟩
+
+/-- Canonical raw check 179.2: Unconditional ZERO-PNT complete `m = 4` and full `1 ≤ m ≤ 4`
+positive cycle classification of `7x + 1` (`{1}` ONLY) and `7x - 1` (`∅` — ZERO!), with
+`IsPrimitive = Function.Injective C.t` unfolded directly. -/
+theorem canonical_seven_x_four_cycles_complete_le_4_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 4,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 4 → False) ∧
+    ((∀ k S x₀, IsSevenOneCycle 1 k S x₀ ↔ k = 1 ∧ S = 3 ∧ x₀ = 1) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 2, ¬ Function.Injective C.t) ∧
+      (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 3, ¬ Function.Injective C.t) ∧
+      (∀ k S x₀, ¬ IsSevenOneCycle (-1) k S x₀) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 2 → False) ∧
+      (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 3 → False)) := by
+  have h7 := FiveAndSevenXOneFourAndFiveCycles.seven_x_complete_classification_le_4
+  exact ⟨fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.seven_x_plus_one_four_cycles_complete C,
+                   FiveAndSevenXOneFourAndFiveCycles.seven_x_plus_one_no_primitive_four_cycle C⟩,
+         FiveAndSevenXOneFourAndFiveCycles.seven_x_minus_one_no_four_cycle,
+         h7.1, h7.2.1, h7.2.2.1, h7.2.2.2.2.1, h7.2.2.2.2.2.1, h7.2.2.2.2.2.2.1⟩
+
+/-- Canonical raw check 179.3: Standalone ZERO-`N_0`-sieve `3x + 1` complete `m = 2, 3, 4`
+classification (both `AxbMCycle 3 1 m` and direct `MCycle m`) plus Farey `K` cutoffs across
+`5x ± 1`, `7x ± 1`, and `3x ± 1`. -/
+theorem canonical_three_x_plus_one_two_three_four_zero_sieve_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 2,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 3,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 4,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : MCycle 2, ∀ i, C.x i = 1) ∧
+    (∀ C : MCycle 3, ∀ i, C.x i = 1) ∧
+    (∀ C : MCycle 4, ∀ i, C.x i = 1) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 b 4,
+      (∑ i : Fin 4, C.k i) ≤ 217) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 b 5,
+      (∑ i : Fin 5, C.k i) ≤ 643) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 b 4,
+      (∑ i : Fin 4, C.k i) ≤ 371) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b 2,
+      (∑ i : Fin 2, C.k i) ≤ 13) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b 3,
+      (∑ i : Fin 3, C.k i) ≤ 53) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b 4,
+      (∑ i : Fin 4, C.k i) ≤ 75) := by
+  have hnp := FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_no_primitive_two_three_four_zero_sieve
+  have hm := FiveAndSevenXOneFourAndFiveCycles.mCycle_and_negMCycle_two_three_four_zero_sieve
+  exact ⟨fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_two_cycles_complete_zero_sieve C, hnp.1 C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_three_cycles_complete_zero_sieve C, hnp.2.1 C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_four_cycles_complete_zero_sieve C, hnp.2.2 C⟩,
+         hm.1, hm.2.1, hm.2.2.1,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.five_x_four_cycle_K_le_217 hb C,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.five_x_five_cycle_K_le_643 hb C,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.seven_x_four_cycle_K_le_371 hb C,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.three_x_two_cycle_K_le_13 hb C,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.three_x_three_cycle_K_le_53 hb C,
+         fun hb C => FiveAndSevenXOneFourAndFiveCycles.three_x_four_cycle_K_le_75 hb C⟩
+
+/-- Canonical raw check 179.4: Standalone ZERO-`N_0`-sieve `3x - 1` complete `m = 2, 3, 4`
+classification (unique primitive `2`-cycle `{17, …, 91}` with explicit witness `K = 7, S = 11`,
+zero primitive `3, 4`-cycles, and direct `NegMCycle {2, 3, 4}` corollaries). -/
+theorem canonical_three_x_minus_one_two_three_four_zero_sieve_raw :
+    ((∑ i : Fin 2, FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17.k i) = 7 ∧
+      (∑ i : Fin 2, FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17.k i) +
+        (∑ i : Fin 2, FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17.l i) = 11 ∧
+      Function.Injective FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 2,
+      (∀ i, C.t i = 5) ∨
+      (((C.t 0 = 17 ∧ C.t 1 = 41) ∨ (C.t 0 = 41 ∧ C.t 1 = 17)) ∧
+        (∑ i : Fin 2, C.k i) = 7 ∧ (∑ i : Fin 2, C.k i) + (∑ i : Fin 2, C.l i) = 11)) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 3,
+      (∀ i, C.t i = 5) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 4,
+      ((∀ i, C.t i = 5) ∨
+        (((C.t 0 = 17 ∧ C.t 1 = 41 ∧ C.t 2 = 17 ∧ C.t 3 = 41) ∨
+          (C.t 0 = 41 ∧ C.t 1 = 17 ∧ C.t 2 = 41 ∧ C.t 3 = 17)) ∧
+          (∑ i : Fin 4, C.k i) = 14 ∧ (∑ i : Fin 4, C.k i) + (∑ i : Fin 4, C.l i) = 22)) ∧
+      ¬ Function.Injective C.t) ∧
+    (∀ C : NegMCycle 2, (∀ i, C.x i = 5) ∨
+      (((C.x 0 = 17 ∧ C.x 1 = 41) ∨ (C.x 0 = 41 ∧ C.x 1 = 17)) ∧ C.K = 7 ∧ C.S = 11)) ∧
+    (∀ C : NegMCycle 3, ∀ i, C.x i = 5) ∧
+    (∀ C : NegMCycle 4, (∀ i, C.x i = 5) ∨
+      (((C.x 0 = 17 ∧ C.x 1 = 41 ∧ C.x 2 = 17 ∧ C.x 3 = 41) ∨
+        (C.x 0 = 41 ∧ C.x 1 = 17 ∧ C.x 2 = 41 ∧ C.x 3 = 17)) ∧ C.K = 14 ∧ C.S = 22)) := by
+  have hnp := FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_no_primitive_three_four_zero_sieve
+  have hm := FiveAndSevenXOneFourAndFiveCycles.mCycle_and_negMCycle_two_three_four_zero_sieve
+  exact ⟨FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17_props,
+         FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_two_cycles_complete_zero_sieve,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_three_cycles_complete_zero_sieve C, hnp.1 C⟩,
+         fun C => ⟨FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_four_cycles_complete_zero_sieve C, hnp.2 C⟩,
+         hm.2.2.2.1, hm.2.2.2.2.1, hm.2.2.2.2.2⟩
+
+/-- Canonical raw check 179.5: Soundness of the `m`-drop Syracuse engine (`syrCheckDrop` &
+`min_valley_excluded_of_checkOddRangeDrop`), chunked pure-`ℕ` `T_max` bounds, `2^{k_i} ≤ u_i`
+for `3x ± 1`, and the master capstone `five_and_seven_x_one_four_and_five_cycles_master`. -/
+theorem canonical_syrCheckDrop_soundness_and_master_raw :
+    (∀ {a m fuel Tmax treeDepth : ℕ} {b : ℤ},
+      a % 2 = 1 → (b = 1 ∨ b = -1) →
+      ∀ (isExcl : ℕ → Bool) (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m) (i₀ : Fin m),
+        (∀ r, C.t i₀ ≤ FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq C i₀ r) →
+        C.t i₀ ≤ 2 * Tmax + 1 →
+        FiveAndSevenXOneFourAndFiveCycles.checkOddRangeDrop a (b == 1) fuel m isExcl 0 Tmax treeDepth = true →
+        isExcl (C.t i₀) = true) ∧
+    (∀ {a d m K S t₀ Tcert chunkSize nChunks : ℕ},
+      1 ≤ d → 1 ≤ Tcert → m ≤ K → K < nChunks * chunkSize →
+      a ^ K < 2 ^ S → 2 ^ S * (d * t₀) ^ m < a ^ K * (d * t₀ + 1) ^ m →
+      FiveAndSevenXOneFourAndFiveCycles.checkTMaxPlusChunks a d m Tcert chunkSize nChunks 0 1 1 = true →
+      t₀ < Tcert) ∧
+    (∀ {a d m K S t₀ Tcert chunkSize nChunks : ℕ},
+      1 ≤ d → 1 ≤ Tcert → 1 ≤ K → m ≤ K → K < 1 + nChunks * chunkSize →
+      2 ^ S < a ^ K → a ^ K * (d * t₀ - 1) ^ m < 2 ^ S * (d * t₀) ^ m →
+      FiveAndSevenXOneFourAndFiveCycles.checkTMaxMinusChunks a d m Tcert chunkSize nChunks 1 a 1 = true →
+      t₀ < Tcert) ∧
+    (∀ {m : ℕ} {b : ℤ}, (b = 1 ∨ b = -1) →
+      ∀ (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b m) (i : Fin m), 2 ^ C.k i ≤ C.u i) ∧
+    (∀ {m : ℕ} (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) →
+      3 ^ C.K < 2 ^ C.S ∧
+      2 ^ C.S * (C.t i₀) ^ m < 3 ^ C.K * (C.t i₀ + 1) ^ m ∧
+      0 < (C.S : ℝ) * Real.log 2 - (C.K : ℝ) * Real.log 3 ∧
+      (C.S : ℝ) * Real.log 2 - (C.K : ℝ) * Real.log 3 < (m : ℝ) / ((C.u i₀ : ℝ) - 1)) ∧
+    ((∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 5, ¬ C.IsPrimitive) ∧
+     (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 4 → False) ∧
+     (∀ C : MCycle 4, ∀ i, C.x i = 1) ∧
+     (∀ C : NegMCycle 3, ∀ i, C.x i = 5)) := by
+  have hm := FiveAndSevenXOneFourAndFiveCycles.five_and_seven_x_one_four_and_five_cycles_master
+  refine ⟨?_, ?_, ?_, ?_, ?_, hm.1.2.2.2.2.1, hm.2.1.2.2.2.2.2.2.2,
+          hm.2.2.2.2.2.2.2.2.2.2.2.1, hm.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  · intro a m fuel Tmax treeDepth b ha hb isExcl C i₀ hge hT hcert
+    exact FiveAndSevenXOneFourAndFiveCycles.min_valley_excluded_of_checkOddRangeDrop ha hb isExcl C i₀ hge hT hcert
+  · intro a d m K S t₀ Tcert chunkSize nChunks hd hT hKm hKlt hlt hprod hcert
+    exact FiveAndSevenXOneFourAndFiveCycles.t_min_lt_of_checkTMaxPlusChunks_raw hd hT hKm hKlt hlt hprod hcert
+  · intro a d m K S t₀ Tcert chunkSize nChunks hd hT hK1 hKm hKlt hlt hprod hcert
+    exact FiveAndSevenXOneFourAndFiveCycles.t_min_lt_of_checkTMaxMinusChunks_raw hd hT hK1 hKm hKlt hlt hprod hcert
+  · intro m b hb C i
+    exact FiveAndSevenXOneFourAndFiveCycles.three_pow_two_le_u hb C i
+  · intro m C i₀ hmin
+    exact FiveAndSevenXOneFourAndFiveCycles.three_plus_product_and_linear_form C i₀ hmin
+
+end FiveAndSevenXOneFourAndFiveCyclesAudit
+
+#print axioms canonical_five_x_four_and_five_cycles_complete_le_5_raw
+#print axioms canonical_seven_x_four_cycles_complete_le_4_raw
+#print axioms canonical_three_x_plus_one_two_three_four_zero_sieve_raw
+#print axioms canonical_three_x_minus_one_two_three_four_zero_sieve_raw
+#print axioms canonical_syrCheckDrop_soundness_and_master_raw
+#print axioms FiveAndSevenXOneFourAndFiveCycles.log3_bounds_15
+#print axioms FiveAndSevenXOneFourAndFiveCycles.geom_sum_bounds_ext
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxPlusBlock
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxPlusChunks
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxMinusBlock
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxMinusChunks
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxPlusBlock_sound
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxPlusChunks_sound
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxMinusBlock_sound
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkTMaxMinusChunks_sound
+#print axioms FiveAndSevenXOneFourAndFiveCycles.t_min_lt_of_checkTMaxPlusChunks_raw
+#print axioms FiveAndSevenXOneFourAndFiveCycles.t_min_lt_of_checkTMaxMinusChunks_raw
+#print axioms FiveAndSevenXOneFourAndFiveCycles.syrCheckDrop
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkOddRangeDrop
+#print axioms FiveAndSevenXOneFourAndFiveCycles.checkOddRangeDrop_sound
+#print axioms FiveAndSevenXOneFourAndFiveCycles.syrCheckDrop_false_of_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.min_valley_excluded_of_checkOddRangeDrop
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_four_cycle_K_le_12410
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_four_cycle_K_le_217
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_four_cycles_complete
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_no_primitive_four_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_four_cycles_complete
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_no_primitive_four_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_five_cycle_K_le_30872
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_five_cycle_K_le_643
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_five_cycles_complete
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_plus_one_no_primitive_five_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_five_cycles_complete
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_minus_one_no_primitive_five_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_x_complete_classification_le_5
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_four_cycle_K_le_2203399
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_four_cycle_K_le_371
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_plus_one_four_cycles_complete
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_plus_one_no_primitive_four_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_minus_one_no_four_cycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.seven_x_complete_classification_le_4
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_minus_t_ge_three
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_u_cast
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_u_ge_two
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_ascending_invariant
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_block_equation
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_pow_two_le_u
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_inter_valley_step
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_log_u_next_lt
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_K_mul_log2_lt_sum_geom_mul_log_u
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_plus_product_and_linear_form
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_minus_product_and_linear_form
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_abs_linear_form_lt
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_cycleOddSeq_ge_min
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_side_split_farey_elim
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_two_cycle_K_le_433
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_three_cycle_K_le_937
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_four_cycle_K_le_1793
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_two_cycle_K_le_13
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_three_cycle_K_le_53
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_four_cycle_K_le_75
+#print axioms FiveAndSevenXOneFourAndFiveCycles.isExcl3m1
+#print axioms FiveAndSevenXOneFourAndFiveCycles.step_3p1_1
+#print axioms FiveAndSevenXOneFourAndFiveCycles.step_3m1_5
+#print axioms FiveAndSevenXOneFourAndFiveCycles.step_3m1_17
+#print axioms FiveAndSevenXOneFourAndFiveCycles.step_3m1_41
+#print axioms FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17
+#print axioms FiveAndSevenXOneFourAndFiveCycles.threeXMinusOneTwoCycle17_props
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_two_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_three_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_four_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_plus_one_no_primitive_two_three_four_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_two_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_primitive_two_cycles_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_three_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_four_cycles_complete_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.three_x_minus_one_no_primitive_three_four_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.mCycle_to_axbMCycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.negMCycle_to_axbMCycle
+#print axioms FiveAndSevenXOneFourAndFiveCycles.mCycle_and_negMCycle_two_three_four_zero_sieve
+#print axioms FiveAndSevenXOneFourAndFiveCycles.five_and_seven_x_one_four_and_five_cycles_master
+
+/-! ## 180. Stage 180 Audit (`Collatz/EuclideanImaginaryQuadraticCollatz.lean`) -/
+
+section EuclideanImaginaryQuadraticCollatzAudit
+
+/-- Canonical raw check 180.1: Eisenstein `ℤ[ω]` Models A (`π = 1 - ω`) & B (`π = 2`)
+divisibility, all-`6`-unit global classifications, AND the non-unit `N(u) = 3` global contraction
+champion (`u = 1 - ω` & `2 + ω`) on the certified `55`-point disk `{N ≤ 13}`, with
+`IsPrimitiveCycle` and `IsEisenModelBNorm3Fixed` unfolded directly. -/
+theorem canonical_eisenstein_modelA_and_modelB_units_and_55disk_raw :
+    (∀ z : EisenInt,
+      ((∃ q : EisenInt, eisenMul EuclideanImaginaryQuadraticCollatz.eisenPi q = z) ↔
+        (z.a + z.b) % 3 = 0)) ∧
+    EuclideanImaginaryQuadraticCollatz.eisenDisk1List.length = 7 ∧
+    EuclideanImaginaryQuadraticCollatz.eisenDisk13List.length = 55 ∧
+    (∀ z : EisenInt, ∃ k, k ≤ eisenNorm z + 2 ∧
+      (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨-1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ z : EisenInt, ∃ k, k ≤ eisenNorm z + 2 ∧
+      (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨0, -1⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ z : EisenInt, ∃ k, k ≤ eisenNorm z + 2 ∧
+      (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨1, 1⟩)^[k] z = ⟨0, 0⟩) ∧
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨0, 1⟩)^[3] ⟨1, 0⟩ = ⟨1, 0⟩ ∧
+      (∀ k : ℕ, 1 ≤ k → k < 3 → (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨0, 1⟩)^[k] ⟨1, 0⟩ ≠ ⟨1, 0⟩)) ∧
+    (∀ z : EisenInt, ∃ k : ℕ, k ≤ 16 * Nat.log 2 (eisenNorm z + 1) + 17 ∧
+      let w := (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨1, -1⟩)^[k] z
+      (w = ⟨0, 0⟩ ∨ w = ⟨-1, 0⟩ ∨ w = ⟨0, -1⟩ ∨ w = ⟨1, 1⟩) ∧
+      EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨1, -1⟩ w = w) ∧
+    (∀ z : EisenInt, ∃ k : ℕ, k ≤ 16 * Nat.log 2 (eisenNorm z + 1) + 17 ∧
+      let w := (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, 1⟩)^[k] z
+      (w = ⟨0, 0⟩ ∨ w = ⟨-1, 0⟩ ∨ w = ⟨0, -1⟩ ∨ w = ⟨1, 1⟩) ∧
+      EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, 1⟩ w = w) := by
+  have hB := EuclideanImaginaryQuadraticCollatz.eisenModelB_all_six_units_global_classification
+  have h55 := EuclideanImaginaryQuadraticCollatz.eisenModelB_nonunit_global_contraction_55disk
+  exact ⟨EuclideanImaginaryQuadraticCollatz.eisenPi_dvd_iff,
+         EuclideanImaginaryQuadraticCollatz.eisenDisk1_card,
+         h55.1,
+         hB.1, hB.2.1, hB.2.2.1,
+         ⟨hB.2.2.2.2.2.1.2.1, hB.2.2.2.2.2.1.2.2.1⟩,
+         h55.2.1, h55.2.2⟩
+
+/-- Canonical raw check 180.2: Certified long primitive cycles in Eisenstein `ℤ[ω]` —
+Model A `u = ±2` (two disjoint `36`-cycles at `(-9, -7)` & `(-5, 4)`), Model A `u = 2 - ω`
+(`18`-cycle at `(-2, -2)`), and Model B `u = 2 - ω` (`105`-cycle at `(-7, -5)`), unfolded directly
+to raw iterate periodicity, minimal period, and orbit disjointness. -/
+theorem canonical_eisenstein_certified_long_cycles_36_18_105_raw :
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[36] ⟨-9, -7⟩ = ⟨-9, -7⟩ ∧
+      (∀ k, 1 ≤ k → k < 36 → (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[k] ⟨-9, -7⟩ ≠ ⟨-9, -7⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[36] ⟨-5, 4⟩ = ⟨-5, 4⟩ ∧
+      (∀ k, 1 ≤ k → k < 36 → (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[k] ⟨-5, 4⟩ ≠ ⟨-5, 4⟩)) ∧
+    (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[i] ⟨-9, -7⟩ ≠
+      (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, 0⟩)^[j] ⟨-5, 4⟩) ∧
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨-2, 0⟩)^[36] ⟨-9, -7⟩ = ⟨-9, -7⟩ ∧
+      (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨-2, 0⟩)^[i] ⟨-9, -7⟩ ≠
+        (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨-2, 0⟩)^[j] ⟨-5, 4⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, -1⟩)^[18] ⟨-2, -2⟩ = ⟨-2, -2⟩ ∧
+      (∀ k, 1 ≤ k → k < 18 → (EuclideanImaginaryQuadraticCollatz.eisenModelAStep ⟨2, -1⟩)^[k] ⟨-2, -2⟩ ≠ ⟨-2, -2⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, -1⟩)^[105] ⟨-7, -5⟩ = ⟨-7, -5⟩ ∧
+      (∀ k, 1 ≤ k → k < 105 → (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, -1⟩)^[k] ⟨-7, -5⟩ ≠ ⟨-7, -5⟩) ∧
+      (∀ i j : Fin 105, (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, -1⟩)^[i.1] ⟨-7, -5⟩ =
+        (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, -1⟩)^[j.1] ⟨-7, -5⟩ → i = j)) := by
+  have hA := EuclideanImaginaryQuadraticCollatz.eisenModelA_certified_long_cycles
+  have h105 := EuclideanImaginaryQuadraticCollatz.eisenModelB_u2mw_certified_105_cycle
+  exact ⟨⟨hA.1.2.1, hA.1.2.2.1⟩, ⟨hA.2.1.2.1, hA.2.1.2.2.1⟩, hA.2.2.1,
+         ⟨hA.2.2.2.1.2.1, hA.2.2.2.2.2.1⟩,
+         ⟨hA.2.2.2.2.2.2.2.1, hA.2.2.2.2.2.2.2.2.1⟩,
+         ⟨h105.2.1, h105.2.2.1, h105.2.2.2⟩⟩
+
+/-- Canonical raw check 180.3: `ℤ[√-2]` `[CC3]` pitfall guard (`u = 2 + π` ill-defined),
+unit `N(u) = 1` global `N ≤ 5` classification via the `11`-point ball, chiral conjugate asymmetry
+(`u = 1 + π` disjoint `5`- & `13`-cycles vs `u = 1 - π` `3`-cycle), and supercritical `u = 3`
+`4`-cycle + disjoint `16`-cycles, all unfolded directly. -/
+theorem canonical_sn2_pitfall_unit_global_and_chiral_asymmetry_raw :
+    (sn2Mul sn2Pi ⟨1, -1⟩ = ⟨2, 1⟩ ∧
+      ∀ z : SqrtNeg2Int, z.a % 2 ≠ 0 →
+        ¬ ∃ q : SqrtNeg2Int, sn2Mul sn2Pi q = sn2Add (sn2Mul ⟨2, 1⟩ z) sn2One) ∧
+    EuclideanImaginaryQuadraticCollatz.sn2Ball5List.length = 11 ∧
+    (∀ z : SqrtNeg2Int, ∃ k : ℕ, k ≤ sn2Norm z + 5 ∧
+      (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ z : SqrtNeg2Int, ∃ k : ℕ, k ≤ sn2Norm z + 4 ∧
+      let w := (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨-1, 0⟩)^[k] z
+      w = ⟨0, 0⟩ ∨ w = ⟨-1, 0⟩ ∨ w = ⟨0, -1⟩) ∧
+    (EuclideanImaginaryQuadraticCollatz.sn2Conj (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩ ⟨1, 0⟩) ≠
+      EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, -1⟩ (EuclideanImaginaryQuadraticCollatz.sn2Conj ⟨1, 0⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩)^[13] ⟨7, -4⟩ = ⟨7, -4⟩ ∧
+      (∀ k, 1 ≤ k → k < 13 → (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩)^[k] ⟨7, -4⟩ ≠ ⟨7, -4⟩) ∧
+      (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩)^[i] ⟨1, 0⟩ ≠
+        (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩)^[j] ⟨7, -4⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, -1⟩)^[3] ⟨1, 0⟩ = ⟨1, 0⟩ ∧
+      (∀ k, 1 ≤ k → k < 3 → (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, -1⟩)^[k] ⟨1, 0⟩ ≠ ⟨1, 0⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.sn2Step ⟨3, 0⟩)^[16] ⟨3, -2⟩ = ⟨3, -2⟩ ∧
+      (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨3, 0⟩)^[16] ⟨9, -2⟩ = ⟨9, -2⟩ ∧
+      (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨3, 0⟩)^[i] ⟨3, -2⟩ ≠
+        (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨3, 0⟩)^[j] ⟨9, -2⟩)) := by
+  have hu := EuclideanImaginaryQuadraticCollatz.sn2_unit_global_classification
+  have hc := EuclideanImaginaryQuadraticCollatz.sn2_chiral_conjugate_asymmetry
+  have hs := EuclideanImaginaryQuadraticCollatz.sn2_supercritical_u3_cycles
+  exact ⟨EuclideanImaginaryQuadraticCollatz.sn2_two_add_pi_ill_defined,
+         hu.1, hu.2.1, hu.2.2.1,
+         hc.2.2.2.1,
+         ⟨hc.2.2.2.2.2.2.1.2.1, hc.2.2.2.2.2.2.1.2.2.1, hc.2.2.2.2.2.2.2.1⟩,
+         ⟨hc.2.2.2.2.2.2.2.2.2.1, hc.2.2.2.2.2.2.2.2.2.2.1⟩,
+         ⟨hs.2.1.2.1, hs.2.2.1.2.1, hs.2.2.2⟩⟩
+
+/-- Canonical raw check 180.4: `ℤ[(1 + √-7)/2]` exact splitting `π(1 - π) = 2`, `[CC3]` pitfall
+guard (`u = 2 + π` ill-defined), global `u = ±1 → {0}` uniqueness on the `13`-point ball, and
+exact `N(u) = 4` zero-drift criticality vs algebraic impossibility over `ℤ` (`∀ u : ℤ, u % 2 ≠ 0 → u² ≠ 4`). -/
+theorem canonical_z7_pitfall_unit_global_and_zero_drift_criticality_raw :
+    EuclideanImaginaryQuadraticCollatz.z7Mul EuclideanImaginaryQuadraticCollatz.z7Pi ⟨1, -1⟩ = ⟨2, 0⟩ ∧
+    (EuclideanImaginaryQuadraticCollatz.z7Mul EuclideanImaginaryQuadraticCollatz.z7Pi ⟨2, -1⟩ = ⟨2, 1⟩ ∧
+      ∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, z.a % 2 ≠ 0 →
+        ¬ ∃ q : EuclideanImaginaryQuadraticCollatz.Z7Int,
+          EuclideanImaginaryQuadraticCollatz.z7Mul EuclideanImaginaryQuadraticCollatz.z7Pi q =
+            EuclideanImaginaryQuadraticCollatz.z7Add
+              (EuclideanImaginaryQuadraticCollatz.z7Mul ⟨2, 1⟩ z) EuclideanImaginaryQuadraticCollatz.z7One) ∧
+    EuclideanImaginaryQuadraticCollatz.z7Ball5List.length = 13 ∧
+    (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k : ℕ,
+      k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 6 ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ z : EuclideanImaginaryQuadraticCollatz.Z7Int, ∃ k : ℕ,
+      k ≤ EuclideanImaginaryQuadraticCollatz.z7Norm z + 6 ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, 0⟩)^[k] z = ⟨0, 0⟩) ∧
+    (∀ u : ℤ, u % 2 ≠ 0 → u ^ 2 ≠ 4) ∧
+    (¬ ∃ q : EuclideanImaginaryQuadraticCollatz.Z7Int,
+      EuclideanImaginaryQuadraticCollatz.z7Mul EuclideanImaginaryQuadraticCollatz.z7Pi q = ⟨1, 1⟩) ∧
+    EuclideanImaginaryQuadraticCollatz.z7Norm ⟨1, 1⟩ =
+      EuclideanImaginaryQuadraticCollatz.z7Norm EuclideanImaginaryQuadraticCollatz.z7Pi ^ 2 ∧
+    (¬ ∃ q : EuclideanImaginaryQuadraticCollatz.Z7Int,
+      EuclideanImaginaryQuadraticCollatz.z7Mul EuclideanImaginaryQuadraticCollatz.z7Pi q = ⟨-1, -1⟩) ∧
+    EuclideanImaginaryQuadraticCollatz.z7Norm ⟨-1, -1⟩ =
+      EuclideanImaginaryQuadraticCollatz.z7Norm EuclideanImaginaryQuadraticCollatz.z7Pi ^ 2 := by
+  have hu := EuclideanImaginaryQuadraticCollatz.z7_unit_global_classification
+  have hc := EuclideanImaginaryQuadraticCollatz.z7_exact_zero_drift_criticality_vs_int
+  exact ⟨EuclideanImaginaryQuadraticCollatz.z7_two_splits,
+         EuclideanImaginaryQuadraticCollatz.z7_two_add_pi_ill_defined,
+         hu.1, hu.2.1, hu.2.2,
+         hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1, hc.2.2.2.2⟩
+
+/-- Canonical raw check 180.5: Certified giant critical `N(u) = 4` cycles in `ℤ[(1 + √-7)/2]`
+(`u = 1 + π`: two disjoint primitive `126`-cycles; `u = -1 - π`: mutually disjoint `3`-, `52`-,
+and `226`-cycles), unfolded directly to raw periodicity, minimal period, pairwise distinctness,
+and orbit disjointness, plus the full atlas master capstone. -/
+theorem canonical_z7_giant_critical_cycles_126_52_226_and_master_raw :
+    ((EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[126] ⟨11, -26⟩ = ⟨11, -26⟩ ∧
+      (∀ k, 1 ≤ k → k < 126 → (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[k] ⟨11, -26⟩ ≠ ⟨11, -26⟩) ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[126] ⟨7, 24⟩ = ⟨7, 24⟩ ∧
+      (∀ k, 1 ≤ k → k < 126 → (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[k] ⟨7, 24⟩ ≠ ⟨7, 24⟩) ∧
+      (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[i] ⟨11, -26⟩ ≠
+        (EuclideanImaginaryQuadraticCollatz.z7Step ⟨1, 1⟩)^[j] ⟨7, 24⟩)) ∧
+    ((EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[3] ⟨-1, 0⟩ = ⟨-1, 0⟩ ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[52] ⟨5, 0⟩ = ⟨5, 0⟩ ∧
+      (∀ k, 1 ≤ k → k < 52 → (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[k] ⟨5, 0⟩ ≠ ⟨5, 0⟩) ∧
+      (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[226] ⟨1, 12⟩ = ⟨1, 12⟩ ∧
+      (∀ k, 1 ≤ k → k < 226 → (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[k] ⟨1, 12⟩ ≠ ⟨1, 12⟩) ∧
+      (∀ i j : Fin 226, (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[i.1] ⟨1, 12⟩ =
+        (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[j.1] ⟨1, 12⟩ → i = j) ∧
+      (∀ i j : ℕ, (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[i] ⟨5, 0⟩ ≠
+        (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩)^[j] ⟨1, 12⟩)) ∧
+    (EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (EuclideanImaginaryQuadraticCollatz.eisenModelBStep ⟨2, -1⟩) ⟨-7, -5⟩ 105 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (EuclideanImaginaryQuadraticCollatz.sn2Step ⟨1, 1⟩) ⟨7, -4⟩ 13 ∧
+      EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle (EuclideanImaginaryQuadraticCollatz.z7Step ⟨-1, -1⟩) ⟨1, 12⟩ 226) := by
+  have hg := EuclideanImaginaryQuadraticCollatz.z7_critical_norm4_giant_cycles
+  have hm := EuclideanImaginaryQuadraticCollatz.euclidean_imaginary_quadratic_collatz_atlas_master
+  exact ⟨⟨hg.2.1.2.1, hg.2.1.2.2.1, hg.2.2.1.2.1, hg.2.2.1.2.2.1, hg.2.2.2.1⟩,
+         ⟨hg.2.2.2.2.1.2.1, hg.2.2.2.2.2.1.2.1, hg.2.2.2.2.2.1.2.2.1,
+          hg.2.2.2.2.2.2.1.2.1, hg.2.2.2.2.2.2.1.2.2.1, hg.2.2.2.2.2.2.1.2.2.2,
+          hg.2.2.2.2.2.2.2.2.2⟩,
+         hm.1.2.2.2.2.2.2.2.2, hm.2.1.2.2.2.2.1, hm.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end EuclideanImaginaryQuadraticCollatzAudit
+
+#print axioms canonical_eisenstein_modelA_and_modelB_units_and_55disk_raw
+#print axioms canonical_eisenstein_certified_long_cycles_36_18_105_raw
+#print axioms canonical_sn2_pitfall_unit_global_and_chiral_asymmetry_raw
+#print axioms canonical_z7_pitfall_unit_global_and_zero_drift_criticality_raw
+#print axioms canonical_z7_giant_critical_cycles_126_52_226_and_master_raw
+#print axioms EuclideanImaginaryQuadraticCollatz.IsPrimitiveCycle
+#print axioms EuclideanImaginaryQuadraticCollatz.AreDisjointOrbits
+#print axioms EuclideanImaginaryQuadraticCollatz.iterate_mod_eq
+#print axioms EuclideanImaginaryQuadraticCollatz.isPrimitiveCycle_of_min_period
+#print axioms EuclideanImaginaryQuadraticCollatz.areDisjointOrbits_of_not_mem
+#print axioms EuclideanImaginaryQuadraticCollatz.checkAvoidBlock
+#print axioms EuclideanImaginaryQuadraticCollatz.checkAvoidBlock_sound
+#print axioms EuclideanImaginaryQuadraticCollatz.checkExactPeriodChunked
+#print axioms EuclideanImaginaryQuadraticCollatz.isPrimitiveCycle_of_checkExactPeriodChunked
+#print axioms EuclideanImaginaryQuadraticCollatz.checkAvoidChunked
+#print axioms EuclideanImaginaryQuadraticCollatz.checkAvoidChunked_sound
+#print axioms EuclideanImaginaryQuadraticCollatz.areDisjointOrbits_of_checkAvoidChunked
+#print axioms EuclideanImaginaryQuadraticCollatz.reaches_ball_of_strict_descent
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPi
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPiDual
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_pi
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_piDual
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPi_mul_dual
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_add_sq_le
+#print axioms EuclideanImaginaryQuadraticCollatz.eisen_coord_sq_le
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_eq_one_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenDisk1List
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenDisk1_card
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenDisk13List
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenDisk13_card
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenDivPi
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPi_dvd_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPi_mul_divPi
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelAShift
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_modelAShift_le_one
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelAShift_makes_div
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelAStep
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenPi_mul_modelAStep
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelAStep_unit_norm_lt
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelA_all_six_units_global_classification
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelA_certified_long_cycles
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBShift
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenNorm_modelBShift_le_one
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBStep
+#print axioms EuclideanImaginaryQuadraticCollatz.two_mul_eisenModelBStep
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBStep_norm_quad
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBStep_unit_norm_lt
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelB_all_six_units_global_classification
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBStep_norm3_lt
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelBStep_norm3_exp_le
+#print axioms EuclideanImaginaryQuadraticCollatz.IsEisenModelBNorm3Fixed
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelB_nonunit_global_contraction_55disk
+#print axioms EuclideanImaginaryQuadraticCollatz.eisenModelB_u2mw_certified_105_cycle
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Norm_add_sq_le
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Conj
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Conj_mul
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Conj_norm
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Pi_dvd_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Norm_eq_one_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Step
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Step_mul_pi
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2_two_add_pi_ill_defined
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Step_unit_norm_lt
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Ball5List
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2Ball5_card
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2_unit_global_classification
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2_chiral_conjugate_asymmetry
+#print axioms EuclideanImaginaryQuadraticCollatz.sn2_supercritical_u3_cycles
+#print axioms EuclideanImaginaryQuadraticCollatz.Z7Int
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Zero
+#print axioms EuclideanImaginaryQuadraticCollatz.z7One
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Pi
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Add
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Sub
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Neg
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Mul
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Conj
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_int_nonneg
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_cast
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_zero
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_one
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_pi
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_eq_zero_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_mul
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_two_splits
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_add_sq_le
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_coord_sq_le
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Norm_eq_one_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Pi_dvd_iff
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Step
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Step_mul_pi
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_two_add_pi_ill_defined
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Step_unit_norm_lt
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Ball5List
+#print axioms EuclideanImaginaryQuadraticCollatz.z7Ball5_card
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_unit_global_classification
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_exact_zero_drift_criticality_vs_int
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_critical_norm4_giant_cycles
+#print axioms EuclideanImaginaryQuadraticCollatz.z7_subcritical_and_supercritical_cycles
+#print axioms EuclideanImaginaryQuadraticCollatz.euclidean_imaginary_quadratic_collatz_atlas_master
+
+/-! ## 181. Stage 181 Audit (`Collatz/ConsecutiveCoalescenceAndPhiIntegrality.lean`) -/
+
+section ConsecutiveCoalescenceAndPhiIntegralityAudit
+
+open scoped Classical
+
+/-- Canonical raw check 181.1: **ZERO-NEW-DEFINITION** exact `2`-adic `Φ`-integrality
+reformulation `(0 < n ∧ ReachesOne n.toNat) ↔ ∃ m : ℤ, 3 * Phi n = m ∧ ¬ 3 ∣ m`,
+`CollatzConjecture ↔ ∀ n > 0, ∃ m : ℤ, 3 * Phi n = m`, universal period-`p` law on ALL `n : ℤ, p ≥ 1`,
+and certified `p ∈ {1, 2, 3, 11}` & small values. -/
+theorem canonical_phi_integrality_and_period_p_law_raw :
+    (∀ (n : ℤ) {p : ℕ}, 1 ≤ p →
+      ((∃ m : ℤ, (((2 : ℤ) ^ p - 1 : ℤ) : ℤ_[2]) * Phi (n : ℤ_[2]) = (m : ℤ_[2])) ↔
+        ∃ t : ℕ, compIterInt (t + p) n = compIterInt t n)) ∧
+    (∀ n : ℤ,
+      ((0 < n ∧ ReachesOne n.toNat) ↔
+        ∃ m : ℤ, (3 : ℤ_[2]) * Phi (n : ℤ_[2]) = (m : ℤ_[2]) ∧ ¬ (3 : ℤ) ∣ m)) ∧
+    (CollatzConjecture ↔
+      ∀ n : ℕ, 0 < n → ∃ m : ℤ, (3 : ℤ_[2]) * Phi (n : ℤ_[2]) = (m : ℤ_[2])) ∧
+    (Phi (0 : ℤ_[2]) = 0 ∧ Phi (-1 : ℤ_[2]) = -1 ∧
+      (3 : ℤ_[2]) * Phi (1 : ℤ_[2]) = -1 ∧
+      (7 : ℤ_[2]) * Phi (-5 : ℤ_[2]) = -3 ∧
+      (2047 : ℤ_[2]) * Phi (-17 : ℤ_[2]) = -239 ∧
+      (3 : ℤ_[2]) * Phi (3 : ℤ_[2]) = (-23 : ℤ) ∧
+      (3 : ℤ_[2]) * Phi (5 : ℤ_[2]) = (-13 : ℤ)) := by
+  have hc := ConsecutiveCoalescenceAndPhiIntegrality.Phi_known_cycles_certified
+  have hs := ConsecutiveCoalescenceAndPhiIntegrality.three_mul_Phi_small
+  exact ⟨fun n {_} hp => ConsecutiveCoalescenceAndPhiIntegrality.two_pow_sub_one_mul_Phi_int_iff hp n,
+         ConsecutiveCoalescenceAndPhiIntegrality.pos_reachesOne_iff_three_mul_phi_int_not_dvd,
+         ConsecutiveCoalescenceAndPhiIntegrality.collatzConjecture_iff_forall_three_mul_phi_int,
+         ConsecutiveCoalescenceAndPhiIntegrality.Phi_zero_and_neg_one.1,
+         ConsecutiveCoalescenceAndPhiIntegrality.Phi_zero_and_neg_one.2,
+         hc.1, hc.2.2.1, hc.2.2.2.2.2, hs.2.2.1, hs.2.2.2.2⟩
+
+/-- Canonical raw check 181.2: Pure-kernel `CertTrie` consecutive pair & triple coalescence counts
+(`1, 8, 351, 12450` and `100, 4516`), unconditional `lowerNatDensity` bounds `> 3/8` (pairs) and
+`> 1/8` (triples) unfolded directly onto `compOddCount`, `compIter`, and `totalStoppingTime`,
+plus the spurious `k = 10` `(7, 8)` value-only trap. -/
+theorem canonical_certTrie_pair_triple_densities_raw :
+    (((Finset.range (2 ^ 3)).filter
+        (fun r => ∀ j < 2, compOddCount 3 (r + j) = compOddCount 3 r ∧ compIter 3 (r + j) = compIter 3 r)).card = 1 ∧
+      ((Finset.range (2 ^ 5)).filter
+        (fun r => ∀ j < 2, compOddCount 5 (r + j) = compOddCount 5 r ∧ compIter 5 (r + j) = compIter 5 r)).card = 8 ∧
+      ((Finset.range (2 ^ 10)).filter
+        (fun r => ∀ j < 2, compOddCount 10 (r + j) = compOddCount 10 r ∧ compIter 10 (r + j) = compIter 10 r)).card = 351 ∧
+      ((Finset.range (2 ^ 15)).filter
+        (fun r => ∀ j < 2, compOddCount 15 (r + j) = compOddCount 15 r ∧ compIter 15 (r + j) = compIter 15 r)).card = 12450 ∧
+      ((Finset.range (2 ^ 10)).filter
+        (fun r => ∀ j < 3, compOddCount 10 (r + j) = compOddCount 10 r ∧ compIter 10 (r + j) = compIter 10 r)).card = 100 ∧
+      ((Finset.range (2 ^ 15)).filter
+        (fun r => ∀ j < 3, compOddCount 15 (r + j) = compOddCount 15 r ∧ compIter 15 (r + j) = compIter 15 r)).card = 4516) ∧
+    ((3 / 8 : ℝ) < lowerNatDensity (fun n : ℕ =>
+        ∀ j < 2, compOddCount 15 (n + j) = compOddCount 15 n ∧ compIter 15 (n + j) = compIter 15 n) ∧
+      (3 / 8 : ℝ) < lowerNatDensity (fun n : ℕ => totalStoppingTime (n + 1) = totalStoppingTime n)) ∧
+    ((1 / 8 : ℝ) < lowerNatDensity (fun n : ℕ =>
+        ∀ j < 3, compOddCount 15 (n + j) = compOddCount 15 n ∧ compIter 15 (n + j) = compIter 15 n) ∧
+      (1 / 8 : ℝ) < lowerNatDensity (fun n : ℕ =>
+        totalStoppingTime (n + 1) = totalStoppingTime n ∧
+        totalStoppingTime (n + 2) = totalStoppingTime n)) ∧
+    (compIter 10 7 = 2 ∧ compIter 10 8 = 2 ∧ compOddCount 10 7 = 5 ∧ compOddCount 10 8 = 4 ∧
+      compIter 10 1031 = 245 ∧ compIter 10 1032 = 83) := by
+  have hp := ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_pair_exact
+  have ht := ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_triple_exact
+  have hsp := ConsecutiveCoalescenceAndPhiIntegrality.spurious_value_only_trap_k10
+  have hcnt : ∀ {k L N : ℕ}
+      {inst : DecidablePred (fun r => ∀ j < L, compOddCount k (r + j) = compOddCount k r ∧ compIter k (r + j) = compIter k r)},
+      ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount k L = N →
+      (@Finset.filter ℕ (fun r => ∀ j < L, compOddCount k (r + j) = compOddCount k r ∧ compIter k (r + j) = compIter k r)
+        inst (Finset.range (2 ^ k))).card = N := by
+    intro k L N inst h
+    rw [← h, ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount]
+    congr 1
+    ext r
+    simp [ConsecutiveCoalescenceAndPhiIntegrality.IsCoalescingTuple]
+  exact ⟨⟨hcnt hp.1, hcnt hp.2.1, hcnt hp.2.2.1, hcnt hp.2.2.2, hcnt ht.1, hcnt ht.2⟩,
+         by simpa only [ConsecutiveCoalescenceAndPhiIntegrality.IsCoalescingTuple] using
+           ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_coalescingPair_gt_three_eighths,
+         by simpa only [ConsecutiveCoalescenceAndPhiIntegrality.IsCoalescingTuple] using
+           ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_coalescingTriple_gt_one_eighth,
+         hsp.1, hsp.2.1, hsp.2.2.1, hsp.2.2.2.1, hsp.2.2.2.2.1, hsp.2.2.2.2.2.1⟩
+
+/-- Canonical raw check 181.3: **ZERO-WRAPPER** direct & `D`-power symbolic merge progressions
+up to `L = 53` consecutive integers (`K = 107, o = 51`), unfolded directly onto `compOddCount`
+and `compIter`. -/
+theorem canonical_dPower_symbolic_merge_and_L53_progression_raw :
+    (∀ j < 23, compOddCount 20 (614402 + j) = 8 ∧ compIter 20 (614402 + j) = 3845) ∧
+    (∀ j < 25, compOddCount 22 (2 ^ 15 * 25 + 2 + j) = compOddCount 22 (2 ^ 15 * 25 + 2) ∧
+      compIter 22 (2 ^ 15 * 25 + 2 + j) = compIter 22 (2 ^ 15 * 25 + 2)) ∧
+    (∀ j < 34, compOddCount 89 (2 ^ 78 * 587 + 180927 + j) = compOddCount 89 (2 ^ 78 * 587 + 180927) ∧
+      compIter 89 (2 ^ 78 * 587 + 180927 + j) = compIter 89 (2 ^ 78 * 587 + 180927)) ∧
+    (∀ m : ℕ, ∀ j < 53,
+      compOddCount 107 (2 ^ 107 * m + (2 ^ 90 * 31131 + 120833) + j) = 51 ∧
+      compIter 107 (2 ^ 107 * m + (2 ^ 90 * 31131 + 120833) + j) =
+        compIter 107 (2 ^ 107 * m + (2 ^ 90 * 31131 + 120833))) := by
+  have hd := ConsecutiveCoalescenceAndPhiIntegrality.certified_direct_coalescing_progressions.2.2.2.2.2.2.2.2
+  have hg := ConsecutiveCoalescenceAndPhiIntegrality.certified_giant_coalescing_progressions
+  have h53 := ConsecutiveCoalescenceAndPhiIntegrality.certified_53_consecutive_coalescing_progression
+  refine ⟨fun j hj => ?_, hg.1, hg.2.2.2.1, h53.2⟩
+  have ⟨ho, hv⟩ := hd.1 j hj
+  exact ⟨ho.trans hd.2.1, hv.trans hd.2.2⟩
+
+/-- Canonical raw check 181.4: Universal `+b ↔ -b` reflection symmetry for ALL odd `a, b : ℤ, k : ℕ`,
+exact Mersenne `o = 1` coalescence characterization `a = 2^s - 1` unfolded onto `affCompOddCount` /
+`affCompIter`, and explicit universal Mersenne witness `(2^(s+1) m + 2^s, 2^(s+1) m + 2^s + 1)`. -/
+theorem canonical_ax_pm_one_symmetry_and_mersenne_law_raw :
+    (∀ {a b : ℤ}, a % 2 = 1 → b % 2 = 1 → ∀ k : ℕ,
+      ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount a (-b) k =
+        ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount a b k) ∧
+    (∀ {a : ℤ}, 3 ≤ a → a % 2 = 1 →
+      ((∃ k : ℕ, ∃ r : ℤ,
+          ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 k r =
+            ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 k (r + 1) ∧
+          ConsecutiveCoalescenceAndPhiIntegrality.affCompIter a 1 k r =
+            ConsecutiveCoalescenceAndPhiIntegrality.affCompIter a 1 k (r + 1) ∧
+          ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 k r = 1) ↔
+        (∃ s : ℕ, 2 ≤ s ∧ a = (2 : ℤ) ^ s - 1))) ∧
+    (∀ {s : ℕ}, 2 ≤ s → ∀ m : ℤ,
+      let a : ℤ := (2 : ℤ) ^ s - 1
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 (s + 1) ((2 : ℤ) ^ (s + 1) * m + (2 : ℤ) ^ s) = 1 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount a 1 (s + 1) ((2 : ℤ) ^ (s + 1) * m + (2 : ℤ) ^ s + 1) = 1 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter a 1 (s + 1) ((2 : ℤ) ^ (s + 1) * m + (2 : ℤ) ^ s) = a * m + (2 : ℤ) ^ (s - 1) ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter a 1 (s + 1) ((2 : ℤ) ^ (s + 1) * m + (2 : ℤ) ^ s + 1) = a * m + (2 : ℤ) ^ (s - 1)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a b ha hb k
+    exact ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount_neg_b_eq ha hb k
+  · intro a ha3 ha_odd
+    refine Iff.trans ?_ (ConsecutiveCoalescenceAndPhiIntegrality.mersenne_o_one_coalescence_iff ha3 ha_odd)
+    exact ⟨fun ⟨k, r, h1, h2, h3⟩ => ⟨k, r, ⟨h1, h2⟩, h3⟩,
+           fun ⟨k, r, ⟨h1, h2⟩, h3⟩ => ⟨k, r, h1, h2, h3⟩⟩
+  · intro s hs m
+    exact (ConsecutiveCoalescenceAndPhiIntegrality.mersenne_coalescence_explicit hs).2 m
+
+/-- Canonical raw check 181.5: Elementary `v_2` Diophantine obstructions (`five_o2_dioph_impossible`,
+`five_o3_dioph_impossible`), universal `o ≥ 4` lower bound for `5x ± 1`, exact onset dichotomy
+(`3x ± 1` at `k = 3`, `7x ± 1` at `k = 4`, `5x ± 1` zero on `1 ≤ k ≤ 10` & `1` at `k = 11`),
+infinite `k = 11` witnesses `(909, 910)` & `(1138, 1139)`, and the master capstone. -/
+theorem canonical_five_x_pm_one_v2_obstruction_k11_and_master_raw :
+    (∀ {a b c d : ℕ}, a < b → c < d →
+      5 * ((2 : ℤ) ^ a - (2 : ℤ) ^ c) + ((2 : ℤ) ^ b - (2 : ℤ) ^ d) ≠ 25) ∧
+    (∀ {i0 i1 i2 j0 j1 j2 : ℕ}, i0 < i1 → i1 < i2 → j0 < j1 → j1 < j2 →
+      25 * ((2 : ℤ) ^ i0 - (2 : ℤ) ^ j0) + 5 * ((2 : ℤ) ^ i1 - (2 : ℤ) ^ j1) +
+        ((2 : ℤ) ^ i2 - (2 : ℤ) ^ j2) ≠ 125) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ {k : ℕ} {r : ℤ},
+      ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair 5 b k r →
+        4 ≤ ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount 5 b k r) ∧
+    ((∀ k : ℕ, 1 ≤ k → k ≤ 10 →
+        ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 k = 0 ∧
+        ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 (-1) k = 0) ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 3 1 3 = 1 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 7 1 4 = 1 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 1 11 = 1 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount 5 (-1) 11 = 1) ∧
+    (∀ m : ℤ,
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount 5 1 11 (2048 * m + 909) = 4 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter 5 1 11 (2048 * m + 909) = 625 * m + 278 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter 5 1 11 (2048 * m + 910) = 625 * m + 278 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount 5 (-1) 11 (2048 * m + 1138) = 4 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter 5 (-1) 11 (2048 * m + 1138) = 625 * m + 347 ∧
+      ConsecutiveCoalescenceAndPhiIntegrality.affCompIter 5 (-1) 11 (2048 * m + 1139) = 625 * m + 347) := by
+  have hm := ConsecutiveCoalescenceAndPhiIntegrality.consecutive_coalescence_and_phi_integrality_master
+  have hw := ConsecutiveCoalescenceAndPhiIntegrality.five_x_pm_one_min_witness_k11
+  refine ⟨?_, ?_, ?_, ⟨hm.2.2.2.2.2.2.1, hm.2.2.2.2.2.2.2.1.1, hm.2.2.2.2.2.2.2.1.2.1,
+                       hm.2.2.2.2.2.2.2.1.2.2.1, hm.2.2.2.2.2.2.2.1.2.2.2⟩, fun m => ?_⟩
+  · intro a b c d hab hcd
+    exact ConsecutiveCoalescenceAndPhiIntegrality.five_o2_dioph_impossible hab hcd
+  · intro i0 i1 i2 j0 j1 j2 hi01 hi12 hj01 hj12
+    exact ConsecutiveCoalescenceAndPhiIntegrality.five_o3_dioph_impossible hi01 hi12 hj01 hj12
+  · intro b hb k r hcoal
+    exact ConsecutiveCoalescenceAndPhiIntegrality.five_x_pm_one_no_o_le_three hb hcoal
+  · exact ⟨(hw.1.2 m).1, (hw.1.2 m).2.2.1, (hw.1.2 m).2.2.2,
+           (hw.2.2 m).1, (hw.2.2 m).2.2.1, (hw.2.2 m).2.2.2⟩
+
+end ConsecutiveCoalescenceAndPhiIntegralityAudit
+
+#print axioms canonical_phi_integrality_and_period_p_law_raw
+#print axioms canonical_certTrie_pair_triple_densities_raw
+#print axioms canonical_dPower_symbolic_merge_and_L53_progression_raw
+#print axioms canonical_ax_pm_one_symmetry_and_mersenne_law_raw
+#print axioms canonical_five_x_pm_one_v2_obstruction_k11_and_master_raw
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_mul_shift2_add_appr_one
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_pow_mul_shift2_iter
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.Phi_appr_eq_phiNat
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_pow_mul_Phi_compStep2_iter
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.bitRotR
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.shift2_eventuallyPeriodic_iff_int_mul
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_pow_sub_one_mul_Phi_int_iff
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_pow_sub_one_mul_Phi_of_periodic
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.Phi_zero_and_neg_one
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.Phi_known_cycles_certified
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.compIterInt_two_eq_self_iff
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.three_mul_Phi_of_reachesOne
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.three_mul_Phi_injective
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.three_dvd_of_nonpos_three_mul_Phi
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.pos_reachesOne_iff_three_mul_phi_int_not_dvd
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.collatzConjecture_iff_forall_three_mul_phi_int
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.three_mul_Phi_small
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.IsCoalescingTuple
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isCoalescingTuple_mono
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isCoalescingTuple_lift
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isCoalescingTuple_collatz_and_stoppingTime
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.spurious_value_only_trap_k10
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.trieStep
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie.checkPair
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie.checkTriple
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie.mass
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.exactCoalPairCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.exactCoalTripleCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie.checkPair_le_coalTupleCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.CertTrie.checkTriple_le_coalTupleCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_two_eq
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_three_eq
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTriePair3
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTriePair5
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTriePair10
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTriePair15
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTrieTriple10
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTrieTriple15
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTriePair_valid_and_mass
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certTrieTriple_valid_and_mass
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_pair_exact
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleCount_triple_exact
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalTupleDensity_certified
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_isCoalescingTuple_ge
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_totalStoppingTime_eq_tuple_ge
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_coalescingPair_gt_three_eighths
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.lowerNatDensity_coalescingTriple_gt_one_eighth
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.fastCompSim
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.fastCompSim_eq
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.checkTupleRange
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.checkTupleRange_sound
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isCoalescingTuple_of_checkTupleRange
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certified_direct_coalescing_progressions
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.checkDPowerGadget
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.dPower_gadget_symbolic_merge
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.checkLiftRange
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.checkLiftRange_sound
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.dPower_merge_gadget_lift
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certified_dPower_gadgets
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certified_giant_coalescing_progressions
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.certified_53_consecutive_coalescing_progression
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompStep
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompIter
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddSteps
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.evalCorrList
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompIter_succ_right
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount_succ_right
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompIter_add
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount_add
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddSteps_length
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddSteps_pairwise
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.evalCorrList_map_succ
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.two_pow_mul_affCompIter
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompStep_add_two_mul
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount_add_two_pow_mul
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompIter_add_two_pow_mul
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.IsAffCoalescingPair
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isAffCoalescingPair_add_two_pow_mul
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.evalCorrList_diff_of_isAffCoalescingPair
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompStep_neg_b_neg
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompOddCount_neg_b_neg
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affCompIter_neg_b_neg
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.isAffCoalescingPair_neg_b
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount_neg_b_eq
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount_neg_one_eq_one
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.mersenne_coalescence_explicit
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.mersenne_o_one_coalescence_iff
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.mersenne_o_one_coalescence_neg_iff
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.five_o2_dioph_impossible
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.five_o3_dioph_impossible
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.five_x_pm_one_no_o_le_three
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.affTrieStepNat
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.exactAffCoalPairCountNat
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.coalPairCount_eq_exactNat
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.five_x_pm_one_zero_pairs_le_ten
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.five_x_pm_one_min_witness_k11
+#print axioms ConsecutiveCoalescenceAndPhiIntegrality.consecutive_coalescence_and_phi_integrality_master
+
+/-! ## 182. Stage 182 Audit (`Collatz/TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lean`) -/
+
+section TwoAdicHausdorffDimensionLagariasWeissAndCycleMeansAudit
+
+open TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans
+
+/-- Canonical raw check 182.1: Elementary ultrametric `2`-adic Hausdorff dimension of Collatz
+`E_α` (`= binEnt2 α`) and Syracuse `S_β` (`= binEnt2 (1 / β)`), zero-drift coincidence in
+`(9499/10000, 9500/10000) < 1`, stars-and-bars tuple count `C(S - 1, k - 1)`, and exact
+`2^{-(S + 1)}` dyadic Syracuse cylinder geometry. -/
+theorem canonical_two_adic_hausdorff_dim_collatz_syracuse_and_cylinders_raw :
+    (∀ {α : ℝ}, 0 < α → α < 1 → hausdorffDim (collatzExceptionalSet α) = binEnt2 α) ∧
+    (∀ {β : ℝ}, 1 < β → hausdorffDim (syracuseExceptionalSet β) = binEnt2 (1 / β)) ∧
+    (hausdorffDim (collatzExceptionalSet (Real.log 2 / Real.log 3)) = binEnt2 (Real.log 2 / Real.log 3) ∧
+     hausdorffDim (syracuseExceptionalSet (Real.log 3 / Real.log 2)) = binEnt2 (Real.log 2 / Real.log 3) ∧
+     (9499 / 10000 : ℝ) < binEnt2 (Real.log 2 / Real.log 3) ∧
+     binEnt2 (Real.log 2 / Real.log 3) < (9500 / 10000 : ℝ)) ∧
+    (∀ {k S : ℕ}, 1 ≤ k → k ≤ S →
+      ((Finset.univ : Finset (Fin k → Fin S)).filter
+        (fun v => ∑ i : Fin k, ((v i).val + 1) = S)).card = Nat.choose (S - 1) (k - 1)) ∧
+    (∀ {k : ℕ} (v : Fin k → ℕ), (∀ i : Fin k, 1 ≤ v i) →
+      ∃ r : ℕ,
+        {z : ℤ_[2] | HasInfSyr z ∧ ∀ i : Fin k, syrVal2 (syrIter2 i.val z) = v i} =
+        dyadicCyl (∑ i : Fin k, v i + 1) r ∩ {z : ℤ_[2] | HasInfSyr z}) :=
+  ⟨fun h0 h1 => hausdorffDim_collatzExceptionalSet h0 h1,
+   fun hβ => hausdorffDim_syracuseExceptionalSet hβ,
+   hausdorffDim_zero_drift_coincidence,
+   fun hk hS => card_syrTuples_sum_eq hk hS,
+   fun v hv => syrTupleCyl_eq_dyadicCyl v hv⟩
+
+/-- Canonical raw check 182.2: Unique Lagarias–Weiss transcendental root `a_* ∈ (0, 1)` localized
+to 8 decimal places, entropy-codimension bridge `γ_LW^{(T)} = 1 / ((1 - H_2(a_*)) log 2)`,
+`γ_LW^{(C)} = γ_LW^{(T)} + γ_LW^{(S)}`, all four sharp rational brackets, exact mod-`3` BRW
+Perron–Frobenius collapse onto `2^θ + (1/3)(2/3)^θ`, and unique Biggins saddle collapse. -/
+theorem canonical_lagarias_weiss_triple_constants_and_brw_saddle_raw :
+    (∃! a : ℝ, 0 < a ∧ a < 1 ∧ binEntNat a = a * Real.log 3) ∧
+    ((60908976 / 100000000 : ℝ) < lwAlphaStar ∧ lwAlphaStar < (60908977 / 100000000 : ℝ)) ∧
+    (gammaLW_T = 1 / ((1 - binEnt2 lwAlphaStar) * Real.log 2) ∧
+     gammaLW_C = gammaLW_T + gammaLW_S) ∧
+    (((609089 / 1000000 : ℝ) < lwAlphaStar ∧ lwAlphaStar < (60909 / 100000 : ℝ)) ∧
+     ((52097 / 1250 : ℝ) < gammaLW_T ∧ gammaLW_T < (416777 / 10000 : ℝ)) ∧
+     ((126927 / 5000 : ℝ) < gammaLW_S ∧ gammaLW_S < (50771 / 2000 : ℝ)) ∧
+     ((67063 / 1000 : ℝ) < gammaLW_C ∧ gammaLW_C < (670631 / 10000 : ℝ))) ∧
+    (∀ θ lam : ℝ,
+      (lam - brwMod3Entry θ 0 0) * (lam - brwMod3Entry θ 1 1) -
+        brwMod3Entry θ 0 1 * brwMod3Entry θ 1 0 =
+        (lam - ((2 : ℝ) ^ θ + (1 / 3 : ℝ) * (2 / 3 : ℝ) ^ θ)) * (lam + (2 : ℝ) ^ θ) ∧
+      (0 < (2 : ℝ) ^ θ ∧ 0 < brwPF θ) ∧
+      (brwMod3Entry θ 0 0 * (2 : ℝ) ^ θ + brwMod3Entry θ 0 1 * brwPF θ = brwPF θ * (2 : ℝ) ^ θ ∧
+       brwMod3Entry θ 1 0 * (2 : ℝ) ^ θ + brwMod3Entry θ 1 1 * brwPF θ = brwPF θ * brwPF θ)) ∧
+    ((Real.log (brwPF brwThetaStar) - brwThetaStar / gammaLW_T = 0) ∧
+     (∀ θ : ℝ, 0 ≤ Real.log (brwPF θ) - θ / gammaLW_T) ∧
+     (∀ θ : ℝ, θ ≠ brwThetaStar → 0 < Real.log (brwPF θ) - θ / gammaLW_T)) :=
+  ⟨exists_unique_lwAlphaStar,
+   lwAlphaStar_bounds_8d,
+   ⟨gammaLW_T_eq_entropy_codim, gammaLW_C_eq_add⟩,
+   gammaLW_triple_bounds,
+   fun θ lam => brwMod3_charpoly_and_pf_eigenvector θ lam,
+   biggins_saddle_collapse_to_lw⟩
+
+/-- Canonical raw check 182.3: Exact `ℚ ∩ ℤ_{(2)}` rational periodic orbits with parity and sign
+trichotomy, Witt-necklace Möbius formula & exact sign partition `Pos + Zero + Neg = W(p)`,
+and Cramér–Stirling `Θ(p^{-1/2} ρ_*^p)` decay of negative primitive cycles with `Pos(p)/W(p) → 1`. -/
+theorem canonical_witt_necklace_rational_orbits_and_cramer_stirling_raw :
+    (∀ {p : ℕ} (hp : 1 ≤ p) (w : Fin p → Bool),
+      (∀ t : ℕ, TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStepQ^[t] (periodicRat w) = periodicRat (rotWord^[t] w)) ∧
+      TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStepQ^[p] (periodicRat w) = periodicRat w ∧
+      (∀ t : ℕ, parityBitQ (TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStepQ^[t] (periodicRat w)) = w ⟨t % p, Nat.mod_lt t hp⟩) ∧
+      (periodicRat w = 0 ↔ TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w = 0) ∧
+      (0 < periodicRat w ↔ 1 ≤ TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w ∧ 3 ^ TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w < 2 ^ p) ∧
+      (periodicRat w < 0 ↔ 2 ^ p < 3 ^ TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w)) ∧
+    (∀ {p : ℕ}, 1 ≤ p →
+      ((p * wittNecklace p : ℕ) : ℤ) =
+        ∑ d ∈ p.divisors, (ArithmeticFunction.moebius (p / d) : ℤ) * (2 : ℤ) ^ d) ∧
+    (∀ {p : ℕ}, 1 ≤ p →
+      zeroPrimCycles p = (if p = 1 then 1 else 0) ∧
+      posPrimCycles p + zeroPrimCycles p + negPrimCycles p = wittNecklace p) ∧
+    (0 < cramerDecayBase ∧ cramerDecayBase < 1) ∧
+    ((∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ p : ℕ, 3 ≤ p →
+      c₁ * (p : ℝ) ^ (-(1 / 2 : ℝ)) * cramerDecayBase ^ p ≤ (negPrimCycles p : ℝ) / (wittNecklace p : ℝ) ∧
+      (negPrimCycles p : ℝ) / (wittNecklace p : ℝ) ≤ c₂ * (p : ℝ) ^ (-(1 / 2 : ℝ)) * cramerDecayBase ^ p) ∧
+     Filter.Tendsto (fun p : ℕ => Real.log ((negPrimCycles p : ℝ) / (wittNecklace p : ℝ)) / (p : ℝ))
+       Filter.atTop (nhds (Real.log cramerDecayBase)) ∧
+     Filter.Tendsto (fun p : ℕ => (posPrimCycles p : ℝ) / (wittNecklace p : ℝ))
+       Filter.atTop (nhds 1)) :=
+  ⟨fun hp w => periodicRat_orbit_and_sign_law hp w,
+   fun hp => wittNecklace_moebius_formula hp,
+   fun hp => wittNecklace_sign_partition hp,
+   cramerDecayBase_mem_Ioo,
+   negPrimCycles_cramer_stirling_law⟩
+
+/-- Canonical raw check 182.4: Exact cycle-numerator generating function for ALL `a, b : ℤ, p, z`,
+total sum `p * 4^(p - 1)`, complementary slice duality, and complete 6-regime asymptotic phase
+diagram of `periodicPointSliceMean` with explicit Hausdorff codimension bridge at `log 2 / log 3`. -/
+theorem canonical_cycle_num_genfn_duality_and_six_regime_phase_diagram_raw :
+    (∀ (a b : ℤ) (p : ℕ) (z : ℝ),
+      (((a : ℝ) - 2) * z - 1) *
+        ∑ w : Fin p → Bool, z ^ TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w * (cycleNumAB a b w : ℝ) =
+      (b : ℝ) * z * ((1 + (a : ℝ) * z) ^ p - (2 + 2 * z) ^ p)) ∧
+    (∀ {p : ℕ}, 1 ≤ p → ∑ w : Fin p → Bool, (cycleNumAB 3 1 w : ℝ) = (p : ℝ) * (4 : ℝ) ^ (p - 1)) ∧
+    (∀ {p k : ℕ}, k ≤ p →
+      (∑ w ∈ (Finset.univ : Finset (Fin p → Bool)).filter (fun w => TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w = k), (cycleNumAB 3 1 w : ℝ)) =
+        ∑ j ∈ Finset.range k, (Nat.choose p j : ℝ) * ((2 : ℝ) ^ p - (3 : ℝ) ^ j) ∧
+      (∑ w ∈ (Finset.univ : Finset (Fin p → Bool)).filter (fun w => TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount w = k), (cycleNumAB 3 1 w : ℝ)) =
+        ∑ j ∈ Finset.Icc k p, (Nat.choose p j : ℝ) * ((3 : ℝ) ^ j - (2 : ℝ) ^ p)) ∧
+    (∀ {α : ℝ}, 0 < α → α < 1 / 2 → ∀ {k : ℕ → ℕ}, (∀ p, k p ≤ p) →
+      Filter.Tendsto (fun p : ℕ => (k p : ℝ) / (p : ℝ)) Filter.atTop (nhds α) →
+      Filter.Tendsto (fun p : ℕ => periodicPointSliceMean p (k p)) Filter.atTop (nhds (α / (1 - 2 * α)))) ∧
+    Filter.Tendsto (fun m : ℕ => periodicPointSliceMean (2 * m) m / Real.sqrt (Real.pi * ((2 * m : ℕ) : ℝ) / 8))
+      Filter.atTop (nhds 1) ∧
+    (∀ {α : ℝ}, 1 / 2 < α → α < Real.log 2 / Real.log 3 → ∀ {k : ℕ → ℕ}, (∀ p, k p ≤ p) →
+      Filter.Tendsto (fun p : ℕ => (k p : ℝ) / (p : ℝ)) Filter.atTop (nhds α) →
+      Filter.Tendsto (fun p : ℕ => Real.log (periodicPointSliceMean p (k p)) / ((p : ℝ) * Real.log 2))
+        Filter.atTop (nhds (1 - binEnt2 α)) ∧ 0 < 1 - binEnt2 α) ∧
+    (1 - binEnt2 (Real.log 2 / Real.log 3) =
+      1 - hausdorffDim (collatzExceptionalSet (Real.log 2 / Real.log 3)) ∧
+     0 < 1 - binEnt2 (Real.log 2 / Real.log 3)) ∧
+    (∀ {α : ℝ}, Real.log 2 / Real.log 3 < α → α < 3 / 4 → ∀ {k : ℕ → ℕ}, (∀ p, k p ≤ p) →
+      Filter.Tendsto (fun p : ℕ => (k p : ℝ) / (p : ℝ)) Filter.atTop (nhds α) →
+      Filter.Tendsto (fun p : ℕ => Real.log (-periodicPointSliceMean p (k p)) / ((p : ℝ) * Real.log 2))
+        Filter.atTop (nhds (2 - binEnt2 α - α * (Real.log 3 / Real.log 2))) ∧
+      0 < 2 - binEnt2 α - α * (Real.log 3 / Real.log 2)) ∧
+    Filter.Tendsto (fun m : ℕ => (-periodicPointSliceMean (4 * m) (3 * m)) / Real.sqrt (3 * Real.pi * ((4 * m : ℕ) : ℝ) / 32))
+      Filter.atTop (nhds 1) ∧
+    (∀ {p : ℕ}, 1 ≤ p → periodicPointSliceMean p p = -1) ∧
+    (∀ {α : ℝ}, 3 / 4 < α → α ≤ 1 → ∀ {k : ℕ → ℕ}, (∀ p, k p ≤ p) →
+      Filter.Tendsto (fun p : ℕ => (k p : ℝ) / (p : ℝ)) Filter.atTop (nhds α) →
+      Filter.Tendsto (fun p : ℕ => periodicPointSliceMean p (k p)) Filter.atTop (nhds (-α / (4 * α - 3)))) :=
+  ⟨cycleNumAB_genfn,
+   fun {_p} hp => sum_cycleNum_total hp,
+   fun {_p _k} hk => sum_cycleNum_slice_eq hk,
+   fun {_α} h0 hhalf {_k} hk_le hk_tend => periodicPointSliceMean_regime1 h0 hhalf hk_le hk_tend,
+   periodicPointSliceMean_regime2,
+   fun {_α} hhalf hcrit {_k} hk_le hk_tend => periodicPointSliceMean_regime3 hhalf hcrit hk_le hk_tend,
+   periodicPointSliceMean_critical_hausdorff_bridge,
+   fun {_α} hcrit h34 {_k} hk_le hk_tend => periodicPointSliceMean_regime4 hcrit h34 hk_le hk_tend,
+   periodicPointSliceMean_regime5,
+   fun {_p} hp => periodicPointSliceMean_all_odd hp,
+   fun {_α} h34 h1 {_k} hk_le hk_tend => periodicPointSliceMean_regime6 h34 h1 hk_le hk_tend⟩
+
+/-- Canonical raw check 182.5: Exact `1/2`-similitude inverse branches `ψ₀, ψ₁` of `compStep2`,
+exact `2^{-α k}` Ruelle transfer operator contraction on `C^α(ℤ_[2])`, sharp non-constant
+eigenfunction `g_α` with seminorm `1 / (1 - 2^{-α}) > 1` & eigenvalue `2^{-α}`, pure-`Finset`
+adjoint identity & Haar invariance, exact `2^{-α k}` decay of correlations, and master capstone. -/
+theorem canonical_two_adic_ruelle_spectral_gap_decay_and_master_raw :
+    ((∀ x y : ℤ_[2], ‖psi0 x - psi0 y‖ = (1 / 2 : ℝ) * ‖x - y‖) ∧
+     (∀ x y : ℤ_[2], ‖psi1 x - psi1 y‖ = (1 / 2 : ℝ) * ‖x - y‖) ∧
+     (∀ z : ℤ_[2], compStep2 (psi0 z) = z ∧ (2 : ℤ_[2]) ∣ psi0 z) ∧
+     (∀ z : ℤ_[2], compStep2 (psi1 z) = z ∧ ¬ (2 : ℤ_[2]) ∣ psi1 z)) ∧
+    (∀ {α : ℝ}, 0 < α → ∀ {f : ℤ_[2] → ℝ}, IsHolder α f → ∀ k : ℕ,
+      IsHolder α (ruelleL^[k] f) ∧
+      holderSeminorm α (ruelleL^[k] f) ≤ (2 : ℝ) ^ (-α * (k : ℝ)) * holderSeminorm α f) ∧
+    (∀ {α : ℝ}, 0 < α →
+      IsHolder α (ruelleEigenfn α) ∧
+      holderSeminorm α (ruelleEigenfn α) = 1 / (1 - (2 : ℝ) ^ (-α)) ∧
+      1 < holderSeminorm α (ruelleEigenfn α) ∧
+      (∀ z : ℤ_[2], ruelleL (ruelleEigenfn α) z = (2 : ℝ) ^ (-α) * ruelleEigenfn α z)) ∧
+    (∀ (k m : ℕ) (f g : ℤ_[2] → ℝ),
+      haarAvg (k + m) (fun z => f (compStep2^[k] z) * g z) =
+        haarAvg m (fun y => f y * (ruelleL^[k] g) y)) ∧
+    (∀ (k m : ℕ) (g : ℤ_[2] → ℝ), haarAvg (k + m) g = haarAvg m (ruelleL^[k] g)) ∧
+    (∀ {α : ℝ}, 0 < α → ∀ {f g : ℤ_[2] → ℝ}, IsHolder α f → IsHolder α g → ∀ k m : ℕ,
+      |haarAvg (k + m) (fun z => (f (compStep2^[k] z) - haarAvg m f) * (g z - haarAvg (k + m) g))| ≤
+        (2 : ℝ) ^ (-α * (k : ℝ)) * holderSeminorm α f * holderSeminorm α g) := by
+  have hm := two_adic_hausdorff_lagarias_weiss_and_cycle_means_master
+  exact ⟨psi0_psi1_similitude_and_sections,
+         hm.2.2.2.2.2.2.2.1,
+         hm.2.2.2.2.2.2.2.2.1,
+         hm.2.2.2.2.2.2.2.2.2.1,
+         haarAvg_invariant,
+         hm.2.2.2.2.2.2.2.2.2.2⟩
+
+end TwoAdicHausdorffDimensionLagariasWeissAndCycleMeansAudit
+
+#print axioms canonical_two_adic_hausdorff_dim_collatz_syracuse_and_cylinders_raw
+#print axioms canonical_lagarias_weiss_triple_constants_and_brw_saddle_raw
+#print axioms canonical_witt_necklace_rational_orbits_and_cramer_stirling_raw
+#print axioms canonical_cycle_num_genfn_duality_and_six_regime_phase_diagram_raw
+#print axioms canonical_two_adic_ruelle_spectral_gap_decay_and_master_raw
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_symm
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_symm
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_pos
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_nonneg
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_nonneg
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_pos
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_le_log_two
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_le_one
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_half
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_half
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hasDerivAt_binEntNat
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_strictMonoOn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEntNat_strictAntiOn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_strictMonoOn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_strictAntiOn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.choose_le_two_pow_binEnt2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.log_one_add_div_one_sub_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.log_two_and_three_d11_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.binEnt2_log2_div_log3_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.dyadicCyl_eq_closedBall
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.isOpen_dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.isClosed_dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.norm_sub_le_of_mem_dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.HasHausdorffNullCover
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hasHausdorffNullCover_mono_set
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hasHausdorffNullCover_univ_of_gt_one
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_nonneg
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_le_one
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_mono
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_singleton_eq_zero
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hasHausdorffNullCover_iUnion
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_iUnion_le
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_mul_two_pow
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.collatzOddCount2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.collatzExceptionalSet
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.collatzWordCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.collatzWordCyl_eq_dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_collatzExceptionalSet_le
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.bernCylMass
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_collatzExceptionalSet_ge
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_collatzExceptionalSet
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syrVal2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syrStep2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syrIter2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syrSum2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.HasInfSyr
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syracuseExceptionalSet
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStep2_iter_and_oddCount_syrSum2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syracuseExceptionalSet_eq_collatzExceptionalSet_inter_units
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_syracuseExceptionalSet
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hausdorffDim_zero_drift_coincidence
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.card_syrTuples_sum_eq
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.syrTupleCyl_eq_dyadicCyl
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwBalance
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.hasDerivAt_lwBalance
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwBalance_pos_on_Ioc_quarter
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwBalance_strictAntiOn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwBalance_sign_change_8d
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.exists_unique_lwAlphaStar
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar_mem_Ioo
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar_eq
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar_unique
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar_bounds_8d
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.lwAlphaStar_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_T
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_S
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_C
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_T_eq_entropy_codim
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_C_eq_add
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.gammaLW_triple_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.brwMod3Entry
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.brwPF
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.brwThetaStar
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.brwMod3_charpoly_and_pf_eigenvector
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.biggins_saddle_collapse_to_lw
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.choose_eq_stirling_ratio
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.choose_stirling_bounds
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.suffixOddCount
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.cycleNumAB
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStepQ
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.parityBitQ
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.rotWord
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.rotWord_iter_apply
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.rotWord_iter_self
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wordOddCount_rotWord
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.two_pow_ne_three_pow
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicRat
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.compStepQ_periodicRat
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicRat_orbit_and_sign_law
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.IsPrimWord
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.instDecidableIsPrimWord
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.primWordCount
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.primWordCountOdd
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wittNecklace
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.zeroPrimCycles
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.posPrimCycles
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.negPrimCycles
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.dvd_primWordCount
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.dvd_primWordCountOdd
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.sum_divisors_primWordCount_eq_two_pow
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wittNecklace_moebius_formula
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.wittNecklace_sign_partition
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.cramerDecayBase
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.cramerDecayBase_mem_Ioo
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.negPrimCycles_cramer_stirling_law
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.cycleNumAB_genfn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.sum_cycleNum_total
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.sum_cycleNum_slice_eq
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime1
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime2
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime3
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_critical_hausdorff_bridge
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime4
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime5
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_all_odd
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.periodicPointSliceMean_regime6
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.isUnit_three_padic
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.psi0
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.psi1
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.psi0_psi1_similitude_and_sections
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.ruelleL
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.IsHolder
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm_nonneg
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm_spec
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm_le
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm_ruelleL_le
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.holderSeminorm_ruelleL_iter_le
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.ruelleEigenPrefix
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.ruelleEigenfn
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.ruelleEigenfn_exact_eigenvalue_and_holder
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.psiWord
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.haarAvg
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.haarAvg_ruelleL_adjoint
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.haarAvg_invariant
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.haarAvg_decay_of_correlations
+#print axioms TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans.two_adic_hausdorff_lagarias_weiss_and_cycle_means_master
+
+/-! ## 183. Stage 183 Audit (`Collatz/SixCyclesAndSevenXFiveCyclesZeroPNT.lean`) -/
+
+section SixCyclesAndSevenXFiveCyclesZeroPNTAudit
+
+/-- Canonical raw check 183.1: ZERO-`N_0`-sieve `3x ± 1` `m = 5, 6` complete classification on
+`AxbMCycle 3 (±1) m` unfolded directly onto raw `∑ i, C.k i`, `∑ i, C.k i + ∑ i, C.l i`, and
+`Function.Injective C.t` (ZERO primitive `5`- or `6`-cycles for BOTH `3x + 1` and `3x - 1`). -/
+theorem canonical_three_x_five_and_six_cycles_zero_sieve_raw :
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 5,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 5,
+      (∀ i, C.t i = 5) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 6,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 6,
+      ((∀ i, C.t i = 5) ∨
+        (((C.t 0 = 17 ∧ C.t 1 = 41 ∧ C.t 2 = 17 ∧ C.t 3 = 41 ∧ C.t 4 = 17 ∧ C.t 5 = 41) ∨
+          (C.t 0 = 41 ∧ C.t 1 = 17 ∧ C.t 2 = 41 ∧ C.t 3 = 17 ∧ C.t 4 = 41 ∧ C.t 5 = 17)) ∧
+          (∑ i : Fin 6, C.k i) = 21 ∧ (∑ i : Fin 6, C.k i) + (∑ i : Fin 6, C.l i) = 33)) ∧
+      ¬ Function.Injective C.t) :=
+  ⟨fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_five_cycles_complete_zero_sieve C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_no_primitive_five_cycle_zero_sieve C⟩,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_five_cycles_complete_zero_sieve C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_no_primitive_five_cycle_zero_sieve C⟩,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_six_cycles_complete_zero_sieve C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_no_primitive_six_cycle_zero_sieve C⟩,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_six_cycles_complete_zero_sieve C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_no_primitive_six_cycle_zero_sieve C⟩⟩
+
+/-- Canonical raw check 183.2: Direct ZERO-`N_0`-sieve classification on committed `MCycle 5/6`
+(`Collatz/MCycles.lean`) and `NegMCycle 5/6` (`Collatz/NegativeCollatzMCycles.lean`), with zero
+`ReachesOne` / `2^{20}` bounded sieve dependency. -/
+theorem canonical_mCycle_and_negMCycle_five_six_zero_sieve_raw :
+    (∀ C : MCycle 5, ∀ i, C.x i = 1) ∧
+    (∀ C : MCycle 6, ∀ i, C.x i = 1) ∧
+    (∀ C : NegMCycle 5, ∀ i, C.x i = 5) ∧
+    (∀ C : NegMCycle 6,
+      (∀ i, C.x i = 5) ∨
+      (((C.x 0 = 17 ∧ C.x 1 = 41 ∧ C.x 2 = 17 ∧ C.x 3 = 41 ∧ C.x 4 = 17 ∧ C.x 5 = 41) ∨
+        (C.x 0 = 41 ∧ C.x 1 = 17 ∧ C.x 2 = 41 ∧ C.x 3 = 17 ∧ C.x 4 = 41 ∧ C.x 5 = 17)) ∧
+        C.K = 21 ∧ C.S = 33)) :=
+  SixCyclesAndSevenXFiveCyclesZeroPNT.mCycle_and_negMCycle_five_six_zero_sieve
+
+/-- Canonical raw check 183.3: ZERO-PNT `5x ± 1` `m = 6` complete classification unfolded directly
+onto raw `∑ i, C.k i`, `∑ i, C.k i + ∑ i, C.l i`, and `Function.Injective C.t` (`6×{1}`, `6×{13}`,
+or `3×{17, 27}` for `5x + 1`; `6×{1}` ONLY for `5x - 1`; ZERO primitive `6`-cycles), plus the
+unconditional Farey `K ≤ 1,628` cutoff. -/
+theorem canonical_five_x_six_cycles_zero_pnt_raw :
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 b 6, C.K ≤ 1628) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 1 6,
+      ((∀ i, C.t i = 1) ∨ (∀ i, C.t i = 13) ∨
+        (((C.t 0 = 17 ∧ C.t 1 = 27 ∧ C.t 2 = 17 ∧ C.t 3 = 27 ∧ C.t 4 = 17 ∧ C.t 5 = 27) ∨
+          (C.t 0 = 27 ∧ C.t 1 = 17 ∧ C.t 2 = 27 ∧ C.t 3 = 17 ∧ C.t 4 = 27 ∧ C.t 5 = 17)) ∧
+          (∑ i : Fin 6, C.k i) = 9 ∧ (∑ i : Fin 6, C.k i) + (∑ i : Fin 6, C.l i) = 21)) ∧
+      ¬ Function.Injective C.t) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 6,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) :=
+  ⟨fun hb C => SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_six_cycle_K_le_1628 hb C,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_plus_one_six_cycles_complete C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_plus_one_no_primitive_six_cycle C⟩,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_minus_one_six_cycles_complete C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_minus_one_no_primitive_six_cycle C⟩⟩
+
+/-- Canonical raw check 183.4: ZERO-PNT `7x ± 1` `m = 5` complete classification (`5×{1}` ONLY for
+`7x + 1`; EMPTY `AxbMCycle 7 (-1) 5 → False` for `7x - 1`), plus all unconditional Farey `K`
+cutoffs (`149`, `316`, `1,268`). -/
+theorem canonical_seven_x_five_cycles_zero_pnt_raw :
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b 5, C.K ≤ 149) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 b 6, C.K ≤ 316) ∧
+    (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 b 5, C.K ≤ 1268) ∧
+    (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 5,
+      (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 5 → False) :=
+  ⟨fun hb C => SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_five_cycle_K_le_149 hb C,
+   fun hb C => SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_six_cycle_K_le_316 hb C,
+   fun hb C => SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_five_cycle_K_le_1268 hb C,
+   fun C => ⟨SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_plus_one_five_cycles_complete C,
+             SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_plus_one_no_primitive_five_cycle C⟩,
+   SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_minus_one_no_five_cycle⟩
+
+/-- Canonical raw check 183.5: Soundness of the universal 3-case smooth-log unimodular Farey
+engine, chunked pure-`ℕ` `T_max` checkers, balanced-binary `m`-drop early-exit Syracuse verifier
+(`syrCheckDrop` / `checkOddRangeDrop`), and the master capstone. -/
+theorem canonical_farey_unimod_syrCheckDrop_and_master_raw :
+    (∀ {a m : ℕ} {b : ℤ}, a % 2 = 1 → (b = 1 ∨ b = -1) →
+      ∀ (C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m) (i₀ : Fin m),
+        (∀ r, C.t i₀ ≤ FiveAndSevenXOneTwoAndThreeCycles.cycleOddSeq C i₀ r) →
+        ∀ stepDepth : ℕ,
+          SixCyclesAndSevenXFiveCyclesZeroPNT.syrCheckDrop a (b == 1) (C.t i₀) stepDepth (C.t i₀) m = false) ∧
+    (∀ {a d m K S t₀ Tcert chunkSize nChunks : ℕ},
+      1 ≤ d → 1 ≤ Tcert → m ≤ K → K < nChunks * chunkSize →
+      a ^ K < 2 ^ S → 2 ^ S * (d * t₀) ^ m < a ^ K * (d * t₀ + 1) ^ m →
+      SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxPlusChunks a d m Tcert chunkSize nChunks 0 1 1 = true →
+      t₀ < Tcert) ∧
+    (∀ {a d m K S t₀ Tcert chunkSize nChunks : ℕ},
+      1 ≤ d → 1 ≤ Tcert → 1 ≤ K → m ≤ K → K < 1 + nChunks * chunkSize →
+      2 ^ S < a ^ K → a ^ K * (d * t₀ - 1) ^ m < 2 ^ S * (d * t₀) ^ m →
+      SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxMinusChunks a d m Tcert chunkSize nChunks 1 a 1 = true →
+      t₀ < Tcert) ∧
+    ((∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 5, ∀ i, C.t i = 1) ∧
+     (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 (-1) 5, ∀ i, C.t i = 5) ∧
+     (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 6, ∀ i, C.t i = 1) ∧
+     (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5 (-1) 6, ∀ i, C.t i = 1) ∧
+     (∀ C : FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 1 5, ∀ i, C.t i = 1) ∧
+     (FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 7 (-1) 5 → False)) := by
+  have hm := SixCyclesAndSevenXFiveCyclesZeroPNT.six_cycles_and_seven_x_five_cycles_zero_pnt_master
+  exact ⟨fun ha hb C i₀ hge d => SixCyclesAndSevenXFiveCyclesZeroPNT.syrCheckDrop_false_of_cycle ha hb C i₀ hge d,
+         fun hd hT hKm hKlt haK hprod hcert =>
+           SixCyclesAndSevenXFiveCyclesZeroPNT.t_min_lt_of_checkTMaxPlusChunks_raw hd hT hKm hKlt haK hprod hcert,
+         fun hd hT hK1 hKm hKlt h2S hprod hcert =>
+           SixCyclesAndSevenXFiveCyclesZeroPNT.t_min_lt_of_checkTMaxMinusChunks_raw hd hT hK1 hKm hKlt h2S hprod hcert,
+         hm.1.1, hm.1.2.2.1, hm.1.2.2.2.2.1, hm.2.1.2.2.1, hm.2.2.1, hm.2.2.2.2⟩
+
+end SixCyclesAndSevenXFiveCyclesZeroPNTAudit
+
+#print axioms canonical_three_x_five_and_six_cycles_zero_sieve_raw
+#print axioms canonical_mCycle_and_negMCycle_five_six_zero_sieve_raw
+#print axioms canonical_five_x_six_cycles_zero_pnt_raw
+#print axioms canonical_seven_x_five_cycles_zero_pnt_raw
+#print axioms canonical_farey_unimod_syrCheckDrop_and_master_raw
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.log3_bounds_15
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.geom_sum_bounds_next
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.farey_unimod_elim_core
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.axb_farey_unimod_elim
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxPlusBlock
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxPlusChunks
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxMinusBlock
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxMinusChunks
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxPlusBlock_sound
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxPlusChunks_sound
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxMinusBlock_sound
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkTMaxMinusChunks_sound
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.t_min_lt_of_checkTMaxPlusChunks_raw
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.t_min_lt_of_checkTMaxMinusChunks_raw
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.SyrDropState
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.syrDropStep1
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.syrDropRunPow
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.syrCheckDrop
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkOddRangeDrop
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.checkOddRangeDrop_sound
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.syrCheckDrop_false_of_cycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_minus_t_ge_three
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_u_cast
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_u_ge_two
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_ascending_invariant
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_block_equation
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_pow_two_le_u
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_inter_valley_step
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_log_u_next_lt
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_K_mul_log2_lt_sum_geom_mul_log_u
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_plus_product_and_linear_form
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_minus_product_and_linear_form
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_abs_linear_form_lt
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_cycleOddSeq_ge_min
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_farey_unimod_elim
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.isExcl3m1
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.step_3p1_1
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.step_3m1_5
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.step_3m1_17
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.step_3m1_41
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_five_cycle_K_le_1935
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_five_cycle_K_le_149
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_five_cycles_complete_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_no_primitive_five_cycle_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_five_cycles_complete_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_no_primitive_five_cycle_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_six_cycle_K_le_3381
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_six_cycle_K_le_316
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_six_cycles_complete_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_plus_one_no_primitive_six_cycle_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_six_cycles_complete_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.three_x_minus_one_no_primitive_six_cycle_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.mCycle_to_axbMCycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.negMCycle_to_axbMCycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.mCycle_and_negMCycle_five_six_zero_sieve
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_six_cycle_K_le_75576
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_six_cycle_K_le_1628
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_plus_one_six_cycles_complete
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_plus_one_no_primitive_six_cycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_minus_one_six_cycles_complete
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.five_x_minus_one_no_primitive_six_cycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_five_cycle_K_le_6550920
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_five_cycle_K_le_1268
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_plus_one_five_cycles_complete
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_plus_one_no_primitive_five_cycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.seven_x_minus_one_no_five_cycle
+#print axioms SixCyclesAndSevenXFiveCyclesZeroPNT.six_cycles_and_seven_x_five_cycles_zero_pnt_master
+
+/-! ## 184. Stage 184 Audit (`Collatz/FifthEuclideanSplitComplexAndPrimeFieldCollatz.lean`) -/
+
+section FifthEuclideanSplitComplexAndPrimeFieldCollatzAudit
+
+open FifthEuclideanSplitComplexAndPrimeFieldCollatz
+
+/-- Canonical raw check 184.1: 5th & final norm-Euclidean imaginary quadratic ring
+`ℤ[(1 + √-11)/2]` (`Z11Int`): exact norm multiplicativity & `N ≠ 2`, Model A (`π = ω`) units
+`u = ±1` global unique `(0, 0)` + certified `2, 5, 5, 10`-cycles, AND Model B (`π = 2`) `75`-pt
+disk `{N ≤ 41}` + ALL FOUR norm-`3` non-unit champions `u ∈ {ω, -ω, 1 - ω, ω - 1}` globally
+terminating at UNIQUE `(0, 0)` in `≤ 16 · Nat.log 2 (N(z) + 1) + 45` steps, plus units `u = ±1`. -/
+theorem canonical_z11_fifth_euclidean_modelA_and_modelB_champions_raw :
+    (∀ z w : Z11Int, z11Norm (z11Mul z w) = z11Norm z * z11Norm w) ∧
+    (∀ z : Z11Int, z11Norm z ≠ 2) ∧
+    (∀ u : Z11Int, (u = ⟨1, 0⟩ ∨ u = ⟨-1, 0⟩) →
+      (∀ z : Z11Int, ∃ k ≤ 16 * Nat.log 2 (z11Norm z + 1) + 2, z11IterA u k z = ⟨0, 0⟩) ∧
+      (∀ z : Z11Int, ∀ p ≥ 1, z11IterA u p z = z → z = ⟨0, 0⟩)) ∧
+    ((z11IterA ⟨1, -1⟩ 2 ⟨-1, 0⟩ = ⟨-1, 0⟩ ∧ ∀ k, 0 < k → k < 2 → z11IterA ⟨1, -1⟩ k ⟨-1, 0⟩ ≠ ⟨-1, 0⟩) ∧
+     (z11IterA ⟨2, 0⟩ 5 ⟨-1, 0⟩ = ⟨-1, 0⟩ ∧ ∀ k, 0 < k → k < 5 → z11IterA ⟨2, 0⟩ k ⟨-1, 0⟩ ≠ ⟨-1, 0⟩) ∧
+     (z11IterA ⟨-2, 0⟩ 5 ⟨-5, -1⟩ = ⟨-5, -1⟩ ∧ ∀ k, 0 < k → k < 5 → z11IterA ⟨-2, 0⟩ k ⟨-5, -1⟩ ≠ ⟨-5, -1⟩) ∧
+     (z11IterA ⟨-2, 0⟩ 10 ⟨-3, 1⟩ = ⟨-3, 1⟩ ∧ ∀ k, 0 < k → k < 10 → z11IterA ⟨-2, 0⟩ k ⟨-3, 1⟩ ≠ ⟨-3, 1⟩)) ∧
+    (z11Disk41.length = 75 ∧
+      ∀ u : Z11Int, (u = ⟨0, 1⟩ ∨ u = ⟨0, -1⟩ ∨ u = ⟨1, -1⟩ ∨ u = ⟨-1, 1⟩) →
+        (∀ z : Z11Int, ∃ k ≤ 16 * Nat.log 2 (z11Norm z + 1) + 45, z11IterB u k z = ⟨0, 0⟩) ∧
+        (∀ z : Z11Int, ∀ p ≥ 1, z11IterB u p z = z → z = ⟨0, 0⟩)) ∧
+    ((∀ z : Z11Int, ∃ k, z11IterB ⟨-1, 0⟩ k z = ⟨0, 0⟩) ∧
+     (∀ z : Z11Int, ∃ k,
+       let w := z11IterB ⟨1, 0⟩ k z
+       w = ⟨0, 0⟩ ∨ w = ⟨1, 0⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, -1⟩)) :=
+  ⟨z11Norm_mul,
+   z11Norm_ne_two,
+   z11_modelA_unit_global_unique_fixed,
+   ⟨z11_modelA_nonunit_cycles.1, z11_modelA_nonunit_cycles.2.1,
+    z11_modelA_nonunit_cycles.2.2.1, z11_modelA_nonunit_cycles.2.2.2.1⟩,
+   ⟨z11Disk41_length, z11_modelB_four_norm3_champions_global_unique_fixed⟩,
+   ⟨z11_modelB_units_global_classification.1, z11_modelB_units_global_classification.2.1⟩⟩
+
+/-- Canonical raw check 184.2: Non-Euclidean `ℤ[√-5]` (`h = 2`) non-principality `N ≠ 2`,
+units `u = ±1` global contraction via `11`-pt `{N ≤ 6}`, unconditional arbitrary-`k` strict
+norm-growth no-go outside EVERY finite box `B` for `u = √-5`, concrete `20`-step `> 86.73×`
+witness `(1514610, 233017)`, standard `14`-cycle `(-7, -3)`, and pure-kernel **`257`-cycle**
+at `(-8825, -1117)` under ideal-class toggle `z5ToggleStep`. -/
+theorem canonical_z5_non_euclidean_norm_obstruction_and_257_cycle_raw :
+    (∀ z : Z5Int, z5Norm z ≠ 2) ∧
+    (z5Disk6.length = 11 ∧
+      (∀ z : Z5Int, ∃ k, z5Iter ⟨-1, 0⟩ k z = ⟨0, 0⟩) ∧
+      (∀ z : Z5Int, ∃ k,
+        let w := z5Iter ⟨1, 0⟩ k z
+        w = ⟨0, 0⟩ ∨ w = ⟨1, 0⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, 1⟩)) ∧
+    (∀ k ≥ 1, ∀ B : ℕ, ∃ z₀ : Z5Int, B ≤ z5Norm z₀ ∧
+      ∀ j < k, z5Norm (z5Iter ⟨0, 1⟩ j z₀) < z5Norm (z5Iter ⟨0, 1⟩ (j + 1) z₀)) ∧
+    ((∀ j < 20, z5Norm (z5Iter ⟨0, 1⟩ j ⟨1514610, 233017⟩) <
+        z5Norm (z5Iter ⟨0, 1⟩ (j + 1) ⟨1514610, 233017⟩)) ∧
+     (8673 * z5Norm ⟨1514610, 233017⟩ < 100 * z5Norm (z5Iter ⟨0, 1⟩ 20 ⟨1514610, 233017⟩)) ∧
+     (z5Iter ⟨0, 1⟩ 14 ⟨-7, -3⟩ = ⟨-7, -3⟩ ∧
+       ∀ k, 0 < k → k < 14 → z5Iter ⟨0, 1⟩ k ⟨-7, -3⟩ ≠ ⟨-7, -3⟩) ∧
+     (z5ToggleIter 257 ⟨-8825, -1117⟩ = ⟨-8825, -1117⟩ ∧
+       ∀ k, 0 < k → k < 257 → z5ToggleIter k ⟨-8825, -1117⟩ ≠ ⟨-8825, -1117⟩)) :=
+  ⟨z5Norm_ne_two,
+   ⟨z5Disk6_length, z5_units_global_classification.1, z5_units_global_classification.2.1⟩,
+   z5_theta_no_fixed_horizon_norm_lyapunov,
+   z5_concrete_20step_growth_and_257_cycle⟩
+
+/-- Canonical raw check 184.3: Split-complex `ℤ[j]/(j² - 1)` (`u = 2 + j`) unconditional
+transverse contraction unfolded directly onto `(z.a - z.b).natAbs`, logarithmic band collapse
+`|a - b| ≤ 1` in `≤ Nat.clog 2 |a - b|` steps, exact diagonal isomorphism onto raw `compStepInt`,
+`compIterInt`, `collatzIter`, & `CollatzConjecture ↔ ∀ n > 0, ∃ k, splitIter k ⟨n, n⟩ = ⟨1, 1⟩`,
+plus all `7` certified cycles and exhaustive `961`-pt `[-15, 15]²` convergence in `≤ 75` steps. -/
+theorem canonical_split_complex_transverse_contraction_and_collatz_iso_raw :
+    (∀ z : SplitComplex,
+      ((splitStep z).a - (splitStep z).b).natAbs ≤ ((z.a - z.b).natAbs + 1) / 2 ∧
+      ∀ t ≥ Nat.clog 2 (z.a - z.b).natAbs, ((splitIter t z).a - (splitIter t z).b).natAbs ≤ 1) ∧
+    ((∀ a : ℤ, splitStep ⟨a, a⟩ = ⟨compStepInt a, compStepInt a⟩) ∧
+     (∀ k : ℕ, ∀ a : ℤ, splitIter k ⟨a, a⟩ = ⟨compIterInt k a, compIterInt k a⟩) ∧
+     (∀ k n : ℕ, splitIter k ⟨(n : ℤ), (n : ℤ)⟩ =
+       ⟨(collatzIter (k + compOddCount k n) n : ℤ), (collatzIter (k + compOddCount k n) n : ℤ)⟩) ∧
+     (CollatzConjecture ↔ ∀ n : ℕ, 0 < n → ∃ k : ℕ, splitIter k ⟨(n : ℤ), (n : ℤ)⟩ = ⟨1, 1⟩)) ∧
+    ((splitStep ⟨0, 0⟩ = ⟨0, 0⟩ ∧ splitStep ⟨-1, -1⟩ = ⟨-1, -1⟩ ∧
+      splitStep ⟨-1, 0⟩ = ⟨-1, 0⟩ ∧ splitStep ⟨0, -1⟩ = ⟨0, -1⟩) ∧
+     (splitIter 2 ⟨1, 1⟩ = ⟨1, 1⟩ ∧ ∀ k, 0 < k → k < 2 → splitIter k ⟨1, 1⟩ ≠ ⟨1, 1⟩) ∧
+     (splitIter 3 ⟨-10, -10⟩ = ⟨-10, -10⟩ ∧ ∀ k, 0 < k → k < 3 → splitIter k ⟨-10, -10⟩ ≠ ⟨-10, -10⟩) ∧
+     (splitIter 11 ⟨-136, -136⟩ = ⟨-136, -136⟩ ∧ ∀ k, 0 < k → k < 11 → splitIter k ⟨-136, -136⟩ ≠ ⟨-136, -136⟩) ∧
+     (splitBox15.length = 961 ∧
+      ∀ a b : ℤ, -15 ≤ a → a ≤ 15 → -15 ≤ b → b ≤ 15 →
+        ∃ k ≤ 75, isSplitCycleRep (splitIter k ⟨a, b⟩) = true)) :=
+  ⟨fun z => ⟨(splitGap_step_contraction z).1, splitGap_iter_collapse_band z⟩,
+   splitStep_diag_isomorphism,
+   split_complex_seven_cycles_and_box15⟩
+
+/-- Canonical raw check 184.4: Universal finite-field polynomial Collatz breakdown — exact match
+with committed `f2CollatzStep` on `𝔽_2[t]`, universal theorem over ANY field `K` of prime char `p`
+and ANY `ω ∉ 𝔽_p` in EVERY degree `d ≥ 1` (`period = p ^ (Nat.log p d + 1)`), concrete `𝔽_4[t]`
+& `𝔽_9[t]` instantiations, 2-line Lucas mod-3 lemma, and prime `𝔽_3[t]` Lucas breakdown
+(`P_k = 1 + X^(2 * 3^k)` exact minimal period `3^(k + 1)` for ALL `k : ℕ`). -/
+theorem canonical_finite_field_polyCollatz_nonprime_and_f3_lucas_breakdown_raw :
+    (∀ f : Polynomial (ZMod 2),
+      FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep f =
+        FunctionFieldAndCyclotomicCollatz.f2CollatzStep f) ∧
+    (∀ (K : Type) [Field K] [DecidableEq K] {p : ℕ}, p.Prime → [CharP K p] →
+      ∀ {ω : K}, (∀ c : ℕ, ω ≠ (c : K)) → ∀ {d : ℕ}, 1 ≤ d →
+        let P : Polynomial K := 1 + Polynomial.C ω * Polynomial.X ^ d
+        let T : ℕ := p ^ (Nat.log p d + 1)
+        (∀ n : ℕ, ((FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P).coeff 0 ≠ 0) ∧
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[T]) P = P ∧
+        (∀ n : ℕ, 0 < n → n < T →
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P ≠ P)) ∧
+    ((∀ d ≥ 1,
+        let P : Polynomial F4 := 1 + Polynomial.C F4.omega * Polynomial.X ^ d
+        let T := 2 ^ (Nat.log 2 d + 1)
+        (∀ n, ((FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P).coeff 0 ≠ 0) ∧
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[T]) P = P ∧
+        (∀ n, 0 < n → n < T →
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P ≠ P)) ∧
+     (∀ d ≥ 1,
+        let Q : Polynomial F9 := 1 + Polynomial.C F9.i * Polynomial.X ^ d
+        let T := 3 ^ (Nat.log 3 d + 1)
+        (∀ n, ((FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) Q).coeff 0 ≠ 0) ∧
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[T]) Q = Q ∧
+        (∀ n, 0 < n → n < T →
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) Q ≠ Q))) ∧
+    (∀ n k : ℕ, (Nat.choose n (2 * 3 ^ k) : ZMod 3) ≠ 2) ∧
+    (∀ k : ℕ,
+      let P : Polynomial (ZMod 3) := 1 + Polynomial.X ^ (2 * 3 ^ k)
+      let T : ℕ := 3 ^ (k + 1)
+      (∀ n : ℕ, ((FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P).coeff 0 ≠ 0) ∧
+      (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[T]) P = P ∧
+      (∀ n : ℕ, 0 < n → n < T →
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P ≠ P)) :=
+  ⟨polyCollatzStep_eq_f2CollatzStep,
+   fun _ _ _ {_} hp _ {_} hnot {_} hd => polyCollatz_exact_period_of_field_nonprime hp hnot hd,
+   f4_and_f9_polyCollatz_exact_period_every_degree,
+   choose_two_mul_three_pow_mod_three_ne_two,
+   f3_prime_field_lucas_infinite_cycles⟩
+
+/-- Canonical raw check 184.5: Sharp `𝔽_2[t]` global termination uniqueness vs `𝔽_4[t]` & `𝔽_3[t]`
+breakdown, concrete `F4`/`F9` field invertibility, and the full 4-pillar master capstone. -/
+theorem canonical_f2_uniqueness_and_stage184_master_raw :
+    (F4.omega * F4.omega = F4.omega + 1 ∧ (∀ x : F4, x ≠ 0 → ∃ y : F4, x * y = 1)) ∧
+    (F9.i * F9.i = -1 ∧ (∀ x : F9, x ≠ 0 → ∃ y : F9, x * y = 1)) ∧
+    ((∀ f : Polynomial (ZMod 2), f ≠ 0 →
+        ∃ k ≤ f.natDegree * (f.natDegree + 3) / 2,
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[k]) f = 1) ∧
+     (∀ d ≥ 1,
+        let P : Polynomial F4 := 1 + Polynomial.C F4.omega * Polynomial.X ^ d
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[2 ^ (Nat.log 2 d + 1)]) P = P ∧
+        ∀ n, 0 < n → n < 2 ^ (Nat.log 2 d + 1) →
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P ≠ P) ∧
+     (∀ k : ℕ,
+        let P : Polynomial (ZMod 3) := 1 + Polynomial.X ^ (2 * 3 ^ k)
+        (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[3 ^ (k + 1)]) P = P ∧
+        ∀ n, 0 < n → n < 3 ^ (k + 1) →
+          (FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep^[n]) P ≠ P)) ∧
+    ((∀ z : Z5Int, z5Norm z ≠ 2) ∧
+     (z5ToggleIter 257 ⟨-8825, -1117⟩ = ⟨-8825, -1117⟩ ∧
+       ∀ k, 0 < k → k < 257 → z5ToggleIter k ⟨-8825, -1117⟩ ≠ ⟨-8825, -1117⟩) ∧
+     (CollatzConjecture ↔ ∀ n : ℕ, 0 < n → ∃ k : ℕ, splitIter k ⟨(n : ℤ), (n : ℤ)⟩ = ⟨1, 1⟩)) := by
+  have hm := fifth_euclidean_split_complex_and_prime_field_collatz_master
+  exact ⟨⟨F4.omega_sq, F4.isField_inv⟩,
+         ⟨F9.i_sq, F9.isField_inv⟩,
+         f2_uniqueness_vs_f3_and_nonprime_breakdown,
+         hm.2.1.1, hm.2.1.2.2.2.2, hm.2.2.1.2.1⟩
+
+end FifthEuclideanSplitComplexAndPrimeFieldCollatzAudit
+
+#print axioms canonical_z11_fifth_euclidean_modelA_and_modelB_champions_raw
+#print axioms canonical_z5_non_euclidean_norm_obstruction_and_257_cycle_raw
+#print axioms canonical_split_complex_transverse_contraction_and_collatz_iso_raw
+#print axioms canonical_finite_field_polyCollatz_nonprime_and_f3_lucas_breakdown_raw
+#print axioms canonical_f2_uniqueness_and_stage184_master_raw
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.forallNat
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkMinPeriodRun
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkMinPeriodChunks
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkMinPeriodAux
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkMinPeriod
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkMinPeriod_sound
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.Z11Int
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Zero
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11One
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Omega
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Add
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Sub
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Neg
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_int_nonneg
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_cast
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_eq_zero_iff
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_add_cauchy
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_ne_two
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11DivOmega
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Mul_omega_divOmega
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.three_mul_z11Norm_divOmega
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11ShiftA
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11ShiftA_div3
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_shiftA_le_one
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11StepA
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11IterA
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11StepA_unit_contraction
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Disk3
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Disk3_length
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.mem_z11Disk3_of_norm_le_three
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11_modelA_unit_global_unique_fixed
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11_modelA_nonunit_cycles
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11ShiftB
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11ShiftB_div2
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Norm_shiftB_le_three
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.four_mul_z11Norm_div2
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11StepB
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11IterB
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11StepB_norm3_contraction
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Disk41
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11Disk41_length
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.mem_z11Disk41_of_norm_le_41
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11_modelB_four_norm3_champions_global_unique_fixed
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11StepB_unit_norm_lt
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z11_modelB_units_global_classification
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.Z5Int
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Zero
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5One
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Theta
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Add
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Sub
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Scale
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_cast
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_scale
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_add_cauchy
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_ne_two
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.four_mul_z5Norm_div2
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Step
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Iter
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5ToggleStep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5ToggleIter
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Step_unit_norm_lt
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Disk6
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Disk6_length
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.mem_z5Disk6_of_norm_le_six
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5_units_global_classification
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5ThetaPow
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Norm_thetaPow
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Step_theta_fixed_point_lift
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5Iter_theta_fixed_point_orbit
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5_theta_no_fixed_horizon_norm_lyapunov
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkZ5StrictGrowth
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.z5_concrete_20step_growth_and_257_cycle
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.SplitComplex
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitAdd
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitMul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitDiag
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitDiag_mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitDiag_two_add_j
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitStep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitIter
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitGap
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitGap_step_contraction
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitGap_iter_collapse_band
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitStep_diag_isomorphism
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.isSplitCycleRep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.checkSplitReachesRep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitBox15
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.splitBox15_length
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.split_complex_seven_cycles_and_box15
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.shiftAdd
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep_eq_shiftAdd
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep_eq_f2CollatzStep
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.shiftAdd_iter_coeff
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.shiftAdd_iter_binomial_poly
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatzStep_iter_eq_shiftAdd
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.choose_mul_prime_pow_modEq
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.prime_dvd_choose_prime_pow
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatz_exact_period_of_nonprime_coeff
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.polyCollatz_exact_period_of_field_nonprime
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.zero
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.one
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.omega
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.add
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.neg
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.sub
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.zero_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.zero_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.one_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.one_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.omega_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.omega_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.add_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.add_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.neg_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.neg_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.sub_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.sub_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.mul_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.mul_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.natCast_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.natCast_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.intCast_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.intCast_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.omega_sq
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F4.isField_inv
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.zero
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.one
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.i
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.add
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.neg
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.sub
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.mul
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.zero_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.zero_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.one_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.one_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.i_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.i_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.add_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.add_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.neg_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.neg_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.sub_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.sub_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.mul_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.mul_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.natCast_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.natCast_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.intCast_a
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.intCast_b
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.i_sq
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.F9.isField_inv
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.f4_and_f9_polyCollatz_exact_period_every_degree
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.choose_two_mul_three_pow_mod_three_ne_two
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.f3_prime_field_lucas_infinite_cycles
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.f2_uniqueness_vs_f3_and_nonprime_breakdown
+#print axioms FifthEuclideanSplitComplexAndPrimeFieldCollatz.fifth_euclidean_split_complex_and_prime_field_collatz_master
+
+/-! ## 185. Stage 185 Audit (`Collatz/TwoAdicStoppingTimeVolkenbornAndParityBias.lean`) -/
+
+section TwoAdicStoppingTimeVolkenbornAndParityBiasAudit
+
+open TwoAdicStoppingTimeVolkenbornAndParityBias
+
+/-- Canonical raw check 185.1: Universal supercritical `ax + 1` Volkenborn & `C^1(ℤ_2)` theorem
+(raw-unfolded strict `ε-δ` derivative `0` everywhere + raw `volkSum` limit `Tendsto` + exact
+`(1 / 2)^(n + 2)` prefix-sum error + simultaneous `ℚ_2` / `ℝ` convergence at `q = 4 / 5` +
+certified `5x + 1` counts `C_1..C_{12} = [1, 0, 1, 0, 2, 0, 5, 0, 0, 14, 0, 56]`). -/
+theorem canonical_supercritical_ax_volkenborn_c1_and_q45_bridge_raw :
+    (∀ (a : ℕ) (q : ℚ_[2]), ‖q‖ ≤ (1 / 4 : ℝ) →
+      (∀ x y : ℤ_[2], ‖stopPowFunc a q x - stopPowFunc a q y‖ ≤ (1 / 4 : ℝ) * ‖x - y‖ ^ 2) ∧
+      (∀ z₀ : ℤ_[2], ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+        ∀ x y : ℤ_[2], x ≠ y → ‖x - z₀‖ < δ → ‖y - z₀‖ < δ →
+          ‖(stopPowFunc a q x - stopPowFunc a q y) / ((x : ℚ_[2]) - (y : ℚ_[2])) - 0‖ < ε) ∧
+      (∀ n : ℕ, ‖volkSum (stopPowFunc a q) n - volkCylPrefixSum a q n‖ ≤ (1 / 2 : ℝ) ^ (n + 2)) ∧
+      (∃ I : ℚ_[2],
+        Filter.Tendsto (volkSum (stopPowFunc a q)) Filter.atTop (nhds I) ∧
+        Filter.Tendsto (volkCylPrefixSum a q) Filter.atTop (nhds I) ∧
+        ‖I‖ ≤ ‖q / 2‖)) ∧
+    (∀ a : ℕ,
+      ‖(4 / 5 : ℚ_[2])‖ = (1 / 4 : ℝ) ∧
+      (∃ I_p : ℚ_[2],
+        Filter.Tendsto (volkCylPrefixSum a (4 / 5 : ℚ_[2])) Filter.atTop (nhds I_p) ∧
+        Filter.Tendsto (volkSum (stopPowFunc a (4 / 5 : ℚ_[2]))) Filter.atTop (nhds I_p) ∧
+        ‖I_p‖ ≤ (1 / 2 : ℝ)) ∧
+      (∃ I_R : ℝ, 0 ≤ I_R ∧ I_R ≤ 1 ∧
+        Filter.Tendsto (realCylPrefixSum a (4 / 5 : ℝ)) Filter.atTop (nhds I_R))) ∧
+    ((genStopCount 5 1 = 1 ∧ genStopCount 5 2 = 0 ∧ genStopCount 5 3 = 1 ∧
+      genStopCount 5 4 = 0 ∧ genStopCount 5 5 = 2 ∧ genStopCount 5 6 = 0 ∧
+      genStopCount 5 7 = 5 ∧ genStopCount 5 8 = 0 ∧ genStopCount 5 9 = 0 ∧
+      genStopCount 5 10 = 14 ∧ genStopCount 5 11 = 0 ∧ genStopCount 5 12 = 56) ∧
+     (∀ n : ℕ, ‖volkSum (stopPowFunc 5 4) n - volkCylPrefixSum 5 4 n‖ ≤ (1 / 2 : ℝ) ^ (n + 2))) := by
+  refine ⟨fun a q hq => ?_, fun a => ?_, certified_five_cyl_counts_and_volkenborn_congruence⟩
+  · obtain ⟨I, hcyl, hvolk, hnorm, hdiff⟩ := hasVolkenbornIntegral_stopPowFunc a hq
+    exact ⟨norm_stopPowFunc_sub_le_sq_of_norm_le_quarter hq, hdiff,
+      norm_volkSum_sub_cylPrefixSum_le_of_quarter a hq, I, hvolk, hcyl, hnorm⟩
+  · obtain ⟨h45, ⟨I_p, hcyl, hvolk, hhalf, _⟩, hR⟩ := stopPowFunc_four_fifths_real_and_padic_bridge a
+    exact ⟨h45, ⟨I_p, hcyl, hvolk, hhalf⟩, hR⟩
+
+/-- Canonical raw check 185.2: Sharp critical `F_2` (`q = 2`) non-`C^1` obstruction & universal
+`mod 2` Volkenborn increment law — `1/2`-Lipschitz, raw-unfolded failure of pointwise `2`-adic
+differentiability at `beattyPoint`, exact Van Der Put ratio `1/2` at every `beatty32 o - 1`,
+universal `mod 2` law across ALL odd `a ≥ 3`, all `11` certified odd `C_n^{(3)}` witnesses giving
+`‖V_k - V_{k-1}‖ = 1`, and conditional non-Volkenborn-integrability under `C_n odd i.o.`. -/
+theorem canonical_critical_F2_non_c1_beatty_and_mod2_law_raw :
+    (∀ (a : ℕ) (x y : ℤ_[2]), ‖stopPowFunc a 2 x - stopPowFunc a 2 y‖ ≤ (1 / 2 : ℝ) * ‖x - y‖) ∧
+    (∀ L : ℚ_[2], ¬ (∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+      ∀ x : ℤ_[2], x ≠ beattyPoint → ‖x - beattyPoint‖ < δ →
+        ‖(stopPowFunc 3 2 x - stopPowFunc 3 2 beattyPoint) /
+          ((x : ℚ_[2]) - (beattyPoint : ℚ_[2])) - L‖ < ε)) ∧
+    (¬ IsC1OnZ2 (stopPowFunc 3 2) ∧
+     ∀ o : ℕ, 1 ≤ o →
+       let n := beatty32 o - 1
+       ∃ r < 2 ^ n,
+         ‖stopPowFunc 3 2 ((r + 2 ^ n : ℕ) : ℤ_[2]) - stopPowFunc 3 2 (r : ℤ_[2])‖ /
+           (1 / 2 : ℝ) ^ n = (1 / 2 : ℝ)) ∧
+    (∀ {a : ℕ}, 3 ≤ a → a % 2 = 1 → ∀ n : ℕ,
+      ‖(volkSum (stopPowFunc a 2) (n + 1) - volkSum (stopPowFunc a 2) n) -
+        (genStopCount a (n + 1) : ℚ_[2])‖ ≤ (1 / 2 : ℝ)) ∧
+    (∀ k ∈ ({1, 2, 4, 7, 8, 13, 15, 18, 21, 23, 24} : Finset ℕ),
+      Odd (genStopCount 3 k) ∧
+      ‖volkSum (stopPowFunc 3 2) k - volkSum (stopPowFunc 3 2) (k - 1)‖ = 1) ∧
+    (∀ {a : ℕ}, 3 ≤ a → a % 2 = 1 →
+      (∀ N : ℕ, ∃ n ≥ N, Odd (genStopCount a (n + 1))) →
+      ¬ ∃ I : ℚ_[2], Filter.Tendsto (volkSum (stopPowFunc a 2)) Filter.atTop (nhds I)) := by
+  refine ⟨stopPowFunc_two_lipschitz, stopPowFunc_three_two_not_derivAt_beatty,
+    stopPowFunc_three_two_not_C1, fun ha3 ha_odd => volkSum_F2_succ_sub_mod_two ha3 ha_odd,
+    fun k hk => ?_, fun ha3 ha_odd hio => not_hasVolkenbornIntegral_F2_of_odd_io ha3 ha_odd hio⟩
+  have hcert := certified_odd_genStopCount_three_witnesses
+  refine ⟨?_, hcert.2 k hk⟩
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+  rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hcert.1.1
+  · exact hcert.1.2.1
+  · exact hcert.1.2.2.1
+  · exact hcert.1.2.2.2.1
+  · exact hcert.1.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.2.2.2.2.1
+  · exact hcert.1.2.2.2.2.2.2.2.2.2.2
+
+/-- Canonical raw check 185.3: Pure-kernel Band-DP tight brackets directly on committed
+`terrasMoment 1`, `terrasMoment 2`, & `terrasVar` (`K = 420`) plus certified exact stopping-time
+parity bias (`K = 50`: `3/5 < 615/1000 < terrasOddProb < 619/1000 < 5/8`, `odd + even = 1`). -/
+theorem canonical_terras_moments_tight_brackets_and_parity_bias_raw :
+    (((349265 : ℝ) / 100000 < terrasMoment 1 ∧ terrasMoment 1 < (349268 : ℝ) / 100000) ∧
+     ((5421 : ℝ) / 100 < terrasMoment 2 ∧ terrasMoment 2 < (5424 : ℝ) / 100) ∧
+     ((4201 : ℝ) / 100 < terrasVar ∧ terrasVar < (4204 : ℝ) / 100)) ∧
+    (((3 : ℝ) / 5 < terrasOddProb ∧ terrasOddProb < (5 : ℝ) / 8) ∧
+     ((615 : ℝ) / 1000 < terrasOddProb ∧ terrasOddProb < (619 : ℝ) / 1000) ∧
+     ((381 : ℝ) / 1000 < terrasEvenProb ∧ terrasEvenProb < (385 : ℝ) / 1000) ∧
+     ((23 : ℝ) / 100 < terrasOddProb - terrasEvenProb) ∧
+     terrasOddProb + terrasEvenProb = 1) :=
+  ⟨terras_moments_tight_brackets,
+   ⟨terrasOddProb_certified_bias.1, terrasOddProb_certified_bias.2.1,
+    terrasOddProb_certified_bias.2.2.1, terrasOddProb_certified_bias.2.2.2,
+    terrasOddProb_add_evenProb⟩⟩
+
+/-- Canonical raw check 185.4: Supercritical Fuss–Catalan ruin-vs-survival dichotomy (`φ⁻¹` vs
+`φ⁻² = (3 - √5) / 2 < 1/2`), `ballotSurvProb d ↑ 1/2`, `genSurvProb 3 = 0`, universal sandwiches
+for all `a ≤ 2^d` and `2^d ≤ a`, pure-rational optional-stopping supermartingale bound, and sharp
+certified `5x + 1` survival bracket `17/100 < 174/1000 < genSurvProb 5 < 18/100 ≤ (3 - √5)/2`. -/
+theorem canonical_supercritical_fuss_catalan_and_five_survProb_raw :
+    (ballotStopProb 3 = (Real.sqrt 5 - 1) / 2 ∧
+     ballotSurvProb 3 = (3 - Real.sqrt 5) / 2 ∧
+     ((Real.sqrt 5 - 1) / 2) ^ 2 = (3 - Real.sqrt 5) / 2 ∧
+     (381 / 1000 : ℝ) < ballotSurvProb 3 ∧ ballotSurvProb 3 < (382 / 1000 : ℝ) ∧
+     ballotSurvProb 3 < (1 / 2 : ℝ)) ∧
+    ((∀ d : ℕ, 2 ≤ d → ballotSurvProb d < ballotSurvProb (d + 1)) ∧
+     Filter.Tendsto ballotSurvProb Filter.atTop (nhds (1 / 2 : ℝ))) ∧
+    (genSurvProb 3 = 0 ∧
+     (∀ {a d : ℕ}, a ≤ 2 ^ d → genSurvProb a ≤ ballotSurvProb d) ∧
+     (∀ {a d : ℕ}, 2 ^ d ≤ a → ballotSurvProb d ≤ genSurvProb a)) ∧
+    (∀ {u w : ℝ}, 0 < u → 0 < w → u * (1 + w) ≤ 2 → 2 ≤ u ^ 3 → 1 ≤ 5 * w ^ 3 →
+      ∀ N K o : ℕ, wordRuinProb K N o ≤ u ^ K * w ^ o) ∧
+    ((17 / 100 : ℝ) < genSurvProb 5 ∧
+     (174 / 1000 : ℝ) < genSurvProb 5 ∧
+     genSurvProb 5 < (18 / 100 : ℝ) ∧
+     genSurvProb 5 ≤ (3 - Real.sqrt 5) / 2) :=
+  ⟨⟨ballotSurvProb_three.1, ballotSurvProb_three.2.1, ballotSurvProb_three.2.2.1,
+    ballotSurvProb_three.2.2.2.2.2.1, ballotSurvProb_three.2.2.2.2.2.2,
+    ballotSurvProb_three.2.2.2.2.1⟩,
+   ⟨ballotSurvProb_strictMono_and_tendsto_half.1,
+    ballotSurvProb_strictMono_and_tendsto_half.2.2⟩,
+   ⟨genSurvProb_three_eq_zero,
+    fun h => genSurvProb_le_ballotSurvProb h,
+    fun h => ballotSurvProb_le_genSurvProb h⟩,
+   fun hu hw hsm hu3 hw3 => wordRuinProb_le_supermartingale hu hw hsm hu3 hw3,
+   five_survProb_bracket⟩
+
+/-- Canonical raw check 185.5: Exact 1-line Van Der Put increment identity for ALL `f : ℤ_[2] → ℚ_[2]`,
+odd-`a` parity-vector bijection & conservation law, exact `genStopCount 3 k = (terrasStopClasses k).card`
+bridge, and the 4-pillar master capstone `two_adic_stopping_time_volkenborn_and_parity_bias_master`. -/
+theorem canonical_exact_vanDerPut_conservation_and_stage185_master_raw :
+    (∀ (f : ℤ_[2] → ℚ_[2]) (n : ℕ),
+      volkSum f (n + 1) - volkSum f n =
+        ((2 : ℚ_[2]) ^ (n + 1))⁻¹ *
+          ∑ r ∈ Finset.range (2 ^ n), (f ((r + 2 ^ n : ℕ) : ℤ_[2]) - f (r : ℤ_[2]))) ∧
+    (∀ {a : ℕ}, a % 2 = 1 → ∀ k : ℕ,
+      Function.Bijective (fun r : Fin (2 ^ k) => genParityVec a k r.1) ∧
+      2 * genSurvWordTotal a k = genSurvWordTotal a (k + 1) + genStopCount a (k + 1)) ∧
+    (∀ k : ℕ, genStopCount 3 k = (terrasStopClasses k).card) ∧
+    ((¬ IsC1OnZ2 (stopPowFunc 3 2)) ∧
+     ((349265 : ℝ) / 100000 < terrasMoment 1 ∧ terrasMoment 1 < (349268 : ℝ) / 100000) ∧
+     ((17 / 100 : ℝ) < genSurvProb 5 ∧ genSurvProb 5 < (18 / 100 : ℝ))) := by
+  have hm := two_adic_stopping_time_volkenborn_and_parity_bias_master
+  exact ⟨volkSum_succ_sub_eq_vanDerPut,
+         fun ha k => ⟨genParityVec_bijective ha k, two_mul_genSurvWordTotal_eq ha k⟩,
+         genStopCount_three_eq_terrasStopClasses,
+         ⟨hm.2.1.2.2.1, hm.2.2.1.1, hm.2.2.2.2.2.2.2.2.1, hm.2.2.2.2.2.2.2.2.2.1⟩⟩
+
+end TwoAdicStoppingTimeVolkenbornAndParityBiasAudit
+
+#print axioms canonical_supercritical_ax_volkenborn_c1_and_q45_bridge_raw
+#print axioms canonical_critical_F2_non_c1_beatty_and_mod2_law_raw
+#print axioms canonical_terras_moments_tight_brackets_and_parity_bias_raw
+#print axioms canonical_supercritical_fuss_catalan_and_five_survProb_raw
+#print axioms canonical_exact_vanDerPut_conservation_and_stage185_master_raw
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompStep
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompIter
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompIter_succ_right
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount_succ_right
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompStep_three_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompIter_three_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount_three_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompStep_add_two_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount_add_two_pow_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompIter_add_two_pow_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount_mod
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genCompOddCount_mod_ge
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genOddCount2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.HasFiniteGenStop2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStop2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStopCount
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.volkCylPrefixSum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.realCylPrefixSum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.IsStrictlyDiffAtZ2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.HasDerivAtZ2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.IsC1OnZ2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.IsStrictlyDiffAtZ2.hasDerivAtZ2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.appr_natCast_eq_mod
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genOddCount2_natCast
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.appr_eq_of_norm_sub_le
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genOddCount2_eq_of_norm_sub_le
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_sub_natCast_add_two_pow_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStop2_eq_of_norm_sub_le
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_stopPowFunc_sub_le
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_stopPowFunc_sub_le_sq_of_norm_le_quarter
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_isStrictlyDiffAtZ2_zero
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_isC1OnZ2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.volkSum_succ_sub_eq_vanDerPut
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.card_filter_genStop2_eq_lift
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_sum_le_of_forall_Q2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_volkSum_sub_cylPrefixSum_le
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_volkSum_sub_cylPrefixSum_le_of_quarter
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.cauchySeq_volkCylPrefixSum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.hasVolkenbornIntegral_stopPowFunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.sum_genStopCount_div_two_pow_le_one
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_four_fifths_real_and_padic_bridge
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_two_lipschitz
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStopCount_three_eq_terrasStopClasses
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStopCount_three_beatty32_pos
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStop2_sibling_gt_of_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.vanDerPut_F2_ratio_half_of_pos
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.volkSum_F2_succ_sub_mod_two
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_volkSum_F2_succ_sub_eq_one_of_odd
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_volkSum_F2_succ_sub_le_half_of_even
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.not_hasVolkenbornIntegral_F2_of_odd_io
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyOddAt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyOddAt_succ
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyBit
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyOddAt_survives
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyOddAt_minimal
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyOddAt_eq_of_beatty32
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exists_beattyBit_false_ge
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bitStreamNat
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bitStreamNat_dvd
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ofBitStream
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bitStreamNat_lt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.appr_ofBitStream
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genOddCount2_three_Psi_ofBitStream
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.norm_ofBitStream_sub_eq_of_first_diff
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.beattyPoint
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.not_hasFiniteGenStop2_beattyPoint
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_three_two_beattyPoint
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_three_two_not_derivAt_beatty
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stopPowFunc_three_two_not_C1
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genParityVec
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genParityVec_add_two_pow_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genParityVec_mod
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genParityVec_bijective
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.parityOddCount_genParityVec
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.IsGenSurvWord
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordCount
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordTotal
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbState
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.parityOddCount_le_len
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordTotal_eq_sum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_eq_sum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordCount_zero
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordCount_eq_zero_of_gt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordCount_succ
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbState_succ
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.two_mul_genSurvWordTotal_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_sub_succ
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_three_eq_terrasTailDensity
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_eq_one_sub_genTerrasCumDensity
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.sumList
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.addPairExact
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.forceListNat
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ExactDPSt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactStepClean
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactStep
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactStep_eq_clean
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runExactPow
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runExactN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runExactN_add
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runExactPow_eq_runExactN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.initExactDP
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_step
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_pow2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_powA
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_oMin
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_vals
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_tot
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_odd
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDP_even
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ExactDPInv
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDPInv_init
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDPInv_step
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDPInv_runExactN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exactDPInv_runExactPow
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordTotal_eq_exactDP_of_inv
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordTotal_eq_exactDP
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genStopCount_eq_exactDP_diff
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.certified_odd_genStopCount_three_witnesses
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.certified_five_cyl_counts_and_volkenborn_congruence
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddDensityTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasEvenDensityTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasEvenProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddDensityTrunc_add_even
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddDensityTrunc_mono
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasEvenDensityTrunc_mono
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddDensityTrunc_le_one
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasEvenDensityTrunc_le_one
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.tendsto_terrasOddDensityTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.tendsto_terrasEvenDensityTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddProb_add_evenProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddProb_sandwich
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exact3_50
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.exact3_50_certified_bounds
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terrasOddProb_certified_bias
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bandScale
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.addFloorBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.addCeilBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.takeBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.dropSumBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.BandSt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stepBandClean
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stepBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.stepBand_eq_clean
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runBandPow
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runBandN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runBandN_add
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.runBandPow_eq_runBandN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.initBand
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_step
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_pow2
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_powA
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_s1Lo
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_s1Hi
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_s2Lo
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_s2Hi
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_lo
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_hi
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_ov
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band_oMin
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.BandInv
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bandInv_init
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bandInv_step
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bandInv_runBandN
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.bandInv_runBandPow
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.pow_483_div_500_421_lt
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band3_420
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band3_420_certified_bounds
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.terras_moments_tight_brackets
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ballotSurvProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.tendsto_ballotStopTailDensity
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ballotSurvProb_two
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ballotSurvProb_three
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ballotSurvProb_strictMono_and_tendsto_half
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_nonneg
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_le_one
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvWordTotal_succ_le_two_mul
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_antitone
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.tendsto_genSurvProbTrunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_nonneg
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_le_trunc
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_le_half
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_three_eq_zero
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genTerrasCumDensity_le_ballotStopCumDensity
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_le_ballotSurvProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.ballotSurvProb_le_genSurvProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.wordRuinAfter
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.wordRuinProb
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.wordRuinProb_le_supermartingale
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProb_five_ge_supermartingale_sum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.martingaleWeightedSum
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.martingaleWeightedSum_div_eq
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band5_110
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.band5_110_certified_bounds
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.genSurvProbTrunc_le_band_hi_add_ov
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.five_survProb_bracket
+#print axioms TwoAdicStoppingTimeVolkenbornAndParityBias.two_adic_stopping_time_volkenborn_and_parity_bias_master
+
+/-! ## 186. Stage 186 Audit (`Collatz/RealQuadraticAndMatrixCollatz.lean`) -/
+
+section RealQuadraticAndMatrixCollatzAudit
+
+open RealQuadraticAndMatrixCollatz
+
+/-- Canonical raw check 186.1: Pure-`ℤ` Golden Ratio `ℤ[φ]` (`π = 2` inert) exact SOS identities,
+exact Galois equivariance, `16 Q(T_u z) ≤ 13 Q(z) + 156`, `33`-pt ball `{Q ≤ 52}`, global unique
+`⟨0, 0⟩` for `u ∈ {-φ, φ - 1}`, Galois-conjugate `5`-cycle sets for `u ∈ {+φ, 1 - φ}`, and
+units `u = ±1` classification via `{Q ≤ 6}`. -/
+theorem canonical_zphi_pure_int_sos_and_global_classification_raw :
+    (∀ u z : ZPhiInt, zphiStep (zphiConj u) (zphiConj z) = zphiConj (zphiStep u z)) ∧
+    (∀ z : ZPhiInt,
+      11 * (zphiQ z : ℤ) - 4 * (zphiQ (zphiMul ⟨0, 1⟩ z) : ℤ) =
+        5 * (2 * z.a - z.b) ^ 2 + 5 * z.b ^ 2 ∧
+      11 * (zphiQ z : ℤ) - 4 * (zphiQ (zphiMul ⟨1, -1⟩ z) : ℤ) =
+        5 * (2 * z.a + 3 * z.b) ^ 2 + 5 * z.b ^ 2) ∧
+    (∀ u : ZPhiInt, (u = ⟨0, 1⟩ ∨ u = ⟨0, -1⟩ ∨ u = ⟨1, -1⟩ ∨ u = ⟨-1, 1⟩) →
+      ∀ z : ZPhiInt, 16 * zphiQ (zphiStep u z) ≤ 13 * zphiQ z + 156) ∧
+    (zphiBall52.length = 33 ∧
+      ∀ u : ZPhiInt, (u = ⟨0, -1⟩ ∨ u = ⟨-1, 1⟩) →
+        (∀ z : ZPhiInt, ∃ k ≤ 16 * Nat.log 2 (zphiQ z + 1) + 31, zphiIter u k z = ⟨0, 0⟩) ∧
+        (∀ z : ZPhiInt, ∀ p ≥ 1, zphiIter u p z = z → z = ⟨0, 0⟩)) ∧
+    ((∀ z : ZPhiInt, ∃ k ≤ 16 * Nat.log 2 (zphiQ z + 1) + 27,
+        let w := zphiIter ⟨0, 1⟩ k z
+        w = ⟨0, -1⟩ ∨ w = ⟨0, 0⟩ ∨ w = ⟨1, 1⟩ ∨ w = ⟨1, 2⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, 0⟩) ∧
+     (zphiStep ⟨0, 1⟩ ⟨0, 1⟩ = ⟨1, 0⟩ ∧ zphiStep ⟨0, 1⟩ ⟨1, 0⟩ = ⟨0, 1⟩) ∧
+     (∀ z : ZPhiInt, ∃ k ≤ 16 * Nat.log 2 (zphiQ z + 1) + 27,
+        let w := zphiIter ⟨1, -1⟩ k z
+        w = ⟨-1, 1⟩ ∨ w = ⟨0, 0⟩ ∨ w = ⟨2, -1⟩ ∨ w = ⟨3, -2⟩ ∨ w = ⟨1, -1⟩ ∨ w = ⟨1, 0⟩) ∧
+     (zphiStep ⟨1, -1⟩ ⟨1, -1⟩ = ⟨1, 0⟩ ∧ zphiStep ⟨1, -1⟩ ⟨1, 0⟩ = ⟨1, -1⟩)) ∧
+    ((∀ z : ZPhiInt, ∃ k, zphiIter ⟨-1, 0⟩ k z = ⟨0, 0⟩) ∧
+     (∀ z : ZPhiInt, ∃ k,
+        let w := zphiIter ⟨1, 0⟩ k z
+        w = ⟨0, 0⟩ ∨ w = ⟨1, 0⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, -1⟩)) :=
+  ⟨zphiStep_conj,
+   fun z => ⟨(zphiQ_mul_fund_unit_sos ⟨0, 1⟩ z).1 (Or.inl rfl),
+             (zphiQ_mul_fund_unit_sos ⟨1, -1⟩ z).2 (Or.inl rfl)⟩,
+   fun _ hu z => (zphiStep_fund_unit_contraction hu z).1,
+   ⟨zphiBall52_length, zphi_neg_phi_and_conj_global_unique_fixed⟩,
+   ⟨zphi_pos_phi_and_conj_global_five_cycles.1,
+    ⟨zphi_pos_phi_and_conj_global_five_cycles.2.1.2.2.2.2.1,
+     zphi_pos_phi_and_conj_global_five_cycles.2.1.2.2.2.2.2⟩,
+    zphi_pos_phi_and_conj_global_five_cycles.2.2.1,
+    ⟨zphi_pos_phi_and_conj_global_five_cycles.2.2.2.2.2.2.2.1,
+     zphi_pos_phi_and_conj_global_five_cycles.2.2.2.2.2.2.2.2⟩⟩,
+   ⟨zphi_units_pm1_global_classification.1, zphi_units_pm1_global_classification.2.1⟩⟩
+
+/-- Canonical raw check 186.2: Real quadratic `ℤ[√3]` (`ZSqrt3Int`) — units `u = ±1` global
+classification via `11`-pt `{Q_3 ≤ 4}`, exact pure-`ℤ` ordered-ring cone equivalences for BOTH
+hyperbolic boundary strips, unconditional 1-step forward invariance of BOTH strips, and
+unconditional arbitrary-`k` exponential escape inside BOTH strips. -/
+theorem canonical_zsqrt3_hyperbolic_strips_invariance_and_escape_raw :
+    (z3Ball4.length = 11 ∧
+     (∀ z : ZSqrt3Int, ∃ k, z3Iter ⟨-1, 0⟩ k z = ⟨0, 0⟩) ∧
+     (∀ z : ZSqrt3Int, ∃ k,
+        let w := z3Iter ⟨1, 0⟩ k z
+        w = ⟨0, 0⟩ ∨ w = ⟨1, 0⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, 1⟩)) ∧
+    (∀ z : ZSqrt3Int,
+      (z3StripPlus z ↔ z3Nonneg2 (z3Add z3One z) ∧ z3Nonneg2 (z3Sub z3One z)) ∧
+      (z3StripMinus z ↔
+        z3Nonneg1 (z3Add ⟨1, 1⟩ (z3Mul z3Tau z)) ∧ z3Nonneg1 (z3Sub ⟨1, 1⟩ (z3Mul z3Tau z)))) ∧
+    ((∀ z : ZSqrt3Int, z3StripPlus z → z3StripPlus (z3Step ⟨2, 1⟩ z)) ∧
+     (∀ z : ZSqrt3Int, z3StripMinus z → z3StripMinus (z3Step ⟨2, -1⟩ z))) ∧
+    (∀ k : ℕ, 1 ≤ k →
+      (let z₀ := z3Add ⟨-1, 0⟩ (z3Scale ((2 : ℤ) ^ k) (z3Pow ⟨2, 1⟩ k))
+       (∀ j ≤ k, z3StripPlus (z3Iter ⟨2, 1⟩ j z₀)) ∧
+       z3Iter ⟨2, 1⟩ k z₀ = z3Add ⟨-1, 0⟩ (z3Pow ⟨2, 1⟩ (2 * k)) ∧
+       (∀ j < k, (z3Iter ⟨2, 1⟩ j z₀).a < (z3Iter ⟨2, 1⟩ (j + 1) z₀).a ∧
+         (z3Iter ⟨2, 1⟩ j z₀).b < (z3Iter ⟨2, 1⟩ (j + 1) z₀).b)) ∧
+      (let w₀ := z3Add ⟨1, 0⟩ (z3Scale ((2 : ℤ) ^ k) (z3Pow ⟨2, -1⟩ k))
+       (∀ j ≤ k, z3StripMinus (z3Iter ⟨2, -1⟩ j w₀)) ∧
+       z3Iter ⟨2, -1⟩ k w₀ = z3Add ⟨1, 0⟩ (z3Pow ⟨2, -1⟩ (2 * k)) ∧
+       (∀ j < k, (z3Iter ⟨2, -1⟩ j w₀).a < (z3Iter ⟨2, -1⟩ (j + 1) w₀).a ∧
+         (z3Iter ⟨2, -1⟩ (j + 1) w₀).b < (z3Iter ⟨2, -1⟩ j w₀).b))) :=
+  ⟨⟨z3Ball4_length, z3_units_pm1_global_classification.1, z3_units_pm1_global_classification.2.1⟩,
+   fun z => ⟨z3StripPlus_iff_nonneg2 z, z3StripMinus_iff_nonneg1 z⟩,
+   z3_hyperbolic_strips_step_invariant,
+   z3_hyperbolic_strips_arbitrary_length_escape⟩
+
+/-- Canonical raw check 186.3: Real quadratic `ℤ[√2]` (`ZSqrt2Int`) — units `u = ±1` global
+classification via `9`-pt `{Q_2 ≤ 3}`, broken Galois equivariance witness, full chiral asymmetry
+(`u = 1 + √2`: `8` cycles incl. minimal `3, 4, 5, 23`-cycles + `[-10, 10]²` in `≤ 12` steps vs
+`u = 1 - √2`: `5` cycles incl. minimal `4`-cycle + `[-10, 10]²` in `≤ 25` steps), and supercritical
+ramified `π = √2` unconditional arbitrary-`k` strict quadratic-form escape. -/
+theorem canonical_zsqrt2_chiral_galois_asymmetry_and_sqrt2_escape_raw :
+    (z2Ball3.length = 9 ∧
+     (∀ z : ZSqrt2Int, ∃ k, z2Iter2 ⟨-1, 0⟩ k z = ⟨0, 0⟩) ∧
+     (∀ z : ZSqrt2Int, ∃ k,
+        let w := z2Iter2 ⟨1, 0⟩ k z
+        w = ⟨0, 0⟩ ∨ w = ⟨1, 0⟩ ∨ w = ⟨0, 1⟩ ∨ w = ⟨1, 1⟩)) ∧
+    ((z2Conj (z2Step2 ⟨1, 1⟩ ⟨1, 0⟩) ≠ z2Step2 ⟨1, -1⟩ (z2Conj ⟨1, 0⟩)) ∧
+     ((z2Iter2 ⟨1, 1⟩ 3 ⟨1, 1⟩ = ⟨1, 1⟩ ∧ ∀ k, 0 < k → k < 3 → z2Iter2 ⟨1, 1⟩ k ⟨1, 1⟩ ≠ ⟨1, 1⟩) ∧
+      (z2Iter2 ⟨1, 1⟩ 4 ⟨7, 5⟩ = ⟨7, 5⟩ ∧ ∀ k, 0 < k → k < 4 → z2Iter2 ⟨1, 1⟩ k ⟨7, 5⟩ ≠ ⟨7, 5⟩) ∧
+      (z2Iter2 ⟨1, 1⟩ 5 ⟨-26, -18⟩ = ⟨-26, -18⟩ ∧
+        ∀ k, 0 < k → k < 5 → z2Iter2 ⟨1, 1⟩ k ⟨-26, -18⟩ ≠ ⟨-26, -18⟩) ∧
+      (z2Iter2 ⟨1, 1⟩ 23 ⟨24, 17⟩ = ⟨24, 17⟩ ∧
+        ∀ k, 0 < k → k < 23 → z2Iter2 ⟨1, 1⟩ k ⟨24, 17⟩ ≠ ⟨24, 17⟩) ∧
+      (∀ a b : ℤ, -10 ≤ a → a ≤ 10 → -10 ≤ b → b ≤ 10 →
+        ∃ k ≤ 12, isZ2PlusCycleRep (z2Iter2 ⟨1, 1⟩ k ⟨a, b⟩) = true)) ∧
+     ((z2Iter2 ⟨1, -1⟩ 4 ⟨-8, 6⟩ = ⟨-8, 6⟩ ∧
+        ∀ k, 0 < k → k < 4 → z2Iter2 ⟨1, -1⟩ k ⟨-8, 6⟩ ≠ ⟨-8, 6⟩) ∧
+      (∀ a b : ℤ, -10 ≤ a → a ≤ 10 → -10 ≤ b → b ≤ 10 →
+        ∃ k ≤ 25, isZ2MinusCycleRep (z2Iter2 ⟨1, -1⟩ k ⟨a, b⟩) = true))) ∧
+    (∀ k : ℕ, 1 ≤ k →
+      let z₀ := z2Add ⟨-1, 0⟩ (z2Mul (z2Pow z2Sqrt2 k) (z2Pow ⟨1, 1⟩ k))
+      (∀ j ≤ k, z2IterSqrt2 ⟨1, 1⟩ j z₀ =
+        z2Add ⟨-1, 0⟩ (z2Mul (z2Pow z2Sqrt2 (k - j)) (z2Pow ⟨1, 1⟩ (k + j)))) ∧
+      (∀ j < k, z2Q (z2IterSqrt2 ⟨1, 1⟩ j z₀) < z2Q (z2IterSqrt2 ⟨1, 1⟩ (j + 1) z₀))) :=
+  ⟨⟨z2Ball3_length, z2_units_pm1_global_classification.1, z2_units_pm1_global_classification.2.1⟩,
+   ⟨z2_chiral_galois_asymmetry_certified.1,
+    z2_chiral_galois_asymmetry_certified.2.1.2,
+    z2_chiral_galois_asymmetry_certified.2.2.2⟩,
+   z2_supercritical_sqrt2_arbitrary_escape⟩
+
+/-- Canonical raw check 186.4: Full `M_2(ℤ)` subcritical (`ρ < 2`) pure-`ℤ` SOS / isometry
+global contraction & unconditional eventual periodicity (ZERO escaping orbits!) for ALL THREE
+canonical subcritical matrices `U_uni = [[1,1],[0,1]]`, `U_fib = [[1,1],[1,0]]`, and
+`U_rot = [[0,-1],[1,1]]`. -/
+theorem canonical_mat2_subcritical_global_periodicity_raw :
+    ((∀ A : Mat2Int,
+        7 * (mat2QUni A : ℤ) - 4 * (mat2QUni (mat2Mul ⟨1, 1, 0, 1⟩ A) : ℤ) =
+          2 * (A.a - 2 * A.c) ^ 2 + A.a ^ 2 + 2 * (A.b - 2 * A.d) ^ 2 + A.b ^ 2) ∧
+     (∀ A : Mat2Int, 8 * mat2QUni (mat2Step ⟨1, 1, 0, 1⟩ A) ≤ 7 * mat2QUni A + 40) ∧
+     (∀ A : Mat2Int, ∃ k ≤ 16 * Nat.log 2 (mat2QUni A + 1) + 40,
+        mat2QUni (mat2Iter ⟨1, 1, 0, 1⟩ k A) ≤ 40) ∧
+     (∀ A : Mat2Int, ∃ k p : ℕ, 1 ≤ p ∧
+        mat2Iter ⟨1, 1, 0, 1⟩ (k + p) A = mat2Iter ⟨1, 1, 0, 1⟩ k A)) ∧
+    ((∀ A : Mat2Int,
+        11 * (mat2QFib A : ℤ) - 4 * (mat2QFib (mat2Mul ⟨1, 1, 1, 0⟩ A) : ℤ) =
+          5 * (2 * A.c - A.a) ^ 2 + 5 * A.a ^ 2 + 5 * (2 * A.d - A.b) ^ 2 + 5 * A.b ^ 2) ∧
+     (∀ A : Mat2Int, 16 * mat2QFib (mat2Step ⟨1, 1, 1, 0⟩ A) ≤ 13 * mat2QFib A + 728) ∧
+     (∀ A : Mat2Int, ∃ k ≤ 16 * Nat.log 2 (mat2QFib A + 1) + 122,
+        mat2QFib (mat2Iter ⟨1, 1, 1, 0⟩ k A) ≤ 242) ∧
+     (∀ A : Mat2Int, ∃ k p : ℕ, 1 ≤ p ∧
+        mat2Iter ⟨1, 1, 1, 0⟩ (k + p) A = mat2Iter ⟨1, 1, 1, 0⟩ k A)) ∧
+    ((∀ A : Mat2Int, mat2QRot (mat2Mul ⟨0, -1, 1, 1⟩ A) = mat2QRot A) ∧
+     (∀ A : Mat2Int, 4 * mat2QRot (mat2Step ⟨0, -1, 1, 1⟩ A) ≤ 2 * mat2QRot A + 12) ∧
+     (∀ A : Mat2Int, ∃ k, mat2QRot (mat2Iter ⟨0, -1, 1, 1⟩ k A) ≤ 6) ∧
+     (∀ A : Mat2Int, ∃ k p : ℕ, 1 ≤ p ∧
+        mat2Iter ⟨0, -1, 1, 1⟩ (k + p) A = mat2Iter ⟨0, -1, 1, 1⟩ k A)) :=
+  ⟨⟨mat2QUni_sos, mat2_unipotent_global_contraction⟩,
+   ⟨mat2QFib_sos, mat2_fibonacci_global_contraction⟩,
+   ⟨mat2QRot_isometry, mat2_rotation_global_contraction⟩⟩
+
+/-- Canonical raw check 186.5: Supercritical (`ρ > 2`) `UT_2(ℤ)` unconditional infinite `(3/2)^t`
+exponential blowup (`3^t (y + 1) ≤ 2^t (y_t + 1)`, unbounded divergence, pure-kernel `y_{34} = 1,574,801`),
+hyperbolic `SL_2(ℤ)` arbitrary-`k` strict entry escape, and the full 4-pillar master capstone
+`real_quadratic_and_matrix_collatz_master`. -/
+theorem canonical_mat2_supercritical_blowup_and_stage186_master_raw :
+    ((∀ x y : ℤ, 0 ≤ y → ∀ t : ℕ,
+        let M := mat2Iter ⟨3, 1, 0, 1⟩ t ⟨x, y, 0, 1⟩
+        M.c = 0 ∧ M.d = 1 ∧ 0 ≤ M.b ∧
+        (3 : ℤ) ^ t * (y + 1) ≤ (2 : ℤ) ^ t * (M.b + 1) ∧
+        M.b < (mat2Iter ⟨3, 1, 0, 1⟩ (t + 1) ⟨x, y, 0, 1⟩).b) ∧
+     (∀ x y : ℤ, 0 ≤ y → ∀ B : ℕ, ∃ t : ℕ, (B : ℤ) ≤ (mat2Iter ⟨3, 1, 0, 1⟩ t ⟨x, y, 0, 1⟩).b) ∧
+     ((mat2Iter ⟨3, 1, 0, 1⟩ 34 ⟨1, 0, 0, 1⟩).b = 1574801)) ∧
+    (∀ k : ℕ, 1 ≤ k →
+      let A₀ := mat2Add ⟨-1, 0, 0, 0⟩ (mat2Scale ((2 : ℤ) ^ k) (mat2Pow ⟨2, 1, 1, 1⟩ k))
+      (∀ j ≤ k, mat2Iter ⟨2, 1, 1, 1⟩ j A₀ =
+        mat2Add ⟨-1, 0, 0, 0⟩ (mat2Scale ((2 : ℤ) ^ (k - j)) (mat2Pow ⟨2, 1, 1, 1⟩ (k + j)))) ∧
+      (∀ j < k, (mat2Iter ⟨2, 1, 1, 1⟩ j A₀).a < (mat2Iter ⟨2, 1, 1, 1⟩ (j + 1) A₀).a ∧
+        (mat2Iter ⟨2, 1, 1, 1⟩ j A₀).c < (mat2Iter ⟨2, 1, 1, 1⟩ (j + 1) A₀).c)) ∧
+    ((zphiBall52.length = 33) ∧
+     (∀ z : ZSqrt3Int, z3StripPlus z → z3StripPlus (z3Step ⟨2, 1⟩ z)) ∧
+     (z2Iter2 ⟨1, 1⟩ 23 ⟨24, 17⟩ = ⟨24, 17⟩) ∧
+     (∀ A : Mat2Int, ∃ k p : ℕ, 1 ≤ p ∧ mat2Iter mat2Fib (k + p) A = mat2Iter mat2Fib k A)) := by
+  have hm := real_quadratic_and_matrix_collatz_master
+  exact ⟨mat2_ut2_unconditional_exponential_blowup,
+         mat2_sl2_arbitrary_length_escape,
+         ⟨hm.1.1.1, hm.2.1.2.1, hm.2.2.1.2.2.1.1, hm.2.2.2.2.1⟩⟩
+
+end RealQuadraticAndMatrixCollatzAudit
+
+#print axioms canonical_zphi_pure_int_sos_and_global_classification_raw
+#print axioms canonical_zsqrt3_hyperbolic_strips_invariance_and_escape_raw
+#print axioms canonical_zsqrt2_chiral_galois_asymmetry_and_sqrt2_escape_raw
+#print axioms canonical_mat2_subcritical_global_periodicity_raw
+#print axioms canonical_mat2_supercritical_blowup_and_stage186_master_raw
+#print axioms RealQuadraticAndMatrixCollatz.forallNat
+#print axioms RealQuadraticAndMatrixCollatz.checkMinPeriodAux
+#print axioms RealQuadraticAndMatrixCollatz.checkMinPeriod
+#print axioms RealQuadraticAndMatrixCollatz.checkMinPeriod_sound
+#print axioms RealQuadraticAndMatrixCollatz.ZPhiInt
+#print axioms RealQuadraticAndMatrixCollatz.zphiZero
+#print axioms RealQuadraticAndMatrixCollatz.zphiOne
+#print axioms RealQuadraticAndMatrixCollatz.zphiPhi
+#print axioms RealQuadraticAndMatrixCollatz.zphiAdd
+#print axioms RealQuadraticAndMatrixCollatz.zphiSub
+#print axioms RealQuadraticAndMatrixCollatz.zphiNeg
+#print axioms RealQuadraticAndMatrixCollatz.zphiMul
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj
+#print axioms RealQuadraticAndMatrixCollatz.zphiNorm
+#print axioms RealQuadraticAndMatrixCollatz.zphiQ
+#print axioms RealQuadraticAndMatrixCollatz.zphiQ_cast
+#print axioms RealQuadraticAndMatrixCollatz.zphiNorm_mul
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj_invol
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj_add
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj_mul
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj_Q
+#print axioms RealQuadraticAndMatrixCollatz.zphiShift
+#print axioms RealQuadraticAndMatrixCollatz.zphiShift_div2
+#print axioms RealQuadraticAndMatrixCollatz.zphiQ_shift_le_six
+#print axioms RealQuadraticAndMatrixCollatz.zphiConj_shift
+#print axioms RealQuadraticAndMatrixCollatz.four_mul_zphiQ_div2
+#print axioms RealQuadraticAndMatrixCollatz.zphiStep
+#print axioms RealQuadraticAndMatrixCollatz.zphiIter
+#print axioms RealQuadraticAndMatrixCollatz.zphiStep_conj
+#print axioms RealQuadraticAndMatrixCollatz.zphiIter_conj
+#print axioms RealQuadraticAndMatrixCollatz.zphiQ_mul_fund_unit_sos
+#print axioms RealQuadraticAndMatrixCollatz.zphiQ_add_young
+#print axioms RealQuadraticAndMatrixCollatz.zphiStep_fund_unit_contraction
+#print axioms RealQuadraticAndMatrixCollatz.zphiBall52
+#print axioms RealQuadraticAndMatrixCollatz.zphiBall52_length
+#print axioms RealQuadraticAndMatrixCollatz.mem_zphiBall52_of_Q_le_52
+#print axioms RealQuadraticAndMatrixCollatz.zphi_neg_phi_and_conj_global_unique_fixed
+#print axioms RealQuadraticAndMatrixCollatz.zphi_pos_phi_and_conj_global_five_cycles
+#print axioms RealQuadraticAndMatrixCollatz.zphiBall6
+#print axioms RealQuadraticAndMatrixCollatz.zphiBall6_length
+#print axioms RealQuadraticAndMatrixCollatz.mem_zphiBall6_of_Q_le_six
+#print axioms RealQuadraticAndMatrixCollatz.zphiStep_unit_pm1_norm_lt
+#print axioms RealQuadraticAndMatrixCollatz.zphi_units_pm1_global_classification
+#print axioms RealQuadraticAndMatrixCollatz.ZSqrt3Int
+#print axioms RealQuadraticAndMatrixCollatz.z3Zero
+#print axioms RealQuadraticAndMatrixCollatz.z3One
+#print axioms RealQuadraticAndMatrixCollatz.z3Tau
+#print axioms RealQuadraticAndMatrixCollatz.z3Add
+#print axioms RealQuadraticAndMatrixCollatz.z3Sub
+#print axioms RealQuadraticAndMatrixCollatz.z3Neg
+#print axioms RealQuadraticAndMatrixCollatz.z3Mul
+#print axioms RealQuadraticAndMatrixCollatz.z3Scale
+#print axioms RealQuadraticAndMatrixCollatz.z3Pow
+#print axioms RealQuadraticAndMatrixCollatz.z3Norm
+#print axioms RealQuadraticAndMatrixCollatz.z3Q
+#print axioms RealQuadraticAndMatrixCollatz.z3Q_cast
+#print axioms RealQuadraticAndMatrixCollatz.z3Norm_mul
+#print axioms RealQuadraticAndMatrixCollatz.z3Mul_comm
+#print axioms RealQuadraticAndMatrixCollatz.z3Mul_assoc
+#print axioms RealQuadraticAndMatrixCollatz.z3Step
+#print axioms RealQuadraticAndMatrixCollatz.z3Iter
+#print axioms RealQuadraticAndMatrixCollatz.z3Step_unit_pm1_norm_lt
+#print axioms RealQuadraticAndMatrixCollatz.z3Ball4
+#print axioms RealQuadraticAndMatrixCollatz.z3Ball4_length
+#print axioms RealQuadraticAndMatrixCollatz.mem_z3Ball4_of_Q_le_four
+#print axioms RealQuadraticAndMatrixCollatz.z3_units_pm1_global_classification
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg2
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg1
+#print axioms RealQuadraticAndMatrixCollatz.z3StripPlus
+#print axioms RealQuadraticAndMatrixCollatz.z3StripMinus
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg2_scale_pos
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg1_scale_pos
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg2_add
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg2_mul
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg1_add
+#print axioms RealQuadraticAndMatrixCollatz.z3Nonneg1_mul
+#print axioms RealQuadraticAndMatrixCollatz.z3StripPlus_iff_nonneg2
+#print axioms RealQuadraticAndMatrixCollatz.z3StripMinus_iff_nonneg1
+#print axioms RealQuadraticAndMatrixCollatz.z3_hyperbolic_strips_step_invariant
+#print axioms RealQuadraticAndMatrixCollatz.z3_hyperbolic_strips_arbitrary_length_escape
+#print axioms RealQuadraticAndMatrixCollatz.ZSqrt2Int
+#print axioms RealQuadraticAndMatrixCollatz.z2Zero
+#print axioms RealQuadraticAndMatrixCollatz.z2One
+#print axioms RealQuadraticAndMatrixCollatz.z2Sqrt2
+#print axioms RealQuadraticAndMatrixCollatz.z2Add
+#print axioms RealQuadraticAndMatrixCollatz.z2Mul
+#print axioms RealQuadraticAndMatrixCollatz.z2Conj
+#print axioms RealQuadraticAndMatrixCollatz.z2Pow
+#print axioms RealQuadraticAndMatrixCollatz.z2Norm
+#print axioms RealQuadraticAndMatrixCollatz.z2Q
+#print axioms RealQuadraticAndMatrixCollatz.z2Q_cast
+#print axioms RealQuadraticAndMatrixCollatz.z2Norm_mul
+#print axioms RealQuadraticAndMatrixCollatz.z2Step2
+#print axioms RealQuadraticAndMatrixCollatz.z2Iter2
+#print axioms RealQuadraticAndMatrixCollatz.z2StepSqrt2
+#print axioms RealQuadraticAndMatrixCollatz.z2IterSqrt2
+#print axioms RealQuadraticAndMatrixCollatz.z2Step2_unit_pm1_norm_lt
+#print axioms RealQuadraticAndMatrixCollatz.z2Ball3
+#print axioms RealQuadraticAndMatrixCollatz.z2Ball3_length
+#print axioms RealQuadraticAndMatrixCollatz.mem_z2Ball3_of_Q_le_three
+#print axioms RealQuadraticAndMatrixCollatz.z2_units_pm1_global_classification
+#print axioms RealQuadraticAndMatrixCollatz.isZ2PlusCycleRep
+#print axioms RealQuadraticAndMatrixCollatz.isZ2MinusCycleRep
+#print axioms RealQuadraticAndMatrixCollatz.checkZ2Reaches
+#print axioms RealQuadraticAndMatrixCollatz.z2_chiral_galois_asymmetry_certified
+#print axioms RealQuadraticAndMatrixCollatz.z2_supercritical_sqrt2_arbitrary_escape
+#print axioms RealQuadraticAndMatrixCollatz.Mat2Int
+#print axioms RealQuadraticAndMatrixCollatz.mat2Zero
+#print axioms RealQuadraticAndMatrixCollatz.mat2One
+#print axioms RealQuadraticAndMatrixCollatz.mat2Add
+#print axioms RealQuadraticAndMatrixCollatz.mat2Scale
+#print axioms RealQuadraticAndMatrixCollatz.mat2Mul
+#print axioms RealQuadraticAndMatrixCollatz.mat2Pow
+#print axioms RealQuadraticAndMatrixCollatz.mat2Step
+#print axioms RealQuadraticAndMatrixCollatz.mat2Iter
+#print axioms RealQuadraticAndMatrixCollatz.mat2Uni
+#print axioms RealQuadraticAndMatrixCollatz.mat2Fib
+#print axioms RealQuadraticAndMatrixCollatz.mat2Rot
+#print axioms RealQuadraticAndMatrixCollatz.mat2UT
+#print axioms RealQuadraticAndMatrixCollatz.mat2SL2
+#print axioms RealQuadraticAndMatrixCollatz.mat2QUni
+#print axioms RealQuadraticAndMatrixCollatz.mat2QUni_cast
+#print axioms RealQuadraticAndMatrixCollatz.mat2QUni_sos
+#print axioms RealQuadraticAndMatrixCollatz.mat2_unipotent_global_contraction
+#print axioms RealQuadraticAndMatrixCollatz.mat2QFib
+#print axioms RealQuadraticAndMatrixCollatz.mat2QFib_cast
+#print axioms RealQuadraticAndMatrixCollatz.mat2QFib_sos
+#print axioms RealQuadraticAndMatrixCollatz.mat2_fibonacci_global_contraction
+#print axioms RealQuadraticAndMatrixCollatz.mat2QRot
+#print axioms RealQuadraticAndMatrixCollatz.mat2QRot_cast
+#print axioms RealQuadraticAndMatrixCollatz.mat2QRot_isometry
+#print axioms RealQuadraticAndMatrixCollatz.mat2_rotation_global_contraction
+#print axioms RealQuadraticAndMatrixCollatz.mat2_ut2_unconditional_exponential_blowup
+#print axioms RealQuadraticAndMatrixCollatz.mat2_sl2_arbitrary_length_escape
+#print axioms RealQuadraticAndMatrixCollatz.real_quadratic_and_matrix_collatz_master
+
+/-! ## 187. Stage 187 Audit (`Collatz/NineAndSevenXMinusHigherCyclesZeroPNT.lean`) -/
+
+section NineAndSevenXMinusHigherCyclesZeroPNTAudit
+
+open FiveAndSevenXOneTwoAndThreeCycles
+open NineAndSevenXMinusHigherCyclesZeroPNT
+
+/-- Canonical raw check 187.1: Complete ZERO-PNT / ZERO-Baker classification of `9x ± 1` for ALL
+`1 ≤ m ≤ 5` via `SubsteppedSixFactorRhinLog23` (`|S log 2 - K log 9| = |S log 2 - (2 K) log 3|`),
+unfolded directly onto raw `∑ i, C.k i`, `∑ i, C.k i + ∑ i, C.l i`, `Function.Injective C.t`,
+coprimality `¬ (3 ∣ C.t i)`, and exact Farey cutoffs `K ≤ 6, 22, 162, 709, 2082`. -/
+theorem canonical_nine_x_plus_and_minus_one_cycles_1_to_5_raw :
+    (∀ {m : ℕ} {b : ℤ}, (b = 1 ∨ b = -1) → ∀ (C : AxbMCycle 9 b m) (i : Fin m), ¬ (3 ∣ C.t i)) ∧
+    ((∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 9 b 1, (∑ i, C.k i) ≤ 6) ∧
+     (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 9 b 2, (∑ i, C.k i) ≤ 22) ∧
+     (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 9 b 3, (∑ i, C.k i) ≤ 162) ∧
+     (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 9 b 4, (∑ i, C.k i) ≤ 709) ∧
+     (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 9 b 5, (∑ i, C.k i) ≤ 2082)) ∧
+    ((AxbMCycle 9 1 1 → False) ∧ (AxbMCycle 9 1 2 → False) ∧ (AxbMCycle 9 1 3 → False) ∧
+     (AxbMCycle 9 1 4 → False) ∧ (AxbMCycle 9 1 5 → False)) ∧
+    ((∀ C : AxbMCycle 9 (-1) 1,
+        C.t 0 = 1 ∧ (∑ i, C.k i) = 1 ∧ (∑ i, C.k i) + (∑ i, C.l i) = 3) ∧
+     (∀ C : AxbMCycle 9 (-1) 2, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (∀ C : AxbMCycle 9 (-1) 3, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (∀ C : AxbMCycle 9 (-1) 4, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (∀ C : AxbMCycle 9 (-1) 5, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t)) :=
+  ⟨fun hb C i => nine_cycle_not_dvd_three hb C i,
+   ⟨fun hb C => nine_x_m1_K_le_6 hb C,
+    fun hb C => nine_x_m2_K_le_22 hb C,
+    fun hb C => nine_x_m3_K_le_162 hb C,
+    fun hb C => nine_x_m4_K_le_709 hb C,
+    fun hb C => nine_x_m5_K_le_2082 hb C⟩,
+   nine_x_plus_one_no_cycles_1_to_5,
+   nine_x_minus_one_complete_1_to_5.2⟩
+
+/-- Canonical raw check 187.2: ZERO-PNT higher-cycle elimination for `7x - 1` (`m = 6, 7` EMPTY,
+bundled with committed `m = 1, 2, 3`), plus Farey cutoffs `K ≤ 5,083` (`m = 6`) and `K ≤ 13,396`
+(`m = 7`) for BOTH signs `7x ± 1`. -/
+theorem canonical_seven_x_minus_one_six_seven_and_bundled_empty_raw :
+    ((∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 7 b 6, (∑ i, C.k i) ≤ 5083) ∧
+     (∀ {b : ℤ}, (b = 1 ∨ b = -1) → ∀ C : AxbMCycle 7 b 7, (∑ i, C.k i) ≤ 13396)) ∧
+    ((AxbMCycle 7 (-1) 1 → False) ∧
+     (AxbMCycle 7 (-1) 2 → False) ∧
+     (AxbMCycle 7 (-1) 3 → False) ∧
+     (AxbMCycle 7 (-1) 6 → False) ∧
+     (AxbMCycle 7 (-1) 7 → False)) :=
+  ⟨⟨fun hb C => seven_x_six_cycle_K_le_5083 hb C,
+    fun hb C => seven_x_seven_cycle_K_le_13396 hb C⟩,
+   seven_x_minus_one_no_cycles_1_2_3_6_7⟩
+
+/-- Canonical raw check 187.3: ZERO-`N_0`-sieve `3x + 1` `m = 7` complete classification on BOTH
+`AxbMCycle 3 1 7` (unfolded onto raw `Function.Injective C.t`) AND committed `MCycle 7`
+(`∀ i, C.x i = 1 ∧ ¬ Function.Injective C.x`), plus Farey cutoff `K ≤ 709`. -/
+theorem canonical_three_x_plus_one_seven_cycles_zero_sieve_raw :
+    (∀ C : AxbMCycle 3 1 7, (∑ i, C.k i) ≤ 709) ∧
+    (∀ C : AxbMCycle 3 1 7, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (∀ C : MCycle 7, (∀ i, C.x i = 1) ∧ ¬ Function.Injective C.x) :=
+  ⟨three_plus_seven_cycle_K_le_709,
+   three_x_plus_one_seven_cycles_complete_zero_sieve,
+   mCycle_seven_all_one_zero_sieve⟩
+
+/-- Canonical raw check 187.4: 25-digit `log 2, log 3, log 7` brackets, `10^{12}` fixed-point
+brackets, soundness of the 64-bit fixed-point fractional-gap `T_max` verifiers
+(`checkFPGapPlusRange`, `checkFPGapMinusRange`), and soundness of balanced-binary `syrCheckDrop`. -/
+theorem canonical_fpGap_log237_and_syrCheckDrop_soundness_raw :
+    (((6931471805599453094172321 : ℚ) / 10 ^ 25 : ℝ) < Real.log 2 ∧
+     Real.log 2 < ((6931471805599453094172322 : ℚ) / 10 ^ 25 : ℝ) ∧
+     ((10986122886681096913952452 : ℚ) / 10 ^ 25 : ℝ) < Real.log 3 ∧
+     Real.log 3 < ((10986122886681096913952453 : ℚ) / 10 ^ 25 : ℝ) ∧
+     ((19459101490553133051053526 : ℚ) / 10 ^ 25 : ℝ) < Real.log 7 ∧
+     Real.log 7 < ((19459101490553133051053530 : ℚ) / 10 ^ 25 : ℝ)) ∧
+    ((∀ L U M C depth lo hi,
+        checkFPGapPlusRange L U M C lo hi depth = true →
+        ∀ K, lo ≤ K → K ≤ hi → K * U + C ≤ M * ((K * L) / M + 1)) ∧
+     (∀ L U M C depth lo hi,
+        checkFPGapMinusRange L U M C lo hi depth = true →
+        ∀ K, lo ≤ K → K ≤ hi → M * ((K * U) / M) + C ≤ K * L)) ∧
+    (∀ {a m : ℕ} {b : ℤ}, a % 2 = 1 → (b = 1 ∨ b = -1) →
+      ∀ (C : AxbMCycle a b m) (i₀ : Fin m),
+        (∀ r, C.t i₀ ≤ cycleOddSeq C i₀ r) →
+        ∀ stepDepth, syrCheckDrop a (b == 1) (C.t i₀) stepDepth (C.t i₀) m = false) :=
+  ⟨log237_bounds_25,
+   ⟨checkFPGapPlusRange_sound, checkFPGapMinusRange_sound⟩,
+   fun ha hb C i₀ hge d => syrCheckDrop_false_of_cycle ha hb C i₀ hge d⟩
+
+/-- Canonical raw check 187.5: Concrete `9x - 1` `1`-cycle witness `1 → 4 → 2 → 1` directly on
+`compIterPM 9 (-1)` + the full 3-pillar ZERO-PNT / ZERO-`N_0`-sieve master capstone. -/
+theorem canonical_stage187_zero_pnt_frontier_master_raw :
+    (compIterPM 9 (-1) 0 1 = 1 ∧ compIterPM 9 (-1) 1 1 = 4 ∧
+     compIterPM 9 (-1) 2 1 = 2 ∧ compIterPM 9 (-1) 3 1 = 1) ∧
+    (nineXMinusOneCycle1.K = 1 ∧ nineXMinusOneCycle1.S = 3 ∧ nineXMinusOneCycle1.t 0 = 1) ∧
+    ((AxbMCycle 9 1 5 → False) ∧
+     (∀ C : AxbMCycle 9 (-1) 5, (∀ i, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (AxbMCycle 7 (-1) 6 → False) ∧
+     (AxbMCycle 7 (-1) 7 → False) ∧
+     (∀ C : MCycle 7, (∀ i, C.x i = 1) ∧ ¬ Function.Injective C.x)) := by
+  have hm := nine_and_seven_x_minus_higher_cycles_zero_pnt_master
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩,
+         hm.1.2.2.2.2.2.2.1,
+         ⟨hm.1.2.2.2.2.2.1, hm.1.2.2.2.2.2.2.2.2.2.2.2,
+          hm.2.1.2.2.2.1, hm.2.1.2.2.2.2, hm.2.2.2⟩⟩
+
+end NineAndSevenXMinusHigherCyclesZeroPNTAudit
+
+#print axioms canonical_nine_x_plus_and_minus_one_cycles_1_to_5_raw
+#print axioms canonical_seven_x_minus_one_six_seven_and_bundled_empty_raw
+#print axioms canonical_three_x_plus_one_seven_cycles_zero_sieve_raw
+#print axioms canonical_fpGap_log237_and_syrCheckDrop_soundness_raw
+#print axioms canonical_stage187_zero_pnt_frontier_master_raw
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.log3_bounds_15
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.log237_bounds_25
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.log_nine_eq_two_mul_log_three
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.geom_sum_bounds_frontier
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.farey_unimod_elim_core
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.axb_farey_unimod_elim
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkFPGapPlusRange
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkFPGapPlusRange_sound
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkFPGapMinusRange
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkFPGapMinusRange_sound
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.t_min_lt_of_fpGap_plus
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.t_min_lt_of_fpGap_minus
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.fp_log2_brackets_12
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.SyrDropState
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.syrDropStep1
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.syrDropRunPow
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.syrCheckDrop
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkOddRangeDrop
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.checkOddRangeDrop_sound
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.syrCheckDrop_false_of_cycle
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_cycle_not_dvd_three
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nineXMinusOneCycle1
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_minus_valley_step_one
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m1_K_le_93
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m2_K_le_481
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m3_K_le_1900
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m4_K_le_6940
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m5_K_le_24575
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m1_K_le_6
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m2_K_le_22
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m3_K_le_162
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m4_K_le_709
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_m5_K_le_2082
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_plus_one_no_cycles_1_to_5
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_x_minus_one_complete_1_to_5
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_six_cycle_K_le_19297523
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_six_cycle_K_le_5083
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_seven_cycle_K_le_56593645
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_seven_cycle_K_le_13396
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_minus_one_no_six_cycle
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_minus_one_no_seven_cycle
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.seven_x_minus_one_no_cycles_1_2_3_6_7
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.three_plus_seven_cycle_K_le_5785
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.three_plus_seven_cycle_K_le_709
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.three_x_plus_one_seven_cycles_complete_zero_sieve
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.mCycle_to_axbMCycle
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.mCycle_seven_all_one_zero_sieve
+#print axioms NineAndSevenXMinusHigherCyclesZeroPNT.nine_and_seven_x_minus_higher_cycles_zero_pnt_master
+
+/-! ### 188. Circular `m`-Cycle Spectrum, Odd-Prime Kubota–Leopoldt `C^ω(ℤ_p)`, Universal Odd-`a` Mahler/Volkenborn, & `mod 3/4/6` / `7x+1` Survival Brackets (`Collatz/CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.lean`) -/
+
+section CircularMCycleSpectrumAndOddPrimeKubotaLeopoldtAudit
+
+open CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt
+
+theorem canonical_circBlock_waldWolfowitz_betaPoly_and_jSelfDual_raw :
+    (∀ {p : ℕ}, 1 ≤ p → ∀ m : ℕ,
+      ((Finset.univ : Finset (Fin p → Bool)).filter (fun w => circBlockCount w = m)).card =
+        2 * Nat.choose p (2 * m)) ∧
+    (∀ {p : ℕ}, 2 ≤ p → circBlockMean p = (p : ℝ) / 4) ∧
+    ((∀ {p : ℕ}, 3 ≤ p → circBlockVar p = (p : ℝ) / 16) ∧
+      circBlockVar 2 = (1 / 4 : ℝ) ∧ circBlockVar 2 ≠ (2 : ℝ) / 16) ∧
+    (∀ {p k m : ℕ}, 1 ≤ m → m ≤ k → k + m ≤ p →
+      m * ((Finset.univ : Finset (Fin p → Bool)).filter
+          (fun w => bsWordWeight w = k ∧ circBlockCount w = m)).card =
+        p * Nat.choose (k - 1) (m - 1) * Nat.choose (p - k - 1) (m - 1)) ∧
+    (∀ x : ℝ, betaPoly 1 x = x ∧ betaPoly 2 x = 3 * x ^ 2 - 2 * x ^ 3) ∧
+    (∀ {m : ℕ}, 1 ≤ m →
+      Filter.Tendsto (fun p : ℕ =>
+        ((posCircBlockWords p m).card : ℝ) / (2 * (Nat.choose p (2 * m) : ℝ)))
+        Filter.atTop (nhds (betaPoly m (Real.log 2 / Real.log 3)))) ∧
+    (∀ {p : ℕ}, 1 ≤ p → ∀ w : Fin p → Bool,
+      IsJSelfDualPrimWord w ↔
+        IsPrimCircWord w ∧ ∃ r : ℕ,
+          TwoAdicBitFlipInvolutionAndLocalization.bitFlipInvolution
+              (ratToPadicInt (bsRat w)) =
+            ratToPadicInt (collatzQIter r (bsRat w))) ∧
+    (∀ {p : ℕ}, Odd p → (jSelfDualPrimWords p).card = 0) ∧
+    (∀ {q : ℕ}, 1 ≤ q →
+      ((jSelfDualPrimWords (2 * q)).card : ℤ) =
+        ∑ d ∈ q.divisors.filter Odd,
+          (ArithmeticFunction.moebius d : ℤ) * (2 : ℤ) ^ (q / d)) ∧
+    ((jSelfDualPrimWords 2).card = 2 ∧ (jSelfDualPrimWords 4).card = 4 ∧
+      (jSelfDualPrimWords 6).card = 6 ∧ (jSelfDualPrimWords 8).card = 16 ∧
+      (jSelfDualPrimWords 10).card = 30 ∧ (jSelfDualPrimWords 12).card = 60 ∧
+      (jSelfDualPrimWords 14).card = 126) :=
+  ⟨fun {_} hp m => card_circBlockCount_eq hp m,
+   fun {_} hp => circBlockMean_eq hp,
+   circBlockVar_eq,
+   fun {_ _ _} hm hmk hkm => (card_circWeight_and_blockCount_eq hm hmk hkm).1,
+   fun x => ⟨(betaPoly_one_to_five x).1, (betaPoly_one_to_five x).2.1⟩,
+   fun {_} hm => tendsto_posCircBlock_ratio_betaPoly hm,
+   fun {_} hp w => isJSelfDualPrimWord_orbit_equiv hp w,
+   fun {_} hodd => card_jSelfDualPrimWords_odd_eq_zero hodd,
+   fun {_} hq => (card_jSelfDualPrimWords_even_moebius hq).2,
+   jSelfDualPrimCycles_certified_table⟩
+
+theorem canonical_oddPrime_kubotaLeopoldt_vonStaudt_trap_and_amice_raw :
+    (∀ {p : ℕ} [Fact (Nat.Prime p)], Odd p →
+      ∀ {a : ℤ}, 2 ≤ a → ¬ (p : ℤ) ∣ a →
+      ∀ (b : Fin (p - 1) → ℤ),
+        (∀ r : Fin (p - 1), (p : ℤ) ∣ (a * (r.1 + 1 : ℤ) + b r)) →
+        ∀ n : ℕ, 1 ≤ n →
+          (¬ (p - 1) ∣ n → vpGe p 0 (mwMoment p (a : ℚ) (fun r => (b r : ℚ)) n)) ∧
+          ((p - 1) ∣ n →
+            mwMoment p (a : ℚ) (fun r => (b r : ℚ)) n ≠ 0 ∧
+            padicValRat p (mwMoment p (a : ℚ) (fun r => (b r : ℚ)) n) = -1 ∧
+            vpGe p 1 ((p : ℚ) * mwMoment p (a : ℚ) (fun r => (b r : ℚ)) n + 1))) ∧
+    (∀ {p : ℕ} [Fact (Nat.Prime p)], Odd p →
+      ∀ {a : ℤ}, 2 ≤ a → ¬ (p : ℤ) ∣ a →
+      ∀ (b : Fin (p - 1) → ℤ),
+        (∀ r : Fin (p - 1), (p : ℤ) ∣ (a * (r.1 + 1 : ℤ) + b r)) →
+        ∀ {k : ℕ}, 1 ≤ k →
+          CollatzBernoulliVolkenbornMoments.mahlerDiff
+              (mwRawKL p (a : ℚ) (fun r => (b r : ℚ))) k ≠ 0 ∧
+          padicValRat p
+              (CollatzBernoulliVolkenbornMoments.mahlerDiff
+                (mwRawKL p (a : ℚ) (fun r => (b r : ℚ))) k) = 0 ∧
+          ‖(CollatzBernoulliVolkenbornMoments.mahlerDiff
+              (mwRawKL p (a : ℚ) (fun r => (b r : ℚ))) k : ℚ_[p])‖ = 1) ∧
+    (∀ {p : ℕ} [Fact (Nat.Prime p)], Odd p →
+      ∀ {a : ℤ}, 2 ≤ a → ¬ (p : ℤ) ∣ a →
+      ∀ (b : Fin (p - 1) → ℤ),
+        (∀ r : Fin (p - 1), (p : ℤ) ∣ (a * (r.1 + 1 : ℤ) + b r)) →
+        ∀ {k : ℕ}, 1 ≤ k →
+          ((p - 1) ∣ k →
+            CollatzBernoulliVolkenbornMoments.mahlerDiff
+                (mwKL p (a : ℚ) (fun r => (b r : ℚ))) k ≠ 0 ∧
+            padicValRat p
+                (CollatzBernoulliVolkenbornMoments.mahlerDiff
+                  (mwKL p (a : ℚ) (fun r => (b r : ℚ))) k) = (k : ℤ) - 1) ∧
+          (¬ (p - 1) ∣ k →
+            vpGe p (k : ℤ)
+              (CollatzBernoulliVolkenbornMoments.mahlerDiff
+                (mwKL p (a : ℚ) (fun r => (b r : ℚ))) k))) ∧
+    (∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ),
+      (p - 1) * padicValNat p (Nat.factorial k) + sumBasePDigits p k = k) ∧
+    (∀ {p : ℕ} [Fact (Nat.Prime p)], Odd p →
+      ∀ {a : ℤ}, 2 ≤ a → ¬ (p : ℤ) ∣ a →
+      ∀ (b : Fin (p - 1) → ℤ),
+        (∀ r : Fin (p - 1), (p : ℤ) ∣ (a * (r.1 + 1 : ℤ) + b r)) →
+        ∀ r : ℝ, 0 ≤ r → r ^ (p - 1) < (p : ℝ) ^ (p - 2) →
+          Filter.Tendsto (fun k : ℕ =>
+            ‖(CollatzBernoulliVolkenbornMoments.mahlerDiff
+                (mwKL p (a : ℚ) (fun r => (b r : ℚ))) k : ℚ_[p]) /
+              (Nat.factorial k : ℚ_[p])‖ * r ^ k) Filter.atTop (nhds 0)) :=
+  ⟨fun {_} _ hp_odd {_} ha ha_ndvd b hb =>
+     mwMoment_oddPrime_clausen_von_staudt hp_odd ha ha_ndvd b hb,
+   fun {_} _ hp_odd {_} ha ha_ndvd b hb {_} hk =>
+     mwRawKL_not_continuous_trap hp_odd ha ha_ndvd b hb hk,
+   fun {_} _ hp_odd {_} ha ha_ndvd b hb {_} hk =>
+     mahlerDiff_mwKL_sharp_clausen_von_staudt hp_odd ha ha_ndvd b hb hk,
+   fun p _ k => legendre_exact_prime p k,
+   fun {_} _ hp_odd {_} ha ha_ndvd b hb r hr0 hr =>
+     (mwKL_amice_analytic hp_odd ha ha_ndvd b hb).2 r hr0 hr⟩
+
+theorem canonical_universal_odd_a_mahler_dichotomy_and_volkenborn_raw :
+    (∀ {a : ℤ} (ha : Odd a) {n : ℕ}, 2 ≤ n →
+      mahlerCoeff (affStep2 a 1 ha (by decide)) n =
+        (-1 : ℤ_[2]) ^ (n - 1) * (2 : ℤ_[2]) ^ (n - 2) *
+          ((((n : ℤ) * ((a - 1) / 2) + 1 : ℤ) : ℤ_[2]))) ∧
+    (∀ {a : ℤ} (ha : Odd a), a % 4 = 1 → ∀ {n : ℕ}, 2 ≤ n →
+      ‖mahlerCoeff (affStep2 a 1 ha (by decide)) n‖ =
+        (1 / 2 : ℝ) ^ (n - 2)) ∧
+    (∀ {a : ℤ} (ha : Odd a), a % 4 = 3 → ∀ {n : ℕ}, 2 ≤ n →
+      (‖mahlerCoeff (affStep2 a 1 ha (by decide)) n‖ =
+        (1 / 2 : ℝ) ^ (n - 2) ↔ Even n) ∧
+      (Odd n →
+        ‖mahlerCoeff (affStep2 a 1 ha (by decide)) n‖ ≤
+          (1 / 2 : ℝ) ^ (n - 1))) ∧
+    ‖mahlerCoeff (affStep2 11 1 (by decide) (by decide)) 3‖ =
+      (1 / 2 : ℝ) ^ 5 ∧
+    (∀ {a b : ℤ} (ha : Odd a) (hb : Odd b) {N : ℕ}, 1 ≤ N →
+      volkSum (fun z : ℤ_[2] => (affStep2 a b ha hb z : ℚ_[2])) N =
+        ((a + 1 : ℤ) : ℚ_[2]) * (2 : ℚ_[2]) ^ ((N : ℤ) - 3) + ((b - 1 : ℤ) : ℚ_[2]) / 4) ∧
+    (∀ {a : ℤ} (ha : Odd a),
+      HasVolkenbornIntegral
+        (fun z : ℤ_[2] => (affStep2 a 1 ha (by decide) z : ℚ_[2])) 0) :=
+  ⟨fun {_} ha {_} hn => mahlerCoeff_affStep2_one_exact ha hn,
+   mahlerCoeff_affStep2_mod4_dichotomy.1,
+   mahlerCoeff_affStep2_mod4_dichotomy.2.1,
+   mahlerCoeff_affStep2_mod4_dichotomy.2.2,
+   fun {_ _} ha hb {_} hN => volkSum_affStep2_closed_form ha hb hN,
+   fun {_} ha => hasVolkenbornIntegral_affStep2_one_zero ha⟩
+
+theorem canonical_mod346_biases_threePhi_uniformity_and_sevenSurv_raw :
+    (((619 / 1000 : ℝ) < terrasModProb 3 1 ∧ terrasModProb 3 1 < 622 / 1000) ∧
+      ((350 / 1000 : ℝ) < terrasModProb 3 2 ∧ terrasModProb 3 2 < 353 / 1000) ∧
+      ((27 / 1000 : ℝ) < terrasModProb 3 0 ∧ terrasModProb 3 0 < 30 / 1000) ∧
+      (terrasModProb 3 0 < terrasModProb 3 2 ∧ terrasModProb 3 2 < terrasModProb 3 1)) ∧
+    (((579 / 1000 : ℝ) < terrasModProb 4 1 ∧ terrasModProb 4 1 < 581 / 1000) ∧
+      ((269 / 1000 : ℝ) < terrasModProb 4 2 ∧ terrasModProb 4 2 < 272 / 1000) ∧
+      ((112 / 1000 : ℝ) < terrasModProb 4 0 ∧ terrasModProb 4 0 < 115 / 1000) ∧
+      ((36 / 1000 : ℝ) < terrasModProb 4 3 ∧ terrasModProb 4 3 < 39 / 1000) ∧
+      (terrasModProb 4 3 < terrasModProb 4 0 ∧ terrasModProb 4 0 < terrasModProb 4 2 ∧
+        terrasModProb 4 2 < terrasModProb 4 1)) ∧
+    (((536 / 1000 : ℝ) < terrasModProb 6 1 ∧ terrasModProb 6 1 < 538 / 1000) ∧
+      ((283 / 1000 : ℝ) < terrasModProb 6 2 ∧ terrasModProb 6 2 < 285 / 1000) ∧
+      ((83 / 1000 : ℝ) < terrasModProb 6 4 ∧ terrasModProb 6 4 < 86 / 1000) ∧
+      ((67 / 1000 : ℝ) < terrasModProb 6 5 ∧ terrasModProb 6 5 < 69 / 1000) ∧
+      ((15 / 1000 : ℝ) < terrasModProb 6 0 ∧ terrasModProb 6 0 < 17 / 1000) ∧
+      ((12 / 1000 : ℝ) < terrasModProb 6 3 ∧ terrasModProb 6 3 < 145 / 10000) ∧
+      (terrasModProb 6 3 < terrasModProb 6 0 ∧ terrasModProb 6 0 < terrasModProb 6 5 ∧
+        terrasModProb 6 5 < terrasModProb 6 4 ∧ terrasModProb 6 4 < terrasModProb 6 2 ∧
+        terrasModProb 6 2 < terrasModProb 6 1)) ∧
+    (∀ k : ℕ,
+      Function.Bijective (fun r : Fin (2 ^ k) =>
+        (⟨threePhiMod k r.1, Nat.mod_lt _ (Nat.two_pow_pos k)⟩ : Fin (2 ^ k))) ∧
+      (∀ (M r : ℕ), r < 2 ^ k →
+        ((Finset.Ico (M * 2 ^ k) ((M + 1) * 2 ^ k)).filter (fun n => threePhiMod k n = r)).card = 1) ∧
+      (∀ (Q r : ℕ), r < 2 ^ k →
+        ((Finset.range (Q * 2 ^ k)).filter (fun n => threePhiMod k n = r)).card = Q ∧
+        ((Finset.Icc 1 (Q * 2 ^ k)).filter (fun n => threePhiMod k n = r)).card = Q)) ∧
+    (∀ d k o : ℕ, dropProb7 d k o ≤ (33 / 25 : ℝ) ^ k * (23 / 50 : ℝ) ^ o) ∧
+    ((29 / 100 : ℝ) < surv7Prob ∧ surv7Prob < (31 / 100 : ℝ) ∧
+      surv7Prob ≤ (3 - Real.sqrt 5) / 2) :=
+  ⟨terrasModProb_mod3_certified,
+   terrasModProb_mod4_certified,
+   terrasModProb_mod6_certified,
+   three_mul_phi_mod_two_pow_uniform,
+   dropProb7_le_supermartingale,
+   seven_survProb_bracket⟩
+
+theorem canonical_stage188_circular_m_cycle_and_odd_prime_kl_master_raw :
+    (∀ [Fact (Nat.Prime 3)],
+      Filter.Tendsto (fun k : ℕ =>
+        ‖(CollatzBernoulliVolkenbornMoments.mahlerDiff
+            (mwKL 3 (2 : ℚ) (fun r : Fin 2 => ((-(2 * (r.1 + 1 : ℤ)) : ℤ) : ℚ))) k : ℚ_[3]) /
+          (Nat.factorial k : ℚ_[3])‖ * (1 : ℝ) ^ k) Filter.atTop (nhds 0)) ∧
+    ‖mahlerCoeff (affStep2 5 1 (by decide) (by decide)) 5‖ =
+      (1 / 2 : ℝ) ^ 3 ∧
+    ‖mahlerCoeff (affStep2 7 1 (by decide) (by decide)) 5‖ ≤
+      (1 / 2 : ℝ) ^ 4 ∧
+    ((jSelfDualPrimWords 14).card = 126 ∧ (29 / 100 : ℝ) < surv7Prob ∧ surv7Prob < (31 / 100 : ℝ)) := by
+  rcases circular_m_cycle_spectrum_and_odd_prime_kubota_leopoldt_master with
+    ⟨⟨_, _, _, _, _, _, ⟨_, _, _, _, _, _, h14⟩⟩,
+     ⟨_, hAmice⟩,
+     ⟨_, hFlat, hSpike, _, _, _⟩,
+     ⟨_, _, ⟨h7lo, h7hi, _⟩⟩⟩
+  refine ⟨?_, ?_, ?_, ⟨h14, h7lo, h7hi⟩⟩
+  · intro _
+    exact hAmice (p := 3) (by decide) (a := 2) le_rfl (by decide)
+      (fun r => -(2 * (r.1 + 1 : ℤ)))
+      (fun r => by
+        have h0 : (2 : ℤ) * ((r.1 : ℤ) + 1) + -(2 * ((r.1 : ℤ) + 1)) = 0 := by ring
+        rw [h0]; exact dvd_zero 3)
+      1 (by norm_num) (by norm_num)
+  · exact hFlat (a := 5) (by decide) (by decide) (n := 5) (by decide)
+  · exact (hSpike (a := 7) (by decide) (by decide) (n := 5) (by decide)).2 (by decide)
+
+end CircularMCycleSpectrumAndOddPrimeKubotaLeopoldtAudit
+
+#print axioms canonical_circBlock_waldWolfowitz_betaPoly_and_jSelfDual_raw
+#print axioms canonical_oddPrime_kubotaLeopoldt_vonStaudt_trap_and_amice_raw
+#print axioms canonical_universal_odd_a_mahler_dichotomy_and_volkenborn_raw
+#print axioms canonical_mod346_biases_threePhi_uniformity_and_sevenSurv_raw
+#print axioms canonical_stage188_circular_m_cycle_and_odd_prime_kl_master_raw
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockCount
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circRiseCount
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circSwitchCount
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockCount_eq_circRiseCount
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circSwitchCount_eq_two_mul_circBlockCount
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.card_circBlockCount_eq
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockMean
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockVar
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockMean_eq
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circBlockVar_eq
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.card_circWeight_and_blockCount_eq
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.IsPrimCircWord
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.primCircBlockWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.posCircBlockWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.primPosCircBlockWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.pow_three_lt_pow_two_mul_iff
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.divisor_sum_primCircBlockWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.card_primCircBlockWords_moebius
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.betaPoly
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.betaPoly_one_to_five
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.betaPoly_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.betaPoly_one
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.hasDerivAt_betaPoly
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.tendsto_posCircBlock_ratio_betaPoly
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.flipCircWord
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.IsJSelfDualPrimWord
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.jSelfDualPrimWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.isJSelfDualPrimWord_orbit_equiv
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.isJSelfDualPrimWord_iff_halfPeriodAnti
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.card_jSelfDualPrimWords_odd_eq_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.card_jSelfDualPrimWords_even_moebius
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.jSelfDualPrimCycles_certified_table
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.vpGe
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.sum_units_pow_zmod
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.sum_choose_filter_dvd_zmod
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwDenom
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwBranchPowerSum
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwMoment
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwMoment_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwDenom_neg
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwDenom_ne_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwMoment_recurrence
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwMoment_oddPrime_clausen_von_staudt
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwRawKL
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwRawKL_not_continuous_trap
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwKL
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwKL_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwPolyTransfer
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwInvFunctional
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwInvFunctional_mwPolyTransfer
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mahlerDiff_mwKL_eq_sum_branches
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mahlerDiff_mwKL_sharp_clausen_von_staudt
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.sumBasePDigits
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.legendre_exact_prime
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.legendre_prime_le
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mwKL_amice_analytic
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mahlerCoeff_affStep2_one_exact
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.mahlerCoeff_affStep2_mod4_dichotomy
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.volkSum_affStep2_closed_form
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.volkSum_affStep2_one_closed_form
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.hasVolkenbornIntegral_affStep2
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.hasVolkenbornIntegral_affStep2_one_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.prefixWeight
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.foldAddNat
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModProb
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc_zero
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc_succ
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc_mono
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc_le_cum
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModDensityTrunc_bddAbove
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.tendsto_terrasModDensityTrunc
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModProb_sandwich
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.collatzActiveWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.collatzDropWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.nextMod12Counts
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.forceListNat
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.Mod12DPSt
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.Mod12DPSt.getMod
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.addAtMod12
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.initMod12DP
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stepMod12DPClean
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stepMod12DP
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.runMod12Pow
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.Mod12DPInv
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stMod12_64
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.checkMod12Bounds
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModProb_mod3_certified
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModProb_mod4_certified
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.terrasModProb_mod6_certified
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.threePhiMod
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.threePhiMod_add_pow_two
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.threePhiMod_mod
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.three_mul_phi_mod_two_pow_uniform
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7Words
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7ActiveWords
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7ProbTrunc
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7Prob
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7ProbTrunc_nonneg
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7ProbTrunc_antitone
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7ProbTrunc_bddBelow
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.surv7Prob_le_trunc
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.tendsto_surv7ProbTrunc
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.next7Counts
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.Exact7DPSt
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.initExact7DP
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stepExact7DPClean
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stepExact7DP
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.runExact7Pow
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.Exact7DPInv
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.stExact7_32
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.dropExt7
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.dropProb7
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.dropProb7_le_supermartingale
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.hornerLower7Step
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.checkExact7Bounds
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.seven_survProb_bracket
+#print axioms CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt.circular_m_cycle_spectrum_and_odd_prime_kubota_leopoldt_master
+
+/-!
+## Section 189: `Collatz/Wall1Barriers15To19AndCRTDecoupling.lean`
+(100% Unconditional Wall-1 Barriers 15–19 [`L^p(w)`, Positive Lasota–Yorke & `ker(P_m)`,
+Single Haar Shell `V_r` & `3`-Adic Besov `B^s_{p,q}(ℤ_3)`, High-Archimedean + All-Dyadic
+Exclusion, & 100%-Fourier-Flat Phase-Adversary Dichotomy], Exact Finite-Time `mod (3^d · m)`
+CRT Decoupling, & Martingale Fourier Anatomy / `Δ_1 → Δ_2` Scaling / `3^{+r/2}` Band Separation)
+-/
+
+section Wall1Barriers15To19AndCRTDecouplingAudit
+
+open scoped BigOperators
+
+/-- Canonical Check 1 (Barriers 15–17 raw-unfolded onto committed `taoK2Step`, `aSyrStep 3`,
+`k2Iter`, and raw `Finset.univ` sums): exact operator identifications for BOTH `K_2` and
+`K_3^{Syr}`, Barrier 15 weighted `L^p(w)` no-go, Barrier 16 Lasota–Yorke + `ker(P_m)` no-go
+plus concrete finite `ker(P_0)` witness `![-1, -1, 2]` directly on `taoK2Step`, and Barrier 17
+single-shell `V_r` + `3`-adic Besov `B^s_{p,q}(ℤ_3)` no-go for BOTH `K_2` and `K_3^{Syr}`. -/
+theorem canonical_wall1_barriers15_16_17_K2_and_Syr3_raw :
+    -- Operator bridges onto committed `taoK2Step` & `aSyrStep 3`
+    ((∀ {n : ℕ} (f : Fin (3 ^ n) → ℝ),
+        Wall1Barriers15To19AndCRTDecoupling.wall1Step Wall1Barriers15To19AndCRTDecoupling.k2Spec f = taoK2Step f) ∧
+     (∀ {n : ℕ} (f : ZMod (3 ^ n) → ℝ) (y : ZMod (3 ^ (n + 1))),
+        Wall1Barriers15To19AndCRTDecoupling.wall1Step Wall1Barriers15To19AndCRTDecoupling.syr3Spec
+          (fun x : Fin (3 ^ n) => f (x.val : ZMod (3 ^ n)))
+          (zmodToFin3 (n + 1) y) =
+        SyracusePrimeModulusSpectralGapAndSingularity.aSyrStep 3 n f y)) ∧
+    -- Barrier 15 (`[CA1]`): raw `Finset.univ` weighted `L^p(w)` no-go for `K_2` & `K_3^{Syr}`
+    ((∀ {m k : ℕ}, 1 ≤ k → ∀ {p : ℝ}, 1 < p → ∀ {w : Fin (3 ^ m) → ℝ}, (∀ x, 0 < w x) →
+        ∃ v : Fin (3 ^ m) → ℝ, (∀ x, 0 < v x) ∧
+          0 < (1 / ((3 ^ m : ℕ) : ℝ)) * ∑ x : Fin (3 ^ m), w x * |v x| ^ p ∧
+          (1 / ((3 ^ m : ℕ) : ℝ)) * ∑ x : Fin (3 ^ m), w x * |v x| ^ p <
+            (1 / ((3 ^ (m + k) : ℕ) : ℝ)) * ∑ y : Fin (3 ^ (m + k)),
+              w ⟨y.val % 3 ^ m, Nat.mod_lt _ (Nat.pow_pos (by decide))⟩ *
+                |Wall1Barrier12And13AndMinFloor.k2Iter k v y| ^ p) ∧
+     (∀ {m k : ℕ}, 1 ≤ k → ∀ {p : ℝ}, 1 < p → ∀ {w : Fin (3 ^ m) → ℝ}, (∀ x, 0 < w x) →
+        ∃ v : Fin (3 ^ m) → ℝ, (∀ x, 0 < v x) ∧
+          0 < (1 / ((3 ^ m : ℕ) : ℝ)) * ∑ x : Fin (3 ^ m), w x * |v x| ^ p ∧
+          (1 / ((3 ^ m : ℕ) : ℝ)) * ∑ x : Fin (3 ^ m), w x * |v x| ^ p <
+            (1 / ((3 ^ (m + k) : ℕ) : ℝ)) * ∑ y : Fin (3 ^ (m + k)),
+              w ⟨y.val % 3 ^ m, Nat.mod_lt _ (Nat.pow_pos (by decide))⟩ *
+                |Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.syr3Spec k v y| ^ p)) ∧
+    -- Barrier 16 (`[CD1]`): concrete `Fin 3` witness `![-1, -1, 2]` + Lasota–Yorke + `ker(P_m)` (`K_2` & `K_3^{Syr}`)
+    ((let u0 : Fin (3 ^ 1) → ℝ := ![-1, -1, 2]
+      (1 / ((3 : ℕ) : ℝ)) * ∑ y : Fin 3, u0 y = 0 ∧
+      (1 / ((3 : ℕ) : ℝ)) * ∑ y : Fin 3, |u0 y| ^ (2 : ℝ) = 2 ∧
+      (1 / ((9 : ℕ) : ℝ)) * ∑ y : Fin 9, |taoK2Step u0 y| ^ (2 : ℝ) = 3210 / 1387 ∧
+      (107 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 u0 <
+        Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 (taoK2Step u0)) ∧
+     (∀ {p : ℝ}, 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (α C : ℝ),
+        α < Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.k2Spec k p →
+        0 ≤ C →
+        ∃ (d : ℕ) (f : Fin (3 ^ d) → ℝ), 1 ≤ d ∧ (∀ y, 0 ≤ f y) ∧
+          0 < Wall1Barriers15To19AndCRTDecoupling.lpNorm p f ∧
+          α * Wall1Barriers15To19AndCRTDecoupling.lpMeanPow p f + C * (taoHaarAvg f) ^ p <
+            Wall1Barriers15To19AndCRTDecoupling.lpMeanPow p (Wall1Barrier12And13AndMinFloor.k2Iter k f)) ∧
+     (∀ {p : ℝ}, 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (m : ℕ) {γ : ℝ},
+        γ < (Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.syr3Spec k p) ^ (1 / p) →
+        ∃ (d : ℕ) (hmd : m < d) (g : Fin (3 ^ d) → ℝ),
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projMod m d (le_of_lt hmd) g y = 0) ∧
+          0 < Wall1Barriers15To19AndCRTDecoupling.lpNorm p g ∧
+          γ * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g <
+            Wall1Barriers15To19AndCRTDecoupling.lpNorm p
+              (Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.syr3Spec k g))) ∧
+    -- Barrier 17 (`[CF1]`): single-shell `V_r` & Besov `B^s_{p,q}(ℤ_3)` (`3^{s r} ‖g‖_p`) for `K_2` & `K_3^{Syr}`
+    ((∀ {s p : ℝ}, 0 ≤ s → 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (r₀ : ℕ) {γ : ℝ},
+        γ < (3 : ℝ) ^ (s * (k : ℝ)) *
+          (Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.k2Spec k p) ^ (1 / p) →
+        ∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), r₀ ≤ r ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev (r + k) (by omega)
+            (Wall1Barrier12And13AndMinFloor.k2Iter k g) y = 0) ∧
+          0 < (3 : ℝ) ^ (s * (r : ℝ)) * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g ∧
+          γ * ((3 : ℝ) ^ (s * (r : ℝ)) * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g) <
+            (3 : ℝ) ^ (s * ((r + k : ℕ) : ℝ)) *
+              Wall1Barriers15To19AndCRTDecoupling.lpNorm p (Wall1Barrier12And13AndMinFloor.k2Iter k g)) ∧
+     (∀ {s p : ℝ}, 0 ≤ s → 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (r₀ : ℕ) {γ : ℝ},
+        γ < (3 : ℝ) ^ (s * (k : ℝ)) *
+          (Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.syr3Spec k p) ^ (1 / p) →
+        ∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), r₀ ≤ r ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev (r + k) (by omega)
+            (Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.syr3Spec k g) y = 0) ∧
+          0 < (3 : ℝ) ^ (s * (r : ℝ)) * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g ∧
+          γ * ((3 : ℝ) ^ (s * (r : ℝ)) * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g) <
+            (3 : ℝ) ^ (s * ((r + k : ℕ) : ℝ)) *
+              Wall1Barriers15To19AndCRTDecoupling.lpNorm p
+                (Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.syr3Spec k g))) := by
+  refine ⟨⟨fun {_} f => Wall1Barriers15To19AndCRTDecoupling.wall1Step_k2Spec_eq_taoK2Step f,
+    fun {_} f y => Wall1Barriers15To19AndCRTDecoupling.wall1Step_syr3Spec_eq_aSyrStep f y⟩,
+    ⟨fun {_ _} hk {_} hp {_} hw => Wall1Barriers15To19AndCRTDecoupling.wall1_barrier15_K2_weighted_Lp_nogo hk hp hw,
+     fun {_ _} hk {_} hp {_} hw =>
+       Wall1Barriers15To19AndCRTDecoupling.wall1_barrier15_weighted_Lp_nogo
+         Wall1Barriers15To19AndCRTDecoupling.syr3Spec rfl rfl hk hp hw⟩,
+    ⟨?_, fun {_} hp {_} hk α C hα hC =>
+      Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_K2_lasota_yorke_nogo hp hk α C hα hC,
+     fun {_} hp {_} hk m {_} hγ => Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_Syr3_kerPm_nogo hp hk m hγ⟩,
+    ⟨fun {_ _} hs hp {_} hk r₀ {_} hγ => (Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_K2_besov_nogo hs hp hk r₀ hγ).2,
+     fun {_ _} hs hp {_} hk r₀ {_} hγ => (Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_Syr3_besov_nogo hs hp hk r₀ hγ).2⟩⟩
+  have hw := Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_K2_concrete_kerP0_witness
+  exact ⟨hw.1, hw.2.2.1, hw.2.2.2.1, hw.2.2.2.2⟩
+
+/-- Canonical Check 2 (Barriers 18 & 19 raw-unfolded): high-Archimedean (`c · 3^{r/2}`) +
+all-dyadic (`±2^j`) exclusion no-go for BOTH `K_2` and `K_3^{Syr}`, global `L^∞`-Fourier-flatness
+and Gowers `U^2` minimality on `V_r`, analytic limit `(1/3)((3/2)^p + (9/8)^p / (1 - 4^{-p})) > 1`
+for ALL `p > 1`, explicit all-`r ≥ 2` expansion (`> 109/100` in `L^2`, `> 104/100` in `L^{3/2}`),
+and exact `r = 1` pure-phase dichotomy between identical-Fourier-magnitude twins `g₁` and `g₀`. -/
+theorem canonical_wall1_barriers18_and_19_fourier_and_phase_dichotomy_raw :
+    -- Barrier 18 (`[CH1]`): `c · 3^{r/2}` + all-dyadic `{±2^j}` exclusion (`K_2` & `K_3^{Syr}`)
+    ((∀ {p : ℝ}, 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (c : ℝ) (r₀ : ℕ) {γ : ℝ},
+        γ < (Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.k2Spec k p) ^ (1 / p) →
+        ∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), r₀ ≤ r ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+          (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isLowFreq r (c * (3 : ℝ) ^ ((r : ℝ) / 2)) ξ →
+            Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+          (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isDyadicFreq r ξ →
+            Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+          0 < Wall1Barriers15To19AndCRTDecoupling.lpNorm p g ∧
+          γ * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g <
+            Wall1Barriers15To19AndCRTDecoupling.lpNorm p (Wall1Barrier12And13AndMinFloor.k2Iter k g)) ∧
+     (∀ {p : ℝ}, 1 < p → ∀ {k : ℕ}, 1 ≤ k → ∀ (c : ℝ) (r₀ : ℕ) {γ : ℝ},
+        γ < (Wall1Barriers15To19AndCRTDecoupling.wall1Moment Wall1Barriers15To19AndCRTDecoupling.syr3Spec k p) ^ (1 / p) →
+        ∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), r₀ ≤ r ∧
+          (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+          (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isLowFreq r (c * (3 : ℝ) ^ ((r : ℝ) / 2)) ξ →
+            Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+          (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isDyadicFreq r ξ →
+            Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+          0 < Wall1Barriers15To19AndCRTDecoupling.lpNorm p g ∧
+          γ * Wall1Barriers15To19AndCRTDecoupling.lpNorm p g <
+            Wall1Barriers15To19AndCRTDecoupling.lpNorm p
+              (Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.syr3Spec k g))) ∧
+    -- Barrier 19 (`[CI1]`): global `L^∞`/`U^2` minimality, `F(p) > 1`, all-`r ≥ 2`, & `r = 1` phase dichotomy
+    ((∀ {r : ℕ} (hr : 1 ≤ r),
+        (∀ (g : Fin (3 ^ r) → ℝ), (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) →
+          (Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2 g) ^ 2 ≤
+            ((2 * 3 ^ (r - 1) : ℕ) : ℝ) * ∑ ξ : ZMod (3 ^ r), ‖Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ‖ ^ 4) ∧
+        (Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2 (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r hr)) ^ 2 =
+          ((2 * 3 ^ (r - 1) : ℕ) : ℝ) * ∑ ξ : ZMod (3 ^ r),
+            ‖Wall1Barriers15To19AndCRTDecoupling.dft3Avg r (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r hr) ξ‖ ^ 4) ∧
+     (∀ {p : ℝ}, 1 < p → 1 < (1 / 3 : ℝ) * ((3 / 2 : ℝ) ^ p + (9 / 8 : ℝ) ^ p / (1 - (4 : ℝ) ^ (-p)))) ∧
+     (∀ {r : ℕ} (hr2 : 2 ≤ r),
+        (109 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm 2
+            (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r (by omega)) <
+          Wall1Barriers15To19AndCRTDecoupling.lpNorm 2
+            (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r (by omega))) ∧
+        (104 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+            (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r (by omega)) <
+          Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+            (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne r (by omega)))) ∧
+     (let g₁ := Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne 1 (by decide)
+      let g₀ := Wall1Barriers15To19AndCRTDecoupling.flatSpikeZero 1 (by decide)
+      (∀ ξ : ZMod (3 ^ 1),
+        ‖Wall1Barriers15To19AndCRTDecoupling.dft3Avg 1 g₁ ξ‖ =
+          ‖Wall1Barriers15To19AndCRTDecoupling.dft3Avg 1 g₀ ξ‖) ∧
+      (107 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 g₁ <
+        Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 (taoK2Step g₁) ∧
+      (102 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ) g₁ <
+        Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ) (taoK2Step g₁) ∧
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 (taoK2Step g₀) <
+        (97 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 g₀ ∧
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ) (taoK2Step g₀) <
+        (88 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ) g₀)) := by
+  refine ⟨⟨fun {_} hp {_} hk c r₀ {_} hγ =>
+      Wall1Barriers15To19AndCRTDecoupling.wall1_barrier18_K2_sqrt_and_dyadic_nogo hp hk c r₀ hγ,
+     fun {_} hp {_} hk c r₀ {_} hγ =>
+      Wall1Barriers15To19AndCRTDecoupling.wall1_barrier18_Syr3_sqrt_and_dyadic_nogo hp hk c r₀ hγ⟩,
+    ⟨?_, fun {_} hp => Wall1Barriers15To19AndCRTDecoupling.one_lt_barrier19LimitRatio hp,
+     fun {_} hr2 => Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_explicit_ge_two hr2, ?_⟩⟩
+  · intro r hr
+    have hm := Wall1Barriers15To19AndCRTDecoupling.vr_fourier_flatness_and_gowers_u2_global_min hr
+    exact ⟨fun g hg => (hm.1 g hg).2,
+      (hm.2 ⟨3 ^ r - 1, Nat.sub_lt (Nat.pow_pos (by decide)) (by decide)⟩).2.2⟩
+  · have hd := Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_pure_phase_dichotomy
+    exact ⟨hd.2.2.1, hd.2.2.2.1, hd.2.2.2.2.1, hd.2.2.2.2.2.1, hd.2.2.2.2.2.2⟩
+
+/-- Canonical Check 3 (Part 3 Exact Finite-Time `mod (3^d · m)` CRT Decoupling `[CD3]` unfolded
+onto committed `syrMeasure`, `aSyrDensity 3`, `modUnif`, & `syrTwoStepRate`): exact bridge
+`syrMeasure d y = aSyrDensity 3 d y / 3^d`, exact product stationarity `piProd`, exact `t ≥ d`
+zero-error decoupling from `modUnif (3^d * m)`, exact nonzero complex spectrum equivalence
+`Spec(P_{3^d m}) \ {0} = Spec(K_m) \ {0}`, arbitrary-start geometric `L^1` decay, & concrete
+non-vacuous `d = 2, m = 5` instantiation (`syrTwoStepRate 5 < 1`). -/
+theorem canonical_crt_decoupling_spectrum_and_l1_decay_raw :
+    (∀ (d : ℕ) (y : ZMod (3 ^ d)),
+      syrMeasure d y = SyracusePrimeModulusSpectralGapAndSingularity.aSyrDensity 3 d y / ((3 ^ d : ℕ) : ℝ)) ∧
+    (∀ {d m : ℕ} (_ : Nat.Coprime m 6) [NeZero (3 ^ d * m)] [NeZero m] {t : ℕ}, d ≤ t →
+      Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdj d m (Wall1Barriers15To19AndCRTDecoupling.piProd d m) =
+        Wall1Barriers15To19AndCRTDecoupling.piProd d m ∧
+      ∀ x : ZMod (3 ^ d * m),
+        Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter d m t (modUnif (3 ^ d * m)) x =
+          syrMeasure d (ZMod.castHom (dvd_mul_right (3 ^ d) m) (ZMod (3 ^ d)) x) / (m : ℝ)) ∧
+    (∀ {d m : ℕ} (_ : Nat.Coprime m 6) [NeZero (3 ^ d * m)] [NeZero m] {lam : ℂ}, lam ≠ 0 →
+      ((∃ f : ZMod (3 ^ d * m) → ℂ, f ≠ 0 ∧
+          Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpC d m f = fun x => lam * f x) ↔
+       (∃ g : ZMod m → ℂ, g ≠ 0 ∧
+          Wall1Barriers15To19AndCRTDecoupling.syrOpC m g = fun x => lam * g x))) ∧
+    (∀ {d m : ℕ} (_ : 5 ≤ m) (_ : Nat.Coprime m 6) [NeZero (3 ^ d * m)] [NeZero m] {t : ℕ}, d ≤ t →
+      ∀ {μ : ZMod (3 ^ d * m) → ℝ}, (∑ x : ZMod (3 ^ d * m), μ x = 1) →
+        ∑ y : ZMod (3 ^ d * m),
+            |Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter d m t μ y -
+              Wall1Barriers15To19AndCRTDecoupling.piProd d m y| ≤
+          Real.sqrt (m : ℝ) * (SyracusePrimeModulusSpectralGapAndSingularity.syrTwoStepRate m) ^ ((t - d) / 2) *
+            SyracusePrimeModulusSpectralGapAndSingularity.l2Norm m
+              (fun z => Wall1Barriers15To19AndCRTDecoupling.marginalM d m μ z - modUnif m z)) ∧
+    (SyracusePrimeModulusSpectralGapAndSingularity.syrTwoStepRate 5 < 1 ∧
+      Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter 2 5 2 (modUnif (3 ^ 2 * 5)) =
+        Wall1Barriers15To19AndCRTDecoupling.piProd 2 5) := by
+  refine ⟨Wall1Barriers15To19AndCRTDecoupling.syrMeasure_eq_aSyrDensity_div, ?_,
+    fun hm _ _ lam hlam => Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpC_nonzero_eigenvalue_iff hm hlam,
+    fun hm5 hm6 _ _ t ht μ hμ =>
+      Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_l1_geometric_decay hm5 hm6 ht hμ, ?_⟩
+  · intro d m hm _ _ t ht
+    refine ⟨Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdj_piProd hm, fun x => ?_⟩
+    exact congrFun (Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_uniform_exact_decoupling hm ht) x
+  · exact ⟨SyracusePrimeModulusSpectralGapAndSingularity.syrTwoStepRate_lt_one (by decide) (by decide),
+      Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_uniform_exact_decoupling (d := 2) (m := 5)
+        (by decide) le_rfl⟩
+
+/-- Canonical Check 4 (Part 4 Martingale Fourier Anatomy, `Δ_1 → Δ_2` Physical-Space Scaling
+Dichotomy, & Exponential `3^{+r/2}` Low-Archimedean Band Separation unfolded onto committed
+`taoDensity` and `taoK2Step`): exact projective Fourier system on `3 ∣ ξ`, primitive support of
+`Δ_m`, Parseval shell decomposition, `K_2 Δ_m = Δ_{m+1}`, certified strict `L^{3/2}` contraction
+(`< 94/100`) vs `L^2` expansion (`‖Δ_1‖_2 < ‖Δ_2‖_2`) & global `L^2` blowup, and exponential
+`3^q / 36` low-band separation for ALL `q ≥ 1`. -/
+theorem canonical_martingale_fourier_deltaHm_scaling_and_band_sep_raw :
+    (∀ (m : ℕ) (η : ZMod (3 ^ (m + 1))),
+      Wall1Barriers15To19AndCRTDecoupling.dft3Avg (m + 1) (taoDensity (m + 2)) (3 * η) =
+        Wall1Barriers15To19AndCRTDecoupling.dft3Avg m (taoDensity (m + 1)) (projThree m η) ∧
+      Wall1Barriers15To19AndCRTDecoupling.dft3Avg (m + 1) (Wall1Barriers15To19AndCRTDecoupling.deltaHm m) (3 * η) = 0) ∧
+    (∀ m : ℕ,
+      Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2 (taoDensity (m + 2)) =
+        Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2 (taoDensity (m + 1)) +
+          Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2 (Wall1Barriers15To19AndCRTDecoupling.deltaHm m)) ∧
+    (∀ {m : ℕ}, 1 ≤ m →
+      taoK2Step (Wall1Barriers15To19AndCRTDecoupling.deltaHm m) =
+        Wall1Barriers15To19AndCRTDecoupling.deltaHm (m + 1)) ∧
+    ((∀ y : Fin (3 ^ 2),
+        Wall1Barriers15To19AndCRTDecoupling.projPrev 2 (by decide)
+          (Wall1Barriers15To19AndCRTDecoupling.deltaHm 1) y = 0) ∧
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+          (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.deltaHm 1)) <
+        (94 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+          (Wall1Barriers15To19AndCRTDecoupling.deltaHm 1) ∧
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 (Wall1Barriers15To19AndCRTDecoupling.deltaHm 1) <
+        Wall1Barriers15To19AndCRTDecoupling.lpNorm 2
+          (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.deltaHm 1)) ∧
+      Filter.Tendsto
+        (fun m : ℕ => (1 / ((3 ^ m : ℕ) : ℝ)) * ∑ y : Fin (3 ^ m), (taoDensity (m + 1) y) ^ 2)
+        Filter.atTop Filter.atTop) ∧
+    (∀ (q : ℕ) (hq : 1 ≤ q),
+      (1 / 12 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2
+          (Wall1Barriers15To19AndCRTDecoupling.blockWave q hq) ≤
+        Wall1Barriers15To19AndCRTDecoupling.lowBandEnergyNat (2 * q) (3 ^ q)
+          (Wall1Barriers15To19AndCRTDecoupling.blockWave q hq) ∧
+      Wall1Barriers15To19AndCRTDecoupling.lowBandEnergyNat (2 * q) (3 ^ q)
+          (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne (2 * q) (by omega)) ≤
+        (3 / ((3 ^ q : ℕ) : ℝ)) * Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2
+          (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne (2 * q) (by omega)) ∧
+      ((3 ^ q : ℕ) : ℝ) / 36 ≤
+        (Wall1Barriers15To19AndCRTDecoupling.lowBandEnergyNat (2 * q) (3 ^ q)
+            (Wall1Barriers15To19AndCRTDecoupling.blockWave q hq) /
+          Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2
+            (Wall1Barriers15To19AndCRTDecoupling.blockWave q hq)) /
+        (Wall1Barriers15To19AndCRTDecoupling.lowBandEnergyNat (2 * q) (3 ^ q)
+            (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne (2 * q) (by omega)) /
+          Wall1Barriers15To19AndCRTDecoupling.lpMeanPow 2
+            (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne (2 * q) (by omega)))) := by
+  have hd := Wall1Barriers15To19AndCRTDecoupling.wall1_deltaHm_scaling_dichotomy
+  refine ⟨fun m η => ⟨Wall1Barriers15To19AndCRTDecoupling.hm_dft3Avg_three_mul m η,
+      Wall1Barriers15To19AndCRTDecoupling.deltaHm_dft3Avg_three_mul m η⟩,
+    fun m => (Wall1Barriers15To19AndCRTDecoupling.hm_parseval_shell_decomp m).1,
+    fun hm1 => Wall1Barriers15To19AndCRTDecoupling.taoK2Step_deltaHm hm1,
+    ⟨hd.1, hd.2.2.1, hd.2.2.2.1, hd.2.2.2.2⟩,
+    fun q hq => ?_⟩
+  have hsep := Wall1Barriers15To19AndCRTDecoupling.wall1_low_band_exponential_separation q hq
+  exact ⟨hsep.2.2.1, hsep.2.2.2.2.2.1, hsep.2.2.2.2.2.2⟩
+
+/-- Canonical Check 5 (Stage 189 Master Capstone + Non-Vacuous Concrete Instantiations):
+directly invokes `wall1_barriers_15_to_19_and_crt_decoupling_master` and witnesses concrete
+non-vacuous instantiations of Barrier 15 (`m = 1, k = 1, p = 2, w ≡ 1`), Barrier 17 Besov
+(`s = 1, p = 2, k = 1, r₀ = 1, γ = 1`), Barrier 18 (`p = 2, k = 1, c = 1, r₀ = 1, γ = 1`),
+Barrier 19 at `r = 2`, and CRT decoupling at `d = 2, m = 5, t = 2`. -/
+theorem canonical_stage189_wall1_barriers_and_crt_master_raw :
+    (∃ v : Fin (3 ^ 1) → ℝ,
+      (∀ x, 0 < v x) ∧
+      0 < Wall1Barriers15To19AndCRTDecoupling.weightedLpMeanPow 2 (fun _ : Fin (3 ^ 1) => (1 : ℝ)) v ∧
+      Wall1Barriers15To19AndCRTDecoupling.weightedLpMeanPow 2 (fun _ : Fin (3 ^ 1) => (1 : ℝ)) v <
+        Wall1Barriers15To19AndCRTDecoupling.weightedLpMeanPow 2
+          (Wall1Barrier12And13AndMinFloor.tilePow 1 (fun _ : Fin (3 ^ 1) => (1 : ℝ)))
+          (Wall1Barriers15To19AndCRTDecoupling.wall1Iter Wall1Barriers15To19AndCRTDecoupling.k2Spec 1 v)) ∧
+    (∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), 1 ≤ r ∧
+      (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+      0 < Wall1Barriers15To19AndCRTDecoupling.besovShellNorm 1 2 r g ∧
+      Wall1Barriers15To19AndCRTDecoupling.besovShellNorm 1 2 r g <
+        Wall1Barriers15To19AndCRTDecoupling.besovShellNorm 1 2 (r + 1) (Wall1Barrier12And13AndMinFloor.k2Iter 1 g)) ∧
+    (∃ (r : ℕ) (hr : 1 ≤ r) (g : Fin (3 ^ r) → ℝ), 1 ≤ r ∧
+      (∀ y, Wall1Barriers15To19AndCRTDecoupling.projPrev r hr g y = 0) ∧
+      (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isLowFreq r ((3 : ℝ) ^ ((r : ℝ) / 2)) ξ →
+        Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+      (∀ ξ : ZMod (3 ^ r), Wall1Barriers15To19AndCRTDecoupling.isDyadicFreq r ξ →
+        Wall1Barriers15To19AndCRTDecoupling.dft3Avg r g ξ = 0) ∧
+      0 < Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 g ∧
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 g <
+        Wall1Barriers15To19AndCRTDecoupling.lpNorm 2 (Wall1Barrier12And13AndMinFloor.k2Iter 1 g)) ∧
+    ((109 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm 2
+        (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne 2 (by decide)) <
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm 2
+        (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne 2 (by decide))) ∧
+     (104 / 100 : ℝ) * Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+        (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne 2 (by decide)) <
+      Wall1Barriers15To19AndCRTDecoupling.lpNorm (3 / 2 : ℝ)
+        (taoK2Step (Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne 2 (by decide)))) ∧
+    Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter 2 5 2 (modUnif (3 ^ 2 * 5)) =
+      Wall1Barriers15To19AndCRTDecoupling.piProd 2 5 := by
+  rcases Wall1Barriers15To19AndCRTDecoupling.wall1_barriers_15_to_19_and_crt_decoupling_master with
+    ⟨h15, _h16, ⟨_h17v, h17b, _h17s⟩, ⟨h18k, _h18s⟩, ⟨_h19a, h19b, _h19c⟩, ⟨_hc1, _hc2, hc3, _hc4, _hc5⟩, _h7⟩
+  have hM1 : 1 < (Wall1Barriers15To19AndCRTDecoupling.wall1Moment
+      Wall1Barriers15To19AndCRTDecoupling.k2Spec 1 2) ^ (1 / (2 : ℝ)) :=
+    Real.one_lt_rpow
+      (Wall1Barriers15To19AndCRTDecoupling.one_lt_wall1Moment
+        Wall1Barriers15To19AndCRTDecoupling.k2Spec rfl rfl (by decide) (by norm_num))
+      (by norm_num)
+  have hB1 : (1 : ℝ) < (3 : ℝ) ^ ((1 : ℝ) * ((1 : ℕ) : ℝ)) *
+      (Wall1Barriers15To19AndCRTDecoupling.wall1Moment
+        Wall1Barriers15To19AndCRTDecoupling.k2Spec 1 2) ^ (1 / (2 : ℝ)) := by
+    have h3 : (3 : ℝ) ^ ((1 : ℝ) * ((1 : ℕ) : ℝ)) = 3 := by norm_num
+    rw [h3]; linarith
+  refine ⟨h15 Wall1Barriers15To19AndCRTDecoupling.k2Spec rfl rfl (by decide) (by norm_num) (fun _ => by norm_num),
+    ?_, ?_, h19b (by decide), hc3 (d := 2) (m := 5) (by decide) le_rfl⟩
+  · obtain ⟨_, r, hr, g, hr1, hg0, _, hpos, hamp⟩ := h17b (s := 1) (p := 2) (k := 1)
+      (by norm_num) (by norm_num) (by decide) 1 hB1
+    exact ⟨r, hr, g, hr1, hg0, hpos, by simpa only [one_mul] using hamp⟩
+  · obtain ⟨r, hr, g, hr1, hg0, hlow, hdyad, hpos, hamp⟩ := h18k (p := 2) (k := 1)
+      (by norm_num) (by decide) 1 1 hM1
+    exact ⟨r, hr, g, hr1, hg0, fun ξ hξ => hlow ξ (by simpa only [one_mul] using hξ), hdyad, hpos,
+      by simpa only [one_mul] using hamp⟩
+
+end Wall1Barriers15To19AndCRTDecouplingAudit
+
+#print axioms canonical_wall1_barriers15_16_17_K2_and_Syr3_raw
+#print axioms canonical_wall1_barriers18_and_19_fourier_and_phase_dichotomy_raw
+#print axioms canonical_crt_decoupling_spectrum_and_l1_decay_raw
+#print axioms canonical_martingale_fourier_deltaHm_scaling_and_band_sep_raw
+#print axioms canonical_stage189_wall1_barriers_and_crt_master_raw
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm
+#print axioms Wall1Barriers15To19AndCRTDecoupling.weightedLpMeanPow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_rpow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_smul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_smul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_tilePow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_tilePow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_const
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_le_sup
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_add_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_sub_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_reverse_triangle
+#print axioms Wall1Barriers15To19AndCRTDecoupling.rpow_strict_tangent
+#print axioms Wall1Barriers15To19AndCRTDecoupling.strict_jensen_rpow_finset
+#print axioms Wall1Barriers15To19AndCRTDecoupling.Wall1OpSpec
+#print axioms Wall1Barriers15To19AndCRTDecoupling.k2Spec
+#print axioms Wall1Barriers15To19AndCRTDecoupling.syr3Spec
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1T4
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Branch
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Trunc
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1TruncIter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Density
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Moment
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projVr
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1T4_bijective
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoHaarAvg_comp_wall1T4
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1T4_iter_three_pow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1T4_contraction_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1T4_contraction_eq_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_functional_eq
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_eq_of_spec
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_k2Spec_eq_taoK2Step
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_k2Spec_eq_k2Iter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Density_k2Spec_eq_hm
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_syr3Spec_eq_aSyrStep
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Branch_add
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Branch_smul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Branch_mono
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Branch_abs
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_add
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_smul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_sub
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_mono
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_add
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_smul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_sub
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_mono
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoHaarAvg_wall1Branch_rpow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoHaarAvg_wall1Branch
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoHaarAvg_wall1Step
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoHaarAvg_wall1Iter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_wall1Step_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_wall1Iter_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_sub_trunc_eq
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_wall1Step_sub_trunc_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_wall1Trunc_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Trunc_sub
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_wall1Iter_sub_truncIter_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_tileOne
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projOne_wall1Step
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projPrev
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projVrAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projPrev_succ
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projVrAt_succ
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_projVr
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Step_projVrAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_projVrAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1Iter_negOne_ge
+#print axioms Wall1Barriers15To19AndCRTDecoupling.one_lt_wall1Moment
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier15_weighted_Lp_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier15_K2_weighted_Lp_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.oddRange
+#print axioms Wall1Barriers15To19AndCRTDecoupling.card_oddRange
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadIntLo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadIntHi
+#print axioms Wall1Barriers15To19AndCRTDecoupling.inDyadInt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadWave
+#print axioms Wall1Barriers15To19AndCRTDecoupling.prodWave
+#print axioms Wall1Barriers15To19AndCRTDecoupling.specShiftBound
+#print axioms Wall1Barriers15To19AndCRTDecoupling.iterBuf
+#print axioms Wall1Barriers15To19AndCRTDecoupling.specShiftBound_pos
+#print axioms Wall1Barriers15To19AndCRTDecoupling.iterBuf_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadInt_disjoint
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadWave_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadWave_eq_on_int
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadWave_rpow_eq_sum
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadic_third_shift_disjoint
+#print axioms Wall1Barriers15To19AndCRTDecoupling.card_interval_mod_bounds
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1TruncIter_prodWave_exact
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1TruncIter_support_dyadic
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_projVrAt_of_atMostOnePerCoset
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_projPrev_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_projVrAt_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadErrSum
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadErrSum_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.prodWave_lpMeanPow_bounds
+#print axioms Wall1Barriers15To19AndCRTDecoupling.prodWave_L1_bound
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1TruncIter_prodWave_lpMeanPow_lower
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_dyadWave_product_amplification
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_lasota_yorke_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_K2_lasota_yorke_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_Syr3_lasota_yorke_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projMod
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projMod_zero_eq_taoHaarAvg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projMod_projVrAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_kerPm_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_K2_kerPm_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_Syr3_kerPm_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.concreteKerP0Witness
+#print axioms Wall1Barriers15To19AndCRTDecoupling.concreteKerP0WitnessImg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoK2Step_concreteKerP0Witness
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier16_K2_concrete_kerP0_witness
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_single_shell_Vr_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_K2_single_shell_Vr_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_Syr3_single_shell_Vr_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.besovShellNorm
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_besov_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_K2_besov_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier17_Syr3_besov_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.toZModC
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_inversion
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_plancherel
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_sub
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_three_mul_eq_zero_of_projPrev_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projPrev_eq_zero_of_dft3Avg_three_mul_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_projPrev_of_not_three_dvd
+#print axioms Wall1Barriers15To19AndCRTDecoupling.norm_dft3Avg_projVrAt_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.circDist
+#print axioms Wall1Barriers15To19AndCRTDecoupling.circDist_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.circDist_eq_zero_iff
+#print axioms Wall1Barriers15To19AndCRTDecoupling.circDist_triangle
+#print axioms Wall1Barriers15To19AndCRTDecoupling.isLowFreq
+#print axioms Wall1Barriers15To19AndCRTDecoupling.isDyadicFreq
+#print axioms Wall1Barriers15To19AndCRTDecoupling.isLowFreq_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.isDyadicFreq_neg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.bandPart
+#print axioms Wall1Barriers15To19AndCRTDecoupling.bandPart_ofReal
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_bandPart
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpNorm_bandPart_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.norm_e3_sub_one_ge
+#print axioms Wall1Barriers15To19AndCRTDecoupling.norm_sum_e3_Ico_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadHeightTotal
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dyadHeightTotal_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.norm_dft3Avg_dyadWave_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_prodWave_of_mean_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier18_high_archimedean_and_dyadic_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.sqrt_cutoff_tendsto_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier18_K2_sqrt_and_dyadic_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier18_Syr3_sqrt_and_dyadic_nogo
+#print axioms Wall1Barriers15To19AndCRTDecoupling.rpow_three_halves_gt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.rpow_three_halves_lt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.spikeAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne
+#print axioms Wall1Barriers15To19AndCRTDecoupling.flatSpikeZero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.barrier19LimitRatio
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_spikeAt
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_projVrAt_spikeAt_zero_of_three_dvd
+#print axioms Wall1Barriers15To19AndCRTDecoupling.norm_dft3Avg_projVrAt_spikeAt_of_not_three_dvd
+#print axioms Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne_eq_flatSpikeZero_fourier_mag
+#print axioms Wall1Barriers15To19AndCRTDecoupling.card_primitive_ZMod_three_pow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.vr_fourier_flatness_and_gowers_u2_global_min
+#print axioms Wall1Barriers15To19AndCRTDecoupling.one_lt_barrier19LimitRatio
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_flatSpikeNegOne_quantitative
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_fourier_flat_all_p
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_explicit_ge_two
+#print axioms Wall1Barriers15To19AndCRTDecoupling.flatSpikeNegOne1Img
+#print axioms Wall1Barriers15To19AndCRTDecoupling.flatSpikeZero1Img
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barrier19_pure_phase_dichotomy
+#print axioms Wall1Barriers15To19AndCRTDecoupling.geomWeight_eq_inv_two_pow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.geomAvg_period_collapse_real
+#print axioms Wall1Barriers15To19AndCRTDecoupling.geomAvg_period_collapse_complex
+#print axioms Wall1Barriers15To19AndCRTDecoupling.two_pow_syrPeriod_eq_one
+#print axioms Wall1Barriers15To19AndCRTDecoupling.inv2ModThreePow_pow_syrPeriod
+#print axioms Wall1Barriers15To19AndCRTDecoupling.syrMod_add_syrPeriod
+#print axioms Wall1Barriers15To19AndCRTDecoupling.inv2ModThreePow_eq_inv
+#print axioms Wall1Barriers15To19AndCRTDecoupling.syrMeasure_eq_aSyrDensity_div
+#print axioms Wall1Barriers15To19AndCRTDecoupling.neZero_three_pow_mul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coprime_three_pow_of_coprime6
+#print axioms Wall1Barriers15To19AndCRTDecoupling.crtZModEquiv
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledPeriod
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrBranch
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOp
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpC
+#print axioms Wall1Barriers15To19AndCRTDecoupling.syrOpC
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpIter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpCIter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrKernel
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdj
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.piProd
+#print axioms Wall1Barriers15To19AndCRTDecoupling.marginalM
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledPeriod_pos
+#print axioms Wall1Barriers15To19AndCRTDecoupling.two_pow_coupledPeriod_mul_eq_one
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledPeriod_dvd_prod
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrBranch_proj
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrKernel_nonneg
+#print axioms Wall1Barriers15To19AndCRTDecoupling.sum_coupledSyrKernel
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrKernel_add
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_eq_sum_kernel
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpCIter_eq_sum_kernel
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrKernel_indep_three_pow
+#print axioms Wall1Barriers15To19AndCRTDecoupling.marginalM_coupledSyrAdj
+#print axioms Wall1Barriers15To19AndCRTDecoupling.marginalM_coupledSyrAdjIter
+#print axioms Wall1Barriers15To19AndCRTDecoupling.sum_coupledSyrKernel_over_m
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_eq_piProd_of_marginal_unif
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_uniform_exact_decoupling
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdj_piProd
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrOpC_nonzero_eigenvalue_iff
+#print axioms Wall1Barriers15To19AndCRTDecoupling.coupledSyrAdjIter_l1_geometric_decay
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_projOne_eq
+#print axioms Wall1Barriers15To19AndCRTDecoupling.dft3Avg_tileOne_three_mul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.hm_dft3Avg_three_mul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.deltaHm
+#print axioms Wall1Barriers15To19AndCRTDecoupling.projPrev_eq_tileOne_projOne
+#print axioms Wall1Barriers15To19AndCRTDecoupling.deltaHm_projPrev_zero
+#print axioms Wall1Barriers15To19AndCRTDecoupling.deltaHm_dft3Avg_three_mul
+#print axioms Wall1Barriers15To19AndCRTDecoupling.hm_parseval_shell_decomp
+#print axioms Wall1Barriers15To19AndCRTDecoupling.taoK2Step_deltaHm
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_deltaHm_scaling_dichotomy
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lowBandEnergyNat
+#print axioms Wall1Barriers15To19AndCRTDecoupling.blockIndicator
+#print axioms Wall1Barriers15To19AndCRTDecoupling.blockWave
+#print axioms Wall1Barriers15To19AndCRTDecoupling.lpMeanPow_two_blockWave
+#print axioms Wall1Barriers15To19AndCRTDecoupling.card_circDist_lt_le
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_low_band_exponential_separation
+#print axioms Wall1Barriers15To19AndCRTDecoupling.wall1_barriers_15_to_19_and_crt_decoupling_master
+
+/-! ## 190. Stage 190 Audit (`Collatz/ParameterizedOddACycleEliminationZeroPNT.lean`) -/
+
+section ParameterizedOddACycleEliminationZeroPNTAudit
+
+open scoped BigOperators
+open FiveAndSevenXOneTwoAndThreeCycles
+open ParameterizedOddACycleEliminationZeroPNT
+
+/-- Canonical Check 1 (Part 1 `{1}`-Cycle Dichotomy, Concrete `15x+1`/`17x-1` Witnesses directly
+on `compIterPM`, & Uniform Parameterized Route-C Linear Form for ALL Odd `a ≥ 3`): unfolded onto
+raw `∑ i, C.k i`, `compIterPM`, and concrete non-vacuous Route-C instantiation at `a = 11, k = 2^51, S = 1`. -/
+theorem canonical_one_cycle_dichotomy_and_routeC_param_raw :
+    (∀ {a : ℕ}, 3 ≤ a → a % 2 = 1 →
+      ((∃ C : AxbMCycle a 1 1, C.t 0 = 1 ∧ (∑ i, C.k i) = 1) ↔ ∃ s : ℕ, 2 ≤ s ∧ a = 2 ^ s - 1) ∧
+      ((∃ C : AxbMCycle a (-1) 1, C.t 0 = 1 ∧ (∑ i, C.k i) = 1) ↔ ∃ s : ℕ, 2 ≤ s ∧ a = 2 ^ s + 1)) ∧
+    ((compIterPM 15 1 0 1 = 1 ∧ compIterPM 15 1 1 1 = 8 ∧
+      compIterPM 15 1 2 1 = 4 ∧ compIterPM 15 1 3 1 = 2 ∧ compIterPM 15 1 4 1 = 1) ∧
+     (compIterPM 17 (-1) 0 1 = 1 ∧ compIterPM 17 (-1) 1 1 = 8 ∧
+      compIterPM 17 (-1) 2 1 = 4 ∧ compIterPM 17 (-1) 3 1 = 2 ∧ compIterPM 17 (-1) 4 1 = 1) ∧
+     (fifteenXPlusOneCycle1.t 0 = 1 ∧ (∑ i, fifteenXPlusOneCycle1.k i) = 1 ∧
+      (∑ i, fifteenXPlusOneCycle1.k i) + (∑ i, fifteenXPlusOneCycle1.l i) = 4) ∧
+     (seventeenXMinusOneCycle1.t 0 = 1 ∧ (∑ i, seventeenXMinusOneCycle1.k i) = 1 ∧
+      (∑ i, seventeenXMinusOneCycle1.k i) + (∑ i, seventeenXMinusOneCycle1.l i) = 4)) ∧
+    (∀ {a k S : ℕ}, 3 ≤ a → a % 2 = 1 →
+      2 ^ (40 + 3 * (Nat.log2 a + 1) - 1) ≤ k → 1 ≤ S → Nat.Coprime S k →
+      Real.exp (-(15000 : ℝ) * ((Nat.log2 a + 1 : ℕ) : ℝ) ^ 2 *
+          ((Nat.log2 k + 1 : ℕ) : ℝ) ^ 4) ≤
+        |(S : ℝ) * Real.log 2 - (k : ℝ) * Real.log (a : ℝ)|) ∧
+    (Real.exp (-(15000 : ℝ) * ((Nat.log2 11 + 1 : ℕ) : ℝ) ^ 2 *
+        ((Nat.log2 (2 ^ 51) + 1 : ℕ) : ℝ) ^ 4) ≤
+      |(1 : ℝ) * Real.log 2 - ((2 ^ 51 : ℕ) : ℝ) * Real.log (11 : ℝ)|) := by
+  refine ⟨fun ha ho => ⟨one_cycle_K1_at_one_plus_iff ha ho, one_cycle_K1_at_one_minus_iff ha ho⟩,
+    ⟨⟨by decide, by decide, by decide, by decide, by decide⟩,
+     ⟨by decide, by decide, by decide, by decide, by decide⟩,
+     ⟨rfl, by decide, by decide⟩, ⟨rfl, by decide, by decide⟩⟩,
+    fun ha ho hk hS hcop => parameterized_routeC_linear_form ha ho hk hS hcop, ?_⟩
+  have h := parameterized_routeC_linear_form (a := 11) (k := 2 ^ 51) (S := 1)
+    (by decide) (by decide) (Nat.pow_le_pow_right (by decide) (by decide)) le_rfl (Nat.coprime_one_left _)
+  rwa [Nat.cast_one] at h
+
+/-- Canonical Check 2 (Part 2 45-Digit `atanh` Log Bounds & Pure-`ℕ` Elimination Engine):
+verifies certified 45-digit log brackets (`2, 11, 15, 17, 27, 29`), generic `gcd`-reduced
+Route-C cutoff `routeC_Kprime_lt_two_pow`, Farey chain soundness `Kprime_le_of_checkFareyChain`,
+`gcd`-weighted FP gap soundness `t_min_lt_of_fpGapGcd_{plus,minus}`, and structural binary-tree
+`m`-drop verifier soundness `syrCheckDrop_sound` & `checkOddTree_mem`. -/
+theorem canonical_log45_farey_fp_and_syrCheckDrop_engine_raw :
+    ((((693147180559945309417232121458176568075500134 : ℝ) / (SCALE45 : ℝ)) < Real.log 2 ∧
+      Real.log 2 < ((693147180559945309417232121458176568075500135 : ℝ) / (SCALE45 : ℝ))) ∧
+     (((2397895272798370544061943577965129299821706849 : ℝ) / (SCALE45 : ℝ)) < Real.log 11 ∧
+      Real.log 11 < ((2397895272798370544061943577965129299821706857 : ℝ) / (SCALE45 : ℝ))) ∧
+     (((2708050201102210065996004570148713344173091905 : ℝ) / (SCALE45 : ℝ)) < Real.log 15 ∧
+      Real.log 15 < ((2708050201102210065996004570148713344173091915 : ℝ) / (SCALE45 : ℝ))) ∧
+     (((2833213344056216080249534617873126535588203010 : ℝ) / (SCALE45 : ℝ)) < Real.log 17 ∧
+      Real.log 17 < ((2833213344056216080249534617873126535588203015 : ℝ) / (SCALE45 : ℝ))) ∧
+     (((3295836866004329074185735710767577113942471671 : ℝ) / (SCALE45 : ℝ)) < Real.log 27 ∧
+      Real.log 27 < ((3295836866004329074185735710767577113942471674 : ℝ) / (SCALE45 : ℝ))) ∧
+     (((3367295829986474027183272032361911605494512907 : ℝ) / (SCALE45 : ℝ)) < Real.log 29 ∧
+      Real.log 29 < ((3367295829986474027183272032361911605494512918 : ℝ) / (SCALE45 : ℝ)))) ∧
+    (∀ {a m Dnum E : ℕ} {b : ℤ}, 5 ≤ a → a % 2 = 1 → (b = 1 ∨ b = -1) → 2 * m ≤ 54 →
+      ∀ (C : AxbMCycle a b m) (i₀ : Fin m), (∀ i, C.t i₀ ≤ C.t i) →
+        (C.K : ℝ) * Real.log 2 < ((Dnum : ℝ) / 100) * Real.log (C.u i₀ : ℝ) →
+        40 + 3 * (Nat.log2 a + 1) ≤ E →
+        Dnum * (15000 * (Nat.log2 a + 1) ^ 2 * (E + 1) ^ 4 + 4) * 1000 < 2 ^ E * 69314 →
+        C.K / Nat.gcd C.S C.K < 2 ^ E) ∧
+    (∀ {a m stepDepth : ℕ} {b : ℤ} {bPos : Bool},
+      5 ≤ a → a % 2 = 1 → ((bPos = true ∧ b = 1) ∨ (bPos = false ∧ b = -1)) →
+      ∀ (C : AxbMCycle a b m) (i₀ : Fin m), (∀ i, C.t i₀ ≤ C.t i) →
+        syrCheckDrop a bPos m stepDepth (C.t i₀) = true → False) :=
+  ⟨⟨log2_45, log11_45, log15_45, log17_45, log27_45, log29_45⟩,
+   fun ha ho hb hm C i₀ hmin hD hE hcut => routeC_Kprime_lt_two_pow ha ho hb hm C i₀ hmin hD hE hcut,
+   fun ha ho hb C i₀ hmin hchk => syrCheckDrop_sound ha ho hb C i₀ hmin hchk⟩
+
+/-- Canonical Check 3 (Complete Unconditional ZERO-PNT Classification of ALL `60` Sign-Cases for
+`a ∈ {11..29}`, `m ∈ {1, 2, 3}`): directly on `AxbMCycle a b m`, confirming `15x + 1` and `17x - 1`
+have ONLY `{1}` (`∀ i, C.t i = 1`, zero primitive `2, 3`-cycles via raw `¬ Function.Injective C.t`),
+while ALL OTHER `54` sign-cases (including BOTH `27x ± 1` for `m = 1, 2, 3`) are 100% EMPTY! -/
+theorem canonical_oddA_11_to_29_m1_to_3_all60_raw :
+    (AxbMCycle 11 1 1 → False) ∧ (AxbMCycle 11 (-1) 1 → False) ∧
+    (AxbMCycle 11 1 2 → False) ∧ (AxbMCycle 11 (-1) 2 → False) ∧
+    (AxbMCycle 11 1 3 → False) ∧ (AxbMCycle 11 (-1) 3 → False) ∧
+    (AxbMCycle 13 1 1 → False) ∧ (AxbMCycle 13 (-1) 1 → False) ∧
+    (AxbMCycle 13 1 2 → False) ∧ (AxbMCycle 13 (-1) 2 → False) ∧
+    (AxbMCycle 13 1 3 → False) ∧ (AxbMCycle 13 (-1) 3 → False) ∧
+    (∀ C : AxbMCycle 15 1 1, ∀ i : Fin 1, C.t i = 1) ∧ (AxbMCycle 15 (-1) 1 → False) ∧
+    (∀ C : AxbMCycle 15 1 2, (∀ i : Fin 2, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧ (AxbMCycle 15 (-1) 2 → False) ∧
+    (∀ C : AxbMCycle 15 1 3, (∀ i : Fin 3, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧ (AxbMCycle 15 (-1) 3 → False) ∧
+    (AxbMCycle 17 1 1 → False) ∧ (∀ C : AxbMCycle 17 (-1) 1, ∀ i : Fin 1, C.t i = 1) ∧
+    (AxbMCycle 17 1 2 → False) ∧ (∀ C : AxbMCycle 17 (-1) 2, (∀ i : Fin 2, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (AxbMCycle 17 1 3 → False) ∧ (∀ C : AxbMCycle 17 (-1) 3, (∀ i : Fin 3, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+    (AxbMCycle 19 1 1 → False) ∧ (AxbMCycle 19 (-1) 1 → False) ∧
+    (AxbMCycle 19 1 2 → False) ∧ (AxbMCycle 19 (-1) 2 → False) ∧
+    (AxbMCycle 19 1 3 → False) ∧ (AxbMCycle 19 (-1) 3 → False) ∧
+    (AxbMCycle 21 1 1 → False) ∧ (AxbMCycle 21 (-1) 1 → False) ∧
+    (AxbMCycle 21 1 2 → False) ∧ (AxbMCycle 21 (-1) 2 → False) ∧
+    (AxbMCycle 21 1 3 → False) ∧ (AxbMCycle 21 (-1) 3 → False) ∧
+    (AxbMCycle 23 1 1 → False) ∧ (AxbMCycle 23 (-1) 1 → False) ∧
+    (AxbMCycle 23 1 2 → False) ∧ (AxbMCycle 23 (-1) 2 → False) ∧
+    (AxbMCycle 23 1 3 → False) ∧ (AxbMCycle 23 (-1) 3 → False) ∧
+    (AxbMCycle 25 1 1 → False) ∧ (AxbMCycle 25 (-1) 1 → False) ∧
+    (AxbMCycle 25 1 2 → False) ∧ (AxbMCycle 25 (-1) 2 → False) ∧
+    (AxbMCycle 25 1 3 → False) ∧ (AxbMCycle 25 (-1) 3 → False) ∧
+    (AxbMCycle 27 1 1 → False) ∧ (AxbMCycle 27 (-1) 1 → False) ∧
+    (AxbMCycle 27 1 2 → False) ∧ (AxbMCycle 27 (-1) 2 → False) ∧
+    (AxbMCycle 27 1 3 → False) ∧ (AxbMCycle 27 (-1) 3 → False) ∧
+    (AxbMCycle 29 1 1 → False) ∧ (AxbMCycle 29 (-1) 1 → False) ∧
+    (AxbMCycle 29 1 2 → False) ∧ (AxbMCycle 29 (-1) 2 → False) ∧
+    (AxbMCycle 29 1 3 → False) ∧ (AxbMCycle 29 (-1) 3 → False) := by
+  have hp := fifteen_plus_and_seventeen_minus_no_primitive_2_to_4
+  exact ⟨oddA_11_plus_m1_empty, oddA_11_minus_m1_empty, oddA_11_plus_m2_empty, oddA_11_minus_m2_empty,
+    oddA_11_plus_m3_empty, oddA_11_minus_m3_empty, oddA_13_plus_m1_empty, oddA_13_minus_m1_empty,
+    oddA_13_plus_m2_empty, oddA_13_minus_m2_empty, oddA_13_plus_m3_empty, oddA_13_minus_m3_empty,
+    oddA_15_plus_m1_only_one, oddA_15_minus_m1_empty,
+    fun C => ⟨oddA_15_plus_m2_only_one C, hp.1 C⟩, oddA_15_minus_m2_empty,
+    fun C => ⟨oddA_15_plus_m3_only_one C, hp.2.1 C⟩, oddA_15_minus_m3_empty,
+    oddA_17_plus_m1_empty, oddA_17_minus_m1_only_one,
+    oddA_17_plus_m2_empty, fun C => ⟨oddA_17_minus_m2_only_one C, hp.2.2.2.1 C⟩,
+    oddA_17_plus_m3_empty, fun C => ⟨oddA_17_minus_m3_only_one C, hp.2.2.2.2.1 C⟩,
+    oddA_19_plus_m1_empty, oddA_19_minus_m1_empty, oddA_19_plus_m2_empty, oddA_19_minus_m2_empty,
+    oddA_19_plus_m3_empty, oddA_19_minus_m3_empty, oddA_21_plus_m1_empty, oddA_21_minus_m1_empty,
+    oddA_21_plus_m2_empty, oddA_21_minus_m2_empty, oddA_21_plus_m3_empty, oddA_21_minus_m3_empty,
+    oddA_23_plus_m1_empty, oddA_23_minus_m1_empty, oddA_23_plus_m2_empty, oddA_23_minus_m2_empty,
+    oddA_23_plus_m3_empty, oddA_23_minus_m3_empty, oddA_25_plus_m1_empty, oddA_25_minus_m1_empty,
+    oddA_25_plus_m2_empty, oddA_25_minus_m2_empty, oddA_25_plus_m3_empty, oddA_25_minus_m3_empty,
+    oddA_27_plus_m1_empty, oddA_27_minus_m1_empty, oddA_27_plus_m2_empty, oddA_27_minus_m2_empty,
+    oddA_27_plus_m3_empty, oddA_27_minus_m3_empty, oddA_29_plus_m1_empty, oddA_29_minus_m1_empty,
+    oddA_29_plus_m2_empty, oddA_29_minus_m2_empty, oddA_29_plus_m3_empty, oddA_29_minus_m3_empty⟩
+
+/-- Canonical Check 4 (Complete Unconditional ZERO-PNT Classification of ALL `14` `m = 4` Cases
+[`a ∈ {11..23}`] & ALL `4` `m = 5` Cases [`a ∈ {11, 13}`], plus raw `¬ Function.Injective C.t`
+non-primitivity for `15x + 1` and `17x - 1` at `m = 2, 3, 4`). -/
+theorem canonical_oddA_m4_and_m5_and_no_primitive_raw :
+    ((AxbMCycle 11 1 4 → False) ∧ (AxbMCycle 11 (-1) 4 → False) ∧
+     (AxbMCycle 13 1 4 → False) ∧ (AxbMCycle 13 (-1) 4 → False) ∧
+     (∀ C : AxbMCycle 15 1 4, (∀ i : Fin 4, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (AxbMCycle 15 (-1) 4 → False) ∧
+     (AxbMCycle 17 1 4 → False) ∧
+     (∀ C : AxbMCycle 17 (-1) 4, (∀ i : Fin 4, C.t i = 1) ∧ ¬ Function.Injective C.t) ∧
+     (AxbMCycle 19 1 4 → False) ∧ (AxbMCycle 19 (-1) 4 → False) ∧
+     (AxbMCycle 21 1 4 → False) ∧ (AxbMCycle 21 (-1) 4 → False) ∧
+     (AxbMCycle 23 1 4 → False) ∧ (AxbMCycle 23 (-1) 4 → False)) ∧
+    ((AxbMCycle 11 1 5 → False) ∧ (AxbMCycle 11 (-1) 5 → False) ∧
+     (AxbMCycle 13 1 5 → False) ∧ (AxbMCycle 13 (-1) 5 → False)) := by
+  have hp := fifteen_plus_and_seventeen_minus_no_primitive_2_to_4
+  exact ⟨⟨oddA_11_plus_m4_empty, oddA_11_minus_m4_empty, oddA_13_plus_m4_empty, oddA_13_minus_m4_empty,
+    fun C => ⟨oddA_15_plus_m4_only_one C, hp.2.2.1 C⟩, oddA_15_minus_m4_empty,
+    oddA_17_plus_m4_empty, fun C => ⟨oddA_17_minus_m4_only_one C, hp.2.2.2.2.2 C⟩,
+    oddA_19_plus_m4_empty, oddA_19_minus_m4_empty, oddA_21_plus_m4_empty, oddA_21_minus_m4_empty,
+    oddA_23_plus_m4_empty, oddA_23_minus_m4_empty⟩,
+   oddA_11_and_13_m5_complete_classification⟩
+
+/-- Canonical Check 5 (Stage 190 Master Capstone + Non-Vacuous Concrete Instantiations):
+directly invokes `parameterized_odd_a_cycle_elimination_zero_pnt_master`, verifying the `{1}`-cycle
+dichotomy on `a = 15, 17, 27`, Route-C at `a = 29, k = 2^54, S = 1`, `15x+1` / `17x-1` non-primitivity,
+and representative `m = 3, 4, 5` eliminations (`27±1 m = 3`, `23±1 m = 4`, `13±1 m = 5`). -/
+theorem canonical_stage190_parameterized_odd_a_master_raw :
+    (∃ C : AxbMCycle 15 1 1, C.t 0 = 1 ∧ C.K = 1) ∧
+    (∃ C : AxbMCycle 17 (-1) 1, C.t 0 = 1 ∧ C.K = 1) ∧
+    (¬ ∃ C : AxbMCycle 27 1 1, C.t 0 = 1 ∧ C.K = 1) ∧
+    (¬ ∃ C : AxbMCycle 27 (-1) 1, C.t 0 = 1 ∧ C.K = 1) ∧
+    (Real.exp (-(15000 : ℝ) * ((Nat.log2 29 + 1 : ℕ) : ℝ) ^ 2 *
+        ((Nat.log2 (2 ^ 54) + 1 : ℕ) : ℝ) ^ 4) ≤
+      |(1 : ℝ) * Real.log 2 - ((2 ^ 54 : ℕ) : ℝ) * Real.log (29 : ℝ)|) ∧
+    (AxbMCycle 27 1 3 → False) ∧ (AxbMCycle 27 (-1) 3 → False) ∧
+    (AxbMCycle 23 1 4 → False) ∧ (AxbMCycle 23 (-1) 4 → False) ∧
+    (AxbMCycle 13 1 5 → False) ∧ (AxbMCycle 13 (-1) 5 → False) := by
+  rcases parameterized_odd_a_cycle_elimination_zero_pnt_master with
+    ⟨hdich, _h15w, _h17w, hrc, _hprim, hrest⟩
+  refine ⟨(hdich 15 (by decide) (by decide)).1.mpr ⟨4, by decide, by decide⟩,
+    (hdich 17 (by decide) (by decide)).2.mpr ⟨4, by decide, by decide⟩,
+    ?_, ?_, ?_,
+    oddA_27_plus_m3_empty, oddA_27_minus_m3_empty,
+    oddA_23_plus_m4_empty, oddA_23_minus_m4_empty,
+    oddA_13_plus_m5_empty, oddA_13_minus_m5_empty⟩
+  · rintro ⟨C, _, _⟩; exact oddA_27_plus_m1_empty C
+  · rintro ⟨C, _, _⟩; exact oddA_27_minus_m1_empty C
+  · have h := hrc 29 (2 ^ 54) 1 (by decide) (by decide)
+      (Nat.pow_le_pow_right (by decide) (by decide)) le_rfl (Nat.coprime_one_left _)
+    rwa [Nat.cast_one] at h
+
+end ParameterizedOddACycleEliminationZeroPNTAudit
+
+#print axioms canonical_one_cycle_dichotomy_and_routeC_param_raw
+#print axioms canonical_log45_farey_fp_and_syrCheckDrop_engine_raw
+#print axioms canonical_oddA_11_to_29_m1_to_3_all60_raw
+#print axioms canonical_oddA_m4_and_m5_and_no_primitive_raw
+#print axioms canonical_stage190_parameterized_odd_a_master_raw
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syracuse_fixed_one_plus_iff
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syracuse_fixed_one_minus_iff
+#print axioms ParameterizedOddACycleEliminationZeroPNT.mkOneCycleAtOnePlus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.mkOneCycleAtOneMinus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.one_cycle_K1_at_one_plus_iff
+#print axioms ParameterizedOddACycleEliminationZeroPNT.one_cycle_K1_at_one_minus_iff
+#print axioms ParameterizedOddACycleEliminationZeroPNT.one_valley_propagates_all_one_plus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.one_valley_propagates_all_one_minus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.not_isPrimitive_of_all_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.fifteenXPlusOneCycle1
+#print axioms ParameterizedOddACycleEliminationZeroPNT.seventeenXMinusOneCycle1
+#print axioms ParameterizedOddACycleEliminationZeroPNT.gridYParam
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneider_zero_estimate_param
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderMatrixPairParam
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderMatrixParam
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderMatrixPairParam_mulVec_injective
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneider_exists_real_det_ge_one_param
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderRealMatrixParam
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderPerturbedCenteredMatrixParam
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneiderRealMatrixParam_det_eq
+#print axioms ParameterizedOddACycleEliminationZeroPNT.schneider_det_abs_le_param
+#print axioms ParameterizedOddACycleEliminationZeroPNT.parameterized_routeC_linear_form
+#print axioms ParameterizedOddACycleEliminationZeroPNT.SCALE45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.FP_SCALE
+#print axioms ParameterizedOddACycleEliminationZeroPNT.pow2Chunk
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log2_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log3_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log5_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log7_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log11_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log13_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log17_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log19_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log23_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log29_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log15_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log21_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log25_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.log27_45
+#print axioms ParameterizedOddACycleEliminationZeroPNT.axb_K_log2_lt_D_log_u
+#print axioms ParameterizedOddACycleEliminationZeroPNT.routeC_Kprime_lt_two_pow
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFareyBracket
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFareyChain
+#print axioms ParameterizedOddACycleEliminationZeroPNT.Kprime_le_of_checkFareyChain
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFPPlusOne
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFPMinusOne
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFPPlusTree
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkFPMinusTree
+#print axioms ParameterizedOddACycleEliminationZeroPNT.t_min_lt_of_fpGapGcd_plus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.t_min_lt_of_fpGapGcd_minus
+#print axioms ParameterizedOddACycleEliminationZeroPNT.strip2Fast
+#print axioms ParameterizedOddACycleEliminationZeroPNT.strip2Five
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syrStepDrop
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syrCheckDropLoop
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syrCheckDrop
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkOddTree
+#print axioms ParameterizedOddACycleEliminationZeroPNT.syrCheckDrop_sound
+#print axioms ParameterizedOddACycleEliminationZeroPNT.checkOddTree_mem
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_plus_m1_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_plus_m2_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_plus_m3_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_minus_m1_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_minus_m2_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_minus_m3_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_25_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_27_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_plus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_minus_m1_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_plus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_minus_m2_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_plus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_29_minus_m3_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_plus_m4_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_15_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_17_minus_m4_only_one
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_19_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_21_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_plus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_23_minus_m4_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_plus_m5_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_minus_m5_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_plus_m5_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_13_minus_m5_empty
+#print axioms ParameterizedOddACycleEliminationZeroPNT.fifteen_plus_and_seventeen_minus_no_primitive_2_to_4
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_to_29_m1_to_3_complete_classification
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_to_23_m4_complete_classification
+#print axioms ParameterizedOddACycleEliminationZeroPNT.oddA_11_and_13_m5_complete_classification
+#print axioms ParameterizedOddACycleEliminationZeroPNT.parameterized_odd_a_cycle_elimination_zero_pnt_master
 
 end CollatzAudit

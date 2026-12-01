@@ -235,3 +235,17 @@ public import Collatz.CollatzMultiBlockTVSharpConverseAndDFT
 public import Collatz.CollatzInverseTreeAndRationalCycles
 public import Collatz.SyracusePrimeModulusSpectralGapAndSingularity
 
+-- Phase 16d (Stages 179–190 — 600,000+-Library-LOC & 12,960-Axioms Milestone): Zero-PNT Higher m-Cycles (3x ± 1 m ≤ 7, 5x ± 1 m ≤ 6, 7x ± 1 m ≤ 7, 9x ± 1 m ≤ 5, & Parameterized Odd-a 11..29), Class-Number-1 & Split-Complex / M_2(ℤ) / 𝔽_q[t] Collatz Atlas, Consecutive Coalescence & 3·Φ(n) Integrality, 2-Adic Hausdorff / Lagarias–Weiss BRW / Ruelle Spectral Gap, 2-Adic Volkenborn / Non-C^1 / Parity Bias & 5x+1/7x+1 Survival, Circular m-Cycles & Odd-Prime Kubota–Leopoldt C^ω, & Wall-1 Barriers 15–19 + Mod-(3^d · m) CRT Decoupling
+public import Collatz.FiveAndSevenXOneFourAndFiveCycles
+public import Collatz.EuclideanImaginaryQuadraticCollatz
+public import Collatz.ConsecutiveCoalescenceAndPhiIntegrality
+public import Collatz.TwoAdicHausdorffDimensionLagariasWeissAndCycleMeans
+public import Collatz.SixCyclesAndSevenXFiveCyclesZeroPNT
+public import Collatz.FifthEuclideanSplitComplexAndPrimeFieldCollatz
+public import Collatz.TwoAdicStoppingTimeVolkenbornAndParityBias
+public import Collatz.RealQuadraticAndMatrixCollatz
+public import Collatz.NineAndSevenXMinusHigherCyclesZeroPNT
+public import Collatz.CircularMCycleSpectrumAndOddPrimeKubotaLeopoldt
+public import Collatz.Wall1Barriers15To19AndCRTDecoupling
+public import Collatz.ParameterizedOddACycleEliminationZeroPNT
+

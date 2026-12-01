@@ -1,0 +1,142 @@
+================================================================================
+[CL1] ANATOMY OF T_4 DE-PILING, M_m(p) CONVERGENCE, & KESTEN-GOLDIE T^{-2} TAIL
+================================================================================
+
+(1A) M_m(p) = E[h_m^p] Convergence (m = 1..12) & Increment Ratio d_m/d_{m-1} vs R_dec(p)^p:
+  --- K_2 ---
+       p       M_6      M_10      M_12   d11/d10   d12/d11   R_dec^p  Aitken M_inf
+   1.250   1.17305   1.21900   1.23480   0.88923   0.89290   0.95477       1.29691
+   1.333   1.25418   1.32791   1.35402   0.89726   0.90059   0.94895       1.46611
+   1.500   1.46224   1.62423   1.68567   0.91633   0.91888   0.94729       2.01895
+   1.750   1.92916   2.37294   2.56403   0.95333   0.95455   0.96443       4.52407
+   2.000   2.67949   3.80037   4.36351   1.00165   1.00144   1.00000   diverges(+)
+  --- K_3^{Syr} ---
+       p       M_6      M_10      M_12   d11/d10   d12/d11   R_dec^p  Aitken M_inf
+   1.250   1.30286   1.36219   1.38216   0.88435   0.88923   0.95477       1.45759
+   1.333   1.44194   1.54005   1.57413   0.89282   0.89726   0.94895       1.71490
+   1.500   1.79960   2.02815   2.11360   0.91288   0.91633   0.94729       2.56109
+   1.750   2.62098   3.30234   3.59372   0.95157   0.95333   0.96443       6.49864
+   2.000   4.00033   5.86579   6.80290   1.00167   1.00165   1.00000   diverges(+)
+
+(1B) T_4^j (B Delta_m) Shell De-Piling Decomposition (m = 10 -> 11, N = 3^11 = 177,147):
+  EXACT B-isometry: ||B Delta_10||_2^2 / ||Delta_10||_2^2 = 0.937500 == 15/16 = 0.937500!
+  Normalized L^2 shell cross-correlations rho(0, j) = <b, T_4^j b> / ||b||_2^2 & support overlap:
+    j=0: rho(0,j) = +1.000000, nonzero_overlap = 0.6667 (mod-3 cycle 1->0->2->1)
+    j=1: rho(0,j) = +0.003211, nonzero_overlap = 0.3333 (mod-3 cycle 1->0->2->1)
+    j=2: rho(0,j) = +0.000443, nonzero_overlap = 0.3333 (mod-3 cycle 1->0->2->1)
+    j=3: rho(0,j) = -0.000535, nonzero_overlap = 0.6667 (mod-3 cycle 1->0->2->1)
+    j=4: rho(0,j) = +0.000851, nonzero_overlap = 0.3333 (mod-3 cycle 1->0->2->1)
+    j=5: rho(0,j) = -0.000201, nonzero_overlap = 0.3333 (mod-3 cycle 1->0->2->1)
+    j=6: rho(0,j) = -0.000088, nonzero_overlap = 0.6667 (mod-3 cycle 1->0->2->1)
+  Resolvent partial sums ||sum_{j=0}^J 4^{-j} T_4^j b||_p / ||b||_p vs Decoupled vs Coherent:
+    p=1.50: J=1:1.07490, J=3:1.08371, J=6:1.08375 | dec=1.09310 | coh=1.33333 [STRICTLY < decoupled (Clarkson sub-parallelogram!)]
+    p=2.00: J=1:1.03155, J=3:1.03364, J=6:1.03365 | dec=1.03280 | coh=1.33333 [== decoupled (exact parallelogram law!)]
+    p=2.50: J=1:1.01549, J=3:1.01605, J=6:1.01605 | dec=1.01278 | coh=1.33333 [STRICTLY > decoupled (super-parallelogram!)]
+
+(1C) Exact Kesten-Goldie Renewal Law Unifying p_c == 2.000 and P(h_m >= T) ~ C * T^{-2}:
+  * K_2 renewal equation: (1/3)(3/2)^kappa + (1/3)(3/4)^kappa + (1/4)^kappa == 1
+    <==> (3^{kappa-1}(1 + 2^kappa)) / (4^kappa - 1) == 3^{kappa-1}/(2^kappa - 1) == 1 <==> kappa == 2!
+  * K_3^{Syr} renewal equation: (1/3)(3/2)^kappa + (1/2)^kappa == 1 <==> 3^{kappa-1}/(2^kappa - 1) == 1 <==> kappa == 2!
+  * By Kesten-Goldie (1973), stationary multiplicative renewal with E[M^kappa] = 1 yields P(H >= T) ~ C * T^{-kappa} = C * T^{-2},
+    truncated at level m by the extremal all-(3/2) path h_m(-1) ~ c * (3/2)^m!
+
+================================================================================
+[CL2] 2-LOG LMN & DROP-IN ROUTE-C (RealInterpDet) FOR |S log 2 - K log 11|
+================================================================================
+
+(2A) Exact Drop-In Repo Route-C (Collatz.RealInterpDet + ZeroEstimate, ZERO complex analysis / Baker / PNT):
+  Only change from (2,3) in LinearFormLog.lean: 3 -> 11 in ZeroEstimate (gcd(2,11)=1) and S/k <= 7/2 (exp base STILL log 2!).
+  Exact 2-piece params: L=552K, R=69K, S_0=20K (R*S_0=1380K^2 >= 2.5 M), X=139.0K, cut2=279K^2
+  All 4 auxiliary inequalities hold for K >= 47 (k >= 2^46 = 70,368,744,177,664); verbatim 2-piece U_0 margin = -2933.9 K^4 < 0!
+  ==> UNCONDITIONAL (k >= 2^46): |S log 2 - K log 11| >= exp(-165,000 * (Nat.log2 K + 1)^4)!
+  (With smooth Stirling integral instead of 2-piece bound: L=300K, R=50K, S_0=15K, X=102.5K -> C4 = 52,000!)
+
+(2B) Side-by-Side 11x +- 1 (m = 1, 2, 3) Cycle Budgets & Exact Unimodular Farey Bracket Counts:
+  Bound Family                        m            K_max  K_small  T_max(+/-)  #Brackets
+  LMN (1995) Cor 2 (C=24.34, h>=21)   1           25,739        3         1/0          3
+  LMN (1995) Cor 2 (C=24.34, h>=21)   2          114,785       49      311/12          2
+  LMN (1995) Cor 2 (C=24.34, h>=21)   3          422,843      164      466/20          3
+  Laurent (2008) Thm 2 (25.2,h>=10)   1            6,265        3         1/0          3
+  Laurent (2008) Thm 2 (25.2,h>=10)   2           38,855       49      311/12          2
+  Laurent (2008) Thm 2 (25.2,h>=10)   3          182,372      164      466/20          2
+  Route-C 2-piece (C4=165k, k>=2^46)  1 70,368,744,177,664        3         1/0          4
+  Route-C 2-piece (C4=165k, k>=2^46)  2 70,368,744,177,664       49      311/12          2
+  Route-C 2-piece (C4=165k, k>=2^46)  3 70,368,744,177,664      164      466/20          3
+
+  Exact 3-Bracket Unimodular Farey Chain for Route-C 11x +- 1 (m = 3, covering [165 .. 1.16e+17 > 2^46 > K_max=1.47e13]):
+    br[1]: [  165 ..                 504]  (1619/468 < log_2(11) < 128/37, det=1)
+    br[2]: [  498 ..             417,430]  (57091/16503 < log_2(11) < 1386983/400928, det=1)
+    br[3]: [1,711 .. 115,809,235,642,721,580]  (394401339315764079/114007554648853700 < log_2(11) < 6232792196884418/1801680993867881, det=1)
+  [CL2 KEY FINDING]: Route-C (ZERO complex analysis!) uses the EXACT SAME 2 (m=2) & 3 (m=3) Farey brackets as LMN(1995), even all the way to 2^46!
+
+================================================================================
+[CL3] PURE-Z (ZERO-Real.sqrt!) CERTIFICATES FOR Z[phi], Z[sqrt(3)], & M_2(Z)
+================================================================================
+
+(3A) Z[phi] Pure-Z Quadratic Lyapunov Certificate Q(a, b) := (2a + b)^2 + 5 b^2 (ZERO Real.sqrt!):
+  Exact 1-line pure-Z SOS identities (closed by Lean `nlinarith` with ZERO sqrt!):
+    * 11*Q(a, b) - 4*Q((+-phi)*(a, b))   == 5*(2a - b)^2 + 5*b^2 >= 0
+    * 11*Q(a, b) - 4*Q(+-(1-phi)*(a, b)) == 5*(2a + 3b)^2 + 5*b^2 >= 0
+    * Pure-Z Cauchy-Schwarz (2*Q(2X - 11R) >= 0): 44*Q(X + R) <= 52*Q(X) + 286*Q(R)
+    * Combining with Q(r) <= 6 ==> 16*Q(T_u(alpha)) <= 13*Q(alpha) + 156 < 16*Q(alpha) for ALL Q(alpha) >= 53!
+  Exact pure-Z finite attractor ball {Q(a, b) <= 52} has ONLY 33 lattice points (even smaller than 35-pt M-box!)
+  +phi  : 1-step pure-Z descent VERIFIED for all Q>=53 (actual max non-descent Q=36), 33-pt ball -> 5 cycles (max_st=2)
+  -phi  : 1-step pure-Z descent VERIFIED for all Q>=53 (actual max non-descent Q=36), 33-pt ball -> 1 cycles (max_st=6)
+  1-phi : 1-step pure-Z descent VERIFIED for all Q>=53 (actual max non-descent Q=36), 33-pt ball -> 5 cycles (max_st=2)
+  phi-1 : 1-step pure-Z descent VERIFIED for all Q>=53 (actual max non-descent Q=36), 33-pt ball -> 1 cycles (max_st=6)
+
+(3B) Z[sqrt(3)] Exact Pure-Z (Zero-Real.sqrt!) Hyperbolic Invariant Strips (verified on 1,581 pts in [-25..25]x[-15..15]):
+  * u = 2+sqrt(3): |a - b*sqrt(3)| <= 1  <==>  (a=0 & b=0) | (a*b >= 0 & (a^2 - 3b^2)^2 + 1 <= 2(a^2 + 3b^2))
+    -> 100% exact IFF & 1-step invariant on all 61 strip lattice points!
+  * u = 2-sqrt(3): |a + b*sqrt(3)| <= 1 + 1/sqrt(3)  <==>  3a^2+9b^2-4 <= 0 or (3ab<=1 & (3a^2+9b^2-4)^2 <= 12(1-3ab)^2)
+    -> 100% exact IFF & 1-step invariant on all 93 strip lattice points!
+
+(3C) Full M_2(Z) Spectral-Radius Dichotomy (rho(U) < 2 Global Pure-Z Contraction vs rho(U) > 2 Escape):
+  U=[[0,-1],[1,1]] (ord 6, rho=1)        : 100/100 cycles,   0/100 esc  [pure-Z Q=||A||_F^2]
+  U=[[1,1],[0,1]] (unipotent, rho=1)     : 100/100 cycles,   0/100 esc  [4*Q_uni(UA)<=7*Q_uni(A), Q>=41]
+  U=[[1,1],[1,0]] (Fib GL_2, rho=phi)    : 100/100 cycles,   0/100 esc  [4*Q_fib(UA)<=11*Q_fib(A), Q>=243]
+  U=[[2,1],[1,1]] (SL_2, rho=phi^2>2)    :  21/100 cycles,  79/100 esc  [hyperbolic escape!]
+  U=[[3,1],[0,1]] (UT_2 shear, rho=3>2)  :   7/100 cycles,  93/100 esc  [rank-1 shear escape!]
+
+================================================================================
+[CL4] v_2(3*Phi(n)), CLOSEST J(m)-J(n) PAIRS, & COMPLETE o=2 COALESCENCE THM
+================================================================================
+
+(4A) Exact 1-Line Identity v_2(3*Phi(n)) == v_2(n) & Closest Rational J(m) - J(n) Pairs (n <= 5000):
+  THEOREM (verified 5000/5000): v_2(3*Phi(n)) == v_2(n) for EVERY converging n >= 1!
+    Proof: n = 2^k * m (m odd): if m=1 then 3*Phi(2^k) = -2^k (v_2=k); if m>1 then lowest set bit of P(n) is k < t => v_2(3P - 2^t) = k!
+  Integer J(n) values: ONLY n=1 (J(1)=2) & n=2 (J(2)=1), since den(J(n)) = 3^{e_first(n)} >= 3 for ALL n >= 3!
+  Top 6 closest distinct J(m) - J(n) pairs (exact Fraction verified, ZERO collisions):
+    (1824, 4904) [|n1-n2|=3080, v2(diff)= 3]: |J2 - J1| = 3.9007e-05 (J1=-5.949597, J2=-5.949558)
+    (1606, 2864) [|n1-n2|=1258, v2(diff)= 1]: |J2 - J1| = 4.6508e-05 (J1=-3.982446, J2=-3.982399)
+    (4867, 4457) [|n1-n2|= 410, v2(diff)= 1]: |J2 - J1| = 5.5335e-05 (J1=-39.466698, J2=-39.466643)
+    ( 805, 3786) [|n1-n2|=2981, v2(diff)= 0]: |J2 - J1| = 5.7620e-05 (J1=-5.778196, J2=-5.778138)
+    ( 912, 2452) [|n1-n2|=1540, v2(diff)= 2]: |J2 - J1| = 5.8510e-05 (J1=-8.424395, J2=-8.424336)
+    ( 803, 1432) [|n1-n2|= 629, v2(diff)= 0]: |J2 - J1| = 6.9761e-05 (J1=-5.473669, J2=-5.473599)
+
+(4B) Complete Unconditional o = 2 Coalescence Theorem (ALL k in N!) & Minimal-(o, k) Census:
+  THEOREM (2-line v_2 proof): For ANY odd a >= 3, o=2 coalescence a(2^{i0}-2^{j0})+(2^{i1}-2^{j1})=a^2
+    forces 2^s <= a + 1 in BOTH cases (Case 1c: 0<2^s-(a+1)<2^s => v_2 < s < i1; Case 2: 2^s>a-1 => v_2 < s < j1)!
+    Hence checking 1 <= s <= floor(log2(a+1)) DECIDES o = 2 UNCONDITIONALLY for ALL k in N!
+  ALL odd a in [3..65] admitting o = 2 coalescence (UNCONDITIONAL over ALL k in N):
+    a= 3 (MERSENNE              ): min k= 4, w1=(1, 3) vs w2=(0, 1)  (C1 - C2 = 9 == 3^2)
+    a= 7 (MERSENNE              ): min k= 5, w1=(3, 4) vs w2=(0, 4)  (C1 - C2 = 49 == 7^2)
+    a=15 (MERSENNE              ): min k= 6, w1=(4, 5) vs w2=(0, 5)  (C1 - C2 = 225 == 15^2)
+    a=21 (NON-MERSENNE SPORADIC!): min k= 8, w1=(4, 7) vs w2=(0, 1)  (C1 - C2 = 441 == 21^2)
+    a=31 (MERSENNE              ): min k= 7, w1=(5, 6) vs w2=(0, 6)  (C1 - C2 = 961 == 31^2)
+    a=51 (NON-MERSENNE SPORADIC!): min k=11, w1=(5, 10) vs w2=(0, 2)  (C1 - C2 = 2601 == 51^2)
+    a=63 (MERSENNE              ): min k= 8, w1=(6, 7) vs w2=(0, 7)  (C1 - C2 = 3969 == 63^2)
+
+  Minimal-(o, k) Coalescence Table for a in {3, 5, 7, 9, 11, 13, 15, 17, 21}:
+    a ord_a(2)  o=1 (all k)  o=2 (all k)    o=3 (k<=24)    o=4 (k<=18)
+    3        2          k=3          k=4         exists         exists
+    5        4 NONE (uncond) NONE (uncond)   NONE (k<=24)           k=11
+    7        3          k=4          k=5         exists         exists
+    9        6 NONE (uncond) NONE (uncond) k=11 (0, 2, 10)           k=11
+   11       10 NONE (uncond) NONE (uncond)   NONE (k<=24)   NONE (k<=18)
+   13       12 NONE (uncond) NONE (uncond)   NONE (k<=24)   NONE (k<=18)
+   15        4          k=5          k=6         exists         exists
+   17        8 NONE (uncond) NONE (uncond)   NONE (k<=24)           k=13
+   21        6 NONE (uncond)          k=8         exists         exists
+
+[ALL ASSERTIONS PASSED] Total runtime: 0.25s

@@ -1,0 +1,142 @@
+======================================================================================
+PART 1 — [CG1] WALL-1 POST-BARRIER-17: ADDITIVE-FOURIER SPECTRUM OF h_m vs B17 (m=4..12)
+======================================================================================
+
+[CG1.1] Exact Martingale Fourier Identity h_hat_m(3*xi) == h_hat_{m-1}(xi):
+  m= 6: max |h_hat_m(3*xi) - h_hat_{m-1}(xi)| = 4.44e-16
+  m= 8: max |h_hat_m(3*xi) - h_hat_{m-1}(xi)| = 1.25e-16
+  m=10: max |h_hat_m(3*xi) - h_hat_{m-1}(xi)| = 5.55e-16
+  m=12: max |h_hat_m(3*xi) - h_hat_{m-1}(xi)| = 1.11e-16
+
+[CG1.2] Primitive Frequency Spectrum (3 !| xi): Exact Power-of-2 Resonance & Decay (m = 4..12):
+   m |  K2 max_prim  argmax(xi)  log2(xi)  |h(1)|    low_L2(|xi|<3^{m/2}) | Syr max_prim  argmax(xi)  K2/Syr xi
+  ---+--------------------------------------------------------------------+-----------------------------------------
+   4 |   0.14982          32     2^5    0.109549        0.27449         |   0.17700          16       2.0x
+   5 |   0.11018          64     2^6    0.028656        0.09251         |   0.12927          32       2.0x
+   6 |   0.08091         128     2^7    0.026822        0.07501         |   0.09611          64       2.0x
+   7 |   0.06357         512     2^9    0.012935        0.04907         |   0.07587         256       2.0x
+   8 |   0.05104        1024     2^10   0.006459        0.02460         |   0.06089         512       2.0x
+   9 |   0.04049        2048     2^11   0.002445        0.01529         |   0.04803        1024       2.0x
+  10 |   0.03289        8192     2^13   0.000307        0.00794         |   0.03828        4096       2.0x
+  11 |   0.02762       16384     2^14   0.000764        0.00510         |   0.03194        8192       2.0x
+  12 |   0.02298       32768     2^15   0.000883        0.00285         |   0.02646       16384       2.0x
+  Exponential fit (m=4..12): max_{3!|xi} |h_hat_m(xi)| ~ 0.342 * 0.7932^m = 0.342 * 3^(-0.2109 m)!
+
+[CG1.3] Unit-L^2 Single-Shell V_m Comparison: Delta_m (h_m - h_{m-1}) vs Barrier-17 B17 (m = 10, 12):
+  m=10 (low band |xi| < 3^5 = 243): Delta_10 L2=0.00794 vs B17 L2=0.21253 => B17/Delta = 26.8x!
+    shell r=0 [    1,    3): Delta_10 L2=0.00001 (max=0.00198) | B17 L2=0.00041 (max=0.01330) | B17/Delta=47.44x
+    shell r=1 [    3,    9): Delta_10 L2=0.00015 (max=0.00772) | B17 L2=0.00428 (max=0.03814) | B17/Delta=28.58x
+    shell r=2 [    9,   27): Delta_10 L2=0.00050 (max=0.00788) | B17 L2=0.00935 (max=0.05578) | B17/Delta=18.68x
+    shell r=3 [   27,   81): Delta_10 L2=0.00249 (max=0.01713) | B17 L2=0.07584 (max=0.11701) | B17/Delta=30.40x
+    shell r=4 [   81,  243): Delta_10 L2=0.00478 (max=0.01437) | B17 L2=0.12266 (max=0.11049) | B17/Delta=25.65x
+    shell r=5 [  243,  729): Delta_10 L2=0.01654 (max=0.02521) | B17 L2=0.13296 (max=0.09177) | B17/Delta= 8.04x
+    shell r=6 [  729, 2187): Delta_10 L2=0.05258 (max=0.04967) | B17 L2=0.15013 (max=0.04996) | B17/Delta= 2.86x
+    shell r=7 [ 2187, 6561): Delta_10 L2=0.14821 (max=0.06054) | B17 L2=0.16887 (max=0.03188) | B17/Delta= 1.14x
+    shell r=8 [ 6561,19683): Delta_10 L2=0.43754 (max=0.06206) | B17 L2=0.21886 (max=0.01822) | B17/Delta= 0.50x
+    shell r=9 [19683,29525): Delta_10 L2=0.33719 (max=0.04442) | B17 L2=0.11665 (max=0.01010) | B17/Delta= 0.35x
+  m=12 (low band |xi| < 3^6 = 729): Delta_12 L2=0.00285 vs B17 L2=0.20147 => B17/Delta = 70.8x!
+  TRAP FLAGGED: B17 concentrates at LOW Archimedean |xi| < 3^{m/2} (Theta(1) energy, ~20-21%),
+    NOT high |xi| ~ 3^m/2^k! Delta_m has O(3^{-m/2}) low-band energy (white-noise scaling), giving a
+    3^{+m/2} exponentially diverging Fourier separation (26.8x at m=10 -> 70.8x at m=12)!
+
+======================================================================================
+PART 2 — [CG2] 2-ADIC VOLKENBORN & VAN DER PUT BLUEPRINT AUDIT (3x+1 & 5x+1)
+======================================================================================
+
+[CG2.1] 3x+1 C_n Positivity (Beatty Path) & Parity Audit (n = 1..1500):
+  1. 3-line UNCONDITIONAL proof of C_{(3^o).bit_length()} >= 1 for ALL o >= 0:
+     Greedy Beatty path o_j := ceil(j / log_2 3) satisfies o_0 = 0, o_{j+1}-o_j in {0,1},
+     3^{o_j} >= 2^j for all j < n(o), and o_{n(o)-1} = o -> even step gives 3^o < 2^{n(o)}!
+     => UNCONDITIONAL F_2 notin C^1(Z_2) (infinitely many n with C_{n+1} > 0 and |c_m|_2/|2^n|_2 = 1/2)!
+  2. C_n^(3) mod 2 in n=1..1500: 418 / 947 nonzero are odd (44.14%);
+     first 20 odd n: [1, 2, 4, 7, 8, 13, 15, 18, 21, 23, 24, 27, 29, 32, 35, 37, 48, 53, 54, 61].
+     HONEST AUDIT: a_n(o) mod 2 is Rule-60 Pascal mod 2 with irrational absorbing wall o < n/log_2 3;
+     proving C_n odd i.o. is open — Lean module should prove UNCONDITIONAL F_2 notin C^1(Z_2),
+     UNCONDITIONAL V_{n+1}(F_2) - V_n(F_2) == C_{n+1} (mod 2), and conditional (C_n odd i.o. => non-Volk)!
+
+[CG2.2] Supercritical 5x + 1 Volkenborn Integral (p_inf(5) = 0.1760404789 > 0!):
+  In r < 2^12: 708/4096 (17.29%) have sigma_5 > 400 / inf (set F_q^(5) = 0 on {sigma = inf}!).
+   n | C_n^(5) | v_2(V_n(F_4) - W_n(F_4))  [bound >= n+2] | v_2(V_n - V_{n-1})  [bound >= n]
+  ---+---------+------------------------------------------+-------------------------------
+   1 |       1 |              9  (>=  3)               |          -  (>=  1)
+   2 |       0 |              4  (>=  4)               |          4  (>=  2)
+   3 |       1 |              7  (>=  5)               |          3  (>=  3)
+   4 |       0 |              7  (>=  6)               |         10  (>=  4)
+   5 |       2 |             10  (>=  7)               |          6  (>=  5)
+   6 |       0 |             10  (>=  8)               |        542  (>=  6)
+   7 |       5 |             35  (>=  9)               |          7  (>=  7)
+   8 |       0 |             12  (>= 10)               |         12  (>=  8)
+   9 |       0 |             13  (>= 11)               |         12  (>=  9)
+  10 |      14 |             14  (>= 12)               |         11  (>= 10)
+  11 |       0 |             13  (>= 13)               |         13  (>= 11)
+  12 |      56 |             16  (>= 14)               |         13  (>= 12)
+  UNIVERSAL THEOREM (ALL odd a >= 3, ALL q in 4 Z_2): Because v_2(0) = +inf >= v_2(q)*(n+1),
+    setting F_q^(a)(z) := 0 on {sigma = inf} makes positive-measure divergence 2-adically INVISIBLE!
+    Hence F_q^(a) in C^1(Z_2), (F_q^(a))' === 0 EVERYWHERE, and int_{Z_2} F_q^(a) dz == sum C_k^(a)(q/2)^k!
+  5x+1 exact 64-bit I_4^(5) = 0xc5101d2deb4c3aca (mod 2^64); odd C_n^(5) in 1..500: 61/216 (28.2%).
+  5x+1 q=4/5 bridge: real E[(4/5)^sigma * 1_{sigma<inf}] = 0.4959276365, 2-adic = 0x24ff7c02 (mod 2^32).
+
+======================================================================================
+PART 3 — [CG3] EXACT PARITY BIAS OF sigma_coeff mod 2 ON Z_2 vs EMPIRICAL sigma_inf
+======================================================================================
+
+[CG3.1] Exact Z_2 Stopping-Time Parity Bias (K = 1500, tail = 4.619e-27):
+  P(sigma_coeff odd)  = 0.6170680162053740599571874
+  P(sigma_coeff even) = 0.3829319837946259400428126
+  P(odd) - P(even)    = 0.2341360324107481199143748  (+23.41% odd bias, driven by k=1 -> 1/2!)
+  TRAP FLAGGED: P(sigma_coeff odd) = 0.617068 is STRICTLY < 5/8 = 0.625 (and > 3/5 = 0.600)!
+
+  Exact Pure-N DP Rational Brackets [odd_K, odd_K + rem_K] (NO Cramér tail needed!):
+    K=10: P(odd) in [0.5859375000, 0.6484375000] | rem=6.2500e-02
+    K=15: P(odd) in [0.6015930176, 0.6411132812] | rem=3.9520e-02
+    K=20: P(odd) in [0.6015930176, 0.6276550293] | rem=2.6062e-02
+    K=22: P(odd) in [0.6054291725, 0.6276550293] | rem=2.2226e-02
+    K=23: P(odd) in [0.6075316668, 0.6276550293] | rem=2.0123e-02
+    K=25: P(odd) in [0.6075316668, 0.6246132255] | rem=1.7082e-02
+    K=30: P(odd) in [0.6110955682, 0.6229897439] | rem=1.1894e-02
+    K=50: P(odd) in [0.6152686687, 0.6185853578] | rem=3.3167e-03
+  Minimal pure-N DP horizons: K = 15 certifies P(odd) > 3/5; K = 24 certifies P(odd) < 5/8!
+
+[CG3.2] Empirical Total Stopping-Time Modular Distributions on n in [1, 500000] (5 chunks of 100000):
+  sigma_inf(T) mod 2 (= 3*Phi(n) mod 3): odd = 0.498830 (chunks: [0.4974, 0.5081, 0.4871, 0.4982, 0.5033], SD=0.0078)
+  sigma_inf(T) mod 3:                    (r0,r1,r2) = (0.33465, 0.33177, 0.33358)
+  sigma_inf(Syr) mod 2 (all n):          odd = 0.503728 (chunks: [0.5042, 0.5051, 0.4764, 0.5325, 0.5004], SD=0.0199)
+  sigma_inf(Syr) mod 2 (odd n):          odd = 0.503736 (chunks: [0.5054, 0.5048, 0.4757, 0.5321, 0.5007], SD=0.0200)
+  NOTE: Unlike sigma_coeff (+23.41% odd bias!), sigma_inf(T) mod 2, mod 3, and sigma_inf(Syr) mod 2
+    are all consistent with uniform (50/50 & 1/3 each) once coalescence-cluster chunk SD (0.008-0.020)
+    is accounted for (naive i.i.d. SE = 0.0007 severely understates clustered variance!).
+
+======================================================================================
+PART 4 — [CG4] EXACT CIRCULAR m-CYCLE SPECTRUM, WALD-WOLFOWITZ, MOBIUS & BETA LIMIT
+======================================================================================
+
+[CG4.1] ALL 4 Exact Combinatorial Identities Verified Exhaustively on p = 1..14 (0 exceptions):
+  1. Total m-cycle words:    #{w in {0,1}^p : m(w) = m} == 2 * C(p, 2m)  (m = 0..floor(p/2)).
+  2. Exact moments:          E[m] = p/4 (all p >= 2),  Var(m) = p/16 (all p >= 3; TRAP: Var = 1/4 at p = 2!).
+  3. Circular Wald-Wolfowitz:#{w : o(w)=k, m(w)=m} == (p/m) * C(k-1, m-1) * C(p-k-1, m-1)  (1 <= m <= min(k, p-k)).
+  4. Mobius primitive cycles (total & positive — positivity 3^o < 2^p is period-repetition invariant!):
+       N_prim(p, m)   = (1/p) sum_{d|gcd(p,m)} mu(d) * 2 * C(p/d, 2m/d),
+       N_prim^+(p, m) = (1/p) sum_{d|gcd(p,m)} mu(d) * P^+(p/d, m/d).
+
+[CG4.2] Exact Primitive Cycle Table N_prim^+(p, m) / N_prim(p, m) for p = 2..12:
+  p= 2: m=1:1/1
+  p= 3: m=1:1/2
+  p= 4: m=1:2/3,  m=2:0/0
+  p= 5: m=1:3/4,  m=2:2/2
+  p= 6: m=1:3/5,  m=2:3/4,  m=3:0/0
+  p= 7: m=1:4/6,  m=2:8/10,  m=3:2/2
+  p= 8: m=1:5/7,  m=2:14/16,  m=3:7/7,  m=4:0/0
+  p= 9: m=1:5/8,  m=2:20/28,  m=3:15/18,  m=4:2/2
+  p=10: m=1:6/9,  m=2:31/40,  m=3:37/42,  m=4:8/8,  m=5:0/0
+  p=11: m=1:6/10,  m=2:40/60,  m=3:62/84,  m=4:25/30,  m=5:2/2
+  p=12: m=1:7/11,  m=2:58/80,  m=3:123/153,  m=4:72/80,  m=5:11/11,  m=6:0/0
+
+[CG4.3] Exact Regularized Beta CDF Limit lim_{p->inf} P^+(p, m) / (2*C(p, 2m)) == I_{log_3 2}(m, m):
+  m=1 (x                    = 0.630930): p=20:0.631579 | p=100:0.636364 | p=500:0.631263 | p=1000:0.630631
+  m=2 (3x^2 - 2x^3          = 0.691906): p=20:0.703818 | p=100:0.701433 | p=500:0.692740 | p=1000:0.691671
+  m=3 (10x^3 - 15x^4 + 6x^5 = 0.734502): p=20:0.763416 | p=100:0.747880 | p=500:0.735904 | p=1000:0.734442
+  m=4 (I_x(4,4)             = 0.767564): p=20:0.817992 | p=100:0.784611 | p=500:0.769559 | p=1000:0.767733
+  m=5 (I_x(5,5)             = 0.794511): p=20:0.870088 | p=100:0.815016 | p=500:0.797095 | p=1000:0.794932
+  As m -> inf (typical m ~ p/4), I_{log_3 2}(m, m) -> 1 exponentially fast (rate 2*(log_3 2 - 1/2)^2 = 0.034285)!
+
+ALL REPORT CG ASSERTIONS PASSED! Total elapsed: 1.58s

@@ -1,0 +1,117 @@
+====================================================================================
+[CO1] 4-LINE AFFINE WALL-1 BRIDGE (sup_m ||Delta_m||_2^2 < inf ==> nu_inf << mu_3)
+====================================================================================
+
+(1A) Universal 4-Line Elementary Proof of ((1 + t)^p - 1 - t^p) <= (2^p - 2) * t^{p/2} (t > 0, p in (1, 2)):
+     Set t = y >= 1 (symmetric under t <-> 1/t). Differentiating g(u) = (2 cosh u)^p - 2 cosh(p u) (t = e^{2u}):
+       g'(u) <= 0  <==>  (y + 1)^{p-1}(y - 1) <= y^p - 1  (y = e^{2u} >= 1).
+     Let h(y) = (y^p - 1) - (y + 1)^{p-1}(y - 1) (h(1) = 0). Then h'(y) >= 0 <==> p y^{p-1} (y+1)^{2-p} >= p y + 2 - p.
+     By weighted HM-GM (weights p-1, 2-p), y^{p-1}(y+1)^{2-p} >= y(y+1)/(y + p - 1), and
+       p y(y+1) - (p y + 2 - p)(y + p - 1) == (p - 1)(2 - p)(y - 1) >= 0!  QED (t = 1 UNIQUE global max!)
+  [VERIFIED < 1e-12 across p in (1, 2)]: max_{t>0} ((1+t)^p - 1 - t^p)/t^{p/2} == 2^p - 2 (at t = 1)!
+
+(1B) EXACT 4-LINE AFFINE WALL-1 BRIDGE (IDENTICAL FOR BOTH K_2 AND K_3^{Syr}!):
+     Since 0 < p/2 < 1 (concave), Jensen + ||Delta_m||_2^2 == (8/15) E[b_m * T_4 h_m] gives:
+       M_m(p) <= R_dec(p)^p M_{m-1}(p) + ((2^p - 2) / (2^p (1 - 4^{-p}))) * ((15/8) ||Delta_m||_2^2)^{p/2}.
+     The factor (2^p - 1) CANCELS IDENTICALLY when summing the geometric series, yielding:
+       IF sup_m ||Delta_m||_2^2 <= D < inf, THEN for EVERY p in (1, 2):
+         sup_m E[h_m^p] <= max(1, B(p) * ((15/8) D)^{p/2}),  B(p) := 2^p (2^p - 2) / ((2^p + 1)(2^p - 1 - 3^{p-1}))!
+     [CRITICAL TRAP FLAGGED]: Exponential growth ||Delta_m||_2^2 ~ lambda^m with ANY lambda > 1 makes the
+       forcing term (lambda^{p/2})^m -> inf, so it does NOT yield sup_m M_m(p) < inf via this bridge;
+       the exact threshold is lambda = 1 (bounded ||Delta_m||_2^2 <= D, observed ~0.2818 for K_2, ~0.4696 for Syr)!
+
+      p  R_dec^p     B(p) |  K2 bridge(D=.282)  K2 M_12  K2 Aitk |  Syr bridge(D=.470)  Syr M_12
+   1.15  0.96720    3.777 |             2.6174   1.1219   1.1485 |              3.5081    1.2001
+   1.25  0.95477    4.273 |             2.8680   1.2348   1.2969 |              3.9432    1.3822
+   1.33  0.94895    4.796 |             3.1345   1.3540   1.4661 |              4.4020    1.5741
+   1.50  0.94729    6.351 |             3.9353   1.6857   2.0190 |              5.7663    2.1136
+   1.65  0.95511    8.993 |             5.3124   2.1392   3.0545 |              8.0873    2.8690
+   1.75  0.96443   12.501 |             7.1530   2.5640   4.5241 |             11.1702    3.5937
+   1.90  0.98380   30.868 |            16.8365   3.4802  12.9774 |             27.3160    5.2035
+  [COMPARISON K_2 vs Syr]: At p=3/2, K_2 bridge gives sup M_m(3/2) <= 3.9353 (1.95x Aitken 2.019),
+    tighter than Syr's <= 5.7663 (2.25x Aitken 2.561) because ||Delta_12||_2^2 is 0.2818 vs 0.4689 (exact ratio 3/5)!
+
+====================================================================================
+[CO2] 2-LINE FINITARY FROSTMAN LOWER BOUND & SUPPORT LAW FOR a-ADIC nu_inf^{(a)}
+====================================================================================
+
+  EXACT 2-LINE FROSTMAN LOWER BOUND (ZERO MeasureTheory! forall odd a >= 5, d = ord_a(2) >= 3):
+    1. Under K_a^{Syr}, p_m(y) = 2^{-d} p_m(2^d y) + 2^{-v_0(y)} p_{m-1}(...) with v_0(y) >= 1,
+       so M_m := max_y p_m(y) <= 2^{-d} M_m + (1/2) M_{m-1} ==> M_m <= (2 - 2^{1-d})^{-m}!
+    2. Any cylinder cover of a set of nu_inf^{(a)}-measure >= 1/2 at scale a^{-m} needs >= (1/2)/M_m
+       >= (1/2) * (2 - 2^{1-d})^m cylinders! Combined with [CJ2], we get the EXACT FINITARY SANDWICH:
+         0 < log(2 - 2^{1 - ord_a(2)}) / log a <= D_inf(nu_inf^{(a)}) <= dim_H(nu_inf^{(a)}) <= log 4 / log a < 1!
+    3. EXACT SUPPORT LAW: 2^v y === 1 (mod a) hits ONLY <2> <= (Z/a Z)^x, so nu_inf^{(a)} VANISHES
+       IDENTICALLY on non-units (e.g. 3Z_a for a=9, 15) and has level-1 support fraction ord_a(2) / a!
+
+    a ord  m  Frost LB    D_inf      D_2      D_1  log4/la  supp_1==ord/a  non-unit mass
+    5   4  5    0.3906   0.4205   0.6589   0.7856   0.8614         0.8000        0.0e+00
+    7   3  4    0.2876   0.3390   0.5250   0.6242   0.7124         0.4286        0.0e+00
+    9   6  3    0.3083   0.3131   0.4932   0.6088   0.6309         0.6667        0.0e+00
+   11  10  3    0.2887   0.2889   0.4579   0.5763   0.5781         0.9091        0.0e+00
+   13  12  3    0.2701   0.2702   0.4282   0.5399   0.5405         0.9231        0.0e+00
+   15   4  3    0.2321   0.2480   0.3898   0.4763   0.5119         0.2667        0.0e+00
+   17   8  3    0.2433   0.2442   0.3867   0.4849   0.4893         0.4706        0.0e+00
+   19  18  3    0.2354   0.2354   0.3731   0.4708   0.4708         0.9474        0.0e+00
+
+====================================================================================
+[CO3] ROUTE-C ZERO-PNT EXTENSION (15x+-1, 17x+-1 m=1..3) & UNIFIED ODD-a 3..17 ATLAS
+====================================================================================
+
+(3A) Drop-In Route-C (RealInterpDet + ZeroEstimate(a), gcd(2,a)=1) for 15x +- 1 & 17x +- 1 (m = 1..3):
+  a=15 (L=628K, R=79K, S0=20K, C4=214,000, k>=2^47): 15x+1=[(1,)], 15x-1=[]
+    m=1: K_max=790,366,051,200 -> K_sm=  2 (4 br) -> T_max+=  1 (<= 0 st), T_max-=  0 (<= 0 st)
+    m=2: K_max=5,179,269,497,695 -> K_sm= 47 (3 br) -> T_max+= 59 (<= 9 st), T_max-= 10 (<=10 st)
+    m=3: K_max=25,536,360,963,906 -> K_sm=178 (5 br) -> T_max+= 89 (<=16 st), T_max-= 35 (<=11 st)
+  a=17 (L=652K, R=82K, S0=20K, C4=230,000, k>=2^47): 17x+1=[], 17x-1=[(1,)]
+    m=1: K_max=849,458,840,075 -> K_sm=  6 (3 br) -> T_max+=  0 (<= 0 st), T_max-=  1 (<= 0 st)
+    m=2: K_max=5,771,350,462,786 -> K_sm= 37 (4 br) -> T_max+=  7 (<= 5 st), T_max-= 16 (<= 6 st)
+    m=3: K_max=29,655,525,446,621 -> K_sm=207 (4 br) -> T_max+= 97 (<=12 st), T_max-= 50 (<=14 st)
+
+(3B) Unified Odd-a Cycle Atlas (a = 3..17, x_0 <= 20,000) & Exact 1-Line {1}-Cycle Dichotomy:
+     THEOREM: {1} is a cycle of a*x + 1 iff a = 2^s - 1 (Mersenne: 3, 7, 15);
+              {1} is a cycle of a*x - 1 iff a = 2^s + 1 (3, 5, 9, 17). For a = 11, 13: ZERO cycles in BOTH signs!
+     Summary (non-trivial cycles in x_0 <= 20,000, m <= 4):
+       a= 3: (+): {1};                  (-): {1}, {5}, {17,41} (m=2)
+       a= 5: (+): {1}, {13}, {17,27};   (-): {1}
+       a= 7: (+): {1};                  (-): EMPTY!
+       a= 9: (+): EMPTY!;               (-): {1}            [0 new LF via FamA, m<=5!]
+       a=11: (+): EMPTY!;               (-): EMPTY!         [Route-C 3->11, m<=4!]
+       a=13: (+): EMPTY!;               (-): EMPTY!         [Route-C 3->13, m<=4!]
+       a=15: (+): {1};                  (-): EMPTY!         [Route-C 3->15, m<=3, T_max<=89!]
+       a=17: (+): EMPTY!;               (-): {1}            [Route-C 3->17, m<=3, T_max<=97!]
+
+====================================================================================
+[CO4] EXHAUSTIVE M_2(Z) GLOBAL PURE-Z BALL CYCLES & J-SELF-DUAL MOBIUS THEOREM
+====================================================================================
+
+(4A) Exhaustive Global Cycle Classification of 4 Subcritical M_2(Z) Maps (0 cycles of length >= 2!):
+  U_eisen=[[0,-1],[1,1]] (ord 6)    : |ball(Q<= 6)|=  253, max_st= 3, #cyc= 4, lens={1: 4}, dets={0: 4}
+  U_ord4=[[1,2],[-1,-1]] (ord 4)    : |ball(Q<=10)|=  569, max_st= 4, #cyc= 4, lens={1: 4}, dets={0: 4}
+  U_gauss=[[1,1],[-1,1]] (rho=sq2)  : |ball(Q<=12)|=  761, max_st= 7, #cyc= 4, lens={1: 4}, dets={0: 4}
+  U_uni=[[1,1],[0,1]] (unipotent)   : |ball(Q<=40)|= 1973, max_st= 4, #cyc=16, lens={1: 16}, dets={0: 10, 1: 3, -1: 3}
+  [VERIFIED]: ALL FOUR subcritical M_2(Z) maps have ZERO cycles of length >= 2 in ALL of M_2(Z)!
+    * U_eisen, U_ord4, U_gauss: ONLY 4 det=0 fixed points (pure-Z balls of 253 / 569 / 761 pts, <= 7 steps!)
+    * U_uni: ONLY 16 fixed points (10 det=0, 3 det=+1, 3 det=-1; columns in {(0,0),(1,0),(1,1),(2,1)})!
+
+(4B) Exact J-Self-Dual Primitive Rational p-Cycles on Z_{(2)} (p = 1..14) — Odd-Divisor Mobius Theorem:
+  THEOREM (2-line proof): A primitive rational p-cycle C is J-self-dual (J(C) = C) IFF p = 2q is EVEN
+    and its parity word is half-period anti-periodic (w_{i+q} = 1 - w_i). Necessarily 2o = p, EVERY
+    J-self-dual cycle is strictly positive (4^q - 3^q > 0), and exact count is:
+      #{J-self-dual primitive (2q)-cycles} == (1/(2q)) * sum_{d | q, d odd} mu(d) * 2^{q/d}!
+  p= 1: total_prim=   2, J-self-dual= 0 (Mobius= 0), J-swapped_pairs=  1
+  p= 2: total_prim=   1, J-self-dual= 1 (Mobius= 1), J-swapped_pairs=  0  [01:2]
+  p= 3: total_prim=   2, J-self-dual= 0 (Mobius= 0), J-swapped_pairs=  1
+  p= 4: total_prim=   3, J-self-dual= 1 (Mobius= 1), J-swapped_pairs=  1  [0011:20/7]
+  p= 5: total_prim=   6, J-self-dual= 0 (Mobius= 0), J-swapped_pairs=  3
+  p= 6: total_prim=   9, J-self-dual= 1 (Mobius= 1), J-swapped_pairs=  4  [000111:152/37]
+  p= 7: total_prim=  18, J-self-dual= 0 (Mobius= 0), J-swapped_pairs=  9
+  p= 8: total_prim=  30, J-self-dual= 2 (Mobius= 2), J-swapped_pairs= 14  [00001111:208/35, 00101101:68/25]
+  p= 9: total_prim=  56, J-self-dual= 0 (Mobius= 0), J-swapped_pairs= 28
+  p=10: total_prim=  99, J-self-dual= 3 (Mobius= 3), J-swapped_pairs= 48
+  p=11: total_prim= 186, J-self-dual= 0 (Mobius= 0), J-swapped_pairs= 93
+  p=12: total_prim= 335, J-self-dual= 5 (Mobius= 5), J-swapped_pairs=165
+  p=13: total_prim= 630, J-self-dual= 0 (Mobius= 0), J-swapped_pairs=315
+  p=14: total_prim=1161, J-self-dual= 9 (Mobius= 9), J-swapped_pairs=576
+
+[ALL ASSERTIONS PASSED] Total runtime: 0.32s

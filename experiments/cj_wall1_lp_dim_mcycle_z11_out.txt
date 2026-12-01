@@ -1,0 +1,116 @@
+========================================================================================
+PART 1 — [CJ1] PHYSICAL-SPACE h_m & Delta_m = h_m - h_{m-1} L^p SCALING (m = 4..12)
+========================================================================================
+
+[CJ1.1] Increment Norms ||Delta_m||_p & Exact Contraction Ratios ||K Delta_m||_p / ||Delta_m||_p (m=4..12):
+    p  | K2 ||d_12||  r_12/11  fit_rate | Syr ||d_12||  r_12/11  fit_rate | r_p(3)^(1/p)
+  -----+--------------------------------+---------------------------------+-------------
+  1.05 |   0.14973    0.92707  0.92072  |   0.16512    0.92530  0.91629  |   0.98749
+  1.15 |   0.17158    0.93273  0.92716  |   0.19558    0.93121  0.92333  |   0.97141
+  1.25 |   0.19670    0.93897  0.93420  |   0.23037    0.93770  0.93094  |   0.96365
+  1.35 |   0.22550    0.94578  0.94181  |   0.27004    0.94475  0.93910  |   0.96138
+  1.50 |   0.27654    0.95700  0.95416  |   0.33998    0.95629  0.95221  |   0.96454
+  1.65 |   0.33825    0.96927  0.96746  |   0.42409    0.96885  0.96617  |   0.97255
+  1.75 |   0.38596    0.97792  0.97673  |   0.48891    0.97768  0.97582  |   0.97952
+  2.00 |   0.53082    1.00072  1.00076  |   0.68479    1.00082  1.00058  |   1.00000
+  2.15 |   0.63662    1.01482  1.01542  |   0.82727    1.01509  1.01554  |   1.01331
+
+[CJ1.2] Raw Moments M_m(p) = E[h_m^p] (m = 4, 8, 10, 12) & Linear Growth at Critical p_c == 2.000:
+  p=1.25 K2 : m=4:1.13784, m=8:1.19901, m=10:1.21900, m=12:1.23480 | Syr: m=4:1.25549, m=8:1.33665, m=12:1.38216
+  p=1.50 K2 : m=4:1.35138, m=8:1.55100, m=10:1.62423, m=12:1.68567 | Syr: m=4:1.63895, m=8:1.92555, m=12:2.11360
+  p=1.75 K2 : m=4:1.66606, m=8:2.16261, m=10:2.37294, m=12:2.56403 | Syr: m=4:2.21162, m=8:2.98046, m=12:3.59372
+  p=2.00 K2 : m=4:2.12050, m=8:3.23904, m=10:3.80037, m=12:4.36351 | Syr: m=4:3.06865, m=8:4.93174, m=12:6.80290
+  SHARP TRANSITION AT p_c == 2.000 (NOT 3/2!): For p < 2, ||K_2 Delta_m||_p/||Delta_m||_p < 1
+    (at p=1.50: 0.9570 vs Barrier 19's 1.0580 — beating Barrier 19 by 10%/step via phase cancellation!),
+    while at p = 2, M_m(2) grows linearly with slope +0.28157/step == ||Delta_12||_2^2 (0.28177)!
+
+========================================================================================
+PART 2 — [CJ2] EXACT a-ADIC HAUSDORFF & RENYI DIMENSION OF nu_inf^{(a)} (a = 5..13)
+========================================================================================
+
+[CJ2.1] Exact Empirical Shannon D_1 & Renyi D_q (q = 0.75, 2.0) vs Analytic Upper Bounds:
+   a | d  (N=a^d) |  D_1 (emp)  <= log4/loga (sat%) |  D_2 (emp)  <= log3/loga (sat%) | D_0.75 <= ub_0.75 | ord_a(2)
+  ---+------------+---------------------------------+---------------------------------+-------------------+---------
+   5 | 6 ( 15625) |   0.79211  <=  0.86135 ( 92.0%) |   0.66251  <=  0.68261 ( 97.1%) | 0.8355 <= 0.9520  |    4
+   7 | 5 ( 16807) |   0.63868  <=  0.71241 ( 89.7%) |   0.53265  <=  0.56458 ( 94.3%) | 0.6822 <= 0.7874  |    3
+   9 | 4 (  6561) |   0.61293  <=  0.63093 ( 97.1%) |   0.49486  <=  0.50000 ( 99.0%) | 0.6649 <= 0.6973  |    6
+  11 | 4 ( 14641) |   0.57661  <=  0.57813 ( 99.7%) |   0.45794  <=  0.45816 (100.0%) | 0.6341 <= 0.6389  |   10
+  13 | 3 (  2197) |   0.53992  <=  0.54048 ( 99.9%) |   0.42823  <=  0.42832 (100.0%) | 0.5952 <= 0.5973  |   12
+
+[CJ2.2] 4-Line Unconditional Finitary Hausdorff Dimension Theorem (ZERO MeasureTheory!):
+  1. From committed SyracusePrimeModulusSpectralGapAndSingularity.lean: for EVERY odd a >= 5 and
+     EVERY q in (0, 1), M_m^{(a)}(q) <= (a^{q-1}/(2^q - 1))^m => sum_{y mod a^m} nu_m(y)^q <= (2^q - 1)^{-m}.
+  2. Given ANY s > log 4 / log a, pick q in (0, 1) with -log(2^q - 1)/((1-q)*log a) < s (since
+     lim_{q->1^-} -log(2^q - 1)/(1-q) = 2*log 2 = log 4!) and let S_m := {y : nu_m^{(a)}(y) >= a^{-s*m}}.
+  3. Then |S_m| <= a^{s*m} (Markov on sum nu_m = 1) AND nu_m^{(a)}(S_m^c) <= (a^{-s(1-q)}/(2^q - 1))^m -> 0!
+  4. Hence dim_H(nu_inf^{(a)}) <= log 4 / log a < 1 UNCONDITIONALLY for EVERY odd a >= 5, with universal
+     Renyi bound D_q(nu_inf^{(a)}) <= log(2^q - 1)/((q-1)*log a) (saturating to 99.98% as ord_a(2) grows!).
+
+========================================================================================
+PART 3 — [CJ3] NEXT-FRONTIER m-CYCLES (3x+-1 m=7, 7x+-1 m=6, 11x+-1 m=2,3) & DROP TUPLES
+========================================================================================
+
+[CJ3.1] Exact K_max / Farey K_small / T_max / syrCheckDrop Budgets:
+  3x+-1 m=7 (FamA)      : K_max=     5,785 -> K_small=  709 (1 br) | T+=  6,847 (K= 306, <= 30st) | T-=160,351 (K= 665, <= 42st)
+  3x+-1 m=7 (FamB)      : K_max=     5,995 -> K_small=  709 (1 br) | T+=  6,847 (K= 306, <= 30st) | T-=160,351 (K= 665, <= 42st)
+  7x+-1 m=6 (Log2357)   : K_max=19,297,522 -> K_small=5,083 (2 br) | T+=157,081 (K=2964, <= 37st) | T-=  5,270 (K=2393, <= 29st)
+  11x+-1 m=2 (LMN-300)  : K_max=     2,697 -> K_small=   49 (2 br) | T+=    311 (K=  37, <= 10st) | T-=     12 (K=  24, <=  5st)
+  11x+-1 m=2 (Log2357)  : K_max=   263,383 -> K_small=   49 (2 br) | T+=    311 (K=  37, <= 10st) | T-=     12 (K=  24, <=  5st)
+  11x+-1 m=3 (LMN-300)  : K_max=    10,427 -> K_small=  162 (2 br) | T+=    466 (K=  37, <= 16st) | T-=     20 (K= 135, <=  8st)
+  11x+-1 m=3 (Log2357)  : K_max= 1,034,760 -> K_small=  162 (3 br) | T+=    466 (K=  37, <= 16st) | T-=     20 (K= 135, <=  8st)
+  FEASIBILITY VERDICT:
+    - EASY pure-Lean wins: 3x+1 m=7 (T+=6,847), 7x-1 m=6 (T-=5,270, EMPTY!), and 11x+-1 m=2,3 (T<=466, ZERO cycles
+      at all, not even {1} — pending only an effective |S log 2 - K log 11| linear form!).
+    - HEAVY (convergent jump): 3x-1 m=7 hits 1054/665 (T-=160,351) & 7x+1 m=6 hits 8321/2964 (T+=157,081)!
+
+[CJ3.2] Simultaneous-Drop L-Tuples (L = 2..12): Finite vs Infinite Progression mod 2^K:
+   L | Finite min (N, k) [trap!] | Inf AP (sigma_coeff <= K) | Inf AP SAME-step (3^{o_K} < 2^K)
+  ---+---------------------------+---------------------------+---------------------------------
+   2 | (2, 5)                    | (K= 2, r=  0)            | (K= 2, r=   0)
+   3 | (3, 4)                    | (K= 2, r=  0)            | (K= 2, r=   0)
+   4 | (3, 5)                    | (K= 4, r=  0)            | (K= 4, r=   0)
+   5 | (3, 10)                   | (K= 4, r=  0)            | (K= 4, r=   0)
+   6 | (3, 10)                   | (K= 4, r=  0)            | (K= 4, r=   0)
+   7 | (3, 12)                   | (K= 4, r=  0)            | (K= 4, r=   0)
+   8 | (3, 12)                   | (K= 5, r= 16)            | (K= 5, r=  16)
+   9 | (3, 12)                   | (K= 5, r= 16)            | (K= 5, r=  16)
+  10 | (3, 12)                   | (K= 5, r= 16)            | (K= 5, r=  16)
+  11 | (3, 12)                   | (K= 5, r= 16)            | (K= 5, r=  16)
+  12 | (3, 12)                   | (K= 7, r=  0)            | (K= 7, r=  10)
+  TRAP FLAGGED: Finite `exists k, forall j<L, T^k(N+j) < N` trivially succeeds at N = 3 for ALL L >= 3
+    (since T^k(n) in {1, 2} < 3 once all 3..3+L-1 hit 1!). The non-trivial theorem is the mod 2^K
+    SAME-step infinite progression (e.g. L=7 at K=4, r=0; L=11 at K=5, r=16; L=12 at K=7, r=10!)!
+
+========================================================================================
+PART 4 — [CJ4] 5TH EUCLIDEAN RING Z[(1+sqrt(-11))/2] ATLAS & Z[sqrt(-5)] OBSTRUCTION
+========================================================================================
+
+[CJ4.1] Z[(1+sqrt(-11))/2] Model A (pi = w, N = 3, F_3 residues {0, 1, -1}):
+  u=1 (N=1, unit)         : esc=  0, #cyc= 1, sample=[(1, (0, 0))]
+  u=-1 (N=1, unit)        : esc=  0, #cyc= 1, sample=[(1, (0, 0))]
+  u=1-w (N=3, pi_bar)     : esc=  0, #cyc= 2, sample=[(1, (0, 0)), (2, (-1, 0))]
+  u=2 (N=4)               : esc=  0, #cyc= 9, sample=[(1, (0, 0)), (5, (-21, 3)), (5, (-13, 3)), (5, (-13, 7)), (5, (-8, -1))]
+  u=-2 (N=4)              : esc=  0, #cyc= 8, sample=[(1, (0, 0)), (5, (-21, 3)), (5, (-13, 3)), (5, (-13, 7)), (5, (-7, 5))]
+  u=1+w (N=5, barely sub) : esc=  2, #cyc= 3, sample=[(1, (-1, 0)), (1, (0, 0)), (1, (1, 0))]
+  u=-2-w (N=9, supercrit) : esc=440, #cyc= 1, sample=[(1, (0, 0))]
+  Model A units u = +-1: strict 1-step descent for ALL N >= 4; exact 7-pt disk {N <= 3} -> unique {(0,0)}!
+
+[CJ4.2] Z[(1+sqrt(-11))/2] Model B (pi = 2 inert, N = 4, F_4 reps {0, 1, w, 1-w}, N <= 3):
+  NON-UNIT GLOBAL CONTRACTION CHAMPIONS: ALL FOUR norm-3 multipliers u in {w, -w, 1-w, w-1}!
+  1-line pure-Z Lyapunov proof: N(u*z + r) <= 3*(sqrt(N)+1)^2 < 4*N <=> N^2 - 42*N + 9 > 0 <=> N >= 42!
+  Model B u=w   (N=3 < 4): 0 viols (42<=N<=400), ALL 75 pts in {N<=41} -> UNIQUE (0,0) in <= 11 steps!
+  Model B u=-w  (N=3 < 4): 0 viols (42<=N<=400), ALL 75 pts in {N<=41} -> UNIQUE (0,0) in <= 15 steps!
+  Model B u=1-w (N=3 < 4): 0 viols (42<=N<=400), ALL 75 pts in {N<=41} -> UNIQUE (0,0) in <= 11 steps!
+  Model B u=w-1 (N=3 < 4): 0 viols (42<=N<=400), ALL 75 pts in {N<=41} -> UNIQUE (0,0) in <= 15 steps!
+  Model B units u = +-1: strict 1-step descent for ALL N >= 4 (7-pt disk): u=-1 -> {0}, u=1 -> {0, 1, w, 1-w}!
+
+[CJ4.3] Non-Euclidean Z[sqrt(-5)] (h = 2) Norm Inequality Audit (u = sqrt(-5) vs u = +-1):
+  TRAP CAUGHT ON u = sqrt(-5) (N = 5 > 4 = N(2)): N(T(z)) = (5/4)*N(z) + O(sqrt(N)) GROWS on nonzero cosets!
+    Exact 2-adic fixed point z_* = (2 + sqrt(-5))/9 satisfies (sqrt(-5)*z_* + 1)/2 == z_*!
+    Witness z_0 = (1514610, 233017) (N > 10^12) grows STRICTLY for 20 consecutive steps
+    (norm ratio 86.74x == (5/4)^20 = 86.74x)! Thus u = sqrt(-5) is average-drift
+    subcritical (0.836 < 1) yet CANNOT be proved globally bounded by 1-step or fixed-k-step norm descent!
+  CONTRAST — Units u = +-1 on Z[sqrt(-5)] (N(u)=1 < 4, max N(r)=6): EXACT 1-step global descent for
+    ALL N >= 7 (disk {N <= 6} has ONLY 11 points — 100% pure-Z global finiteness proof!).
+
+ALL REPORT CJ ASSERTIONS PASSED! Total elapsed: 0.65s

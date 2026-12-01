@@ -1,0 +1,132 @@
+========================================================================================
+PART 1 — [CI1] WALL-1 GLOBAL FOURIER-FLATNESS & A^inf / U^2 PROBE => BARRIER 19
+========================================================================================
+
+[CI1.1] Quantitative Fourier Flatness of Delta_m = h_m - h_{m-1} (m = 4..12, K_2 & Syr):
+   m | K2 ||d^||_inf/L2   A/L2     U2/L2  | Syr ||d^||_inf/L2   A/L2     U2/L2  | Flat min (inf, U2)
+  ---+------------------------------------+-------------------------------------+--------------------
+   4 |     0.28348       6.66  0.42550 |      0.25978       6.77  0.41609 | (0.13608, 0.36889)
+   5 |     0.20833      11.33  0.33982 |      0.18947      11.46  0.32981 | (0.07857, 0.28030)
+   6 |     0.15309      19.13  0.27308 |      0.14076      19.36  0.26411 | (0.04536, 0.21298)
+   7 |     0.12024      32.45  0.22186 |      0.11120      32.85  0.21306 | (0.02619, 0.16183)
+   8 |     0.09645      54.99  0.18095 |      0.08921      55.92  0.17281 | (0.01512, 0.12296)
+   9 |     0.07646      93.66  0.14805 |      0.07030      95.15  0.14080 | (0.00873, 0.09343)
+  10 |     0.06206     159.36  0.12189 |      0.05599     162.05  0.11535 | (0.00504, 0.07099)
+  11 |     0.05207     271.24  0.10110 |      0.04669     275.83  0.09515 | (0.00291, 0.05394)
+  12 |     0.04330     462.21  0.08454 |      0.03864     469.86  0.07910 | (0.00168, 0.04099)
+  Fitted exponents (m=4..12): K2 ||d^||_inf/L2 ~ 3^(-0.2114 m), Syr ~ 3^(-0.2143 m) (flat max: 3^(-0.50 m));
+    K2 U^2/L2 ~ 3^(-0.1839 m) (flat min: 3^(-0.25 m)); Wiener A/L2 grows ~ 3^(+0.48 m) (near-white-noise!).
+
+[CI1.2] 100%-Fourier-Flat Functions |g_hat(xi)| === (2*3^{r-1})^{-1/2} on ALL 3 !| xi (r = 5..8):
+  Sharp dichotomy: Random-phase & spike flat CONTRACT for p in (1, 2), yet BARRIER 19 (adversarial
+  phase alignment with IDENTICAL 100%-flat |g_hat(xi)| === const!) STILL AMPLIFIES > 1 across p = 2, 1.5, 1.25!
+
+  p = 2.00 (evaluating k = 1, 2, 3):
+    r=5 (|g^|=0.0786): rnd K2=[1.0132, 1.0247, 1.0334] Syr=[0.9933, 1.0054, 1.0176] | spk K2=[1.0, 1.0047, 1.0099]
+       BARRIER-19 FLAT K2=[1.1, 1.167, 1.2147] Syr=[1.0003, 1.0926, 1.1561] | out peak/L2=0.0600
+    r=6 (|g^|=0.0454): rnd K2=[0.9985, 0.9988, 0.999] Syr=[0.9916, 0.9929, 0.9945] | spk K2=[1.0, 1.0047, 1.0098]
+       BARRIER-19 FLAT K2=[1.1003, 1.1667, 1.2143] Syr=[0.9975, 1.0902, 1.1526] | out peak/L2=0.0361
+    r=7 (|g^|=0.0262): rnd K2=[0.9985, 0.9974, 0.9965] Syr=[1.0065, 1.0039, 1.0027] | spk K2=[1.0, 1.0047, 1.0098]
+       BARRIER-19 FLAT K2=[1.1006, 1.1673, 1.2149] Syr=[0.9966, 1.0895, 1.1522] | out peak/L2=0.0211
+    r=8 (|g^|=0.0151): rnd K2=[1.0036, 1.0062, 1.0081] Syr=[1.0015, 1.0041, 1.0061] | spk K2=[1.0, 1.0047, 1.0099]
+       BARRIER-19 FLAT K2=[1.1005, 1.1671, 1.2148] Syr=[0.9971, 1.0899, 1.1525] | out peak/L2=0.0123
+
+  p = 1.50 (evaluating k = 1, 2, 3):
+    r=5 (|g^|=0.0786): rnd K2=[0.923, 0.8616, 0.8098] Syr=[0.9197, 0.8534, 0.7951] | spk K2=[0.9645, 0.9366, 0.9101]
+       BARRIER-19 FLAT K2=[1.0443, 1.0544, 1.0449] Syr=[0.9618, 0.988, 0.9885] | out peak/L2=0.0599
+    r=6 (|g^|=0.0454): rnd K2=[0.9328, 0.874, 0.8241] Syr=[0.9092, 0.8458, 0.7907] | spk K2=[0.9645, 0.9367, 0.9102]
+       BARRIER-19 FLAT K2=[1.0431, 1.0534, 1.045] Syr=[0.9603, 0.9869, 0.9882] | out peak/L2=0.0354
+    r=7 (|g^|=0.0262): rnd K2=[0.9331, 0.8763, 0.8267] Syr=[0.9016, 0.8404, 0.7888] | spk K2=[0.9645, 0.9367, 0.9103]
+       BARRIER-19 FLAT K2=[1.0452, 1.0577, 1.0514] Syr=[0.9709, 0.9994, 1.0029] | out peak/L2=0.0209
+    r=8 (|g^|=0.0151): rnd K2=[0.9314, 0.8726, 0.8218] Syr=[0.911, 0.8482, 0.7946] | spk K2=[0.9645, 0.9367, 0.9103]
+       BARRIER-19 FLAT K2=[1.0453, 1.058, 1.0526] Syr=[0.9782, 1.0067, 1.0107] | out peak/L2=0.0122
+
+  p = 1.25 (evaluating k = 1, 2, 3):
+    r=5 (|g^|=0.0786): rnd K2=[0.8993, 0.8186, 0.7503] Syr=[0.8819, 0.7903, 0.716] | spk K2=[0.9637, 0.9337, 0.9051]
+       BARRIER-19 FLAT K2=[1.01, 0.9931, 0.9614] Syr=[0.9205, 0.908, 0.8813] | out peak/L2=0.0603
+    r=6 (|g^|=0.0454): rnd K2=[0.895, 0.8083, 0.7382] Syr=[0.8517, 0.7607, 0.6879] | spk K2=[0.9637, 0.934, 0.9058]
+       BARRIER-19 FLAT K2=[1.0064, 0.99, 0.9601] Syr=[0.925, 0.9151, 0.8901] | out peak/L2=0.0353
+    r=7 (|g^|=0.0262): rnd K2=[0.8893, 0.801, 0.7296] Syr=[0.8528, 0.759, 0.6835] | spk K2=[0.9637, 0.934, 0.9058]
+       BARRIER-19 FLAT K2=[1.0095, 0.9973, 0.9724] Syr=[0.9485, 0.9403, 0.9179] | out peak/L2=0.0210
+    r=8 (|g^|=0.0151): rnd K2=[0.8917, 0.8055, 0.7353] Syr=[0.8581, 0.7659, 0.6919] | spk K2=[0.9637, 0.934, 0.9059]
+       BARRIER-19 FLAT K2=[1.0089, 0.998, 0.9755] Syr=[0.9654, 0.9572, 0.9362] | out peak/L2=0.0123
+
+========================================================================================
+PART 2 — [CI2] FUNCTIONAL EQUATIONS OF Phi, 3*Phi, J & REFLECTED mod 3^k KRASIKOV LP
+========================================================================================
+
+[CI2.1] Exact Functional Equations of Phi, 3*Phi, and J (Verified Exhaustively on n = 1..50, 40-bit check):
+  1. Phi(2z) = 2*Phi(z),   Phi(2z+1) = 1 + 2*Phi(3z+2),   Phi(T(z)) = (Phi(z) - (z mod 2))/2.
+  2. 3*Phi(2z) = 2*(3*Phi(z)),  3*Phi(2z+1) = 3 + 2*(3*Phi(3z+2)),  3*Phi(J(z)) = -3 - 3*Phi(z).
+  3. J(T(z)) = T(J(z)),   J(2z) = (2*J(z) - 1)/3,   J(2z+1) = 2*J(3z+2)  [EXACT on all Z_2!].
+  4. EXACT (2/3) CONTRACTION ON Z[1/3]:  J(2^k * z) + 1 == (2/3)^k * (J(z) + 1)  =>  J(2^k) = 2^k/3^{k-1} - 1!
+  5. ReachesOne(n) => J(n) in Z[1/3] cap Z_2 (whereas J(-5) = 4/5 and J(-17) = 5296/1967 notin Z[1/3]!).
+  Sample exact J(1..12) in Z[1/3]: J(1)=2, J(2)=1, J(3)=-4/9, J(4)=1/3, J(5)=-2/9, J(6)=-17/27, J(7)=-2344/243, J(8)=-1/9, J(9)=-9862/729, J(10)=-13/27, J(11)=-1172/243, J(12)=-61/81
+
+[CI2.2] Exact Krasikov-Lagarias mod 3^k Optimal Exponent gamma_*(k) (k = 4..14, Exact 3x+-1 Symmetry!):
+  k= 4 (mod 3^4 , N=       27 vars): gamma_*(k) = 0.68911
+  k= 5 (mod 3^5 , N=       81 vars): gamma_*(k) = 0.73358
+  k= 6 (mod 3^6 , N=      243 vars): gamma_*(k) = 0.76082
+  k= 7 (mod 3^7 , N=      729 vars): gamma_*(k) = 0.78257
+  k= 8 (mod 3^8 , N=    2,187 vars): gamma_*(k) = 0.80319
+  k= 9 (mod 3^9 , N=    6,561 vars): gamma_*(k) = 0.81683
+  k=10 (mod 3^10, N=   19,683 vars): gamma_*(k) = 0.82955
+  k=11 (mod 3^11, N=   59,049 vars): gamma_*(k) = 0.84175
+  k=12 (mod 3^12, N=  177,147 vars): gamma_*(k) = 0.85314
+  k=13 (mod 3^13, N=  531,441 vars): gamma_*(k) = 0.86301
+  k=14 (mod 3^14, N=1,594,323 vars): rho(0.870)=1.00102 > 1, rho(0.875)=0.99894 < 1 => gamma_*(14) ~ 0.87245!
+  HONEST FEASIBILITY VERDICT: Because i <-> 3^{k-1}-1-i is an EXACT symmetry of the reflected mod 3^k
+    difference system across ALL 3 negative basins, <= 5,000 vars (k <= 8: 2,187 vars) is STRICTLY
+    capped below X^{0.817}; beating X^{0.87} requires k = 14 (1,594,323 vars = 3x KrasikovCert13!),
+    and X^{0.88} requires k = 15 (4,782,969 vars = 9x cert13)! At k = 13, max possible is ~0.8625.
+
+========================================================================================
+PART 3 — [CI3] EXACT STOPPING-TIME SURVIVOR FRACTION delta_K (K = 20..100) & COALESCENCE
+========================================================================================
+
+[CI3.1] Exact O(K^2) Pascal-Ballot DP Survivor Fraction delta_K = Lambda_K (NO 2^K enumeration needed!):
+    K |           surv_K / 2^K           |  delta_K = Lambda_K  | TC (0.9659)^K | DP Nat ops
+  ----+----------------------------------+----------------------+---------------+-----------
+   20 |                27328 / 2^20      |      0.026062012     |   0.4996965   |    162
+   24 |               286581 / 2^24      |      0.017081559     |   0.4349582   |    230
+   26 |              1037374 / 2^26      |      0.015458077     |   0.4058057   |    268
+   28 |              3524586 / 2^28      |      0.013130106     |   0.3786071   |    308
+   30 |             12771274 / 2^30      |      0.011894176     |   0.3532315   |    352
+   32 |             41347483 / 2^32      |      0.009626961     |   0.3295566   |    400
+   36 |            527682754 / 2^36      |      0.007678795     |   0.2868609   |    502
+   40 |           6402835000 / 2^40      |      0.005823345     |   0.2496965   |    618
+   50 |        3734259929440 / 2^50      |      0.003316689     |   0.1765085   |    956
+  100 | 302560669500543257546172187 / 2^100     |      0.000238678     |   0.0311553   |   3756
+
+[CI3.2] Coalescence-Pruning Comparison (Surviving vs Surviving = 0; Surviving vs ALL r' < r ~ 18.6%):
+  K=10: pure surv=   64 | surv-vs-surv coal=0 | surv-vs-any(r'<r) coal=  12 (18.75%) -> delta_coal=0.050781
+  K=15: pure surv= 1295 | surv-vs-surv coal=0 | surv-vs-any(r'<r) coal= 246 (19.00%) -> delta_coal=0.032013
+  K=18: pure surv= 7495 | surv-vs-surv coal=0 | surv-vs-any(r'<r) coal=1391 (18.56%) -> delta_coal=0.023285
+  K=20: pure surv=27328 | surv-vs-surv coal=0 | surv-vs-any(r'<r) coal=5084 (18.60%) -> delta_coal=0.021214
+  LEAN BLUEPRINT WIN: Because Terras's bijection reduces mod 2^K stopping-time density to O(K^2) DP
+    (already in TerrasCramerBallotSurvivalLaw.lean!), pure-kernel Lean `rfl` certifies delta_32 < 0.01
+    in ONLY 400 Nat ops, delta_50 < 1/300 in 956 ops, and delta_100 < 0.00024 in 3,756 ops!
+
+========================================================================================
+PART 4 — [CI4] 2x2 UPPER-TRIANGULAR MATRIX COLLATZ UT_2(Z) & F_{p^r}[t] / F_3[t] CYCLES
+========================================================================================
+
+[CI4.1] Upper-Triangular 2x2 Integer Matrix Collatz UT_2(Z) (M = [[x, y], [0, z]]):
+  U=[[3,1],[0,1]] (box=4, 729 pts): escaped=566 (77.6%), #cycles=21, lens=[1, 1, 1, 1, 1, 1, 1, 1, 2, 2]
+  U=[[3,1],[0,3]] (box=4, 729 pts): escaped=658 (90.3%), #cycles=19, lens=[1, 1, 1, 1, 1, 1, 1, 1, 2, 2]
+  2-Line Unconditional Blowup Proof (U=[[3,1],[0,1]], z=1): z=1 is odd & fixed -> 2 !| M FOREVER, so
+    y_{t+1} = ceil((3y_t + 1)/2) >= (3/2) y_t + 1/2 -> exponential (3/2)^t blowup (y_34 = 1,574,801)!
+  Coupled 2|M Mechanism (U=[[3,1],[0,3]]): 2|M has prob 1/8 on 3 coords => supercritical drift
+    (1/2)^(1/8) * (3/2)^(7/8) = 1.3075 > 1 (odd shear y kicks (x,z)=(2,2) out of {1,2}!).
+
+[CI4.2] Universal Finite-Field Cycle Breakdown: ALL Non-Prime F_{p^r}[t] (r>=2) AND Prime F_3[t]!
+  1. Non-Prime F_{p^r}[t] (ALL primes p >= 2, ALL r >= 2): For w in F_{p^r} \ F_p, P_d(t) = 1 + w*t^d
+     has c_0(n) = 1 + C(n, d)*w in F_{p^r}^* FOREVER => pure cycle of EXACT period p^(floor(log_p d)+1)!
+     Verified F_9[t] (p=3, r=2, d=1..11): [(1, 3), (2, 3), (3, 9), (4, 9), (5, 9), (6, 9), (7, 9), (8, 9), (9, 27), (10, 27), (11, 27)].
+  2. BONUS — EVEN PRIME FIELD F_3[t] BREAKS HMYZ IN INFINITELY MANY DEGREES (2-Line Lucas Proof!):
+     By Lucas's theorem, C(n, 2*3^k) == C(floor(n/3^k), 2) in {0, 1} (mod 3) NEVER hits 2 (mod 3),
+     so P_k(t) = 1 + t^{2*3^k} in F_3[t] has c_0(n) = 1 + C(n, 2*3^k) in {1, 2} = F_3^* FOREVER,
+     yielding EXACT pure cycles of period 3^(k+1) in deg 2*3^k! Verified (d, period): [(2, 3), (6, 9), (18, 27)]!
+     (F_2[t] is the UNIQUE exception because |F_2^*| = 1 forces 1 + 1 = 0 immediately!)
+
+ALL REPORT CI ASSERTIONS PASSED! Total elapsed: 7.29s

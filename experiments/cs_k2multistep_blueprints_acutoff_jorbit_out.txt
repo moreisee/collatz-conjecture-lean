@@ -1,0 +1,133 @@
+==========================================================================================
+[CS1] 4-LINE k-STEP SCHUR THEOREM ||K_2^k||_2 == ||h_k||_2 == O(sqrt(k)) & CYLINDER ORBITS
+==========================================================================================
+
+(1A) 4-Line Exact k-Step Schur Theorem (IDENTICAL for BOTH K_2 and K_3^{Syr}!):
+  Proof: 1. K_2 maps V_{m-1} -> V_m, so adjoint K_2^* maps V_m -> V_{m-1}.
+         2. Since h_k := K_2^k(1) in V_k, iterating K_2^* k times lands in V_0 = C*1 (constant!).
+         3. Taking <., 1>: <(K_2^*)^k h_k, 1> = <h_k, K_2^k(1)> = ||h_k||_2^2 ==> (K_2^*)^k h_k == ||h_k||_2^2 * 1!
+         4. Positive Cauchy-Schwarz: ||K_2^k f||_2^2 <= <h_k, K_2^k(f^2)> = <(K_2^*)^k h_k, f^2> = ||h_k||_2^2 ||f||_2^2!
+  ==> EXACT: ||K_2^k||_{L^2(Z_3) -> L^2(Z_3)} == ||h_k||_2 == sqrt(1 + sum_{j<=k} ||D_j||_2^2) ~ sqrt(0.282 k) (SUB-EXPONENTIAL!)
+
+  Exact SVD verification ||K_2^k : V_d -> V_{d+k}||_2 == ||h_k||_2 (and ||K_2^k|_{V_d^0}||_2):
+    d=1 (dim= 3) FULL (==||h_k||_2): k1:1.1339 k2:1.2501 k3:1.3569 k4:1.4562 k5:1.5493 k6:1.6369 k7:1.7202
+    d=1 (dim= 3) ZERO (L^2_0)   : k1:1.0778 k2:1.1285 k3:1.1658 k4:1.1889 k5:1.2055 k6:1.2182 k7:1.2281
+    d=2 (dim= 9) FULL (==||h_k||_2): k1:1.1339 k2:1.2501 k3:1.3569 k4:1.4562 k5:1.5493
+    d=2 (dim= 9) ZERO (L^2_0)   : k1:1.0981 k2:1.1630 k3:1.2076 k4:1.2411 k5:1.2648
+    d=3 (dim=27) FULL (==||h_k||_2): k1:1.1339 k2:1.2501 k3:1.3569 k4:1.4562
+    d=3 (dim=27) ZERO (L^2_0)   : k1:1.1102 k2:1.1761 k3:1.2256 k4:1.2638
+  [VERIFIED < 1e-11 for ALL d=1..3, k=1..7]: BOTH ||K_2^k||_2 == ||h_k||_2 AND ||(K_3^{Syr})^k||_2 == ||h_k^{Syr}||_2!
+  K_3^{Syr} ||h_k^{Syr}||_2 (k=1..6): k1:1.2910 k2:1.4639 k3:1.6138 k4:1.7518 k5:1.8799 k6:2.0001
+
+(1B) Generic Smooth Cylinder Trajectories ||K_2^m f_0||_2^2 (m = 1..10 — O(1) vs O(m) Dichotomy):
+  1 (mean 1)       (||f0||^2=1.0000): m1:1.2857 m2:1.5627 m3:1.8412 m4:2.1205 m5:2.4002 m6:2.6795 m7:2.9590 m8:3.2390 m9:3.5195 m10:3.8004
+  Delta_1 (V_1^0)  (||f0||^2=0.2857): m1:0.2769 m2:0.2785 m3:0.2793 m4:0.2797 m5:0.2793 m6:0.2796 m7:0.2800 m8:0.2804 m9:0.2809 m10:0.2814
+  1_[0 mod 3]-1/3  (||f0||^2=0.2222): m1:0.2072 m2:0.1887 m3:0.1736 m4:0.1611 m5:0.1520 m6:0.1450 m7:0.1399 m8:0.1359 m9:0.1330 m10:0.1308
+  1_[1 mod 9]-1/9  (||f0||^2=0.0988): m1:0.0952 m2:0.0936 m3:0.0920 m4:0.0907 m5:0.0896 m6:0.0887 m7:0.0881 m8:0.0875 m9:0.0871
+  [CS1 VERDICT]: ||K_2^k||_2 == ||h_k||_2 = O(sqrt(k)) (sub-exponential, Gelfand rho = 1!), AND every fixed
+    zero-mean cylinder f_0 in V_d^0 stays O(1) (1_{[0 mod 3]}-1/3 & 1_{[1 mod 9]}-1/9 even strictly decay in L^2!).
+
+==========================================================================================
+[CS2] LEAN BLUEPRINTS: ScaledKrasikovAndKorecDropExponents & K_3^{Syr} AFFINE WALL-1 BRIDGE
+==========================================================================================
+
+(2A) Exact Constants for `Collatz/ScaledKrasikovAndKorecDropExponents.lean` (Using Committed `cert13` VERBATIM!):
+  * cert13 params: k=13, 3^12=531,441 classes, gamma=43/50=0.86, q_a=53, p_a=84, d_lo=31, 4*q_a-p_a=128,
+    W_lhs=100,000, c_min=1,000, c_max=217,621, uniform margin delta = 1/W_lhs = 10^-5 on EVERY class i!
+  * Positive 3x+1: summing over ALL i avoids ANY 3^13 loss => |E_+(Y) cap [1,X]| >= (1/66,853,171,200,000) X^(43/50) Y^(7/50);
+    setting Y = floor((X/2)^theta) gives crisp constant c_+ = 1/2^49 = 1.776e-15 (< 1/267,412,684,800,000)!
+  * Negative 3x-1: rho^31 = 1.49994090 < 3/2 => t_min = 692 (x >= 8,461);
+    exact boundary error B_0 <= 11,630,836.8 (< 1.25e7, INDEPENDENT of X, Y!), while full-prefix witness sum
+    gains 546.7x over single term m_0, yielding c_- = (1/2)*c_+ = 1/2^50 for all Y >= Y_0!
+
+  Pure-Rational Drop-Exponent Table (3^41 < 2^65 => log_2 3 < 65/41; Cert13 = 43/50):
+    theta |     Scaled Cert13 | Korec H_2(p_lo)  Korec exact |   Best Lean rat alpha        Method
+      1/4 |   179/200=0.89500 |        0.628760     0.628857 |     179/200 = 0.89500 Scaled Cert13
+      1/3 |     68/75=0.90667 |        0.741973     0.742075 |       68/75 = 0.90667 Scaled Cert13
+      1/2 |    93/100=0.93000 |        0.899292     0.899381 |      93/100 = 0.93000 Scaled Cert13
+      3/5 |   118/125=0.94400 |        0.956948     0.957017 |    956/1000 = 0.95600   Korec-Sanov
+      2/3 |   143/150=0.95333 |        0.981692     0.981741 |    981/1000 = 0.98100   Korec-Sanov
+      3/4 |   193/200=0.96500 |        0.997908     0.997926 |    997/1000 = 0.99700   Korec-Sanov
+    39/50 | 2423/2500=0.96920 |        0.999815     0.999821 |  9996/10000 = 0.99960   Korec-Sanov
+
+(2B) Explicit Verification of [CO1] 4-Line HM-GM Affine Wall-1 Bridge for K_3^{Syr} (m = 4..12):
+  IDENTICAL algebraic identities hold for K_3^{Syr} (with T_4^{Syr}(y) = 4y):
+   m ||D_m^Syr||_2^2  ||B^Syr D||^2/||D||^2  <b^Syr,T4 h>/||D||^2  ||D^K2||^2/||D^Syr||^2
+   4        0.464214               0.937500              1.875000                0.601681
+   6        0.466169               0.937500              1.875000                0.599128
+   8        0.465921               0.937500              1.875000                0.600950
+  10        0.467387               0.937500              1.875000                0.601003
+  12        0.468941               0.937500              1.875000                0.600862
+  [VERIFIED < 1e-11]: Identical R_dec(p) = (3^{p-1}/(2^p-1))^{1/p}, identical 15/16 & 15/8 identities!
+    At p=3/2: sup_m M_m^{Syr}(3/2) <= 5.7663 (vs K_2: <= 3.9353; exact ratio ||D_12^K2||^2/||D_12^Syr||^2 = 0.60086 ~ 3/5)!
+
+==========================================================================================
+[CS3] UNIVERSAL ax + 1 MIXING CUTOFF c_*(a) = 1/log_2(2a) & 1-LINE UNITARY CONJUGATION
+==========================================================================================
+
+(3A) 1-LINE EXACT UNITARY CONJUGATION THEOREM (Verified < 1e-13 on m = 31, 89, 127 across a = 1, 3, 5, 7, 11!):
+  Write K_m^{(a)} = M_2 S_1 P_a where P_a(y) = a*y commutes with M_2 (M_2 P_a = P_a M_2) and S_1(y) = y + 1.
+  Then (K_m^{(a)})^k is UNITARILY EQUIVALENT to  M_2 S_1 M_2 S_a M_2 S_{a^2} ... S_{a^{k-2}} M_2!
+  CONSEQUENCE 1: ||(K_m^{(a)})^2|_{L^2_0}||_2 == ||M_2 S_1 M_2|_{L^2_0}||_2 is 100.000% INDEPENDENT of a (even a = 1)!
+  CONSEQUENCE 2: a enters only as a^{k-2} (not a^k), shifting k_{1/2}(m) = c_*(a)*log_2 m + b_0(a) by +O(1)!
+
+(3B) Generalized Syracuse K_m^{(a)} Cutoff Horizon (a = 3, 5, 7; m = 31..8,191):
+  --- a = 3 (predicted slope 1 / log_2(6) = 0.38685) ---
+      m log2 m  ord |  k_int    k/l2  dk/dl2 |   s_2   s_3   s_4   s_5   s_6
+     31   4.95    5 |  2.678  0.5405     --- | 0.732 0.390 0.256 0.128 0.071
+     89   6.48   11 |  2.877  0.4442     --- | 0.737 0.467 0.252 0.150 0.091
+    127   6.99    7 |  3.131  0.4480     --- | 0.813 0.532 0.287 0.157 0.084
+    257   8.01   16 |  3.393  0.4238     --- | 0.839 0.603 0.341 0.181 0.098
+    601   9.23   25 |  3.729  0.4040     --- | 0.839 0.666 0.438 0.234 0.147
+   1009   9.98  504 |  3.991  0.4000  0.2877 | 0.862 0.706 0.498 0.284 0.153
+   8191  13.00   13 |  5.080  0.3908  0.3604 | 0.922 0.822 0.690 0.515 0.323
+  --- a = 5 (predicted slope 1 / log_2(10) = 0.30103) ---
+      m log2 m  ord |  k_int    k/l2  dk/dl2 |   s_2   s_3   s_4   s_5   s_6
+     31   4.95    5 |  2.696  0.5441     --- | 0.732 0.399 0.239 0.117 0.061
+     89   6.48   11 |  2.775  0.4285     --- | 0.737 0.431 0.259 0.142 0.088
+    127   6.99    7 |  3.003  0.4297     --- | 0.813 0.501 0.285 0.205 0.120
+    257   8.01   16 |  3.255  0.4066     --- | 0.839 0.571 0.294 0.180 0.108
+    601   9.23   25 |  3.519  0.3812     --- | 0.839 0.640 0.370 0.205 0.149
+   1009   9.98  504 |  3.742  0.3750  0.2472 | 0.862 0.684 0.436 0.223 0.133
+   8191  13.00   13 |  4.671  0.3593  0.3074 | 0.922 0.810 0.651 0.426 0.225
+  --- a = 7 (predicted slope 1 / log_2(14) = 0.26265) ---
+      m log2 m  ord |  k_int    k/l2  dk/dl2 |   s_2   s_3   s_4   s_5   s_6
+     31   4.95    5 |  2.686  0.5421     --- | 0.732 0.394 0.281 0.144 0.080
+     89   6.48   11 |  2.772  0.4281     --- | 0.737 0.430 0.247 0.143 0.088
+    127   6.99    7 |  2.908  0.4161     --- | 0.813 0.468 0.287 0.163 0.088
+    257   8.01   16 |  3.180  0.3972     --- | 0.839 0.546 0.288 0.170 0.100
+    601   9.23   25 |  3.437  0.3723     --- | 0.839 0.627 0.336 0.221 0.120
+   1009   9.98  504 |  3.606  0.3614  0.2335 | 0.862 0.673 0.387 0.232 0.154
+   8191  13.00   13 |  4.436  0.3412  0.2748 | 0.922 0.802 0.617 0.348 0.201
+  [CS3 VERDICT]: Incremental slope dk_int / d(log_2 m) (m = 1,009 -> 8,191) tracks 1/log_2(2a) cleanly:
+    a=3: 0.3604 (pred 0.3869),  a=5: 0.3074 (pred 0.3010),  a=7: 0.2748 (pred 0.2627),
+    while raw k_int/log_2 m sits slightly above 1/log_2(2a) by +b_0(a)/log_2 m due to a-independent k=2 (a^{k-2})!
+
+==========================================================================================
+[CS4] EXACT RATIONAL ORBIT CONJUGACY T^k(J(n)) == J(T^k(n)) & 3*Phi ORBIT RECURRENCE
+==========================================================================================
+
+  EXACT ORBIT CONJUGACY VERIFIED ACROSS ALL n = 1..5,000 (259,282 exact Fraction steps, 0 errors!):
+    1. For EVERY converging n >= 1 with compressed stopping time sigma_inf(n):
+         T^k(J(n)) == J(T^k(n)) in Z[1/3] cap Z_2  (forall 0 <= k <= sigma_inf(n)),  ending at T^{sigma_inf(n)}(J(n)) == 2!
+    2. Opposite parities at every step:  (T^k(n) mod 2) + (num(T^k(J(n))) mod 2) == 1,  and den(T^k(J(n))) = 3^e.
+    3. EXACT 3*Phi ORBIT RECURRENCE (verified on all 259,282 steps!):
+         n even ==> 3*Phi(n/2) == (3*Phi(n)) / 2;   n odd ==> 3*Phi((3n+1)/2) == (3*Phi(n) - 3) / 2;   3*Phi(1) == -1!
+    4. Orbit statistics on n <= 5,000: max sigma_inf = 150 (at n = 3711),
+       max |J(T^k(n))| = 2.0212e+16 (at n = 3711), max den = 3^62 (at n = 3711)!
+
+  Sample Exact Conjugated Orbit for n = 7 (sigma_inf(7) = 11, ending at (1, J(1)=2, 3*Phi(1)=-1)):
+    k= 0: T^k(7)= 7 (par=1) | J(T^k(7))=   -2344/243 ( -9.6461, par=0) | 3*Phi= -1595
+    k= 1: T^k(7)=11 (par=1) | J(T^k(7))=   -1172/243 ( -4.8230, par=0) | 3*Phi=  -799
+    k= 2: T^k(7)=17 (par=1) | J(T^k(7))=    -586/243 ( -2.4115, par=0) | 3*Phi=  -401
+    k= 3: T^k(7)=26 (par=0) | J(T^k(7))=    -293/243 ( -1.2058, par=1) | 3*Phi=  -202
+    k= 4: T^k(7)=13 (par=1) | J(T^k(7))=     -106/81 ( -1.3086, par=0) | 3*Phi=  -101
+    k= 5: T^k(7)=20 (par=0) | J(T^k(7))=      -53/81 ( -0.6543, par=1) | 3*Phi=   -52
+    k= 6: T^k(7)=10 (par=0) | J(T^k(7))=      -13/27 ( -0.4815, par=1) | 3*Phi=   -26
+    k= 7: T^k(7)= 5 (par=1) | J(T^k(7))=        -2/9 ( -0.2222, par=0) | 3*Phi=   -13
+    k= 8: T^k(7)= 8 (par=0) | J(T^k(7))=        -1/9 ( -0.1111, par=1) | 3*Phi=    -8
+    k= 9: T^k(7)= 4 (par=0) | J(T^k(7))=         1/3 ( +0.3333, par=1) | 3*Phi=    -4
+    k=10: T^k(7)= 2 (par=0) | J(T^k(7))=           1 ( +1.0000, par=1) | 3*Phi=    -2
+    k=11: T^k(7)= 1 (par=1) | J(T^k(7))=           2 ( +2.0000, par=0) | 3*Phi=    -1
+
+[ALL ASSERTIONS PASSED] Total runtime: 2.79s

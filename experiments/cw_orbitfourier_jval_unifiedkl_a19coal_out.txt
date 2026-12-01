@@ -1,0 +1,113 @@
+==============================================================================================
+[CW1] EXACT x2/x4-ORBIT CYCLIC FOURIER SOLUTIONS & MOD-3 LIFT CANCELLATION (m = 4..12)
+==============================================================================================
+
+(1A) Closed Cyclic x2-Orbit Solution (K_3^{Syr}) & Twisted x4-Orbit Solution (K_2, holonomy = omega^{2*seed}):
+  m=2 (M=  9, L=  6): K_3^Syr cyclic x2-FFT err = 1.83e-16,  K_2 twisted x4-orbit err = 1.24e-16  [hol=omega^{2s}!]
+  m=3 (M= 27, L= 18): K_3^Syr cyclic x2-FFT err = 2.63e-16,  K_2 twisted x4-orbit err = 1.81e-16  [hol=omega^{2s}!]
+  m=4 (M= 81, L= 54): K_3^Syr cyclic x2-FFT err = 1.83e-16,  K_2 twisted x4-orbit err = 8.36e-17  [hol=omega^{2s}!]
+  m=5 (M=243, L=162): K_3^Syr cyclic x2-FFT err = 8.91e-17,  K_2 twisted x4-orbit err = 7.38e-17  [hol=omega^{2s}!]
+  m=6 (M=729, L=486): K_3^Syr cyclic x2-FFT err = 7.38e-17,  K_2 twisted x4-orbit err = 4.67e-17  [hol=omega^{2s}!]
+
+(1B) EXACT MOD-3 LIFT CANCELLATION PROOF & Phase Cancellation on Delta_m^{Syr} (m = 4..12):
+  Summing |g_hat(eta)|^2 over the 3 lifts {eta, eta+3^{m-1}, eta+2*3^{m-1}} gives
+    (1/3) sum_{r=0}^2 e(r*(2^{-l} - 2^{-j})/3) == 1_{l == j (mod 2)}  ==> ALL ODD-DISTANCE CROSS-TERMS == 0!
+  Diagonal (k=0) == EXACTLY 1.000000 * ||D_{m-1}^{Syr}||_2^2; even cross-terms (l-j=2k) yield Fourier Poisson sum:
+    ||D_m^{Syr}||_2^2 - ||D_{m-1}^{Syr}||_2^2 == 2 Re sum_{k>=1} 4^{-k} sum_{3 nmid xi} e(-c_k*xi/3^{m-1}) Dhat(4^k xi) conj(Dhat(xi))
+
+   m | ||D_m^Syr||^2   exact diff  F_sum (k<=16)       err |    k=1 term  |no_phase|  cancel%
+   4 |      0.464214   +0.0026397     +0.0026397  2.04e-11 |  +0.0045761    0.270515   99.02%
+   6 |      0.466169   +0.0006538     +0.0006538  4.49e-12 |  +0.0018712    0.248371   99.74%
+   8 |      0.465921   +0.0004297     +0.0004297  1.54e-12 |  +0.0013468    0.240199   99.82%
+  10 |      0.467387   +0.0007283     +0.0007283  5.91e-13 |  +0.0009088    0.234374   99.69%
+  11 |      0.468169   +0.0007812     +0.0007812  6.87e-14 |  +0.0008415    0.232847   99.66%
+  12 |      0.468941   +0.0007727     +0.0007727  4.53e-14 |  +0.0007517    0.231234   99.67%
+
+==============================================================================================
+[CW2] COMPLETE MISSING-VALUATION THEOREM FOR v_2(J(z) + z + 1) (k = 1..18, 262,144 RESIDUES)
+==============================================================================================
+
+(2A) 1-LINE MASTER IDENTITY & COMPLETE 4-LINE PROOF THAT v_2(S(z)) NOT IN {0, 1, 3, 7} (forall z in Z_2!):
+  * MASTER IDENTITY (verified 100% on ALL 2^18 = 262,144 residues for m = 1..8!):
+      3^m * S(2^m * w) == 2^m * S(w) + 2^m * (3^m - 1) * w,   where S(z) := J(z) + z + 1 & S(J(z)) == S(z)!
+    (Proof: Phi(2^m w) = 2^m Phi(w) => J(2^m w) = -1 + 2^m t with T^m(-1+2^m t) = -1 + 3^m t = J(w)!)
+  * 4-LINE EXACT PARTITION OF EVEN z (odd z pairs bijectively via S(J(z)) == S(z), doubling each atom!):
+      1. z == 2 (mod 4)      [1/2 of Z_2]: m=1 (3^1-1=2)   => v_2(4w)=2 < 3<=v_2(2S) ==> v_2 == 2 EXACTLY!
+      2. z == 4, 8 (mod 16)  [1/4 of Z_2]: m=2 (3^2-1=8)   => v_2(4S)=4 < 5<=v_2(32u)==> v_2 == 4 EXACTLY! [v_2=3 IMPOSSIBLE!]
+      3. z == 12 (mod 16)    [1/8 of Z_2]: m=2 (u==3 mod4) => v_2(32u)=5 < 6<=v_2(4S)==> v_2 == 5 EXACTLY!
+      4. z == 16, 32 (mod 64)[1/16 of Z_2]:m=4 (3^4-1=80)  => v_2(16S)=6 < 8<=v_2(256*5w) ==> v_2 == 6 EXACTLY!
+      5. z == 0, 48 (mod 64) [rem 1/16]:   m=4 => BOTH 16*S(w) (v_2>=4+4=8!) & 256*5*w (v_2>=8) == 0 (mod 256)
+         ==> v_2(S(z)) >= 8 FOR ALL REMAINING z ==> v_2 == 7 IS 100% IMPOSSIBLE!
+  * WHY {0, 1, 3, 7} ARE THE ONLY FOUR GAPS: At w == 3 (mod 4) with v_2(S(w)) = 4, 16*S(w) & 256*5*w collide
+    at v_2 = 8 and cancel into ALL higher valuations v_2 >= 9 (EVERY v_2 in [8..17] is NONEMPTY on Z/2^18 Z!)
+
+  Exact Valuation Histogram on Z/2^18Z (M = 262,144; missing in [0..17] = [0, 1, 3, 7]):
+   v_2    count  prob P(v_2)  exact dyadic atom |  v_2    count  prob P(v_2)  exact dyadic atom
+     0        0     0.000000    0 (IMPOSSIBLE!) |    9    4,096     0.015625               1/64
+     1        0     0.000000    0 (IMPOSSIBLE!) |   10    2,048     0.007812              1/128
+     2  131,072     0.500000                1/2 |   11      512     0.001953              1/512
+     3        0     0.000000    0 (IMPOSSIBLE!) |   12      768     0.002930             3/1024
+     4   65,536     0.250000                1/4 |   13      384     0.001465             3/2048
+     5   32,768     0.125000                1/8 |   14      192     0.000732             3/4096
+     6   16,384     0.062500               1/16 |   15       32     0.000122             1/8192
+     7        0     0.000000    0 (IMPOSSIBLE!) |   16       80     0.000305            5/16384
+     8    8,192     0.031250               1/32 |   17       40     0.000153            5/32768
+
+==============================================================================================
+[CW3] UNIFIED GENERALIZED `AxbKrasikovStep` LEAN BLUEPRINT (3x +- 1, 5x +- 1, 7x +- 1)
+==============================================================================================
+
+(3A) ONE Generic `AxbKrasikovStep` Struct Covers ALL Three Moduli a in {3, 5, 7} & BOTH Signs +-1 (0 set_option!):
+  Struct fields: (a, sign, d, coset_dom, q, d_a, gn, gd, W_lhs=100000, W_2, W_da, weights : Array Nat).
+  Soundness hypotheses: 2^{gn}*W_2^{gd} <= W_lhs^{gd}, W_da^{q*gd} <= 2^{d_a*gn}*W_lhs^{q*gd}, rho^{d_a} < a/2,
+  and forall r in coset_dom: c[r]*W_lhs < c[2r]*W_2 + [if r=tgt(c) then min_j c[c+j*a^{d-1}]*W_da else 0].
+  * ax + 1: B_0 == 0 AUTOMATICALLY (universal hbot: floor(rho^u) <= (a-1)/2 < (a+1)/2 == tgt_+ mod a)!
+  * ax - 1: Fixed O(1) B_0 independent of X, Y (Scaled n^theta drop holds verbatim for ALL Y >= Y_0!).
+
+     map  d |dom|    gamma  (q,d_a)  (x_min,t_min) |    W_2    W_da  min(RHS-LHS)   Scaled B_0 status
+   3x+-1  5   162    18/25   (12,7)       (296,99) |  60709  133792      +919,903    161,549.5 PASS
+   3x+-1  8 4,374      4/5  (53,31)     (8461,692) |  57434  138311       +82,360    916,615.2 PASS
+   5x+-1  2    20      1/4  (10,13)        (14,39) |  84089  125266    +1,670,692    373,142.1 PASS
+   5x+-1  3   100   29/100  (22,29)       (78,139) |  81790  130339    +1,041,870  2,679,040.5 PASS
+   5x+-1  4   500   33/100  (28,37)      (578,257) |  79553  135291      +223,216  9,971,407.8 PASS
+   5x+-1  4   500      1/3  (28,37)      (578,257) |  79370  135705      -223,260  9,759,915.4 FAIL (TRAP!)
+   5x+-1  5 2,500      1/3  (28,37)      (578,257) |  79370  135705    +2,523,500 28,164,547.8 PASS
+   5x+-1  5 2,500      3/8  (28,37)      (578,257) |  77110  140984      +263,590 21,637,745.5 PASS
+   7x+-1  2    21     7/50    (5,9)        (29,25) |  90751  119085    +2,756,985    231,144.0 PASS
+   7x+-1  3   147     9/50  (31,56)      (229,244) |  88270  125280    +1,349,390  7,802,851.1 PASS
+   7x+-1  4 1,029      1/5  (31,56)      (229,244) |  87055  128457    +1,649,155 28,169,543.3 PASS
+  [CW3 CRITICAL TRAP CAUGHT]: 5x +- 1 at d = 4 (500 vars) has exact gamma_*(5,4) = 0.333237 < 1/3,
+    so d = 4 certifies 33/100 (+223,216), NOT 1/3 (-223,260 FAIL!); certifying 1/3 (or 3/8 = 0.375!)
+    requires d = 5 (2,500 vars: 1/3 passes by +2,523,500 and 3/8 passes by +263,590!).
+  [PLUS COMMITTED CERT13]: 3x +- 1 at d = 13 (531,441 classes, gamma = 43/50 = 0.86, q=53, d_a=31,
+    x_min=8,461, t_min=692, B_0 <= 1.163e7) plugs straight into the SAME Scaled drop theorem!
+
+==============================================================================================
+[CW4] EXACT a-ADIC DECODER: HUNTING a = 19 FIRST COALESCENCE (k <= 34) & SMALLEST o=3..6 LAWS
+==============================================================================================
+
+(4A) EXACT O(2^{k - ord_a(2)}) a-ADIC DECODER PROOF: 19x + 1 FIRST COALESCES AT k = 33, o = 8!
+  * At minimal k_min, step k-1 MUST have opposite parities (else already coalesced at k-1!), so
+    max(A) != max(B), one is k-1, and 2^{max(A)} == 2^{max(B)} (mod a) ==> max_small = (k-1) - c*ord_a(2)!
+  * Therefore o <= max_small + 1 <= k - ord_a(2) ==> UNIVERSAL SHARP BOUND:  k_min(a, 2) >= ord_a(2) + o_min(a)!
+  * Iterating the <= 2^{max_small} small sets & uniquely decoding the large set mod a gives 100% EXHAUSTIVE
+    search through ALL 2^33 = 8,589,934,592 residues in < 0.15s!
+  *** 19x + 1 HEADLINE DISCOVERY (100% EXHAUSTIVE ACROSS ALL 2^33 = 8,589,934,592 RESIDUES!) ***
+    * ZERO coalescing pairs in ALL k <= 32 (4,294,967,296 residues!)
+    * UNIQUE FIRST pair at k_min(19, 2) = 33, o = 8 (vs ord_19(2) + o = 18 + 8 = 26):
+        r_min = 8,571,440,648  ==>  T_19^33(8,571,440,648) == T_19^33(8,571,440,649) == 16,946,997,798!
+        A = (3, 5, 9, 14, 17, 21, 22, 32),  B = (0, 2, 3, 5, 6, 7, 11, 14)  (max(A) - max(B) = 32 - 14 = 18 == ord_19(2)!)
+        C_19(A) - C_19(B) == 19^8 == 16,983,563,041  [EXACTLY VERIFIED!]
+
+(4B) Smallest Depth k for Each Fixed Odd-Count o in {3, 4, 5, 6} (Non-Mersenne Odd a <= 23, k <= 26):
+   a ord_a(2) |    o=3    o=4    o=5    o=6 |   global k_min (o_min)  ord+o_min
+   5        4 |    >26   k=11   k=13   k=14 |             k=11 (o=4)          8
+   9        6 |   k=11   k=11   k=13   k=15 |             k=11 (o=3)          9
+  11       10 |    >26    >26   k=18   k=20 |             k=18 (o=5)         15
+  13       12 |    >26    >26    >26   k=23 |             k=23 (o=6)         18
+  17        8 |    >26   k=13   k=17   k=21 |             k=13 (o=4)         12
+  19       18 |    >26    >26    >26    >26 |             k=33 (o=8)         26
+  21        6 |   k=12   k=14   k=18   k=20 |             k= 8 (o=2)          8
+  23       11 |    >26   k=18   k=21   k=24 |             k=18 (o=4)         15
+
+[ALL ASSERTIONS PASSED] Total runtime: 0.21s

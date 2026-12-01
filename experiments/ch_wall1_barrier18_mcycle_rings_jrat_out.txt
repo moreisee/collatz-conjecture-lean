@@ -1,0 +1,149 @@
+========================================================================================
+PART 1 — [CH1] HIGH-ARCHIMEDEAN FILTERED SHELL V_r^{high}(c) & BARRIER 18
+========================================================================================
+
+[CH1.1] Projected Ascent Lower Bounds on V_r^{high}(1.0) cap {g_hat(2^j) = 0} (r = 5..7, k = 1..6):
+  p = 2.00 ('*' marks > 1.0000):
+    r=5 (cut= 16):  1.1038* |  1.1653* |  1.2092* |  1.2410* |  1.2649* |     -   
+    r=6 (cut= 27):  1.1047* |  1.1682* |  1.2147* |  1.2497* |     -    |     -   
+    r=7 (cut= 47):  1.1043* |  1.1693* |  1.2178* |     -    |     -    |     -   
+  p = 1.50 ('*' marks > 1.0000):
+    r=5 (cut= 16):  1.0473* |  1.0467* |  1.0284* |  1.0004* |  0.9678  |     -   
+    r=6 (cut= 27):  1.0472* |  1.0528* |  1.0405* |  1.0181* |     -    |     -   
+    r=7 (cut= 47):  1.0478* |  1.0559* |  1.0469* |     -    |     -    |     -   
+
+[CH1.2] BARRIER 18 — 5-LINE EXACT ANALYTIC NO-GO & CONCRETE WITNESSES ON r = 8..11 (N <= 177,147):
+  Theorem (Barrier 18): For EVERY p > 1, k >= 1, c > 0 (even ANY |xi| < eps_r * 3^r with eps_r -> 0),
+    and BOTH K in {K_2, K_3^{Syr}}:
+      sup_{r >= 1} ||K^k|_{V_r^{high}(c) cap {g_hat(2^j)=0}}||_{L^p -> L^p} == ||K^k||_{L^p} >= M_k(p)^{1/p} > 1!
+  5-Line Proof: Take zero-mean u on Z/3^s Z (u_hat(0)=0) with ||K^k u||_p/||u||_p > 1 (approaching ||K^k||_p
+    by Barrier 16). Modulate Barrier 17's single-shell wave g_r in V_r by u(y mod 3^s): f_r = u * g_r in V_r
+    shifts g_hat_r to a * 3^{r-s} (a = 1..3^s-1, ALL >= 3^{r-s} >> c * 3^{r/2}). Projecting off |xi| < c*3^{r/2}
+    and {2^j} changes ||f_r||_p by o(1), so lim ||K^k f_r||_p / ||f_r||_p == ||K^k u||_p / ||u||_p > 1!
+
+  (A) K_2 concrete witnesses in V_r^{high}(c) cap {g_hat(2^j) = 0} (r = 8..11):
+    K2 p=2.00 s=1 r= 8 (c=1.0, cut=  81, no-2^j): k=1:1.05737 | k=2:1.09395 | k=3:1.11981 | k=4:1.13804
+    K2 p=2.00 s=1 r= 9 (c=1.0, cut= 141, no-2^j): k=1:1.06195 | k=2:1.10117 | k=3:1.12889 | k=4:1.14833
+    K2 p=2.00 s=1 r=10 (c=1.0, cut= 243, no-2^j): k=1:1.06519 | k=2:1.10639 | k=3:1.13549 | k=4:1.15576
+    K2 p=2.00 s=1 r=10 (c=2.0, cut= 486, no-2^j): k=1:1.06528 | k=2:1.10654 | k=3:1.13568 | k=4:1.15597
+    K2 p=2.00 s=1 r=10 (c=5.0, cut=1215, no-2^j): k=1:1.06557 | k=2:1.10702 | k=3:1.13627 | k=4:1.15662
+    K2 p=2.00 s=1 r=11 (c=1.0, cut= 421, no-2^j): k=1:1.06749 | k=2:1.11008
+    K2 p=1.50 s=4 r= 8 (c=1.0, cut=  81, no-2^j): k=1:1.03293 | k=2:1.03788 | k=3:1.02630 | k=4:1.00565
+    K2 p=1.50 s=4 r= 9 (c=1.0, cut= 141, no-2^j): k=1:1.03479 | k=2:1.04110 | k=3:1.03058 | k=4:1.01090
+    K2 p=1.50 s=4 r=10 (c=1.0, cut= 243, no-2^j): k=1:1.03667 | k=2:1.04407 | k=3:1.03430 | k=4:1.01520
+    K2 p=1.50 s=4 r=10 (c=2.0, cut= 486, no-2^j): k=1:1.03411 | k=2:1.03997 | k=3:1.02921 | k=4:1.00940
+    K2 p=1.50 s=4 r=10 (c=5.0, cut=1215, no-2^j): k=1:1.02788 | k=2:1.02952 | k=3:1.01567 | k=4:0.99348
+    K2 p=1.50 s=4 r=11 (c=1.0, cut= 421, no-2^j): k=1:1.03755 | k=2:1.04538
+
+  (B) K_3^{Syr} concrete witnesses in V_r^{high}(1.0) cap {g_hat(2^j) = 0} (r = 9, 10):
+    Syr p=2.00 s=2 r= 9 (c=1.0, no-2^j): k=1:1.00960 | k=2:1.06368 | k=3:1.10210 | k=4:1.12914
+    Syr p=2.00 s=2 r=10 (c=1.0, no-2^j): k=1:1.01328 | k=2:1.06904 | k=3:1.10839 | k=4:1.13597
+    Syr p=1.50 s=4 r= 9 (c=1.0, no-2^j): k=1:1.00399 | k=2:0.99016 | k=3:0.97014 | k=4:0.94512
+    Syr p=1.50 s=4 r=10 (c=1.0, no-2^j): k=1:1.00509 | k=2:0.99199 | k=3:0.97251 | k=4:0.94795
+  WALL-1 STRATEGIC TAKEAWAY (Barriers 15-18): NO linear subspace filter excluding |xi| < o(3^r) and {2^j}
+    restores contraction — ONLY global Fourier flatness max_{3!|xi} |g_hat(xi)| << 3^{-alpha r} ||g||_2
+    (preventing spikes at ANY a * 3^{r-s}, as in Tao's exponential-sum decay) defeats Barrier 18!
+
+========================================================================================
+PART 2 — [CH2] NEXT-FRONTIER ZERO-PNT / ZERO-N_0 m-CYCLE FEASIBILITY BUDGETS
+========================================================================================
+
+[CH2.1] Exact K_max Comparison (SubsteppedSixFactorRhinLog23 FamA/B vs RhinLog23, Log235, Log2357):
+  Target                    |    K_max | Farey -> K_small (br) | T_max+ / T_max-     | syrDrop steps (+ / -)
+  --------------------------+----------+-----------------------+---------------------+----------------------
+  3x+-1 m=5 (Rhin13.3)      |    3,074 |   149 (3 brackets)     |    685 /  2,394     |  <= 17 / <= 21  (0 new!)
+  3x+-1 m=5 (SubstepFamA)   |    1,935 |   149 (3 brackets)     |    685 /  2,394     |  <= 17 / <= 21  (0 new!)
+  3x+-1 m=5 (SubstepFamB)   |    2,019 |   149 (3 brackets)     |    685 /  2,394     |  <= 17 / <= 21  (0 new!)
+  3x+-1 m=6 (Rhin13.3)      |    5,348 |   316 (3 brackets)     |  5,868 /  2,873     |  <= 24 / <= 23  (0 new!)
+  3x+-1 m=6 (SubstepFamA)   |    3,381 |   316 (3 brackets)     |  5,868 /  2,873     |  <= 24 / <= 23  (0 new!)
+  3x+-1 m=6 (SubstepFamB)   |    3,515 |   316 (3 brackets)     |  5,868 /  2,873     |  <= 24 / <= 23  (0 new!)
+  5x+-1 m=6 (Log235)        |   75,576 | 1,628 (2 brackets)     | 12,278 /  2,796     |  <= 29 / <= 31  (0 new!)
+  7x+-1 m=5 (Log2357)       | 6,550,920 | 1,268 (4 brackets)     |  4,249 /  1,432     |  <= 26 / <= 24  (0 new!)
+
+[CH2.2] Exact Minimal Farey Bracket Chains (Recommended Targets — ALL 4 100% Pure-Lean Feasible!):
+  3x+-1 m=5 (FamA) (D=15.3893, K_max=1,935 -> K_small=149): [150..199](84/53, 233/147); [173..305](84/53, 401/253); [279..2,300](1054/665, 2593/1636)
+  3x+-1 m=6 (FamA) (D=25.3915, K_max=3,381 -> K_small=316): [317..358](84/53, 485/306); [321..664](569/359, 485/306); [448..3,630](1054/665, 4701/2966)
+  5x+-1 m=6        (D=117.7889, K_max=75,576 -> K_small=1,628): [1,629..2,717](4818/2075, 1493/643); [2,717..76,572](128326/55267, 49471/21306)
+  7x+-1 m=5        (D=95.9280, K_max=6,550,920 -> K_small=1,268): [1,269..1,821](3512/1251, 1603/571); [1,330..2,392](5115/1822, 1603/571); [1,914..5,356](6718/2393, 8321/2964); [3,476..7,893,842](11717119/4173722, 10443700/3720121)
+  NOTE: SubsteppedSixFactorRhinLog23 FamA cuts 3x+-1 K_max by 37% vs RhinLog23 (1,935 vs 3,074 at m=5;
+    3,381 vs 5,348 at m=6), though both hit the exact same Farey K_small (149 / 316) & T_max!
+  VERDICT: ALL FOUR targets (3x+-1 m=5,6; 5x+-1 m=6; 7x+-1 m=5) have T_max <= 12,278 and syrCheckDrop
+    <= 31 steps with ZERO unknown cycles -> 100% pure-kernel Lean feasible with 0 set_option!
+
+========================================================================================
+PART 3 — [CH3] NON-EUCLIDEAN Z[sqrt(-5)] (h=2), SPLIT-COMPLEX Z[j] & F_4[t] PROBE
+========================================================================================
+
+[CH3.1] Class-Number-2 Ring Z[sqrt(-5)] (Non-Principal Norm-2 Prime Ideal p = (2, 1+sqrt(-5))):
+  Algebraic obstruction: N(a+b*sqrt(-5)) = a^2 + 5*b^2 != 2, so p = (2, 1+sqrt(-5)) is non-principal;
+    single-element division by p is IMPOSSIBLE -> Collatz operates mod (2) (N(2)=4, F_2[eps]/(eps^2))
+    or via ideal-class toggle x |-> (1+sqrt(-5))*x/2 on p\(2) (pure multiplicative, N -> (3/2)*N!).
+  u=sqrt(-5) (N=5, std, subcrit)           (box=15): escaped=  0, #cycles= 8, lens=[(1, (0, 0)), (14, (-105, -27)), (14, (-105, -8)), (14, (-105, -3)), (14, (-105, 13)), (14, (-105, 32))]
+  u=sqrt(-5) (N=5, ideal_toggle, subcrit)  (box=15): escaped=  0, #cycles= 3, lens=[(1, (0, 0)), (11, (-16, 5)), (257, (-8825, -1117))]
+  u=3 (N=9, std, supercrit)                (box=10): escaped=334, #cycles=22, lens=[(1, (-1, -1)), (1, (-1, 0)), (1, (0, -1)), (1, (0, 0)), (2, (0, 1)), (2, (1, 0))]
+  u=2+sqrt(-5) (N=9, std, supercrit)       (box=10): escaped=341, #cycles= 3, lens=[(1, (-1, 0)), (1, (0, 0)), (13, (-6, 2))]
+
+[CH3.2] Split-Complex Ring Z[j]/(j^2 - 1) (Zero Divisors; Exact Diagonal Reduction for u = 2 + j):
+  3-Line Unconditional Transverse Contraction Theorem for u = 2 + j (N = 3, phi(2+j) = (3, 1)):
+    Let v := a - b. Then v' = (v + (r_a - r_b))/2 with r_a - r_b in {-1, 0, +1}, so |v'| <= (|v|+1)/2 < |v|
+    for ALL |v| >= 2 -> EVERY orbit collapses into the 3-line band |a - b| <= 1 in <= ceil(log_2 |a - b|) steps!
+    On the zero-divisor axis a = b (v = 0), T(a + aj) == T_{3x+1}(a)*(1 + j) (EXACT copy of 3x+1 on Z!).
+  Verified box=15 (961 pts): 0 escapes, EXACT 7 cycles = [(1, (-1, -1)), (1, (-1, 0)), (1, (0, -1)), (1, (0, 0)), (2, (1, 1)), (3, (-10, -10)), (11, (-136, -136))]!
+
+[CH3.3] Function-Field Collatz F_4[t] vs F_2[t] (3-Line Proof of Infinite Cycle Family in EVERY Degree d >= 1!):
+  F_2[t] (deg <= 11, 4095 polys): 0 nontrivial cycles (HMYZ termination holds).
+  F_4[t] (deg <= 5, 4095 polys): [66, 66, 66] nontrivial cycles across alpha in {1, w, w^2} (conjugate via t |-> alpha*t!).
+  3-Line Unconditional Infinite Cycle Family in F_4[t] (and ANY F_{2^r}[t], r >= 2):
+    For P_d(t) = 1 + w*t^d (d >= 1), ((I + S)^n P_d)_0 = 1 + C(n, d)*w in {1, w^2} subset F_4^* NEVER hits 0!
+    Hence T^n(P_d) = (I + S)^n P_d for ALL n >= 0, and (I + S)^{2^k} = I + S^{2^k} => EXACT pure cycle of
+    period 2^(floor(log_2 d)+1) in EVERY degree d >= 1! Verified d=1..16: [(1, 2), (2, 4), (3, 4), (4, 8), (5, 8), (6, 8), (7, 8), (8, 16), (9, 16), (10, 16)] ...
+
+========================================================================================
+PART 4 — [CH4] 2-ADIC J-INVOLUTION & 3*Phi ARITHMETIC ON Z_(2) RATIONAL CYCLES
+========================================================================================
+
+[CH4.1] Global J-Involution Audit Over ALL 2,538 Primitive Rational Cycles (p = 1..14):
+  Sign transitions (x -> J(x)): {'++': 1556, '+-': 490, '-+': 490, '--': 0, '0-': 1, '-0': 1}  (EXACT 0 '--' transitions!)
+  1-Line Negative-Negative Impossibility Theorem:
+    x(w) < 0 <=> o/p > log_3 2 (0.63093), J(x(w)) < 0 <=> (p-o)/p > log_3 2 => 1 > 2*log_3 2 = log_3 4 > 1!
+  Exact 3-Band Sign Law: o/p < 0.3691 (+ <-> -);  0.3691 < o/p < 0.6309 (+ <-> +);  o/p > 0.6309 (- <-> +).
+  Exact 3*Phi Duality:   3*Phi(J(x)) == -3 - 3*Phi(x) in (-3, 0), den(3*Phi) | (2^p - 1)/gcd(3, 2^p - 1).
+
+[CH4.2] Denominator Non-Preservation & Explicit J-Duals for d in {1, 5, 7, 11, 13, 17, 19, 25, 31}:
+  d= 1 (p<=14):  5 cycles, preserve d: 3
+    p= 1 o= 0-> 1 (0->-): x=       0 -> J(x)=           -1 (d_J=    1) | 3Phi=         0 -> -3
+    p= 1 o= 1-> 0 (-->0): x=      -1 -> J(x)=            0 (d_J=    1) | 3Phi=        -3 -> 0
+    p= 2 o= 1-> 1 (+->+): x=       1 -> J(x)=            2 (d_J=    1) | 3Phi=        -1 -> -2
+    p= 3 o= 2-> 1 (-->+): x=      -5 -> J(x)=          4/5 (d_J=    5) | 3Phi=      -9/7 -> -12/7
+    p=11 o= 7-> 4 (-->+): x=     -17 -> J(x)=    5296/1967 (d_J= 1967) | 3Phi= -717/2047 -> -5424/2047
+  d= 5 (p<=14):  3 cycles, preserve d: 0
+    p= 3 o= 1-> 2 (+->-): x=     1/5 -> J(x)=          -10 (d_J=    1) | 3Phi=      -3/7 -> -18/7
+    p= 5 o= 3-> 2 (+->+): x=    19/5 -> J(x)=        40/23 (d_J=   23) | 3Phi=    -21/31 -> -72/31
+    p= 5 o= 3-> 2 (+->+): x=    23/5 -> J(x)=        28/23 (d_J=   23) | 3Phi=    -33/31 -> -60/31
+  d= 7 (p<=14):  1 cycles, preserve d: 1
+    p= 4 o= 2-> 2 (+->+): x=     5/7 -> J(x)=         20/7 (d_J=    7) | 3Phi=      -3/5 -> -12/5
+  d=11 (p<=14):  3 cycles, preserve d: 0
+    p= 4 o= 3-> 1 (-->+): x=  -19/11 -> J(x)=         8/13 (d_J=   13) | 3Phi=      -7/5 -> -8/5
+    p= 6 o= 2-> 4 (+->-): x=    1/11 -> J(x)=      -260/17 (d_J=   17) | 3Phi=      -1/7 -> -20/7
+    p=14 o= 8-> 6 (+->+): x=   13/11 -> J(x)=  48056/15655 (d_J=15655) | 3Phi=-2519/5461 -> -13864/5461
+  d=13 (p<=14):  8 cycles, preserve d: 0
+    p= 4 o= 1-> 3 (+->-): x=    1/13 -> J(x)=       -38/11 (d_J=   11) | 3Phi=      -1/5 -> -14/5
+    p= 8 o= 5-> 3 (+->+): x=  211/13 -> J(x)=      608/229 (d_J=  229) | 3Phi=    -31/85 -> -224/85
+    p= 8 o= 5-> 3 (+->+): x=  227/13 -> J(x)=      464/229 (d_J=  229) | 3Phi=    -47/85 -> -208/85
+    p= 8 o= 5-> 3 (+->+): x=  251/13 -> J(x)=      392/229 (d_J=  229) | 3Phi=    -11/17 -> -40/17
+    p= 8 o= 5-> 3 (+->+): x=  287/13 -> J(x)=      356/229 (d_J=  229) | 3Phi=    -59/85 -> -196/85
+  d=17 (p<=14):  3 cycles, preserve d: 0
+    p= 6 o= 4-> 2 (-->+): x=  -65/17 -> J(x)=        16/11 (d_J=   11) | 3Phi=      -5/7 -> -16/7
+    p= 6 o= 4-> 2 (-->+): x=  -73/17 -> J(x)=        56/55 (d_J=   55) | 3Phi=    -23/21 -> -40/21
+    p= 7 o= 2-> 5 (+->-): x=    1/17 -> J(x)=     -682/115 (d_J=  115) | 3Phi=   -15/127 -> -366/127
+  d=19 (p<=14):  1 cycles, preserve d: 0
+    p=11 o= 5-> 6 (+->+): x=    7/19 -> J(x)=    7402/1319 (d_J= 1319) | 3Phi= -555/2047 -> -5586/2047
+  d=25 (p<=14):  1 cycles, preserve d: 1
+    p= 8 o= 4-> 4 (+->+): x=   17/25 -> J(x)=        74/25 (d_J=   25) | 3Phi=     -9/17 -> -42/17
+  d=31 (p<=14):  1 cycles, preserve d: 0
+    p= 9 o= 6-> 3 (-->+): x=  -95/31 -> J(x)=     1216/485 (d_J=  485) | 3Phi=    -27/73 -> -192/73
+  HIGHLIGHT DUALS: {-5,-7,-10} (d=1) <-> {1/5,4/5,2/5} (d=5);  {-17,...} (d=1, p=11, o=7) <-> d_J=1967=7*281 (+);
+    self-dual 2o=p examples: d=7 (5/7 <-> 20/7, p=4) & d=25 (17/25 <-> 74/25, p=8);
+    cross-denominator flips: -19/11 <-> 8/13 (p=4), 1/11 <-> -260/17 (p=6)!
+
+ALL REPORT CH ASSERTIONS PASSED! Total elapsed: 9.33s

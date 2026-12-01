@@ -1,0 +1,168 @@
+==============================================================================
+[CK1] EFFECTIVE ZERO-PNT MEASURES FOR log 11 / log 2 (11x +- 1, m = 2, 3)
+==============================================================================
+
+(1A) 1D Inhomogeneous Alladi-Robinson Legendre Integrals {1, log(q/(q-p))} (ZERO PNT):
+     Integral: I_n = int_0^1 (x(1-x))^n / (q - p x)^{n+1} dx = A_n log(q/(q-p)) - B_n
+     r = (sqrt(q) - sqrt(q-p))^2, H_base = (sqrt(q) + sqrt(q-p))^2
+     With lcm(1..n) <= C0 * e^{c n}: R = r * e^c, H = H_base * e^c, mu = 1 + log(H)/log(1/R)
+  Target form                            (q,p)  R(1.046)  mu(1.046)    R(4^n)   mu(4^n)
+  log(128/121) = 7 log 2 - 2 log 11  (128, 7)   0.28011     6.7021   0.39365    9.1484
+  log(121/120) = 2l11-3l2-l3-l5      (121, 1)   0.00591     2.4076   0.00830    2.5786
+  log(99/96)   = log(33/32)          ( 33, 1)   0.02190     2.5474   0.03077    2.7965
+  log(11/8)    = log 11 - 3 log 2    ( 11, 3)   0.67836    13.0527   0.95335  106.0244
+  log(16/11)   = 4 log 2 - log 11    ( 16, 5)   1.32920        inf   1.86801       inf
+
+  Exact Alladi-Robinson integer forms lcm(1..n) * p^{2n+1} * I_n for alpha = log(128/121):
+    n=1: A_n=         249, B_n=         14, |A_n alpha - B_n| = 3.6899e-03  (r^n*L_n = 9.841e-02)
+    n=2: A_n=      185954, B_n=      10458, |A_n alpha - B_n| = 5.8101e-04  (r^n*L_n = 1.937e-02)
+    n=3: A_n=   231463926, B_n=   13017466, |A_n alpha - B_n| = 1.4704e-04  (r^n*L_n = 5.718e-03)
+    n=4: A_n=201679808652, B_n=11342415630, |A_n alpha - B_n| = 3.2425e-05  (r^n*L_n = 1.125e-03)
+  [CRITICAL TRAP]: Alladi-Robinson bounds INHOMOGENEOUS 3-term |Q(7 log 2 - 2 log 11) - P| >= C Q^{-5.703},
+                   NOT the HOMOGENEOUS 2-term |S log 2 - K log 11| (P = 0) required for 11x +- 1 cycles!
+
+(1B) Homogeneous 1D Smooth-Node Rhin Integral (P(w)/w^{D+1}) — Global Convex LP Across p = 3, 5, 7, 11:
+  Family / Nodes                              peak/M  lR(1.046)  lR(PNT=1)    M* Status
+  p=3:  [3,4,6] pure                        -1.32887   -0.28287   -0.32887  1.00 WORKS (ZERO PNT)
+  p=3:  [3,4,6]+(w-5)                       -1.44960   -0.40360   -0.44960  1.00 WORKS (ZERO PNT)
+  p=5:  [15,16,18,20] pure                  -1.32881   -0.28281   -0.32881  1.30 WORKS (ZERO PNT)
+  p=7:  [56,60,63,70,72] pure               -1.02343   +0.02257   -0.02343  1.00 KNIFE-EDGE
+  p=7:  Lean EffectiveLog2357 (4 killers)   -1.04916   -0.00316   -0.04916  1.00 RESCUED BY 0.0032 (mu=1990)
+  p=11: [8,11,16]+int killers {2,11}        -0.20135   +0.84465   +0.79865  1.20 BLOCKED (EVEN W/ PNT!)
+  p=11: [8,9,11,12] pure {2,3,11}           -0.77178   +0.27422   +0.22822  1.90 BLOCKED (EVEN W/ PNT!)
+  p=11: [8,9,11,12]+(w-10)+4 quads          -0.80905   +0.23695   +0.19095  2.00 BLOCKED (EVEN W/ PNT!)
+  p=11: [8,9,11,12]+Fekete(40 real)         -0.81880   +0.22720   +0.18120  2.00 BLOCKED (EVEN W/ PNT!)
+  p=11: [8,9,10,11,12] {2,3,5,11}           -0.39268   +0.65332   +0.60732  2.60 BLOCKED (EVEN W/ PNT!)
+  p=11: [88,90,99,110,120]+int              -0.45091   +0.59509   +0.54909  1.00 BLOCKED (EVEN W/ PNT!)
+
+  [CK1 VERDICT]: SHARP 1D SMOOTH-RHIN WALL AT p = 11 (EVEN UNDER PNT!).
+    * p = 7 ([56,60,63,70,72], pure +0.023 -> peak-killed -0.0032) is the LAST prime reachable by 1D
+      single-pole smooth-node Rhin integrals (P(w)/w^{D+1}).
+    * At p = 11, best over 711 smooth clusters is 4-node {2,3,11} [8,9,11,12] (L=792): global LP optimum
+      lR = +0.237 (with w-10 & all 4 p-adic quadratics), +0.227 (continuous Fekete), +0.181 even under PNT!
+    * 2-pole simultaneous Pade (e.g. z1=3/11, z2=5/16, resultant R=7) also fails: exact Q partial-fraction
+      denominator grows as ~(1.7e8)^n vs |I_n| ~ 10^{-4n} (|D*I_n| = 2.45, 61.0, 8.64e4 for n=1,2,3).
+    * Lean roadmap for 11x +- 1 (m=1..3): use 2-log Laurent-Mignotte-Nesterenko (LMN) interpolation
+      determinant (zero Baker/complex analysis/PNT, giving |S log 2 - K log 11| >= exp(-C (log K)^2)).
+
+==============================================================================
+[CK2] REAL QUADRATIC MINKOWSKI-BOX COLLATZ (Z[phi], Z[sqrt(2)], Z[sqrt(3)])
+==============================================================================
+
+(2A) Z[phi] (pi = 2 inert, F_4 Galois-invariant reps {0, 1, phi, 1-phi}, max M(r) = phi = 1.6180):
+     Exact 1-step Minkowski descent theorem for u in {+-phi, +-(1-phi)}:
+       M(T_u(alpha)) <= (phi/2)*(M(alpha)+1) < M(alpha)  for ALL M(alpha) > phi^3 = 2*phi+1 = 4.236068!
+       (L^1 gauge: ||T_u(alpha)||_1 <= (phi/2)||alpha||_1 + sqrt(5)/2 < ||alpha||_1 for ||alpha||_1 > phi^2*sqrt(5) = 5.8541)
+     Exact finite attractor box {M(alpha) <= phi^3} contains ONLY 35 lattice points!
+  u=-1                      : box[-10..10]^2 ->   0 esc (max|s_min|=0.00), 1 cycles [L=1:(0, 0)]
+  u=+1                      : box[-10..10]^2 ->   0 esc (max|s_min|=0.00), 4 cycles [L=1:(0, 0), L=1:(0, 1), L=1:(1, -1), L=1:(1, 0)]
+  u=-phi                    : GLOBAL BOX (35 pts) -> 0 esc, max_step= 6, 1 cycles [L=1:(0, 0)]
+  u=+phi                    : GLOBAL BOX (35 pts) -> 0 esc, max_step= 3, 5 cycles [L=1:(0, -1), L=1:(0, 0), L=1:(1, 1), L=1:(1, 2), L=2:(0, 1)]
+  u=1-phi (conj +phi)       : GLOBAL BOX (35 pts) -> 0 esc, max_step= 3, 5 cycles [L=1:(-1, 1), L=1:(0, 0), L=1:(2, -1), L=1:(3, -2), L=2:(1, -1)]
+  u=phi-1 (conj -phi)       : GLOBAL BOX (35 pts) -> 0 esc, max_step= 6, 1 cycles [L=1:(0, 0)]
+  u=phi^2=1+phi (M=2.618>2) : box[-10..10]^2 ->  45 esc (max|s_min|=0.59), 9 cycles [L=1:(-1, -1), L=1:(0, -1), L=1:(0, 0), L=1:(1, 0), L=3:(1, 1)]
+  [VERIFIED]: u = -phi and u = phi-1 contract GLOBALLY on all of Z[phi] to UNIQUE {0}!
+              u = +phi and u = 1-phi have EXACT Galois-conjugate 5-cycle sets (sigma_2(a+b*phi) = (a+b)-b*phi)!
+
+(2B) Z[sqrt(2)] (fundamental unit eps = 1+sqrt(2) = 2.4142 > 2, |sigma_2(eps)| = 0.4142):
+     pi = 2: avg drift = (1/2)^(1/4) * ((1+sqrt(2))/2)^(3/4) = 0.9684 < 1 (subcritical)
+  pi=2, u=-1            :   0 esc,  1 cycles (max_L=1) [L=1:(0, 0)]
+  pi=2, u=1+sqrt(2)     :   0 esc,  8 cycles (max_L=23) [L=1:(-3, -2), L=1:(-2, -1), L=1:(-1, -1), L=1:(0, 0), L=3:(1, 1)]
+  pi=2, u=1-sqrt(2)     :   0 esc,  5 cycles (max_L=4) [L=1:(-1, 1), L=1:(0, 0), L=1:(1, 0), L=1:(2, -1), L=4:(-8, 6)]
+  [CHIRAL GALOIS ASYMMETRY]: u=1+sqrt(2) has 8 cycles vs u=1-sqrt(2) has 5 cycles (broken by rep 1+sqrt(2) != 1-sqrt(2))!
+     pi = sqrt(2) (reps {0,1}): avg drift = (1/sqrt(2))^(1/2)*((1+sqrt(2))/sqrt(2))^(1/2) = 1.0987 > 1 (supercritical!)
+  pi=sq2, u=1+sqrt(2)   : 152/441 esc! max|s_min|=1.000, max(|s_max|/|s_min|)=1.66e+06, 8 cycles
+  pi=sq2, u=1-sqrt(2)   : 301/441 esc! max|s_min|=0.554, max(|s_max|/|s_min|)=2.71e+06, 2 cycles
+
+(2C) Z[sqrt(3)] (pi = 2, fundamental unit eps = 2+sqrt(3) = 3.7321 > 2, |sigma_2(eps)| = 0.2679):
+     HYPERBOLIC 1D ESCAPE MANIFOLD THEOREM (1-line proof):
+       u=2+sqrt(3): |sigma_2(T(a))| <= ((2-sqrt(3))|sigma_2(a)| + sqrt(3))/2 < |sigma_2(a)| for ALL |sigma_2| > 1.0000!
+       u=2-sqrt(3): |sigma_1(T(a))| <= ((2-sqrt(3))|sigma_1(a)| + (1+sqrt(3)))/2 < |sigma_1(a)| for ALL |sigma_1| > 1+1/sqrt(3) = 1.5774!
+  u=-1          :   0/441 esc (global contraction!), 1 cycles
+  u=+1          :   0/441 esc (global contraction!), 4 cycles
+  u=2+sqrt(3)   : 322/441 esc! max|s_min|=0.99870 <= exact 1.00000, max(|s_max|/|s_min|)=5.84e+06, 5 cycles
+  u=2-sqrt(3)   : 286/441 esc! max|s_min|=1.56552 <= exact 1.57735, max(|s_max|/|s_min|)=3.04e+06, 5 cycles
+
+==============================================================================
+[CK3] PHYSICAL-SPACE PEAK & PARETO T^{-2} TAIL ANATOMY OF h_m (m = 4..12)
+==============================================================================
+
+(3A) Exact h_m Peak Growth at y = -1 (mod 3^m) vs -1/2 vs Dyadic {2^k} & Pareto Tail P(h_m >= T):
+   m   h_m(-1) ratio/1.5  h_m(-1/2)  max_2^k     P>=2     P>=5    P>=10     P>=20 T^2*P(10)
+   4     5.489       ---     0.2411   5.4889  0.13580  0.01235  0.00000  0.000000    0.0000
+   5     8.263   1.00366     0.2389   6.1607  0.10700  0.02469  0.00000  0.000000    0.0000
+   6    12.424   1.00234     0.2151   9.3407  0.11660  0.02332  0.00137  0.000000    0.1372
+   7    18.667   1.00166     0.1936  14.0471  0.12117  0.01829  0.00366  0.000000    0.3658
+   8    28.038   1.00132     0.1742   8.7543  0.11096  0.02286  0.00564  0.001372    0.5639
+   9    42.088   1.00075     0.1594   8.2721  0.11030  0.02119  0.00432  0.000508    0.4318
+  10    63.170   1.00059     0.1479   7.2213  0.11060  0.02080  0.00510  0.000965    0.5097
+  11    94.797   1.00045     0.1343   6.3244  0.10801  0.02256  0.00579  0.001140    0.5792
+  12   142.232   1.00026     0.1250   6.3336  0.10814  0.02189  0.00518  0.001044    0.5180
+
+  Top-5 residues of h_12 (N = 3^12 = 531,441):
+    y = 531440 (y - 3^12 =      -1, y/3^12 = 0.999998, y mod 27 = 26): h_12(y) = 142.2320
+    y = 393659 (y - 3^12 = -137782, y/3^12 = 0.740739, y mod 27 = 26): h_12(y) = 107.0121
+    y =  59048 (y - 3^12 = -472393, y/3^12 = 0.111109, y mod 27 = 26): h_12(y) = 106.9883
+    y = 439586 (y - 3^12 =  -91855, y/3^12 = 0.827159, y mod 27 = 26): h_12(y) = 106.9474
+    y = 470204 (y - 3^12 =  -61237, y/3^12 = 0.884772, y mod 27 = 26): h_12(y) = 106.7508
+
+(3B) Exact ||Delta_{m+1}||_p / ||Delta_m||_p (m = 10 -> 11 -> 12) vs Decoupled-Resolvent Law R_dec(p):
+     EXACT 3-LINE ANALYTIC MECHANISM FOR p_c == 2.000 (BOTH K_2 AND K_3^{Syr}!):
+       1. K_2 = (I - (1/4) T_4)^{-1} B, where B has EXACT L^p norm ||B f||_p^p = (3^{p-1}(1+2^p)/4^p) ||f||_p^p.
+       2. Worst-case (Barriers 15-19, coherent T_4 piling): Minkowski factor (1 - 1/4)^{-p} = (4/3)^p
+            => ||K_2||_p >= M_1(p)^{1/p} = ((1 + 2^p) / 3)^{1/p} > 1 for ALL p > 1!
+       3. Decoupled T_4 shifts (physical Delta_m): factor (1 - 4^{-p})^{-1} cancels (1 + 2^p)/(4^p - 1) = 1/(2^p - 1)!
+            => R_dec(p) := (3^{p-1} / (2^p - 1))^{1/p}  (IDENTICAL for K_2 AND K_3^{Syr}!)
+            * R_dec(1) = 1, R_dec(2) = (3/3)^{1/2} == 1 EXACTLY, R_dec(p) < 1 STRICTLY for ALL p in (1, 2),
+              and R_dec(p) > 1 STRICTLY for ALL p > 2!
+       4. Equivalently in tail space: truncated Pareto P(h_m >= T) ~ C * T^{-2} up to T_max(m) ~ (3/2)^m
+          converges for p < 2, grows linearly (~ 2 C log(3/2) * m) at p = 2, and blows up for p > 2!
+
+      p ||D11||/||D10|| ||D12||/||D11||   R_dec(p)      diff  M_1(p)^(1/p)  ||h12||_p
+   1.10         0.92818         0.92983    0.97817  -0.04834       1.04341     1.0685
+   1.25         0.93770         0.93897    0.96365  -0.02468       1.09970     1.1838
+   1.50         0.95629         0.95700    0.96454  -0.00755       1.17652     1.4164
+   1.75         0.97768         0.97792    0.97952  -0.00159       1.23875     1.7127
+   1.90         0.99143         0.99145    0.99144  +0.00001       1.27109     1.9278
+   2.00         1.00082         1.00072    1.00000  +0.00072       1.29099     2.0889
+   2.10         1.01032         1.01010    1.00883  +0.00127       1.30975     2.2653
+   2.25         1.02462         1.02427    1.02233  +0.00194       1.33600     2.5603
+   2.50         1.04818         1.04766    1.04481  +0.00286       1.37550     3.1380
+
+  E[h_m^2] increments (m=8..12): [0.2804, 0.2809, 0.2814, 0.2818] -> slope = 0.2818/step
+  Exact Pareto constant C = slope / (2 log(3/2)) = 0.3475 (order-1 match to empirical T^2 P(h_12 >= T) ~ 0.42..0.55!)
+
+==============================================================================
+[CK4] EXACT COMBINATORICS OF 3*Phi(n) & e_first(n) (J(n) DENOM) FOR n = 1..5000
+==============================================================================
+
+(4A) [CRITICAL TRAP FLAGGED]: 3*Phi(n) is STRICTLY INJECTIVE on n = 1..5000 (5000/5000 distinct values)!
+     Proof: Phi: Z_2 -> Z_2 encodes the complete infinite parity vector of n, hence is injective on Z_2.
+     Therefore 3*Phi(n) == 3*Phi(n+1) NEVER occurs (0 adjacent equalities)!
+
+(4B) Longest Contiguous Equal-(sigma_inf, o_inf) [Simultaneous Arrival] & Equal-e_first Runs (n = 1..5000):
+  Equal (sigma_inf, o_inf) run: L = 14 on [2987..3000]  (sigma=34, o=14, e_first=19)
+  Equal (sigma_inf, o_inf) run: L = 13 on [3982..3994]  (sigma=36, o=15, e_first=20)
+  Equal (sigma_inf, o_inf) run: L = 10 on [4722..4731]  (sigma=41, o=18, e_first=22)
+  Equal (sigma_inf, o_inf) run: L =  9 on [1680..1688]  (sigma=30, o=12, e_first=17)
+  Equal (sigma_inf, o_inf) run: L =  9 on [1991..1999]  (sigma=35, o=15, e_first=19)
+  [VERIFIED on [2987..3000]]: ALL 14 share exact den(J(n)) = 3^19 = 1,162,261,467, with 14/14 DISTINCT J(n) numerators!
+    (e.g. J(2987) = -55498879892/3^19, J(2988) = -47662073759/3^19)
+  Longest equal-e_first(n) run: L = 14 on [2987..3000] (e_first = 19)
+
+(4C) Normalized Magnitude |3*Phi(n)| / 2^{sigma_inf(n)} & Mod 3^k Distribution (n = 1..5000):
+  |3*Phi(n)| / 2^{sigma_inf}: min = 0.718750 (EXACT 23/32), mean = 0.803289, max = 1.000000 (EXACT 1)
+  EXACT 3-LINE SHARP GLOBAL THEOREM (8->4->2->1 forced, and 3|3*2^k has NO odd preimage!):
+    3*Phi(n) < 0 AND 23/32 <= |3*Phi(n)| / 2^{sigma_inf(n)} <= 1 for EVERY converging n >= 1,
+    with equality 23/32 IFF n = 3*2^k (11 hits <= 5000) and equality 1 IFF n = 2^k (13 hits <= 5000)!
+  mod 3  (2 units):   [0, 2536, 2464]  (exact 0 on 3Z!)
+  mod 9  (6 units):   [0, 847, 805, 0, 834, 829, 0, 855, 830]
+  mod 27 (18 units):  min=250, max=320, exp=277.8, chi2=18.83 (df=17), non-units=0
+
+(4D) Exact 2-Line Theorem & Scaling of e_first(n) (J(n) Denominator = 3^{e_first(n)}):
+  THEOREM (verified 500/500 against exact Fraction J(n)):
+    e_first(1) = e_first(2) = 0, and e_first(n) == e_even(n) - 1 == sigma_inf(n) - o_inf(n) - 1  for ALL n >= 3!
+  n = 3..5000: min=1, median=23.0, mean=25.13, max=62 (at n=3711)
+  OLS fit: e_first(n) ~ 3.6898 * log(n) + (-2.6217)  (Terras heuristic 1/log(4/3) = 3.4761 * log(n))
+
+[ALL ASSERTIONS PASSED] Total runtime: 0.55s

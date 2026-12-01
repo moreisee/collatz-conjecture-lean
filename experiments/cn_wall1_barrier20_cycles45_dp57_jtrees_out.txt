@@ -1,0 +1,105 @@
+==================================================================================
+[CN1] WALL-1 CLOSURE PROBE & BARRIER 20 (MOD 3^d COSET-MINKOWSKI/KL NO-GO)
+==================================================================================
+
+(1A) Actual Kesten-Lyapunov Ratio kappa_m(p) = [C_m/(1-4^-p)] / [(1-R_dec^p) M_{m-1}] (K_2 & Syr):
+     EXACT RELATION: M_m(p) > M_{m-1}(p) <==> kappa_m(p) > 1; M_m(p) -> M_inf(p) <==> kappa_m(p) -> 1^+!
+       p  R_dec^p |  K2 k_6  K2 k_10  K2 k_12 |  Syr k_6  Syr k_10  Syr k_12
+   1.050  0.98686 |  1.1639   1.0869   1.0665 |   1.2002    1.1003    1.0758
+   1.150  0.96720 |  1.2250   1.1221   1.0945 |   1.2728    1.1402    1.1072
+   1.250  0.95477 |  1.3082   1.1715   1.1342 |   1.3708    1.1957    1.1514
+   1.333  0.94895 |  1.4017   1.2285   1.1806 |   1.4800    1.2593    1.2026
+   1.400  0.94682 |  1.4988   1.2889   1.2304 |   1.5928    1.3265    1.2573
+   1.500  0.94729 |  1.7003   1.4171   1.3370 |   1.8256    1.4682    1.3740
+   1.650  0.95511 |  2.2417   1.7720   1.6367 |   2.4461    1.8577    1.6993
+
+(1B) BARRIER 20 (5-Line Collatz-Wielandt No-Go Theorem for ALL Finite-d mod 3^d L^p Bounds):
+     PROOF: Plug x := h_d > 0 into Phi_{d,p}^{Mink}. By strict convexity of t -> t^p (p > 1) and
+     P_{d-1}(h_d) = h_{d-1}, (B_p(h_d^p))^{1/p} >= B h_{d-1} (strictly > on non-constant fibers).
+     Applying the positive resolvent (I - (1/4)T_4)^{-1} gives (Phi_{d,p}^{Mink} h_d)(c) > h_d(c) for ALL c,
+     so Collatz-Wielandt forces rho_KL(d,p) >= rho_Mink(d,p) >= min_c (Phi h_d)(c)/h_d(c) > 1 (forall d>=1, p>1)!
+
+  mode     p  d  3^d  CW min(Phi h_d/h_d)  rho_Mink(d,p)  rho_KL(d,p)
+    K2  1.10  1    3             1.016464       1.016464     1.023008
+    K2  1.10  2    9             1.008246       1.011146     1.017668
+    K2  1.10  4   81             1.000880       1.006314     1.013116
+    K2  1.10  6  729             1.000123       1.004137     1.010952
+    K2  1.25  1    3             1.039792       1.039792     1.051608
+    K2  1.25  2    9             1.020604       1.027611     1.038950
+    K2  1.25  4   81             1.002205       1.016243     1.027796
+    K2  1.25  6  729             1.000309       1.010831     1.022309
+    K2  1.50  1    3             1.075134       1.075134     1.087641
+    K2  1.50  2    9             1.041087       1.054131     1.065407
+    K2  1.50  4   81             1.004426       1.033910     1.044891
+    K2  1.50  6  729             1.000619       1.023421     1.034139
+   Syr  1.10  1    3             1.043406       1.043406     1.047854
+   Syr  1.10  3   27             1.008246       1.011146     1.017668
+   Syr  1.10  5  243             1.000880       1.006314     1.013116
+   Syr  1.25  1    3             1.099698       1.099698     1.108582
+   Syr  1.25  3   27             1.020604       1.027611     1.038950
+   Syr  1.25  5  243             1.002205       1.016243     1.027796
+   Syr  1.50  1    3             1.176520       1.176520     1.187441
+   Syr  1.50  3   27             1.041087       1.054131     1.065407
+   Syr  1.50  5  243             1.004426       1.033910     1.044891
+  [EXACT SYMMETRY]: rho_Mink^{Syr}(d+1, p) == rho_Mink^{K2}(d, p) & rho_KL^{Syr}(d+1, p) == rho_KL^{K2}(d, p) IDENTICALLY!
+  [WALL-1 ARCHITECTURAL LESSON]: Because M_m(p) strictly INCREASES (1 = M_0 < M_1 < ... -> M_inf), NO
+    homogeneous L^p contraction (even at arbitrarily fine mod 3^d!) can prove M_m(p) < inf. ONLY an
+    AFFINE (L^p + O(L^1)) bound C_m(p) <= eps*M_m(p) + O(1) with eps < (1-4^-p)(1-R_dec^p) can close Wall 1!
+
+==================================================================================
+[CN2] NEXT-FRONTIER ZERO-PNT m-CYCLE FEASIBILITY (9x+-1 m=5, 11x+-1 m=4, 13x+-1 m=4)
+==================================================================================
+
+  Target                                 K_max  K_sm  #br  T_max+  st+  T_max-  st- Cycles <= 20k
+  9x+-1 m=5 (FamA, 0 new LF)            24,575  2102    2     842   21   8,181   28 {1} for -, EMPTY for +
+  11x+-1 m=4 (Route-C 3->11)   61,635,535,345,983   515    6     622   18      49   15 BOTH EMPTY!
+  13x+-1 m=4 (Route-C 3->13)   92,379,593,827,926   904    3   2,851   25     136   18 BOTH EMPTY!
+
+  [TWO ZERO-set_option LEAN MODULE BLUEPRINTS]:
+    * Module A (ZERO new linear forms! Uses ONLY committed FamA + EffectiveLog2357):
+      9x +- 1 (m=1..5, T_max <= 8,181, <= 28 steps) + 7x - 1 (m=6, 7, T_max^- <= 6,837, EMPTY!) + 3x + 1 (m=7, T_max^+ = 6,847)!
+    * Module B (Parameterized Route-C ZeroEstimate(p) + RealInterpDet, 0 complex analysis):
+      11x +- 1 (m=1..4, T_max <= 622, BOTH EMPTY!) + 13x +- 1 (m=1..4, T_max <= 2,851, BOTH EMPTY!)
+
+==================================================================================
+[CN3] EXACT 3x+1 DP WIDTH HORIZONS & SUPERCRITICAL 5x+1 / 7x+1 STOPPING MOMENTS
+==================================================================================
+
+(3A) 3x+1 Universal Pure-N DP Horizons Certifying Width < w Simultaneously for ALL mod 3, 4, 6 Residues:
+  width < 0.05 : minimal pure-N K = 13 (exact tail = 4.479980e-02, exact 72 branch ops!)
+  width < 0.01 : minimal pure-N K = 32 (exact tail = 9.626961e-03, exact 400 branch ops!)
+  width < 0.001: minimal pure-N K = 72 (exact tail = 9.848151e-04, exact 1960 branch ops!)
+  K=32 certified mod 3 brackets (w=0.00963 < 1/100): r=0:[0.0255,0.0351], r=1:[0.6162,0.6258], r=2:[0.3487,0.3583]
+  K=32 certified mod 4 brackets (w=0.00963 < 1/100): r=0:[0.1114,0.1210], r=1:[0.5779,0.5876], r=2:[0.2670,0.2766], r=3:[0.0340,0.0437]
+
+(3B) High-Precision Supercritical Stopping Moments for 5x+1 (K=4500) & 7x+1 (K=1200):
+  5x+1 (K=4500, tail_diff<1.78e-21):
+    r_5 = P(sigma < inf)   = 0.8239742154378773048709
+    p_inf(5) = P(escape)   = 0.1760257845621226951290
+    P(sigma odd | < inf)  = 0.9235219532410820884412
+    E[sigma_coeff | <inf] = 5.5599679272791364333462
+  7x+1 (K=1200, tail_diff<8.53e-23):
+    r_7 = P(sigma < inf)   = 0.6992486469049974242844
+    p_inf(7) = P(escape)   = 0.3007513530950025757155
+    P(sigma odd | < inf)  = 0.9360968854761342078035
+    E[sigma_coeff | <inf] = 2.5932849625141036260989
+
+==================================================================================
+[CN4] EXACT CLOSED FORMS OF 3*Phi(n) & J(n) ON 5 INFINITE PREIMAGE FAMILIES
+==================================================================================
+
+  UNIVERSAL BACKWARDS-TREE LAWS (100% EXACT ON ALL k, m):
+    * Even lift (x -> 2^m x):      3*Phi(2^m x) == 2^m * (3*Phi(x)),  J(2^m x) == -1 + (2/3)^m * (J(x) + 1) -> -1!
+    * Odd climb (2^k - 1 -> 3^k-1): 3*Phi(2^k - 1) == 3(2^k - 1) + 2^k * 3*Phi(3^k - 1),  J(2^k - 1) == 2^k * J(3^k - 1)!
+
+  EXACT CLOSED FORMS (verified k = 1..9 against exact Fraction J(n)):
+    1. n = 2^k (k>=1):          3*Phi = -2^k,              J = (2^k - 3^{k-1}) / 3^{k-1}           -> -1
+    2. n = 3 * 2^k (k>=0):      3*Phi = -23 * 2^k,         J = (5 * 2^k - 3^{k+2}) / 3^{k+2}       -> -1
+    3. n = (4^k - 1)/3 (k>=2):  3*Phi = 3 - 4^k,           J = (4^k - 2 * 9^{k-1}) / 3^{2k-2}      -> -2
+    4. n = 2(4^k-1)/3 (k>=2):   3*Phi = 2(3 - 4^k),        J = (2*4^k - 5*9^{k-1}) / 3^{2k-1}      -> -5/3
+       [TRAP FLAGGED]: (2*4^k - 1) === 1 (mod 3) is NEVER divisible by 3; the integer family is 2(4^k - 1)/3!
+    5. n = (2^k - 1)*2^m:       J((2^k-1) 2^m) = -1 + (2/3)^m * (2^k * J(3^k - 1) + 1)  (reduces to chaotic J(3^k - 1)!)
+  [LOCALIZATION INVARIANT]: CollatzConjecture <=> forall n > 0, J(n) in Z[1/3] holds algebraically along every
+    backwards branch via the Z[1/3]-affine semigroup <x -> (2x - 1)/3, x -> 2x> generated from J(1) = 2!
+
+[ALL ASSERTIONS PASSED] Total runtime: 1.82s

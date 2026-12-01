@@ -1,0 +1,115 @@
+==========================================================================================
+[CT1] EXACT K_2^* Delta_m ADJOINT ACTION, K_2^* K_2 EXPANSION, & ||K_2^k|_{L^2_0}||_2
+==========================================================================================
+
+(1A) Exact Operator Expansion of K_2^* K_2 & Adjoint Action K_2^* Delta_m (m = 3..12):
+  EXACT IDENTITIES (verified < 1e-14 on L^2(Z_3)):
+    1. B^* B == (15/16) I  ==>  diagonal of K_2^* K_2 is (16/15)*(15/16) I == I EXACTLY!
+    2. K_2^* K_2 == I + (1/10)(U_2 + U_2^{-1}) + (1/40)(U_4 + U_4^{-1}) + ...  (U_2 f(x) = f(2x+1))!
+    3. P_{m-2}(K_2^* Delta_m) == 0 IDENTICALLY (g in V_{m-2} => K_2 g in V_{m-1} _|_ Delta_m)!
+    4. White-noise prediction for orthogonal leakage: 2*(1/10)^2 + 2*(1/40)^2 = 2.000% + 0.125% = 2.125%!
+
+   m ||K2* D_m||/||D_m|| alpha=<K2*Dm,Dm-1>/||.||^2 ||K2* D_m - D_{m-1}||^2  orth_frac   align%
+   3            1.020004                   1.005719                0.009671     3.334%   96.67%
+   4            1.016491                   1.002802                0.008508     2.947%   97.05%
+   5            1.013947                   1.001405                0.007464     2.595%   97.40%
+   6            1.011737                   0.998547                0.007001     2.449%   97.55%
+   7            1.012805                   1.000923                0.006947     2.423%   97.58%
+   8            1.012579                   1.001584                0.006646     2.315%   97.69%
+   9            1.012313                   1.001561                0.006512     2.266%   97.73%
+  10            1.012157                   1.001671                0.006402     2.225%   97.78%
+  11            1.012025                   1.001651                0.006344     2.201%   97.80%
+  12            1.011811                   1.001436                0.006291     2.181%   97.82%
+
+(1B) Direct Exact SVD Comparison ||K_2^k|_{V_d^0}||_2 vs ||h_k||_2 (d = 1..5, k = 1..6):
+  ||h_k||_2 (== ||K_2^k||_2): k1:1.1339 k2:1.2501 k3:1.3569 k4:1.4562 k5:1.5493 k6:1.6369
+  d=1 (dim=  3) ZERO (SVD):   k1:1.0778 k2:1.1285 k3:1.1658 k4:1.1889 k5:1.2055 k6:1.2182
+  d=2 (dim=  9) ZERO (SVD):   k1:1.0981 k2:1.1630 k3:1.2076 k4:1.2411 k5:1.2648 k6:1.2831
+  d=3 (dim= 27) ZERO (SVD):   k1:1.1102 k2:1.1761 k3:1.2256 k4:1.2638 k5:1.2933
+  d=4 (dim= 81) ZERO (SVD):   k1:1.1131 k2:1.1808 k3:1.2377 k4:1.2851
+  d=5 (dim=243) ZERO (SVD):   k1:1.1167 k2:1.1892 k3:1.2554
+  [CT1 VERDICT]: ||K_2^k|_{V_d^0}||_2 increases STRICTLY with d toward ||h_k||_2 (via dyadic packets!), while K_2^* D_m
+    stays 100% in V_{m-1} ominus V_{m-2} with 97.82% alignment to D_{m-1} and 2.18% white-noise leakage!
+
+==========================================================================================
+[CT2] DEEP-k CONSECUTIVE COALESCENCE DENSITY (k = 3..24) & LEAN CertTrie FEASIBILITY
+==========================================================================================
+
+   k        2^k | c_k^(2) count   c_k^(2)   Delta_k |   c_k^(3) |   c_k^(4) | milestone
+   3          8 |             1  0.125000       --- |  0.000000 |  0.000000 | 
+   5         32 |             8  0.250000       --- |  0.031250 |  0.000000 | 
+  10      1,024 |           351  0.342773       --- |  0.097656 |  0.016602 | 
+  15     32,768 |        12,450  0.379944       --- |  0.137817 |  0.043213 | committed (>3/8, c3>1/8)
+  16     65,536 |        25,241  0.385147 +0.005203 |  0.143768 |  0.047775 | 
+  17    131,072 |        51,105  0.389900 +0.004753 |  0.149185 |  0.051933 | 
+  18    262,144 |       103,358  0.394279 +0.004379 |  0.154186 |  0.055859 | 
+  19    524,288 |       208,840  0.398331 +0.004051 |  0.158796 |  0.059490 | 
+  20  1,048,576 |       421,643  0.402110 +0.003779 |  0.163098 |  0.062920 | FIRST c2 > 2/5 (40%)!
+  21  2,097,152 |       850,737  0.405663 +0.003553 |  0.167136 |  0.066158 | FIRST c3 > 1/6!
+  22  4,194,304 |     1,715,546  0.409018 +0.003355 |  0.170948 |  0.069244 | 
+  23  8,388,608 |     3,457,791  0.412201 +0.003183 |  0.174562 |  0.072188 | 
+  24 16,777,216 |     6,966,495  0.415235 +0.003035 |  0.178003 |  0.075009 | FIRST c4 > 3/40!
+
+  Exact CertTrie Node Counts vs Sparse Coalescing-Leaf Compression (k = 10, 15, 20):
+    k=10: full_CertTrie=    1,405 nodes (branches=    702, skip=    673) | SPARSE coal_leaves ONLY =    30 (mass=351/1,024 EXACT!)
+    k=15: full_CertTrie=   41,513 nodes (branches= 20,756, skip= 20,318) | SPARSE coal_leaves ONLY =   439 (mass=12,450/32,768 EXACT!)
+    k=20: full_CertTrie=1,271,141 nodes (branches=635,570, skip=626,933) | SPARSE coal_leaves ONLY = 8,638 (mass=421,643/1,048,576 EXACT!)
+  [CT2 HONEST VERDICT]: Increment decay Delta_k ~ 0.003035 * (24/k)^1.12 pushes c_k^(2) > 1/2 out to k_* ~ 86
+    (NOT <= 20 — exhaustive CertTrie for 1/2 is infeasible!). Next realistic Lean milestone: c_20^(2) > 2/5 via ONLY 8,638 sparse leaves (147x compression)!
+
+==========================================================================================
+[CT3] CYCLE SWEEP ACROSS ODD a in {31..49} (x_0 <= 20,000) & B = 6 ROUTE-C EXTENSION
+==========================================================================================
+
+(3A) Exhaustive Cycle Sweep in x_0 <= 20,000 Across ALL 10 Odd Moduli a in {31, 33, ..., 49} (20 Signs):
+  Non-empty signs in x_0 <= 20,000: [('31x + 1', [(1,)]), ('33x - 1', [(1,)])]
+  ALL OTHER 18 SIGNS (31-, 33+, and BOTH signs of 35, 37, 39, 41, 43, 45, 47, 49) are 100% EMPTY (0 cycles of ANY length!)
+
+(3B) Uniform Route-C Check for 31 (B=5, C4=375k) & First B=6 Moduli 33, 37 (C4=540k, k>=2^50), m = 1..3:
+  a=31 (B=5, C4=375,000) m=1: K_sm=  3 (3 br) -> T_max+=   1, T_max-=   0
+  a=31 (B=5, C4=375,000) m=2: K_sm= 45 (3 br) -> T_max+=  12, T_max-=   3
+  a=31 (B=5, C4=375,000) m=3: K_sm=381 (3 br) -> T_max+= 526, T_max-=  21
+  a=33 (B=6, C4=540,000) m=1: K_sm=  7 (3 br) -> T_max+=   0, T_max-=   1
+  a=33 (B=6, C4=540,000) m=2: K_sm= 60 (3 br) -> T_max+=  41, T_max-=   4
+  a=33 (B=6, C4=540,000) m=3: K_sm=293 (6 br) -> T_max+=  61, T_max-=  18
+  a=37 (B=6, C4=540,000) m=1: K_sm=  5 (3 br) -> T_max+=   0, T_max-=   0
+  a=37 (B=6, C4=540,000) m=2: K_sm= 53 (3 br) -> T_max+=   4, T_max-=  12
+  a=37 (B=6, C4=540,000) m=3: K_sm=368 (3 br) -> T_max+= 137, T_max-=  26
+
+==========================================================================================
+[CT4] GENERALIZED J^{(a)} CONJUGACY & MERSENNE a*Phi_a INTEGRALITY DICHOTOMY (a = 5, 7)
+==========================================================================================
+
+(4A) CRITICAL TRAP CAUGHT & EXACT MERSENNE a*Phi_a INTEGRALITY + J^{(a)}(1) UNIQUENESS THEOREM:
+  * For odd a >= 3, 1 enters {1} via a 1-cycle (period s, 2^s - 1 == a) IFF a = 2^s - 1 is MERSENNE!
+    - a = 5 (non-Mersenne!): {1}-cycle is 1->3->8->4->2->1 (period 5, 2^5-1 = 31 != 5), so 5*Phi_5(1) = -15/31 NOT in Z!
+      Instead: n -> 1 under 5x+1 ==> 31*Phi_5(n) in Z \ 31Z, and J^{(5)}(n) in (1/31) Z[1/5] cap Z_2 (J^{(5)}(1) = -52/31)!
+      Cycle {13,33,83} (period 7): 127*Phi_5(13) = -7 in Z, J^{(5)}(13) = -232/71 in (1/71) Z[1/5]!
+      Cycle {17,43,27} (period 7): 127*Phi_5(17) = -19 in Z, J^{(5)}(17) = -132/71 in (1/71) Z[1/5]!
+    - a = 7 (Mersenne 2^3-1!): {1}-cycle is 1->4->2->1 (period 3, 2^3-1 == 7), so 7*Phi_7(n) in Z \ 7Z IS EXACT INTEGER
+      for EVERY 7x+1-convergent n! Yet J^{(7)}(1) = -18/41 < 0 not in Z (den = 7^2 - 2^3 = 41)!
+    - UNIQUENESS OF a = 3: Among ALL Mersenne a = 2^s - 1, a^{s-1} - 2^s = -1 (unit!) ONLY at s = 2 (a = 3),
+      so a = 3 is UNIQUE where J^{(a)}(1) = +2 > 0 in Z and J^{(a)}(n) in Z[1/a] for all convergent n!
+
+  5x + 1 in n in [1..50]: 26 periodic starts (basins={1: 15, 13: 7, 17: 4}), 16/16 g_0-conjugacy pairs VERIFIED:
+    n= 1 (basin { 1}, per=5): Phi=    -3/31, 5*Phi=   -15/31, 31*Phi=       -3, J^{(5)}=        -52/31
+    n= 2 (basin { 1}, per=5): Phi=    -6/31, 5*Phi=   -30/31, 31*Phi=       -6, J^{(5)}=        -27/31
+    n= 3 (basin { 1}, per=5): Phi=   -17/31, 5*Phi=   -85/31, 31*Phi=      -17, J^{(5)}=        -26/31
+    n= 4 (basin { 1}, per=5): Phi=   -12/31, 5*Phi=   -60/31, 31*Phi=      -12, J^{(5)}=        -17/31
+    n= 8 (basin { 1}, per=5): Phi=   -24/31, 5*Phi=  -120/31, 31*Phi=      -24, J^{(5)}=        -13/31
+    n=13 (basin {13}, per=7): Phi=   -7/127, 5*Phi=  -35/127, 31*Phi= -217/127, J^{(5)}=       -232/71
+    n=17 (basin {17}, per=7): Phi=  -19/127, 5*Phi=  -95/127, 31*Phi= -589/127, J^{(5)}=       -132/71
+    n=27 (basin {17}, per=7): Phi=  -25/127, 5*Phi= -125/127, 31*Phi= -775/127, J^{(5)}=        -82/71
+    n=15 (basin { 1}, per=5): Phi= -2021/31, 5*Phi=-10105/31, 31*Phi=    -2021, J^{(5)}=  -92422/96875
+
+  7x + 1 in n in [1..50]: 14 periodic starts (basins={1: 14}), 10/10 g_0-conjugacy pairs VERIFIED:
+    n= 1 (basin { 1}, per=3): Phi=     -1/7, 7*Phi=       -1, J^{(7)}=        -18/41
+    n= 2 (basin { 1}, per=3): Phi=     -2/7, 7*Phi=       -2, J^{(7)}=        -11/41
+    n= 4 (basin { 1}, per=3): Phi=     -4/7, 7*Phi=       -4, J^{(7)}=         -9/41
+    n= 5 (basin { 1}, per=3): Phi=   -221/7, 7*Phi=     -221, J^{(7)}=  -50678/98441
+    n= 8 (basin { 1}, per=3): Phi=     -8/7, 7*Phi=       -8, J^{(7)}=       -59/287
+    n= 9 (basin { 1}, per=3): Phi=    -57/7, 7*Phi=      -57, J^{(7)}=   -5638/14063
+    n=16 (basin { 1}, per=3): Phi=    -16/7, 7*Phi=      -16, J^{(7)}=     -405/2009
+    n=18 (basin { 1}, per=3): Phi=   -114/7, 7*Phi=     -114, J^{(7)}=  -25339/98441
+
+[ALL ASSERTIONS PASSED] Total runtime: 2.09s
