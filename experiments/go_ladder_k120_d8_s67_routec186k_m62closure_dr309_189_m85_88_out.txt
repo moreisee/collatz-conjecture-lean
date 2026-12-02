@@ -1,0 +1,43 @@
+====================================================================================================================
+REPORT GO: S_K LADDER K<=120 & FIRST d=+8 S_67 WITNESS, ROUTE-C 186K, m=62 CLOSURE/m=63, DR, & m<=88
+====================================================================================================================
+
+[GO1] ANALYTIC S_K CROSSING LADDER (K = 2..120), [1..20M] DELTA_o=0 HUNT, & FIRST d = +8 S_{67} WITNESS
+  * Analytic 4Z Crossing Ladder (K=2..120): {4: (32, 4.16448, 21), 8: (58, 8.05672, 37), 12: (85, 12.14698, 54), 16: (110, 16.05234, 70)}; K=120 bound=(120, 17.54452, 77)
+    - Unconditional theorems: d>=8 impossible <=57, d>=12 impossible <=84, d>=16 impossible <=109!
+  * Finite [1..20,000,000] x t<=220 Delta_o=0: 14 step-instances from ONLY 2 pairs ((311,291,+4)@t=56 & (9,534,459, 9,534,463)@t=43,o=28,val=24,797,141), 0 d>=8!
+  * First Explicit d=+8 Witness (Cauchy Beam K<=67, max_delta@64=7.87512<8): r1=143,295,685,806,159,055,079 (<2^67, mod64=39, mod128=103, mod1024=231), r2=r1+8!
+    - Exact S_67 merge (o=43, c1-c2=8*3^43=2,626,055,739,156,296,621,016) verified at off=0 (val=318,740,580,149,919,550,166) AND off=2^100, ending (1,1),(0,0),(1,0)!
+
+[GO2] ROUTE-C [58,003..62,001] (B=16/E=88, 2,000 MODULI = 12,000 CASES -> [3..62,001] = 186,000 CASES!)
+  * Route-C [58,003..62,001] (B=16/E=88, 2,000 mod = 12,000 cases -> [3..62,001] = 186,000 CASES!): 0/12,000 cycles (EMPTY!), 0 {1} hits
+    - E=88 SCALE60 closure: 111/2,000 <= SCALE55; 1,889/2,000 (94.45%) > SCALE55 ALL closed 0/2,000 > SCALE60!
+    - max CF a_i=511,939@a=60807, max_e=746, max_q=5.518e+29@a=60349, 359 new primes + 1641 comp (max_pf=20663); max K_sm=11,055, max_br=8, max_T=4,988 (61045x-1 (m=3)), max_st=21
+    - top_q=[(60349, '5.518e+29'), (59573, '2.835e+29'), (59763, '2.172e+29'), (58061, '1.735e+29'), (61561, '1.512e+29')]
+
+[GO3] UNBOUNDED m = 62 [23..31] CLOSURE, m = 63 [5..21], & EXACT DR [301..309](<=250), [271..279](<=500), [181..189](<=800)
+  * m=62 [23..31] (5 moduli -> [5..31] CLOSURE!): max_B_min=(45, '25x+1 (K=288)'), B>1=10, 0 primitive 62-cycles (sub=[], 0 {1})
+  * m=63 [5..21]  (9 moduli = 18 signs):        max_B_min=(149, '11x+1 (K=218)'), B>1=18, 0 primitive 63-cycles (sub=2: 2x 5x+1 3-cyc, 0 {1})
+  * DR (301x+-1 <=250): 301x+1 B_max=191(k=107,K=881) EMPTY; 301x-1 B_max=366(k=244,K=2009) EMPTY
+  * DR (303x+-1 <=250): 303x+1 B_max=69(k=37,K=305) EMPTY; 303x-1 B_max=88(k=218,K=1797) EMPTY
+  * DR (305x+-1 <=250): 305x+1 B_max=209(k=186,K=1535) EMPTY; 305x-1 B_max=140(k=95,K=784) EMPTY
+  * DR (307x+-1 <=250): 307x+1 B_max=2,437(k=248,K=2049) EMPTY; 307x-1 B_max=182(k=145,K=1198) EMPTY
+  * DR (309x+-1 <=250): 309x+1 B_max=155(k=221,K=1828) EMPTY; 309x-1 B_max=136(k=70,K=579) EMPTY
+  * DR (271x+-1 <=500): 271x+1 B_max=1,354(k=353,K=2853) EMPTY; 271x-1 B_max=861(k=280,K=2263) EMPTY
+  * DR (273x+-1 <=500): 273x+1 B_max=1,739(k=442,K=3577) EMPTY; 273x-1 B_max=1,503(k=345,K=2792) EMPTY
+  * DR (275x+-1 <=500): 275x+1 B_max=590(k=455,K=3687) EMPTY; 275x-1 B_max=3,686(k=213,K=1726) EMPTY
+  * DR (277x+-1 <=500): 277x+1 B_max=2,728(k=211,K=1712) EMPTY; 277x-1 B_max=631(k=466,K=3781) EMPTY
+  * DR (279x+-1 <=500): 279x+1 B_max=11,049(k=427,K=3469) EMPTY; 279x-1 B_max=660(k=282,K=2291) EMPTY
+  * DR (181x+-1 <=800): 181x+1 B_max=52(k=2,K=15) EXACT={(27, 611), (35, 99)}; 181x-1 B_max=17(k=767,K=5752) EMPTY
+  * DR (183x+-1 <=800): 183x+1 B_max=2,986(k=605,K=4547) EMPTY; 183x-1 B_max=1,653(k=223,K=1676) EMPTY
+  * DR (185x+-1 <=800): 185x+1 B_max=1,444(k=685,K=5159) EMPTY; 185x-1 B_max=11,025(k=239,K=1800) EMPTY
+  * DR (187x+-1 <=800): 187x+1 B_max=6,534(k=757,K=5713) EMPTY; 187x-1 B_max=397(k=64,K=483) EMPTY
+  * DR (189x+-1 <=800): 189x+1 B_max=7,083(k=731,K=5528) EMPTY; 189x-1 B_max=4,337(k=482,K=3645) EMPTY
+
+[GO4] COMPLETE m = 85, 86, 87, 88 [3..1,001] (1,000 SIGNS EACH -> CLOSING 1 <= m <= 88 ON [3..1,001]!)
+  * m=85 [3..1,001] (500 mod = 1,000 signs): max_B_min=(1061, '921x+1 (K=837)'), B>1=381/1,000, 0 prim 85-cycles (sub=[], fixed1_k0=6, x0=1=[])
+  * m=86 [3..1,001] (500 mod = 1,000 signs): max_B_min=(1117, '15x+1 (K=336)'), B>1=384/1,000, 0 prim 86-cycles (sub=2: 2x 181x+1 2-cyc, fixed1_k0=6, x0=1=('5x+1',215,2))
+  * m=87 [3..1,001] (500 mod = 1,000 signs): max_B_min=(3242, '5x-1 (K=202)'), B>1=387/1,000, 0 prim 87-cycles (sub=2: 2x 5x+1 3-cyc, fixed1_k0=6, x0=1=[])
+  * m=88 [3..1,001] (500 mod = 1,000 signs): max_B_min=(3183, '63x-1 (K=526)'), B>1=390/1,000, 0 prim 88-cycles (sub=2: 2x 181x+1 2-cyc, fixed1_k0=6, x0=1=('5x+1',220,2))
+
+ALL REPORT GO ASSERTIONS PASSED | elapsed = 4.07s (< 10.0s)

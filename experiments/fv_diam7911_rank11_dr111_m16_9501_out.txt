@@ -1,0 +1,36 @@
+======================================================================================================
+REPORT FV: d=7,9,11 INFINITE DIAMONDS & SUM=1.256, (11,3)/(9,4)/(6,5) RANKS, m=43/44 & DR, m=16 & ROUTE-C 9501
+======================================================================================================
+
+[FV1] INFINITE DIAMOND FAMILIES d = 7, 9, 11 (k <= 20) & CUMULATIVE MEASURE (1 <= d <= 11, k <= 12)
+  * d= 7: infinite lift verified (k<=20) | meas(k<=12)=0.049805 | first=['k=7:106(x1)', 'k=8:10(x2)', 'k=9:4(x4)']
+  * d= 9: infinite lift verified (k<=20) | meas(k<=12)=0.043945 | first=['k=7:104(x1)', 'k=8:8(x1)', 'k=9:26(x4)']
+  * d=11: infinite lift verified (k<=20) | meas(k<=12)=0.034668 | first=['k=8:42(x1)', 'k=9:24(x4)', 'k=10:12(x7)']
+  * Cumulative Constructive Measure sum_{d=1..11} mu(C_d, k<=12) = 1.256348 (> 1.0!): d=1:0.3604, d=2:0.2197, d=3:0.0994, d=4:0.1299, d=5:0.1206, d=6:0.0615, d=8:0.0718, d=10:0.0647
+
+[FV2] PRE-TAIL & TAIL RANK RECURRENCE ON (6, 5), (9, 4), & (11, 3)
+  * (6, 5)  t=5..11: rk=[16, 9, 5, 3, 2, 1, 1], #uniq=[32, 20, 11, 6, 3, 1, 1]
+  * (9, 4)  t=4..13: rk=[115, 60, 31, 16, 9, 5, 3, 2, 1, 1] (2r(u-1)-r(u) on d=2..5: [2,1,2,5]), #uniq=[230, 130, 69, 37, 20, 11, 6, 3, 1, 1]
+  * (11, 3) t=3..14: rk=[522, 261, 131, 66, 34, 17, 9, 5, 3, 2, 1, 1] (locks 2x doubling: 522==2*261!), #uniq=[931, 530, 269, 138, 72, 38, 20, 11, 6, 3, 1, 1]
+
+[FV3] UNBOUNDED m = 43 [21..31], m = 44 [5..21], & EXACT DR [111..119](<=250), [81..89](<=500)
+  * m=43 [21..31] (6 moduli -> [5..31] closure!): max_B_min=(66, '31x-1 (K=213)'), B>1=12, 0 primitive 43-cycles (sub=[], 0 {1})
+  * m=44 [5..21]  (9 moduli = 18 signs):       max_B_min=(78, '5x-1 (K=102)'), B>1=18, 0 primitive 44-cycles (sub=[], 0 {1})
+  * DR (111x+-1 <=250): 111x+1 B_max=455(k=180,K=1223) EMPTY; 111x-1 B_max=557(k=107,K=727) EMPTY
+  * DR (113x+-1 <=250): 113x+1 B_max=280(k=89,K=607) EMPTY; 113x-1 B_max=3,624(k=228,K=1555) EMPTY
+  * DR (115x+-1 <=250): 115x+1 B_max=3,573(k=233,K=1595) EMPTY; 115x-1 B_max=354(k=110,K=753) EMPTY
+  * DR (117x+-1 <=250): 117x+1 B_max=2,183(k=54,K=371) EMPTY; 117x-1 B_max=172(k=239,K=1642) EMPTY
+  * DR (119x+-1 <=250): 119x+1 B_max=87(k=238,K=1641) EMPTY; 119x-1 B_max=150(k=19,K=131) EMPTY
+  * DR (81x+-1 <=500): 81x+1 B_max=5,401(k=409,K=2593) EMPTY; 81x-1 B_max=2,849(k=256,K=1623) EMPTY
+  * DR (83x+-1 <=500): 83x+1 B_max=82(k=493,K=3143) EMPTY; 83x-1 B_max=441(k=8,K=51) EMPTY
+  * DR (85x+-1 <=500): 85x+1 B_max=3,370(k=149,K=955) EMPTY; 85x-1 B_max=1,831(k=469,K=3006) EMPTY
+  * DR (87x+-1 <=500): 87x+1 B_max=1,742(k=149,K=960) EMPTY; 87x-1 B_max=1,904(k=368,K=2371) EMPTY
+  * DR (89x+-1 <=500): 89x+1 B_max=946(k=433,K=2804) EMPTY; 89x-1 B_max=3,073(k=103,K=667) EMPTY
+
+[FV4] COMPLETE m = 16 CENSUS [3..1,501] (1,500 SIGNS) & ROUTE-C [9,003..9,501] ([3..9,501] = 28,500 CASES!)
+  * m=16 [3..1,501] (750 moduli = 1,500 signs): max_B_min=(441, '83x-1 (K=102)'), B>1=123/1,500, 0 primitive 16-cycles (sub=2: 2x 181x+1 2-cyc @ K=120, fixed1_k0=12, x0=1 extra ('5x+1', 40, 2, (1, 3)))
+  * Route-C [9,003..9,501] (B=14/E=82, 250 moduli = 1,500 cases -> [3..9,501] 28,500 CASES!): 0/1,500 cycles (EMPTY!), 0/750 > SCALE55
+    - max_e=727, max_q=3.606e+27@a=9405, 59 new primes + 191 comp (max_pf=3167); max K_sm=4141, max_br=7, max_T=468 (9061x-1 (m=3)), max_st=18
+    - top_q=[(9405, '3.606e+27'), (9337, '8.755e+26'), (9429, '6.684e+26'), (9153, '4.959e+26'), (9493, '4.688e+26'), (9343, '4.389e+26')]
+
+ALL REPORT FV ASSERTIONS PASSED | elapsed = 5.21s (< 10.0s)

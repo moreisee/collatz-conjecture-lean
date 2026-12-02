@@ -1,0 +1,44 @@
+====================================================================================================================
+REPORT GL: (59 mod 64, +4) S_34 THEOREM, ROUTE-C 150,000 CASES [3..50,001], m=59 CLOSURE/m=60, DR, & m=73..76
+====================================================================================================================
+
+[GL1] EXACT TRAJECTORY & ALGEBRAIC PROOF OF WHY (59 mod 64, +4) IS MINIMAL S_{34} SELF-COLLISION
+  * Step-by-step Proof Summary for Minimality of (59 mod 64, +4) & K_min = 34:
+    - s*=0 (2k->k) & s*=1 (4k+1->(3n+1)/4) always drop by step 2 => S_2={3} (4|d, d_min=4); mod 32 unique S_5 +4 pair is r===27 (mod 32)
+    - 64k+59 -> 96k+89 -> 144k+134 -> 72k+67 >= 9/8*n (k=0: 67/59=1.135593, >=1.13), lifting 27 mod 32 to (59,63) mod 64 (and 123 mod 128) vs '11111111+' climb!
+    - Analytic S_K Boundary Theorem: max_(S_K) (c1-c2)/3^o <= 3.95929 < 4 for ALL 2 <= K <= 31 (K=32 hits 4.16448, K=34=4.43815), unconditionally proving injectivity for K<=31!
+    - K_min=34 sharpness: 3^22=31,381,059,609 > 2^34=17,179,869,184 > 3^21=10,460,353,203; ALL 5/5 S_34 witnesses give c1-c2=4*3^22=125,524,238,436, terminal triad (1,1),(0,0),(1,0) at s=32..34, exact at off=2^52!
+    - Finite realization (311,291, 311,295): p1=110110110.. (min v1/n1=1.027486), p2=111111111.. (min v2/n2=1.388660), K=56 o=36, c1-c2=4*3^36=600,378,541,187,996,484!
+
+[GL2] ROUTE-C [46,003..50,001] (B=16/E=88, 2,000 MODULI = 12,000 CASES -> CLOSES [3..50,001] = 150,000 CASES!)
+  * Route-C [46,003..50,001] (B=16/E=88, 2,000 mod = 12,000 cases -> CLOSES [3..50,001] = 150,000 CASES!): 0/12,000 cycles (EMPTY!), 0 {1} hits
+    - E=88 SCALE60 closure: 115/2,000 <= SCALE55; 1,885/2,000 (94.25%) > SCALE55 ALL closed 0/2,000 > SCALE60!
+    - max CF a_i=3,050,559@a=49667, max_e=768, max_q=1.783e+29@a=49307, 372 new primes + 1628 comp (max_pf=16661); max K_sm=10,639, max_br=8, max_T=7,559 (47857x+1 (m=3)), max_st=25
+    - top_q=[(49307, '1.783e+29'), (48627, '1.599e+29'), (46373, '1.407e+29'), (48595, '1.218e+29')]
+
+[GL3] UNBOUNDED m = 59 [23..31] CLOSURE, m = 60 [5..21], & EXACT DR [271..279](<=250), [241..249](<=500), [151..159](<=800)
+  * m=59 [23..31] (5 moduli -> [5..31] closure!): max_B_min=(273, '25x+1 (K=274)'), B>1=10, 0 primitive 59-cycles (sub=[], 0 {1})
+  * m=60 [5..21]  (9 moduli = 18 signs):       max_B_min=(253, '13x-1 (K=222)'), B>1=18, 0 primitive 60-cycles (sub=2: 2x 5x+1 3-cyc, 0 {1})
+  * DR (271x+-1 <=250): 271x+1 B_max=125(k=73,K=590) EMPTY; 271x-1 B_max=228(k=207,K=1673) EMPTY
+  * DR (273x+-1 <=250): 273x+1 B_max=201(k=97,K=785) EMPTY; 273x-1 B_max=348(k=248,K=2007) EMPTY
+  * DR (275x+-1 <=250): 275x+1 B_max=292(k=242,K=1961) EMPTY; 275x-1 B_max=3,686(k=213,K=1726) EMPTY
+  * DR (277x+-1 <=250): 277x+1 B_max=2,728(k=211,K=1712) EMPTY; 277x-1 B_max=50(k=44,K=357) EMPTY
+  * DR (279x+-1 <=250): 279x+1 B_max=312(k=145,K=1178) EMPTY; 279x-1 B_max=154(k=137,K=1113) EMPTY
+  * DR (241x+-1 <=500): 241x+1 B_max=2,260(k=287,K=2271) EMPTY; 241x-1 B_max=568(k=264,K=2089) EMPTY
+  * DR (243x+-1 <=500): 243x+1 B_max=357(k=439,K=3479) EMPTY; 243x-1 B_max=12,538(k=133,K=1054) EMPTY
+  * DR (245x+-1 <=500): 245x+1 B_max=4,993(k=363,K=2881) EMPTY; 245x-1 B_max=324(k=142,K=1127) EMPTY
+  * DR (247x+-1 <=500): 247x+1 B_max=2,503(k=368,K=2925) EMPTY; 247x-1 B_max=561(k=213,K=1693) EMPTY
+  * DR (249x+-1 <=500): 249x+1 B_max=71(k=476,K=3789) EMPTY; 249x-1 B_max=2,999(k=25,K=199) EMPTY
+  * DR (151x+-1 <=800): 151x+1 B_max=1,632(k=151,K=1093) EMPTY; 151x-1 B_max=3,569(k=776,K=5617) EMPTY
+  * DR (153x+-1 <=800): 153x+1 B_max=2,724(k=575,K=4173) EMPTY; 153x-1 B_max=2,433(k=237,K=1720) EMPTY
+  * DR (155x+-1 <=800): 155x+1 B_max=2,012(k=775,K=5639) EMPTY; 155x-1 B_max=1,861(k=134,K=975) EMPTY
+  * DR (157x+-1 <=800): 157x+1 B_max=3,162(k=465,K=3392) EMPTY; 157x-1 B_max=2,885(k=353,K=2575) EMPTY
+  * DR (159x+-1 <=800): 159x+1 B_max=18,892(k=163,K=1192) EMPTY; 159x-1 B_max=1,043(k=668,K=4885) EMPTY
+
+[GL4] COMPLETE m = 73, 74, 75, 76 [3..1,001] (1,000 SIGNS EACH -> CLOSING 1 <= m <= 76 ON [3..1,001]!)
+  * m=73 [3..1,001] (500 mod = 1,000 signs): max_B_min=(2806, '25x-1 (K=339)'), B>1=343/1,000, 0 prim 73-cycles (sub=[], fixed1_k0=6, x0=1=[])
+  * m=74 [3..1,001] (500 mod = 1,000 signs): max_B_min=(4711, '11x+1 (K=256)'), B>1=347/1,000, 0 prim 74-cycles (sub=2: 2x 181x+1 2-cyc, fixed1_k0=6, x0=1=('5x+1',185,2))
+  * m=75 [3..1,001] (500 mod = 1,000 signs): max_B_min=(2999, '249x-1 (K=597)'), B>1=350/1,000, 0 prim 75-cycles (sub=2: 2x 5x+1 3-cyc, fixed1_k0=6, x0=1=[])
+  * m=76 [3..1,001] (500 mod = 1,000 signs): max_B_min=(150, '119x-1 (K=524)'), B>1=353/1,000, 0 prim 76-cycles (sub=2: 2x 181x+1 2-cyc, fixed1_k0=6, x0=1=('5x+1',190,2))
+
+ALL REPORT GL ASSERTIONS PASSED | elapsed = 3.04s (< 10.0s)

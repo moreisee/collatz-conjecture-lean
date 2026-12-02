@@ -1,0 +1,45 @@
+======================================================================================================
+REPORT FN: JORDAN INDEX K+M-1, D_t=0 BOUNDARY LAYER, m=35/36 & DR 31..39, m=8 [3..2501], ROUTE-C 5501
+======================================================================================================
+
+[FN1] EXACT JORDAN STRUCTURE & Spec^*(2^K*3^M*p) = Spec^*(Z/pZ) (NILPOTENT INDEX = K + M - 1)
+  * p=5 Spec*(Z/5Z) (size=5): [(-0.700696+0j), (-0.393232+0j), (0.480297-0.106145j), (0.480297+0.106145j), (1+0j)]
+    - K=2,M=2 (N= 60): nilp_idx=3 (==K+M-1 > max=2), sv[p]@3=9.30e-17, Spec* err=4.44e-16, ranks=[20, 10, 5, 5]
+    - K=2,M=3 (N=180): nilp_idx=4 (==K+M-1 > max=3), sv[p]@4=5.52e-16, Spec* err=3.36e-16, ranks=[60, 20, 10, 5, 5]
+    - K=3,M=2 (N=120): nilp_idx=4 (==K+M-1 > max=3), sv[p]@4=9.46e-17, Spec* err=6.66e-16, ranks=[35, 15, 10, 5, 5]
+    - K=3,M=3 (N=360): nilp_idx=5 (==K+M-1 > max=3), sv[p]@5=1.56e-15, Spec* err=6.66e-16, ranks=[105, 35, 15, 10, 5, 5]
+    - K=4,M=2 (N=240): nilp_idx=5 (==K+M-1 > max=4), sv[p]@5=6.95e-16, Spec* err=1.11e-15, ranks=[70, 25, 15, 10, 5, 5]
+  * p=7 Spec*(Z/7Z) (size=7): [(-0.528264+0j), (-0.325982-0.405171j), (-0.325982+0.405171j), (0.325982-0.405171j), (0.325982+0.405171j), (0.528264+0j), (1+0j)]
+    - K=2,M=2 (N= 84): nilp_idx=3 (==K+M-1 > max=2), sv[p]@3=2.14e-16, Spec* err=2.83e-16, ranks=[28, 14, 7, 7]
+    - K=2,M=3 (N=252): nilp_idx=4 (==K+M-1 > max=3), sv[p]@4=6.63e-16, Spec* err=8.88e-16, ranks=[84, 28, 14, 7, 7]
+    - K=3,M=2 (N=168): nilp_idx=4 (==K+M-1 > max=3), sv[p]@4=5.94e-16, Spec* err=6.66e-16, ranks=[49, 21, 14, 7, 7]
+    - K=3,M=3 (N=504): nilp_idx=5 (==K+M-1 > max=3), sv[p]@5=1.20e-15, Spec* err=2.22e-15, ranks=[147, 49, 21, 14, 7, 7]
+    - K=4,M=2 (N=336): nilp_idx=5 (==K+M-1 > max=4), sv[p]@5=8.29e-16, Spec* err=1.33e-15, ranks=[98, 35, 21, 14, 7, 7]
+
+[FN2] D_t = 0 BOUNDARY-LAYER PHYSICS (500 PAIRS EACH: S_0, S_{25}, S_{50}; 1,500-BIT vs 180-BIT, t <= 1,000)
+  * Regime 1500-bit initial pairs (t <= 1,000):
+    - S_ 0: coal=340/500 (pre>4 D==0:340/340, cyc<=4 D==0:0/0), prior_vis(coal)=10.21, vis(unc)=13.23, P(+-1|D=0)=0.0574 (<50b:0/0=0.0000, >=50b:340/5928=0.0574), coal_bl med=1487.0/frac<50=0.000
+    - S_25: coal=203/500 (pre>4 D==0:203/203, cyc<=4 D==0:0/0), prior_vis(coal)=15.25, vis(unc)=8.30, P(+-1|D=0)=0.0352 (<50b:0/0=0.0000, >=50b:203/5763=0.0352), coal_bl med=1439.0/frac<50=0.000
+    - S_50: coal=129/500 (pre>4 D==0:129/129, cyc<=4 D==0:0/0), prior_vis(coal)=14.60, vis(unc)=6.03, P(+-1|D=0)=0.0304 (<50b:0/0=0.0000, >=50b:129/4249=0.0304), coal_bl med=1422.0/frac<50=0.000
+  * Regime 180-bit initial pairs (t <= 1,000):
+    - S_ 0: coal=384/500 (pre>4 D==0:316/316, cyc<=4 D==0:0/68), prior_vis(coal)=9.88, vis(unc)=13.76, P(+-1|D=0)=0.0665 (<50b:83/765=0.1085, >=50b:301/5009=0.0601), coal_bl med=155.5/frac<50=0.216
+    - S_25: coal=311/500 (pre>4 D==0:195/195, cyc<=4 D==0:0/116), prior_vis(coal)=12.20, vis(unc)=8.83, P(+-1|D=0)=0.0539 (<50b:146/1067=0.1368, >=50b:165/4707=0.0351), coal_bl med=63.0/frac<50=0.469
+    - S_50: coal=258/500 (pre>4 D==0:150/150, cyc<=4 D==0:0/108), prior_vis(coal)=11.47, vis(unc)=5.96, P(+-1|D=0)=0.0554 (<50b:134/829=0.1616, >=50b:124/3831=0.0324), coal_bl med=43.0/frac<50=0.519
+  * Razor dichotomy across all 3,000 pairs: pre-cycle(>4) D==0 = 1333/1333 (100.0%) vs {1,2,4} capture = 0/292
+
+[FN3] UNBOUNDED m = 35 [21..31], m = 36 [5..19], & EXACT DR [31..39]x +- 1 (1 <= C.K <= 250)
+  * m=35 [21..31] (6 moduli -> [5..31] closure!): max_B_min=(60, '29x-1 (K=170)'), B>1=12, 0 primitive 35-cycles (sub=[], 0 {1})
+  * m=36 [5..19]  (8 moduli = 16 signs):       max_B_min=(115, '7x-1 (K=101)'), B>1=16, 0 primitive 36-cycles (sub=5x+1 3-cyc repeats, 0 {1})
+  * DR (31x+-1 <=250): 31x+1 B_max=21,517(k=131,K=649) ONLY {1}; 31x-1 B_max=1,570(k=240,K=1189) EMPTY
+  * DR (33x+-1 <=250): 33x+1 B_max=869(k=45,K=227) EMPTY; 33x-1 B_max=1,113(k=248,K=1251) ONLY {1}
+  * DR (35x+-1 <=250): 35x+1 B_max=1,509(k=116,K=595) EMPTY; 35x-1 B_max=1,317(k=147,K=754) EMPTY
+  * DR (37x+-1 <=250): 37x+1 B_max=6,399(k=148,K=771) EMPTY; 37x-1 B_max=1,332(k=191,K=995) EMPTY
+  * DR (39x+-1 <=250): 39x+1 B_max=119(k=7,K=37) EMPTY; 39x-1 B_max=142(k=249,K=1316) EMPTY
+
+[FN4] COMPLETE m = 8 CENSUS [3..2,501] (2,500 SIGNS) & ROUTE-C [5,003..5,501] (1,500 CASES)
+  * m=8 [3..2,501] (1,250 moduli = 2,500 signs): max_B_min=(441, '83x-1 (K=51)'), B>1=80/2,500, 0 primitive 8-cycles (sub=3, fixed1_k0=16, x0=1 extra=[('5x+1', 20, 2, (1, 3))])
+  * Route-C [5,003..5,501] (250 moduli = 1,500 cases, B=13/E=79): 0/1,500 cycles (EMPTY!), 0/750 > SCALE55
+    - max_e=699, max_q=2.312e+27@a=5353, 57 new primes + 193 comp (max_pf=1831); max K_sm=3446, max_br=8, max_T=421 (5253x+1 (m=3)), max_st=18
+    - top_q=[(5353, '2.312e+27'), (5397, '5.969e+26'), (5385, '5.675e+26'), (5105, '4.286e+26'), (5369, '3.629e+26'), (5315, '3.045e+26')]
+
+ALL REPORT FN ASSERTIONS PASSED | elapsed = 2.85s (< 10.0s)

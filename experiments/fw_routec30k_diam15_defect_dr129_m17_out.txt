@@ -1,0 +1,38 @@
+======================================================================================================
+REPORT FW: ROUTE-C 30K [3..10,001], d=13/15 & 59.6% UNION, (12,3)/(10,4) DEFECTS, DR 121/91 & m=17
+======================================================================================================
+
+[FW1] ROUTE-C [9,503..10,001] (B=14/E=82 -> CLOSES [3..10,001] = 5,000 MODULI / 30,000 CASES!)
+  * Route-C [9,503..10,001] (B=14/E=82, 250 moduli = 1,500 cases -> [3..10,001] = 30,000 CASES!): 0/1,500 cycles (EMPTY!), 0/750 > SCALE55, 0 {1} hits
+    - max_e=701, max_q=4.327e+26@a=9709, 52 new primes + 198 comp (max_pf=3331); max K_sm=3808, max_br=7, max_T=248 (9929x+1 (m=3)), max_st=18
+    - top_q=[(9709, '4.327e+26'), (9839, '4.133e+26'), (9559, '3.647e+26'), (9605, '3.594e+26'), (9925, '3.412e+26'), (9959, '3.266e+26')]
+
+[FW2] INFINITE DIAMONDS d = 13, 15 (k = 8..20) & TOTAL k <= 12 NEIGHBOR COALESCENCE UNION
+  * d=13: 5-step lift lo=32(2^j q+b0)+8 -> (3b+1,3b+2) verified (k=8..20) | meas(k<=12)=0.036621 | first=['k=8:40(x2)', 'k=9:21(x4)', 'k=10:10(x6)']
+  * d=15: 6-step lift lo=64(2^j s+b0)+20 -> (3q+1,9q+5) verified (k=8..20) | meas(k<=12)=0.023926 | first=['k=8:212(x1)', 'k=9:20(x2)', 'k=10:8(x4)']
+  * d=12,14 meas(k<=12)=0.034180, 0.032715 | sum_{d=1..15} mu(C_d,k<=12)=1.383789 | EXACT UNION density (1<=d<=15, k<=12) = 2443/4,096 (0.596436), empirical n+2^20 match 100%!
+
+[FW3] EXACT DEFECT SEQUENCE 2 r(u-1) - r(u) VIA (12, 3) & (10, 4) + EQ-BULK MERGE ACCOUNTING
+  * (12, 3) t=3..15 (u=12..0): rk=[1044, 522, 261, 131, 66, 34, 17, 9, 5, 3, 2, 1, 1], #uniq=[1855, 1052, 530, 269, 138, 72, 38, 20, 11, 6, 3, 1, 1]
+    - defect 2r(u-1)-r(u) (u=1..12): [1, 0, 1, 1, 1, 1, 0, 2, 1, 1, 0, 0] (u=8..12: [2,1,1,0,0], locks 1044=2*522=4*261!)
+  * (10, 4) t=4..14 (u=10..0): rk=[227, 115, 60, 31, 16, 9, 5, 3, 2, 1, 1], #uniq=[442, 246, 130, 69, 37, 20, 11, 6, 3, 1, 1]
+    - defect 2r(u-1)-r(u) (u=1..10): [1, 0, 1, 1, 1, 2, 1, 2, 5, 3] (d=1..6: [1,2,1,2,5,3])
+  * Exact EQ-BULK Merge Law (u=2..9 on K=10): rk(u) = merges(u) - delta_null(u), merges(u) = #uniq(u) - #uniq(u-1) = into_bulk(u) + nb_merges(u):
+    - both M=3,4 share into_bulk(u=2..9)=[2,3,3,4,4,4,4,4]; (10,3) delta_null=[0,0,0,0,1,0,0,0], (10,4) delta_null=[0,0,0,0,1,1,1,1]; hence D_M(u) = (2*merges(u-1)-merges(u)) - (2*dn(u-1)-dn(u))!
+
+[FW4] UNBOUNDED m = 44 [21..31], m = 45 [5..21], DR [121..129](<=250) & [91..99](<=500), m = 17 [3..1,501]
+  * m=44 [21..31] (6 moduli -> [5..31] closure!): max_B_min=(134, '31x+1 (K=218)'), B>1=12, 0 primitive 44-cycles (sub=[], 0 {1})
+  * m=45 [5..21]  (9 moduli = 18 signs):       max_B_min=(60, '17x+1 (K=184)'), B>1=18, 0 primitive 45-cycles (sub=2: 2x 5x+1 3-cyc, 0 {1})
+  * DR (121x+-1 <=250): 121x+1 B_max=215(k=37,K=256) EMPTY; 121x-1 B_max=200(k=234,K=1619) EMPTY
+  * DR (123x+-1 <=250): 123x+1 B_max=825(k=87,K=604) EMPTY; 123x-1 B_max=321(k=226,K=1569) EMPTY
+  * DR (125x+-1 <=250): 125x+1 B_max=417(k=117,K=815) EMPTY; 125x-1 B_max=375(k=146,K=1017) EMPTY
+  * DR (127x+-1 <=250): 127x+1 B_max=716(k=177,K=1237) ONLY {1}; 127x-1 B_max=236(k=88,K=615) EMPTY
+  * DR (129x+-1 <=250): 129x+1 B_max=1,286(k=89,K=624) EMPTY; 129x-1 B_max=207(k=179,K=1255) ONLY {1}
+  * DR (91x+-1 <=500): 91x+1 B_max=34,463(k=449,K=2922) EMPTY; 91x-1 B_max=2,448(k=321,K=2089) EMPTY
+  * DR (93x+-1 <=500): 93x+1 B_max=1,327(k=217,K=1419) EMPTY; 93x-1 B_max=7,102(k=332,K=2171) EMPTY
+  * DR (95x+-1 <=500): 95x+1 B_max=2,051(k=365,K=2398) EMPTY; 95x-1 B_max=5,694(k=272,K=1787) EMPTY
+  * DR (97x+-1 <=500): 97x+1 B_max=171(k=5,K=33) EMPTY; 97x-1 B_max=48(k=497,K=3280) EMPTY
+  * DR (99x+-1 <=500): 99x+1 B_max=1,041(k=143,K=948) EMPTY; 99x-1 B_max=4,304(k=402,K=2665) EMPTY
+  * m=17 [3..1,501] (750 moduli = 1,500 signs): max_B_min=(329, '1111x+1 (K=172)'), B>1=130/1,500, 0 primitive 17-cycles (sub=[], fixed1_k0=12, x0=1 all-K sub=[])
+
+ALL REPORT FW ASSERTIONS PASSED | elapsed = 5.76s (< 10.0s)

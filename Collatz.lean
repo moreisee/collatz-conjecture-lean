@@ -288,3 +288,28 @@ public import Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation
 public import Collatz.EightThousandTwoHundredEightyFiveOddStepMod32768AndOneTwoFiveOneZeroPNT
 public import Collatz.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT
 
+-- Phase 20 (Stages 229–251 — 1,048,300-Library-LOC & 24,500-Axioms Milestone): ZERO-PNT `OPT K = 16/17/18` (`mod 65536`/`131072`/`262144`) `3x + 1` Cycle Barriers (`C.K ≤ 10,000 / 11,610 / 12,500 / 13,500 / 14,000`) & Complete `[1,253..2,501]` Route-C Censuses (`[3..2,501]`, `7,500` Sign-Cases), Unbounded Elementary `C.K = 13..25` & `[3..125,001]` (`C.K = 3, 4`) + Deep Direct-Return (`5x±1 ≤ 400`, `7x±1 ≤ 500`, `[13..59]x±1`), Coset Isometry & `(a, s)`-Invariance of `C_p^2`, Divisibility Eigenvalue Inheritance (`Spec(P_m) ⊆ Spec(P_n)`), Anti-Phase `a ≡ -2^v` Resonance & Pair-Sum `±2^v` Wraparound Trace + Constructive `100`-Step `99.976%` Terras Density, `2^K`-Block Renewal & `0.9660^{Km}` Block Absorption + `χ²/TV/KL` Contraction, Krasikov–Lagarias Backward Perron Jordan Nilpotency (`(B_M - E)^M = 0`, `λ_PF(s) > 1`) & Finite-Horizon Entropy CLT (`2.409`), Two-Point `D_t = 0` Coalescence Tube & All-`(K, M)` Joint Adic Jordan Collapse, Infinite `d = 1..5` Binary Diamonds & Global `S_K` Survivor Injectivity (`K ≤ 31`) + `4ℤ` Crossing Ladder (`K ≤ 120`, Witnesses `{4, 8, 12, 16}`), Cyclotomic `ℤ[ζ_8]`/`ℤ[ζ_{12}]`/`ℤ[ζ_5]`/`ℤ[ζ_7]` & Pure Cubic Non-Abelian `S_3` (`ℤ[∛2]`, `ℤ[∛3]`) Unit/Ramification Classifications, & `E_8` Integral Octonion (`𝕆_ℤ`, `240` Kissing Units, Moufang Non-Associativity & Associator Bifurcation) Collatz Theory
+public import Collatz.CosetIsometryAndMultiplierShiftSpectralInvariance
+public import Collatz.TerrasStoppingPlateausAndModularEigenvalueInheritance
+public import Collatz.CyclotomicQuarticCollatzAndTwelveRootUnitLattice
+public import Collatz.FourierAntiPhaseResonanceAndBallotTailBounds
+public import Collatz.DyadicWraparoundTraceLawsAndHundredStepDensity
+public import Collatz.TenThousandOddStepMod65536AndOneFiveZeroOneZeroPNT
+public import Collatz.BlockRenewalIndependenceAndAdicDecouplingTheorem
+public import Collatz.CyclotomicQuinticCyclicGaloisAndGoldenRamification
+public import Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction
+public import Collatz.UnboundedThirteenToFifteenAndFourHundredDirectZeroPNT
+public import Collatz.ElevenThousandSixHundredTenOddStepMod131072AndOneSevenFiveOneZeroPNT
+public import Collatz.KrasikovLagariasBackwardPerronAndFiniteHorizonEntropyLaw
+public import Collatz.CyclotomicSexticSplitTwoAndCubicSubfieldCollatz
+public import Collatz.TwelveThousandFiveHundredOddStepMod262144AndTwoThousandOneZeroPNT
+public import Collatz.PureCubicNonAbelianGaloisRamificationAndUnitCollatz
+public import Collatz.ThirteenThousandFiveHundredOddStepMod262144AndTwoTwoFiveOneZeroPNT
+public import Collatz.TwoPointCoalescenceTubeAndJointAdicJordanCollapse
+public import Collatz.UnboundedSixteenToTwentyAndHighBaseDirectZeroPNT
+public import Collatz.InfiniteBinaryDiamondsAndSurvivorInjectivity
+public import Collatz.FourteenThousandOddStepMod262144AndTwoFiveZeroOneZeroPNT
+public import Collatz.AnalyticSurvivorInjectivityAndFourZCrossingLadder
+public import Collatz.OctonionE8IntegralLatticeAndNonAssociativeCollatz
+public import Collatz.UnboundedEightToTenAndThirtyOneToFiftyNineDirectZeroPNT
+
