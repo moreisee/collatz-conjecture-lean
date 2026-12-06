@@ -263,6 +263,62 @@ import Collatz.UniversalQBaseHaagerupLarsenSingleRingAndVigesimalLadder
 import Collatz.ValleyTwoThreeThreeMillionMod1048576AndThreeSevenFiveOneZeroPNT
 import Collatz.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder
 import Collatz.FortySevenThousandFourHundredSixtySevenOddStepMod1048576AndFourThousandOneZeroPNT
+import Collatz.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT
+import Collatz.KrasikovLagariasDifferenceInequalitiesAndPiOneLowerBound
+import Collatz.KrasikovLagariasEightyFourHundredthsRecordPiOneBound
+import Collatz.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT
+import Collatz.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT
+import Collatz.KrasikovLagariasEightyFiveHundredthsBeyondRecordPiOneBound
+import Collatz.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities
+import Collatz.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT
+import Collatz.KrasikovLagariasK13TreeAndFirstThirdCert
+import Collatz.KrasikovLagariasK13SecondThirdCert
+import Collatz.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT
+import Collatz.KrasikovLagariasEightySixHundredthsPiOneBound
+import Collatz.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT
+import Collatz.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT
+import Collatz.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT
+import Collatz.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder
+import Collatz.FiveXSevenXFractalBasinAndThreeXMinusOneMultiBasinBounds
+import Collatz.UniversalBasinEightySixHundredthsAndFractalZeroOneDichotomies
+import Collatz.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder
+import Collatz.KrasikovLagariasAdaptiveMinTreeEngine
+import Collatz.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT
+import Collatz.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier
+import Collatz.KrasikovLagariasEightySevenFiveTreeZero
+import Collatz.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT
+import Collatz.KrasikovLagariasEightySevenFiveTreeTwo
+import Collatz.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT
+import Collatz.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder
+import Collatz.ValleyTwoPowThirtyPartOneZeroPNT
+import Collatz.ValleyTwoPowThirtyPartTwoZeroPNT
+import Collatz.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroA
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroB
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroC
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroD
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroE
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroF
+import Collatz.KrasikovLagariasEightySevenFiveCheckZeroG
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoA
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoB
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoC
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoD
+import Collatz.ValleyTwoPowThirtyPartThreeZeroPNT
+import Collatz.ValleyTwoPowThirtyPartFourZeroPNT
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoE
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoF
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoG
+import Collatz.KrasikovLagariasEightySevenFiveCheckTwoH
+import Collatz.KrasikovLagariasEightySevenFivePiOneBound
+import Collatz.ValleyTwoPowThirtyPartFiveZeroPNT
+import Collatz.ValleyTwoPowThirtyPartSixZeroPNT
+import Collatz.ValleyTwoPowThirtyPartSevenZeroPNT
+import Collatz.ValleyTwoPowThirtyPartEightZeroPNT
+import Collatz.ValleyTwoPowThirtyPartNineZeroPNT
+import Collatz.ValleyTwoPowThirtyPartTenZeroPNT
+import Collatz.ValleyTwoPowThirtyPartElevenZeroPNT
+import Collatz.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -71604,4 +71660,10624 @@ theorem verify276_grand_finale_capstone_raw :
 #print axioms _root_.FortySevenThousandFourHundredSixtySevenOddStepMod1048576AndFourThousandOneZeroPNT.census_3953_to_4001_master
 #print axioms _root_.FortySevenThousandFourHundredSixtySevenOddStepMod1048576AndFourThousandOneZeroPNT.census_3753_to_4001_master
 #print axioms _root_.FortySevenThousandFourHundredSixtySevenOddStepMod1048576AndFourThousandOneZeroPNT.forty_seven_thousand_four_hundred_sixty_seven_odd_step_and_four_thousand_one_master
+
+/-!
+## 278. `UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT`
+-/
+
+theorem verify278_unbounded_k36_3_to_1501_complete_raw :
+    ∀ a : ℕ, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 36 → False :=
+  _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtySix_odd_step_3_to_1501_complete
+
+theorem verify278_unbounded_k40_axbMCycle_3_to_1501_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 40 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 40 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) :=
+  _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_forty_odd_step_axbMCycle_3_to_1501
+
+theorem verify278_three_zero_one_to_three_four_nine_le250_empty_raw :
+    ∀ a : ℕ, 301 ≤ a → a ≤ 349 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ 250 → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k → False) ∧
+      (∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) :=
+  _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredOne_to_threeHundredFortyNine_le_250_empty
+
+theorem verify278_unbounded_k55_axbMCycle_5_to_31_raw :
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 →
+      C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_axbMCycle_5_to_31
+
+theorem verify278_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 36 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 36 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 37 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 38 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 39 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 40 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a : ℕ, 301 ≤ a → a ≤ 349 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 51 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 52 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 53 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 54 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 → C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirty_six_to_forty_and_three_zero_one_to_three_forty_nine_master
+
+#print axioms verify278_unbounded_k36_3_to_1501_complete_raw
+#print axioms verify278_unbounded_k40_axbMCycle_3_to_1501_raw
+#print axioms verify278_three_zero_one_to_three_four_nine_le250_empty_raw
+#print axioms verify278_unbounded_k55_axbMCycle_5_to_31_raw
+#print axioms verify278_master_capstone_raw
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK36_3_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtySix_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK37_3_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtySeven_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK38_3_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtyEight_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK39_3_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtyNine_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK40_3_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_forty_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtySix_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtySeven_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtyEight_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirtyNine_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_forty_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredSeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredEleven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFifteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredSeventeen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredNineteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredThirtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredOne_to_threeHundredNineteen_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredTwentyOne_to_threeHundredThirtyNine_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredFortyOne_to_threeHundredFortyNine_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.threeHundredOne_to_threeHundredFortyNine_le_250_empty
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK51_5_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyOne_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyOne_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK52_5_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyTwo_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyTwo_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK53_5_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyThree_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyThree_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK54_5_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyFour_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyFour_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.checkK55_5_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedThirtySixToFortyAndThreeZeroOneToThreeFortyNineDirectZeroPNT.unbounded_thirty_six_to_forty_and_three_zero_one_to_three_forty_nine_master
+
+/-!
+## 279. `KrasikovLagariasDifferenceInequalitiesAndPiOneLowerBound`
+-/
+
+theorem verify279_piOne_def_and_eq_self_le_100_raw :
+    (∀ x : ℕ,
+      letI := Classical.decPred (fun n : ℕ => ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)
+      _root_.piOne x =
+        ((Finset.Icc 1 x).filter (fun n : ℕ => ∃ k : ℕ, ((fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k]) n = 1)).card) ∧
+    (∀ x : ℕ, x ≤ 100 → _root_.piOne x = x) :=
+  ⟨fun _ => rfl, _root_.piOne_eq_self_le_100⟩
+
+theorem verify279_two_step_weighted_diff_ineq_raw (k : ℕ) (hk : 2 ≤ k) (c : ℕ → ℕ) {q : ℚ} (hq : 0 ≤ q) :
+    ∑ i ∈ Finset.range (3 ^ (k - 1)),
+        c (_root_.next4Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊q / 4⌋₊
+    + ∑ i ∈ Finset.range (3 ^ (k - 1)),
+        (if i % 3 = 0 then _root_.min3Val (3 ^ (k - 2)) c (_root_.r1Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊(3 / 4 : ℚ) * q⌋₊ else 0)
+    + ∑ i ∈ Finset.range (3 ^ (k - 1)),
+        (if i % 3 = 2 then _root_.min3Val (3 ^ (k - 2)) c (_root_.r3Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊(3 / 2 : ℚ) * q⌋₊ else 0)
+    ≤ ∑ i ∈ Finset.range (3 ^ (k - 1)), c i * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊q⌋₊ :=
+  _root_.two_step_weighted_diff_ineq k hk c hq
+
+theorem verify279_eighty_one_hundredths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 81 ≤ C * (_root_.piOne X) ^ 100 :=
+  _root_.piOne_lower_bound_eighty_one_hundredths_nat
+
+theorem verify279_eighty_one_hundredths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (81 / 100 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_one_hundredths_real
+
+theorem verify279_master_capstone_raw :
+    (∀ x, x ≤ 100 → _root_.piOne x = x) ∧
+    (_root_.collatzIter 111 27 = 1 ∧ _root_.piOneWithin 120 100 = 100) ∧
+    (∀ x, _root_.piOne (x / 2) + _root_.piOneMod 3 1 (3 * x / 4) ≤ _root_.piOne x) ∧
+    (∀ k, 2 ≤ k → ∀ c q, 0 ≤ q →
+      ∑ i ∈ Finset.range (3 ^ (k - 1)),
+          c (_root_.next4Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊q / 4⌋₊
+      + ∑ i ∈ Finset.range (3 ^ (k - 1)),
+          (if i % 3 = 0 then _root_.min3Val (3 ^ (k - 2)) c (_root_.r1Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊(3 / 4 : ℚ) * q⌋₊ else 0)
+      + ∑ i ∈ Finset.range (3 ^ (k - 1)),
+          (if i % 3 = 2 then _root_.min3Val (3 ^ (k - 2)) c (_root_.r3Idx k i) * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊(3 / 2 : ℚ) * q⌋₊ else 0)
+      ≤ ∑ i ∈ Finset.range (3 ^ (k - 1)), c i * _root_.piOneMod (3 ^ k) (3 * i + 2) ⌊q⌋₊) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 1 ≤ C * (_root_.piOne X) ^ 2) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 3 ≤ C * (_root_.piOne X) ^ 5) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 3 ≤ C * (_root_.piOne X) ^ 4) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 4 ≤ C * (_root_.piOne X) ^ 5) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 81 ≤ C * (_root_.piOne X) ^ 100) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (81 / 100 : ℝ) ≤ (_root_.piOne X : ℝ)) :=
+  _root_.krasikov_lagarias_pi_one_lower_bound_master
+
+#print axioms verify279_piOne_def_and_eq_self_le_100_raw
+#print axioms verify279_two_step_weighted_diff_ineq_raw
+#print axioms verify279_eighty_one_hundredths_nat_raw
+#print axioms verify279_eighty_one_hundredths_real_raw
+#print axioms verify279_master_capstone_raw
+#print axioms _root_.piOne
+#print axioms _root_.piOneMod
+#print axioms _root_.piOneEvenMod
+#print axioms _root_.piOneOddMod
+#print axioms _root_.collatzWithin
+#print axioms _root_.piOneWithin
+#print axioms _root_.inv2Mod
+#print axioms _root_.next4Idx
+#print axioms _root_.r1Idx
+#print axioms _root_.r3Idx
+#print axioms _root_.min3Val
+#print axioms _root_.collatzWithin_sound
+#print axioms _root_.piOneWithin_le_piOne
+#print axioms _root_.piOne_mono
+#print axioms _root_.piOneMod_mono
+#print axioms _root_.piOne_pos
+#print axioms _root_.piOneMod_two_pos
+#print axioms _root_.piOneMod_zero_of_lt
+#print axioms _root_.piOneMod_split_parity
+#print axioms _root_.sum_piOneMod_le_piOne
+#print axioms _root_.sum_piOneMod_univ_eq_piOne
+#print axioms _root_.reachesOne_two_mul_sub_one_div_three_iff
+#print axioms _root_.reachesOne_four_mul_sub_one_div_three_iff
+#print axioms _root_.three_pow_odd
+#print axioms _root_.inv2Mod_lt
+#print axioms _root_.two_mul_inv2Mod
+#print axioms _root_.two_mul_mod_eq_iff_inv2
+#print axioms _root_.piOneEvenMod_eq_rat
+#print axioms _root_.piOneEvenMod_eq
+#print axioms _root_.piOneOddMod_ge_four_sub_one_div_three
+#print axioms _root_.piOneMod_three_zero_ineq
+#print axioms _root_.piOneMod_three_one_ineq
+#print axioms _root_.piOneMod_three_two_ineq
+#print axioms _root_.piOneMod_nine_from_three_sub
+#print axioms _root_.piOne_three_global_ineq
+#print axioms _root_.sum_piOneOddMod_fiber_eq
+#print axioms _root_.two_step_weighted_diff_ineq
+#print axioms _root_.mod9_two_step_diff_ineq
+#print axioms _root_.mod27_two_step_diff_ineq
+#print axioms _root_.KLTree
+#print axioms _root_.KLTree.get
+#print axioms _root_.KLTree.zipMin3
+#print axioms _root_.KLTree.checkZip
+#print axioms _root_.klCheckSub
+#print axioms _root_.KLParams
+#print axioms _root_.KLParams.ok
+#print axioms _root_.klTree_checkZip_sound
+#print axioms _root_.klTree_root_zipMin3
+#print axioms _root_.klTree_checkZip_node
+#print axioms _root_.klCheckSub_node
+#print axioms _root_.klCheckSub_sound
+#print axioms _root_.piOne_pow_lower_bound_of_cert
+#print axioms _root_.rpow_lower_bound_of_nat_pow_le
+#print axioms _root_.piOne_lower_bound_sqrt_nat
+#print axioms _root_.piOne_lower_bound_sqrt_real
+#print axioms _root_.piOne_lower_bound_three_fifths_nat
+#print axioms _root_.piOne_lower_bound_three_fifths_real
+#print axioms _root_.piOne_lower_bound_three_fourths_nat
+#print axioms _root_.piOne_lower_bound_three_fourths_real
+#print axioms _root_.piOne_lower_bound_four_fifths_nat
+#print axioms _root_.piOne_lower_bound_four_fifths_real
+#print axioms _root_.piOne_lower_bound_eighty_one_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_one_hundredths_real
+#print axioms _root_.reachesOne_le_100
+#print axioms _root_.piOne_eq_self_le_100
+#print axioms _root_.collatzIter_111_27
+#print axioms _root_.piOneWithin_100_eq
+#print axioms _root_.piOne_three_mod_concrete
+#print axioms _root_.krasikov_lagarias_pi_one_lower_bound_master
+
+/-!
+## 280. `KrasikovLagariasEightyFourHundredthsRecordPiOneBound`
+-/
+
+theorem verify280_eighty_two_hundredths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 41 ≤ C * (_root_.piOne X) ^ 50 :=
+  _root_.piOne_lower_bound_eighty_two_hundredths_nat
+
+theorem verify280_eighty_two_hundredths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (41 / 50 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_two_hundredths_real
+
+theorem verify280_eighty_four_hundredths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 21 ≤ C * (_root_.piOne X) ^ 25 :=
+  _root_.piOne_lower_bound_eighty_four_hundredths_nat
+
+theorem verify280_eighty_four_hundredths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (21 / 25 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_four_hundredths_real
+
+theorem verify280_master_record_capstone_raw :
+    (∀ x, x ≤ 100 → _root_.piOne x = x) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 81 ≤ C * (_root_.piOne X) ^ 100) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (81 / 100 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 41 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (41 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 21 ≤ C * (_root_.piOne X) ^ 25) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (21 / 25 : ℝ) ≤ (_root_.piOne X : ℝ)) :=
+  _root_.krasikov_lagarias_eighty_four_hundredths_record_master
+
+#print axioms verify280_eighty_two_hundredths_nat_raw
+#print axioms verify280_eighty_two_hundredths_real_raw
+#print axioms verify280_eighty_four_hundredths_nat_raw
+#print axioms verify280_eighty_four_hundredths_real_raw
+#print axioms verify280_master_record_capstone_raw
+#print axioms _root_.piOne_lower_bound_eighty_two_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_two_hundredths_real
+#print axioms _root_.piOne_lower_bound_eighty_four_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_four_hundredths_real
+#print axioms _root_.krasikov_lagarias_eighty_four_hundredths_record_master
+
+/-!
+## 281. `ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT`
+-/
+
+theorem verify281_three_x_plus_one_valley_ge_339738624_raw :
+    ∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 339738624 ≤ C.t i₀ :=
+  _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.three_x_plus_one_valley_ge_339738624
+
+theorem verify281_mCycle_valley_ge_339738624_raw :
+    ∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 339738624 ≤ C.x i₀ :=
+  _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.mCycle_valley_ge_339738624
+
+theorem verify281_elem_mod2097152_band1_master_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 339738624 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 339738624 ≤ C.x i₀) :=
+  _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.elem_mod2097152_band1_master
+
+theorem verify281_4095_plus_and_4097_minus_m1_only_one_raw :
+    (∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4095 1 1, ∀ i, C.t i = 1) ∧
+    (∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4097 (-1) 1, ∀ i, C.t i = 1) :=
+  ⟨_root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_plus_m1_only_one,
+   _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_minus_m1_only_one⟩
+
+theorem verify281_band1_and_4251_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 339738624 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 339738624 ≤ C.x i₀) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4003 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4251 (-1) 3 → False) :=
+  ⟨_root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.valley_three_four_zero_million_and_four_two_five_one_master.1.1,
+   _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.valley_three_four_zero_million_and_four_two_five_one_master.1.2,
+   _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.valley_three_four_zero_million_and_four_two_five_one_master.2.1.1.1,
+   _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_minus_m3_empty⟩
+
+#print axioms verify281_three_x_plus_one_valley_ge_339738624_raw
+#print axioms verify281_mCycle_valley_ge_339738624_raw
+#print axioms verify281_elem_mod2097152_band1_master_raw
+#print axioms verify281_4095_plus_and_4097_minus_m1_only_one_raw
+#print axioms verify281_band1_and_4251_capstone_raw
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.syrMod2097152DropOrAdv
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.checkQTree5Adv2097152
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.checkCombTree2097152
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.syrMod2097152DropOrAdv_sound
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.checkQTree5Adv2097152_mem
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.checkCombTree2097152_mem
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.combBlockStep2097152
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.combRangeStep2097152
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.three_x_plus_one_valley_ge_339738624
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.mCycle_valley_ge_339738624
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eleven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventeen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_nineteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_plus_m1_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_plus_m2_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_plus_m3_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_minus_m1_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_minus_m2_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_seven_minus_m3_only_one
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_one_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.four_thousand_two_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.elem_mod2097152_band1_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4003_to_4051_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4053_to_4101_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4103_to_4151_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4153_to_4201_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4203_to_4251_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.census_4003_to_4251_master
+#print axioms _root_.ValleyThreeFourZeroMillionMod2097152AndFourTwoFiveOneZeroPNT.valley_three_four_zero_million_and_four_two_five_one_master
+
+/-!
+## 282. `UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT`
+-/
+
+theorem verify282_unbounded_k41_3_to_1501_complete_raw :
+    ∀ a : ℕ, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 41 → False :=
+  _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyOne_odd_step_3_to_1501_complete
+
+theorem verify282_unbounded_k45_axbMCycle_3_to_1501_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 45 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 45 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) :=
+  _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyFive_odd_step_axbMCycle_3_to_1501
+
+theorem verify282_three_fifty_one_to_three_nine_nine_le250_empty_raw :
+    ∀ a : ℕ, 351 ≤ a → a ≤ 399 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ 250 → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k → False) ∧
+      (∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) :=
+  _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyOne_to_threeHundredNinetyNine_le_250_empty
+
+theorem verify282_unbounded_k60_axbMCycle_5_to_31_raw :
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) :=
+  _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_sixty_odd_step_axbMCycle_5_to_31
+
+theorem verify282_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 41 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 41 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 42 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ ((C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7) ∨
+        C.t ⟨0, C.hm⟩ ∈ [17, 25, 37, 55, 41, 61, 91])) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 43 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 44 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 45 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a : ℕ, 351 ≤ a → a ≤ 399 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 56 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 57 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 58 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 59 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) :=
+  _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_forty_one_to_forty_five_and_three_fifty_one_to_three_ninety_nine_master
+
+#print axioms verify282_unbounded_k41_3_to_1501_complete_raw
+#print axioms verify282_unbounded_k45_axbMCycle_3_to_1501_raw
+#print axioms verify282_three_fifty_one_to_three_nine_nine_le250_empty_raw
+#print axioms verify282_unbounded_k60_axbMCycle_5_to_31_raw
+#print axioms verify282_master_capstone_raw
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK41_3_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyOne_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK42_3_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyTwo_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK43_3_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyThree_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK44_3_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyFour_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK45_3_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyFive_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyOne_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyTwo_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyThree_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyFour_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fortyFive_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSixtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSixtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSixtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSixtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSixtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredEightyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredEightyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredEightyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredEightySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredEightyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyOne_to_threeHundredSixtyNine_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredSeventyOne_to_threeHundredEightyNine_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredNinetyOne_to_threeHundredNinetyNine_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.threeHundredFiftyOne_to_threeHundredNinetyNine_le_250_empty
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK56_5_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftySix_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftySix_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK57_5_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftySeven_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftySeven_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK58_5_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftyEight_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftyEight_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK59_5_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftyNine_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_fiftyNine_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.checkK60_5_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_sixty_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_sixty_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortyOneToFortyFiveAndThreeFiftyOneToThreeNinetyNineDirectZeroPNT.unbounded_forty_one_to_forty_five_and_three_fifty_one_to_three_ninety_nine_master
+
+/-!
+## 283. `KrasikovLagariasEightyFiveHundredthsBeyondRecordPiOneBound`
+-/
+
+theorem verify283_two_hundred_thirteen_two_fiftieths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 213 ≤ C * (_root_.piOne X) ^ 250 :=
+  _root_.piOne_lower_bound_two_hundred_thirteen_two_fiftieths_nat
+
+theorem verify283_two_hundred_thirteen_two_fiftieths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (213 / 250 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_two_hundred_thirteen_two_fiftieths_real
+
+theorem verify283_eighty_five_hundredths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 17 ≤ C * (_root_.piOne X) ^ 20 :=
+  _root_.piOne_lower_bound_eighty_five_hundredths_nat
+
+theorem verify283_eighty_five_hundredths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (17 / 20 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_five_hundredths_real
+
+theorem verify283_master_beyond_record_capstone_raw :
+    (∀ x, x ≤ 100 → _root_.piOne x = x) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 21 ≤ C * (_root_.piOne X) ^ 25) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (21 / 25 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 17 ≤ C * (_root_.piOne X) ^ 20) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (17 / 20 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 213 ≤ C * (_root_.piOne X) ^ 250) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (213 / 250 : ℝ) ≤ (_root_.piOne X : ℝ)) :=
+  _root_.krasikov_lagarias_eighty_five_hundredths_beyond_record_master
+
+#print axioms verify283_two_hundred_thirteen_two_fiftieths_nat_raw
+#print axioms verify283_two_hundred_thirteen_two_fiftieths_real_raw
+#print axioms verify283_eighty_five_hundredths_nat_raw
+#print axioms verify283_eighty_five_hundredths_real_raw
+#print axioms verify283_master_beyond_record_capstone_raw
+#print axioms _root_.klPow3
+#print axioms _root_.klPow3_eq
+#print axioms _root_.klFastGet
+#print axioms _root_.klFastGet_eq_get
+#print axioms _root_.klFastCheck
+#print axioms _root_.klFastCheck_node
+#print axioms _root_.klFastCheck_eq_klCheckSub
+#print axioms _root_.klCertNatOfFastCheck
+#print axioms _root_.klCertRealOfNat
+#print axioms _root_.klCertNatStrengthen
+#print axioms _root_.piOne_lower_bound_two_hundred_thirteen_two_fiftieths_nat
+#print axioms _root_.piOne_lower_bound_two_hundred_thirteen_two_fiftieths_real
+#print axioms _root_.piOne_lower_bound_eighty_five_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_five_hundredths_real
+#print axioms _root_.krasikov_lagarias_eighty_five_hundredths_beyond_record_master
+
+/-!
+## 284. `ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities`
+-/
+
+theorem verify284_symbolic_sfold_ruelle_zeta_poly_and_det_pow_raw :
+    (∀ {p a L : ℕ} [Fact p.Prime], 0 < L → Nat.Coprime a p → Nat.Coprime 2 p → p % 2 = 1 →
+      let s := _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a
+      let FQ : Polynomial ℚ :=
+        Matrix.det ((1 : Matrix (ZMod p) (ZMod p) (Polynomial ℚ)) -
+          (Polynomial.X : Polynomial ℚ) • (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ2 p a L).map (Polynomial.C : ℚ →+* Polynomial ℚ))
+      (∀ m : ℕ, ¬ s ∣ m → FQ.coeff m = 0) ∧
+      ∃ Q : Polynomial ℚ, Q.natDegree ≤ p / s ∧
+        FQ = Q.comp (Polynomial.X ^ s) ∧
+        Matrix.det ((1 : Matrix (ZMod p) (ZMod p) (Polynomial ℂ)) -
+          (Polynomial.X : Polynomial ℂ) • (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L).map (Polynomial.C : ℂ →+* Polynomial ℂ)) =
+          (Q.comp (Polynomial.X ^ s)).map (Rat.castHom ℂ)) ∧
+    (∀ {p a L : ℕ} [Fact p.Prime], 0 < L → Nat.Coprime a p → Nat.Coprime 2 p →
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L) ^
+        _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a =
+        Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L ^
+          _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a)) :=
+  ⟨fun hL ha h2 hp_odd => _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.symbolic_sfold_ruelle_zeta_poly hL ha h2 hp_odd,
+   fun hL ha h2 => _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.symbolic_sfold_det_pow_eq hL ha h2⟩
+
+theorem verify284_sfold_zeta_specializations_7_17_31_43_raw :
+    (Matrix.det ((1 : Matrix (ZMod 7) (ZMod 7) (Polynomial ℚ)) -
+        (Polynomial.X : Polynomial ℚ) • (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ2 7 3 3).map (Polynomial.C : ℚ →+* Polynomial ℚ)) =
+      1 - Polynomial.C (8 / 49 : ℚ) * Polynomial.X ^ 2 +
+        Polynomial.C (2 / 49 : ℚ) * Polynomial.X ^ 4 -
+        Polynomial.C (1 / 49 : ℚ) * Polynomial.X ^ 6) ∧
+    (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 7 3 = 2 ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3) = ((6 / 7 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3 ^ 2) = ((36 / 49 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3) ^ 2 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3 ^ 2)) ∧
+    (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 17 3 = 2 ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8) = ((398 / 425 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8 ^ 2) = ((158404 / 180625 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8) ^ 2 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8 ^ 2)) ∧
+    (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 31 3 = 6 ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5) = ((916974 / 923521 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5 ^ 6) = (((916974 / 923521 : ℚ) ^ 6 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5) ^ 6 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5 ^ 6)) ∧
+    (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 43 3 = 3 ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14) = ((32030061722 / 34087141503 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 3) =
+        ((32860436393035434606876017339048 / 39606981945562937582087928070527 : ℚ) : ℂ) ∧
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14) ^ 3 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 3)) :=
+  _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.sfold_zeta_specializations_7_17_31_43
+
+theorem verify284_universal_qbase_frobenius_identities_raw :
+    (∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+      let L := orderOf (q : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L)).trace =
+        ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1)) ∧
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L ^ 2)).trace =
+        ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1)) ^ 2 -
+          (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ q L) ∧
+    (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 3 p →
+      let L := orderOf (3 : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 3 L)).trace =
+        ((p : ℚ) - 1) * (1 / 2 : ℚ) * (((3 : ℚ) ^ L + 1) / ((3 : ℚ) ^ L - 1)) ∧
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 3 L ^ 2)).trace =
+        ((p : ℚ) - 1) * (1 / 4 : ℚ) * (((3 : ℚ) ^ L + 1) / ((3 : ℚ) ^ L - 1)) ^ 2 -
+          (1 / 4 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 3 L) ∧
+    (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 4 p →
+      let L := orderOf (4 : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 4 L)).trace =
+        ((p : ℚ) - 1) * (3 / 5 : ℚ) * (((4 : ℚ) ^ L + 1) / ((4 : ℚ) ^ L - 1)) ∧
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 4 L ^ 2)).trace =
+        ((p : ℚ) - 1) * (9 / 25 : ℚ) * (((4 : ℚ) ^ L + 1) / ((4 : ℚ) ^ L - 1)) ^ 2 -
+          (9 / 25 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 4 L) ∧
+    (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 5 p →
+      let L := orderOf (5 : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 5 L)).trace =
+        ((p : ℚ) - 1) * (2 / 3 : ℚ) * (((5 : ℚ) ^ L + 1) / ((5 : ℚ) ^ L - 1)) ∧
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 5 L ^ 2)).trace =
+        ((p : ℚ) - 1) * (4 / 9 : ℚ) * (((5 : ℚ) ^ L + 1) / ((5 : ℚ) ^ L - 1)) ^ 2 -
+          (4 / 9 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 5 L) :=
+  _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.universal_qbase_frobenius_identities
+
+theorem verify284_syr_prime_chiSq_tv_kl_contraction_59_61_raw :
+    (∀ (μ : ZMod 59 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+      (∀ t : ℕ,
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ ((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ) ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ ((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0)) ∧
+    (∀ (μ : ZMod 61 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+      (∀ t : ℕ,
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ ((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ) ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ ((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0)) :=
+  _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syr_prime_chiSq_tv_kl_contraction_59_61
+
+theorem verify284_master_capstone_raw :
+    (∀ {p a L : ℕ} [Fact p.Prime], 0 < L → Nat.Coprime a p → Nat.Coprime 2 p → p % 2 = 1 →
+      let s := _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a
+      let FQ : Polynomial ℚ :=
+        Matrix.det ((1 : Matrix (ZMod p) (ZMod p) (Polynomial ℚ)) -
+          (Polynomial.X : Polynomial ℚ) • (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ2 p a L).map (Polynomial.C : ℚ →+* Polynomial ℚ))
+      (∀ m, ¬ s ∣ m → FQ.coeff m = 0) ∧
+      ∃ Q : Polynomial ℚ, Q.natDegree ≤ p / s ∧ FQ = Q.comp (Polynomial.X ^ s) ∧
+        Matrix.det ((1 : Matrix (ZMod p) (ZMod p) (Polynomial ℂ)) -
+          (Polynomial.X : Polynomial ℂ) • (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L).map (Polynomial.C : ℂ →+* Polynomial ℂ)) =
+          (Q.comp (Polynomial.X ^ s)).map (Rat.castHom ℂ)) ∧
+    (∀ {p a L : ℕ} [Fact p.Prime], 0 < L → Nat.Coprime a p → Nat.Coprime 2 p →
+      Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L) ^ _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a =
+        Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC p a L ^ _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex p a)) ∧
+    ((Matrix.det ((1 : Matrix (ZMod 7) (ZMod 7) (Polynomial ℚ)) -
+             (Polynomial.X : Polynomial ℚ) • (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ2 7 3 3).map (Polynomial.C : ℚ →+* Polynomial ℚ)) =
+           1 - Polynomial.C (8 / 49 : ℚ) * Polynomial.X ^ 2 +
+             Polynomial.C (2 / 49 : ℚ) * Polynomial.X ^ 4 -
+             Polynomial.C (1 / 49 : ℚ) * Polynomial.X ^ 6) ∧
+         (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 7 3 = 2 ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3) = ((6 / 7 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3 ^ 2) = ((36 / 49 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3) ^ 2 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 7 3 3 ^ 2)) ∧
+         (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 17 3 = 2 ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8) = ((398 / 425 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8 ^ 2) = ((158404 / 180625 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8) ^ 2 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 17 3 8 ^ 2)) ∧
+         (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 31 3 = 6 ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5) = ((916974 / 923521 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5 ^ 6) = (((916974 / 923521 : ℚ) ^ 6 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5) ^ 6 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 31 3 5 ^ 6)) ∧
+         (_root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.sFoldIndex 43 3 = 3 ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14) = ((32030061722 / 34087141503 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 3) =
+             ((32860436393035434606876017339048 / 39606981945562937582087928070527 : ℚ) : ℂ) ∧
+           Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14) ^ 3 = Matrix.det (1 - _root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredC 43 3 14 ^ 3))) ∧
+    (∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+      let L := orderOf (q : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L)).trace =
+        ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1))) ∧
+    (∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+      let L := orderOf (q : ZMod p)
+      (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L ^ 2)).trace =
+        ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1)) ^ 2 -
+          (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ q L) ∧
+    ((∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+           let L := orderOf (q : ZMod p)
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L)).trace =
+             ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1)) ∧
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L ^ 2)).trace =
+             ((p : ℚ) - 1) * (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * (((q : ℚ) ^ L + 1) / ((q : ℚ) ^ L - 1)) ^ 2 -
+               (((q : ℚ) - 1) / ((q : ℚ) + 1)) ^ 2 * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ q L) ∧
+         (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 3 p →
+           let L := orderOf (3 : ZMod p)
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 3 L)).trace =
+             ((p : ℚ) - 1) * (1 / 2 : ℚ) * (((3 : ℚ) ^ L + 1) / ((3 : ℚ) ^ L - 1)) ∧
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 3 L ^ 2)).trace =
+             ((p : ℚ) - 1) * (1 / 4 : ℚ) * (((3 : ℚ) ^ L + 1) / ((3 : ℚ) ^ L - 1)) ^ 2 -
+               (1 / 4 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 3 L) ∧
+         (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 4 p →
+           let L := orderOf (4 : ZMod p)
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 4 L)).trace =
+             ((p : ℚ) - 1) * (3 / 5 : ℚ) * (((4 : ℚ) ^ L + 1) / ((4 : ℚ) ^ L - 1)) ∧
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 4 L ^ 2)).trace =
+             ((p : ℚ) - 1) * (9 / 25 : ℚ) * (((4 : ℚ) ^ L + 1) / ((4 : ℚ) ^ L - 1)) ^ 2 -
+               (9 / 25 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 4 L) ∧
+         (∀ {p a : ℕ} [Fact p.Prime], Nat.Coprime a p → Nat.Coprime 5 p →
+           let L := orderOf (5 : ZMod p)
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 5 L)).trace =
+             ((p : ℚ) - 1) * (2 / 3 : ℚ) * (((5 : ℚ) ^ L + 1) / ((5 : ℚ) ^ L - 1)) ∧
+           (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ (_root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a 5 L ^ 2)).trace =
+             ((p : ℚ) - 1) * (4 / 9 : ℚ) * (((5 : ℚ) ^ L + 1) / ((5 : ℚ) ^ L - 1)) ^ 2 -
+               (4 / 9 : ℚ) * _root_.CycleResonanceTraceLawRuelleZetaSymmetryAndCenturyWitnessLadder.f2DefectQ 5 L)) ∧
+    (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrOrder 59 = 58 ∧ _root_.SyracusePrimeModulusSpectralGapAndSingularity.syrOrder 61 = 60) ∧
+    (((_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 59 3 58 ^ 1)).trace = (16717361816799281210 : ℝ) / 864691128455135229 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 59 3 58 ^ 2)).trace =
+            (4763066984895948545148436051641324946 : ℝ) / 747690747629015173320244700676882441 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 59 3 58 ^ 3)).trace =
+            (2161322248068660040293726581461532298513077432734965965684939488067198 : ℝ) /
+              1052808764764662258048882390227639842909055317823315659067410996109451 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 59 3 58 ^ 4)).trace =
+            (56377440220759682949340676683871698654948808673968704558046232219619405093377042359487859462991483776430 : ℝ) /
+              87463930270807810062754711015521726151956990553244712885752187092872926567267519105429804584056299561099 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 59 3 58 ^ 4)).trace < (65 : ℝ) / 100) ∧
+         ((_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 61 3 60 ^ 1)).trace = (4611686018427387908 : ℝ) / 230584300921369395 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 61 3 60 ^ 2)).trace =
+            (2544113798384032531008550384489703404 : ℝ) / 385904902002072349528441176116124375 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 61 3 60 ^ 3)).trace =
+            (557365957642647999946526115501272063828243651800677396920257473869430724 : ℝ) /
+              260682353819761621493112098942856849398773342079588477182299254136328125 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 61 3 60 ^ 4)).trace =
+            (238472581619387389206279333804060170198159620571468933120164936357744336676668333229809693727231418349173244 : ℝ) /
+              346506282704336048213202994246586636498515237887710530450529356233825065628418563084479506115454479736328125 ∧
+          (_root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.gramMat (_root_.Collatz.FourierCosetRotationalSymmetryAndBinaryStepCancellation.syrCenteredR 61 3 60 ^ 4)).trace < (69 : ℝ) / 100)) ∧
+    ((∀ (μ : ZMod 59 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+           (∀ t : ℕ,
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ ((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ ∧
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ) ∧
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ) ≤ ((65 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 μ) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 59 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 59 (4 * t) μ)) Filter.atTop (nhds 0)) ∧
+         (∀ (μ : ZMod 61 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+           (∀ t : ℕ,
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ ((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ ∧
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ) ∧
+             _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ) ≤ ((69 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 μ) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+           Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 61 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 61 (4 * t) μ)) Filter.atTop (nhds 0))) :=
+  _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.exact_sfold_ruelle_zeta_and_qbase_frobenius_master
+
+#print axioms verify284_symbolic_sfold_ruelle_zeta_poly_and_det_pow_raw
+#print axioms verify284_sfold_zeta_specializations_7_17_31_43_raw
+#print axioms verify284_universal_qbase_frobenius_identities_raw
+#print axioms verify284_syr_prime_chiSq_tv_kl_contraction_59_61_raw
+#print axioms verify284_master_capstone_raw
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ2
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.symbolic_sfold_ruelle_zeta_poly
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.symbolic_sfold_det_pow_eq
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.sfold_zeta_specializations_7_17_31_43
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrBaseOrder
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrGeomWtQ
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrModMatQ
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.gramMatQ
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrBaseOrder_spec
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.sum_syrGeomWtQ
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.sum_syrGeomWtQ_sq
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrModMatQ_doublyStochastic
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ_pow
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.trace_gramMatQ_syrCenteredQ_pow
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.universal_qbase_frobenius_k1_trace
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.universal_qbase_frobenius_k2_trace
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.universal_qbase_frobenius_identities
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrOrder_59_61
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCent_exact_gram_traces_59_61
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syr_prime_chiSq_tv_kl_contraction_59_61
+#print axioms _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.exact_sfold_ruelle_zeta_and_qbase_frobenius_master
+
+/-!
+## 285. `UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT`
+-/
+
+theorem verify285_unbounded_k46_3_to_1501_complete_raw :
+    ∀ a : ℕ, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 46 → False :=
+  _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortySix_odd_step_3_to_1501_complete
+
+theorem verify285_unbounded_k50_axbMCycle_3_to_1501_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 50 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 50 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) :=
+  _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fifty_odd_step_axbMCycle_3_to_1501
+
+theorem verify285_four_zero_one_to_four_four_nine_le250_empty_raw :
+    ∀ a : ℕ, 401 ≤ a → a ≤ 449 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ 250 → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k → False) ∧
+      (∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) :=
+  _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredOne_to_fourHundredFortyNine_le_250_empty
+
+theorem verify285_unbounded_k65_axbMCycle_5_to_31_raw :
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 65 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 65 →
+      C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyFive_odd_step_axbMCycle_5_to_31
+
+theorem verify285_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 46 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 46 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 47 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 48 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 49 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ C.t ⟨0, C.hm⟩ ∈ [17, 25, 37, 55, 41, 61, 91])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 50 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a : ℕ, 401 ≤ a → a ≤ 449 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 61 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 62 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 63 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 64 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 65 → C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_forty_six_to_fifty_and_four_zero_one_to_four_forty_nine_master
+
+#print axioms verify285_unbounded_k46_3_to_1501_complete_raw
+#print axioms verify285_unbounded_k50_axbMCycle_3_to_1501_raw
+#print axioms verify285_four_zero_one_to_four_four_nine_le250_empty_raw
+#print axioms verify285_unbounded_k65_axbMCycle_5_to_31_raw
+#print axioms verify285_master_capstone_raw
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK46_3_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortySix_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK47_3_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortySeven_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK48_3_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortyEight_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK49_3_1397
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortyNine_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK50_3_1209
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fifty_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortySix_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortySeven_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortyEight_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fortyNine_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_fifty_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredSeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredEleven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFifteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredSeventeen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredNineteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredThirtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredOne_to_fourHundredNineteen_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredTwentyOne_to_fourHundredThirtyNine_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredFortyOne_to_fourHundredFortyNine_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.fourHundredOne_to_fourHundredFortyNine_le_250_empty
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK61_5_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyOne_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyOne_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK62_5_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyTwo_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyTwo_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK63_5_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyThree_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyThree_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK64_5_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyFour_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyFour_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.checkK65_5_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyFive_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_sixtyFive_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFortySixToFiftyAndFourZeroOneToFourFortyNineDirectZeroPNT.unbounded_forty_six_to_fifty_and_four_zero_one_to_four_forty_nine_master
+
+/-!
+## 286. `KrasikovLagariasK13TreeAndFirstThirdCert`
+-/
+
+theorem verify286_klParams13_fields_and_valid_raw :
+    _root_.klParams13.k = 13 ∧
+    _root_.klParams13.a = 43 ∧
+    _root_.klParams13.b = 50 ∧
+    _root_.klParams13.ok = true :=
+  ⟨rfl, rfl, rfl, _root_.klParams13_valid⟩
+
+theorem verify286_klTree13_structure_raw :
+    _root_.klTree13 = _root_.KLTree.n _root_.klTree13_sub0 _root_.klTree13_sub1 _root_.klTree13_sub2 :=
+  rfl
+
+theorem verify286_klTree13_zip_ok_raw :
+    _root_.KLTree.checkZip 11 _root_.klTree13_sub0 _root_.klTree13_sub1 _root_.klTree13_sub2 _root_.klWt13 = true :=
+  _root_.klTree13_zip_ok
+
+theorem verify286_klTree13_sub0_check_raw :
+    _root_.klFastCheck 177147 531441 100000 30341 78058 141711 218043
+      _root_.klTree13 _root_.klWt13 12 11 11 0 _root_.klTree13_sub0 = true :=
+  _root_.klTree13_sub0_check
+
+#print axioms verify286_klParams13_fields_and_valid_raw
+#print axioms verify286_klTree13_structure_raw
+#print axioms verify286_klTree13_zip_ok_raw
+#print axioms verify286_klTree13_sub0_check_raw
+#print axioms _root_.klParams13
+#print axioms _root_.klParams13_valid
+#print axioms _root_.klTree13_c6_0
+#print axioms _root_.klTree13_c6_1
+#print axioms _root_.klTree13_c6_2
+#print axioms _root_.klTree13_c6_3
+#print axioms _root_.klTree13_c6_4
+#print axioms _root_.klTree13_c6_5
+#print axioms _root_.klTree13_c6_6
+#print axioms _root_.klTree13_c6_7
+#print axioms _root_.klTree13_c6_8
+#print axioms _root_.klTree13_c6_9
+#print axioms _root_.klTree13_c6_10
+#print axioms _root_.klTree13_c6_11
+#print axioms _root_.klTree13_c6_12
+#print axioms _root_.klTree13_c6_13
+#print axioms _root_.klTree13_c6_14
+#print axioms _root_.klTree13_c6_15
+#print axioms _root_.klTree13_c6_16
+#print axioms _root_.klTree13_c6_17
+#print axioms _root_.klTree13_c6_18
+#print axioms _root_.klTree13_c6_19
+#print axioms _root_.klTree13_c6_20
+#print axioms _root_.klTree13_c6_21
+#print axioms _root_.klTree13_c6_22
+#print axioms _root_.klTree13_c6_23
+#print axioms _root_.klTree13_c6_24
+#print axioms _root_.klTree13_c6_25
+#print axioms _root_.klTree13_c6_26
+#print axioms _root_.klTree13_c6_27
+#print axioms _root_.klTree13_c6_28
+#print axioms _root_.klTree13_c6_29
+#print axioms _root_.klTree13_c6_30
+#print axioms _root_.klTree13_c6_31
+#print axioms _root_.klTree13_c6_32
+#print axioms _root_.klTree13_c6_33
+#print axioms _root_.klTree13_c6_34
+#print axioms _root_.klTree13_c6_35
+#print axioms _root_.klTree13_c6_36
+#print axioms _root_.klTree13_c6_37
+#print axioms _root_.klTree13_c6_38
+#print axioms _root_.klTree13_c6_39
+#print axioms _root_.klTree13_c6_40
+#print axioms _root_.klTree13_c6_41
+#print axioms _root_.klTree13_c6_42
+#print axioms _root_.klTree13_c6_43
+#print axioms _root_.klTree13_c6_44
+#print axioms _root_.klTree13_c6_45
+#print axioms _root_.klTree13_c6_46
+#print axioms _root_.klTree13_c6_47
+#print axioms _root_.klTree13_c6_48
+#print axioms _root_.klTree13_c6_49
+#print axioms _root_.klTree13_c6_50
+#print axioms _root_.klTree13_c6_51
+#print axioms _root_.klTree13_c6_52
+#print axioms _root_.klTree13_c6_53
+#print axioms _root_.klTree13_c6_54
+#print axioms _root_.klTree13_c6_55
+#print axioms _root_.klTree13_c6_56
+#print axioms _root_.klTree13_c6_57
+#print axioms _root_.klTree13_c6_58
+#print axioms _root_.klTree13_c6_59
+#print axioms _root_.klTree13_c6_60
+#print axioms _root_.klTree13_c6_61
+#print axioms _root_.klTree13_c6_62
+#print axioms _root_.klTree13_c6_63
+#print axioms _root_.klTree13_c6_64
+#print axioms _root_.klTree13_c6_65
+#print axioms _root_.klTree13_c6_66
+#print axioms _root_.klTree13_c6_67
+#print axioms _root_.klTree13_c6_68
+#print axioms _root_.klTree13_c6_69
+#print axioms _root_.klTree13_c6_70
+#print axioms _root_.klTree13_c6_71
+#print axioms _root_.klTree13_c6_72
+#print axioms _root_.klTree13_c6_73
+#print axioms _root_.klTree13_c6_74
+#print axioms _root_.klTree13_c6_75
+#print axioms _root_.klTree13_c6_76
+#print axioms _root_.klTree13_c6_77
+#print axioms _root_.klTree13_c6_78
+#print axioms _root_.klTree13_c6_79
+#print axioms _root_.klTree13_c6_80
+#print axioms _root_.klTree13_c6_81
+#print axioms _root_.klTree13_c6_82
+#print axioms _root_.klTree13_c6_83
+#print axioms _root_.klTree13_c6_84
+#print axioms _root_.klTree13_c6_85
+#print axioms _root_.klTree13_c6_86
+#print axioms _root_.klTree13_c6_87
+#print axioms _root_.klTree13_c6_88
+#print axioms _root_.klTree13_c6_89
+#print axioms _root_.klTree13_c6_90
+#print axioms _root_.klTree13_c6_91
+#print axioms _root_.klTree13_c6_92
+#print axioms _root_.klTree13_c6_93
+#print axioms _root_.klTree13_c6_94
+#print axioms _root_.klTree13_c6_95
+#print axioms _root_.klTree13_c6_96
+#print axioms _root_.klTree13_c6_97
+#print axioms _root_.klTree13_c6_98
+#print axioms _root_.klTree13_c6_99
+#print axioms _root_.klTree13_c6_100
+#print axioms _root_.klTree13_c6_101
+#print axioms _root_.klTree13_c6_102
+#print axioms _root_.klTree13_c6_103
+#print axioms _root_.klTree13_c6_104
+#print axioms _root_.klTree13_c6_105
+#print axioms _root_.klTree13_c6_106
+#print axioms _root_.klTree13_c6_107
+#print axioms _root_.klTree13_c6_108
+#print axioms _root_.klTree13_c6_109
+#print axioms _root_.klTree13_c6_110
+#print axioms _root_.klTree13_c6_111
+#print axioms _root_.klTree13_c6_112
+#print axioms _root_.klTree13_c6_113
+#print axioms _root_.klTree13_c6_114
+#print axioms _root_.klTree13_c6_115
+#print axioms _root_.klTree13_c6_116
+#print axioms _root_.klTree13_c6_117
+#print axioms _root_.klTree13_c6_118
+#print axioms _root_.klTree13_c6_119
+#print axioms _root_.klTree13_c6_120
+#print axioms _root_.klTree13_c6_121
+#print axioms _root_.klTree13_c6_122
+#print axioms _root_.klTree13_c6_123
+#print axioms _root_.klTree13_c6_124
+#print axioms _root_.klTree13_c6_125
+#print axioms _root_.klTree13_c6_126
+#print axioms _root_.klTree13_c6_127
+#print axioms _root_.klTree13_c6_128
+#print axioms _root_.klTree13_c6_129
+#print axioms _root_.klTree13_c6_130
+#print axioms _root_.klTree13_c6_131
+#print axioms _root_.klTree13_c6_132
+#print axioms _root_.klTree13_c6_133
+#print axioms _root_.klTree13_c6_134
+#print axioms _root_.klTree13_c6_135
+#print axioms _root_.klTree13_c6_136
+#print axioms _root_.klTree13_c6_137
+#print axioms _root_.klTree13_c6_138
+#print axioms _root_.klTree13_c6_139
+#print axioms _root_.klTree13_c6_140
+#print axioms _root_.klTree13_c6_141
+#print axioms _root_.klTree13_c6_142
+#print axioms _root_.klTree13_c6_143
+#print axioms _root_.klTree13_c6_144
+#print axioms _root_.klTree13_c6_145
+#print axioms _root_.klTree13_c6_146
+#print axioms _root_.klTree13_c6_147
+#print axioms _root_.klTree13_c6_148
+#print axioms _root_.klTree13_c6_149
+#print axioms _root_.klTree13_c6_150
+#print axioms _root_.klTree13_c6_151
+#print axioms _root_.klTree13_c6_152
+#print axioms _root_.klTree13_c6_153
+#print axioms _root_.klTree13_c6_154
+#print axioms _root_.klTree13_c6_155
+#print axioms _root_.klTree13_c6_156
+#print axioms _root_.klTree13_c6_157
+#print axioms _root_.klTree13_c6_158
+#print axioms _root_.klTree13_c6_159
+#print axioms _root_.klTree13_c6_160
+#print axioms _root_.klTree13_c6_161
+#print axioms _root_.klTree13_c6_162
+#print axioms _root_.klTree13_c6_163
+#print axioms _root_.klTree13_c6_164
+#print axioms _root_.klTree13_c6_165
+#print axioms _root_.klTree13_c6_166
+#print axioms _root_.klTree13_c6_167
+#print axioms _root_.klTree13_c6_168
+#print axioms _root_.klTree13_c6_169
+#print axioms _root_.klTree13_c6_170
+#print axioms _root_.klTree13_c6_171
+#print axioms _root_.klTree13_c6_172
+#print axioms _root_.klTree13_c6_173
+#print axioms _root_.klTree13_c6_174
+#print axioms _root_.klTree13_c6_175
+#print axioms _root_.klTree13_c6_176
+#print axioms _root_.klTree13_c6_177
+#print axioms _root_.klTree13_c6_178
+#print axioms _root_.klTree13_c6_179
+#print axioms _root_.klTree13_c6_180
+#print axioms _root_.klTree13_c6_181
+#print axioms _root_.klTree13_c6_182
+#print axioms _root_.klTree13_c6_183
+#print axioms _root_.klTree13_c6_184
+#print axioms _root_.klTree13_c6_185
+#print axioms _root_.klTree13_c6_186
+#print axioms _root_.klTree13_c6_187
+#print axioms _root_.klTree13_c6_188
+#print axioms _root_.klTree13_c6_189
+#print axioms _root_.klTree13_c6_190
+#print axioms _root_.klTree13_c6_191
+#print axioms _root_.klTree13_c6_192
+#print axioms _root_.klTree13_c6_193
+#print axioms _root_.klTree13_c6_194
+#print axioms _root_.klTree13_c6_195
+#print axioms _root_.klTree13_c6_196
+#print axioms _root_.klTree13_c6_197
+#print axioms _root_.klTree13_c6_198
+#print axioms _root_.klTree13_c6_199
+#print axioms _root_.klTree13_c6_200
+#print axioms _root_.klTree13_c6_201
+#print axioms _root_.klTree13_c6_202
+#print axioms _root_.klTree13_c6_203
+#print axioms _root_.klTree13_c6_204
+#print axioms _root_.klTree13_c6_205
+#print axioms _root_.klTree13_c6_206
+#print axioms _root_.klTree13_c6_207
+#print axioms _root_.klTree13_c6_208
+#print axioms _root_.klTree13_c6_209
+#print axioms _root_.klTree13_c6_210
+#print axioms _root_.klTree13_c6_211
+#print axioms _root_.klTree13_c6_212
+#print axioms _root_.klTree13_c6_213
+#print axioms _root_.klTree13_c6_214
+#print axioms _root_.klTree13_c6_215
+#print axioms _root_.klTree13_c6_216
+#print axioms _root_.klTree13_c6_217
+#print axioms _root_.klTree13_c6_218
+#print axioms _root_.klTree13_c6_219
+#print axioms _root_.klTree13_c6_220
+#print axioms _root_.klTree13_c6_221
+#print axioms _root_.klTree13_c6_222
+#print axioms _root_.klTree13_c6_223
+#print axioms _root_.klTree13_c6_224
+#print axioms _root_.klTree13_c6_225
+#print axioms _root_.klTree13_c6_226
+#print axioms _root_.klTree13_c6_227
+#print axioms _root_.klTree13_c6_228
+#print axioms _root_.klTree13_c6_229
+#print axioms _root_.klTree13_c6_230
+#print axioms _root_.klTree13_c6_231
+#print axioms _root_.klTree13_c6_232
+#print axioms _root_.klTree13_c6_233
+#print axioms _root_.klTree13_c6_234
+#print axioms _root_.klTree13_c6_235
+#print axioms _root_.klTree13_c6_236
+#print axioms _root_.klTree13_c6_237
+#print axioms _root_.klTree13_c6_238
+#print axioms _root_.klTree13_c6_239
+#print axioms _root_.klTree13_c6_240
+#print axioms _root_.klTree13_c6_241
+#print axioms _root_.klTree13_c6_242
+#print axioms _root_.klTree13_c6_243
+#print axioms _root_.klTree13_c6_244
+#print axioms _root_.klTree13_c6_245
+#print axioms _root_.klTree13_c6_246
+#print axioms _root_.klTree13_c6_247
+#print axioms _root_.klTree13_c6_248
+#print axioms _root_.klTree13_c6_249
+#print axioms _root_.klTree13_c6_250
+#print axioms _root_.klTree13_c6_251
+#print axioms _root_.klTree13_c6_252
+#print axioms _root_.klTree13_c6_253
+#print axioms _root_.klTree13_c6_254
+#print axioms _root_.klTree13_c6_255
+#print axioms _root_.klTree13_c6_256
+#print axioms _root_.klTree13_c6_257
+#print axioms _root_.klTree13_c6_258
+#print axioms _root_.klTree13_c6_259
+#print axioms _root_.klTree13_c6_260
+#print axioms _root_.klTree13_c6_261
+#print axioms _root_.klTree13_c6_262
+#print axioms _root_.klTree13_c6_263
+#print axioms _root_.klTree13_c6_264
+#print axioms _root_.klTree13_c6_265
+#print axioms _root_.klTree13_c6_266
+#print axioms _root_.klTree13_c6_267
+#print axioms _root_.klTree13_c6_268
+#print axioms _root_.klTree13_c6_269
+#print axioms _root_.klTree13_c6_270
+#print axioms _root_.klTree13_c6_271
+#print axioms _root_.klTree13_c6_272
+#print axioms _root_.klTree13_c6_273
+#print axioms _root_.klTree13_c6_274
+#print axioms _root_.klTree13_c6_275
+#print axioms _root_.klTree13_c6_276
+#print axioms _root_.klTree13_c6_277
+#print axioms _root_.klTree13_c6_278
+#print axioms _root_.klTree13_c6_279
+#print axioms _root_.klTree13_c6_280
+#print axioms _root_.klTree13_c6_281
+#print axioms _root_.klTree13_c6_282
+#print axioms _root_.klTree13_c6_283
+#print axioms _root_.klTree13_c6_284
+#print axioms _root_.klTree13_c6_285
+#print axioms _root_.klTree13_c6_286
+#print axioms _root_.klTree13_c6_287
+#print axioms _root_.klTree13_c6_288
+#print axioms _root_.klTree13_c6_289
+#print axioms _root_.klTree13_c6_290
+#print axioms _root_.klTree13_c6_291
+#print axioms _root_.klTree13_c6_292
+#print axioms _root_.klTree13_c6_293
+#print axioms _root_.klTree13_c6_294
+#print axioms _root_.klTree13_c6_295
+#print axioms _root_.klTree13_c6_296
+#print axioms _root_.klTree13_c6_297
+#print axioms _root_.klTree13_c6_298
+#print axioms _root_.klTree13_c6_299
+#print axioms _root_.klTree13_c6_300
+#print axioms _root_.klTree13_c6_301
+#print axioms _root_.klTree13_c6_302
+#print axioms _root_.klTree13_c6_303
+#print axioms _root_.klTree13_c6_304
+#print axioms _root_.klTree13_c6_305
+#print axioms _root_.klTree13_c6_306
+#print axioms _root_.klTree13_c6_307
+#print axioms _root_.klTree13_c6_308
+#print axioms _root_.klTree13_c6_309
+#print axioms _root_.klTree13_c6_310
+#print axioms _root_.klTree13_c6_311
+#print axioms _root_.klTree13_c6_312
+#print axioms _root_.klTree13_c6_313
+#print axioms _root_.klTree13_c6_314
+#print axioms _root_.klTree13_c6_315
+#print axioms _root_.klTree13_c6_316
+#print axioms _root_.klTree13_c6_317
+#print axioms _root_.klTree13_c6_318
+#print axioms _root_.klTree13_c6_319
+#print axioms _root_.klTree13_c6_320
+#print axioms _root_.klTree13_c6_321
+#print axioms _root_.klTree13_c6_322
+#print axioms _root_.klTree13_c6_323
+#print axioms _root_.klTree13_c6_324
+#print axioms _root_.klTree13_c6_325
+#print axioms _root_.klTree13_c6_326
+#print axioms _root_.klTree13_c6_327
+#print axioms _root_.klTree13_c6_328
+#print axioms _root_.klTree13_c6_329
+#print axioms _root_.klTree13_c6_330
+#print axioms _root_.klTree13_c6_331
+#print axioms _root_.klTree13_c6_332
+#print axioms _root_.klTree13_c6_333
+#print axioms _root_.klTree13_c6_334
+#print axioms _root_.klTree13_c6_335
+#print axioms _root_.klTree13_c6_336
+#print axioms _root_.klTree13_c6_337
+#print axioms _root_.klTree13_c6_338
+#print axioms _root_.klTree13_c6_339
+#print axioms _root_.klTree13_c6_340
+#print axioms _root_.klTree13_c6_341
+#print axioms _root_.klTree13_c6_342
+#print axioms _root_.klTree13_c6_343
+#print axioms _root_.klTree13_c6_344
+#print axioms _root_.klTree13_c6_345
+#print axioms _root_.klTree13_c6_346
+#print axioms _root_.klTree13_c6_347
+#print axioms _root_.klTree13_c6_348
+#print axioms _root_.klTree13_c6_349
+#print axioms _root_.klTree13_c6_350
+#print axioms _root_.klTree13_c6_351
+#print axioms _root_.klTree13_c6_352
+#print axioms _root_.klTree13_c6_353
+#print axioms _root_.klTree13_c6_354
+#print axioms _root_.klTree13_c6_355
+#print axioms _root_.klTree13_c6_356
+#print axioms _root_.klTree13_c6_357
+#print axioms _root_.klTree13_c6_358
+#print axioms _root_.klTree13_c6_359
+#print axioms _root_.klTree13_c6_360
+#print axioms _root_.klTree13_c6_361
+#print axioms _root_.klTree13_c6_362
+#print axioms _root_.klTree13_c6_363
+#print axioms _root_.klTree13_c6_364
+#print axioms _root_.klTree13_c6_365
+#print axioms _root_.klTree13_c6_366
+#print axioms _root_.klTree13_c6_367
+#print axioms _root_.klTree13_c6_368
+#print axioms _root_.klTree13_c6_369
+#print axioms _root_.klTree13_c6_370
+#print axioms _root_.klTree13_c6_371
+#print axioms _root_.klTree13_c6_372
+#print axioms _root_.klTree13_c6_373
+#print axioms _root_.klTree13_c6_374
+#print axioms _root_.klTree13_c6_375
+#print axioms _root_.klTree13_c6_376
+#print axioms _root_.klTree13_c6_377
+#print axioms _root_.klTree13_c6_378
+#print axioms _root_.klTree13_c6_379
+#print axioms _root_.klTree13_c6_380
+#print axioms _root_.klTree13_c6_381
+#print axioms _root_.klTree13_c6_382
+#print axioms _root_.klTree13_c6_383
+#print axioms _root_.klTree13_c6_384
+#print axioms _root_.klTree13_c6_385
+#print axioms _root_.klTree13_c6_386
+#print axioms _root_.klTree13_c6_387
+#print axioms _root_.klTree13_c6_388
+#print axioms _root_.klTree13_c6_389
+#print axioms _root_.klTree13_c6_390
+#print axioms _root_.klTree13_c6_391
+#print axioms _root_.klTree13_c6_392
+#print axioms _root_.klTree13_c6_393
+#print axioms _root_.klTree13_c6_394
+#print axioms _root_.klTree13_c6_395
+#print axioms _root_.klTree13_c6_396
+#print axioms _root_.klTree13_c6_397
+#print axioms _root_.klTree13_c6_398
+#print axioms _root_.klTree13_c6_399
+#print axioms _root_.klTree13_c6_400
+#print axioms _root_.klTree13_c6_401
+#print axioms _root_.klTree13_c6_402
+#print axioms _root_.klTree13_c6_403
+#print axioms _root_.klTree13_c6_404
+#print axioms _root_.klTree13_c6_405
+#print axioms _root_.klTree13_c6_406
+#print axioms _root_.klTree13_c6_407
+#print axioms _root_.klTree13_c6_408
+#print axioms _root_.klTree13_c6_409
+#print axioms _root_.klTree13_c6_410
+#print axioms _root_.klTree13_c6_411
+#print axioms _root_.klTree13_c6_412
+#print axioms _root_.klTree13_c6_413
+#print axioms _root_.klTree13_c6_414
+#print axioms _root_.klTree13_c6_415
+#print axioms _root_.klTree13_c6_416
+#print axioms _root_.klTree13_c6_417
+#print axioms _root_.klTree13_c6_418
+#print axioms _root_.klTree13_c6_419
+#print axioms _root_.klTree13_c6_420
+#print axioms _root_.klTree13_c6_421
+#print axioms _root_.klTree13_c6_422
+#print axioms _root_.klTree13_c6_423
+#print axioms _root_.klTree13_c6_424
+#print axioms _root_.klTree13_c6_425
+#print axioms _root_.klTree13_c6_426
+#print axioms _root_.klTree13_c6_427
+#print axioms _root_.klTree13_c6_428
+#print axioms _root_.klTree13_c6_429
+#print axioms _root_.klTree13_c6_430
+#print axioms _root_.klTree13_c6_431
+#print axioms _root_.klTree13_c6_432
+#print axioms _root_.klTree13_c6_433
+#print axioms _root_.klTree13_c6_434
+#print axioms _root_.klTree13_c6_435
+#print axioms _root_.klTree13_c6_436
+#print axioms _root_.klTree13_c6_437
+#print axioms _root_.klTree13_c6_438
+#print axioms _root_.klTree13_c6_439
+#print axioms _root_.klTree13_c6_440
+#print axioms _root_.klTree13_c6_441
+#print axioms _root_.klTree13_c6_442
+#print axioms _root_.klTree13_c6_443
+#print axioms _root_.klTree13_c6_444
+#print axioms _root_.klTree13_c6_445
+#print axioms _root_.klTree13_c6_446
+#print axioms _root_.klTree13_c6_447
+#print axioms _root_.klTree13_c6_448
+#print axioms _root_.klTree13_c6_449
+#print axioms _root_.klTree13_c6_450
+#print axioms _root_.klTree13_c6_451
+#print axioms _root_.klTree13_c6_452
+#print axioms _root_.klTree13_c6_453
+#print axioms _root_.klTree13_c6_454
+#print axioms _root_.klTree13_c6_455
+#print axioms _root_.klTree13_c6_456
+#print axioms _root_.klTree13_c6_457
+#print axioms _root_.klTree13_c6_458
+#print axioms _root_.klTree13_c6_459
+#print axioms _root_.klTree13_c6_460
+#print axioms _root_.klTree13_c6_461
+#print axioms _root_.klTree13_c6_462
+#print axioms _root_.klTree13_c6_463
+#print axioms _root_.klTree13_c6_464
+#print axioms _root_.klTree13_c6_465
+#print axioms _root_.klTree13_c6_466
+#print axioms _root_.klTree13_c6_467
+#print axioms _root_.klTree13_c6_468
+#print axioms _root_.klTree13_c6_469
+#print axioms _root_.klTree13_c6_470
+#print axioms _root_.klTree13_c6_471
+#print axioms _root_.klTree13_c6_472
+#print axioms _root_.klTree13_c6_473
+#print axioms _root_.klTree13_c6_474
+#print axioms _root_.klTree13_c6_475
+#print axioms _root_.klTree13_c6_476
+#print axioms _root_.klTree13_c6_477
+#print axioms _root_.klTree13_c6_478
+#print axioms _root_.klTree13_c6_479
+#print axioms _root_.klTree13_c6_480
+#print axioms _root_.klTree13_c6_481
+#print axioms _root_.klTree13_c6_482
+#print axioms _root_.klTree13_c6_483
+#print axioms _root_.klTree13_c6_484
+#print axioms _root_.klTree13_c6_485
+#print axioms _root_.klTree13_c6_486
+#print axioms _root_.klTree13_c6_487
+#print axioms _root_.klTree13_c6_488
+#print axioms _root_.klTree13_c6_489
+#print axioms _root_.klTree13_c6_490
+#print axioms _root_.klTree13_c6_491
+#print axioms _root_.klTree13_c6_492
+#print axioms _root_.klTree13_c6_493
+#print axioms _root_.klTree13_c6_494
+#print axioms _root_.klTree13_c6_495
+#print axioms _root_.klTree13_c6_496
+#print axioms _root_.klTree13_c6_497
+#print axioms _root_.klTree13_c6_498
+#print axioms _root_.klTree13_c6_499
+#print axioms _root_.klTree13_c6_500
+#print axioms _root_.klTree13_c6_501
+#print axioms _root_.klTree13_c6_502
+#print axioms _root_.klTree13_c6_503
+#print axioms _root_.klTree13_c6_504
+#print axioms _root_.klTree13_c6_505
+#print axioms _root_.klTree13_c6_506
+#print axioms _root_.klTree13_c6_507
+#print axioms _root_.klTree13_c6_508
+#print axioms _root_.klTree13_c6_509
+#print axioms _root_.klTree13_c6_510
+#print axioms _root_.klTree13_c6_511
+#print axioms _root_.klTree13_c6_512
+#print axioms _root_.klTree13_c6_513
+#print axioms _root_.klTree13_c6_514
+#print axioms _root_.klTree13_c6_515
+#print axioms _root_.klTree13_c6_516
+#print axioms _root_.klTree13_c6_517
+#print axioms _root_.klTree13_c6_518
+#print axioms _root_.klTree13_c6_519
+#print axioms _root_.klTree13_c6_520
+#print axioms _root_.klTree13_c6_521
+#print axioms _root_.klTree13_c6_522
+#print axioms _root_.klTree13_c6_523
+#print axioms _root_.klTree13_c6_524
+#print axioms _root_.klTree13_c6_525
+#print axioms _root_.klTree13_c6_526
+#print axioms _root_.klTree13_c6_527
+#print axioms _root_.klTree13_c6_528
+#print axioms _root_.klTree13_c6_529
+#print axioms _root_.klTree13_c6_530
+#print axioms _root_.klTree13_c6_531
+#print axioms _root_.klTree13_c6_532
+#print axioms _root_.klTree13_c6_533
+#print axioms _root_.klTree13_c6_534
+#print axioms _root_.klTree13_c6_535
+#print axioms _root_.klTree13_c6_536
+#print axioms _root_.klTree13_c6_537
+#print axioms _root_.klTree13_c6_538
+#print axioms _root_.klTree13_c6_539
+#print axioms _root_.klTree13_c6_540
+#print axioms _root_.klTree13_c6_541
+#print axioms _root_.klTree13_c6_542
+#print axioms _root_.klTree13_c6_543
+#print axioms _root_.klTree13_c6_544
+#print axioms _root_.klTree13_c6_545
+#print axioms _root_.klTree13_c6_546
+#print axioms _root_.klTree13_c6_547
+#print axioms _root_.klTree13_c6_548
+#print axioms _root_.klTree13_c6_549
+#print axioms _root_.klTree13_c6_550
+#print axioms _root_.klTree13_c6_551
+#print axioms _root_.klTree13_c6_552
+#print axioms _root_.klTree13_c6_553
+#print axioms _root_.klTree13_c6_554
+#print axioms _root_.klTree13_c6_555
+#print axioms _root_.klTree13_c6_556
+#print axioms _root_.klTree13_c6_557
+#print axioms _root_.klTree13_c6_558
+#print axioms _root_.klTree13_c6_559
+#print axioms _root_.klTree13_c6_560
+#print axioms _root_.klTree13_c6_561
+#print axioms _root_.klTree13_c6_562
+#print axioms _root_.klTree13_c6_563
+#print axioms _root_.klTree13_c6_564
+#print axioms _root_.klTree13_c6_565
+#print axioms _root_.klTree13_c6_566
+#print axioms _root_.klTree13_c6_567
+#print axioms _root_.klTree13_c6_568
+#print axioms _root_.klTree13_c6_569
+#print axioms _root_.klTree13_c6_570
+#print axioms _root_.klTree13_c6_571
+#print axioms _root_.klTree13_c6_572
+#print axioms _root_.klTree13_c6_573
+#print axioms _root_.klTree13_c6_574
+#print axioms _root_.klTree13_c6_575
+#print axioms _root_.klTree13_c6_576
+#print axioms _root_.klTree13_c6_577
+#print axioms _root_.klTree13_c6_578
+#print axioms _root_.klTree13_c6_579
+#print axioms _root_.klTree13_c6_580
+#print axioms _root_.klTree13_c6_581
+#print axioms _root_.klTree13_c6_582
+#print axioms _root_.klTree13_c6_583
+#print axioms _root_.klTree13_c6_584
+#print axioms _root_.klTree13_c6_585
+#print axioms _root_.klTree13_c6_586
+#print axioms _root_.klTree13_c6_587
+#print axioms _root_.klTree13_c6_588
+#print axioms _root_.klTree13_c6_589
+#print axioms _root_.klTree13_c6_590
+#print axioms _root_.klTree13_c6_591
+#print axioms _root_.klTree13_c6_592
+#print axioms _root_.klTree13_c6_593
+#print axioms _root_.klTree13_c6_594
+#print axioms _root_.klTree13_c6_595
+#print axioms _root_.klTree13_c6_596
+#print axioms _root_.klTree13_c6_597
+#print axioms _root_.klTree13_c6_598
+#print axioms _root_.klTree13_c6_599
+#print axioms _root_.klTree13_c6_600
+#print axioms _root_.klTree13_c6_601
+#print axioms _root_.klTree13_c6_602
+#print axioms _root_.klTree13_c6_603
+#print axioms _root_.klTree13_c6_604
+#print axioms _root_.klTree13_c6_605
+#print axioms _root_.klTree13_c6_606
+#print axioms _root_.klTree13_c6_607
+#print axioms _root_.klTree13_c6_608
+#print axioms _root_.klTree13_c6_609
+#print axioms _root_.klTree13_c6_610
+#print axioms _root_.klTree13_c6_611
+#print axioms _root_.klTree13_c6_612
+#print axioms _root_.klTree13_c6_613
+#print axioms _root_.klTree13_c6_614
+#print axioms _root_.klTree13_c6_615
+#print axioms _root_.klTree13_c6_616
+#print axioms _root_.klTree13_c6_617
+#print axioms _root_.klTree13_c6_618
+#print axioms _root_.klTree13_c6_619
+#print axioms _root_.klTree13_c6_620
+#print axioms _root_.klTree13_c6_621
+#print axioms _root_.klTree13_c6_622
+#print axioms _root_.klTree13_c6_623
+#print axioms _root_.klTree13_c6_624
+#print axioms _root_.klTree13_c6_625
+#print axioms _root_.klTree13_c6_626
+#print axioms _root_.klTree13_c6_627
+#print axioms _root_.klTree13_c6_628
+#print axioms _root_.klTree13_c6_629
+#print axioms _root_.klTree13_c6_630
+#print axioms _root_.klTree13_c6_631
+#print axioms _root_.klTree13_c6_632
+#print axioms _root_.klTree13_c6_633
+#print axioms _root_.klTree13_c6_634
+#print axioms _root_.klTree13_c6_635
+#print axioms _root_.klTree13_c6_636
+#print axioms _root_.klTree13_c6_637
+#print axioms _root_.klTree13_c6_638
+#print axioms _root_.klTree13_c6_639
+#print axioms _root_.klTree13_c6_640
+#print axioms _root_.klTree13_c6_641
+#print axioms _root_.klTree13_c6_642
+#print axioms _root_.klTree13_c6_643
+#print axioms _root_.klTree13_c6_644
+#print axioms _root_.klTree13_c6_645
+#print axioms _root_.klTree13_c6_646
+#print axioms _root_.klTree13_c6_647
+#print axioms _root_.klTree13_c6_648
+#print axioms _root_.klTree13_c6_649
+#print axioms _root_.klTree13_c6_650
+#print axioms _root_.klTree13_c6_651
+#print axioms _root_.klTree13_c6_652
+#print axioms _root_.klTree13_c6_653
+#print axioms _root_.klTree13_c6_654
+#print axioms _root_.klTree13_c6_655
+#print axioms _root_.klTree13_c6_656
+#print axioms _root_.klTree13_c6_657
+#print axioms _root_.klTree13_c6_658
+#print axioms _root_.klTree13_c6_659
+#print axioms _root_.klTree13_c6_660
+#print axioms _root_.klTree13_c6_661
+#print axioms _root_.klTree13_c6_662
+#print axioms _root_.klTree13_c6_663
+#print axioms _root_.klTree13_c6_664
+#print axioms _root_.klTree13_c6_665
+#print axioms _root_.klTree13_c6_666
+#print axioms _root_.klTree13_c6_667
+#print axioms _root_.klTree13_c6_668
+#print axioms _root_.klTree13_c6_669
+#print axioms _root_.klTree13_c6_670
+#print axioms _root_.klTree13_c6_671
+#print axioms _root_.klTree13_c6_672
+#print axioms _root_.klTree13_c6_673
+#print axioms _root_.klTree13_c6_674
+#print axioms _root_.klTree13_c6_675
+#print axioms _root_.klTree13_c6_676
+#print axioms _root_.klTree13_c6_677
+#print axioms _root_.klTree13_c6_678
+#print axioms _root_.klTree13_c6_679
+#print axioms _root_.klTree13_c6_680
+#print axioms _root_.klTree13_c6_681
+#print axioms _root_.klTree13_c6_682
+#print axioms _root_.klTree13_c6_683
+#print axioms _root_.klTree13_c6_684
+#print axioms _root_.klTree13_c6_685
+#print axioms _root_.klTree13_c6_686
+#print axioms _root_.klTree13_c6_687
+#print axioms _root_.klTree13_c6_688
+#print axioms _root_.klTree13_c6_689
+#print axioms _root_.klTree13_c6_690
+#print axioms _root_.klTree13_c6_691
+#print axioms _root_.klTree13_c6_692
+#print axioms _root_.klTree13_c6_693
+#print axioms _root_.klTree13_c6_694
+#print axioms _root_.klTree13_c6_695
+#print axioms _root_.klTree13_c6_696
+#print axioms _root_.klTree13_c6_697
+#print axioms _root_.klTree13_c6_698
+#print axioms _root_.klTree13_c6_699
+#print axioms _root_.klTree13_c6_700
+#print axioms _root_.klTree13_c6_701
+#print axioms _root_.klTree13_c6_702
+#print axioms _root_.klTree13_c6_703
+#print axioms _root_.klTree13_c6_704
+#print axioms _root_.klTree13_c6_705
+#print axioms _root_.klTree13_c6_706
+#print axioms _root_.klTree13_c6_707
+#print axioms _root_.klTree13_c6_708
+#print axioms _root_.klTree13_c6_709
+#print axioms _root_.klTree13_c6_710
+#print axioms _root_.klTree13_c6_711
+#print axioms _root_.klTree13_c6_712
+#print axioms _root_.klTree13_c6_713
+#print axioms _root_.klTree13_c6_714
+#print axioms _root_.klTree13_c6_715
+#print axioms _root_.klTree13_c6_716
+#print axioms _root_.klTree13_c6_717
+#print axioms _root_.klTree13_c6_718
+#print axioms _root_.klTree13_c6_719
+#print axioms _root_.klTree13_c6_720
+#print axioms _root_.klTree13_c6_721
+#print axioms _root_.klTree13_c6_722
+#print axioms _root_.klTree13_c6_723
+#print axioms _root_.klTree13_c6_724
+#print axioms _root_.klTree13_c6_725
+#print axioms _root_.klTree13_c6_726
+#print axioms _root_.klTree13_c6_727
+#print axioms _root_.klTree13_c6_728
+#print axioms _root_.klTree13_w6_0
+#print axioms _root_.klTree13_w6_1
+#print axioms _root_.klTree13_w6_2
+#print axioms _root_.klTree13_w6_3
+#print axioms _root_.klTree13_w6_4
+#print axioms _root_.klTree13_w6_5
+#print axioms _root_.klTree13_w6_6
+#print axioms _root_.klTree13_w6_7
+#print axioms _root_.klTree13_w6_8
+#print axioms _root_.klTree13_w6_9
+#print axioms _root_.klTree13_w6_10
+#print axioms _root_.klTree13_w6_11
+#print axioms _root_.klTree13_w6_12
+#print axioms _root_.klTree13_w6_13
+#print axioms _root_.klTree13_w6_14
+#print axioms _root_.klTree13_w6_15
+#print axioms _root_.klTree13_w6_16
+#print axioms _root_.klTree13_w6_17
+#print axioms _root_.klTree13_w6_18
+#print axioms _root_.klTree13_w6_19
+#print axioms _root_.klTree13_w6_20
+#print axioms _root_.klTree13_w6_21
+#print axioms _root_.klTree13_w6_22
+#print axioms _root_.klTree13_w6_23
+#print axioms _root_.klTree13_w6_24
+#print axioms _root_.klTree13_w6_25
+#print axioms _root_.klTree13_w6_26
+#print axioms _root_.klTree13_w6_27
+#print axioms _root_.klTree13_w6_28
+#print axioms _root_.klTree13_w6_29
+#print axioms _root_.klTree13_w6_30
+#print axioms _root_.klTree13_w6_31
+#print axioms _root_.klTree13_w6_32
+#print axioms _root_.klTree13_w6_33
+#print axioms _root_.klTree13_w6_34
+#print axioms _root_.klTree13_w6_35
+#print axioms _root_.klTree13_w6_36
+#print axioms _root_.klTree13_w6_37
+#print axioms _root_.klTree13_w6_38
+#print axioms _root_.klTree13_w6_39
+#print axioms _root_.klTree13_w6_40
+#print axioms _root_.klTree13_w6_41
+#print axioms _root_.klTree13_w6_42
+#print axioms _root_.klTree13_w6_43
+#print axioms _root_.klTree13_w6_44
+#print axioms _root_.klTree13_w6_45
+#print axioms _root_.klTree13_w6_46
+#print axioms _root_.klTree13_w6_47
+#print axioms _root_.klTree13_w6_48
+#print axioms _root_.klTree13_w6_49
+#print axioms _root_.klTree13_w6_50
+#print axioms _root_.klTree13_w6_51
+#print axioms _root_.klTree13_w6_52
+#print axioms _root_.klTree13_w6_53
+#print axioms _root_.klTree13_w6_54
+#print axioms _root_.klTree13_w6_55
+#print axioms _root_.klTree13_w6_56
+#print axioms _root_.klTree13_w6_57
+#print axioms _root_.klTree13_w6_58
+#print axioms _root_.klTree13_w6_59
+#print axioms _root_.klTree13_w6_60
+#print axioms _root_.klTree13_w6_61
+#print axioms _root_.klTree13_w6_62
+#print axioms _root_.klTree13_w6_63
+#print axioms _root_.klTree13_w6_64
+#print axioms _root_.klTree13_w6_65
+#print axioms _root_.klTree13_w6_66
+#print axioms _root_.klTree13_w6_67
+#print axioms _root_.klTree13_w6_68
+#print axioms _root_.klTree13_w6_69
+#print axioms _root_.klTree13_w6_70
+#print axioms _root_.klTree13_w6_71
+#print axioms _root_.klTree13_w6_72
+#print axioms _root_.klTree13_w6_73
+#print axioms _root_.klTree13_w6_74
+#print axioms _root_.klTree13_w6_75
+#print axioms _root_.klTree13_w6_76
+#print axioms _root_.klTree13_w6_77
+#print axioms _root_.klTree13_w6_78
+#print axioms _root_.klTree13_w6_79
+#print axioms _root_.klTree13_w6_80
+#print axioms _root_.klTree13_w6_81
+#print axioms _root_.klTree13_w6_82
+#print axioms _root_.klTree13_w6_83
+#print axioms _root_.klTree13_w6_84
+#print axioms _root_.klTree13_w6_85
+#print axioms _root_.klTree13_w6_86
+#print axioms _root_.klTree13_w6_87
+#print axioms _root_.klTree13_w6_88
+#print axioms _root_.klTree13_w6_89
+#print axioms _root_.klTree13_w6_90
+#print axioms _root_.klTree13_w6_91
+#print axioms _root_.klTree13_w6_92
+#print axioms _root_.klTree13_w6_93
+#print axioms _root_.klTree13_w6_94
+#print axioms _root_.klTree13_w6_95
+#print axioms _root_.klTree13_w6_96
+#print axioms _root_.klTree13_w6_97
+#print axioms _root_.klTree13_w6_98
+#print axioms _root_.klTree13_w6_99
+#print axioms _root_.klTree13_w6_100
+#print axioms _root_.klTree13_w6_101
+#print axioms _root_.klTree13_w6_102
+#print axioms _root_.klTree13_w6_103
+#print axioms _root_.klTree13_w6_104
+#print axioms _root_.klTree13_w6_105
+#print axioms _root_.klTree13_w6_106
+#print axioms _root_.klTree13_w6_107
+#print axioms _root_.klTree13_w6_108
+#print axioms _root_.klTree13_w6_109
+#print axioms _root_.klTree13_w6_110
+#print axioms _root_.klTree13_w6_111
+#print axioms _root_.klTree13_w6_112
+#print axioms _root_.klTree13_w6_113
+#print axioms _root_.klTree13_w6_114
+#print axioms _root_.klTree13_w6_115
+#print axioms _root_.klTree13_w6_116
+#print axioms _root_.klTree13_w6_117
+#print axioms _root_.klTree13_w6_118
+#print axioms _root_.klTree13_w6_119
+#print axioms _root_.klTree13_w6_120
+#print axioms _root_.klTree13_w6_121
+#print axioms _root_.klTree13_w6_122
+#print axioms _root_.klTree13_w6_123
+#print axioms _root_.klTree13_w6_124
+#print axioms _root_.klTree13_w6_125
+#print axioms _root_.klTree13_w6_126
+#print axioms _root_.klTree13_w6_127
+#print axioms _root_.klTree13_w6_128
+#print axioms _root_.klTree13_w6_129
+#print axioms _root_.klTree13_w6_130
+#print axioms _root_.klTree13_w6_131
+#print axioms _root_.klTree13_w6_132
+#print axioms _root_.klTree13_w6_133
+#print axioms _root_.klTree13_w6_134
+#print axioms _root_.klTree13_w6_135
+#print axioms _root_.klTree13_w6_136
+#print axioms _root_.klTree13_w6_137
+#print axioms _root_.klTree13_w6_138
+#print axioms _root_.klTree13_w6_139
+#print axioms _root_.klTree13_w6_140
+#print axioms _root_.klTree13_w6_141
+#print axioms _root_.klTree13_w6_142
+#print axioms _root_.klTree13_w6_143
+#print axioms _root_.klTree13_w6_144
+#print axioms _root_.klTree13_w6_145
+#print axioms _root_.klTree13_w6_146
+#print axioms _root_.klTree13_w6_147
+#print axioms _root_.klTree13_w6_148
+#print axioms _root_.klTree13_w6_149
+#print axioms _root_.klTree13_w6_150
+#print axioms _root_.klTree13_w6_151
+#print axioms _root_.klTree13_w6_152
+#print axioms _root_.klTree13_w6_153
+#print axioms _root_.klTree13_w6_154
+#print axioms _root_.klTree13_w6_155
+#print axioms _root_.klTree13_w6_156
+#print axioms _root_.klTree13_w6_157
+#print axioms _root_.klTree13_w6_158
+#print axioms _root_.klTree13_w6_159
+#print axioms _root_.klTree13_w6_160
+#print axioms _root_.klTree13_w6_161
+#print axioms _root_.klTree13_w6_162
+#print axioms _root_.klTree13_w6_163
+#print axioms _root_.klTree13_w6_164
+#print axioms _root_.klTree13_w6_165
+#print axioms _root_.klTree13_w6_166
+#print axioms _root_.klTree13_w6_167
+#print axioms _root_.klTree13_w6_168
+#print axioms _root_.klTree13_w6_169
+#print axioms _root_.klTree13_w6_170
+#print axioms _root_.klTree13_w6_171
+#print axioms _root_.klTree13_w6_172
+#print axioms _root_.klTree13_w6_173
+#print axioms _root_.klTree13_w6_174
+#print axioms _root_.klTree13_w6_175
+#print axioms _root_.klTree13_w6_176
+#print axioms _root_.klTree13_w6_177
+#print axioms _root_.klTree13_w6_178
+#print axioms _root_.klTree13_w6_179
+#print axioms _root_.klTree13_w6_180
+#print axioms _root_.klTree13_w6_181
+#print axioms _root_.klTree13_w6_182
+#print axioms _root_.klTree13_w6_183
+#print axioms _root_.klTree13_w6_184
+#print axioms _root_.klTree13_w6_185
+#print axioms _root_.klTree13_w6_186
+#print axioms _root_.klTree13_w6_187
+#print axioms _root_.klTree13_w6_188
+#print axioms _root_.klTree13_w6_189
+#print axioms _root_.klTree13_w6_190
+#print axioms _root_.klTree13_w6_191
+#print axioms _root_.klTree13_w6_192
+#print axioms _root_.klTree13_w6_193
+#print axioms _root_.klTree13_w6_194
+#print axioms _root_.klTree13_w6_195
+#print axioms _root_.klTree13_w6_196
+#print axioms _root_.klTree13_w6_197
+#print axioms _root_.klTree13_w6_198
+#print axioms _root_.klTree13_w6_199
+#print axioms _root_.klTree13_w6_200
+#print axioms _root_.klTree13_w6_201
+#print axioms _root_.klTree13_w6_202
+#print axioms _root_.klTree13_w6_203
+#print axioms _root_.klTree13_w6_204
+#print axioms _root_.klTree13_w6_205
+#print axioms _root_.klTree13_w6_206
+#print axioms _root_.klTree13_w6_207
+#print axioms _root_.klTree13_w6_208
+#print axioms _root_.klTree13_w6_209
+#print axioms _root_.klTree13_w6_210
+#print axioms _root_.klTree13_w6_211
+#print axioms _root_.klTree13_w6_212
+#print axioms _root_.klTree13_w6_213
+#print axioms _root_.klTree13_w6_214
+#print axioms _root_.klTree13_w6_215
+#print axioms _root_.klTree13_w6_216
+#print axioms _root_.klTree13_w6_217
+#print axioms _root_.klTree13_w6_218
+#print axioms _root_.klTree13_w6_219
+#print axioms _root_.klTree13_w6_220
+#print axioms _root_.klTree13_w6_221
+#print axioms _root_.klTree13_w6_222
+#print axioms _root_.klTree13_w6_223
+#print axioms _root_.klTree13_w6_224
+#print axioms _root_.klTree13_w6_225
+#print axioms _root_.klTree13_w6_226
+#print axioms _root_.klTree13_w6_227
+#print axioms _root_.klTree13_w6_228
+#print axioms _root_.klTree13_w6_229
+#print axioms _root_.klTree13_w6_230
+#print axioms _root_.klTree13_w6_231
+#print axioms _root_.klTree13_w6_232
+#print axioms _root_.klTree13_w6_233
+#print axioms _root_.klTree13_w6_234
+#print axioms _root_.klTree13_w6_235
+#print axioms _root_.klTree13_w6_236
+#print axioms _root_.klTree13_w6_237
+#print axioms _root_.klTree13_w6_238
+#print axioms _root_.klTree13_w6_239
+#print axioms _root_.klTree13_w6_240
+#print axioms _root_.klTree13_w6_241
+#print axioms _root_.klTree13_w6_242
+#print axioms _root_.klTree13_sub0
+#print axioms _root_.klTree13_sub1
+#print axioms _root_.klTree13_sub2
+#print axioms _root_.klTree13
+#print axioms _root_.klWt13
+#print axioms _root_.klTree13_zip_ok
+#print axioms _root_.klTree13_sub0_check
+
+/-!
+## 287. `KrasikovLagariasK13SecondThirdCert`
+-/
+
+theorem verify287_klTree13_sub1_check_raw :
+    _root_.klFastCheck 177147 531441 100000 30341 78058 141711 218043
+      _root_.klTree13 _root_.klWt13 12 11 11 177147 _root_.klTree13_sub1 = true :=
+  _root_.klTree13_sub1_check
+
+#print axioms verify287_klTree13_sub1_check_raw
+#print axioms _root_.klTree13_sub1_check
+
+/-!
+## 288. `ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT`
+-/
+
+theorem verify288_three_x_plus_one_valley_ge_394264576_raw :
+    ∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 394264576 ≤ C.t i₀ :=
+  _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.three_x_plus_one_valley_ge_394264576
+
+theorem verify288_mCycle_valley_ge_394264576_raw :
+    ∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 394264576 ≤ C.x i₀ :=
+  _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.mCycle_valley_ge_394264576
+
+theorem verify288_elem_mod2097152_band2_master_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 394264576 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 394264576 ≤ C.x i₀) :=
+  _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.elem_mod2097152_band2_master
+
+theorem verify288_4253_plus_and_4501_minus_m3_empty_raw :
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4253 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4501 (-1) 3 → False) :=
+  ⟨_root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_plus_m1_empty,
+   _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_minus_m3_empty⟩
+
+theorem verify288_band2_and_4501_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 394264576 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 394264576 ≤ C.x i₀) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4253 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4501 (-1) 3 → False) :=
+  ⟨_root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.valley_three_nine_four_million_and_four_five_zero_one_master.1.1,
+   _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.valley_three_nine_four_million_and_four_five_zero_one_master.1.2,
+   _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.valley_three_nine_four_million_and_four_five_zero_one_master.2.1.1.1,
+   _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_minus_m3_empty⟩
+
+#print axioms verify288_three_x_plus_one_valley_ge_394264576_raw
+#print axioms verify288_mCycle_valley_ge_394264576_raw
+#print axioms verify288_elem_mod2097152_band2_master_raw
+#print axioms verify288_4253_plus_and_4501_minus_m3_empty_raw
+#print axioms verify288_band2_and_4501_capstone_raw
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.three_x_plus_one_valley_ge_394264576
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.mCycle_valley_ge_394264576
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_two_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_three_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_four_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.four_thousand_five_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.elem_mod2097152_band2_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4253_to_4301_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4303_to_4351_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4353_to_4401_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4403_to_4451_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4453_to_4501_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.census_4253_to_4501_master
+#print axioms _root_.ValleyThreeNineFourMillionMod2097152AndFourFiveZeroOneZeroPNT.valley_three_nine_four_million_and_four_five_zero_one_master
+
+/-!
+## 289. `KrasikovLagariasEightySixHundredthsPiOneBound`
+-/
+
+theorem verify289_klTree13_sub2_check_raw :
+    _root_.klFastCheck 177147 531441 100000 30341 78058 141711 218043
+      _root_.klTree13 _root_.klWt13 12 11 11 354294 _root_.klTree13_sub2 = true :=
+  _root_.klTree13_sub2_check
+
+theorem verify289_klTree13_check_raw :
+    _root_.klFastCheck 177147 531441 100000 30341 78058 141711 218043
+      _root_.klTree13 _root_.klWt13 12 11 12 0 _root_.klTree13 = true :=
+  _root_.klTree13_check
+
+theorem verify289_eighty_six_hundredths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 43 ≤ C * (_root_.piOne X) ^ 50 :=
+  _root_.piOne_lower_bound_eighty_six_hundredths_nat
+
+theorem verify289_eighty_six_hundredths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (43 / 50 : ℝ) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_six_hundredths_real
+
+theorem verify289_master_eighty_six_hundredths_capstone_raw :
+    (∀ x, x ≤ 100 → _root_.piOne x = x) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 81 ≤ C * (_root_.piOne X) ^ 100) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (81 / 100 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 41 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (41 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 21 ≤ C * (_root_.piOne X) ^ 25) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (21 / 25 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 17 ≤ C * (_root_.piOne X) ^ 20) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (17 / 20 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 213 ≤ C * (_root_.piOne X) ^ 250) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (213 / 250 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 43 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (43 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) :=
+  _root_.krasikov_lagarias_eighty_six_hundredths_master
+
+#print axioms verify289_klTree13_sub2_check_raw
+#print axioms verify289_klTree13_check_raw
+#print axioms verify289_eighty_six_hundredths_nat_raw
+#print axioms verify289_eighty_six_hundredths_real_raw
+#print axioms verify289_master_eighty_six_hundredths_capstone_raw
+#print axioms _root_.klTree13_sub2_check
+#print axioms _root_.klTree13_check
+#print axioms _root_.piOne_lower_bound_eighty_six_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_six_hundredths_real
+#print axioms _root_.krasikov_lagarias_eighty_six_hundredths_master
+
+/-!
+## 290. `UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT`
+-/
+
+theorem verify290_unbounded_k51_3_to_1501_complete_raw :
+    ∀ a : ℕ, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 51 → False :=
+  _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyOne_odd_step_3_to_1501_complete
+
+theorem verify290_unbounded_k55_axbMCycle_3_to_1501_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 → C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_axbMCycle_3_to_1501
+
+theorem verify290_four_fifty_one_to_four_nine_nine_le250_empty_raw :
+    ∀ a : ℕ, 451 ≤ a → a ≤ 499 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ 250 → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k → False) ∧
+      (∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) :=
+  _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyOne_to_fourHundredNinetyNine_le_250_empty
+
+theorem verify290_unbounded_k70_axbMCycle_5_to_31_raw :
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 70 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 70 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) :=
+  _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_seventy_odd_step_axbMCycle_5_to_31
+
+theorem verify290_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 51 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 51 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 52 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 53 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 54 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 55 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a : ℕ, 451 ≤ a → a ≤ 499 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 66 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 67 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 68 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 69 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 70 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) :=
+  _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fifty_one_to_fifty_five_and_four_fifty_one_to_four_ninety_nine_master
+
+#print axioms verify290_unbounded_k51_3_to_1501_complete_raw
+#print axioms verify290_unbounded_k55_axbMCycle_3_to_1501_raw
+#print axioms verify290_four_fifty_one_to_four_nine_nine_le250_empty_raw
+#print axioms verify290_unbounded_k70_axbMCycle_5_to_31_raw
+#print axioms verify290_master_capstone_raw
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK51_3_1051
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyOne_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK52_3_919
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyTwo_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK53_3_809
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyThree_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK54_3_713
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyFour_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK55_3_633
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyOne_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyTwo_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyThree_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyFour_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fiftyFive_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSixtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSixtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSixtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSixtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSixtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredEightyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredEightyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredEightyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredEightySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredEightyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyOne_to_fourHundredSixtyNine_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredSeventyOne_to_fourHundredEightyNine_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredNinetyOne_to_fourHundredNinetyNine_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.fourHundredFiftyOne_to_fourHundredNinetyNine_le_250_empty
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK66_5_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtySix_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtySix_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK67_5_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtySeven_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtySeven_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK68_5_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtyEight_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtyEight_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK69_5_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtyNine_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_sixtyNine_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.checkK70_5_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_seventy_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_seventy_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftyOneToFiftyFiveAndFourFiftyOneToFourNinetyNineDirectZeroPNT.unbounded_fifty_one_to_fifty_five_and_four_fifty_one_to_four_ninety_nine_master
+
+/-!
+## 291. `UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT`
+-/
+
+theorem verify291_unbounded_k56_3_to_1501_complete_raw :
+    ∀ a : ℕ, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b 56 → False :=
+  _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftySix_odd_step_3_to_1501_complete
+
+theorem verify291_unbounded_k60_axbMCycle_3_to_1501_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) :=
+  _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_sixty_odd_step_axbMCycle_3_to_1501
+
+theorem verify291_five_zero_one_to_five_four_nine_le250_complete_raw :
+    (∀ a : ℕ, 501 ≤ a → a ≤ 549 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 →
+        C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 511 ∧ b = 1) ∨ (a = 513 ∧ b = -1))) ∧
+    (∀ a : ℕ, 501 ≤ a → a ≤ 549 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 2 ≤ C.K → C.K ≤ 250 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False) ∧
+    (∀ a : ℕ, 521 ≤ a → a ≤ 539 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) ∧
+    (∀ a : ℕ, 541 ≤ a → a ≤ 549 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False) :=
+  _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredOne_to_fiveHundredFortyNine_le_250_complete
+
+theorem verify291_unbounded_k75_axbMCycle_5_to_31_raw :
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 75 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) →
+      False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 75 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) :=
+  _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyFive_odd_step_axbMCycle_5_to_31
+
+theorem verify291_master_capstone_raw :
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 56 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ C.t ⟨0, C.hm⟩ ∈ [5, 7, 17, 25, 37, 55, 41, 61, 91]) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 57 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 58 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 59 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 60 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a : ℕ, 501 ≤ a → a ≤ 549 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 →
+        C.t ⟨0, C.hm⟩ = 1 ∧ ((a = 511 ∧ b = 1) ∨ (a = 513 ∧ b = -1))) ∧
+    (∀ a : ℕ, 501 ≤ a → a ≤ 549 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 2 ≤ C.K → C.K ≤ 250 →
+      (∀ t, 0 < t → t < C.S → _root_.compIterPM a b t (C.t ⟨0, C.hm⟩) ≠ C.t ⟨0, C.hm⟩) → False) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 71 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 72 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 73 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 74 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 75 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) :=
+  _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fifty_six_to_sixty_and_five_zero_one_to_five_forty_nine_master
+
+#print axioms verify291_unbounded_k56_3_to_1501_complete_raw
+#print axioms verify291_unbounded_k60_axbMCycle_3_to_1501_raw
+#print axioms verify291_five_zero_one_to_five_four_nine_le250_complete_raw
+#print axioms verify291_unbounded_k75_axbMCycle_5_to_31_raw
+#print axioms verify291_master_capstone_raw
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK56_3_565
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftySix_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK57_3_505
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftySeven_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK58_3_453
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftyEight_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK59_3_409
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftyNine_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK60_3_369
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_sixty_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftySix_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftySeven_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftyEight_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fiftyNine_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_sixty_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredEleven_x_pm_one_le_250_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirteen_x_pm_one_le_250_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredSeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFifteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredSeventeen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredNineteen_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredThirtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredOne_to_fiveHundredNineteen_le_250_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredTwentyOne_to_fiveHundredThirtyNine_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredFortyOne_to_fiveHundredFortyNine_le_250_empty
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.fiveHundredOne_to_fiveHundredFortyNine_le_250_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK71_5_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyOne_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyOne_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK72_5_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyTwo_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyTwo_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK73_5_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyThree_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyThree_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK74_5_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyFour_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyFour_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.checkK75_5_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyFive_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_seventyFive_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedFiftySixToSixtyAndFiveZeroOneToFiveFortyNineDirectZeroPNT.unbounded_fifty_six_to_sixty_and_five_zero_one_to_five_forty_nine_master
+
+/-!
+## 292. `ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT`
+-/
+
+theorem verify292_three_x_plus_one_valley_ge_448790528_raw :
+    ∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 448790528 ≤ C.t i₀ :=
+  _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.three_x_plus_one_valley_ge_448790528
+
+theorem verify292_mCycle_valley_ge_448790528_raw :
+    ∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 448790528 ≤ C.x i₀ :=
+  _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.mCycle_valley_ge_448790528
+
+theorem verify292_elem_mod2097152_band3_master_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 448790528 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 448790528 ≤ C.x i₀) :=
+  _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.elem_mod2097152_band3_master
+
+theorem verify292_4503_plus_and_4751_minus_m3_empty_raw :
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4503 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4751 (-1) 3 → False) :=
+  ⟨_root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_plus_m1_empty,
+   _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_minus_m3_empty⟩
+
+theorem verify292_band3_and_4751_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 448790528 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 448790528 ≤ C.x i₀) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4503 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4751 (-1) 3 → False) :=
+  ⟨_root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.valley_four_four_eight_million_and_four_seven_five_one_master.1.1,
+   _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.valley_four_four_eight_million_and_four_seven_five_one_master.1.2,
+   _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.valley_four_four_eight_million_and_four_seven_five_one_master.2.1.1.1,
+   _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_minus_m3_empty⟩
+
+#print axioms verify292_three_x_plus_one_valley_ge_448790528_raw
+#print axioms verify292_mCycle_valley_ge_448790528_raw
+#print axioms verify292_elem_mod2097152_band3_master_raw
+#print axioms verify292_4503_plus_and_4751_minus_m3_empty_raw
+#print axioms verify292_band3_and_4751_capstone_raw
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.three_x_plus_one_valley_ge_448790528
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.mCycle_valley_ge_448790528
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_five_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_six_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.four_thousand_seven_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.elem_mod2097152_band3_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4503_to_4551_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4553_to_4601_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4603_to_4651_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4653_to_4701_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4703_to_4751_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.census_4503_to_4751_master
+#print axioms _root_.ValleyFourFourEightMillionMod2097152AndFourSevenFiveOneZeroPNT.valley_four_four_eight_million_and_four_seven_five_one_master
+
+/-!
+## 293. `KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder`
+-/
+
+theorem verify293_kirchhoff_integrality_and_cofactor_qbase_raw :
+    (∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+      let L := orderOf (q : ZMod p)
+      let m := (p - 1) / L
+      let C := _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L
+      ∃ P_Z : Polynomial ℤ,
+        ((_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.repunitQ q L : ℚ) ^ m) •
+          Matrix.det ((1 : Matrix (ZMod p) (ZMod p) (Polynomial ℚ)) -
+            (Polynomial.X : Polynomial ℚ) • C.map (Polynomial.C : ℚ →+* Polynomial ℚ)) =
+          P_Z.map (Int.castRingHom ℚ)) ∧
+    (∀ {p a q : ℕ} [Fact p.Prime], 1 < q → Nat.Coprime a p → Nat.Coprime q p →
+      let L := orderOf (q : ZMod p)
+      let m := (p - 1) / L
+      let C := _root_.ExactSFoldRuelleZetaPolynomialAndQBaseFrobeniusIdentities.syrCenteredQ p a q L
+      ∃ K0 : ℤ,
+        (_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.qKirchhoffMinor0 p a q).det = ((q : ℤ) - 1) ^ m * K0 ∧
+        Matrix.det (1 - C) =
+          (-1 : ℚ) ^ ((L - 1) * m) * ((p : ℚ) * (K0 : ℚ)) / ((_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.repunitQ q L : ℚ) ^ m)) :=
+  ⟨_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_integrality_qbase,
+   _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_cofactor_det_qbase⟩
+
+theorem verify293_gw_phase_transition_and_exact_half_raw :
+    (∀ {q a : ℝ}, 1 < q → 1 < a → a ≤ q ^ (q / (q - 1)) →
+      _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a 1 ∧
+      ∀ γ ∈ Set.Ioo (0 : ℝ) 1, ¬ _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a γ) ∧
+    (∀ {q a : ℝ}, 1 < q → _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsSupercriticalGW q a →
+      ∃ γ_star ∈ Set.Ioo (0 : ℝ) 1,
+        _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a γ_star ∧
+        (∀ γ ∈ Set.Ioo (0 : ℝ) 1, _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a γ ↔ γ = γ_star) ∧
+        (∀ r ∈ Set.Ioo (0 : ℝ) 1, (q ^ r - 1) * a ^ (1 - r) < q - 1 ↔ r < γ_star) ∧
+        (∀ r ∈ Set.Ioo (0 : ℝ) 1, q - 1 < (q ^ r - 1) * a ^ (1 - r) ↔ γ_star < r)) ∧
+    (∀ (k : ℕ), 2 ≤ k →
+      let q : ℝ := (k : ℝ) ^ 2
+      let a : ℝ := ((k : ℝ) + 1) ^ 2
+      _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsSupercriticalGW q a ∧
+      _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a (1 / 2) ∧
+      (∀ γ ∈ Set.Ioo (0 : ℝ) 1, _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot q a γ ↔ γ = 1 / 2)) :=
+  ⟨_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_phase_subcritical,
+   _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_phase_supercritical,
+   _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_exact_half_family⟩
+
+theorem verify293_syr_prime_chiSq_tv_kl_contraction_67_71_raw :
+    (∀ (μ : ZMod 67 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+      (∀ t : ℕ,
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ) ≤ ((77 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 67 μ ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((77 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 67 μ) ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ) ≤ ((77 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 67 μ) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 67 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 67 (4 * t) μ)) Filter.atTop (nhds 0)) ∧
+    (∀ (μ : ZMod 71 → ℝ), (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →
+      (∀ t : ℕ,
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ) ≤ ((80 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 71 μ ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ) ≤ (1 / 2) * Real.sqrt (((80 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 71 μ) ∧
+        _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ) ≤ ((80 : ℝ) / 100) ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 71 μ) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist 71 (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter 71 (4 * t) μ)) Filter.atTop (nhds 0)) :=
+  _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.syr_prime_chiSq_tv_kl_contraction_67_71
+
+theorem verify293_double_millennium_4z_and_d120_witness_raw :
+    (∀ {K off r₁ r₂ : ℕ}, 2 ≤ K → K ≤ 2000 → 2 ^ K ≤ off → r₁ < 2 ^ K → r₂ < 2 ^ K → r₁ < r₂ →
+      _root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv K (off + r₁) →
+      _root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv K (off + r₂) →
+      _root_.compIter K (off + r₁) = _root_.compIter K (off + r₂) → r₂ - r₁ < 303) ∧
+    (_root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv 820 _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120R1 ∧
+     _root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv 820 (_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120R1 + 120) ∧
+     _root_.compIter 820 _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120R1 =
+       _root_.compIter 820 (_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120R1 + 120)) :=
+  ⟨_root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_303_le_2000,
+   by
+     rcases _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d120_s820 with
+       ⟨_, _, h1, h2, _, _, _, _, he1, he2, _⟩
+     exact ⟨h1, h2, he1.trans he2.symm⟩⟩
+
+#print axioms verify293_kirchhoff_integrality_and_cofactor_qbase_raw
+#print axioms verify293_gw_phase_transition_and_exact_half_raw
+#print axioms verify293_syr_prime_chiSq_tv_kl_contraction_67_71_raw
+#print axioms verify293_double_millennium_4z_and_d120_witness_raw
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.repunitQ
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.shiftPermZ
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.qDivMatQ
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.qInvShiftZ
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.qKirchhoffMatZ
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.qKirchhoffMinor0
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_integrality_qbase
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_cofactor_det_qbase
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.syrCenteredQ_two_eq_syrCenteredQ2
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_integrality_q2
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_cofactor_det_q2
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_cofactor_specializations
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsGWRoot
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.IsSupercriticalGW
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_phase_subcritical
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_phase_supercritical
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_crit_thresholds
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_exact_half_family
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_enclosures_five_cases
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.gw_exact_half_cases
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.syrOrder_67_71
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.syrCent_exact_gram_traces_67_71
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.syr_prime_chiSq_tv_kl_contraction_67_71
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.fastPow12
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.maxPow2_12Aux
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.maxPow2_12
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.upperBound12
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.envNum12
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.envNum12_eq_envNum11
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_152_le_1006
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_156_le_1032
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_160_le_1058
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_164_le_1085
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_168_le_1111
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_172_le_1138
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_176_le_1163
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_180_le_1190
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_184_le_1216
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_188_le_1242
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_192_le_1269
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_196_le_1296
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_200_le_1321
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_204_le_1348
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_208_le_1375
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_212_le_1401
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_216_le_1427
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_220_le_1454
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_224_le_1480
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_228_le_1506
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_232_le_1533
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_236_le_1559
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_240_le_1586
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_244_le_1613
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_248_le_1638
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_252_le_1664
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_256_le_1691
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_260_le_1717
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_264_le_1744
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_268_le_1770
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_272_le_1796
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_276_le_1822
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_280_le_1849
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_284_le_1876
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_288_le_1901
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_292_le_1928
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_296_le_1955
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_300_le_1981
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.surv_no_diff_ge_303_le_2000
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.double_millennium_4z_crossing_thresholds
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w104R1
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w104End
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w108R1
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w108End
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w112R1
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w112End
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w116R1
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w116End
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120R1
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.w120End
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d104_s731
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d108_s741
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d112_s761
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d116_s786
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.witness_d120_s820
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.four_z_witness_trigesimal
+#print axioms _root_.KirchhoffIntegralityGaltonWatsonPhaseTransitionAndDoubleMillenniumLadder.kirchhoff_integrality_galton_watson_and_double_millennium_master
+
+/-!
+## 294. `FiveXSevenXFractalBasinAndThreeXMinusOneMultiBasinBounds`
+-/
+
+theorem verify294_piOne5_one_fourth_and_three_eighths_raw :
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ≤ C * (_root_.piOne5 X) ^ 4) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (1 / 4 : ℝ) ≤ (_root_.piOne5 X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 3 ≤ C * (_root_.piOne5 X) ^ 8) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (_root_.piOne5 X : ℝ)) :=
+  ⟨_root_.piOne5_lower_bound_one_fourth_nat,
+   _root_.piOne5_lower_bound_one_fourth_real,
+   _root_.piOne5_lower_bound_three_eighths_nat,
+   _root_.piOne5_lower_bound_three_eighths_real⟩
+
+theorem verify294_piOne7_one_fifth_raw :
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ≤ C * (_root_.piOne7 X) ^ 5) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (1 / 5 : ℝ) ≤ (_root_.piOne7 X : ℝ)) :=
+  ⟨_root_.piOne7_lower_bound_one_fifth_nat, _root_.piOne7_lower_bound_one_fifth_real⟩
+
+theorem verify294_reaches3m_disjoint_and_three_basins_seven_tenths_raw :
+    (∀ n : ℕ,
+      ¬ (_root_.Reaches3m 1 n ∧ _root_.Reaches3m 5 n) ∧
+      ¬ (_root_.Reaches3m 1 n ∧ _root_.Reaches3m 17 n) ∧
+      ¬ (_root_.Reaches3m 5 n ∧ _root_.Reaches3m 17 n)) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 1 X : ℝ)) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 5 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 5 X : ℝ)) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 17 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 17 X : ℝ)) :=
+  ⟨_root_.reaches3m_disjoint_1_5_17,
+   _root_.piBasin3m_one_seven_tenths_real,
+   _root_.piBasin3m_five_seven_tenths_real,
+   _root_.piBasin3m_seventeen_seven_tenths_real⟩
+
+theorem verify294_master_capstone_raw :
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 43 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (43 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ≤ C * (_root_.piOne5 X) ^ 4) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (1 / 4 : ℝ) ≤ (_root_.piOne5 X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 3 ≤ C * (_root_.piOne5 X) ^ 8) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (_root_.piOne5 X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ≤ C * (_root_.piOne7 X) ^ 5) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (1 / 5 : ℝ) ≤ (_root_.piOne7 X : ℝ)) ∧
+    (∀ n : ℕ,
+      ¬ (_root_.Reaches3m 1 n ∧ _root_.Reaches3m 5 n) ∧
+      ¬ (_root_.Reaches3m 1 n ∧ _root_.Reaches3m 17 n) ∧
+      ¬ (_root_.Reaches3m 5 n ∧ _root_.Reaches3m 17 n)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 7 ≤ C * (_root_.piBasin3m 1 X) ^ 10) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 1 X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 5 ≤ X → X ^ 7 ≤ C * (_root_.piBasin3m 5 X) ^ 10) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 5 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 5 X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 17 ≤ X → X ^ 7 ≤ C * (_root_.piBasin3m 17 X) ^ 10) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 17 ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m 17 X : ℝ)) :=
+  _root_.five_x_seven_x_fractal_basin_and_three_x_minus_one_multibasin_master
+
+#print axioms verify294_piOne5_one_fourth_and_three_eighths_raw
+#print axioms verify294_piOne7_one_fifth_raw
+#print axioms verify294_reaches3m_disjoint_and_three_basins_seven_tenths_raw
+#print axioms verify294_master_capstone_raw
+#print axioms _root_.collatzA
+#print axioms _root_.ReachesA
+#print axioms _root_.piOneA
+#print axioms _root_.collatz5
+#print axioms _root_.ReachesOne5
+#print axioms _root_.piOne5
+#print axioms _root_.collatz7
+#print axioms _root_.ReachesOne7
+#print axioms _root_.piOne7
+#print axioms _root_.piModA
+#print axioms _root_.piEvenModA
+#print axioms _root_.piOddModA
+#print axioms _root_.AxTree
+#print axioms _root_.axPow
+#print axioms _root_.AxTree.get
+#print axioms _root_.goMul
+#print axioms _root_.checkPow
+#print axioms _root_.thitOpt
+#print axioms _root_.AxKLParams
+#print axioms _root_.AxKLParams.ok
+#print axioms _root_.axLeafOk
+#print axioms _root_.axZipOk
+#print axioms _root_.axFullCheckOk
+#print axioms _root_.rpow_lower_bound_of_nat_pow_le_gen
+#print axioms _root_.exists_grid_bracket_gen
+#print axioms _root_.mellin_backward_shift_ge
+#print axioms _root_.mellin_forward_shift_gen
+#print axioms _root_.mellin_finish_nat_pow_gen
+#print axioms _root_.axPow_eq
+#print axioms _root_.axZipOk_sound
+#print axioms _root_.axFullCheckOk_sound
+#print axioms _root_.piOne5_lower_bound_one_fourth_nat
+#print axioms _root_.piOne5_lower_bound_one_fourth_real
+#print axioms _root_.kl5K5Params
+#print axioms _root_.kl5K5_cert_witness
+#print axioms _root_.piOne5_lower_bound_three_eighths_nat
+#print axioms _root_.piOne5_lower_bound_three_eighths_real
+#print axioms _root_.kl7K4Params
+#print axioms _root_.kl7K4_cert_witness
+#print axioms _root_.piOne7_lower_bound_one_fifth_nat
+#print axioms _root_.piOne7_lower_bound_one_fifth_real
+#print axioms _root_.collatz3m
+#print axioms _root_.Reaches3m
+#print axioms _root_.piBasin3m
+#print axioms _root_.piBasin3mGt1
+#print axioms _root_.piBasinModGt1
+#print axioms _root_.negR
+#print axioms _root_.klParams9_3m
+#print axioms _root_.reaches3m_disjoint_1_5_17
+#print axioms _root_.klTree13_three_x_minus_one_sign_flip_large_y
+#print axioms _root_.kl9_3m_cert_witness
+#print axioms _root_.piBasin3m_one_seven_tenths_nat
+#print axioms _root_.piBasin3m_one_seven_tenths_real
+#print axioms _root_.piBasin3m_five_seven_tenths_nat
+#print axioms _root_.piBasin3m_five_seven_tenths_real
+#print axioms _root_.piBasin3m_seventeen_seven_tenths_nat
+#print axioms _root_.piBasin3m_seventeen_seven_tenths_real
+#print axioms _root_.five_x_seven_x_fractal_basin_and_three_x_minus_one_multibasin_master
+
+/-!
+## 295. `UniversalBasinEightySixHundredthsAndFractalZeroOneDichotomies`
+-/
+
+open Classical in
+theorem verify295_master_capstone_raw :
+    (∀ a : ℕ, 1 ≤ a → a % 3 ≠ 0 →
+      ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 2 * a ≤ X →
+        c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤ (((Finset.Icc 1 X).filter (_root_.BackwardTree a)).card : ℝ)) ∧
+    ((¬ _root_.CollatzConjecture) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤ (((Finset.Icc 1 X).filter (fun n => ¬ _root_.ReachesOne n)).card : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.DivergentOrbit n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤ (((Finset.Icc 1 X).filter _root_.DivergentOrbit).card : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.ReachesNontrivialCycle n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤ (((Finset.Icc 1 X).filter _root_.ReachesNontrivialCycle).card : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.OscillatingUnboundedOrbit n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ ((43 : ℝ) / 50) ≤ (((Finset.Icc 1 X).filter _root_.OscillatingUnboundedOrbit).card : ℝ)) ∧
+    (∀ n : ℕ,
+      ¬ (_root_.ReachesA 5 1 n ∧ _root_.ReachesA 5 13 n) ∧
+      ¬ (_root_.ReachesA 5 1 n ∧ _root_.ReachesA 5 17 n) ∧
+      ¬ (_root_.ReachesA 5 13 n ∧ _root_.ReachesA 5 17 n)) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 13 ≤ X → c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (_root_.piBasinA 5 13 X : ℝ)) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 43 ≤ X → c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (_root_.piBasinA 5 17 X : ℝ)) ∧
+    (∀ a : ℕ, 1 ≤ a → a % 5 ≠ 0 →
+      ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 8 * a ≤ X → c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (_root_.piBasinA 5 a X : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.DivergentOrbit5 n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ (3 / 8 : ℝ) ≤ (((Finset.Icc 1 X).filter _root_.DivergentOrbit5).card : ℝ)) ∧
+    (∀ a : ℕ, 1 ≤ a → (a % 7 = 1 ∨ a % 7 = 2 ∨ a % 7 = 4) →
+      ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 4 * a ≤ X → c * (X : ℝ) ^ (1 / 5 : ℝ) ≤ (_root_.piBasinA 7 a X : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.DivergentOrbit7 n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ (1 / 5 : ℝ) ≤ (((Finset.Icc 1 X).filter _root_.DivergentOrbit7).card : ℝ)) ∧
+    (∀ a : ℕ, 1 ≤ a → a % 3 ≠ 0 →
+      ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 4 * a ≤ X → c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (_root_.piBasin3m a X : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.EscapesKnown3mBasins n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (((Finset.Icc 1 X).filter _root_.EscapesKnown3mBasins).card : ℝ)) ∧
+    ((∃ n₀ : ℕ, 0 < n₀ ∧ _root_.DivergentOrbit3m n₀) →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
+        c * (X : ℝ) ^ (7 / 10 : ℝ) ≤ (((Finset.Icc 1 X).filter _root_.DivergentOrbit3m).card : ℝ)) :=
+  _root_.universal_basin_eighty_six_hundredths_and_fractal_zero_one_dichotomies_master
+
+#print axioms verify295_master_capstone_raw
+#print axioms _root_.piPred
+#print axioms _root_.piPredMod
+#print axioms _root_.piBasinA
+#print axioms _root_.DivergentOrbitA
+#print axioms _root_.DivergentOrbit5
+#print axioms _root_.DivergentOrbit7
+#print axioms _root_.DivergentOrbit3m
+#print axioms _root_.EscapesKnown3mBasins
+#print axioms _root_.two_step_weighted_diff_ineq_pred
+#print axioms _root_.piPred_pow_lower_bound_of_cert
+#print axioms _root_.piPred_lower_bound_0860_nat
+#print axioms _root_.piPred_lower_bound_0860_real
+#print axioms _root_.backwardTree_card_lower_bound_0860_nat
+#print axioms _root_.backwardTree_card_lower_bound_0860_real
+#print axioms _root_.backwardTree_card_lower_bound_cycleFree_0860
+#print axioms _root_.orbit_invariant_zero_one_0860_nat
+#print axioms _root_.orbit_invariant_zero_one_0860
+#print axioms _root_.not_reachesOne_zero_one_0860
+#print axioms _root_.collatzConjecture_of_little_o_0860
+#print axioms _root_.divergentOrbit_zero_one_0860
+#print axioms _root_.no_divergentOrbit_of_little_o_0860
+#print axioms _root_.reachesNontrivialCycle_zero_one_0860
+#print axioms _root_.no_nontrivialCycle_of_little_o_0860
+#print axioms _root_.oscillatingUnboundedOrbit_zero_one_0860
+#print axioms _root_.no_oscillatingUnboundedOrbit_of_little_o_0860
+#print axioms _root_.ax_pred_pow_lower_bound_of_cert
+#print axioms _root_.reaches5_disjoint_1_13_17
+#print axioms _root_.piPred5_lower_bound_three_eighths_nat
+#print axioms _root_.backwardTree5_card_lower_bound_three_eighths
+#print axioms _root_.piBasin5_thirteen_three_eighths_real
+#print axioms _root_.piBasin5_seventeen_three_eighths_real
+#print axioms _root_.orbit_invariant5_zero_one_three_eighths
+#print axioms _root_.divergentOrbit5_zero_one_three_eighths
+#print axioms _root_.not_reachesOne5_lower_bound_three_eighths
+#print axioms _root_.piPred7_lower_bound_one_fifth_nat
+#print axioms _root_.backwardTree7_card_lower_bound_one_fifth
+#print axioms _root_.orbit_invariant7_zero_one_one_fifth
+#print axioms _root_.divergentOrbit7_zero_one_one_fifth
+#print axioms _root_.not_reachesOne7_zero_one_one_fifth
+#print axioms _root_.piPred3m_pow_lower_bound_zero_disc
+#print axioms _root_.piPred3m_lower_bound_seven_tenths_nat
+#print axioms _root_.backwardTree3m_card_lower_bound_seven_tenths
+#print axioms _root_.orbit_invariant3m_zero_one_seven_tenths
+#print axioms _root_.escapesKnown3mBasins_zero_one_seven_tenths
+#print axioms _root_.divergentOrbit3m_zero_one_seven_tenths
+#print axioms _root_.universal_basin_eighty_six_hundredths_and_fractal_zero_one_dichotomies_master
+
+/-!
+## 296. `TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder`
+-/
+
+theorem verify296_terras_parity_doubling_iff_and_ballot_bounds_raw :
+    (∀ {K o : ℕ}, 1 ≤ K → 3 ^ o < 2 ^ (K - 1) → 2 ^ K < 3 ^ (o + 1) →
+      (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasSurvivors K).card =
+        2 * (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasSurvivors (K - 1)).card) ∧
+    (∀ {K : ℕ}, 2 ≤ K →
+      ((_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasSurvivors K).card =
+          2 * (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasSurvivors (K - 1)).card ↔
+        Nat.floor ((K : ℝ) * (Real.log 2 / Real.log 3)) =
+          Nat.floor (((K - 1 : ℕ) : ℝ) * (Real.log 2 / Real.log 3)))) ∧
+    ((9659 : ℝ) / 10000 < _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate ∧
+     _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate < (9660 : ℝ) / 10000) :=
+  ⟨_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_plateaus_complete_kmin4_tier_and_quadragesimal_ladder_master.1,
+   _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_plateaus_complete_kmin4_tier_and_quadragesimal_ladder_master.2.1,
+   _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate_bounds⟩
+
+theorem verify296_all_primes_le_83_chiSq_tv_kl_contraction_raw :
+    ∀ (p : ℕ) [NeZero p], Nat.Prime p → 5 ≤ p → p ≤ 83 →
+      ∃ (k : ℕ) (r : ℝ), 1 ≤ k ∧ k ≤ 4 ∧ 0 < r ∧ r ≤ (97 : ℝ) / 100 ∧
+        ∀ (μ : ZMod p → ℝ), (∀ x : ZMod p, 0 ≤ μ x) → (∑ x, μ x = 1) →
+          (∀ t : ℕ,
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ ∧
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ (1 / 2) * Real.sqrt (r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ) ∧
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) :=
+  _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.all_primes_le_83_chiSq_tv_kl_contraction
+
+theorem verify296_witness_d160_s1083_raw :
+    0 < _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 ∧
+    _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160 < 2 ^ 1083 ∧
+    _root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv 1083 _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 ∧
+    _root_.InfiniteBinaryDiamondsAndSurvivorInjectivity.IsCoeffSurv 1083 (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160) ∧
+    (∀ t ≤ 1083, _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 ≤ _root_.compIter t _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 ∧
+      _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160 ≤ _root_.compIter t (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160)) ∧
+    _root_.compOddCount 1083 _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 = 685 ∧
+    _root_.compOddCount 1083 (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160) = 685 ∧
+    3 ^ 683 < 2 ^ 1083 ∧
+    _root_.compIter 1083 _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 = _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160End ∧
+    _root_.compIter 1083 (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160) = _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160End ∧
+    ∀ q : ℕ, _root_.compIter 1083 (2 ^ 1083 * q + _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1) =
+      _root_.compIter 1083 (2 ^ 1083 * q + (_root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1 + 160)) :=
+  _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d160_s1083
+
+#print axioms verify296_terras_parity_doubling_iff_and_ballot_bounds_raw
+#print axioms verify296_all_primes_le_83_chiSq_tv_kl_contraction_raw
+#print axioms verify296_witness_d160_s1083_raw
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.isTerrasSurvBool
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasSurvivors
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.isTerrasSurvBool_iff
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.mem_terrasSurvivors_iff
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_parity_doubling_pointwise
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_parity_doubling_plateau_card
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_step_exact_defect
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_strict_drop_of_pow_three_between
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_parity_doubling_iff_floor_log3_two
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_plateaus_le_30_complete
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.binaryEntropy
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.binaryEntropy_strictAntiOn_Ioo_half_one
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.two_rpow_binaryEntropy_sub_one_rat_pow
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate_bounds
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.syrOrder_73_79_83
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.syrCent_exact_gram_traces_73_79_83
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.syr_prime_chiSq_tv_kl_contraction_73_79_83
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.all_primes_le_83_chiSq_tv_kl_contraction
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w124R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w124End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w128R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w128End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w132R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w132End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w136R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w136End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w140R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w140End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w144R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w144End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w148R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w148End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w152R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w152End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w156R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w156End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160R1
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.w160End
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d124_s845
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d128_s871
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d132_s896
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d136_s925
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d140_s953
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d144_s978
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d148_s1013
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d152_s1029
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d156_s1064
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.witness_d160_s1083
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.four_z_witness_quadragesimal
+#print axioms _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terras_plateaus_complete_kmin4_tier_and_quadragesimal_ladder_master
+
+/-!
+## 297. `KrasikovLagariasAdaptiveMinTreeEngine`
+-/
+
+theorem verify297_piOne_pow_lower_bound_of_minTree_elim_raw :
+    ∀ (P : _root_.KLParams) (t0 t2 : _root_.KLMinTree),
+      P.ok = true → P.w4 ≤ P.wl → P.wl + 1 ≤ P.w4 * t0.minVal →
+      t0.treeOk P.cmx (P.k - 2) = true → t2.treeOk P.cmx (P.k - 2) = true →
+      _root_.klMinCheckSub0 t0 t2 P.wl P.w4 P.w34 0 1 0 t0 = true →
+      _root_.klMinCheckSub2 t0 t2 P.wl P.w4 P.w32 0 1 0 t2 = true →
+      ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ P.a ≤ C * (_root_.piOne X) ^ P.b :=
+  _root_.piOne_pow_lower_bound_of_minTree_elim
+
+theorem verify297_piOne_rpow_lower_bound_of_minTree_elim_raw :
+    ∀ (P : _root_.KLParams) (t0 t2 : _root_.KLMinTree),
+      P.ok = true → P.w4 ≤ P.wl → P.wl + 1 ≤ P.w4 * t0.minVal →
+      t0.treeOk P.cmx (P.k - 2) = true → t2.treeOk P.cmx (P.k - 2) = true →
+      _root_.klMinCheckSub0 t0 t2 P.wl P.w4 P.w34 0 1 0 t0 = true →
+      _root_.klMinCheckSub2 t0 t2 P.wl P.w4 P.w32 0 1 0 t2 = true →
+      ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((P.a : ℝ) / (P.b : ℝ)) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_rpow_lower_bound_of_minTree_elim
+
+theorem verify297_piOne_pow_weaken_exp_raw :
+    ∀ {a b a' b' C : ℕ}, 0 < b → 0 < C → a' * b ≤ a * b' →
+      (∀ X : ℕ, 1 ≤ X → X ^ a ≤ C * (_root_.piOne X) ^ b) →
+      ∃ C' : ℕ, 0 < C' ∧ ∀ X : ℕ, 1 ≤ X → X ^ a' ≤ C' * (_root_.piOne X) ^ b' :=
+  _root_.piOne_pow_weaken_exp
+
+#print axioms verify297_piOne_pow_lower_bound_of_minTree_elim_raw
+#print axioms verify297_piOne_rpow_lower_bound_of_minTree_elim_raw
+#print axioms verify297_piOne_pow_weaken_exp_raw
+#print axioms _root_.KLMinTree
+#print axioms _root_.KLMinTree.minVal
+#print axioms _root_.KLMinTree.eval
+#print axioms _root_.KLMinTree.treeOk
+#print axioms _root_.KLMinTree.treeOk_node
+#print axioms _root_.KLMinTree.lookupMin
+#print axioms _root_.KLMinTree.minVal_le_eval
+#print axioms _root_.KLMinTree.eval_bounds
+#print axioms _root_.KLMinTree.lookupMin_mod
+#print axioms _root_.KLMinTree.lookupMin_of_mod_eq
+#print axioms _root_.KLMinTree.lookupMin_le_eval
+#print axioms _root_.KLMinTree.eval_mod_of_treeOk
+#print axioms _root_.klMinWeight
+#print axioms _root_.klMinLookupElim
+#print axioms _root_.klMinCheckLeaf0
+#print axioms _root_.klMinCheckSub0
+#print axioms _root_.klMinCheckSub0_node
+#print axioms _root_.klMinCheckLeaf2
+#print axioms _root_.klMinCheckSub2
+#print axioms _root_.klMinCheckSub2_node
+#print axioms _root_.klMinLookupElim_le_weight
+#print axioms _root_.klMinElim_sub_sound
+#print axioms _root_.piOne_pow_lower_bound_of_fn
+#print axioms _root_.piOne_pow_lower_bound_of_minTree_elim
+#print axioms _root_.piOne_rpow_lower_bound_of_minTree_elim
+#print axioms _root_.piOne_pow_weaken_exp
+
+/-!
+## 298. `ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT`
+-/
+
+theorem verify298_three_x_plus_one_valley_ge_503316480_raw :
+    ∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 503316480 ≤ C.t i₀ :=
+  _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.three_x_plus_one_valley_ge_503316480
+
+theorem verify298_mCycle_valley_ge_503316480_raw :
+    ∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 503316480 ≤ C.x i₀ :=
+  _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.mCycle_valley_ge_503316480
+
+theorem verify298_band4_and_5001_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 503316480 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 503316480 ≤ C.x i₀) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 4753 1 1 → False) ∧
+    (_root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 5001 (-1) 3 → False) :=
+  ⟨_root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.valley_five_zero_three_million_and_five_thousand_one_master.1.1,
+   _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.valley_five_zero_three_million_and_five_thousand_one_master.1.2,
+   _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.valley_five_zero_three_million_and_five_thousand_one_master.2.1.1.1,
+   _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_minus_m3_empty⟩
+
+#print axioms verify298_three_x_plus_one_valley_ge_503316480_raw
+#print axioms verify298_mCycle_valley_ge_503316480_raw
+#print axioms verify298_band4_and_5001_capstone_raw
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.three_x_plus_one_valley_ge_503316480
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.mCycle_valley_ge_503316480
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_seven_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_eight_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eleven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventeen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_nineteen_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_twenty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_thirty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_forty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_fifty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_sixty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_seventy_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_eighty_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_three_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_five_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_seven_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.four_thousand_nine_hundred_ninety_nine_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_plus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_minus_m1_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_plus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_minus_m2_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_plus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.five_thousand_one_minus_m3_empty
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.elem_mod2097152_band4_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4753_to_4801_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4803_to_4851_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4853_to_4901_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4903_to_4951_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4953_to_5001_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.census_4753_to_5001_master
+#print axioms _root_.ValleyFiveZeroThreeMillionMod2097152AndFiveThousandOneZeroPNT.valley_five_zero_three_million_and_five_thousand_one_master
+
+/-!
+## 299. `TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier`
+-/
+
+theorem verify299_two_power_fourier_and_cramer_duality_raw :
+    (∀ (m : ℕ) (e : ℤ),
+      _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar (m + 1) (e + 1) =
+        (1 / 2 : ℂ) * _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar (m + 1) e +
+        (1 / 2 : ℂ) * _root_.e3 (m + 1) (_root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3 (m + 1) e) *
+          _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar m e) ∧
+    (_root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate =
+      _root_.TerrasParityDoublingPlateausFinalKMinFourTierAndQuadragesimalLadder.terrasBallotRate ^ (Real.log 3 / Real.log 2) ∧
+      _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate =
+        _root_.TerrasCramerBallotSurvivalLaw.rhoCramer ^ (Real.log 3 / Real.log 2)) ∧
+    ((946503 : ℝ) / 1000000 < _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate ∧
+      _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate < (946506 : ℝ) / 1000000) :=
+  ⟨_root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_step_eq,
+   _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate_eq_terrasBallotRate_rpow,
+   _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate_bounds.1⟩
+
+theorem verify299_all_primes_le_127_chiSq_tv_kl_contraction_raw :
+    ∀ (p : ℕ) [NeZero p], Nat.Prime p → 5 ≤ p → p ≤ 127 →
+      ∃ (k : ℕ) (r : ℝ), 1 ≤ k ∧ k ≤ 5 ∧ 0 < r ∧ r ≤ (97 : ℝ) / 100 ∧
+        ∀ (μ : ZMod p → ℝ), (∀ x : ZMod p, 0 ≤ μ x) → (∑ x, μ x = 1) →
+          (∀ t : ℕ,
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ ∧
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ (1 / 2) * Real.sqrt (r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ) ∧
+            _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ) ≤ r ^ t * _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p μ) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.chiSqDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.tvDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun t => _root_.Collatz.AbsoluteBlockAbsorptionAndFourierSieveContraction.klUnifDist p (_root_.SyracusePrimeModulusSpectralGapAndSingularity.syrAdjIter p (k * t) μ)) Filter.atTop (nhds 0) :=
+  _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.all_primes_le_127_chiSq_tv_kl_contraction
+
+#print axioms verify299_two_power_fourier_and_cramer_duality_raw
+#print axioms verify299_all_primes_le_127_chiSq_tv_kl_contraction_raw
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoUnit3
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_zero
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_neg_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_add
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_add_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_sub_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_ne_zero
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.projThree_twoZPow3
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoZPow3_add_syrPeriod
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_zero
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.norm_twoPowChar_le_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.norm_twoPowChar_one
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.syrCharFun_neg_twoZPow3
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_step_eq
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_finite_unroll
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_period_transfer
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.twoPowChar_tsum_transfer
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.terrasBallotRate_eq_rhoCramer
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate_eq_terrasBallotRate_rpow
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate_saddle_min
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.geom_sum_lower_tail_le_cramerFourierRate
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate_bounds
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.syrOrder_89_to_127
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.syrCent_gram_trace_lt_k5_89_to_127
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.syr_prime_chiSq_tv_kl_contraction_89_to_127
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.all_primes_le_127_chiSq_tv_kl_contraction
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.w164R1
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.w164End
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.witness_d164_s1103
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.w168R1
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.w168End
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.witness_d168_s1134
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.four_z_witness_42pt_168
+#print axioms _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.two_power_fourier_transfer_terras_cramer_duality_and_kmin5_tier_master
+
+/-!
+## 300. `KrasikovLagariasEightySevenFiveTreeZero`
+-/
+
+theorem verify300_klParams875_and_t0_ok_raw :
+    _root_.klParams875.a = 7 ∧
+    _root_.klParams875.b = 8 ∧
+    _root_.klParams875.ok = true ∧
+    _root_.klMinTree875_t0.treeOk 648660 15 = true :=
+  ⟨rfl, rfl, _root_.klParams875_valid, _root_.klMinTree875_t0_ok⟩
+
+#print axioms verify300_klParams875_and_t0_ok_raw
+#print axioms _root_.klParams875
+#print axioms _root_.klParams875_valid
+#print axioms _root_.klMinTree875_t0_c0
+#print axioms _root_.klMinTree875_t0_c1
+#print axioms _root_.klMinTree875_t0_c2
+#print axioms _root_.klMinTree875_t0_n3
+#print axioms _root_.klMinTree875_t0_c4
+#print axioms _root_.klMinTree875_t0_c5
+#print axioms _root_.klMinTree875_t0_c6
+#print axioms _root_.klMinTree875_t0_n7
+#print axioms _root_.klMinTree875_t0_c8
+#print axioms _root_.klMinTree875_t0_c9
+#print axioms _root_.klMinTree875_t0_c10
+#print axioms _root_.klMinTree875_t0_n11
+#print axioms _root_.klMinTree875_t0_n12
+#print axioms _root_.klMinTree875_t0_c13
+#print axioms _root_.klMinTree875_t0_c14
+#print axioms _root_.klMinTree875_t0_c15
+#print axioms _root_.klMinTree875_t0_c16
+#print axioms _root_.klMinTree875_t0_c17
+#print axioms _root_.klMinTree875_t0_n18
+#print axioms _root_.klMinTree875_t0_n19
+#print axioms _root_.klMinTree875_t0_c20
+#print axioms _root_.klMinTree875_t0_c21
+#print axioms _root_.klMinTree875_t0_c22
+#print axioms _root_.klMinTree875_t0_n23
+#print axioms _root_.klMinTree875_t0_c24
+#print axioms _root_.klMinTree875_t0_c25
+#print axioms _root_.klMinTree875_t0_c26
+#print axioms _root_.klMinTree875_t0_n27
+#print axioms _root_.klMinTree875_t0_n28
+#print axioms _root_.klMinTree875_t0_c29
+#print axioms _root_.klMinTree875_t0_c30
+#print axioms _root_.klMinTree875_t0_c31
+#print axioms _root_.klMinTree875_t0_n32
+#print axioms _root_.klMinTree875_t0_c33
+#print axioms _root_.klMinTree875_t0_c34
+#print axioms _root_.klMinTree875_t0_n35
+#print axioms _root_.klMinTree875_t0_c36
+#print axioms _root_.klMinTree875_t0_c37
+#print axioms _root_.klMinTree875_t0_c38
+#print axioms _root_.klMinTree875_t0_n39
+#print axioms _root_.klMinTree875_t0_c40
+#print axioms _root_.klMinTree875_t0_c41
+#print axioms _root_.klMinTree875_t0_c42
+#print axioms _root_.klMinTree875_t0_n43
+#print axioms _root_.klMinTree875_t0_n44
+#print axioms _root_.klMinTree875_t0_p000
+#print axioms _root_.klMinTree875_t0_c45
+#print axioms _root_.klMinTree875_t0_c46
+#print axioms _root_.klMinTree875_t0_c47
+#print axioms _root_.klMinTree875_t0_n48
+#print axioms _root_.klMinTree875_t0_c49
+#print axioms _root_.klMinTree875_t0_c50
+#print axioms _root_.klMinTree875_t0_c51
+#print axioms _root_.klMinTree875_t0_c52
+#print axioms _root_.klMinTree875_t0_c53
+#print axioms _root_.klMinTree875_t0_n54
+#print axioms _root_.klMinTree875_t0_n55
+#print axioms _root_.klMinTree875_t0_c56
+#print axioms _root_.klMinTree875_t0_c57
+#print axioms _root_.klMinTree875_t0_c58
+#print axioms _root_.klMinTree875_t0_n59
+#print axioms _root_.klMinTree875_t0_n60
+#print axioms _root_.klMinTree875_t0_c61
+#print axioms _root_.klMinTree875_t0_c62
+#print axioms _root_.klMinTree875_t0_c63
+#print axioms _root_.klMinTree875_t0_c64
+#print axioms _root_.klMinTree875_t0_n65
+#print axioms _root_.klMinTree875_t0_c66
+#print axioms _root_.klMinTree875_t0_n67
+#print axioms _root_.klMinTree875_t0_c68
+#print axioms _root_.klMinTree875_t0_c69
+#print axioms _root_.klMinTree875_t0_c70
+#print axioms _root_.klMinTree875_t0_n71
+#print axioms _root_.klMinTree875_t0_c72
+#print axioms _root_.klMinTree875_t0_c73
+#print axioms _root_.klMinTree875_t0_c74
+#print axioms _root_.klMinTree875_t0_n75
+#print axioms _root_.klMinTree875_t0_n76
+#print axioms _root_.klMinTree875_t0_c77
+#print axioms _root_.klMinTree875_t0_c78
+#print axioms _root_.klMinTree875_t0_c79
+#print axioms _root_.klMinTree875_t0_n80
+#print axioms _root_.klMinTree875_t0_c81
+#print axioms _root_.klMinTree875_t0_c82
+#print axioms _root_.klMinTree875_t0_c83
+#print axioms _root_.klMinTree875_t0_n84
+#print axioms _root_.klMinTree875_t0_c85
+#print axioms _root_.klMinTree875_t0_c86
+#print axioms _root_.klMinTree875_t0_c87
+#print axioms _root_.klMinTree875_t0_n88
+#print axioms _root_.klMinTree875_t0_n89
+#print axioms _root_.klMinTree875_t0_p001
+#print axioms _root_.klMinTree875_t0_c90
+#print axioms _root_.klMinTree875_t0_c91
+#print axioms _root_.klMinTree875_t0_c92
+#print axioms _root_.klMinTree875_t0_n93
+#print axioms _root_.klMinTree875_t0_c94
+#print axioms _root_.klMinTree875_t0_c95
+#print axioms _root_.klMinTree875_t0_n96
+#print axioms _root_.klMinTree875_t0_c97
+#print axioms _root_.klMinTree875_t0_c98
+#print axioms _root_.klMinTree875_t0_c99
+#print axioms _root_.klMinTree875_t0_n100
+#print axioms _root_.klMinTree875_t0_c101
+#print axioms _root_.klMinTree875_t0_c102
+#print axioms _root_.klMinTree875_t0_c103
+#print axioms _root_.klMinTree875_t0_c104
+#print axioms _root_.klMinTree875_t0_n105
+#print axioms _root_.klMinTree875_t0_n106
+#print axioms _root_.klMinTree875_t0_c107
+#print axioms _root_.klMinTree875_t0_c108
+#print axioms _root_.klMinTree875_t0_c109
+#print axioms _root_.klMinTree875_t0_n110
+#print axioms _root_.klMinTree875_t0_n111
+#print axioms _root_.klMinTree875_t0_c112
+#print axioms _root_.klMinTree875_t0_c113
+#print axioms _root_.klMinTree875_t0_c114
+#print axioms _root_.klMinTree875_t0_n115
+#print axioms _root_.klMinTree875_t0_c116
+#print axioms _root_.klMinTree875_t0_c117
+#print axioms _root_.klMinTree875_t0_c118
+#print axioms _root_.klMinTree875_t0_n119
+#print axioms _root_.klMinTree875_t0_c120
+#print axioms _root_.klMinTree875_t0_c121
+#print axioms _root_.klMinTree875_t0_c122
+#print axioms _root_.klMinTree875_t0_n123
+#print axioms _root_.klMinTree875_t0_n124
+#print axioms _root_.klMinTree875_t0_c125
+#print axioms _root_.klMinTree875_t0_c126
+#print axioms _root_.klMinTree875_t0_c127
+#print axioms _root_.klMinTree875_t0_n128
+#print axioms _root_.klMinTree875_t0_c129
+#print axioms _root_.klMinTree875_t0_c130
+#print axioms _root_.klMinTree875_t0_c131
+#print axioms _root_.klMinTree875_t0_n132
+#print axioms _root_.klMinTree875_t0_n133
+#print axioms _root_.klMinTree875_t0_c134
+#print axioms _root_.klMinTree875_t0_c135
+#print axioms _root_.klMinTree875_t0_c136
+#print axioms _root_.klMinTree875_t0_n137
+#print axioms _root_.klMinTree875_t0_c138
+#print axioms _root_.klMinTree875_t0_c139
+#print axioms _root_.klMinTree875_t0_c140
+#print axioms _root_.klMinTree875_t0_n141
+#print axioms _root_.klMinTree875_t0_c142
+#print axioms _root_.klMinTree875_t0_c143
+#print axioms _root_.klMinTree875_t0_c144
+#print axioms _root_.klMinTree875_t0_n145
+#print axioms _root_.klMinTree875_t0_n146
+#print axioms _root_.klMinTree875_t0_c147
+#print axioms _root_.klMinTree875_t0_c148
+#print axioms _root_.klMinTree875_t0_c149
+#print axioms _root_.klMinTree875_t0_n150
+#print axioms _root_.klMinTree875_t0_c151
+#print axioms _root_.klMinTree875_t0_c152
+#print axioms _root_.klMinTree875_t0_n153
+#print axioms _root_.klMinTree875_t0_c154
+#print axioms _root_.klMinTree875_t0_c155
+#print axioms _root_.klMinTree875_t0_c156
+#print axioms _root_.klMinTree875_t0_c157
+#print axioms _root_.klMinTree875_t0_n158
+#print axioms _root_.klMinTree875_t0_c159
+#print axioms _root_.klMinTree875_t0_n160
+#print axioms _root_.klMinTree875_t0_n161
+#print axioms _root_.klMinTree875_t0_p002
+#print axioms _root_.klMinTree875_t0_p00
+#print axioms _root_.klMinTree875_t0_c162
+#print axioms _root_.klMinTree875_t0_c163
+#print axioms _root_.klMinTree875_t0_c164
+#print axioms _root_.klMinTree875_t0_n165
+#print axioms _root_.klMinTree875_t0_c166
+#print axioms _root_.klMinTree875_t0_c167
+#print axioms _root_.klMinTree875_t0_c168
+#print axioms _root_.klMinTree875_t0_n169
+#print axioms _root_.klMinTree875_t0_c170
+#print axioms _root_.klMinTree875_t0_c171
+#print axioms _root_.klMinTree875_t0_c172
+#print axioms _root_.klMinTree875_t0_n173
+#print axioms _root_.klMinTree875_t0_n174
+#print axioms _root_.klMinTree875_t0_c175
+#print axioms _root_.klMinTree875_t0_c176
+#print axioms _root_.klMinTree875_t0_c177
+#print axioms _root_.klMinTree875_t0_n178
+#print axioms _root_.klMinTree875_t0_c179
+#print axioms _root_.klMinTree875_t0_c180
+#print axioms _root_.klMinTree875_t0_c181
+#print axioms _root_.klMinTree875_t0_n182
+#print axioms _root_.klMinTree875_t0_c183
+#print axioms _root_.klMinTree875_t0_c184
+#print axioms _root_.klMinTree875_t0_c185
+#print axioms _root_.klMinTree875_t0_n186
+#print axioms _root_.klMinTree875_t0_n187
+#print axioms _root_.klMinTree875_t0_c188
+#print axioms _root_.klMinTree875_t0_c189
+#print axioms _root_.klMinTree875_t0_c190
+#print axioms _root_.klMinTree875_t0_n191
+#print axioms _root_.klMinTree875_t0_c192
+#print axioms _root_.klMinTree875_t0_c193
+#print axioms _root_.klMinTree875_t0_n194
+#print axioms _root_.klMinTree875_t0_c195
+#print axioms _root_.klMinTree875_t0_c196
+#print axioms _root_.klMinTree875_t0_c197
+#print axioms _root_.klMinTree875_t0_c198
+#print axioms _root_.klMinTree875_t0_c199
+#print axioms _root_.klMinTree875_t0_n200
+#print axioms _root_.klMinTree875_t0_n201
+#print axioms _root_.klMinTree875_t0_c202
+#print axioms _root_.klMinTree875_t0_c203
+#print axioms _root_.klMinTree875_t0_c204
+#print axioms _root_.klMinTree875_t0_c205
+#print axioms _root_.klMinTree875_t0_n206
+#print axioms _root_.klMinTree875_t0_c207
+#print axioms _root_.klMinTree875_t0_n208
+#print axioms _root_.klMinTree875_t0_n209
+#print axioms _root_.klMinTree875_t0_p010
+#print axioms _root_.klMinTree875_t0_c210
+#print axioms _root_.klMinTree875_t0_c211
+#print axioms _root_.klMinTree875_t0_c212
+#print axioms _root_.klMinTree875_t0_n213
+#print axioms _root_.klMinTree875_t0_c214
+#print axioms _root_.klMinTree875_t0_c215
+#print axioms _root_.klMinTree875_t0_n216
+#print axioms _root_.klMinTree875_t0_c217
+#print axioms _root_.klMinTree875_t0_c218
+#print axioms _root_.klMinTree875_t0_c219
+#print axioms _root_.klMinTree875_t0_n220
+#print axioms _root_.klMinTree875_t0_c221
+#print axioms _root_.klMinTree875_t0_c222
+#print axioms _root_.klMinTree875_t0_c223
+#print axioms _root_.klMinTree875_t0_n224
+#print axioms _root_.klMinTree875_t0_n225
+#print axioms _root_.klMinTree875_t0_c226
+#print axioms _root_.klMinTree875_t0_c227
+#print axioms _root_.klMinTree875_t0_c228
+#print axioms _root_.klMinTree875_t0_c229
+#print axioms _root_.klMinTree875_t0_n230
+#print axioms _root_.klMinTree875_t0_c231
+#print axioms _root_.klMinTree875_t0_n232
+#print axioms _root_.klMinTree875_t0_c233
+#print axioms _root_.klMinTree875_t0_c234
+#print axioms _root_.klMinTree875_t0_c235
+#print axioms _root_.klMinTree875_t0_n236
+#print axioms _root_.klMinTree875_t0_c237
+#print axioms _root_.klMinTree875_t0_c238
+#print axioms _root_.klMinTree875_t0_n239
+#print axioms _root_.klMinTree875_t0_c240
+#print axioms _root_.klMinTree875_t0_c241
+#print axioms _root_.klMinTree875_t0_c242
+#print axioms _root_.klMinTree875_t0_n243
+#print axioms _root_.klMinTree875_t0_n244
+#print axioms _root_.klMinTree875_t0_c245
+#print axioms _root_.klMinTree875_t0_c246
+#print axioms _root_.klMinTree875_t0_c247
+#print axioms _root_.klMinTree875_t0_n248
+#print axioms _root_.klMinTree875_t0_c249
+#print axioms _root_.klMinTree875_t0_c250
+#print axioms _root_.klMinTree875_t0_c251
+#print axioms _root_.klMinTree875_t0_n252
+#print axioms _root_.klMinTree875_t0_c253
+#print axioms _root_.klMinTree875_t0_n254
+#print axioms _root_.klMinTree875_t0_c255
+#print axioms _root_.klMinTree875_t0_c256
+#print axioms _root_.klMinTree875_t0_c257
+#print axioms _root_.klMinTree875_t0_n258
+#print axioms _root_.klMinTree875_t0_c259
+#print axioms _root_.klMinTree875_t0_c260
+#print axioms _root_.klMinTree875_t0_n261
+#print axioms _root_.klMinTree875_t0_c262
+#print axioms _root_.klMinTree875_t0_c263
+#print axioms _root_.klMinTree875_t0_c264
+#print axioms _root_.klMinTree875_t0_n265
+#print axioms _root_.klMinTree875_t0_n266
+#print axioms _root_.klMinTree875_t0_p011
+#print axioms _root_.klMinTree875_t0_c267
+#print axioms _root_.klMinTree875_t0_c268
+#print axioms _root_.klMinTree875_t0_c269
+#print axioms _root_.klMinTree875_t0_n270
+#print axioms _root_.klMinTree875_t0_c271
+#print axioms _root_.klMinTree875_t0_c272
+#print axioms _root_.klMinTree875_t0_c273
+#print axioms _root_.klMinTree875_t0_n274
+#print axioms _root_.klMinTree875_t0_c275
+#print axioms _root_.klMinTree875_t0_c276
+#print axioms _root_.klMinTree875_t0_c277
+#print axioms _root_.klMinTree875_t0_n278
+#print axioms _root_.klMinTree875_t0_n279
+#print axioms _root_.klMinTree875_t0_c280
+#print axioms _root_.klMinTree875_t0_c281
+#print axioms _root_.klMinTree875_t0_c282
+#print axioms _root_.klMinTree875_t0_c283
+#print axioms _root_.klMinTree875_t0_n284
+#print axioms _root_.klMinTree875_t0_c285
+#print axioms _root_.klMinTree875_t0_n286
+#print axioms _root_.klMinTree875_t0_c287
+#print axioms _root_.klMinTree875_t0_c288
+#print axioms _root_.klMinTree875_t0_c289
+#print axioms _root_.klMinTree875_t0_n290
+#print axioms _root_.klMinTree875_t0_c291
+#print axioms _root_.klMinTree875_t0_c292
+#print axioms _root_.klMinTree875_t0_c293
+#print axioms _root_.klMinTree875_t0_n294
+#print axioms _root_.klMinTree875_t0_n295
+#print axioms _root_.klMinTree875_t0_c296
+#print axioms _root_.klMinTree875_t0_c297
+#print axioms _root_.klMinTree875_t0_c298
+#print axioms _root_.klMinTree875_t0_c299
+#print axioms _root_.klMinTree875_t0_c300
+#print axioms _root_.klMinTree875_t0_n301
+#print axioms _root_.klMinTree875_t0_n302
+#print axioms _root_.klMinTree875_t0_c303
+#print axioms _root_.klMinTree875_t0_c304
+#print axioms _root_.klMinTree875_t0_c305
+#print axioms _root_.klMinTree875_t0_n306
+#print axioms _root_.klMinTree875_t0_c307
+#print axioms _root_.klMinTree875_t0_c308
+#print axioms _root_.klMinTree875_t0_c309
+#print axioms _root_.klMinTree875_t0_n310
+#print axioms _root_.klMinTree875_t0_n311
+#print axioms _root_.klMinTree875_t0_p012
+#print axioms _root_.klMinTree875_t0_p01
+#print axioms _root_.klMinTree875_t0_c312
+#print axioms _root_.klMinTree875_t0_c313
+#print axioms _root_.klMinTree875_t0_c314
+#print axioms _root_.klMinTree875_t0_n315
+#print axioms _root_.klMinTree875_t0_c316
+#print axioms _root_.klMinTree875_t0_c317
+#print axioms _root_.klMinTree875_t0_n318
+#print axioms _root_.klMinTree875_t0_c319
+#print axioms _root_.klMinTree875_t0_c320
+#print axioms _root_.klMinTree875_t0_c321
+#print axioms _root_.klMinTree875_t0_n322
+#print axioms _root_.klMinTree875_t0_c323
+#print axioms _root_.klMinTree875_t0_c324
+#print axioms _root_.klMinTree875_t0_n325
+#print axioms _root_.klMinTree875_t0_c326
+#print axioms _root_.klMinTree875_t0_c327
+#print axioms _root_.klMinTree875_t0_c328
+#print axioms _root_.klMinTree875_t0_n329
+#print axioms _root_.klMinTree875_t0_c330
+#print axioms _root_.klMinTree875_t0_c331
+#print axioms _root_.klMinTree875_t0_n332
+#print axioms _root_.klMinTree875_t0_n333
+#print axioms _root_.klMinTree875_t0_c334
+#print axioms _root_.klMinTree875_t0_c335
+#print axioms _root_.klMinTree875_t0_c336
+#print axioms _root_.klMinTree875_t0_c337
+#print axioms _root_.klMinTree875_t0_c338
+#print axioms _root_.klMinTree875_t0_n339
+#print axioms _root_.klMinTree875_t0_n340
+#print axioms _root_.klMinTree875_t0_c341
+#print axioms _root_.klMinTree875_t0_c342
+#print axioms _root_.klMinTree875_t0_c343
+#print axioms _root_.klMinTree875_t0_n344
+#print axioms _root_.klMinTree875_t0_c345
+#print axioms _root_.klMinTree875_t0_c346
+#print axioms _root_.klMinTree875_t0_c347
+#print axioms _root_.klMinTree875_t0_c348
+#print axioms _root_.klMinTree875_t0_n349
+#print axioms _root_.klMinTree875_t0_n350
+#print axioms _root_.klMinTree875_t0_c351
+#print axioms _root_.klMinTree875_t0_c352
+#print axioms _root_.klMinTree875_t0_c353
+#print axioms _root_.klMinTree875_t0_n354
+#print axioms _root_.klMinTree875_t0_c355
+#print axioms _root_.klMinTree875_t0_c356
+#print axioms _root_.klMinTree875_t0_c357
+#print axioms _root_.klMinTree875_t0_n358
+#print axioms _root_.klMinTree875_t0_c359
+#print axioms _root_.klMinTree875_t0_n360
+#print axioms _root_.klMinTree875_t0_n361
+#print axioms _root_.klMinTree875_t0_c362
+#print axioms _root_.klMinTree875_t0_c363
+#print axioms _root_.klMinTree875_t0_c364
+#print axioms _root_.klMinTree875_t0_n365
+#print axioms _root_.klMinTree875_t0_c366
+#print axioms _root_.klMinTree875_t0_c367
+#print axioms _root_.klMinTree875_t0_c368
+#print axioms _root_.klMinTree875_t0_n369
+#print axioms _root_.klMinTree875_t0_c370
+#print axioms _root_.klMinTree875_t0_n371
+#print axioms _root_.klMinTree875_t0_c372
+#print axioms _root_.klMinTree875_t0_c373
+#print axioms _root_.klMinTree875_t0_c374
+#print axioms _root_.klMinTree875_t0_n375
+#print axioms _root_.klMinTree875_t0_c376
+#print axioms _root_.klMinTree875_t0_c377
+#print axioms _root_.klMinTree875_t0_n378
+#print axioms _root_.klMinTree875_t0_c379
+#print axioms _root_.klMinTree875_t0_c380
+#print axioms _root_.klMinTree875_t0_c381
+#print axioms _root_.klMinTree875_t0_n382
+#print axioms _root_.klMinTree875_t0_c383
+#print axioms _root_.klMinTree875_t0_c384
+#print axioms _root_.klMinTree875_t0_c385
+#print axioms _root_.klMinTree875_t0_n386
+#print axioms _root_.klMinTree875_t0_c387
+#print axioms _root_.klMinTree875_t0_n388
+#print axioms _root_.klMinTree875_t0_n389
+#print axioms _root_.klMinTree875_t0_p020
+#print axioms _root_.klMinTree875_t0_c390
+#print axioms _root_.klMinTree875_t0_c391
+#print axioms _root_.klMinTree875_t0_c392
+#print axioms _root_.klMinTree875_t0_n393
+#print axioms _root_.klMinTree875_t0_c394
+#print axioms _root_.klMinTree875_t0_c395
+#print axioms _root_.klMinTree875_t0_c396
+#print axioms _root_.klMinTree875_t0_n397
+#print axioms _root_.klMinTree875_t0_c398
+#print axioms _root_.klMinTree875_t0_c399
+#print axioms _root_.klMinTree875_t0_c400
+#print axioms _root_.klMinTree875_t0_n401
+#print axioms _root_.klMinTree875_t0_n402
+#print axioms _root_.klMinTree875_t0_c403
+#print axioms _root_.klMinTree875_t0_c404
+#print axioms _root_.klMinTree875_t0_c405
+#print axioms _root_.klMinTree875_t0_n406
+#print axioms _root_.klMinTree875_t0_c407
+#print axioms _root_.klMinTree875_t0_c408
+#print axioms _root_.klMinTree875_t0_c409
+#print axioms _root_.klMinTree875_t0_n410
+#print axioms _root_.klMinTree875_t0_c411
+#print axioms _root_.klMinTree875_t0_c412
+#print axioms _root_.klMinTree875_t0_c413
+#print axioms _root_.klMinTree875_t0_n414
+#print axioms _root_.klMinTree875_t0_n415
+#print axioms _root_.klMinTree875_t0_c416
+#print axioms _root_.klMinTree875_t0_c417
+#print axioms _root_.klMinTree875_t0_c418
+#print axioms _root_.klMinTree875_t0_n419
+#print axioms _root_.klMinTree875_t0_c420
+#print axioms _root_.klMinTree875_t0_c421
+#print axioms _root_.klMinTree875_t0_n422
+#print axioms _root_.klMinTree875_t0_n423
+#print axioms _root_.klMinTree875_t0_c424
+#print axioms _root_.klMinTree875_t0_c425
+#print axioms _root_.klMinTree875_t0_c426
+#print axioms _root_.klMinTree875_t0_n427
+#print axioms _root_.klMinTree875_t0_c428
+#print axioms _root_.klMinTree875_t0_c429
+#print axioms _root_.klMinTree875_t0_n430
+#print axioms _root_.klMinTree875_t0_c431
+#print axioms _root_.klMinTree875_t0_c432
+#print axioms _root_.klMinTree875_t0_c433
+#print axioms _root_.klMinTree875_t0_n434
+#print axioms _root_.klMinTree875_t0_c435
+#print axioms _root_.klMinTree875_t0_c436
+#print axioms _root_.klMinTree875_t0_n437
+#print axioms _root_.klMinTree875_t0_c438
+#print axioms _root_.klMinTree875_t0_c439
+#print axioms _root_.klMinTree875_t0_c440
+#print axioms _root_.klMinTree875_t0_n441
+#print axioms _root_.klMinTree875_t0_c442
+#print axioms _root_.klMinTree875_t0_c443
+#print axioms _root_.klMinTree875_t0_n444
+#print axioms _root_.klMinTree875_t0_n445
+#print axioms _root_.klMinTree875_t0_c446
+#print axioms _root_.klMinTree875_t0_c447
+#print axioms _root_.klMinTree875_t0_c448
+#print axioms _root_.klMinTree875_t0_n449
+#print axioms _root_.klMinTree875_t0_c450
+#print axioms _root_.klMinTree875_t0_c451
+#print axioms _root_.klMinTree875_t0_c452
+#print axioms _root_.klMinTree875_t0_n453
+#print axioms _root_.klMinTree875_t0_c454
+#print axioms _root_.klMinTree875_t0_n455
+#print axioms _root_.klMinTree875_t0_c456
+#print axioms _root_.klMinTree875_t0_c457
+#print axioms _root_.klMinTree875_t0_c458
+#print axioms _root_.klMinTree875_t0_n459
+#print axioms _root_.klMinTree875_t0_c460
+#print axioms _root_.klMinTree875_t0_c461
+#print axioms _root_.klMinTree875_t0_c462
+#print axioms _root_.klMinTree875_t0_n463
+#print axioms _root_.klMinTree875_t0_c464
+#print axioms _root_.klMinTree875_t0_n465
+#print axioms _root_.klMinTree875_t0_c466
+#print axioms _root_.klMinTree875_t0_c467
+#print axioms _root_.klMinTree875_t0_c468
+#print axioms _root_.klMinTree875_t0_n469
+#print axioms _root_.klMinTree875_t0_c470
+#print axioms _root_.klMinTree875_t0_c471
+#print axioms _root_.klMinTree875_t0_n472
+#print axioms _root_.klMinTree875_t0_n473
+#print axioms _root_.klMinTree875_t0_p021
+#print axioms _root_.klMinTree875_t0_c474
+#print axioms _root_.klMinTree875_t0_c475
+#print axioms _root_.klMinTree875_t0_c476
+#print axioms _root_.klMinTree875_t0_n477
+#print axioms _root_.klMinTree875_t0_c478
+#print axioms _root_.klMinTree875_t0_c479
+#print axioms _root_.klMinTree875_t0_c480
+#print axioms _root_.klMinTree875_t0_c481
+#print axioms _root_.klMinTree875_t0_n482
+#print axioms _root_.klMinTree875_t0_n483
+#print axioms _root_.klMinTree875_t0_c484
+#print axioms _root_.klMinTree875_t0_c485
+#print axioms _root_.klMinTree875_t0_c486
+#print axioms _root_.klMinTree875_t0_c487
+#print axioms _root_.klMinTree875_t0_n488
+#print axioms _root_.klMinTree875_t0_c489
+#print axioms _root_.klMinTree875_t0_c490
+#print axioms _root_.klMinTree875_t0_c491
+#print axioms _root_.klMinTree875_t0_n492
+#print axioms _root_.klMinTree875_t0_n493
+#print axioms _root_.klMinTree875_t0_c494
+#print axioms _root_.klMinTree875_t0_c495
+#print axioms _root_.klMinTree875_t0_c496
+#print axioms _root_.klMinTree875_t0_c497
+#print axioms _root_.klMinTree875_t0_n498
+#print axioms _root_.klMinTree875_t0_c499
+#print axioms _root_.klMinTree875_t0_c500
+#print axioms _root_.klMinTree875_t0_c501
+#print axioms _root_.klMinTree875_t0_n502
+#print axioms _root_.klMinTree875_t0_n503
+#print axioms _root_.klMinTree875_t0_n504
+#print axioms _root_.klMinTree875_t0_c505
+#print axioms _root_.klMinTree875_t0_c506
+#print axioms _root_.klMinTree875_t0_c507
+#print axioms _root_.klMinTree875_t0_n508
+#print axioms _root_.klMinTree875_t0_c509
+#print axioms _root_.klMinTree875_t0_c510
+#print axioms _root_.klMinTree875_t0_n511
+#print axioms _root_.klMinTree875_t0_c512
+#print axioms _root_.klMinTree875_t0_c513
+#print axioms _root_.klMinTree875_t0_c514
+#print axioms _root_.klMinTree875_t0_n515
+#print axioms _root_.klMinTree875_t0_c516
+#print axioms _root_.klMinTree875_t0_c517
+#print axioms _root_.klMinTree875_t0_c518
+#print axioms _root_.klMinTree875_t0_c519
+#print axioms _root_.klMinTree875_t0_n520
+#print axioms _root_.klMinTree875_t0_n521
+#print axioms _root_.klMinTree875_t0_c522
+#print axioms _root_.klMinTree875_t0_c523
+#print axioms _root_.klMinTree875_t0_c524
+#print axioms _root_.klMinTree875_t0_n525
+#print axioms _root_.klMinTree875_t0_c526
+#print axioms _root_.klMinTree875_t0_c527
+#print axioms _root_.klMinTree875_t0_c528
+#print axioms _root_.klMinTree875_t0_n529
+#print axioms _root_.klMinTree875_t0_c530
+#print axioms _root_.klMinTree875_t0_n531
+#print axioms _root_.klMinTree875_t0_n532
+#print axioms _root_.klMinTree875_t0_c533
+#print axioms _root_.klMinTree875_t0_c534
+#print axioms _root_.klMinTree875_t0_c535
+#print axioms _root_.klMinTree875_t0_n536
+#print axioms _root_.klMinTree875_t0_c537
+#print axioms _root_.klMinTree875_t0_c538
+#print axioms _root_.klMinTree875_t0_c539
+#print axioms _root_.klMinTree875_t0_c540
+#print axioms _root_.klMinTree875_t0_n541
+#print axioms _root_.klMinTree875_t0_n542
+#print axioms _root_.klMinTree875_t0_c543
+#print axioms _root_.klMinTree875_t0_c544
+#print axioms _root_.klMinTree875_t0_c545
+#print axioms _root_.klMinTree875_t0_c546
+#print axioms _root_.klMinTree875_t0_n547
+#print axioms _root_.klMinTree875_t0_c548
+#print axioms _root_.klMinTree875_t0_n549
+#print axioms _root_.klMinTree875_t0_c550
+#print axioms _root_.klMinTree875_t0_c551
+#print axioms _root_.klMinTree875_t0_c552
+#print axioms _root_.klMinTree875_t0_n553
+#print axioms _root_.klMinTree875_t0_c554
+#print axioms _root_.klMinTree875_t0_c555
+#print axioms _root_.klMinTree875_t0_n556
+#print axioms _root_.klMinTree875_t0_n557
+#print axioms _root_.klMinTree875_t0_p022
+#print axioms _root_.klMinTree875_t0_p02
+#print axioms _root_.klMinTree875_t0_p0
+#print axioms _root_.klMinTree875_t0_c558
+#print axioms _root_.klMinTree875_t0_c559
+#print axioms _root_.klMinTree875_t0_c560
+#print axioms _root_.klMinTree875_t0_n561
+#print axioms _root_.klMinTree875_t0_c562
+#print axioms _root_.klMinTree875_t0_c563
+#print axioms _root_.klMinTree875_t0_c564
+#print axioms _root_.klMinTree875_t0_n565
+#print axioms _root_.klMinTree875_t0_c566
+#print axioms _root_.klMinTree875_t0_c567
+#print axioms _root_.klMinTree875_t0_c568
+#print axioms _root_.klMinTree875_t0_n569
+#print axioms _root_.klMinTree875_t0_n570
+#print axioms _root_.klMinTree875_t0_c571
+#print axioms _root_.klMinTree875_t0_c572
+#print axioms _root_.klMinTree875_t0_c573
+#print axioms _root_.klMinTree875_t0_c574
+#print axioms _root_.klMinTree875_t0_c575
+#print axioms _root_.klMinTree875_t0_n576
+#print axioms _root_.klMinTree875_t0_n577
+#print axioms _root_.klMinTree875_t0_c578
+#print axioms _root_.klMinTree875_t0_c579
+#print axioms _root_.klMinTree875_t0_c580
+#print axioms _root_.klMinTree875_t0_n581
+#print axioms _root_.klMinTree875_t0_c582
+#print axioms _root_.klMinTree875_t0_c583
+#print axioms _root_.klMinTree875_t0_c584
+#print axioms _root_.klMinTree875_t0_n585
+#print axioms _root_.klMinTree875_t0_n586
+#print axioms _root_.klMinTree875_t0_c587
+#print axioms _root_.klMinTree875_t0_c588
+#print axioms _root_.klMinTree875_t0_c589
+#print axioms _root_.klMinTree875_t0_n590
+#print axioms _root_.klMinTree875_t0_c591
+#print axioms _root_.klMinTree875_t0_c592
+#print axioms _root_.klMinTree875_t0_c593
+#print axioms _root_.klMinTree875_t0_n594
+#print axioms _root_.klMinTree875_t0_c595
+#print axioms _root_.klMinTree875_t0_c596
+#print axioms _root_.klMinTree875_t0_c597
+#print axioms _root_.klMinTree875_t0_n598
+#print axioms _root_.klMinTree875_t0_n599
+#print axioms _root_.klMinTree875_t0_p100
+#print axioms _root_.klMinTree875_t0_c600
+#print axioms _root_.klMinTree875_t0_c601
+#print axioms _root_.klMinTree875_t0_c602
+#print axioms _root_.klMinTree875_t0_n603
+#print axioms _root_.klMinTree875_t0_c604
+#print axioms _root_.klMinTree875_t0_c605
+#print axioms _root_.klMinTree875_t0_c606
+#print axioms _root_.klMinTree875_t0_n607
+#print axioms _root_.klMinTree875_t0_c608
+#print axioms _root_.klMinTree875_t0_c609
+#print axioms _root_.klMinTree875_t0_c610
+#print axioms _root_.klMinTree875_t0_n611
+#print axioms _root_.klMinTree875_t0_n612
+#print axioms _root_.klMinTree875_t0_c613
+#print axioms _root_.klMinTree875_t0_c614
+#print axioms _root_.klMinTree875_t0_c615
+#print axioms _root_.klMinTree875_t0_c616
+#print axioms _root_.klMinTree875_t0_n617
+#print axioms _root_.klMinTree875_t0_c618
+#print axioms _root_.klMinTree875_t0_n619
+#print axioms _root_.klMinTree875_t0_c620
+#print axioms _root_.klMinTree875_t0_c621
+#print axioms _root_.klMinTree875_t0_c622
+#print axioms _root_.klMinTree875_t0_c623
+#print axioms _root_.klMinTree875_t0_c624
+#print axioms _root_.klMinTree875_t0_n625
+#print axioms _root_.klMinTree875_t0_n626
+#print axioms _root_.klMinTree875_t0_c627
+#print axioms _root_.klMinTree875_t0_c628
+#print axioms _root_.klMinTree875_t0_c629
+#print axioms _root_.klMinTree875_t0_n630
+#print axioms _root_.klMinTree875_t0_n631
+#print axioms _root_.klMinTree875_t0_c632
+#print axioms _root_.klMinTree875_t0_c633
+#print axioms _root_.klMinTree875_t0_c634
+#print axioms _root_.klMinTree875_t0_n635
+#print axioms _root_.klMinTree875_t0_c636
+#print axioms _root_.klMinTree875_t0_c637
+#print axioms _root_.klMinTree875_t0_c638
+#print axioms _root_.klMinTree875_t0_n639
+#print axioms _root_.klMinTree875_t0_c640
+#print axioms _root_.klMinTree875_t0_c641
+#print axioms _root_.klMinTree875_t0_c642
+#print axioms _root_.klMinTree875_t0_n643
+#print axioms _root_.klMinTree875_t0_n644
+#print axioms _root_.klMinTree875_t0_p101
+#print axioms _root_.klMinTree875_t0_c645
+#print axioms _root_.klMinTree875_t0_c646
+#print axioms _root_.klMinTree875_t0_c647
+#print axioms _root_.klMinTree875_t0_c648
+#print axioms _root_.klMinTree875_t0_c649
+#print axioms _root_.klMinTree875_t0_n650
+#print axioms _root_.klMinTree875_t0_n651
+#print axioms _root_.klMinTree875_t0_c652
+#print axioms _root_.klMinTree875_t0_c653
+#print axioms _root_.klMinTree875_t0_c654
+#print axioms _root_.klMinTree875_t0_n655
+#print axioms _root_.klMinTree875_t0_c656
+#print axioms _root_.klMinTree875_t0_c657
+#print axioms _root_.klMinTree875_t0_n658
+#print axioms _root_.klMinTree875_t0_c659
+#print axioms _root_.klMinTree875_t0_c660
+#print axioms _root_.klMinTree875_t0_c661
+#print axioms _root_.klMinTree875_t0_n662
+#print axioms _root_.klMinTree875_t0_n663
+#print axioms _root_.klMinTree875_t0_c664
+#print axioms _root_.klMinTree875_t0_c665
+#print axioms _root_.klMinTree875_t0_c666
+#print axioms _root_.klMinTree875_t0_n667
+#print axioms _root_.klMinTree875_t0_c668
+#print axioms _root_.klMinTree875_t0_c669
+#print axioms _root_.klMinTree875_t0_n670
+#print axioms _root_.klMinTree875_t0_c671
+#print axioms _root_.klMinTree875_t0_c672
+#print axioms _root_.klMinTree875_t0_c673
+#print axioms _root_.klMinTree875_t0_n674
+#print axioms _root_.klMinTree875_t0_c675
+#print axioms _root_.klMinTree875_t0_c676
+#print axioms _root_.klMinTree875_t0_c677
+#print axioms _root_.klMinTree875_t0_n678
+#print axioms _root_.klMinTree875_t0_n679
+#print axioms _root_.klMinTree875_t0_c680
+#print axioms _root_.klMinTree875_t0_c681
+#print axioms _root_.klMinTree875_t0_c682
+#print axioms _root_.klMinTree875_t0_n683
+#print axioms _root_.klMinTree875_t0_c684
+#print axioms _root_.klMinTree875_t0_c685
+#print axioms _root_.klMinTree875_t0_c686
+#print axioms _root_.klMinTree875_t0_c687
+#print axioms _root_.klMinTree875_t0_n688
+#print axioms _root_.klMinTree875_t0_c689
+#print axioms _root_.klMinTree875_t0_n690
+#print axioms _root_.klMinTree875_t0_c691
+#print axioms _root_.klMinTree875_t0_c692
+#print axioms _root_.klMinTree875_t0_c693
+#print axioms _root_.klMinTree875_t0_n694
+#print axioms _root_.klMinTree875_t0_n695
+#print axioms _root_.klMinTree875_t0_p102
+#print axioms _root_.klMinTree875_t0_p10
+#print axioms _root_.klMinTree875_t0_c696
+#print axioms _root_.klMinTree875_t0_c697
+#print axioms _root_.klMinTree875_t0_c698
+#print axioms _root_.klMinTree875_t0_n699
+#print axioms _root_.klMinTree875_t0_c700
+#print axioms _root_.klMinTree875_t0_c701
+#print axioms _root_.klMinTree875_t0_c702
+#print axioms _root_.klMinTree875_t0_n703
+#print axioms _root_.klMinTree875_t0_c704
+#print axioms _root_.klMinTree875_t0_c705
+#print axioms _root_.klMinTree875_t0_c706
+#print axioms _root_.klMinTree875_t0_n707
+#print axioms _root_.klMinTree875_t0_n708
+#print axioms _root_.klMinTree875_t0_c709
+#print axioms _root_.klMinTree875_t0_c710
+#print axioms _root_.klMinTree875_t0_c711
+#print axioms _root_.klMinTree875_t0_n712
+#print axioms _root_.klMinTree875_t0_c713
+#print axioms _root_.klMinTree875_t0_c714
+#print axioms _root_.klMinTree875_t0_c715
+#print axioms _root_.klMinTree875_t0_n716
+#print axioms _root_.klMinTree875_t0_c717
+#print axioms _root_.klMinTree875_t0_c718
+#print axioms _root_.klMinTree875_t0_c719
+#print axioms _root_.klMinTree875_t0_n720
+#print axioms _root_.klMinTree875_t0_n721
+#print axioms _root_.klMinTree875_t0_c722
+#print axioms _root_.klMinTree875_t0_c723
+#print axioms _root_.klMinTree875_t0_c724
+#print axioms _root_.klMinTree875_t0_n725
+#print axioms _root_.klMinTree875_t0_c726
+#print axioms _root_.klMinTree875_t0_c727
+#print axioms _root_.klMinTree875_t0_c728
+#print axioms _root_.klMinTree875_t0_n729
+#print axioms _root_.klMinTree875_t0_c730
+#print axioms _root_.klMinTree875_t0_n731
+#print axioms _root_.klMinTree875_t0_c732
+#print axioms _root_.klMinTree875_t0_c733
+#print axioms _root_.klMinTree875_t0_c734
+#print axioms _root_.klMinTree875_t0_n735
+#print axioms _root_.klMinTree875_t0_c736
+#print axioms _root_.klMinTree875_t0_c737
+#print axioms _root_.klMinTree875_t0_c738
+#print axioms _root_.klMinTree875_t0_n739
+#print axioms _root_.klMinTree875_t0_n740
+#print axioms _root_.klMinTree875_t0_p110
+#print axioms _root_.klMinTree875_t0_c741
+#print axioms _root_.klMinTree875_t0_c742
+#print axioms _root_.klMinTree875_t0_c743
+#print axioms _root_.klMinTree875_t0_c744
+#print axioms _root_.klMinTree875_t0_n745
+#print axioms _root_.klMinTree875_t0_c746
+#print axioms _root_.klMinTree875_t0_n747
+#print axioms _root_.klMinTree875_t0_c748
+#print axioms _root_.klMinTree875_t0_c749
+#print axioms _root_.klMinTree875_t0_c750
+#print axioms _root_.klMinTree875_t0_c751
+#print axioms _root_.klMinTree875_t0_n752
+#print axioms _root_.klMinTree875_t0_c753
+#print axioms _root_.klMinTree875_t0_n754
+#print axioms _root_.klMinTree875_t0_c755
+#print axioms _root_.klMinTree875_t0_c756
+#print axioms _root_.klMinTree875_t0_c757
+#print axioms _root_.klMinTree875_t0_n758
+#print axioms _root_.klMinTree875_t0_n759
+#print axioms _root_.klMinTree875_t0_c760
+#print axioms _root_.klMinTree875_t0_c761
+#print axioms _root_.klMinTree875_t0_c762
+#print axioms _root_.klMinTree875_t0_n763
+#print axioms _root_.klMinTree875_t0_c764
+#print axioms _root_.klMinTree875_t0_c765
+#print axioms _root_.klMinTree875_t0_c766
+#print axioms _root_.klMinTree875_t0_n767
+#print axioms _root_.klMinTree875_t0_c768
+#print axioms _root_.klMinTree875_t0_c769
+#print axioms _root_.klMinTree875_t0_c770
+#print axioms _root_.klMinTree875_t0_n771
+#print axioms _root_.klMinTree875_t0_c772
+#print axioms _root_.klMinTree875_t0_c773
+#print axioms _root_.klMinTree875_t0_c774
+#print axioms _root_.klMinTree875_t0_c775
+#print axioms _root_.klMinTree875_t0_n776
+#print axioms _root_.klMinTree875_t0_n777
+#print axioms _root_.klMinTree875_t0_n778
+#print axioms _root_.klMinTree875_t0_c779
+#print axioms _root_.klMinTree875_t0_c780
+#print axioms _root_.klMinTree875_t0_c781
+#print axioms _root_.klMinTree875_t0_n782
+#print axioms _root_.klMinTree875_t0_c783
+#print axioms _root_.klMinTree875_t0_c784
+#print axioms _root_.klMinTree875_t0_n785
+#print axioms _root_.klMinTree875_t0_c786
+#print axioms _root_.klMinTree875_t0_c787
+#print axioms _root_.klMinTree875_t0_c788
+#print axioms _root_.klMinTree875_t0_n789
+#print axioms _root_.klMinTree875_t0_c790
+#print axioms _root_.klMinTree875_t0_c791
+#print axioms _root_.klMinTree875_t0_c792
+#print axioms _root_.klMinTree875_t0_n793
+#print axioms _root_.klMinTree875_t0_n794
+#print axioms _root_.klMinTree875_t0_p111
+#print axioms _root_.klMinTree875_t0_c795
+#print axioms _root_.klMinTree875_t0_c796
+#print axioms _root_.klMinTree875_t0_c797
+#print axioms _root_.klMinTree875_t0_n798
+#print axioms _root_.klMinTree875_t0_c799
+#print axioms _root_.klMinTree875_t0_c800
+#print axioms _root_.klMinTree875_t0_c801
+#print axioms _root_.klMinTree875_t0_n802
+#print axioms _root_.klMinTree875_t0_c803
+#print axioms _root_.klMinTree875_t0_c804
+#print axioms _root_.klMinTree875_t0_c805
+#print axioms _root_.klMinTree875_t0_n806
+#print axioms _root_.klMinTree875_t0_n807
+#print axioms _root_.klMinTree875_t0_c808
+#print axioms _root_.klMinTree875_t0_c809
+#print axioms _root_.klMinTree875_t0_c810
+#print axioms _root_.klMinTree875_t0_n811
+#print axioms _root_.klMinTree875_t0_c812
+#print axioms _root_.klMinTree875_t0_c813
+#print axioms _root_.klMinTree875_t0_c814
+#print axioms _root_.klMinTree875_t0_n815
+#print axioms _root_.klMinTree875_t0_c816
+#print axioms _root_.klMinTree875_t0_c817
+#print axioms _root_.klMinTree875_t0_n818
+#print axioms _root_.klMinTree875_t0_c819
+#print axioms _root_.klMinTree875_t0_c820
+#print axioms _root_.klMinTree875_t0_c821
+#print axioms _root_.klMinTree875_t0_n822
+#print axioms _root_.klMinTree875_t0_n823
+#print axioms _root_.klMinTree875_t0_c824
+#print axioms _root_.klMinTree875_t0_c825
+#print axioms _root_.klMinTree875_t0_c826
+#print axioms _root_.klMinTree875_t0_n827
+#print axioms _root_.klMinTree875_t0_c828
+#print axioms _root_.klMinTree875_t0_c829
+#print axioms _root_.klMinTree875_t0_c830
+#print axioms _root_.klMinTree875_t0_n831
+#print axioms _root_.klMinTree875_t0_c832
+#print axioms _root_.klMinTree875_t0_c833
+#print axioms _root_.klMinTree875_t0_c834
+#print axioms _root_.klMinTree875_t0_n835
+#print axioms _root_.klMinTree875_t0_n836
+#print axioms _root_.klMinTree875_t0_p112
+#print axioms _root_.klMinTree875_t0_p11
+#print axioms _root_.klMinTree875_t0_c837
+#print axioms _root_.klMinTree875_t0_c838
+#print axioms _root_.klMinTree875_t0_c839
+#print axioms _root_.klMinTree875_t0_n840
+#print axioms _root_.klMinTree875_t0_c841
+#print axioms _root_.klMinTree875_t0_c842
+#print axioms _root_.klMinTree875_t0_c843
+#print axioms _root_.klMinTree875_t0_n844
+#print axioms _root_.klMinTree875_t0_c845
+#print axioms _root_.klMinTree875_t0_c846
+#print axioms _root_.klMinTree875_t0_c847
+#print axioms _root_.klMinTree875_t0_n848
+#print axioms _root_.klMinTree875_t0_n849
+#print axioms _root_.klMinTree875_t0_c850
+#print axioms _root_.klMinTree875_t0_c851
+#print axioms _root_.klMinTree875_t0_c852
+#print axioms _root_.klMinTree875_t0_n853
+#print axioms _root_.klMinTree875_t0_c854
+#print axioms _root_.klMinTree875_t0_c855
+#print axioms _root_.klMinTree875_t0_c856
+#print axioms _root_.klMinTree875_t0_n857
+#print axioms _root_.klMinTree875_t0_c858
+#print axioms _root_.klMinTree875_t0_c859
+#print axioms _root_.klMinTree875_t0_c860
+#print axioms _root_.klMinTree875_t0_c861
+#print axioms _root_.klMinTree875_t0_n862
+#print axioms _root_.klMinTree875_t0_n863
+#print axioms _root_.klMinTree875_t0_c864
+#print axioms _root_.klMinTree875_t0_c865
+#print axioms _root_.klMinTree875_t0_c866
+#print axioms _root_.klMinTree875_t0_n867
+#print axioms _root_.klMinTree875_t0_n868
+#print axioms _root_.klMinTree875_t0_c869
+#print axioms _root_.klMinTree875_t0_c870
+#print axioms _root_.klMinTree875_t0_c871
+#print axioms _root_.klMinTree875_t0_n872
+#print axioms _root_.klMinTree875_t0_c873
+#print axioms _root_.klMinTree875_t0_c874
+#print axioms _root_.klMinTree875_t0_c875
+#print axioms _root_.klMinTree875_t0_n876
+#print axioms _root_.klMinTree875_t0_c877
+#print axioms _root_.klMinTree875_t0_c878
+#print axioms _root_.klMinTree875_t0_n879
+#print axioms _root_.klMinTree875_t0_c880
+#print axioms _root_.klMinTree875_t0_c881
+#print axioms _root_.klMinTree875_t0_c882
+#print axioms _root_.klMinTree875_t0_n883
+#print axioms _root_.klMinTree875_t0_n884
+#print axioms _root_.klMinTree875_t0_p120
+#print axioms _root_.klMinTree875_t0_c885
+#print axioms _root_.klMinTree875_t0_c886
+#print axioms _root_.klMinTree875_t0_c887
+#print axioms _root_.klMinTree875_t0_n888
+#print axioms _root_.klMinTree875_t0_c889
+#print axioms _root_.klMinTree875_t0_c890
+#print axioms _root_.klMinTree875_t0_c891
+#print axioms _root_.klMinTree875_t0_n892
+#print axioms _root_.klMinTree875_t0_c893
+#print axioms _root_.klMinTree875_t0_c894
+#print axioms _root_.klMinTree875_t0_c895
+#print axioms _root_.klMinTree875_t0_n896
+#print axioms _root_.klMinTree875_t0_n897
+#print axioms _root_.klMinTree875_t0_c898
+#print axioms _root_.klMinTree875_t0_c899
+#print axioms _root_.klMinTree875_t0_c900
+#print axioms _root_.klMinTree875_t0_n901
+#print axioms _root_.klMinTree875_t0_c902
+#print axioms _root_.klMinTree875_t0_c903
+#print axioms _root_.klMinTree875_t0_c904
+#print axioms _root_.klMinTree875_t0_n905
+#print axioms _root_.klMinTree875_t0_c906
+#print axioms _root_.klMinTree875_t0_c907
+#print axioms _root_.klMinTree875_t0_c908
+#print axioms _root_.klMinTree875_t0_n909
+#print axioms _root_.klMinTree875_t0_n910
+#print axioms _root_.klMinTree875_t0_c911
+#print axioms _root_.klMinTree875_t0_c912
+#print axioms _root_.klMinTree875_t0_c913
+#print axioms _root_.klMinTree875_t0_n914
+#print axioms _root_.klMinTree875_t0_c915
+#print axioms _root_.klMinTree875_t0_c916
+#print axioms _root_.klMinTree875_t0_c917
+#print axioms _root_.klMinTree875_t0_c918
+#print axioms _root_.klMinTree875_t0_n919
+#print axioms _root_.klMinTree875_t0_c920
+#print axioms _root_.klMinTree875_t0_n921
+#print axioms _root_.klMinTree875_t0_c922
+#print axioms _root_.klMinTree875_t0_c923
+#print axioms _root_.klMinTree875_t0_c924
+#print axioms _root_.klMinTree875_t0_n925
+#print axioms _root_.klMinTree875_t0_n926
+#print axioms _root_.klMinTree875_t0_p121
+#print axioms _root_.klMinTree875_t0_c927
+#print axioms _root_.klMinTree875_t0_c928
+#print axioms _root_.klMinTree875_t0_c929
+#print axioms _root_.klMinTree875_t0_n930
+#print axioms _root_.klMinTree875_t0_c931
+#print axioms _root_.klMinTree875_t0_c932
+#print axioms _root_.klMinTree875_t0_c933
+#print axioms _root_.klMinTree875_t0_n934
+#print axioms _root_.klMinTree875_t0_c935
+#print axioms _root_.klMinTree875_t0_c936
+#print axioms _root_.klMinTree875_t0_c937
+#print axioms _root_.klMinTree875_t0_n938
+#print axioms _root_.klMinTree875_t0_n939
+#print axioms _root_.klMinTree875_t0_c940
+#print axioms _root_.klMinTree875_t0_c941
+#print axioms _root_.klMinTree875_t0_c942
+#print axioms _root_.klMinTree875_t0_n943
+#print axioms _root_.klMinTree875_t0_c944
+#print axioms _root_.klMinTree875_t0_c945
+#print axioms _root_.klMinTree875_t0_c946
+#print axioms _root_.klMinTree875_t0_n947
+#print axioms _root_.klMinTree875_t0_c948
+#print axioms _root_.klMinTree875_t0_c949
+#print axioms _root_.klMinTree875_t0_c950
+#print axioms _root_.klMinTree875_t0_n951
+#print axioms _root_.klMinTree875_t0_n952
+#print axioms _root_.klMinTree875_t0_c953
+#print axioms _root_.klMinTree875_t0_c954
+#print axioms _root_.klMinTree875_t0_c955
+#print axioms _root_.klMinTree875_t0_n956
+#print axioms _root_.klMinTree875_t0_c957
+#print axioms _root_.klMinTree875_t0_c958
+#print axioms _root_.klMinTree875_t0_c959
+#print axioms _root_.klMinTree875_t0_n960
+#print axioms _root_.klMinTree875_t0_c961
+#print axioms _root_.klMinTree875_t0_c962
+#print axioms _root_.klMinTree875_t0_c963
+#print axioms _root_.klMinTree875_t0_n964
+#print axioms _root_.klMinTree875_t0_n965
+#print axioms _root_.klMinTree875_t0_p122
+#print axioms _root_.klMinTree875_t0_p12
+#print axioms _root_.klMinTree875_t0_p1
+#print axioms _root_.klMinTree875_t0_c966
+#print axioms _root_.klMinTree875_t0_c967
+#print axioms _root_.klMinTree875_t0_c968
+#print axioms _root_.klMinTree875_t0_n969
+#print axioms _root_.klMinTree875_t0_c970
+#print axioms _root_.klMinTree875_t0_c971
+#print axioms _root_.klMinTree875_t0_c972
+#print axioms _root_.klMinTree875_t0_n973
+#print axioms _root_.klMinTree875_t0_c974
+#print axioms _root_.klMinTree875_t0_c975
+#print axioms _root_.klMinTree875_t0_n976
+#print axioms _root_.klMinTree875_t0_c977
+#print axioms _root_.klMinTree875_t0_c978
+#print axioms _root_.klMinTree875_t0_c979
+#print axioms _root_.klMinTree875_t0_n980
+#print axioms _root_.klMinTree875_t0_c981
+#print axioms _root_.klMinTree875_t0_c982
+#print axioms _root_.klMinTree875_t0_n983
+#print axioms _root_.klMinTree875_t0_n984
+#print axioms _root_.klMinTree875_t0_c985
+#print axioms _root_.klMinTree875_t0_c986
+#print axioms _root_.klMinTree875_t0_c987
+#print axioms _root_.klMinTree875_t0_n988
+#print axioms _root_.klMinTree875_t0_c989
+#print axioms _root_.klMinTree875_t0_c990
+#print axioms _root_.klMinTree875_t0_c991
+#print axioms _root_.klMinTree875_t0_n992
+#print axioms _root_.klMinTree875_t0_c993
+#print axioms _root_.klMinTree875_t0_c994
+#print axioms _root_.klMinTree875_t0_c995
+#print axioms _root_.klMinTree875_t0_n996
+#print axioms _root_.klMinTree875_t0_n997
+#print axioms _root_.klMinTree875_t0_c998
+#print axioms _root_.klMinTree875_t0_c999
+#print axioms _root_.klMinTree875_t0_c1000
+#print axioms _root_.klMinTree875_t0_n1001
+#print axioms _root_.klMinTree875_t0_c1002
+#print axioms _root_.klMinTree875_t0_c1003
+#print axioms _root_.klMinTree875_t0_c1004
+#print axioms _root_.klMinTree875_t0_c1005
+#print axioms _root_.klMinTree875_t0_n1006
+#print axioms _root_.klMinTree875_t0_n1007
+#print axioms _root_.klMinTree875_t0_c1008
+#print axioms _root_.klMinTree875_t0_c1009
+#print axioms _root_.klMinTree875_t0_c1010
+#print axioms _root_.klMinTree875_t0_c1011
+#print axioms _root_.klMinTree875_t0_c1012
+#print axioms _root_.klMinTree875_t0_n1013
+#print axioms _root_.klMinTree875_t0_n1014
+#print axioms _root_.klMinTree875_t0_n1015
+#print axioms _root_.klMinTree875_t0_c1016
+#print axioms _root_.klMinTree875_t0_c1017
+#print axioms _root_.klMinTree875_t0_c1018
+#print axioms _root_.klMinTree875_t0_n1019
+#print axioms _root_.klMinTree875_t0_c1020
+#print axioms _root_.klMinTree875_t0_c1021
+#print axioms _root_.klMinTree875_t0_c1022
+#print axioms _root_.klMinTree875_t0_n1023
+#print axioms _root_.klMinTree875_t0_c1024
+#print axioms _root_.klMinTree875_t0_n1025
+#print axioms _root_.klMinTree875_t0_c1026
+#print axioms _root_.klMinTree875_t0_c1027
+#print axioms _root_.klMinTree875_t0_c1028
+#print axioms _root_.klMinTree875_t0_n1029
+#print axioms _root_.klMinTree875_t0_c1030
+#print axioms _root_.klMinTree875_t0_c1031
+#print axioms _root_.klMinTree875_t0_c1032
+#print axioms _root_.klMinTree875_t0_n1033
+#print axioms _root_.klMinTree875_t0_c1034
+#print axioms _root_.klMinTree875_t0_n1035
+#print axioms _root_.klMinTree875_t0_c1036
+#print axioms _root_.klMinTree875_t0_c1037
+#print axioms _root_.klMinTree875_t0_c1038
+#print axioms _root_.klMinTree875_t0_n1039
+#print axioms _root_.klMinTree875_t0_c1040
+#print axioms _root_.klMinTree875_t0_c1041
+#print axioms _root_.klMinTree875_t0_c1042
+#print axioms _root_.klMinTree875_t0_n1043
+#print axioms _root_.klMinTree875_t0_c1044
+#print axioms _root_.klMinTree875_t0_n1045
+#print axioms _root_.klMinTree875_t0_n1046
+#print axioms _root_.klMinTree875_t0_p200
+#print axioms _root_.klMinTree875_t0_c1047
+#print axioms _root_.klMinTree875_t0_c1048
+#print axioms _root_.klMinTree875_t0_c1049
+#print axioms _root_.klMinTree875_t0_n1050
+#print axioms _root_.klMinTree875_t0_c1051
+#print axioms _root_.klMinTree875_t0_c1052
+#print axioms _root_.klMinTree875_t0_n1053
+#print axioms _root_.klMinTree875_t0_c1054
+#print axioms _root_.klMinTree875_t0_c1055
+#print axioms _root_.klMinTree875_t0_c1056
+#print axioms _root_.klMinTree875_t0_c1057
+#print axioms _root_.klMinTree875_t0_n1058
+#print axioms _root_.klMinTree875_t0_c1059
+#print axioms _root_.klMinTree875_t0_c1060
+#print axioms _root_.klMinTree875_t0_c1061
+#print axioms _root_.klMinTree875_t0_n1062
+#print axioms _root_.klMinTree875_t0_n1063
+#print axioms _root_.klMinTree875_t0_c1064
+#print axioms _root_.klMinTree875_t0_c1065
+#print axioms _root_.klMinTree875_t0_c1066
+#print axioms _root_.klMinTree875_t0_n1067
+#print axioms _root_.klMinTree875_t0_c1068
+#print axioms _root_.klMinTree875_t0_c1069
+#print axioms _root_.klMinTree875_t0_c1070
+#print axioms _root_.klMinTree875_t0_c1071
+#print axioms _root_.klMinTree875_t0_n1072
+#print axioms _root_.klMinTree875_t0_n1073
+#print axioms _root_.klMinTree875_t0_n1074
+#print axioms _root_.klMinTree875_t0_c1075
+#print axioms _root_.klMinTree875_t0_c1076
+#print axioms _root_.klMinTree875_t0_c1077
+#print axioms _root_.klMinTree875_t0_n1078
+#print axioms _root_.klMinTree875_t0_c1079
+#print axioms _root_.klMinTree875_t0_c1080
+#print axioms _root_.klMinTree875_t0_c1081
+#print axioms _root_.klMinTree875_t0_n1082
+#print axioms _root_.klMinTree875_t0_c1083
+#print axioms _root_.klMinTree875_t0_c1084
+#print axioms _root_.klMinTree875_t0_c1085
+#print axioms _root_.klMinTree875_t0_n1086
+#print axioms _root_.klMinTree875_t0_n1087
+#print axioms _root_.klMinTree875_t0_c1088
+#print axioms _root_.klMinTree875_t0_c1089
+#print axioms _root_.klMinTree875_t0_c1090
+#print axioms _root_.klMinTree875_t0_n1091
+#print axioms _root_.klMinTree875_t0_c1092
+#print axioms _root_.klMinTree875_t0_c1093
+#print axioms _root_.klMinTree875_t0_c1094
+#print axioms _root_.klMinTree875_t0_c1095
+#print axioms _root_.klMinTree875_t0_n1096
+#print axioms _root_.klMinTree875_t0_n1097
+#print axioms _root_.klMinTree875_t0_c1098
+#print axioms _root_.klMinTree875_t0_c1099
+#print axioms _root_.klMinTree875_t0_c1100
+#print axioms _root_.klMinTree875_t0_n1101
+#print axioms _root_.klMinTree875_t0_c1102
+#print axioms _root_.klMinTree875_t0_c1103
+#print axioms _root_.klMinTree875_t0_c1104
+#print axioms _root_.klMinTree875_t0_n1105
+#print axioms _root_.klMinTree875_t0_c1106
+#print axioms _root_.klMinTree875_t0_c1107
+#print axioms _root_.klMinTree875_t0_c1108
+#print axioms _root_.klMinTree875_t0_n1109
+#print axioms _root_.klMinTree875_t0_n1110
+#print axioms _root_.klMinTree875_t0_n1111
+#print axioms _root_.klMinTree875_t0_c1112
+#print axioms _root_.klMinTree875_t0_c1113
+#print axioms _root_.klMinTree875_t0_c1114
+#print axioms _root_.klMinTree875_t0_n1115
+#print axioms _root_.klMinTree875_t0_c1116
+#print axioms _root_.klMinTree875_t0_c1117
+#print axioms _root_.klMinTree875_t0_c1118
+#print axioms _root_.klMinTree875_t0_n1119
+#print axioms _root_.klMinTree875_t0_c1120
+#print axioms _root_.klMinTree875_t0_n1121
+#print axioms _root_.klMinTree875_t0_c1122
+#print axioms _root_.klMinTree875_t0_c1123
+#print axioms _root_.klMinTree875_t0_c1124
+#print axioms _root_.klMinTree875_t0_n1125
+#print axioms _root_.klMinTree875_t0_c1126
+#print axioms _root_.klMinTree875_t0_c1127
+#print axioms _root_.klMinTree875_t0_c1128
+#print axioms _root_.klMinTree875_t0_n1129
+#print axioms _root_.klMinTree875_t0_c1130
+#print axioms _root_.klMinTree875_t0_n1131
+#print axioms _root_.klMinTree875_t0_c1132
+#print axioms _root_.klMinTree875_t0_c1133
+#print axioms _root_.klMinTree875_t0_c1134
+#print axioms _root_.klMinTree875_t0_c1135
+#print axioms _root_.klMinTree875_t0_n1136
+#print axioms _root_.klMinTree875_t0_c1137
+#print axioms _root_.klMinTree875_t0_n1138
+#print axioms _root_.klMinTree875_t0_n1139
+#print axioms _root_.klMinTree875_t0_p201
+#print axioms _root_.klMinTree875_t0_c1140
+#print axioms _root_.klMinTree875_t0_c1141
+#print axioms _root_.klMinTree875_t0_c1142
+#print axioms _root_.klMinTree875_t0_n1143
+#print axioms _root_.klMinTree875_t0_c1144
+#print axioms _root_.klMinTree875_t0_c1145
+#print axioms _root_.klMinTree875_t0_c1146
+#print axioms _root_.klMinTree875_t0_c1147
+#print axioms _root_.klMinTree875_t0_n1148
+#print axioms _root_.klMinTree875_t0_n1149
+#print axioms _root_.klMinTree875_t0_c1150
+#print axioms _root_.klMinTree875_t0_c1151
+#print axioms _root_.klMinTree875_t0_c1152
+#print axioms _root_.klMinTree875_t0_n1153
+#print axioms _root_.klMinTree875_t0_c1154
+#print axioms _root_.klMinTree875_t0_c1155
+#print axioms _root_.klMinTree875_t0_c1156
+#print axioms _root_.klMinTree875_t0_n1157
+#print axioms _root_.klMinTree875_t0_c1158
+#print axioms _root_.klMinTree875_t0_c1159
+#print axioms _root_.klMinTree875_t0_c1160
+#print axioms _root_.klMinTree875_t0_n1161
+#print axioms _root_.klMinTree875_t0_n1162
+#print axioms _root_.klMinTree875_t0_c1163
+#print axioms _root_.klMinTree875_t0_c1164
+#print axioms _root_.klMinTree875_t0_c1165
+#print axioms _root_.klMinTree875_t0_n1166
+#print axioms _root_.klMinTree875_t0_c1167
+#print axioms _root_.klMinTree875_t0_c1168
+#print axioms _root_.klMinTree875_t0_c1169
+#print axioms _root_.klMinTree875_t0_n1170
+#print axioms _root_.klMinTree875_t0_c1171
+#print axioms _root_.klMinTree875_t0_c1172
+#print axioms _root_.klMinTree875_t0_c1173
+#print axioms _root_.klMinTree875_t0_n1174
+#print axioms _root_.klMinTree875_t0_n1175
+#print axioms _root_.klMinTree875_t0_n1176
+#print axioms _root_.klMinTree875_t0_c1177
+#print axioms _root_.klMinTree875_t0_c1178
+#print axioms _root_.klMinTree875_t0_c1179
+#print axioms _root_.klMinTree875_t0_c1180
+#print axioms _root_.klMinTree875_t0_n1181
+#print axioms _root_.klMinTree875_t0_c1182
+#print axioms _root_.klMinTree875_t0_c1183
+#print axioms _root_.klMinTree875_t0_c1184
+#print axioms _root_.klMinTree875_t0_n1185
+#print axioms _root_.klMinTree875_t0_n1186
+#print axioms _root_.klMinTree875_t0_c1187
+#print axioms _root_.klMinTree875_t0_c1188
+#print axioms _root_.klMinTree875_t0_c1189
+#print axioms _root_.klMinTree875_t0_n1190
+#print axioms _root_.klMinTree875_t0_c1191
+#print axioms _root_.klMinTree875_t0_c1192
+#print axioms _root_.klMinTree875_t0_c1193
+#print axioms _root_.klMinTree875_t0_c1194
+#print axioms _root_.klMinTree875_t0_n1195
+#print axioms _root_.klMinTree875_t0_n1196
+#print axioms _root_.klMinTree875_t0_c1197
+#print axioms _root_.klMinTree875_t0_c1198
+#print axioms _root_.klMinTree875_t0_c1199
+#print axioms _root_.klMinTree875_t0_c1200
+#print axioms _root_.klMinTree875_t0_n1201
+#print axioms _root_.klMinTree875_t0_c1202
+#print axioms _root_.klMinTree875_t0_n1203
+#print axioms _root_.klMinTree875_t0_n1204
+#print axioms _root_.klMinTree875_t0_c1205
+#print axioms _root_.klMinTree875_t0_c1206
+#print axioms _root_.klMinTree875_t0_c1207
+#print axioms _root_.klMinTree875_t0_n1208
+#print axioms _root_.klMinTree875_t0_c1209
+#print axioms _root_.klMinTree875_t0_c1210
+#print axioms _root_.klMinTree875_t0_c1211
+#print axioms _root_.klMinTree875_t0_n1212
+#print axioms _root_.klMinTree875_t0_c1213
+#print axioms _root_.klMinTree875_t0_c1214
+#print axioms _root_.klMinTree875_t0_c1215
+#print axioms _root_.klMinTree875_t0_n1216
+#print axioms _root_.klMinTree875_t0_n1217
+#print axioms _root_.klMinTree875_t0_c1218
+#print axioms _root_.klMinTree875_t0_c1219
+#print axioms _root_.klMinTree875_t0_c1220
+#print axioms _root_.klMinTree875_t0_n1221
+#print axioms _root_.klMinTree875_t0_c1222
+#print axioms _root_.klMinTree875_t0_c1223
+#print axioms _root_.klMinTree875_t0_c1224
+#print axioms _root_.klMinTree875_t0_n1225
+#print axioms _root_.klMinTree875_t0_c1226
+#print axioms _root_.klMinTree875_t0_c1227
+#print axioms _root_.klMinTree875_t0_c1228
+#print axioms _root_.klMinTree875_t0_n1229
+#print axioms _root_.klMinTree875_t0_n1230
+#print axioms _root_.klMinTree875_t0_c1231
+#print axioms _root_.klMinTree875_t0_c1232
+#print axioms _root_.klMinTree875_t0_c1233
+#print axioms _root_.klMinTree875_t0_n1234
+#print axioms _root_.klMinTree875_t0_c1235
+#print axioms _root_.klMinTree875_t0_c1236
+#print axioms _root_.klMinTree875_t0_c1237
+#print axioms _root_.klMinTree875_t0_n1238
+#print axioms _root_.klMinTree875_t0_c1239
+#print axioms _root_.klMinTree875_t0_n1240
+#print axioms _root_.klMinTree875_t0_n1241
+#print axioms _root_.klMinTree875_t0_p202
+#print axioms _root_.klMinTree875_t0_p20
+#print axioms _root_.klMinTree875_t0_c1242
+#print axioms _root_.klMinTree875_t0_c1243
+#print axioms _root_.klMinTree875_t0_c1244
+#print axioms _root_.klMinTree875_t0_c1245
+#print axioms _root_.klMinTree875_t0_n1246
+#print axioms _root_.klMinTree875_t0_c1247
+#print axioms _root_.klMinTree875_t0_n1248
+#print axioms _root_.klMinTree875_t0_c1249
+#print axioms _root_.klMinTree875_t0_c1250
+#print axioms _root_.klMinTree875_t0_c1251
+#print axioms _root_.klMinTree875_t0_n1252
+#print axioms _root_.klMinTree875_t0_c1253
+#print axioms _root_.klMinTree875_t0_c1254
+#print axioms _root_.klMinTree875_t0_c1255
+#print axioms _root_.klMinTree875_t0_c1256
+#print axioms _root_.klMinTree875_t0_n1257
+#print axioms _root_.klMinTree875_t0_n1258
+#print axioms _root_.klMinTree875_t0_c1259
+#print axioms _root_.klMinTree875_t0_c1260
+#print axioms _root_.klMinTree875_t0_c1261
+#print axioms _root_.klMinTree875_t0_n1262
+#print axioms _root_.klMinTree875_t0_n1263
+#print axioms _root_.klMinTree875_t0_c1264
+#print axioms _root_.klMinTree875_t0_c1265
+#print axioms _root_.klMinTree875_t0_c1266
+#print axioms _root_.klMinTree875_t0_n1267
+#print axioms _root_.klMinTree875_t0_c1268
+#print axioms _root_.klMinTree875_t0_c1269
+#print axioms _root_.klMinTree875_t0_c1270
+#print axioms _root_.klMinTree875_t0_c1271
+#print axioms _root_.klMinTree875_t0_n1272
+#print axioms _root_.klMinTree875_t0_n1273
+#print axioms _root_.klMinTree875_t0_c1274
+#print axioms _root_.klMinTree875_t0_c1275
+#print axioms _root_.klMinTree875_t0_c1276
+#print axioms _root_.klMinTree875_t0_n1277
+#print axioms _root_.klMinTree875_t0_c1278
+#print axioms _root_.klMinTree875_t0_c1279
+#print axioms _root_.klMinTree875_t0_c1280
+#print axioms _root_.klMinTree875_t0_n1281
+#print axioms _root_.klMinTree875_t0_c1282
+#print axioms _root_.klMinTree875_t0_c1283
+#print axioms _root_.klMinTree875_t0_c1284
+#print axioms _root_.klMinTree875_t0_n1285
+#print axioms _root_.klMinTree875_t0_c1286
+#print axioms _root_.klMinTree875_t0_n1287
+#print axioms _root_.klMinTree875_t0_n1288
+#print axioms _root_.klMinTree875_t0_c1289
+#print axioms _root_.klMinTree875_t0_c1290
+#print axioms _root_.klMinTree875_t0_c1291
+#print axioms _root_.klMinTree875_t0_n1292
+#print axioms _root_.klMinTree875_t0_c1293
+#print axioms _root_.klMinTree875_t0_c1294
+#print axioms _root_.klMinTree875_t0_c1295
+#print axioms _root_.klMinTree875_t0_n1296
+#print axioms _root_.klMinTree875_t0_c1297
+#print axioms _root_.klMinTree875_t0_n1298
+#print axioms _root_.klMinTree875_t0_c1299
+#print axioms _root_.klMinTree875_t0_c1300
+#print axioms _root_.klMinTree875_t0_c1301
+#print axioms _root_.klMinTree875_t0_n1302
+#print axioms _root_.klMinTree875_t0_c1303
+#print axioms _root_.klMinTree875_t0_c1304
+#print axioms _root_.klMinTree875_t0_n1305
+#print axioms _root_.klMinTree875_t0_c1306
+#print axioms _root_.klMinTree875_t0_c1307
+#print axioms _root_.klMinTree875_t0_c1308
+#print axioms _root_.klMinTree875_t0_n1309
+#print axioms _root_.klMinTree875_t0_n1310
+#print axioms _root_.klMinTree875_t0_p210
+#print axioms _root_.klMinTree875_t0_c1311
+#print axioms _root_.klMinTree875_t0_c1312
+#print axioms _root_.klMinTree875_t0_c1313
+#print axioms _root_.klMinTree875_t0_n1314
+#print axioms _root_.klMinTree875_t0_c1315
+#print axioms _root_.klMinTree875_t0_c1316
+#print axioms _root_.klMinTree875_t0_n1317
+#print axioms _root_.klMinTree875_t0_c1318
+#print axioms _root_.klMinTree875_t0_c1319
+#print axioms _root_.klMinTree875_t0_c1320
+#print axioms _root_.klMinTree875_t0_n1321
+#print axioms _root_.klMinTree875_t0_c1322
+#print axioms _root_.klMinTree875_t0_c1323
+#print axioms _root_.klMinTree875_t0_c1324
+#print axioms _root_.klMinTree875_t0_n1325
+#print axioms _root_.klMinTree875_t0_n1326
+#print axioms _root_.klMinTree875_t0_c1327
+#print axioms _root_.klMinTree875_t0_c1328
+#print axioms _root_.klMinTree875_t0_c1329
+#print axioms _root_.klMinTree875_t0_n1330
+#print axioms _root_.klMinTree875_t0_c1331
+#print axioms _root_.klMinTree875_t0_c1332
+#print axioms _root_.klMinTree875_t0_c1333
+#print axioms _root_.klMinTree875_t0_n1334
+#print axioms _root_.klMinTree875_t0_c1335
+#print axioms _root_.klMinTree875_t0_n1336
+#print axioms _root_.klMinTree875_t0_c1337
+#print axioms _root_.klMinTree875_t0_c1338
+#print axioms _root_.klMinTree875_t0_c1339
+#print axioms _root_.klMinTree875_t0_n1340
+#print axioms _root_.klMinTree875_t0_c1341
+#print axioms _root_.klMinTree875_t0_c1342
+#print axioms _root_.klMinTree875_t0_c1343
+#print axioms _root_.klMinTree875_t0_n1344
+#print axioms _root_.klMinTree875_t0_c1345
+#print axioms _root_.klMinTree875_t0_c1346
+#print axioms _root_.klMinTree875_t0_n1347
+#print axioms _root_.klMinTree875_t0_n1348
+#print axioms _root_.klMinTree875_t0_c1349
+#print axioms _root_.klMinTree875_t0_c1350
+#print axioms _root_.klMinTree875_t0_c1351
+#print axioms _root_.klMinTree875_t0_n1352
+#print axioms _root_.klMinTree875_t0_c1353
+#print axioms _root_.klMinTree875_t0_c1354
+#print axioms _root_.klMinTree875_t0_c1355
+#print axioms _root_.klMinTree875_t0_c1356
+#print axioms _root_.klMinTree875_t0_n1357
+#print axioms _root_.klMinTree875_t0_c1358
+#print axioms _root_.klMinTree875_t0_n1359
+#print axioms _root_.klMinTree875_t0_c1360
+#print axioms _root_.klMinTree875_t0_c1361
+#print axioms _root_.klMinTree875_t0_c1362
+#print axioms _root_.klMinTree875_t0_c1363
+#print axioms _root_.klMinTree875_t0_n1364
+#print axioms _root_.klMinTree875_t0_c1365
+#print axioms _root_.klMinTree875_t0_n1366
+#print axioms _root_.klMinTree875_t0_n1367
+#print axioms _root_.klMinTree875_t0_p211
+#print axioms _root_.klMinTree875_t0_c1368
+#print axioms _root_.klMinTree875_t0_c1369
+#print axioms _root_.klMinTree875_t0_c1370
+#print axioms _root_.klMinTree875_t0_n1371
+#print axioms _root_.klMinTree875_t0_c1372
+#print axioms _root_.klMinTree875_t0_c1373
+#print axioms _root_.klMinTree875_t0_c1374
+#print axioms _root_.klMinTree875_t0_c1375
+#print axioms _root_.klMinTree875_t0_n1376
+#print axioms _root_.klMinTree875_t0_n1377
+#print axioms _root_.klMinTree875_t0_c1378
+#print axioms _root_.klMinTree875_t0_c1379
+#print axioms _root_.klMinTree875_t0_c1380
+#print axioms _root_.klMinTree875_t0_n1381
+#print axioms _root_.klMinTree875_t0_c1382
+#print axioms _root_.klMinTree875_t0_c1383
+#print axioms _root_.klMinTree875_t0_c1384
+#print axioms _root_.klMinTree875_t0_c1385
+#print axioms _root_.klMinTree875_t0_n1386
+#print axioms _root_.klMinTree875_t0_n1387
+#print axioms _root_.klMinTree875_t0_c1388
+#print axioms _root_.klMinTree875_t0_c1389
+#print axioms _root_.klMinTree875_t0_c1390
+#print axioms _root_.klMinTree875_t0_c1391
+#print axioms _root_.klMinTree875_t0_n1392
+#print axioms _root_.klMinTree875_t0_c1393
+#print axioms _root_.klMinTree875_t0_n1394
+#print axioms _root_.klMinTree875_t0_n1395
+#print axioms _root_.klMinTree875_t0_c1396
+#print axioms _root_.klMinTree875_t0_c1397
+#print axioms _root_.klMinTree875_t0_c1398
+#print axioms _root_.klMinTree875_t0_n1399
+#print axioms _root_.klMinTree875_t0_c1400
+#print axioms _root_.klMinTree875_t0_c1401
+#print axioms _root_.klMinTree875_t0_c1402
+#print axioms _root_.klMinTree875_t0_n1403
+#print axioms _root_.klMinTree875_t0_c1404
+#print axioms _root_.klMinTree875_t0_n1405
+#print axioms _root_.klMinTree875_t0_c1406
+#print axioms _root_.klMinTree875_t0_c1407
+#print axioms _root_.klMinTree875_t0_c1408
+#print axioms _root_.klMinTree875_t0_c1409
+#print axioms _root_.klMinTree875_t0_n1410
+#print axioms _root_.klMinTree875_t0_c1411
+#print axioms _root_.klMinTree875_t0_c1412
+#print axioms _root_.klMinTree875_t0_c1413
+#print axioms _root_.klMinTree875_t0_n1414
+#print axioms _root_.klMinTree875_t0_n1415
+#print axioms _root_.klMinTree875_t0_c1416
+#print axioms _root_.klMinTree875_t0_c1417
+#print axioms _root_.klMinTree875_t0_c1418
+#print axioms _root_.klMinTree875_t0_n1419
+#print axioms _root_.klMinTree875_t0_n1420
+#print axioms _root_.klMinTree875_t0_c1421
+#print axioms _root_.klMinTree875_t0_c1422
+#print axioms _root_.klMinTree875_t0_c1423
+#print axioms _root_.klMinTree875_t0_n1424
+#print axioms _root_.klMinTree875_t0_c1425
+#print axioms _root_.klMinTree875_t0_c1426
+#print axioms _root_.klMinTree875_t0_c1427
+#print axioms _root_.klMinTree875_t0_c1428
+#print axioms _root_.klMinTree875_t0_n1429
+#print axioms _root_.klMinTree875_t0_n1430
+#print axioms _root_.klMinTree875_t0_c1431
+#print axioms _root_.klMinTree875_t0_c1432
+#print axioms _root_.klMinTree875_t0_c1433
+#print axioms _root_.klMinTree875_t0_c1434
+#print axioms _root_.klMinTree875_t0_c1435
+#print axioms _root_.klMinTree875_t0_n1436
+#print axioms _root_.klMinTree875_t0_n1437
+#print axioms _root_.klMinTree875_t0_c1438
+#print axioms _root_.klMinTree875_t0_c1439
+#print axioms _root_.klMinTree875_t0_c1440
+#print axioms _root_.klMinTree875_t0_n1441
+#print axioms _root_.klMinTree875_t0_n1442
+#print axioms _root_.klMinTree875_t0_p212
+#print axioms _root_.klMinTree875_t0_p21
+#print axioms _root_.klMinTree875_t0_c1443
+#print axioms _root_.klMinTree875_t0_c1444
+#print axioms _root_.klMinTree875_t0_c1445
+#print axioms _root_.klMinTree875_t0_n1446
+#print axioms _root_.klMinTree875_t0_c1447
+#print axioms _root_.klMinTree875_t0_c1448
+#print axioms _root_.klMinTree875_t0_n1449
+#print axioms _root_.klMinTree875_t0_c1450
+#print axioms _root_.klMinTree875_t0_c1451
+#print axioms _root_.klMinTree875_t0_c1452
+#print axioms _root_.klMinTree875_t0_c1453
+#print axioms _root_.klMinTree875_t0_n1454
+#print axioms _root_.klMinTree875_t0_c1455
+#print axioms _root_.klMinTree875_t0_n1456
+#print axioms _root_.klMinTree875_t0_c1457
+#print axioms _root_.klMinTree875_t0_c1458
+#print axioms _root_.klMinTree875_t0_c1459
+#print axioms _root_.klMinTree875_t0_n1460
+#print axioms _root_.klMinTree875_t0_c1461
+#print axioms _root_.klMinTree875_t0_c1462
+#print axioms _root_.klMinTree875_t0_c1463
+#print axioms _root_.klMinTree875_t0_n1464
+#print axioms _root_.klMinTree875_t0_c1465
+#print axioms _root_.klMinTree875_t0_c1466
+#print axioms _root_.klMinTree875_t0_c1467
+#print axioms _root_.klMinTree875_t0_n1468
+#print axioms _root_.klMinTree875_t0_n1469
+#print axioms _root_.klMinTree875_t0_n1470
+#print axioms _root_.klMinTree875_t0_c1471
+#print axioms _root_.klMinTree875_t0_c1472
+#print axioms _root_.klMinTree875_t0_c1473
+#print axioms _root_.klMinTree875_t0_n1474
+#print axioms _root_.klMinTree875_t0_c1475
+#print axioms _root_.klMinTree875_t0_c1476
+#print axioms _root_.klMinTree875_t0_c1477
+#print axioms _root_.klMinTree875_t0_n1478
+#print axioms _root_.klMinTree875_t0_c1479
+#print axioms _root_.klMinTree875_t0_c1480
+#print axioms _root_.klMinTree875_t0_c1481
+#print axioms _root_.klMinTree875_t0_c1482
+#print axioms _root_.klMinTree875_t0_n1483
+#print axioms _root_.klMinTree875_t0_n1484
+#print axioms _root_.klMinTree875_t0_c1485
+#print axioms _root_.klMinTree875_t0_c1486
+#print axioms _root_.klMinTree875_t0_c1487
+#print axioms _root_.klMinTree875_t0_n1488
+#print axioms _root_.klMinTree875_t0_c1489
+#print axioms _root_.klMinTree875_t0_c1490
+#print axioms _root_.klMinTree875_t0_n1491
+#print axioms _root_.klMinTree875_t0_n1492
+#print axioms _root_.klMinTree875_t0_c1493
+#print axioms _root_.klMinTree875_t0_c1494
+#print axioms _root_.klMinTree875_t0_c1495
+#print axioms _root_.klMinTree875_t0_n1496
+#print axioms _root_.klMinTree875_t0_c1497
+#print axioms _root_.klMinTree875_t0_c1498
+#print axioms _root_.klMinTree875_t0_n1499
+#print axioms _root_.klMinTree875_t0_c1500
+#print axioms _root_.klMinTree875_t0_c1501
+#print axioms _root_.klMinTree875_t0_c1502
+#print axioms _root_.klMinTree875_t0_c1503
+#print axioms _root_.klMinTree875_t0_n1504
+#print axioms _root_.klMinTree875_t0_c1505
+#print axioms _root_.klMinTree875_t0_c1506
+#print axioms _root_.klMinTree875_t0_c1507
+#print axioms _root_.klMinTree875_t0_n1508
+#print axioms _root_.klMinTree875_t0_n1509
+#print axioms _root_.klMinTree875_t0_c1510
+#print axioms _root_.klMinTree875_t0_c1511
+#print axioms _root_.klMinTree875_t0_c1512
+#print axioms _root_.klMinTree875_t0_c1513
+#print axioms _root_.klMinTree875_t0_n1514
+#print axioms _root_.klMinTree875_t0_c1515
+#print axioms _root_.klMinTree875_t0_n1516
+#print axioms _root_.klMinTree875_t0_n1517
+#print axioms _root_.klMinTree875_t0_p220
+#print axioms _root_.klMinTree875_t0_c1518
+#print axioms _root_.klMinTree875_t0_c1519
+#print axioms _root_.klMinTree875_t0_c1520
+#print axioms _root_.klMinTree875_t0_n1521
+#print axioms _root_.klMinTree875_t0_c1522
+#print axioms _root_.klMinTree875_t0_c1523
+#print axioms _root_.klMinTree875_t0_c1524
+#print axioms _root_.klMinTree875_t0_n1525
+#print axioms _root_.klMinTree875_t0_c1526
+#print axioms _root_.klMinTree875_t0_c1527
+#print axioms _root_.klMinTree875_t0_c1528
+#print axioms _root_.klMinTree875_t0_n1529
+#print axioms _root_.klMinTree875_t0_n1530
+#print axioms _root_.klMinTree875_t0_c1531
+#print axioms _root_.klMinTree875_t0_c1532
+#print axioms _root_.klMinTree875_t0_c1533
+#print axioms _root_.klMinTree875_t0_n1534
+#print axioms _root_.klMinTree875_t0_c1535
+#print axioms _root_.klMinTree875_t0_c1536
+#print axioms _root_.klMinTree875_t0_c1537
+#print axioms _root_.klMinTree875_t0_n1538
+#print axioms _root_.klMinTree875_t0_c1539
+#print axioms _root_.klMinTree875_t0_c1540
+#print axioms _root_.klMinTree875_t0_c1541
+#print axioms _root_.klMinTree875_t0_n1542
+#print axioms _root_.klMinTree875_t0_n1543
+#print axioms _root_.klMinTree875_t0_c1544
+#print axioms _root_.klMinTree875_t0_c1545
+#print axioms _root_.klMinTree875_t0_c1546
+#print axioms _root_.klMinTree875_t0_c1547
+#print axioms _root_.klMinTree875_t0_n1548
+#print axioms _root_.klMinTree875_t0_c1549
+#print axioms _root_.klMinTree875_t0_c1550
+#print axioms _root_.klMinTree875_t0_c1551
+#print axioms _root_.klMinTree875_t0_n1552
+#print axioms _root_.klMinTree875_t0_n1553
+#print axioms _root_.klMinTree875_t0_n1554
+#print axioms _root_.klMinTree875_t0_c1555
+#print axioms _root_.klMinTree875_t0_c1556
+#print axioms _root_.klMinTree875_t0_c1557
+#print axioms _root_.klMinTree875_t0_c1558
+#print axioms _root_.klMinTree875_t0_n1559
+#print axioms _root_.klMinTree875_t0_c1560
+#print axioms _root_.klMinTree875_t0_n1561
+#print axioms _root_.klMinTree875_t0_c1562
+#print axioms _root_.klMinTree875_t0_c1563
+#print axioms _root_.klMinTree875_t0_c1564
+#print axioms _root_.klMinTree875_t0_n1565
+#print axioms _root_.klMinTree875_t0_c1566
+#print axioms _root_.klMinTree875_t0_c1567
+#print axioms _root_.klMinTree875_t0_c1568
+#print axioms _root_.klMinTree875_t0_n1569
+#print axioms _root_.klMinTree875_t0_n1570
+#print axioms _root_.klMinTree875_t0_c1571
+#print axioms _root_.klMinTree875_t0_c1572
+#print axioms _root_.klMinTree875_t0_c1573
+#print axioms _root_.klMinTree875_t0_n1574
+#print axioms _root_.klMinTree875_t0_c1575
+#print axioms _root_.klMinTree875_t0_c1576
+#print axioms _root_.klMinTree875_t0_c1577
+#print axioms _root_.klMinTree875_t0_n1578
+#print axioms _root_.klMinTree875_t0_c1579
+#print axioms _root_.klMinTree875_t0_c1580
+#print axioms _root_.klMinTree875_t0_c1581
+#print axioms _root_.klMinTree875_t0_n1582
+#print axioms _root_.klMinTree875_t0_c1583
+#print axioms _root_.klMinTree875_t0_n1584
+#print axioms _root_.klMinTree875_t0_c1585
+#print axioms _root_.klMinTree875_t0_c1586
+#print axioms _root_.klMinTree875_t0_c1587
+#print axioms _root_.klMinTree875_t0_n1588
+#print axioms _root_.klMinTree875_t0_n1589
+#print axioms _root_.klMinTree875_t0_p221
+#print axioms _root_.klMinTree875_t0_c1590
+#print axioms _root_.klMinTree875_t0_c1591
+#print axioms _root_.klMinTree875_t0_c1592
+#print axioms _root_.klMinTree875_t0_n1593
+#print axioms _root_.klMinTree875_t0_c1594
+#print axioms _root_.klMinTree875_t0_c1595
+#print axioms _root_.klMinTree875_t0_c1596
+#print axioms _root_.klMinTree875_t0_c1597
+#print axioms _root_.klMinTree875_t0_n1598
+#print axioms _root_.klMinTree875_t0_n1599
+#print axioms _root_.klMinTree875_t0_c1600
+#print axioms _root_.klMinTree875_t0_c1601
+#print axioms _root_.klMinTree875_t0_c1602
+#print axioms _root_.klMinTree875_t0_n1603
+#print axioms _root_.klMinTree875_t0_c1604
+#print axioms _root_.klMinTree875_t0_c1605
+#print axioms _root_.klMinTree875_t0_n1606
+#print axioms _root_.klMinTree875_t0_c1607
+#print axioms _root_.klMinTree875_t0_c1608
+#print axioms _root_.klMinTree875_t0_c1609
+#print axioms _root_.klMinTree875_t0_c1610
+#print axioms _root_.klMinTree875_t0_c1611
+#print axioms _root_.klMinTree875_t0_n1612
+#print axioms _root_.klMinTree875_t0_n1613
+#print axioms _root_.klMinTree875_t0_n1614
+#print axioms _root_.klMinTree875_t0_c1615
+#print axioms _root_.klMinTree875_t0_c1616
+#print axioms _root_.klMinTree875_t0_c1617
+#print axioms _root_.klMinTree875_t0_n1618
+#print axioms _root_.klMinTree875_t0_c1619
+#print axioms _root_.klMinTree875_t0_c1620
+#print axioms _root_.klMinTree875_t0_c1621
+#print axioms _root_.klMinTree875_t0_n1622
+#print axioms _root_.klMinTree875_t0_c1623
+#print axioms _root_.klMinTree875_t0_n1624
+#print axioms _root_.klMinTree875_t0_c1625
+#print axioms _root_.klMinTree875_t0_c1626
+#print axioms _root_.klMinTree875_t0_c1627
+#print axioms _root_.klMinTree875_t0_n1628
+#print axioms _root_.klMinTree875_t0_c1629
+#print axioms _root_.klMinTree875_t0_c1630
+#print axioms _root_.klMinTree875_t0_c1631
+#print axioms _root_.klMinTree875_t0_n1632
+#print axioms _root_.klMinTree875_t0_c1633
+#print axioms _root_.klMinTree875_t0_c1634
+#print axioms _root_.klMinTree875_t0_c1635
+#print axioms _root_.klMinTree875_t0_n1636
+#print axioms _root_.klMinTree875_t0_n1637
+#print axioms _root_.klMinTree875_t0_c1638
+#print axioms _root_.klMinTree875_t0_c1639
+#print axioms _root_.klMinTree875_t0_c1640
+#print axioms _root_.klMinTree875_t0_n1641
+#print axioms _root_.klMinTree875_t0_c1642
+#print axioms _root_.klMinTree875_t0_c1643
+#print axioms _root_.klMinTree875_t0_c1644
+#print axioms _root_.klMinTree875_t0_n1645
+#print axioms _root_.klMinTree875_t0_c1646
+#print axioms _root_.klMinTree875_t0_n1647
+#print axioms _root_.klMinTree875_t0_n1648
+#print axioms _root_.klMinTree875_t0_c1649
+#print axioms _root_.klMinTree875_t0_c1650
+#print axioms _root_.klMinTree875_t0_c1651
+#print axioms _root_.klMinTree875_t0_n1652
+#print axioms _root_.klMinTree875_t0_c1653
+#print axioms _root_.klMinTree875_t0_c1654
+#print axioms _root_.klMinTree875_t0_c1655
+#print axioms _root_.klMinTree875_t0_c1656
+#print axioms _root_.klMinTree875_t0_n1657
+#print axioms _root_.klMinTree875_t0_n1658
+#print axioms _root_.klMinTree875_t0_c1659
+#print axioms _root_.klMinTree875_t0_c1660
+#print axioms _root_.klMinTree875_t0_c1661
+#print axioms _root_.klMinTree875_t0_c1662
+#print axioms _root_.klMinTree875_t0_n1663
+#print axioms _root_.klMinTree875_t0_c1664
+#print axioms _root_.klMinTree875_t0_n1665
+#print axioms _root_.klMinTree875_t0_c1666
+#print axioms _root_.klMinTree875_t0_c1667
+#print axioms _root_.klMinTree875_t0_c1668
+#print axioms _root_.klMinTree875_t0_n1669
+#print axioms _root_.klMinTree875_t0_c1670
+#print axioms _root_.klMinTree875_t0_c1671
+#print axioms _root_.klMinTree875_t0_n1672
+#print axioms _root_.klMinTree875_t0_n1673
+#print axioms _root_.klMinTree875_t0_p222
+#print axioms _root_.klMinTree875_t0_p22
+#print axioms _root_.klMinTree875_t0_p2
+#print axioms _root_.klMinTree875_t0
+#print axioms _root_.klMinTree875_t0_ok
+
+/-!
+## 301. `UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT`
+-/
+
+theorem verify301_master_capstone_raw :
+    (∀ r : ℕ, 2 ≤ r → ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle (2 ^ r - 1) 1 m, 1 ≤ C.K → C.K ≤ 2 ^ (r - 1) → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ r : ℕ, 2 ≤ r → ∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle (2 ^ r + 1) (-1) m, 1 ≤ C.K → C.K ≤ 2 ^ (r - 1) → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a r : ℕ, 2 ≤ r → a % 2 = 1 → 2 ^ (2 * r - 1) < a ^ 2 → a ^ 2 < 2 ^ (2 * r) → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a 1 2 → False) ∧
+    (∀ a r : ℕ, 2 ≤ r → a % 2 = 1 → 2 ^ (2 * r) < a ^ 2 → a ^ 2 < 2 ^ (2 * r + 1) → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a (-1) 2 → False) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 66 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27]) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 67 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 68 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 69 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 70 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ C.t ⟨0, C.hm⟩ ∈ [5, 7, 17, 25, 37, 55, 41, 61, 91]) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 81 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 82 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 83 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 84 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 85 → C.t ⟨0, C.hm⟩ = 1) :=
+  _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixty_six_to_seventy_and_parametric_families_master
+
+#print axioms verify301_master_capstone_raw
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.bernoulli_lower_nat
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.bernoulli_strict_lower_nat
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.bernoulli_half_lt_pow
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.bernoulli_add_lt_two_pow
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_k1_dyadic_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_k1_odd_div_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_mersenne_plus_no_prim_cycle
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_mersenne_plus_axbMCycle_eq_one
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_fermat_minus_no_prim_cycle
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_fermat_minus_axbMCycle_eq_one
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_dyadic_upper_band_plus_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_dyadic_lower_band_minus_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_m2_plus_gap
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_m2_minus_gap
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_m2_plus_even_dyadic_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_m2_minus_odd_dyadic_empty
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_cycle_valuation_straddles
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.param_three_div_a_cycle_mod3
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtySix_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtySeven_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtyEight_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtyNine_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_seventy_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtySix_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtySeven_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtyEight_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixtyNine_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_seventy_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyOne_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyTwo_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyThree_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyFour_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyFive_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyOne_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyTwo_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyThree_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyFour_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_eightyFive_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtySixToSeventyAndParametricFamiliesZeroPNT.unbounded_sixty_six_to_seventy_and_parametric_families_master
+
+/-!
+## 302. `KrasikovLagariasEightySevenFiveTreeTwo`
+-/
+
+theorem verify302_klMinTree875_t2_ok_raw :
+    _root_.klMinTree875_t2.treeOk 648660 15 = true :=
+  _root_.klMinTree875_t2_ok
+
+#print axioms verify302_klMinTree875_t2_ok_raw
+#print axioms _root_.klMinTree875_t2_c0
+#print axioms _root_.klMinTree875_t2_c1
+#print axioms _root_.klMinTree875_t2_c2
+#print axioms _root_.klMinTree875_t2_n3
+#print axioms _root_.klMinTree875_t2_c4
+#print axioms _root_.klMinTree875_t2_c5
+#print axioms _root_.klMinTree875_t2_c6
+#print axioms _root_.klMinTree875_t2_n7
+#print axioms _root_.klMinTree875_t2_c8
+#print axioms _root_.klMinTree875_t2_c9
+#print axioms _root_.klMinTree875_t2_c10
+#print axioms _root_.klMinTree875_t2_n11
+#print axioms _root_.klMinTree875_t2_n12
+#print axioms _root_.klMinTree875_t2_c13
+#print axioms _root_.klMinTree875_t2_c14
+#print axioms _root_.klMinTree875_t2_c15
+#print axioms _root_.klMinTree875_t2_n16
+#print axioms _root_.klMinTree875_t2_c17
+#print axioms _root_.klMinTree875_t2_c18
+#print axioms _root_.klMinTree875_t2_c19
+#print axioms _root_.klMinTree875_t2_c20
+#print axioms _root_.klMinTree875_t2_c21
+#print axioms _root_.klMinTree875_t2_n22
+#print axioms _root_.klMinTree875_t2_n23
+#print axioms _root_.klMinTree875_t2_c24
+#print axioms _root_.klMinTree875_t2_c25
+#print axioms _root_.klMinTree875_t2_c26
+#print axioms _root_.klMinTree875_t2_n27
+#print axioms _root_.klMinTree875_t2_n28
+#print axioms _root_.klMinTree875_t2_c29
+#print axioms _root_.klMinTree875_t2_c30
+#print axioms _root_.klMinTree875_t2_c31
+#print axioms _root_.klMinTree875_t2_c32
+#print axioms _root_.klMinTree875_t2_n33
+#print axioms _root_.klMinTree875_t2_c34
+#print axioms _root_.klMinTree875_t2_n35
+#print axioms _root_.klMinTree875_t2_c36
+#print axioms _root_.klMinTree875_t2_c37
+#print axioms _root_.klMinTree875_t2_c38
+#print axioms _root_.klMinTree875_t2_n39
+#print axioms _root_.klMinTree875_t2_c40
+#print axioms _root_.klMinTree875_t2_c41
+#print axioms _root_.klMinTree875_t2_c42
+#print axioms _root_.klMinTree875_t2_n43
+#print axioms _root_.klMinTree875_t2_n44
+#print axioms _root_.klMinTree875_t2_p000
+#print axioms _root_.klMinTree875_t2_c45
+#print axioms _root_.klMinTree875_t2_c46
+#print axioms _root_.klMinTree875_t2_c47
+#print axioms _root_.klMinTree875_t2_n48
+#print axioms _root_.klMinTree875_t2_c49
+#print axioms _root_.klMinTree875_t2_c50
+#print axioms _root_.klMinTree875_t2_c51
+#print axioms _root_.klMinTree875_t2_n52
+#print axioms _root_.klMinTree875_t2_c53
+#print axioms _root_.klMinTree875_t2_c54
+#print axioms _root_.klMinTree875_t2_c55
+#print axioms _root_.klMinTree875_t2_c56
+#print axioms _root_.klMinTree875_t2_n57
+#print axioms _root_.klMinTree875_t2_c58
+#print axioms _root_.klMinTree875_t2_n59
+#print axioms _root_.klMinTree875_t2_n60
+#print axioms _root_.klMinTree875_t2_c61
+#print axioms _root_.klMinTree875_t2_c62
+#print axioms _root_.klMinTree875_t2_c63
+#print axioms _root_.klMinTree875_t2_n64
+#print axioms _root_.klMinTree875_t2_c65
+#print axioms _root_.klMinTree875_t2_c66
+#print axioms _root_.klMinTree875_t2_c67
+#print axioms _root_.klMinTree875_t2_n68
+#print axioms _root_.klMinTree875_t2_c69
+#print axioms _root_.klMinTree875_t2_c70
+#print axioms _root_.klMinTree875_t2_c71
+#print axioms _root_.klMinTree875_t2_n72
+#print axioms _root_.klMinTree875_t2_n73
+#print axioms _root_.klMinTree875_t2_c74
+#print axioms _root_.klMinTree875_t2_c75
+#print axioms _root_.klMinTree875_t2_c76
+#print axioms _root_.klMinTree875_t2_n77
+#print axioms _root_.klMinTree875_t2_c78
+#print axioms _root_.klMinTree875_t2_c79
+#print axioms _root_.klMinTree875_t2_c80
+#print axioms _root_.klMinTree875_t2_n81
+#print axioms _root_.klMinTree875_t2_c82
+#print axioms _root_.klMinTree875_t2_c83
+#print axioms _root_.klMinTree875_t2_c84
+#print axioms _root_.klMinTree875_t2_n85
+#print axioms _root_.klMinTree875_t2_n86
+#print axioms _root_.klMinTree875_t2_p001
+#print axioms _root_.klMinTree875_t2_c87
+#print axioms _root_.klMinTree875_t2_c88
+#print axioms _root_.klMinTree875_t2_c89
+#print axioms _root_.klMinTree875_t2_n90
+#print axioms _root_.klMinTree875_t2_c91
+#print axioms _root_.klMinTree875_t2_c92
+#print axioms _root_.klMinTree875_t2_c93
+#print axioms _root_.klMinTree875_t2_c94
+#print axioms _root_.klMinTree875_t2_n95
+#print axioms _root_.klMinTree875_t2_n96
+#print axioms _root_.klMinTree875_t2_c97
+#print axioms _root_.klMinTree875_t2_c98
+#print axioms _root_.klMinTree875_t2_c99
+#print axioms _root_.klMinTree875_t2_n100
+#print axioms _root_.klMinTree875_t2_c101
+#print axioms _root_.klMinTree875_t2_c102
+#print axioms _root_.klMinTree875_t2_c103
+#print axioms _root_.klMinTree875_t2_n104
+#print axioms _root_.klMinTree875_t2_n105
+#print axioms _root_.klMinTree875_t2_c106
+#print axioms _root_.klMinTree875_t2_c107
+#print axioms _root_.klMinTree875_t2_c108
+#print axioms _root_.klMinTree875_t2_n109
+#print axioms _root_.klMinTree875_t2_c110
+#print axioms _root_.klMinTree875_t2_c111
+#print axioms _root_.klMinTree875_t2_c112
+#print axioms _root_.klMinTree875_t2_n113
+#print axioms _root_.klMinTree875_t2_c114
+#print axioms _root_.klMinTree875_t2_c115
+#print axioms _root_.klMinTree875_t2_c116
+#print axioms _root_.klMinTree875_t2_n117
+#print axioms _root_.klMinTree875_t2_n118
+#print axioms _root_.klMinTree875_t2_c119
+#print axioms _root_.klMinTree875_t2_c120
+#print axioms _root_.klMinTree875_t2_c121
+#print axioms _root_.klMinTree875_t2_n122
+#print axioms _root_.klMinTree875_t2_c123
+#print axioms _root_.klMinTree875_t2_c124
+#print axioms _root_.klMinTree875_t2_c125
+#print axioms _root_.klMinTree875_t2_c126
+#print axioms _root_.klMinTree875_t2_n127
+#print axioms _root_.klMinTree875_t2_c128
+#print axioms _root_.klMinTree875_t2_n129
+#print axioms _root_.klMinTree875_t2_c130
+#print axioms _root_.klMinTree875_t2_c131
+#print axioms _root_.klMinTree875_t2_c132
+#print axioms _root_.klMinTree875_t2_n133
+#print axioms _root_.klMinTree875_t2_n134
+#print axioms _root_.klMinTree875_t2_p002
+#print axioms _root_.klMinTree875_t2_p00
+#print axioms _root_.klMinTree875_t2_c135
+#print axioms _root_.klMinTree875_t2_c136
+#print axioms _root_.klMinTree875_t2_c137
+#print axioms _root_.klMinTree875_t2_n138
+#print axioms _root_.klMinTree875_t2_c139
+#print axioms _root_.klMinTree875_t2_c140
+#print axioms _root_.klMinTree875_t2_c141
+#print axioms _root_.klMinTree875_t2_n142
+#print axioms _root_.klMinTree875_t2_c143
+#print axioms _root_.klMinTree875_t2_c144
+#print axioms _root_.klMinTree875_t2_c145
+#print axioms _root_.klMinTree875_t2_n146
+#print axioms _root_.klMinTree875_t2_n147
+#print axioms _root_.klMinTree875_t2_c148
+#print axioms _root_.klMinTree875_t2_c149
+#print axioms _root_.klMinTree875_t2_c150
+#print axioms _root_.klMinTree875_t2_n151
+#print axioms _root_.klMinTree875_t2_c152
+#print axioms _root_.klMinTree875_t2_c153
+#print axioms _root_.klMinTree875_t2_c154
+#print axioms _root_.klMinTree875_t2_n155
+#print axioms _root_.klMinTree875_t2_c156
+#print axioms _root_.klMinTree875_t2_c157
+#print axioms _root_.klMinTree875_t2_c158
+#print axioms _root_.klMinTree875_t2_n159
+#print axioms _root_.klMinTree875_t2_n160
+#print axioms _root_.klMinTree875_t2_c161
+#print axioms _root_.klMinTree875_t2_c162
+#print axioms _root_.klMinTree875_t2_c163
+#print axioms _root_.klMinTree875_t2_n164
+#print axioms _root_.klMinTree875_t2_c165
+#print axioms _root_.klMinTree875_t2_c166
+#print axioms _root_.klMinTree875_t2_c167
+#print axioms _root_.klMinTree875_t2_n168
+#print axioms _root_.klMinTree875_t2_c169
+#print axioms _root_.klMinTree875_t2_c170
+#print axioms _root_.klMinTree875_t2_c171
+#print axioms _root_.klMinTree875_t2_c172
+#print axioms _root_.klMinTree875_t2_n173
+#print axioms _root_.klMinTree875_t2_c174
+#print axioms _root_.klMinTree875_t2_n175
+#print axioms _root_.klMinTree875_t2_n176
+#print axioms _root_.klMinTree875_t2_p010
+#print axioms _root_.klMinTree875_t2_c177
+#print axioms _root_.klMinTree875_t2_c178
+#print axioms _root_.klMinTree875_t2_c179
+#print axioms _root_.klMinTree875_t2_n180
+#print axioms _root_.klMinTree875_t2_c181
+#print axioms _root_.klMinTree875_t2_c182
+#print axioms _root_.klMinTree875_t2_c183
+#print axioms _root_.klMinTree875_t2_n184
+#print axioms _root_.klMinTree875_t2_c185
+#print axioms _root_.klMinTree875_t2_c186
+#print axioms _root_.klMinTree875_t2_c187
+#print axioms _root_.klMinTree875_t2_n188
+#print axioms _root_.klMinTree875_t2_n189
+#print axioms _root_.klMinTree875_t2_c190
+#print axioms _root_.klMinTree875_t2_c191
+#print axioms _root_.klMinTree875_t2_c192
+#print axioms _root_.klMinTree875_t2_n193
+#print axioms _root_.klMinTree875_t2_c194
+#print axioms _root_.klMinTree875_t2_c195
+#print axioms _root_.klMinTree875_t2_c196
+#print axioms _root_.klMinTree875_t2_n197
+#print axioms _root_.klMinTree875_t2_c198
+#print axioms _root_.klMinTree875_t2_c199
+#print axioms _root_.klMinTree875_t2_c200
+#print axioms _root_.klMinTree875_t2_n201
+#print axioms _root_.klMinTree875_t2_n202
+#print axioms _root_.klMinTree875_t2_c203
+#print axioms _root_.klMinTree875_t2_c204
+#print axioms _root_.klMinTree875_t2_c205
+#print axioms _root_.klMinTree875_t2_c206
+#print axioms _root_.klMinTree875_t2_n207
+#print axioms _root_.klMinTree875_t2_c208
+#print axioms _root_.klMinTree875_t2_n209
+#print axioms _root_.klMinTree875_t2_c210
+#print axioms _root_.klMinTree875_t2_c211
+#print axioms _root_.klMinTree875_t2_c212
+#print axioms _root_.klMinTree875_t2_n213
+#print axioms _root_.klMinTree875_t2_c214
+#print axioms _root_.klMinTree875_t2_c215
+#print axioms _root_.klMinTree875_t2_c216
+#print axioms _root_.klMinTree875_t2_n217
+#print axioms _root_.klMinTree875_t2_n218
+#print axioms _root_.klMinTree875_t2_p011
+#print axioms _root_.klMinTree875_t2_c219
+#print axioms _root_.klMinTree875_t2_c220
+#print axioms _root_.klMinTree875_t2_c221
+#print axioms _root_.klMinTree875_t2_n222
+#print axioms _root_.klMinTree875_t2_c223
+#print axioms _root_.klMinTree875_t2_c224
+#print axioms _root_.klMinTree875_t2_c225
+#print axioms _root_.klMinTree875_t2_n226
+#print axioms _root_.klMinTree875_t2_c227
+#print axioms _root_.klMinTree875_t2_c228
+#print axioms _root_.klMinTree875_t2_c229
+#print axioms _root_.klMinTree875_t2_n230
+#print axioms _root_.klMinTree875_t2_n231
+#print axioms _root_.klMinTree875_t2_c232
+#print axioms _root_.klMinTree875_t2_c233
+#print axioms _root_.klMinTree875_t2_c234
+#print axioms _root_.klMinTree875_t2_n235
+#print axioms _root_.klMinTree875_t2_c236
+#print axioms _root_.klMinTree875_t2_c237
+#print axioms _root_.klMinTree875_t2_n238
+#print axioms _root_.klMinTree875_t2_c239
+#print axioms _root_.klMinTree875_t2_c240
+#print axioms _root_.klMinTree875_t2_c241
+#print axioms _root_.klMinTree875_t2_n242
+#print axioms _root_.klMinTree875_t2_c243
+#print axioms _root_.klMinTree875_t2_c244
+#print axioms _root_.klMinTree875_t2_c245
+#print axioms _root_.klMinTree875_t2_n246
+#print axioms _root_.klMinTree875_t2_n247
+#print axioms _root_.klMinTree875_t2_c248
+#print axioms _root_.klMinTree875_t2_c249
+#print axioms _root_.klMinTree875_t2_c250
+#print axioms _root_.klMinTree875_t2_n251
+#print axioms _root_.klMinTree875_t2_c252
+#print axioms _root_.klMinTree875_t2_c253
+#print axioms _root_.klMinTree875_t2_c254
+#print axioms _root_.klMinTree875_t2_n255
+#print axioms _root_.klMinTree875_t2_c256
+#print axioms _root_.klMinTree875_t2_c257
+#print axioms _root_.klMinTree875_t2_c258
+#print axioms _root_.klMinTree875_t2_n259
+#print axioms _root_.klMinTree875_t2_n260
+#print axioms _root_.klMinTree875_t2_p012
+#print axioms _root_.klMinTree875_t2_p01
+#print axioms _root_.klMinTree875_t2_c261
+#print axioms _root_.klMinTree875_t2_c262
+#print axioms _root_.klMinTree875_t2_c263
+#print axioms _root_.klMinTree875_t2_n264
+#print axioms _root_.klMinTree875_t2_c265
+#print axioms _root_.klMinTree875_t2_c266
+#print axioms _root_.klMinTree875_t2_n267
+#print axioms _root_.klMinTree875_t2_c268
+#print axioms _root_.klMinTree875_t2_c269
+#print axioms _root_.klMinTree875_t2_c270
+#print axioms _root_.klMinTree875_t2_n271
+#print axioms _root_.klMinTree875_t2_c272
+#print axioms _root_.klMinTree875_t2_c273
+#print axioms _root_.klMinTree875_t2_c274
+#print axioms _root_.klMinTree875_t2_n275
+#print axioms _root_.klMinTree875_t2_n276
+#print axioms _root_.klMinTree875_t2_c277
+#print axioms _root_.klMinTree875_t2_c278
+#print axioms _root_.klMinTree875_t2_c279
+#print axioms _root_.klMinTree875_t2_n280
+#print axioms _root_.klMinTree875_t2_c281
+#print axioms _root_.klMinTree875_t2_c282
+#print axioms _root_.klMinTree875_t2_c283
+#print axioms _root_.klMinTree875_t2_n284
+#print axioms _root_.klMinTree875_t2_c285
+#print axioms _root_.klMinTree875_t2_c286
+#print axioms _root_.klMinTree875_t2_c287
+#print axioms _root_.klMinTree875_t2_n288
+#print axioms _root_.klMinTree875_t2_n289
+#print axioms _root_.klMinTree875_t2_c290
+#print axioms _root_.klMinTree875_t2_c291
+#print axioms _root_.klMinTree875_t2_c292
+#print axioms _root_.klMinTree875_t2_n293
+#print axioms _root_.klMinTree875_t2_c294
+#print axioms _root_.klMinTree875_t2_c295
+#print axioms _root_.klMinTree875_t2_c296
+#print axioms _root_.klMinTree875_t2_n297
+#print axioms _root_.klMinTree875_t2_c298
+#print axioms _root_.klMinTree875_t2_c299
+#print axioms _root_.klMinTree875_t2_c300
+#print axioms _root_.klMinTree875_t2_n301
+#print axioms _root_.klMinTree875_t2_n302
+#print axioms _root_.klMinTree875_t2_p020
+#print axioms _root_.klMinTree875_t2_c303
+#print axioms _root_.klMinTree875_t2_c304
+#print axioms _root_.klMinTree875_t2_c305
+#print axioms _root_.klMinTree875_t2_c306
+#print axioms _root_.klMinTree875_t2_c307
+#print axioms _root_.klMinTree875_t2_n308
+#print axioms _root_.klMinTree875_t2_n309
+#print axioms _root_.klMinTree875_t2_c310
+#print axioms _root_.klMinTree875_t2_c311
+#print axioms _root_.klMinTree875_t2_c312
+#print axioms _root_.klMinTree875_t2_n313
+#print axioms _root_.klMinTree875_t2_c314
+#print axioms _root_.klMinTree875_t2_c315
+#print axioms _root_.klMinTree875_t2_c316
+#print axioms _root_.klMinTree875_t2_n317
+#print axioms _root_.klMinTree875_t2_c318
+#print axioms _root_.klMinTree875_t2_c319
+#print axioms _root_.klMinTree875_t2_c320
+#print axioms _root_.klMinTree875_t2_n321
+#print axioms _root_.klMinTree875_t2_n322
+#print axioms _root_.klMinTree875_t2_c323
+#print axioms _root_.klMinTree875_t2_c324
+#print axioms _root_.klMinTree875_t2_c325
+#print axioms _root_.klMinTree875_t2_n326
+#print axioms _root_.klMinTree875_t2_n327
+#print axioms _root_.klMinTree875_t2_c328
+#print axioms _root_.klMinTree875_t2_c329
+#print axioms _root_.klMinTree875_t2_c330
+#print axioms _root_.klMinTree875_t2_n331
+#print axioms _root_.klMinTree875_t2_c332
+#print axioms _root_.klMinTree875_t2_c333
+#print axioms _root_.klMinTree875_t2_c334
+#print axioms _root_.klMinTree875_t2_n335
+#print axioms _root_.klMinTree875_t2_c336
+#print axioms _root_.klMinTree875_t2_c337
+#print axioms _root_.klMinTree875_t2_c338
+#print axioms _root_.klMinTree875_t2_n339
+#print axioms _root_.klMinTree875_t2_n340
+#print axioms _root_.klMinTree875_t2_c341
+#print axioms _root_.klMinTree875_t2_c342
+#print axioms _root_.klMinTree875_t2_c343
+#print axioms _root_.klMinTree875_t2_n344
+#print axioms _root_.klMinTree875_t2_c345
+#print axioms _root_.klMinTree875_t2_c346
+#print axioms _root_.klMinTree875_t2_c347
+#print axioms _root_.klMinTree875_t2_n348
+#print axioms _root_.klMinTree875_t2_n349
+#print axioms _root_.klMinTree875_t2_c350
+#print axioms _root_.klMinTree875_t2_c351
+#print axioms _root_.klMinTree875_t2_c352
+#print axioms _root_.klMinTree875_t2_n353
+#print axioms _root_.klMinTree875_t2_c354
+#print axioms _root_.klMinTree875_t2_c355
+#print axioms _root_.klMinTree875_t2_n356
+#print axioms _root_.klMinTree875_t2_c357
+#print axioms _root_.klMinTree875_t2_c358
+#print axioms _root_.klMinTree875_t2_c359
+#print axioms _root_.klMinTree875_t2_c360
+#print axioms _root_.klMinTree875_t2_n361
+#print axioms _root_.klMinTree875_t2_c362
+#print axioms _root_.klMinTree875_t2_n363
+#print axioms _root_.klMinTree875_t2_c364
+#print axioms _root_.klMinTree875_t2_c365
+#print axioms _root_.klMinTree875_t2_c366
+#print axioms _root_.klMinTree875_t2_n367
+#print axioms _root_.klMinTree875_t2_n368
+#print axioms _root_.klMinTree875_t2_p021
+#print axioms _root_.klMinTree875_t2_c369
+#print axioms _root_.klMinTree875_t2_c370
+#print axioms _root_.klMinTree875_t2_c371
+#print axioms _root_.klMinTree875_t2_n372
+#print axioms _root_.klMinTree875_t2_c373
+#print axioms _root_.klMinTree875_t2_c374
+#print axioms _root_.klMinTree875_t2_c375
+#print axioms _root_.klMinTree875_t2_n376
+#print axioms _root_.klMinTree875_t2_c377
+#print axioms _root_.klMinTree875_t2_c378
+#print axioms _root_.klMinTree875_t2_c379
+#print axioms _root_.klMinTree875_t2_n380
+#print axioms _root_.klMinTree875_t2_n381
+#print axioms _root_.klMinTree875_t2_c382
+#print axioms _root_.klMinTree875_t2_c383
+#print axioms _root_.klMinTree875_t2_c384
+#print axioms _root_.klMinTree875_t2_n385
+#print axioms _root_.klMinTree875_t2_c386
+#print axioms _root_.klMinTree875_t2_c387
+#print axioms _root_.klMinTree875_t2_c388
+#print axioms _root_.klMinTree875_t2_c389
+#print axioms _root_.klMinTree875_t2_c390
+#print axioms _root_.klMinTree875_t2_n391
+#print axioms _root_.klMinTree875_t2_n392
+#print axioms _root_.klMinTree875_t2_c393
+#print axioms _root_.klMinTree875_t2_c394
+#print axioms _root_.klMinTree875_t2_c395
+#print axioms _root_.klMinTree875_t2_n396
+#print axioms _root_.klMinTree875_t2_n397
+#print axioms _root_.klMinTree875_t2_c398
+#print axioms _root_.klMinTree875_t2_c399
+#print axioms _root_.klMinTree875_t2_c400
+#print axioms _root_.klMinTree875_t2_n401
+#print axioms _root_.klMinTree875_t2_c402
+#print axioms _root_.klMinTree875_t2_c403
+#print axioms _root_.klMinTree875_t2_c404
+#print axioms _root_.klMinTree875_t2_n405
+#print axioms _root_.klMinTree875_t2_c406
+#print axioms _root_.klMinTree875_t2_c407
+#print axioms _root_.klMinTree875_t2_c408
+#print axioms _root_.klMinTree875_t2_n409
+#print axioms _root_.klMinTree875_t2_n410
+#print axioms _root_.klMinTree875_t2_p022
+#print axioms _root_.klMinTree875_t2_p02
+#print axioms _root_.klMinTree875_t2_p0
+#print axioms _root_.klMinTree875_t2_c411
+#print axioms _root_.klMinTree875_t2_c412
+#print axioms _root_.klMinTree875_t2_c413
+#print axioms _root_.klMinTree875_t2_n414
+#print axioms _root_.klMinTree875_t2_c415
+#print axioms _root_.klMinTree875_t2_c416
+#print axioms _root_.klMinTree875_t2_n417
+#print axioms _root_.klMinTree875_t2_c418
+#print axioms _root_.klMinTree875_t2_c419
+#print axioms _root_.klMinTree875_t2_c420
+#print axioms _root_.klMinTree875_t2_c421
+#print axioms _root_.klMinTree875_t2_c422
+#print axioms _root_.klMinTree875_t2_n423
+#print axioms _root_.klMinTree875_t2_n424
+#print axioms _root_.klMinTree875_t2_c425
+#print axioms _root_.klMinTree875_t2_c426
+#print axioms _root_.klMinTree875_t2_c427
+#print axioms _root_.klMinTree875_t2_n428
+#print axioms _root_.klMinTree875_t2_n429
+#print axioms _root_.klMinTree875_t2_c430
+#print axioms _root_.klMinTree875_t2_c431
+#print axioms _root_.klMinTree875_t2_c432
+#print axioms _root_.klMinTree875_t2_n433
+#print axioms _root_.klMinTree875_t2_c434
+#print axioms _root_.klMinTree875_t2_c435
+#print axioms _root_.klMinTree875_t2_c436
+#print axioms _root_.klMinTree875_t2_c437
+#print axioms _root_.klMinTree875_t2_n438
+#print axioms _root_.klMinTree875_t2_n439
+#print axioms _root_.klMinTree875_t2_c440
+#print axioms _root_.klMinTree875_t2_c441
+#print axioms _root_.klMinTree875_t2_c442
+#print axioms _root_.klMinTree875_t2_c443
+#print axioms _root_.klMinTree875_t2_c444
+#print axioms _root_.klMinTree875_t2_n445
+#print axioms _root_.klMinTree875_t2_n446
+#print axioms _root_.klMinTree875_t2_c447
+#print axioms _root_.klMinTree875_t2_c448
+#print axioms _root_.klMinTree875_t2_c449
+#print axioms _root_.klMinTree875_t2_c450
+#print axioms _root_.klMinTree875_t2_c451
+#print axioms _root_.klMinTree875_t2_n452
+#print axioms _root_.klMinTree875_t2_n453
+#print axioms _root_.klMinTree875_t2_n454
+#print axioms _root_.klMinTree875_t2_c455
+#print axioms _root_.klMinTree875_t2_c456
+#print axioms _root_.klMinTree875_t2_c457
+#print axioms _root_.klMinTree875_t2_c458
+#print axioms _root_.klMinTree875_t2_n459
+#print axioms _root_.klMinTree875_t2_c460
+#print axioms _root_.klMinTree875_t2_n461
+#print axioms _root_.klMinTree875_t2_c462
+#print axioms _root_.klMinTree875_t2_c463
+#print axioms _root_.klMinTree875_t2_c464
+#print axioms _root_.klMinTree875_t2_n465
+#print axioms _root_.klMinTree875_t2_c466
+#print axioms _root_.klMinTree875_t2_c467
+#print axioms _root_.klMinTree875_t2_c468
+#print axioms _root_.klMinTree875_t2_n469
+#print axioms _root_.klMinTree875_t2_c470
+#print axioms _root_.klMinTree875_t2_c471
+#print axioms _root_.klMinTree875_t2_c472
+#print axioms _root_.klMinTree875_t2_n473
+#print axioms _root_.klMinTree875_t2_c474
+#print axioms _root_.klMinTree875_t2_n475
+#print axioms _root_.klMinTree875_t2_n476
+#print axioms _root_.klMinTree875_t2_p100
+#print axioms _root_.klMinTree875_t2_c477
+#print axioms _root_.klMinTree875_t2_c478
+#print axioms _root_.klMinTree875_t2_c479
+#print axioms _root_.klMinTree875_t2_c480
+#print axioms _root_.klMinTree875_t2_c481
+#print axioms _root_.klMinTree875_t2_n482
+#print axioms _root_.klMinTree875_t2_n483
+#print axioms _root_.klMinTree875_t2_c484
+#print axioms _root_.klMinTree875_t2_c485
+#print axioms _root_.klMinTree875_t2_c486
+#print axioms _root_.klMinTree875_t2_n487
+#print axioms _root_.klMinTree875_t2_c488
+#print axioms _root_.klMinTree875_t2_c489
+#print axioms _root_.klMinTree875_t2_n490
+#print axioms _root_.klMinTree875_t2_c491
+#print axioms _root_.klMinTree875_t2_c492
+#print axioms _root_.klMinTree875_t2_c493
+#print axioms _root_.klMinTree875_t2_n494
+#print axioms _root_.klMinTree875_t2_c495
+#print axioms _root_.klMinTree875_t2_c496
+#print axioms _root_.klMinTree875_t2_n497
+#print axioms _root_.klMinTree875_t2_n498
+#print axioms _root_.klMinTree875_t2_c499
+#print axioms _root_.klMinTree875_t2_c500
+#print axioms _root_.klMinTree875_t2_c501
+#print axioms _root_.klMinTree875_t2_n502
+#print axioms _root_.klMinTree875_t2_c503
+#print axioms _root_.klMinTree875_t2_c504
+#print axioms _root_.klMinTree875_t2_c505
+#print axioms _root_.klMinTree875_t2_n506
+#print axioms _root_.klMinTree875_t2_c507
+#print axioms _root_.klMinTree875_t2_n508
+#print axioms _root_.klMinTree875_t2_c509
+#print axioms _root_.klMinTree875_t2_c510
+#print axioms _root_.klMinTree875_t2_c511
+#print axioms _root_.klMinTree875_t2_n512
+#print axioms _root_.klMinTree875_t2_c513
+#print axioms _root_.klMinTree875_t2_c514
+#print axioms _root_.klMinTree875_t2_n515
+#print axioms _root_.klMinTree875_t2_c516
+#print axioms _root_.klMinTree875_t2_c517
+#print axioms _root_.klMinTree875_t2_c518
+#print axioms _root_.klMinTree875_t2_n519
+#print axioms _root_.klMinTree875_t2_c520
+#print axioms _root_.klMinTree875_t2_c521
+#print axioms _root_.klMinTree875_t2_n522
+#print axioms _root_.klMinTree875_t2_n523
+#print axioms _root_.klMinTree875_t2_c524
+#print axioms _root_.klMinTree875_t2_c525
+#print axioms _root_.klMinTree875_t2_c526
+#print axioms _root_.klMinTree875_t2_n527
+#print axioms _root_.klMinTree875_t2_c528
+#print axioms _root_.klMinTree875_t2_c529
+#print axioms _root_.klMinTree875_t2_c530
+#print axioms _root_.klMinTree875_t2_n531
+#print axioms _root_.klMinTree875_t2_c532
+#print axioms _root_.klMinTree875_t2_c533
+#print axioms _root_.klMinTree875_t2_c534
+#print axioms _root_.klMinTree875_t2_n535
+#print axioms _root_.klMinTree875_t2_n536
+#print axioms _root_.klMinTree875_t2_c537
+#print axioms _root_.klMinTree875_t2_c538
+#print axioms _root_.klMinTree875_t2_c539
+#print axioms _root_.klMinTree875_t2_n540
+#print axioms _root_.klMinTree875_t2_c541
+#print axioms _root_.klMinTree875_t2_c542
+#print axioms _root_.klMinTree875_t2_c543
+#print axioms _root_.klMinTree875_t2_n544
+#print axioms _root_.klMinTree875_t2_c545
+#print axioms _root_.klMinTree875_t2_c546
+#print axioms _root_.klMinTree875_t2_c547
+#print axioms _root_.klMinTree875_t2_n548
+#print axioms _root_.klMinTree875_t2_n549
+#print axioms _root_.klMinTree875_t2_c550
+#print axioms _root_.klMinTree875_t2_c551
+#print axioms _root_.klMinTree875_t2_c552
+#print axioms _root_.klMinTree875_t2_c553
+#print axioms _root_.klMinTree875_t2_n554
+#print axioms _root_.klMinTree875_t2_c555
+#print axioms _root_.klMinTree875_t2_n556
+#print axioms _root_.klMinTree875_t2_n557
+#print axioms _root_.klMinTree875_t2_p101
+#print axioms _root_.klMinTree875_t2_c558
+#print axioms _root_.klMinTree875_t2_c559
+#print axioms _root_.klMinTree875_t2_c560
+#print axioms _root_.klMinTree875_t2_n561
+#print axioms _root_.klMinTree875_t2_c562
+#print axioms _root_.klMinTree875_t2_c563
+#print axioms _root_.klMinTree875_t2_c564
+#print axioms _root_.klMinTree875_t2_n565
+#print axioms _root_.klMinTree875_t2_c566
+#print axioms _root_.klMinTree875_t2_c567
+#print axioms _root_.klMinTree875_t2_c568
+#print axioms _root_.klMinTree875_t2_n569
+#print axioms _root_.klMinTree875_t2_n570
+#print axioms _root_.klMinTree875_t2_c571
+#print axioms _root_.klMinTree875_t2_c572
+#print axioms _root_.klMinTree875_t2_c573
+#print axioms _root_.klMinTree875_t2_n574
+#print axioms _root_.klMinTree875_t2_c575
+#print axioms _root_.klMinTree875_t2_c576
+#print axioms _root_.klMinTree875_t2_c577
+#print axioms _root_.klMinTree875_t2_n578
+#print axioms _root_.klMinTree875_t2_n579
+#print axioms _root_.klMinTree875_t2_c580
+#print axioms _root_.klMinTree875_t2_c581
+#print axioms _root_.klMinTree875_t2_c582
+#print axioms _root_.klMinTree875_t2_n583
+#print axioms _root_.klMinTree875_t2_c584
+#print axioms _root_.klMinTree875_t2_c585
+#print axioms _root_.klMinTree875_t2_n586
+#print axioms _root_.klMinTree875_t2_c587
+#print axioms _root_.klMinTree875_t2_c588
+#print axioms _root_.klMinTree875_t2_c589
+#print axioms _root_.klMinTree875_t2_n590
+#print axioms _root_.klMinTree875_t2_c591
+#print axioms _root_.klMinTree875_t2_c592
+#print axioms _root_.klMinTree875_t2_n593
+#print axioms _root_.klMinTree875_t2_c594
+#print axioms _root_.klMinTree875_t2_c595
+#print axioms _root_.klMinTree875_t2_c596
+#print axioms _root_.klMinTree875_t2_c597
+#print axioms _root_.klMinTree875_t2_n598
+#print axioms _root_.klMinTree875_t2_c599
+#print axioms _root_.klMinTree875_t2_n600
+#print axioms _root_.klMinTree875_t2_n601
+#print axioms _root_.klMinTree875_t2_c602
+#print axioms _root_.klMinTree875_t2_c603
+#print axioms _root_.klMinTree875_t2_c604
+#print axioms _root_.klMinTree875_t2_n605
+#print axioms _root_.klMinTree875_t2_c606
+#print axioms _root_.klMinTree875_t2_c607
+#print axioms _root_.klMinTree875_t2_c608
+#print axioms _root_.klMinTree875_t2_c609
+#print axioms _root_.klMinTree875_t2_n610
+#print axioms _root_.klMinTree875_t2_n611
+#print axioms _root_.klMinTree875_t2_c612
+#print axioms _root_.klMinTree875_t2_c613
+#print axioms _root_.klMinTree875_t2_c614
+#print axioms _root_.klMinTree875_t2_n615
+#print axioms _root_.klMinTree875_t2_c616
+#print axioms _root_.klMinTree875_t2_c617
+#print axioms _root_.klMinTree875_t2_c618
+#print axioms _root_.klMinTree875_t2_n619
+#print axioms _root_.klMinTree875_t2_c620
+#print axioms _root_.klMinTree875_t2_n621
+#print axioms _root_.klMinTree875_t2_c622
+#print axioms _root_.klMinTree875_t2_c623
+#print axioms _root_.klMinTree875_t2_c624
+#print axioms _root_.klMinTree875_t2_n625
+#print axioms _root_.klMinTree875_t2_n626
+#print axioms _root_.klMinTree875_t2_p102
+#print axioms _root_.klMinTree875_t2_p10
+#print axioms _root_.klMinTree875_t2_c627
+#print axioms _root_.klMinTree875_t2_c628
+#print axioms _root_.klMinTree875_t2_c629
+#print axioms _root_.klMinTree875_t2_n630
+#print axioms _root_.klMinTree875_t2_c631
+#print axioms _root_.klMinTree875_t2_c632
+#print axioms _root_.klMinTree875_t2_n633
+#print axioms _root_.klMinTree875_t2_c634
+#print axioms _root_.klMinTree875_t2_c635
+#print axioms _root_.klMinTree875_t2_c636
+#print axioms _root_.klMinTree875_t2_n637
+#print axioms _root_.klMinTree875_t2_c638
+#print axioms _root_.klMinTree875_t2_c639
+#print axioms _root_.klMinTree875_t2_n640
+#print axioms _root_.klMinTree875_t2_c641
+#print axioms _root_.klMinTree875_t2_c642
+#print axioms _root_.klMinTree875_t2_c643
+#print axioms _root_.klMinTree875_t2_c644
+#print axioms _root_.klMinTree875_t2_c645
+#print axioms _root_.klMinTree875_t2_n646
+#print axioms _root_.klMinTree875_t2_n647
+#print axioms _root_.klMinTree875_t2_n648
+#print axioms _root_.klMinTree875_t2_c649
+#print axioms _root_.klMinTree875_t2_c650
+#print axioms _root_.klMinTree875_t2_c651
+#print axioms _root_.klMinTree875_t2_c652
+#print axioms _root_.klMinTree875_t2_n653
+#print axioms _root_.klMinTree875_t2_c654
+#print axioms _root_.klMinTree875_t2_n655
+#print axioms _root_.klMinTree875_t2_c656
+#print axioms _root_.klMinTree875_t2_c657
+#print axioms _root_.klMinTree875_t2_c658
+#print axioms _root_.klMinTree875_t2_n659
+#print axioms _root_.klMinTree875_t2_c660
+#print axioms _root_.klMinTree875_t2_c661
+#print axioms _root_.klMinTree875_t2_c662
+#print axioms _root_.klMinTree875_t2_c663
+#print axioms _root_.klMinTree875_t2_n664
+#print axioms _root_.klMinTree875_t2_n665
+#print axioms _root_.klMinTree875_t2_c666
+#print axioms _root_.klMinTree875_t2_c667
+#print axioms _root_.klMinTree875_t2_c668
+#print axioms _root_.klMinTree875_t2_c669
+#print axioms _root_.klMinTree875_t2_n670
+#print axioms _root_.klMinTree875_t2_c671
+#print axioms _root_.klMinTree875_t2_n672
+#print axioms _root_.klMinTree875_t2_n673
+#print axioms _root_.klMinTree875_t2_c674
+#print axioms _root_.klMinTree875_t2_c675
+#print axioms _root_.klMinTree875_t2_c676
+#print axioms _root_.klMinTree875_t2_n677
+#print axioms _root_.klMinTree875_t2_c678
+#print axioms _root_.klMinTree875_t2_c679
+#print axioms _root_.klMinTree875_t2_n680
+#print axioms _root_.klMinTree875_t2_c681
+#print axioms _root_.klMinTree875_t2_c682
+#print axioms _root_.klMinTree875_t2_c683
+#print axioms _root_.klMinTree875_t2_n684
+#print axioms _root_.klMinTree875_t2_c685
+#print axioms _root_.klMinTree875_t2_c686
+#print axioms _root_.klMinTree875_t2_c687
+#print axioms _root_.klMinTree875_t2_c688
+#print axioms _root_.klMinTree875_t2_n689
+#print axioms _root_.klMinTree875_t2_c690
+#print axioms _root_.klMinTree875_t2_n691
+#print axioms _root_.klMinTree875_t2_n692
+#print axioms _root_.klMinTree875_t2_p110
+#print axioms _root_.klMinTree875_t2_c693
+#print axioms _root_.klMinTree875_t2_c694
+#print axioms _root_.klMinTree875_t2_c695
+#print axioms _root_.klMinTree875_t2_n696
+#print axioms _root_.klMinTree875_t2_c697
+#print axioms _root_.klMinTree875_t2_c698
+#print axioms _root_.klMinTree875_t2_c699
+#print axioms _root_.klMinTree875_t2_n700
+#print axioms _root_.klMinTree875_t2_c701
+#print axioms _root_.klMinTree875_t2_n702
+#print axioms _root_.klMinTree875_t2_c703
+#print axioms _root_.klMinTree875_t2_c704
+#print axioms _root_.klMinTree875_t2_c705
+#print axioms _root_.klMinTree875_t2_c706
+#print axioms _root_.klMinTree875_t2_n707
+#print axioms _root_.klMinTree875_t2_c708
+#print axioms _root_.klMinTree875_t2_n709
+#print axioms _root_.klMinTree875_t2_c710
+#print axioms _root_.klMinTree875_t2_c711
+#print axioms _root_.klMinTree875_t2_c712
+#print axioms _root_.klMinTree875_t2_n713
+#print axioms _root_.klMinTree875_t2_c714
+#print axioms _root_.klMinTree875_t2_c715
+#print axioms _root_.klMinTree875_t2_c716
+#print axioms _root_.klMinTree875_t2_c717
+#print axioms _root_.klMinTree875_t2_n718
+#print axioms _root_.klMinTree875_t2_n719
+#print axioms _root_.klMinTree875_t2_n720
+#print axioms _root_.klMinTree875_t2_c721
+#print axioms _root_.klMinTree875_t2_c722
+#print axioms _root_.klMinTree875_t2_c723
+#print axioms _root_.klMinTree875_t2_n724
+#print axioms _root_.klMinTree875_t2_c725
+#print axioms _root_.klMinTree875_t2_c726
+#print axioms _root_.klMinTree875_t2_c727
+#print axioms _root_.klMinTree875_t2_n728
+#print axioms _root_.klMinTree875_t2_c729
+#print axioms _root_.klMinTree875_t2_n730
+#print axioms _root_.klMinTree875_t2_c731
+#print axioms _root_.klMinTree875_t2_c732
+#print axioms _root_.klMinTree875_t2_c733
+#print axioms _root_.klMinTree875_t2_n734
+#print axioms _root_.klMinTree875_t2_c735
+#print axioms _root_.klMinTree875_t2_c736
+#print axioms _root_.klMinTree875_t2_n737
+#print axioms _root_.klMinTree875_t2_c738
+#print axioms _root_.klMinTree875_t2_c739
+#print axioms _root_.klMinTree875_t2_c740
+#print axioms _root_.klMinTree875_t2_n741
+#print axioms _root_.klMinTree875_t2_c742
+#print axioms _root_.klMinTree875_t2_c743
+#print axioms _root_.klMinTree875_t2_c744
+#print axioms _root_.klMinTree875_t2_n745
+#print axioms _root_.klMinTree875_t2_c746
+#print axioms _root_.klMinTree875_t2_n747
+#print axioms _root_.klMinTree875_t2_n748
+#print axioms _root_.klMinTree875_t2_c749
+#print axioms _root_.klMinTree875_t2_c750
+#print axioms _root_.klMinTree875_t2_c751
+#print axioms _root_.klMinTree875_t2_n752
+#print axioms _root_.klMinTree875_t2_c753
+#print axioms _root_.klMinTree875_t2_c754
+#print axioms _root_.klMinTree875_t2_c755
+#print axioms _root_.klMinTree875_t2_n756
+#print axioms _root_.klMinTree875_t2_c757
+#print axioms _root_.klMinTree875_t2_c758
+#print axioms _root_.klMinTree875_t2_c759
+#print axioms _root_.klMinTree875_t2_n760
+#print axioms _root_.klMinTree875_t2_n761
+#print axioms _root_.klMinTree875_t2_c762
+#print axioms _root_.klMinTree875_t2_c763
+#print axioms _root_.klMinTree875_t2_c764
+#print axioms _root_.klMinTree875_t2_n765
+#print axioms _root_.klMinTree875_t2_c766
+#print axioms _root_.klMinTree875_t2_c767
+#print axioms _root_.klMinTree875_t2_c768
+#print axioms _root_.klMinTree875_t2_n769
+#print axioms _root_.klMinTree875_t2_c770
+#print axioms _root_.klMinTree875_t2_n771
+#print axioms _root_.klMinTree875_t2_c772
+#print axioms _root_.klMinTree875_t2_c773
+#print axioms _root_.klMinTree875_t2_c774
+#print axioms _root_.klMinTree875_t2_n775
+#print axioms _root_.klMinTree875_t2_c776
+#print axioms _root_.klMinTree875_t2_c777
+#print axioms _root_.klMinTree875_t2_c778
+#print axioms _root_.klMinTree875_t2_n779
+#print axioms _root_.klMinTree875_t2_c780
+#print axioms _root_.klMinTree875_t2_n781
+#print axioms _root_.klMinTree875_t2_n782
+#print axioms _root_.klMinTree875_t2_p111
+#print axioms _root_.klMinTree875_t2_c783
+#print axioms _root_.klMinTree875_t2_c784
+#print axioms _root_.klMinTree875_t2_c785
+#print axioms _root_.klMinTree875_t2_c786
+#print axioms _root_.klMinTree875_t2_n787
+#print axioms _root_.klMinTree875_t2_c788
+#print axioms _root_.klMinTree875_t2_c789
+#print axioms _root_.klMinTree875_t2_c790
+#print axioms _root_.klMinTree875_t2_n791
+#print axioms _root_.klMinTree875_t2_n792
+#print axioms _root_.klMinTree875_t2_c793
+#print axioms _root_.klMinTree875_t2_c794
+#print axioms _root_.klMinTree875_t2_c795
+#print axioms _root_.klMinTree875_t2_n796
+#print axioms _root_.klMinTree875_t2_c797
+#print axioms _root_.klMinTree875_t2_c798
+#print axioms _root_.klMinTree875_t2_c799
+#print axioms _root_.klMinTree875_t2_n800
+#print axioms _root_.klMinTree875_t2_c801
+#print axioms _root_.klMinTree875_t2_c802
+#print axioms _root_.klMinTree875_t2_c803
+#print axioms _root_.klMinTree875_t2_n804
+#print axioms _root_.klMinTree875_t2_n805
+#print axioms _root_.klMinTree875_t2_c806
+#print axioms _root_.klMinTree875_t2_c807
+#print axioms _root_.klMinTree875_t2_c808
+#print axioms _root_.klMinTree875_t2_n809
+#print axioms _root_.klMinTree875_t2_c810
+#print axioms _root_.klMinTree875_t2_c811
+#print axioms _root_.klMinTree875_t2_c812
+#print axioms _root_.klMinTree875_t2_n813
+#print axioms _root_.klMinTree875_t2_c814
+#print axioms _root_.klMinTree875_t2_n815
+#print axioms _root_.klMinTree875_t2_n816
+#print axioms _root_.klMinTree875_t2_c817
+#print axioms _root_.klMinTree875_t2_c818
+#print axioms _root_.klMinTree875_t2_c819
+#print axioms _root_.klMinTree875_t2_n820
+#print axioms _root_.klMinTree875_t2_c821
+#print axioms _root_.klMinTree875_t2_c822
+#print axioms _root_.klMinTree875_t2_c823
+#print axioms _root_.klMinTree875_t2_n824
+#print axioms _root_.klMinTree875_t2_c825
+#print axioms _root_.klMinTree875_t2_n826
+#print axioms _root_.klMinTree875_t2_c827
+#print axioms _root_.klMinTree875_t2_c828
+#print axioms _root_.klMinTree875_t2_c829
+#print axioms _root_.klMinTree875_t2_n830
+#print axioms _root_.klMinTree875_t2_c831
+#print axioms _root_.klMinTree875_t2_c832
+#print axioms _root_.klMinTree875_t2_c833
+#print axioms _root_.klMinTree875_t2_n834
+#print axioms _root_.klMinTree875_t2_c835
+#print axioms _root_.klMinTree875_t2_c836
+#print axioms _root_.klMinTree875_t2_c837
+#print axioms _root_.klMinTree875_t2_n838
+#print axioms _root_.klMinTree875_t2_n839
+#print axioms _root_.klMinTree875_t2_c840
+#print axioms _root_.klMinTree875_t2_c841
+#print axioms _root_.klMinTree875_t2_c842
+#print axioms _root_.klMinTree875_t2_c843
+#print axioms _root_.klMinTree875_t2_n844
+#print axioms _root_.klMinTree875_t2_c845
+#print axioms _root_.klMinTree875_t2_n846
+#print axioms _root_.klMinTree875_t2_n847
+#print axioms _root_.klMinTree875_t2_c848
+#print axioms _root_.klMinTree875_t2_c849
+#print axioms _root_.klMinTree875_t2_c850
+#print axioms _root_.klMinTree875_t2_n851
+#print axioms _root_.klMinTree875_t2_c852
+#print axioms _root_.klMinTree875_t2_c853
+#print axioms _root_.klMinTree875_t2_c854
+#print axioms _root_.klMinTree875_t2_n855
+#print axioms _root_.klMinTree875_t2_c856
+#print axioms _root_.klMinTree875_t2_c857
+#print axioms _root_.klMinTree875_t2_c858
+#print axioms _root_.klMinTree875_t2_n859
+#print axioms _root_.klMinTree875_t2_n860
+#print axioms _root_.klMinTree875_t2_c861
+#print axioms _root_.klMinTree875_t2_c862
+#print axioms _root_.klMinTree875_t2_c863
+#print axioms _root_.klMinTree875_t2_n864
+#print axioms _root_.klMinTree875_t2_c865
+#print axioms _root_.klMinTree875_t2_c866
+#print axioms _root_.klMinTree875_t2_c867
+#print axioms _root_.klMinTree875_t2_n868
+#print axioms _root_.klMinTree875_t2_c869
+#print axioms _root_.klMinTree875_t2_c870
+#print axioms _root_.klMinTree875_t2_c871
+#print axioms _root_.klMinTree875_t2_n872
+#print axioms _root_.klMinTree875_t2_n873
+#print axioms _root_.klMinTree875_t2_c874
+#print axioms _root_.klMinTree875_t2_c875
+#print axioms _root_.klMinTree875_t2_c876
+#print axioms _root_.klMinTree875_t2_n877
+#print axioms _root_.klMinTree875_t2_c878
+#print axioms _root_.klMinTree875_t2_c879
+#print axioms _root_.klMinTree875_t2_n880
+#print axioms _root_.klMinTree875_t2_n881
+#print axioms _root_.klMinTree875_t2_p112
+#print axioms _root_.klMinTree875_t2_p11
+#print axioms _root_.klMinTree875_t2_c882
+#print axioms _root_.klMinTree875_t2_c883
+#print axioms _root_.klMinTree875_t2_c884
+#print axioms _root_.klMinTree875_t2_n885
+#print axioms _root_.klMinTree875_t2_c886
+#print axioms _root_.klMinTree875_t2_c887
+#print axioms _root_.klMinTree875_t2_n888
+#print axioms _root_.klMinTree875_t2_c889
+#print axioms _root_.klMinTree875_t2_c890
+#print axioms _root_.klMinTree875_t2_c891
+#print axioms _root_.klMinTree875_t2_n892
+#print axioms _root_.klMinTree875_t2_c893
+#print axioms _root_.klMinTree875_t2_c894
+#print axioms _root_.klMinTree875_t2_c895
+#print axioms _root_.klMinTree875_t2_c896
+#print axioms _root_.klMinTree875_t2_n897
+#print axioms _root_.klMinTree875_t2_n898
+#print axioms _root_.klMinTree875_t2_c899
+#print axioms _root_.klMinTree875_t2_c900
+#print axioms _root_.klMinTree875_t2_c901
+#print axioms _root_.klMinTree875_t2_n902
+#print axioms _root_.klMinTree875_t2_c903
+#print axioms _root_.klMinTree875_t2_c904
+#print axioms _root_.klMinTree875_t2_c905
+#print axioms _root_.klMinTree875_t2_n906
+#print axioms _root_.klMinTree875_t2_c907
+#print axioms _root_.klMinTree875_t2_c908
+#print axioms _root_.klMinTree875_t2_c909
+#print axioms _root_.klMinTree875_t2_n910
+#print axioms _root_.klMinTree875_t2_n911
+#print axioms _root_.klMinTree875_t2_n912
+#print axioms _root_.klMinTree875_t2_c913
+#print axioms _root_.klMinTree875_t2_c914
+#print axioms _root_.klMinTree875_t2_c915
+#print axioms _root_.klMinTree875_t2_n916
+#print axioms _root_.klMinTree875_t2_c917
+#print axioms _root_.klMinTree875_t2_c918
+#print axioms _root_.klMinTree875_t2_c919
+#print axioms _root_.klMinTree875_t2_n920
+#print axioms _root_.klMinTree875_t2_c921
+#print axioms _root_.klMinTree875_t2_c922
+#print axioms _root_.klMinTree875_t2_c923
+#print axioms _root_.klMinTree875_t2_n924
+#print axioms _root_.klMinTree875_t2_n925
+#print axioms _root_.klMinTree875_t2_c926
+#print axioms _root_.klMinTree875_t2_c927
+#print axioms _root_.klMinTree875_t2_c928
+#print axioms _root_.klMinTree875_t2_n929
+#print axioms _root_.klMinTree875_t2_c930
+#print axioms _root_.klMinTree875_t2_c931
+#print axioms _root_.klMinTree875_t2_c932
+#print axioms _root_.klMinTree875_t2_c933
+#print axioms _root_.klMinTree875_t2_n934
+#print axioms _root_.klMinTree875_t2_n935
+#print axioms _root_.klMinTree875_t2_c936
+#print axioms _root_.klMinTree875_t2_c937
+#print axioms _root_.klMinTree875_t2_c938
+#print axioms _root_.klMinTree875_t2_n939
+#print axioms _root_.klMinTree875_t2_c940
+#print axioms _root_.klMinTree875_t2_c941
+#print axioms _root_.klMinTree875_t2_c942
+#print axioms _root_.klMinTree875_t2_n943
+#print axioms _root_.klMinTree875_t2_c944
+#print axioms _root_.klMinTree875_t2_n945
+#print axioms _root_.klMinTree875_t2_n946
+#print axioms _root_.klMinTree875_t2_c947
+#print axioms _root_.klMinTree875_t2_c948
+#print axioms _root_.klMinTree875_t2_c949
+#print axioms _root_.klMinTree875_t2_n950
+#print axioms _root_.klMinTree875_t2_c951
+#print axioms _root_.klMinTree875_t2_c952
+#print axioms _root_.klMinTree875_t2_c953
+#print axioms _root_.klMinTree875_t2_n954
+#print axioms _root_.klMinTree875_t2_c955
+#print axioms _root_.klMinTree875_t2_n956
+#print axioms _root_.klMinTree875_t2_c957
+#print axioms _root_.klMinTree875_t2_c958
+#print axioms _root_.klMinTree875_t2_c959
+#print axioms _root_.klMinTree875_t2_n960
+#print axioms _root_.klMinTree875_t2_c961
+#print axioms _root_.klMinTree875_t2_c962
+#print axioms _root_.klMinTree875_t2_c963
+#print axioms _root_.klMinTree875_t2_n964
+#print axioms _root_.klMinTree875_t2_c965
+#print axioms _root_.klMinTree875_t2_c966
+#print axioms _root_.klMinTree875_t2_c967
+#print axioms _root_.klMinTree875_t2_n968
+#print axioms _root_.klMinTree875_t2_n969
+#print axioms _root_.klMinTree875_t2_c970
+#print axioms _root_.klMinTree875_t2_c971
+#print axioms _root_.klMinTree875_t2_c972
+#print axioms _root_.klMinTree875_t2_n973
+#print axioms _root_.klMinTree875_t2_c974
+#print axioms _root_.klMinTree875_t2_c975
+#print axioms _root_.klMinTree875_t2_n976
+#print axioms _root_.klMinTree875_t2_n977
+#print axioms _root_.klMinTree875_t2_p120
+#print axioms _root_.klMinTree875_t2_c978
+#print axioms _root_.klMinTree875_t2_c979
+#print axioms _root_.klMinTree875_t2_c980
+#print axioms _root_.klMinTree875_t2_n981
+#print axioms _root_.klMinTree875_t2_c982
+#print axioms _root_.klMinTree875_t2_c983
+#print axioms _root_.klMinTree875_t2_c984
+#print axioms _root_.klMinTree875_t2_n985
+#print axioms _root_.klMinTree875_t2_c986
+#print axioms _root_.klMinTree875_t2_c987
+#print axioms _root_.klMinTree875_t2_c988
+#print axioms _root_.klMinTree875_t2_n989
+#print axioms _root_.klMinTree875_t2_n990
+#print axioms _root_.klMinTree875_t2_c991
+#print axioms _root_.klMinTree875_t2_c992
+#print axioms _root_.klMinTree875_t2_c993
+#print axioms _root_.klMinTree875_t2_n994
+#print axioms _root_.klMinTree875_t2_c995
+#print axioms _root_.klMinTree875_t2_c996
+#print axioms _root_.klMinTree875_t2_c997
+#print axioms _root_.klMinTree875_t2_n998
+#print axioms _root_.klMinTree875_t2_c999
+#print axioms _root_.klMinTree875_t2_c1000
+#print axioms _root_.klMinTree875_t2_c1001
+#print axioms _root_.klMinTree875_t2_n1002
+#print axioms _root_.klMinTree875_t2_n1003
+#print axioms _root_.klMinTree875_t2_c1004
+#print axioms _root_.klMinTree875_t2_c1005
+#print axioms _root_.klMinTree875_t2_c1006
+#print axioms _root_.klMinTree875_t2_n1007
+#print axioms _root_.klMinTree875_t2_c1008
+#print axioms _root_.klMinTree875_t2_c1009
+#print axioms _root_.klMinTree875_t2_c1010
+#print axioms _root_.klMinTree875_t2_c1011
+#print axioms _root_.klMinTree875_t2_n1012
+#print axioms _root_.klMinTree875_t2_n1013
+#print axioms _root_.klMinTree875_t2_n1014
+#print axioms _root_.klMinTree875_t2_c1015
+#print axioms _root_.klMinTree875_t2_c1016
+#print axioms _root_.klMinTree875_t2_c1017
+#print axioms _root_.klMinTree875_t2_n1018
+#print axioms _root_.klMinTree875_t2_c1019
+#print axioms _root_.klMinTree875_t2_c1020
+#print axioms _root_.klMinTree875_t2_c1021
+#print axioms _root_.klMinTree875_t2_n1022
+#print axioms _root_.klMinTree875_t2_c1023
+#print axioms _root_.klMinTree875_t2_n1024
+#print axioms _root_.klMinTree875_t2_c1025
+#print axioms _root_.klMinTree875_t2_c1026
+#print axioms _root_.klMinTree875_t2_c1027
+#print axioms _root_.klMinTree875_t2_n1028
+#print axioms _root_.klMinTree875_t2_c1029
+#print axioms _root_.klMinTree875_t2_c1030
+#print axioms _root_.klMinTree875_t2_c1031
+#print axioms _root_.klMinTree875_t2_n1032
+#print axioms _root_.klMinTree875_t2_c1033
+#print axioms _root_.klMinTree875_t2_c1034
+#print axioms _root_.klMinTree875_t2_c1035
+#print axioms _root_.klMinTree875_t2_n1036
+#print axioms _root_.klMinTree875_t2_n1037
+#print axioms _root_.klMinTree875_t2_c1038
+#print axioms _root_.klMinTree875_t2_c1039
+#print axioms _root_.klMinTree875_t2_c1040
+#print axioms _root_.klMinTree875_t2_n1041
+#print axioms _root_.klMinTree875_t2_c1042
+#print axioms _root_.klMinTree875_t2_c1043
+#print axioms _root_.klMinTree875_t2_c1044
+#print axioms _root_.klMinTree875_t2_n1045
+#print axioms _root_.klMinTree875_t2_c1046
+#print axioms _root_.klMinTree875_t2_c1047
+#print axioms _root_.klMinTree875_t2_c1048
+#print axioms _root_.klMinTree875_t2_n1049
+#print axioms _root_.klMinTree875_t2_n1050
+#print axioms _root_.klMinTree875_t2_n1051
+#print axioms _root_.klMinTree875_t2_c1052
+#print axioms _root_.klMinTree875_t2_c1053
+#print axioms _root_.klMinTree875_t2_c1054
+#print axioms _root_.klMinTree875_t2_n1055
+#print axioms _root_.klMinTree875_t2_c1056
+#print axioms _root_.klMinTree875_t2_c1057
+#print axioms _root_.klMinTree875_t2_c1058
+#print axioms _root_.klMinTree875_t2_n1059
+#print axioms _root_.klMinTree875_t2_c1060
+#print axioms _root_.klMinTree875_t2_c1061
+#print axioms _root_.klMinTree875_t2_c1062
+#print axioms _root_.klMinTree875_t2_n1063
+#print axioms _root_.klMinTree875_t2_n1064
+#print axioms _root_.klMinTree875_t2_c1065
+#print axioms _root_.klMinTree875_t2_c1066
+#print axioms _root_.klMinTree875_t2_c1067
+#print axioms _root_.klMinTree875_t2_n1068
+#print axioms _root_.klMinTree875_t2_c1069
+#print axioms _root_.klMinTree875_t2_c1070
+#print axioms _root_.klMinTree875_t2_c1071
+#print axioms _root_.klMinTree875_t2_n1072
+#print axioms _root_.klMinTree875_t2_c1073
+#print axioms _root_.klMinTree875_t2_c1074
+#print axioms _root_.klMinTree875_t2_c1075
+#print axioms _root_.klMinTree875_t2_n1076
+#print axioms _root_.klMinTree875_t2_n1077
+#print axioms _root_.klMinTree875_t2_c1078
+#print axioms _root_.klMinTree875_t2_c1079
+#print axioms _root_.klMinTree875_t2_c1080
+#print axioms _root_.klMinTree875_t2_n1081
+#print axioms _root_.klMinTree875_t2_c1082
+#print axioms _root_.klMinTree875_t2_c1083
+#print axioms _root_.klMinTree875_t2_c1084
+#print axioms _root_.klMinTree875_t2_n1085
+#print axioms _root_.klMinTree875_t2_c1086
+#print axioms _root_.klMinTree875_t2_n1087
+#print axioms _root_.klMinTree875_t2_n1088
+#print axioms _root_.klMinTree875_t2_p121
+#print axioms _root_.klMinTree875_t2_c1089
+#print axioms _root_.klMinTree875_t2_c1090
+#print axioms _root_.klMinTree875_t2_c1091
+#print axioms _root_.klMinTree875_t2_n1092
+#print axioms _root_.klMinTree875_t2_c1093
+#print axioms _root_.klMinTree875_t2_c1094
+#print axioms _root_.klMinTree875_t2_c1095
+#print axioms _root_.klMinTree875_t2_n1096
+#print axioms _root_.klMinTree875_t2_c1097
+#print axioms _root_.klMinTree875_t2_c1098
+#print axioms _root_.klMinTree875_t2_c1099
+#print axioms _root_.klMinTree875_t2_n1100
+#print axioms _root_.klMinTree875_t2_n1101
+#print axioms _root_.klMinTree875_t2_c1102
+#print axioms _root_.klMinTree875_t2_c1103
+#print axioms _root_.klMinTree875_t2_c1104
+#print axioms _root_.klMinTree875_t2_n1105
+#print axioms _root_.klMinTree875_t2_c1106
+#print axioms _root_.klMinTree875_t2_c1107
+#print axioms _root_.klMinTree875_t2_c1108
+#print axioms _root_.klMinTree875_t2_c1109
+#print axioms _root_.klMinTree875_t2_n1110
+#print axioms _root_.klMinTree875_t2_n1111
+#print axioms _root_.klMinTree875_t2_c1112
+#print axioms _root_.klMinTree875_t2_c1113
+#print axioms _root_.klMinTree875_t2_c1114
+#print axioms _root_.klMinTree875_t2_n1115
+#print axioms _root_.klMinTree875_t2_c1116
+#print axioms _root_.klMinTree875_t2_c1117
+#print axioms _root_.klMinTree875_t2_c1118
+#print axioms _root_.klMinTree875_t2_n1119
+#print axioms _root_.klMinTree875_t2_c1120
+#print axioms _root_.klMinTree875_t2_c1121
+#print axioms _root_.klMinTree875_t2_c1122
+#print axioms _root_.klMinTree875_t2_n1123
+#print axioms _root_.klMinTree875_t2_n1124
+#print axioms _root_.klMinTree875_t2_n1125
+#print axioms _root_.klMinTree875_t2_c1126
+#print axioms _root_.klMinTree875_t2_c1127
+#print axioms _root_.klMinTree875_t2_c1128
+#print axioms _root_.klMinTree875_t2_c1129
+#print axioms _root_.klMinTree875_t2_n1130
+#print axioms _root_.klMinTree875_t2_c1131
+#print axioms _root_.klMinTree875_t2_c1132
+#print axioms _root_.klMinTree875_t2_c1133
+#print axioms _root_.klMinTree875_t2_n1134
+#print axioms _root_.klMinTree875_t2_n1135
+#print axioms _root_.klMinTree875_t2_c1136
+#print axioms _root_.klMinTree875_t2_c1137
+#print axioms _root_.klMinTree875_t2_c1138
+#print axioms _root_.klMinTree875_t2_n1139
+#print axioms _root_.klMinTree875_t2_c1140
+#print axioms _root_.klMinTree875_t2_c1141
+#print axioms _root_.klMinTree875_t2_c1142
+#print axioms _root_.klMinTree875_t2_n1143
+#print axioms _root_.klMinTree875_t2_c1144
+#print axioms _root_.klMinTree875_t2_c1145
+#print axioms _root_.klMinTree875_t2_c1146
+#print axioms _root_.klMinTree875_t2_n1147
+#print axioms _root_.klMinTree875_t2_n1148
+#print axioms _root_.klMinTree875_t2_c1149
+#print axioms _root_.klMinTree875_t2_c1150
+#print axioms _root_.klMinTree875_t2_c1151
+#print axioms _root_.klMinTree875_t2_c1152
+#print axioms _root_.klMinTree875_t2_n1153
+#print axioms _root_.klMinTree875_t2_c1154
+#print axioms _root_.klMinTree875_t2_n1155
+#print axioms _root_.klMinTree875_t2_n1156
+#print axioms _root_.klMinTree875_t2_c1157
+#print axioms _root_.klMinTree875_t2_c1158
+#print axioms _root_.klMinTree875_t2_c1159
+#print axioms _root_.klMinTree875_t2_n1160
+#print axioms _root_.klMinTree875_t2_c1161
+#print axioms _root_.klMinTree875_t2_c1162
+#print axioms _root_.klMinTree875_t2_c1163
+#print axioms _root_.klMinTree875_t2_n1164
+#print axioms _root_.klMinTree875_t2_c1165
+#print axioms _root_.klMinTree875_t2_c1166
+#print axioms _root_.klMinTree875_t2_c1167
+#print axioms _root_.klMinTree875_t2_n1168
+#print axioms _root_.klMinTree875_t2_n1169
+#print axioms _root_.klMinTree875_t2_c1170
+#print axioms _root_.klMinTree875_t2_c1171
+#print axioms _root_.klMinTree875_t2_c1172
+#print axioms _root_.klMinTree875_t2_n1173
+#print axioms _root_.klMinTree875_t2_c1174
+#print axioms _root_.klMinTree875_t2_c1175
+#print axioms _root_.klMinTree875_t2_c1176
+#print axioms _root_.klMinTree875_t2_n1177
+#print axioms _root_.klMinTree875_t2_c1178
+#print axioms _root_.klMinTree875_t2_n1179
+#print axioms _root_.klMinTree875_t2_c1180
+#print axioms _root_.klMinTree875_t2_c1181
+#print axioms _root_.klMinTree875_t2_c1182
+#print axioms _root_.klMinTree875_t2_n1183
+#print axioms _root_.klMinTree875_t2_c1184
+#print axioms _root_.klMinTree875_t2_c1185
+#print axioms _root_.klMinTree875_t2_c1186
+#print axioms _root_.klMinTree875_t2_n1187
+#print axioms _root_.klMinTree875_t2_c1188
+#print axioms _root_.klMinTree875_t2_n1189
+#print axioms _root_.klMinTree875_t2_n1190
+#print axioms _root_.klMinTree875_t2_p122
+#print axioms _root_.klMinTree875_t2_p12
+#print axioms _root_.klMinTree875_t2_p1
+#print axioms _root_.klMinTree875_t2_c1191
+#print axioms _root_.klMinTree875_t2_c1192
+#print axioms _root_.klMinTree875_t2_c1193
+#print axioms _root_.klMinTree875_t2_n1194
+#print axioms _root_.klMinTree875_t2_c1195
+#print axioms _root_.klMinTree875_t2_c1196
+#print axioms _root_.klMinTree875_t2_n1197
+#print axioms _root_.klMinTree875_t2_c1198
+#print axioms _root_.klMinTree875_t2_c1199
+#print axioms _root_.klMinTree875_t2_c1200
+#print axioms _root_.klMinTree875_t2_n1201
+#print axioms _root_.klMinTree875_t2_c1202
+#print axioms _root_.klMinTree875_t2_c1203
+#print axioms _root_.klMinTree875_t2_c1204
+#print axioms _root_.klMinTree875_t2_n1205
+#print axioms _root_.klMinTree875_t2_c1206
+#print axioms _root_.klMinTree875_t2_n1207
+#print axioms _root_.klMinTree875_t2_c1208
+#print axioms _root_.klMinTree875_t2_c1209
+#print axioms _root_.klMinTree875_t2_c1210
+#print axioms _root_.klMinTree875_t2_n1211
+#print axioms _root_.klMinTree875_t2_c1212
+#print axioms _root_.klMinTree875_t2_c1213
+#print axioms _root_.klMinTree875_t2_c1214
+#print axioms _root_.klMinTree875_t2_n1215
+#print axioms _root_.klMinTree875_t2_c1216
+#print axioms _root_.klMinTree875_t2_n1217
+#print axioms _root_.klMinTree875_t2_n1218
+#print axioms _root_.klMinTree875_t2_c1219
+#print axioms _root_.klMinTree875_t2_c1220
+#print axioms _root_.klMinTree875_t2_c1221
+#print axioms _root_.klMinTree875_t2_n1222
+#print axioms _root_.klMinTree875_t2_c1223
+#print axioms _root_.klMinTree875_t2_c1224
+#print axioms _root_.klMinTree875_t2_n1225
+#print axioms _root_.klMinTree875_t2_c1226
+#print axioms _root_.klMinTree875_t2_c1227
+#print axioms _root_.klMinTree875_t2_c1228
+#print axioms _root_.klMinTree875_t2_n1229
+#print axioms _root_.klMinTree875_t2_c1230
+#print axioms _root_.klMinTree875_t2_c1231
+#print axioms _root_.klMinTree875_t2_c1232
+#print axioms _root_.klMinTree875_t2_c1233
+#print axioms _root_.klMinTree875_t2_n1234
+#print axioms _root_.klMinTree875_t2_n1235
+#print axioms _root_.klMinTree875_t2_c1236
+#print axioms _root_.klMinTree875_t2_c1237
+#print axioms _root_.klMinTree875_t2_c1238
+#print axioms _root_.klMinTree875_t2_n1239
+#print axioms _root_.klMinTree875_t2_c1240
+#print axioms _root_.klMinTree875_t2_c1241
+#print axioms _root_.klMinTree875_t2_c1242
+#print axioms _root_.klMinTree875_t2_n1243
+#print axioms _root_.klMinTree875_t2_c1244
+#print axioms _root_.klMinTree875_t2_n1245
+#print axioms _root_.klMinTree875_t2_n1246
+#print axioms _root_.klMinTree875_t2_c1247
+#print axioms _root_.klMinTree875_t2_c1248
+#print axioms _root_.klMinTree875_t2_c1249
+#print axioms _root_.klMinTree875_t2_n1250
+#print axioms _root_.klMinTree875_t2_c1251
+#print axioms _root_.klMinTree875_t2_c1252
+#print axioms _root_.klMinTree875_t2_c1253
+#print axioms _root_.klMinTree875_t2_n1254
+#print axioms _root_.klMinTree875_t2_c1255
+#print axioms _root_.klMinTree875_t2_n1256
+#print axioms _root_.klMinTree875_t2_c1257
+#print axioms _root_.klMinTree875_t2_c1258
+#print axioms _root_.klMinTree875_t2_c1259
+#print axioms _root_.klMinTree875_t2_n1260
+#print axioms _root_.klMinTree875_t2_c1261
+#print axioms _root_.klMinTree875_t2_c1262
+#print axioms _root_.klMinTree875_t2_n1263
+#print axioms _root_.klMinTree875_t2_c1264
+#print axioms _root_.klMinTree875_t2_c1265
+#print axioms _root_.klMinTree875_t2_c1266
+#print axioms _root_.klMinTree875_t2_n1267
+#print axioms _root_.klMinTree875_t2_c1268
+#print axioms _root_.klMinTree875_t2_c1269
+#print axioms _root_.klMinTree875_t2_c1270
+#print axioms _root_.klMinTree875_t2_n1271
+#print axioms _root_.klMinTree875_t2_c1272
+#print axioms _root_.klMinTree875_t2_n1273
+#print axioms _root_.klMinTree875_t2_n1274
+#print axioms _root_.klMinTree875_t2_p200
+#print axioms _root_.klMinTree875_t2_c1275
+#print axioms _root_.klMinTree875_t2_c1276
+#print axioms _root_.klMinTree875_t2_c1277
+#print axioms _root_.klMinTree875_t2_c1278
+#print axioms _root_.klMinTree875_t2_n1279
+#print axioms _root_.klMinTree875_t2_c1280
+#print axioms _root_.klMinTree875_t2_n1281
+#print axioms _root_.klMinTree875_t2_c1282
+#print axioms _root_.klMinTree875_t2_c1283
+#print axioms _root_.klMinTree875_t2_c1284
+#print axioms _root_.klMinTree875_t2_n1285
+#print axioms _root_.klMinTree875_t2_c1286
+#print axioms _root_.klMinTree875_t2_c1287
+#print axioms _root_.klMinTree875_t2_c1288
+#print axioms _root_.klMinTree875_t2_n1289
+#print axioms _root_.klMinTree875_t2_c1290
+#print axioms _root_.klMinTree875_t2_c1291
+#print axioms _root_.klMinTree875_t2_c1292
+#print axioms _root_.klMinTree875_t2_n1293
+#print axioms _root_.klMinTree875_t2_n1294
+#print axioms _root_.klMinTree875_t2_c1295
+#print axioms _root_.klMinTree875_t2_c1296
+#print axioms _root_.klMinTree875_t2_c1297
+#print axioms _root_.klMinTree875_t2_n1298
+#print axioms _root_.klMinTree875_t2_c1299
+#print axioms _root_.klMinTree875_t2_c1300
+#print axioms _root_.klMinTree875_t2_c1301
+#print axioms _root_.klMinTree875_t2_n1302
+#print axioms _root_.klMinTree875_t2_c1303
+#print axioms _root_.klMinTree875_t2_c1304
+#print axioms _root_.klMinTree875_t2_c1305
+#print axioms _root_.klMinTree875_t2_n1306
+#print axioms _root_.klMinTree875_t2_n1307
+#print axioms _root_.klMinTree875_t2_n1308
+#print axioms _root_.klMinTree875_t2_c1309
+#print axioms _root_.klMinTree875_t2_c1310
+#print axioms _root_.klMinTree875_t2_c1311
+#print axioms _root_.klMinTree875_t2_n1312
+#print axioms _root_.klMinTree875_t2_c1313
+#print axioms _root_.klMinTree875_t2_c1314
+#print axioms _root_.klMinTree875_t2_c1315
+#print axioms _root_.klMinTree875_t2_n1316
+#print axioms _root_.klMinTree875_t2_c1317
+#print axioms _root_.klMinTree875_t2_c1318
+#print axioms _root_.klMinTree875_t2_c1319
+#print axioms _root_.klMinTree875_t2_n1320
+#print axioms _root_.klMinTree875_t2_n1321
+#print axioms _root_.klMinTree875_t2_c1322
+#print axioms _root_.klMinTree875_t2_c1323
+#print axioms _root_.klMinTree875_t2_c1324
+#print axioms _root_.klMinTree875_t2_n1325
+#print axioms _root_.klMinTree875_t2_c1326
+#print axioms _root_.klMinTree875_t2_c1327
+#print axioms _root_.klMinTree875_t2_c1328
+#print axioms _root_.klMinTree875_t2_n1329
+#print axioms _root_.klMinTree875_t2_c1330
+#print axioms _root_.klMinTree875_t2_c1331
+#print axioms _root_.klMinTree875_t2_c1332
+#print axioms _root_.klMinTree875_t2_n1333
+#print axioms _root_.klMinTree875_t2_n1334
+#print axioms _root_.klMinTree875_t2_c1335
+#print axioms _root_.klMinTree875_t2_c1336
+#print axioms _root_.klMinTree875_t2_c1337
+#print axioms _root_.klMinTree875_t2_n1338
+#print axioms _root_.klMinTree875_t2_c1339
+#print axioms _root_.klMinTree875_t2_c1340
+#print axioms _root_.klMinTree875_t2_c1341
+#print axioms _root_.klMinTree875_t2_n1342
+#print axioms _root_.klMinTree875_t2_c1343
+#print axioms _root_.klMinTree875_t2_c1344
+#print axioms _root_.klMinTree875_t2_c1345
+#print axioms _root_.klMinTree875_t2_n1346
+#print axioms _root_.klMinTree875_t2_n1347
+#print axioms _root_.klMinTree875_t2_n1348
+#print axioms _root_.klMinTree875_t2_c1349
+#print axioms _root_.klMinTree875_t2_c1350
+#print axioms _root_.klMinTree875_t2_c1351
+#print axioms _root_.klMinTree875_t2_n1352
+#print axioms _root_.klMinTree875_t2_c1353
+#print axioms _root_.klMinTree875_t2_c1354
+#print axioms _root_.klMinTree875_t2_c1355
+#print axioms _root_.klMinTree875_t2_n1356
+#print axioms _root_.klMinTree875_t2_c1357
+#print axioms _root_.klMinTree875_t2_c1358
+#print axioms _root_.klMinTree875_t2_c1359
+#print axioms _root_.klMinTree875_t2_n1360
+#print axioms _root_.klMinTree875_t2_n1361
+#print axioms _root_.klMinTree875_t2_c1362
+#print axioms _root_.klMinTree875_t2_c1363
+#print axioms _root_.klMinTree875_t2_c1364
+#print axioms _root_.klMinTree875_t2_n1365
+#print axioms _root_.klMinTree875_t2_c1366
+#print axioms _root_.klMinTree875_t2_c1367
+#print axioms _root_.klMinTree875_t2_c1368
+#print axioms _root_.klMinTree875_t2_n1369
+#print axioms _root_.klMinTree875_t2_c1370
+#print axioms _root_.klMinTree875_t2_c1371
+#print axioms _root_.klMinTree875_t2_c1372
+#print axioms _root_.klMinTree875_t2_n1373
+#print axioms _root_.klMinTree875_t2_n1374
+#print axioms _root_.klMinTree875_t2_c1375
+#print axioms _root_.klMinTree875_t2_c1376
+#print axioms _root_.klMinTree875_t2_c1377
+#print axioms _root_.klMinTree875_t2_n1378
+#print axioms _root_.klMinTree875_t2_c1379
+#print axioms _root_.klMinTree875_t2_c1380
+#print axioms _root_.klMinTree875_t2_c1381
+#print axioms _root_.klMinTree875_t2_n1382
+#print axioms _root_.klMinTree875_t2_c1383
+#print axioms _root_.klMinTree875_t2_n1384
+#print axioms _root_.klMinTree875_t2_n1385
+#print axioms _root_.klMinTree875_t2_p201
+#print axioms _root_.klMinTree875_t2_c1386
+#print axioms _root_.klMinTree875_t2_c1387
+#print axioms _root_.klMinTree875_t2_c1388
+#print axioms _root_.klMinTree875_t2_n1389
+#print axioms _root_.klMinTree875_t2_c1390
+#print axioms _root_.klMinTree875_t2_c1391
+#print axioms _root_.klMinTree875_t2_c1392
+#print axioms _root_.klMinTree875_t2_n1393
+#print axioms _root_.klMinTree875_t2_c1394
+#print axioms _root_.klMinTree875_t2_c1395
+#print axioms _root_.klMinTree875_t2_c1396
+#print axioms _root_.klMinTree875_t2_n1397
+#print axioms _root_.klMinTree875_t2_n1398
+#print axioms _root_.klMinTree875_t2_c1399
+#print axioms _root_.klMinTree875_t2_c1400
+#print axioms _root_.klMinTree875_t2_c1401
+#print axioms _root_.klMinTree875_t2_n1402
+#print axioms _root_.klMinTree875_t2_c1403
+#print axioms _root_.klMinTree875_t2_c1404
+#print axioms _root_.klMinTree875_t2_c1405
+#print axioms _root_.klMinTree875_t2_n1406
+#print axioms _root_.klMinTree875_t2_c1407
+#print axioms _root_.klMinTree875_t2_c1408
+#print axioms _root_.klMinTree875_t2_c1409
+#print axioms _root_.klMinTree875_t2_n1410
+#print axioms _root_.klMinTree875_t2_n1411
+#print axioms _root_.klMinTree875_t2_c1412
+#print axioms _root_.klMinTree875_t2_c1413
+#print axioms _root_.klMinTree875_t2_c1414
+#print axioms _root_.klMinTree875_t2_n1415
+#print axioms _root_.klMinTree875_t2_c1416
+#print axioms _root_.klMinTree875_t2_c1417
+#print axioms _root_.klMinTree875_t2_c1418
+#print axioms _root_.klMinTree875_t2_n1419
+#print axioms _root_.klMinTree875_t2_c1420
+#print axioms _root_.klMinTree875_t2_c1421
+#print axioms _root_.klMinTree875_t2_c1422
+#print axioms _root_.klMinTree875_t2_n1423
+#print axioms _root_.klMinTree875_t2_n1424
+#print axioms _root_.klMinTree875_t2_n1425
+#print axioms _root_.klMinTree875_t2_c1426
+#print axioms _root_.klMinTree875_t2_c1427
+#print axioms _root_.klMinTree875_t2_c1428
+#print axioms _root_.klMinTree875_t2_n1429
+#print axioms _root_.klMinTree875_t2_c1430
+#print axioms _root_.klMinTree875_t2_c1431
+#print axioms _root_.klMinTree875_t2_c1432
+#print axioms _root_.klMinTree875_t2_n1433
+#print axioms _root_.klMinTree875_t2_c1434
+#print axioms _root_.klMinTree875_t2_c1435
+#print axioms _root_.klMinTree875_t2_c1436
+#print axioms _root_.klMinTree875_t2_n1437
+#print axioms _root_.klMinTree875_t2_n1438
+#print axioms _root_.klMinTree875_t2_c1439
+#print axioms _root_.klMinTree875_t2_c1440
+#print axioms _root_.klMinTree875_t2_c1441
+#print axioms _root_.klMinTree875_t2_n1442
+#print axioms _root_.klMinTree875_t2_c1443
+#print axioms _root_.klMinTree875_t2_c1444
+#print axioms _root_.klMinTree875_t2_c1445
+#print axioms _root_.klMinTree875_t2_n1446
+#print axioms _root_.klMinTree875_t2_c1447
+#print axioms _root_.klMinTree875_t2_c1448
+#print axioms _root_.klMinTree875_t2_c1449
+#print axioms _root_.klMinTree875_t2_n1450
+#print axioms _root_.klMinTree875_t2_n1451
+#print axioms _root_.klMinTree875_t2_c1452
+#print axioms _root_.klMinTree875_t2_c1453
+#print axioms _root_.klMinTree875_t2_c1454
+#print axioms _root_.klMinTree875_t2_c1455
+#print axioms _root_.klMinTree875_t2_n1456
+#print axioms _root_.klMinTree875_t2_c1457
+#print axioms _root_.klMinTree875_t2_n1458
+#print axioms _root_.klMinTree875_t2_n1459
+#print axioms _root_.klMinTree875_t2_c1460
+#print axioms _root_.klMinTree875_t2_c1461
+#print axioms _root_.klMinTree875_t2_c1462
+#print axioms _root_.klMinTree875_t2_n1463
+#print axioms _root_.klMinTree875_t2_c1464
+#print axioms _root_.klMinTree875_t2_c1465
+#print axioms _root_.klMinTree875_t2_c1466
+#print axioms _root_.klMinTree875_t2_n1467
+#print axioms _root_.klMinTree875_t2_c1468
+#print axioms _root_.klMinTree875_t2_c1469
+#print axioms _root_.klMinTree875_t2_c1470
+#print axioms _root_.klMinTree875_t2_n1471
+#print axioms _root_.klMinTree875_t2_n1472
+#print axioms _root_.klMinTree875_t2_c1473
+#print axioms _root_.klMinTree875_t2_c1474
+#print axioms _root_.klMinTree875_t2_c1475
+#print axioms _root_.klMinTree875_t2_n1476
+#print axioms _root_.klMinTree875_t2_c1477
+#print axioms _root_.klMinTree875_t2_c1478
+#print axioms _root_.klMinTree875_t2_c1479
+#print axioms _root_.klMinTree875_t2_n1480
+#print axioms _root_.klMinTree875_t2_c1481
+#print axioms _root_.klMinTree875_t2_n1482
+#print axioms _root_.klMinTree875_t2_c1483
+#print axioms _root_.klMinTree875_t2_c1484
+#print axioms _root_.klMinTree875_t2_c1485
+#print axioms _root_.klMinTree875_t2_n1486
+#print axioms _root_.klMinTree875_t2_c1487
+#print axioms _root_.klMinTree875_t2_c1488
+#print axioms _root_.klMinTree875_t2_c1489
+#print axioms _root_.klMinTree875_t2_n1490
+#print axioms _root_.klMinTree875_t2_c1491
+#print axioms _root_.klMinTree875_t2_n1492
+#print axioms _root_.klMinTree875_t2_n1493
+#print axioms _root_.klMinTree875_t2_p202
+#print axioms _root_.klMinTree875_t2_p20
+#print axioms _root_.klMinTree875_t2_c1494
+#print axioms _root_.klMinTree875_t2_c1495
+#print axioms _root_.klMinTree875_t2_c1496
+#print axioms _root_.klMinTree875_t2_n1497
+#print axioms _root_.klMinTree875_t2_c1498
+#print axioms _root_.klMinTree875_t2_c1499
+#print axioms _root_.klMinTree875_t2_c1500
+#print axioms _root_.klMinTree875_t2_n1501
+#print axioms _root_.klMinTree875_t2_c1502
+#print axioms _root_.klMinTree875_t2_c1503
+#print axioms _root_.klMinTree875_t2_c1504
+#print axioms _root_.klMinTree875_t2_n1505
+#print axioms _root_.klMinTree875_t2_n1506
+#print axioms _root_.klMinTree875_t2_c1507
+#print axioms _root_.klMinTree875_t2_c1508
+#print axioms _root_.klMinTree875_t2_c1509
+#print axioms _root_.klMinTree875_t2_c1510
+#print axioms _root_.klMinTree875_t2_n1511
+#print axioms _root_.klMinTree875_t2_c1512
+#print axioms _root_.klMinTree875_t2_n1513
+#print axioms _root_.klMinTree875_t2_c1514
+#print axioms _root_.klMinTree875_t2_c1515
+#print axioms _root_.klMinTree875_t2_c1516
+#print axioms _root_.klMinTree875_t2_n1517
+#print axioms _root_.klMinTree875_t2_c1518
+#print axioms _root_.klMinTree875_t2_c1519
+#print axioms _root_.klMinTree875_t2_c1520
+#print axioms _root_.klMinTree875_t2_n1521
+#print axioms _root_.klMinTree875_t2_c1522
+#print axioms _root_.klMinTree875_t2_c1523
+#print axioms _root_.klMinTree875_t2_c1524
+#print axioms _root_.klMinTree875_t2_n1525
+#print axioms _root_.klMinTree875_t2_c1526
+#print axioms _root_.klMinTree875_t2_c1527
+#print axioms _root_.klMinTree875_t2_c1528
+#print axioms _root_.klMinTree875_t2_n1529
+#print axioms _root_.klMinTree875_t2_n1530
+#print axioms _root_.klMinTree875_t2_n1531
+#print axioms _root_.klMinTree875_t2_c1532
+#print axioms _root_.klMinTree875_t2_c1533
+#print axioms _root_.klMinTree875_t2_c1534
+#print axioms _root_.klMinTree875_t2_n1535
+#print axioms _root_.klMinTree875_t2_c1536
+#print axioms _root_.klMinTree875_t2_c1537
+#print axioms _root_.klMinTree875_t2_n1538
+#print axioms _root_.klMinTree875_t2_c1539
+#print axioms _root_.klMinTree875_t2_c1540
+#print axioms _root_.klMinTree875_t2_c1541
+#print axioms _root_.klMinTree875_t2_n1542
+#print axioms _root_.klMinTree875_t2_c1543
+#print axioms _root_.klMinTree875_t2_c1544
+#print axioms _root_.klMinTree875_t2_c1545
+#print axioms _root_.klMinTree875_t2_c1546
+#print axioms _root_.klMinTree875_t2_n1547
+#print axioms _root_.klMinTree875_t2_c1548
+#print axioms _root_.klMinTree875_t2_n1549
+#print axioms _root_.klMinTree875_t2_n1550
+#print axioms _root_.klMinTree875_t2_p210
+#print axioms _root_.klMinTree875_t2_c1551
+#print axioms _root_.klMinTree875_t2_c1552
+#print axioms _root_.klMinTree875_t2_c1553
+#print axioms _root_.klMinTree875_t2_n1554
+#print axioms _root_.klMinTree875_t2_c1555
+#print axioms _root_.klMinTree875_t2_c1556
+#print axioms _root_.klMinTree875_t2_c1557
+#print axioms _root_.klMinTree875_t2_n1558
+#print axioms _root_.klMinTree875_t2_c1559
+#print axioms _root_.klMinTree875_t2_c1560
+#print axioms _root_.klMinTree875_t2_n1561
+#print axioms _root_.klMinTree875_t2_c1562
+#print axioms _root_.klMinTree875_t2_c1563
+#print axioms _root_.klMinTree875_t2_c1564
+#print axioms _root_.klMinTree875_t2_c1565
+#print axioms _root_.klMinTree875_t2_n1566
+#print axioms _root_.klMinTree875_t2_c1567
+#print axioms _root_.klMinTree875_t2_n1568
+#print axioms _root_.klMinTree875_t2_n1569
+#print axioms _root_.klMinTree875_t2_c1570
+#print axioms _root_.klMinTree875_t2_c1571
+#print axioms _root_.klMinTree875_t2_c1572
+#print axioms _root_.klMinTree875_t2_n1573
+#print axioms _root_.klMinTree875_t2_c1574
+#print axioms _root_.klMinTree875_t2_c1575
+#print axioms _root_.klMinTree875_t2_c1576
+#print axioms _root_.klMinTree875_t2_n1577
+#print axioms _root_.klMinTree875_t2_c1578
+#print axioms _root_.klMinTree875_t2_c1579
+#print axioms _root_.klMinTree875_t2_c1580
+#print axioms _root_.klMinTree875_t2_n1581
+#print axioms _root_.klMinTree875_t2_n1582
+#print axioms _root_.klMinTree875_t2_c1583
+#print axioms _root_.klMinTree875_t2_c1584
+#print axioms _root_.klMinTree875_t2_c1585
+#print axioms _root_.klMinTree875_t2_n1586
+#print axioms _root_.klMinTree875_t2_c1587
+#print axioms _root_.klMinTree875_t2_c1588
+#print axioms _root_.klMinTree875_t2_n1589
+#print axioms _root_.klMinTree875_t2_c1590
+#print axioms _root_.klMinTree875_t2_c1591
+#print axioms _root_.klMinTree875_t2_c1592
+#print axioms _root_.klMinTree875_t2_n1593
+#print axioms _root_.klMinTree875_t2_n1594
+#print axioms _root_.klMinTree875_t2_c1595
+#print axioms _root_.klMinTree875_t2_c1596
+#print axioms _root_.klMinTree875_t2_c1597
+#print axioms _root_.klMinTree875_t2_n1598
+#print axioms _root_.klMinTree875_t2_c1599
+#print axioms _root_.klMinTree875_t2_c1600
+#print axioms _root_.klMinTree875_t2_c1601
+#print axioms _root_.klMinTree875_t2_n1602
+#print axioms _root_.klMinTree875_t2_c1603
+#print axioms _root_.klMinTree875_t2_c1604
+#print axioms _root_.klMinTree875_t2_c1605
+#print axioms _root_.klMinTree875_t2_n1606
+#print axioms _root_.klMinTree875_t2_c1607
+#print axioms _root_.klMinTree875_t2_n1608
+#print axioms _root_.klMinTree875_t2_c1609
+#print axioms _root_.klMinTree875_t2_c1610
+#print axioms _root_.klMinTree875_t2_c1611
+#print axioms _root_.klMinTree875_t2_n1612
+#print axioms _root_.klMinTree875_t2_n1613
+#print axioms _root_.klMinTree875_t2_p211
+#print axioms _root_.klMinTree875_t2_c1614
+#print axioms _root_.klMinTree875_t2_c1615
+#print axioms _root_.klMinTree875_t2_c1616
+#print axioms _root_.klMinTree875_t2_c1617
+#print axioms _root_.klMinTree875_t2_c1618
+#print axioms _root_.klMinTree875_t2_n1619
+#print axioms _root_.klMinTree875_t2_n1620
+#print axioms _root_.klMinTree875_t2_c1621
+#print axioms _root_.klMinTree875_t2_c1622
+#print axioms _root_.klMinTree875_t2_c1623
+#print axioms _root_.klMinTree875_t2_n1624
+#print axioms _root_.klMinTree875_t2_c1625
+#print axioms _root_.klMinTree875_t2_c1626
+#print axioms _root_.klMinTree875_t2_n1627
+#print axioms _root_.klMinTree875_t2_c1628
+#print axioms _root_.klMinTree875_t2_c1629
+#print axioms _root_.klMinTree875_t2_c1630
+#print axioms _root_.klMinTree875_t2_c1631
+#print axioms _root_.klMinTree875_t2_n1632
+#print axioms _root_.klMinTree875_t2_c1633
+#print axioms _root_.klMinTree875_t2_n1634
+#print axioms _root_.klMinTree875_t2_n1635
+#print axioms _root_.klMinTree875_t2_c1636
+#print axioms _root_.klMinTree875_t2_c1637
+#print axioms _root_.klMinTree875_t2_c1638
+#print axioms _root_.klMinTree875_t2_n1639
+#print axioms _root_.klMinTree875_t2_c1640
+#print axioms _root_.klMinTree875_t2_c1641
+#print axioms _root_.klMinTree875_t2_n1642
+#print axioms _root_.klMinTree875_t2_c1643
+#print axioms _root_.klMinTree875_t2_c1644
+#print axioms _root_.klMinTree875_t2_c1645
+#print axioms _root_.klMinTree875_t2_c1646
+#print axioms _root_.klMinTree875_t2_n1647
+#print axioms _root_.klMinTree875_t2_c1648
+#print axioms _root_.klMinTree875_t2_n1649
+#print axioms _root_.klMinTree875_t2_c1650
+#print axioms _root_.klMinTree875_t2_c1651
+#print axioms _root_.klMinTree875_t2_c1652
+#print axioms _root_.klMinTree875_t2_n1653
+#print axioms _root_.klMinTree875_t2_n1654
+#print axioms _root_.klMinTree875_t2_c1655
+#print axioms _root_.klMinTree875_t2_c1656
+#print axioms _root_.klMinTree875_t2_c1657
+#print axioms _root_.klMinTree875_t2_n1658
+#print axioms _root_.klMinTree875_t2_c1659
+#print axioms _root_.klMinTree875_t2_c1660
+#print axioms _root_.klMinTree875_t2_c1661
+#print axioms _root_.klMinTree875_t2_n1662
+#print axioms _root_.klMinTree875_t2_c1663
+#print axioms _root_.klMinTree875_t2_c1664
+#print axioms _root_.klMinTree875_t2_c1665
+#print axioms _root_.klMinTree875_t2_n1666
+#print axioms _root_.klMinTree875_t2_n1667
+#print axioms _root_.klMinTree875_t2_p212
+#print axioms _root_.klMinTree875_t2_p21
+#print axioms _root_.klMinTree875_t2_c1668
+#print axioms _root_.klMinTree875_t2_c1669
+#print axioms _root_.klMinTree875_t2_c1670
+#print axioms _root_.klMinTree875_t2_n1671
+#print axioms _root_.klMinTree875_t2_c1672
+#print axioms _root_.klMinTree875_t2_c1673
+#print axioms _root_.klMinTree875_t2_n1674
+#print axioms _root_.klMinTree875_t2_c1675
+#print axioms _root_.klMinTree875_t2_c1676
+#print axioms _root_.klMinTree875_t2_c1677
+#print axioms _root_.klMinTree875_t2_c1678
+#print axioms _root_.klMinTree875_t2_n1679
+#print axioms _root_.klMinTree875_t2_c1680
+#print axioms _root_.klMinTree875_t2_n1681
+#print axioms _root_.klMinTree875_t2_c1682
+#print axioms _root_.klMinTree875_t2_c1683
+#print axioms _root_.klMinTree875_t2_c1684
+#print axioms _root_.klMinTree875_t2_c1685
+#print axioms _root_.klMinTree875_t2_c1686
+#print axioms _root_.klMinTree875_t2_n1687
+#print axioms _root_.klMinTree875_t2_n1688
+#print axioms _root_.klMinTree875_t2_n1689
+#print axioms _root_.klMinTree875_t2_c1690
+#print axioms _root_.klMinTree875_t2_c1691
+#print axioms _root_.klMinTree875_t2_c1692
+#print axioms _root_.klMinTree875_t2_c1693
+#print axioms _root_.klMinTree875_t2_n1694
+#print axioms _root_.klMinTree875_t2_c1695
+#print axioms _root_.klMinTree875_t2_n1696
+#print axioms _root_.klMinTree875_t2_c1697
+#print axioms _root_.klMinTree875_t2_c1698
+#print axioms _root_.klMinTree875_t2_c1699
+#print axioms _root_.klMinTree875_t2_c1700
+#print axioms _root_.klMinTree875_t2_c1701
+#print axioms _root_.klMinTree875_t2_n1702
+#print axioms _root_.klMinTree875_t2_n1703
+#print axioms _root_.klMinTree875_t2_c1704
+#print axioms _root_.klMinTree875_t2_c1705
+#print axioms _root_.klMinTree875_t2_c1706
+#print axioms _root_.klMinTree875_t2_n1707
+#print axioms _root_.klMinTree875_t2_n1708
+#print axioms _root_.klMinTree875_t2_c1709
+#print axioms _root_.klMinTree875_t2_c1710
+#print axioms _root_.klMinTree875_t2_c1711
+#print axioms _root_.klMinTree875_t2_n1712
+#print axioms _root_.klMinTree875_t2_c1713
+#print axioms _root_.klMinTree875_t2_c1714
+#print axioms _root_.klMinTree875_t2_n1715
+#print axioms _root_.klMinTree875_t2_c1716
+#print axioms _root_.klMinTree875_t2_c1717
+#print axioms _root_.klMinTree875_t2_c1718
+#print axioms _root_.klMinTree875_t2_n1719
+#print axioms _root_.klMinTree875_t2_c1720
+#print axioms _root_.klMinTree875_t2_c1721
+#print axioms _root_.klMinTree875_t2_c1722
+#print axioms _root_.klMinTree875_t2_n1723
+#print axioms _root_.klMinTree875_t2_c1724
+#print axioms _root_.klMinTree875_t2_n1725
+#print axioms _root_.klMinTree875_t2_c1726
+#print axioms _root_.klMinTree875_t2_c1727
+#print axioms _root_.klMinTree875_t2_c1728
+#print axioms _root_.klMinTree875_t2_n1729
+#print axioms _root_.klMinTree875_t2_n1730
+#print axioms _root_.klMinTree875_t2_p220
+#print axioms _root_.klMinTree875_t2_c1731
+#print axioms _root_.klMinTree875_t2_c1732
+#print axioms _root_.klMinTree875_t2_c1733
+#print axioms _root_.klMinTree875_t2_c1734
+#print axioms _root_.klMinTree875_t2_n1735
+#print axioms _root_.klMinTree875_t2_c1736
+#print axioms _root_.klMinTree875_t2_c1737
+#print axioms _root_.klMinTree875_t2_c1738
+#print axioms _root_.klMinTree875_t2_n1739
+#print axioms _root_.klMinTree875_t2_n1740
+#print axioms _root_.klMinTree875_t2_c1741
+#print axioms _root_.klMinTree875_t2_c1742
+#print axioms _root_.klMinTree875_t2_c1743
+#print axioms _root_.klMinTree875_t2_n1744
+#print axioms _root_.klMinTree875_t2_c1745
+#print axioms _root_.klMinTree875_t2_c1746
+#print axioms _root_.klMinTree875_t2_c1747
+#print axioms _root_.klMinTree875_t2_n1748
+#print axioms _root_.klMinTree875_t2_c1749
+#print axioms _root_.klMinTree875_t2_c1750
+#print axioms _root_.klMinTree875_t2_c1751
+#print axioms _root_.klMinTree875_t2_n1752
+#print axioms _root_.klMinTree875_t2_n1753
+#print axioms _root_.klMinTree875_t2_c1754
+#print axioms _root_.klMinTree875_t2_c1755
+#print axioms _root_.klMinTree875_t2_c1756
+#print axioms _root_.klMinTree875_t2_n1757
+#print axioms _root_.klMinTree875_t2_c1758
+#print axioms _root_.klMinTree875_t2_c1759
+#print axioms _root_.klMinTree875_t2_c1760
+#print axioms _root_.klMinTree875_t2_n1761
+#print axioms _root_.klMinTree875_t2_c1762
+#print axioms _root_.klMinTree875_t2_c1763
+#print axioms _root_.klMinTree875_t2_c1764
+#print axioms _root_.klMinTree875_t2_n1765
+#print axioms _root_.klMinTree875_t2_n1766
+#print axioms _root_.klMinTree875_t2_n1767
+#print axioms _root_.klMinTree875_t2_c1768
+#print axioms _root_.klMinTree875_t2_c1769
+#print axioms _root_.klMinTree875_t2_c1770
+#print axioms _root_.klMinTree875_t2_n1771
+#print axioms _root_.klMinTree875_t2_c1772
+#print axioms _root_.klMinTree875_t2_c1773
+#print axioms _root_.klMinTree875_t2_c1774
+#print axioms _root_.klMinTree875_t2_n1775
+#print axioms _root_.klMinTree875_t2_c1776
+#print axioms _root_.klMinTree875_t2_c1777
+#print axioms _root_.klMinTree875_t2_c1778
+#print axioms _root_.klMinTree875_t2_n1779
+#print axioms _root_.klMinTree875_t2_n1780
+#print axioms _root_.klMinTree875_t2_c1781
+#print axioms _root_.klMinTree875_t2_c1782
+#print axioms _root_.klMinTree875_t2_c1783
+#print axioms _root_.klMinTree875_t2_n1784
+#print axioms _root_.klMinTree875_t2_c1785
+#print axioms _root_.klMinTree875_t2_c1786
+#print axioms _root_.klMinTree875_t2_c1787
+#print axioms _root_.klMinTree875_t2_n1788
+#print axioms _root_.klMinTree875_t2_c1789
+#print axioms _root_.klMinTree875_t2_c1790
+#print axioms _root_.klMinTree875_t2_c1791
+#print axioms _root_.klMinTree875_t2_n1792
+#print axioms _root_.klMinTree875_t2_n1793
+#print axioms _root_.klMinTree875_t2_c1794
+#print axioms _root_.klMinTree875_t2_c1795
+#print axioms _root_.klMinTree875_t2_c1796
+#print axioms _root_.klMinTree875_t2_n1797
+#print axioms _root_.klMinTree875_t2_c1798
+#print axioms _root_.klMinTree875_t2_c1799
+#print axioms _root_.klMinTree875_t2_c1800
+#print axioms _root_.klMinTree875_t2_n1801
+#print axioms _root_.klMinTree875_t2_c1802
+#print axioms _root_.klMinTree875_t2_c1803
+#print axioms _root_.klMinTree875_t2_c1804
+#print axioms _root_.klMinTree875_t2_n1805
+#print axioms _root_.klMinTree875_t2_n1806
+#print axioms _root_.klMinTree875_t2_n1807
+#print axioms _root_.klMinTree875_t2_c1808
+#print axioms _root_.klMinTree875_t2_c1809
+#print axioms _root_.klMinTree875_t2_c1810
+#print axioms _root_.klMinTree875_t2_n1811
+#print axioms _root_.klMinTree875_t2_c1812
+#print axioms _root_.klMinTree875_t2_c1813
+#print axioms _root_.klMinTree875_t2_c1814
+#print axioms _root_.klMinTree875_t2_n1815
+#print axioms _root_.klMinTree875_t2_c1816
+#print axioms _root_.klMinTree875_t2_c1817
+#print axioms _root_.klMinTree875_t2_c1818
+#print axioms _root_.klMinTree875_t2_n1819
+#print axioms _root_.klMinTree875_t2_n1820
+#print axioms _root_.klMinTree875_t2_c1821
+#print axioms _root_.klMinTree875_t2_c1822
+#print axioms _root_.klMinTree875_t2_c1823
+#print axioms _root_.klMinTree875_t2_n1824
+#print axioms _root_.klMinTree875_t2_c1825
+#print axioms _root_.klMinTree875_t2_c1826
+#print axioms _root_.klMinTree875_t2_c1827
+#print axioms _root_.klMinTree875_t2_n1828
+#print axioms _root_.klMinTree875_t2_c1829
+#print axioms _root_.klMinTree875_t2_c1830
+#print axioms _root_.klMinTree875_t2_c1831
+#print axioms _root_.klMinTree875_t2_n1832
+#print axioms _root_.klMinTree875_t2_n1833
+#print axioms _root_.klMinTree875_t2_c1834
+#print axioms _root_.klMinTree875_t2_c1835
+#print axioms _root_.klMinTree875_t2_c1836
+#print axioms _root_.klMinTree875_t2_n1837
+#print axioms _root_.klMinTree875_t2_c1838
+#print axioms _root_.klMinTree875_t2_c1839
+#print axioms _root_.klMinTree875_t2_c1840
+#print axioms _root_.klMinTree875_t2_n1841
+#print axioms _root_.klMinTree875_t2_c1842
+#print axioms _root_.klMinTree875_t2_n1843
+#print axioms _root_.klMinTree875_t2_n1844
+#print axioms _root_.klMinTree875_t2_p221
+#print axioms _root_.klMinTree875_t2_c1845
+#print axioms _root_.klMinTree875_t2_c1846
+#print axioms _root_.klMinTree875_t2_c1847
+#print axioms _root_.klMinTree875_t2_n1848
+#print axioms _root_.klMinTree875_t2_c1849
+#print axioms _root_.klMinTree875_t2_c1850
+#print axioms _root_.klMinTree875_t2_c1851
+#print axioms _root_.klMinTree875_t2_n1852
+#print axioms _root_.klMinTree875_t2_c1853
+#print axioms _root_.klMinTree875_t2_c1854
+#print axioms _root_.klMinTree875_t2_c1855
+#print axioms _root_.klMinTree875_t2_n1856
+#print axioms _root_.klMinTree875_t2_n1857
+#print axioms _root_.klMinTree875_t2_c1858
+#print axioms _root_.klMinTree875_t2_c1859
+#print axioms _root_.klMinTree875_t2_c1860
+#print axioms _root_.klMinTree875_t2_n1861
+#print axioms _root_.klMinTree875_t2_c1862
+#print axioms _root_.klMinTree875_t2_c1863
+#print axioms _root_.klMinTree875_t2_c1864
+#print axioms _root_.klMinTree875_t2_n1865
+#print axioms _root_.klMinTree875_t2_c1866
+#print axioms _root_.klMinTree875_t2_n1867
+#print axioms _root_.klMinTree875_t2_c1868
+#print axioms _root_.klMinTree875_t2_c1869
+#print axioms _root_.klMinTree875_t2_c1870
+#print axioms _root_.klMinTree875_t2_n1871
+#print axioms _root_.klMinTree875_t2_c1872
+#print axioms _root_.klMinTree875_t2_c1873
+#print axioms _root_.klMinTree875_t2_c1874
+#print axioms _root_.klMinTree875_t2_n1875
+#print axioms _root_.klMinTree875_t2_c1876
+#print axioms _root_.klMinTree875_t2_c1877
+#print axioms _root_.klMinTree875_t2_c1878
+#print axioms _root_.klMinTree875_t2_n1879
+#print axioms _root_.klMinTree875_t2_n1880
+#print axioms _root_.klMinTree875_t2_n1881
+#print axioms _root_.klMinTree875_t2_c1882
+#print axioms _root_.klMinTree875_t2_c1883
+#print axioms _root_.klMinTree875_t2_c1884
+#print axioms _root_.klMinTree875_t2_n1885
+#print axioms _root_.klMinTree875_t2_c1886
+#print axioms _root_.klMinTree875_t2_c1887
+#print axioms _root_.klMinTree875_t2_n1888
+#print axioms _root_.klMinTree875_t2_c1889
+#print axioms _root_.klMinTree875_t2_c1890
+#print axioms _root_.klMinTree875_t2_c1891
+#print axioms _root_.klMinTree875_t2_n1892
+#print axioms _root_.klMinTree875_t2_c1893
+#print axioms _root_.klMinTree875_t2_c1894
+#print axioms _root_.klMinTree875_t2_c1895
+#print axioms _root_.klMinTree875_t2_n1896
+#print axioms _root_.klMinTree875_t2_c1897
+#print axioms _root_.klMinTree875_t2_c1898
+#print axioms _root_.klMinTree875_t2_c1899
+#print axioms _root_.klMinTree875_t2_n1900
+#print axioms _root_.klMinTree875_t2_n1901
+#print axioms _root_.klMinTree875_t2_c1902
+#print axioms _root_.klMinTree875_t2_c1903
+#print axioms _root_.klMinTree875_t2_c1904
+#print axioms _root_.klMinTree875_t2_n1905
+#print axioms _root_.klMinTree875_t2_c1906
+#print axioms _root_.klMinTree875_t2_c1907
+#print axioms _root_.klMinTree875_t2_n1908
+#print axioms _root_.klMinTree875_t2_n1909
+#print axioms _root_.klMinTree875_t2_c1910
+#print axioms _root_.klMinTree875_t2_c1911
+#print axioms _root_.klMinTree875_t2_c1912
+#print axioms _root_.klMinTree875_t2_c1913
+#print axioms _root_.klMinTree875_t2_c1914
+#print axioms _root_.klMinTree875_t2_n1915
+#print axioms _root_.klMinTree875_t2_n1916
+#print axioms _root_.klMinTree875_t2_c1917
+#print axioms _root_.klMinTree875_t2_c1918
+#print axioms _root_.klMinTree875_t2_c1919
+#print axioms _root_.klMinTree875_t2_n1920
+#print axioms _root_.klMinTree875_t2_c1921
+#print axioms _root_.klMinTree875_t2_c1922
+#print axioms _root_.klMinTree875_t2_c1923
+#print axioms _root_.klMinTree875_t2_n1924
+#print axioms _root_.klMinTree875_t2_c1925
+#print axioms _root_.klMinTree875_t2_c1926
+#print axioms _root_.klMinTree875_t2_c1927
+#print axioms _root_.klMinTree875_t2_n1928
+#print axioms _root_.klMinTree875_t2_n1929
+#print axioms _root_.klMinTree875_t2_c1930
+#print axioms _root_.klMinTree875_t2_c1931
+#print axioms _root_.klMinTree875_t2_c1932
+#print axioms _root_.klMinTree875_t2_n1933
+#print axioms _root_.klMinTree875_t2_c1934
+#print axioms _root_.klMinTree875_t2_c1935
+#print axioms _root_.klMinTree875_t2_c1936
+#print axioms _root_.klMinTree875_t2_c1937
+#print axioms _root_.klMinTree875_t2_n1938
+#print axioms _root_.klMinTree875_t2_n1939
+#print axioms _root_.klMinTree875_t2_n1940
+#print axioms _root_.klMinTree875_t2_p222
+#print axioms _root_.klMinTree875_t2_p22
+#print axioms _root_.klMinTree875_t2_p2
+#print axioms _root_.klMinTree875_t2
+#print axioms _root_.klMinTree875_t2_ok
+
+/-!
+## 303. `BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT`
+-/
+
+theorem verify303_master_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 536870912 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 536870912 ≤ C.x i₀) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 79334 → C.K ≠ 47468 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 5867 → C.K ≤ 79334 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 1967 → C.K ≤ 190536 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 34 → C.K ≤ 10781273 → ∀ i, C.t i = 1) :=
+  _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff_rotation_and_two_pow_twenty_nine_master
+
+#print axioms verify303_master_capstone_raw
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terrasStep
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terrasIter
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terrasSymb
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_0
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_1
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_2
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_3
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_4
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_5
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_6
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_7
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_8
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_9
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_10
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_11
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_12
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_13
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_14
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Sub_15
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.t8Hier
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terras8Drop
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terrasStep_eq_compStepPM
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terrasIter_eq_compIterPM
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terras8Step_eq
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.terras8Drop_sound
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree_sound
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.valley_block_clear_of_terrasTree
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree_step_even
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree_step_even_prune
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree_step_odd
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree_step_odd_prune
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.log2_55_bounds
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.log3_55_bounds
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birk53_rotation_sum_le
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birk53_perturbed_sum_le
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff53_cycle_log_gap_bound
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.m_wave_cycle_log_gap_bound
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff53_no_cycle_le_79334_of_valley_ge_2pow30
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff53_no_cycle_le_111201_ne_79335_of_valley_ge_2pow30
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff53_no_cycle_le_79334_ne_47468_of_valley_ge_2pow29
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.three_x_plus_one_valley_ge_536870912
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.mCycle_valley_ge_536870912
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.three_x_plus_one_le_79334_ne_47468_only_one
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.mCycle_le_79334_ne_47468_all_one_zero_pnt
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.m_wave_farey_step
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.three_x_plus_one_m_le_5867_le_79334_only_one
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.three_x_plus_one_m_le_1967_le_190536_only_one
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.three_x_plus_one_m_le_34_le_10781273_only_one
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.mCycle_m_le_34_le_10781273_all_one_zero_pnt
+#print axioms _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.birkhoff_rotation_and_two_pow_twenty_nine_master
+
+/-!
+## 304. `ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder`
+-/
+
+theorem verify304_l2_criticality_lq_reduction_and_phase_transition_raw :
+    (_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi 1 = 1 ∧
+     _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi 2 = 1 ∧
+     (∀ q : ℝ, 1 < q → q < 2 → _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi q < 1) ∧
+     (∀ q : ℝ, 2 < q → 1 < _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi q)) ∧
+    (∀ n : ℕ,
+      (_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment (n + 1) 2 -
+        _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment n 2 =
+        (8 / 15 : ℝ) * _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensCross n) ∧
+      (_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment (n + 1) 2 -
+        _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment n 2 =
+        (3 / 5 : ℝ) * _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.shellL2 n) ∧
+      (_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensCross n =
+        (9 / 8 : ℝ) * _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.shellL2 n)) ∧
+    (∀ {x y q : ℝ}, 0 ≤ x → 0 ≤ y → 1 ≤ q → q ≤ 2 →
+      (x + y) ^ q ≤ x ^ q + y ^ q + ((2 : ℝ) ^ q - 2) * (x * y) ^ (q / 2)) ∧
+    (∀ {C : ℝ}, (∀ n : ℕ, _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.shellL2 n ≤ C) →
+      ∀ {q : ℝ}, 1 < q → q < 2 → ∀ n : ℕ,
+        _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment n q ≤
+          max (1 : ℝ) (((1 - (2 : ℝ) ^ (1 - q)) / (1 - _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi q)) * ((9 / 8 : ℝ) * C) ^ (q / 2))) ∧
+    ((∀ m : ℕ, 1 ≤ m →
+        _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.constructiveConeMass 3 m ≤
+          _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate ^ m ∧
+        _root_.TwoPowerFourierTransferTerrasCramerDualityAndKMinFivePrimeTier.cramerFourierRate ^ m < ((946506 : ℝ) / 1000000) ^ m) ∧
+      Filter.Tendsto (_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.constructiveConeMass 3) Filter.atTop (nhds 0)) ∧
+    (∀ a : ℕ, 4 ≤ a → ∀ m : ℕ, 1 ≤ m →
+      1 / 2 + 1 / (4 * Real.sqrt (m : ℝ)) ≤ _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.constructiveConeMass a m ∧
+      _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.geomPeakMass m ≤
+        _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.constructiveConeMass a m) :=
+  ⟨_root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi_criticality,
+   _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_l2_increment_eq_shell,
+   fun hx hy hq1 hq2 => _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.sub_parallelogram_rpow_le hx hy hq1 hq2,
+   fun {_} hC {_} hq1 hq2 n => _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_lq_uniform_bound_of_shellL2_bound hC hq1 hq2 n,
+   _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.cone_mass_phase_transition_at_four.2.1,
+   _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.cone_mass_phase_transition_at_four.2.2.1⟩
+
+#print axioms verify304_l2_criticality_lq_reduction_and_phase_transition_raw
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrMeasure_inv2_mul_eq
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrMeasure_three_mul_add_one_eq_half
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensRhs
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensCross
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.shellL2
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_nonneg
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensRhs_nonneg
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_zero_eval
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensMoment_zero
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_mean_eq_one
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_recurrence
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensRhs_fibers
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDensRhs_moment_eq
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrCharFun_sum_norm_sq_eq
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.zmod_three_dvd_iff_val_mod3
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrCharFun_sum_norm_sq_succ
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_l2_increment_eq_shell
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.lyapunovPhi_criticality
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_one_exact
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.sub_parallelogram_rpow_le
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_lq_contraction_of_shellL2
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.syrDens_lq_uniform_bound_of_shellL2_bound
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.constructiveConeMass
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.geomPeakMass
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.centralBinom_div_four_pow_ge
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.cone_mass_phase_transition_at_four
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.w172R1
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.w172End
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.witness_d172_s1166
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.w176R1
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.w176End
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.witness_d176_s1193
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.four_z_witness_44pt_176
+#print axioms _root_.ThreeAdicL2CriticalityShellToLqReductionAndFortyFourPointLadder.three_adic_l2_criticality_shell_to_lq_reduction_and_44pt_ladder_master
+
+/-!
+## 305. `ValleyTwoPowThirtyPartOneZeroPNT`
+-/
+
+theorem verify305_w29_br_1011000_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536870939 2187 4586471666 = true :=
+  _root_.ValleyTwoPowThirtyPartOneZeroPNT.w29_br_1011000
+
+#print axioms verify305_w29_br_1011000_raw
+#print axioms _root_.ValleyTwoPowThirtyPartOneZeroPNT.w29_br_1011000
+
+/-!
+## 306. `ValleyTwoPowThirtyPartTwoZeroPNT`
+-/
+
+theorem verify306_w29_part2_branches_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871067 729 1528824253 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871003 729 1528824071 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871163 729 1528824527 = true :=
+  ⟨_root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011001,
+   _root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011010,
+   _root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011111⟩
+
+#print axioms verify306_w29_part2_branches_raw
+#print axioms _root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011001
+#print axioms _root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011010
+#print axioms _root_.ValleyTwoPowThirtyPartTwoZeroPNT.w29_br_1011111
+
+/-!
+## 307. `UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT`
+-/
+
+theorem verify307_master_capstone_raw :
+    (∀ a : ℕ, 551 ≤ a → a ≤ 599 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ 250 → _root_.UnboundedNineToTwelveAndTwoHundredOddStepDirectZeroPNT.SyrOddCycleAny a b k → False) ∧
+      (∀ m : ℕ, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, 1 ≤ C.K → C.K ≤ 250 → False)) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 61 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 62 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 63 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ C.t ⟨0, C.hm⟩ ∈ [5, 7, 17, 25, 37, 55, 41, 61, 91]) ∨
+      (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 64 →
+      C.t ⟨0, C.hm⟩ = 1 ∨
+      (a = 3 ∧ b = -1 ∧ (C.t ⟨0, C.hm⟩ = 5 ∨ C.t ⟨0, C.hm⟩ = 7)) ∨
+      (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3)) ∨
+      (a = 181 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 27 ∨ C.t ⟨0, C.hm⟩ = 611 ∨
+        C.t ⟨0, C.hm⟩ = 35 ∨ C.t ⟨0, C.hm⟩ = 99))) ∧
+    (∀ a, 3 ≤ a → a ≤ 1501 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 65 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 76 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 77 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 78 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ C.t ⟨0, C.hm⟩ ∈ [1, 3, 13, 33, 83, 17, 43, 27])) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 79 → C.t ⟨0, C.hm⟩ = 1) ∧
+    (∀ a, 5 ≤ a → a ≤ 31 → a % 2 = 1 → ∀ b : ℤ, b = 1 ∨ b = -1 →
+      ∀ m, ∀ C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle a b m, C.K = 80 →
+      C.t ⟨0, C.hm⟩ = 1 ∨ (a = 5 ∧ b = 1 ∧ (C.t ⟨0, C.hm⟩ = 1 ∨ C.t ⟨0, C.hm⟩ = 3))) :=
+  _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixty_one_to_sixty_five_and_five_fifty_one_to_five_ninety_nine_master
+
+#print axioms verify307_master_capstone_raw
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSixtyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSixtyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSixtyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSixtySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSixtyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredEightyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredEightyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredEightyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredEightySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredEightyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetyOne_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetyThree_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetyFive_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetySeven_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetyNine_x_pm_one_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyOne_to_fiveHundredSixtyNine_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredSeventyOne_to_fiveHundredEightyNine_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredNinetyOne_to_fiveHundredNinetyNine_le_250_empty
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.fiveHundredFiftyOne_to_fiveHundredNinetyNine_le_250_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyOne_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyTwo_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyThree_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyFour_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyFive_odd_step_3_to_1501_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyOne_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyTwo_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyThree_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyFour_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixtyFive_odd_step_axbMCycle_3_to_1501
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventySix_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventySeven_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventyEight_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventyNine_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_eighty_odd_step_5_to_31_complete
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventySix_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventySeven_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventyEight_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_seventyNine_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_eighty_odd_step_axbMCycle_5_to_31
+#print axioms _root_.UnboundedSixtyOneToSixtyFiveAndFiveFiftyOneToFiveNinetyNineDirectZeroPNT.unbounded_sixty_one_to_sixty_five_and_five_fifty_one_to_five_ninety_nine_master
+
+/-!
+## 308. `KrasikovLagariasEightySevenFiveCheckZeroA`
+-/
+
+theorem verify308_checkZeroA_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 0 _root_.klMinTree875_t0_p000 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 9 _root_.klMinTree875_t0_p001 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 18 _root_.klMinTree875_t0_p002 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 3 _root_.klMinTree875_t0_p010 = true :=
+  _root_.klMinTree875_checkZeroA
+
+#print axioms verify308_checkZeroA_raw
+#print axioms _root_.klMinTree875_checkZeroA
+
+/-!
+## 309. `KrasikovLagariasEightySevenFiveCheckZeroB`
+-/
+
+theorem verify309_checkZeroB_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 12 _root_.klMinTree875_t0_p011 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 21 _root_.klMinTree875_t0_p012 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 6 _root_.klMinTree875_t0_p020 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 15 _root_.klMinTree875_t0_p021 = true :=
+  _root_.klMinTree875_checkZeroB
+
+#print axioms verify309_checkZeroB_raw
+#print axioms _root_.klMinTree875_checkZeroB
+
+/-!
+## 310. `KrasikovLagariasEightySevenFiveCheckZeroC`
+-/
+
+theorem verify310_checkZeroC_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 24 _root_.klMinTree875_t0_p022 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 1 _root_.klMinTree875_t0_p100 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 10 _root_.klMinTree875_t0_p101 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 19 _root_.klMinTree875_t0_p102 = true :=
+  _root_.klMinTree875_checkZeroC
+
+#print axioms verify310_checkZeroC_raw
+#print axioms _root_.klMinTree875_checkZeroC
+
+/-!
+## 311. `KrasikovLagariasEightySevenFiveCheckZeroD`
+-/
+
+theorem verify311_checkZeroD_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 4 _root_.klMinTree875_t0_p110 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 13 _root_.klMinTree875_t0_p111 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 22 _root_.klMinTree875_t0_p112 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 7 _root_.klMinTree875_t0_p120 = true :=
+  _root_.klMinTree875_checkZeroD
+
+#print axioms verify311_checkZeroD_raw
+#print axioms _root_.klMinTree875_checkZeroD
+
+/-!
+## 312. `KrasikovLagariasEightySevenFiveCheckZeroE`
+-/
+
+theorem verify312_checkZeroE_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 16 _root_.klMinTree875_t0_p121 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 25 _root_.klMinTree875_t0_p122 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 2 _root_.klMinTree875_t0_p200 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 11 _root_.klMinTree875_t0_p201 = true :=
+  _root_.klMinTree875_checkZeroE
+
+#print axioms verify312_checkZeroE_raw
+#print axioms _root_.klMinTree875_checkZeroE
+
+/-!
+## 313. `KrasikovLagariasEightySevenFiveCheckZeroF`
+-/
+
+theorem verify313_checkZeroF_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 20 _root_.klMinTree875_t0_p202 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 5 _root_.klMinTree875_t0_p210 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 14 _root_.klMinTree875_t0_p211 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 23 _root_.klMinTree875_t0_p212 = true :=
+  _root_.klMinTree875_checkZeroF
+
+#print axioms verify313_checkZeroF_raw
+#print axioms _root_.klMinTree875_checkZeroF
+
+/-!
+## 314. `KrasikovLagariasEightySevenFiveCheckZeroG`
+-/
+
+theorem verify314_checkZeroG_raw :
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 8 _root_.klMinTree875_t0_p220 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 17 _root_.klMinTree875_t0_p221 = true ∧
+    _root_.klMinCheckSub0 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 77716 3 27 26 _root_.klMinTree875_t0_p222 = true :=
+  _root_.klMinTree875_checkZeroG
+
+#print axioms verify314_checkZeroG_raw
+#print axioms _root_.klMinTree875_checkZeroG
+
+/-!
+## 315. `KrasikovLagariasEightySevenFiveCheckTwoA`
+-/
+
+theorem verify315_checkTwoA_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 0 _root_.klMinTree875_t2_p000 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 9 _root_.klMinTree875_t2_p001 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 18 _root_.klMinTree875_t2_p002 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 3 _root_.klMinTree875_t2_p010 = true :=
+  _root_.klMinTree875_checkTwoA
+
+#print axioms verify315_checkTwoA_raw
+#print axioms _root_.klMinTree875_checkTwoA
+
+/-!
+## 316. `KrasikovLagariasEightySevenFiveCheckTwoB`
+-/
+
+theorem verify316_checkTwoB_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 12 _root_.klMinTree875_t2_p011 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 21 _root_.klMinTree875_t2_p012 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 6 _root_.klMinTree875_t2_p020 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 15 _root_.klMinTree875_t2_p021 = true :=
+  _root_.klMinTree875_checkTwoB
+
+#print axioms verify316_checkTwoB_raw
+#print axioms _root_.klMinTree875_checkTwoB
+
+/-!
+## 317. `KrasikovLagariasEightySevenFiveCheckTwoC`
+-/
+
+theorem verify317_checkTwoC_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 24 _root_.klMinTree875_t2_p022 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 1 _root_.klMinTree875_t2_p100 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 10 _root_.klMinTree875_t2_p101 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 19 _root_.klMinTree875_t2_p102 = true :=
+  _root_.klMinTree875_checkTwoC
+
+#print axioms verify317_checkTwoC_raw
+#print axioms _root_.klMinTree875_checkTwoC
+
+/-!
+## 318. `KrasikovLagariasEightySevenFiveCheckTwoD`
+-/
+
+theorem verify318_checkTwoD_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 4 _root_.klMinTree875_t2_p110 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 13 _root_.klMinTree875_t2_p111 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 22 _root_.klMinTree875_t2_p112 = true :=
+  _root_.klMinTree875_checkTwoD
+
+#print axioms verify318_checkTwoD_raw
+#print axioms _root_.klMinTree875_checkTwoD
+
+/-!
+## 319. `ValleyTwoPowThirtyPartThreeZeroPNT`
+-/
+
+theorem verify319_w29_part3_branches_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536870983 729 1528824014 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871079 729 1528824287 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871143 729 1528824469 = true :=
+  ⟨_root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100010,
+   _root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100101,
+   _root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100111⟩
+
+#print axioms verify319_w29_part3_branches_raw
+#print axioms _root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100010
+#print axioms _root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100101
+#print axioms _root_.ValleyTwoPowThirtyPartThreeZeroPNT.w29_br_1100111
+
+/-!
+## 320. `ValleyTwoPowThirtyPartFourZeroPNT`
+-/
+
+theorem verify320_w29_br_1100110_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871015 2187 4586472314 = true :=
+  _root_.ValleyTwoPowThirtyPartFourZeroPNT.w29_br_1100110
+
+#print axioms verify320_w29_br_1100110_raw
+#print axioms _root_.ValleyTwoPowThirtyPartFourZeroPNT.w29_br_1100110
+
+/-!
+## 321. `KrasikovLagariasEightySevenFiveCheckTwoE`
+-/
+
+theorem verify321_checkTwoE_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 7 _root_.klMinTree875_t2_p120 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 16 _root_.klMinTree875_t2_p121 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 25 _root_.klMinTree875_t2_p122 = true :=
+  _root_.klMinTree875_checkTwoE
+
+#print axioms verify321_checkTwoE_raw
+#print axioms _root_.klMinTree875_checkTwoE
+
+/-!
+## 322. `KrasikovLagariasEightySevenFiveCheckTwoF`
+-/
+
+theorem verify322_checkTwoF_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 2 _root_.klMinTree875_t2_p200 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 11 _root_.klMinTree875_t2_p201 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 20 _root_.klMinTree875_t2_p202 = true :=
+  _root_.klMinTree875_checkTwoF
+
+#print axioms verify322_checkTwoF_raw
+#print axioms _root_.klMinTree875_checkTwoF
+
+/-!
+## 323. `KrasikovLagariasEightySevenFiveCheckTwoG`
+-/
+
+theorem verify323_checkTwoG_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 5 _root_.klMinTree875_t2_p210 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 14 _root_.klMinTree875_t2_p211 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 23 _root_.klMinTree875_t2_p212 = true :=
+  _root_.klMinTree875_checkTwoG
+
+#print axioms verify323_checkTwoG_raw
+#print axioms _root_.klMinTree875_checkTwoG
+
+/-!
+## 324. `KrasikovLagariasEightySevenFiveCheckTwoH`
+-/
+
+theorem verify324_checkTwoH_raw :
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 8 _root_.klMinTree875_t2_p220 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 17 _root_.klMinTree875_t2_p221 = true ∧
+    _root_.klMinCheckSub2 _root_.klMinTree875_t0 _root_.klMinTree875_t2 100000 29705 142591 3 27 26 _root_.klMinTree875_t2_p222 = true :=
+  _root_.klMinTree875_checkTwoH
+
+#print axioms verify324_checkTwoH_raw
+#print axioms _root_.klMinTree875_checkTwoH
+
+/-!
+## 325. `KrasikovLagariasEightySevenFivePiOneBound` (HEADLINE: World-Record `γ = 7/8 = 0.875`)
+-/
+
+theorem verify325_piOne_seven_eighths_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 7 ≤ C * (_root_.piOne X) ^ 8 :=
+  _root_.piOne_lower_bound_seven_eighths_nat
+
+theorem verify325_piOne_seven_eighths_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((7 : ℝ) / 8) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_seven_eighths_real
+
+theorem verify325_piOne_eighty_seven_nat_raw :
+    ∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 87 ≤ C * (_root_.piOne X) ^ 100 :=
+  _root_.piOne_lower_bound_eighty_seven_hundredths_nat
+
+theorem verify325_piOne_eighty_seven_real_raw :
+    ∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((87 : ℝ) / 100) ≤ (_root_.piOne X : ℝ) :=
+  _root_.piOne_lower_bound_eighty_seven_hundredths_real
+
+theorem verify325_master_ladder_081_to_0875_raw :
+    (∀ x, x ≤ 100 → _root_.piOne x = x) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 81 ≤ C * (_root_.piOne X) ^ 100) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (81 / 100 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 41 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (41 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 21 ≤ C * (_root_.piOne X) ^ 25) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (21 / 25 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 17 ≤ C * (_root_.piOne X) ^ 20) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (17 / 20 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 213 ≤ C * (_root_.piOne X) ^ 250) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (213 / 250 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 43 ≤ C * (_root_.piOne X) ^ 50) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ (43 / 50 : ℝ) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 87 ≤ C * (_root_.piOne X) ^ 100) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((87 : ℝ) / 100) ≤ (_root_.piOne X : ℝ)) ∧
+    (∃ C : ℕ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X → X ^ 7 ≤ C * (_root_.piOne X) ^ 8) ∧
+    (∃ c : ℝ, 0 < c ∧ ∀ X : ℕ, 1 ≤ X → c * (X : ℝ) ^ ((7 : ℝ) / 8) ≤ (_root_.piOne X : ℝ)) :=
+  _root_.krasikov_lagarias_eighty_seven_five_pi_one_master
+
+#print axioms verify325_piOne_seven_eighths_nat_raw
+#print axioms verify325_piOne_seven_eighths_real_raw
+#print axioms verify325_piOne_eighty_seven_nat_raw
+#print axioms verify325_piOne_eighty_seven_real_raw
+#print axioms verify325_master_ladder_081_to_0875_raw
+#print axioms _root_.klMinTree875_t0_check
+#print axioms _root_.klMinTree875_t2_check
+#print axioms _root_.piOne_lower_bound_seven_eighths_nat
+#print axioms _root_.piOne_lower_bound_seven_eighths_real
+#print axioms _root_.piOne_lower_bound_eighty_seven_hundredths_nat
+#print axioms _root_.piOne_lower_bound_eighty_seven_hundredths_real
+#print axioms _root_.krasikov_lagarias_eighty_seven_five_pi_one_master
+
+/-!
+## 326. `ValleyTwoPowThirtyPartFiveZeroPNT`
+-/
+
+theorem verify326_w29_part5_branches_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871119 729 1528824401 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536870959 729 1528823945 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871023 729 1528824127 = true :=
+  ⟨_root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110011,
+   _root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110100,
+   _root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110110⟩
+
+#print axioms verify326_w29_part5_branches_raw
+#print axioms _root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110011
+#print axioms _root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110100
+#print axioms _root_.ValleyTwoPowThirtyPartFiveZeroPNT.w29_br_1110110
+
+/-!
+## 327. `ValleyTwoPowThirtyPartSixZeroPNT`
+-/
+
+theorem verify327_w29_br_1110111_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871151 2187 4586473475 = true :=
+  _root_.ValleyTwoPowThirtyPartSixZeroPNT.w29_br_1110111
+
+#print axioms verify327_w29_br_1110111_raw
+#print axioms _root_.ValleyTwoPowThirtyPartSixZeroPNT.w29_br_1110111
+
+/-!
+## 328. `ValleyTwoPowThirtyPartSevenZeroPNT`
+-/
+
+theorem verify328_w29_part7_branches_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536870943 729 1528823899 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871135 729 1528824446 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536870975 729 1528823990 = true :=
+  ⟨_root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111000,
+   _root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111011,
+   _root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111100⟩
+
+#print axioms verify328_w29_part7_branches_raw
+#print axioms _root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111000
+#print axioms _root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111011
+#print axioms _root_.ValleyTwoPowThirtyPartSevenZeroPNT.w29_br_1111100
+
+/-!
+## 329. `ValleyTwoPowThirtyPartEightZeroPNT`
+-/
+
+theorem verify329_w29_br_1111001_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871071 2187 4586472791 = true :=
+  _root_.ValleyTwoPowThirtyPartEightZeroPNT.w29_br_1111001
+
+#print axioms verify329_w29_br_1111001_raw
+#print axioms _root_.ValleyTwoPowThirtyPartEightZeroPNT.w29_br_1111001
+
+/-!
+## 330. `ValleyTwoPowThirtyPartNineZeroPNT`
+-/
+
+theorem verify330_w29_br_1111101_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871103 2187 4586473064 = true :=
+  _root_.ValleyTwoPowThirtyPartNineZeroPNT.w29_br_1111101
+
+#print axioms verify330_w29_br_1111101_raw
+#print axioms _root_.ValleyTwoPowThirtyPartNineZeroPNT.w29_br_1111101
+
+/-!
+## 331. `ValleyTwoPowThirtyPartTenZeroPNT`
+-/
+
+theorem verify331_w29_br_1111110_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 21 256 536871039 2187 4586472517 = true :=
+  _root_.ValleyTwoPowThirtyPartTenZeroPNT.w29_br_1111110
+
+#print axioms verify331_w29_br_1111110_raw
+#print axioms _root_.ValleyTwoPowThirtyPartTenZeroPNT.w29_br_1111110
+
+/-!
+## 332. `ValleyTwoPowThirtyPartElevenZeroPNT`
+-/
+
+theorem verify332_w29_part11_branches_raw :
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 20 512 536871167 6561 6879710416 = true ∧
+    _root_.BirkhoffRotationCycleBoundAndTwoPowTwentyNineZeroPNT.checkTerrasBitTree 50 19 1024 536871423 19683 10319570545 = true :=
+  ⟨_root_.ValleyTwoPowThirtyPartElevenZeroPNT.w29_br_11111110,
+   _root_.ValleyTwoPowThirtyPartElevenZeroPNT.w29_br_111111110⟩
+
+#print axioms verify332_w29_part11_branches_raw
+#print axioms _root_.ValleyTwoPowThirtyPartElevenZeroPNT.w29_br_11111110
+#print axioms _root_.ValleyTwoPowThirtyPartElevenZeroPNT.w29_br_111111110
+
+/-!
+## 333. `SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT` (HEADLINE: `2^30` One-Billion Valley Floor & Unconditional ZERO-PNT `1 ≤ C.K ≤ 79,334`!)
+-/
+
+theorem verify333_valley_ge_one_billion_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m),
+      (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 1073741824 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m),
+      (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 1073741824 ≤ C.x i₀) :=
+  ⟨_root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_valley_ge_1073741824,
+   _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_valley_ge_1073741824⟩
+
+theorem verify333_le_79334_zero_pnt_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 79334 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 79334 → ∀ i, C.x i = 1) :=
+  ⟨_root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_le_79334_odd_steps_only_one,
+   _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_le_79334_odd_steps_all_one_zero_pnt⟩
+
+theorem verify333_master_capstone_raw :
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m) (i₀ : Fin m), (∀ i, C.t i₀ ≤ C.t i) → C.t i₀ ≠ 1 → 1073741824 ≤ C.t i₀) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m) (i₀ : Fin m), (∀ i, C.x i₀ ≤ C.x i) → C.x i₀ ≠ 1 → 1073741824 ≤ C.x i₀) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 79334 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.MCycle m), C.K ≤ 79334 → ∀ i, C.x i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), C.K ≤ 126802 → C.K ≠ 79335 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 3934 → C.K ≤ 190536 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 69 → C.K ≤ 10781273 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 13 → C.K ≤ 64497106 → ∀ i, C.t i = 1) ∧
+    (∀ {m : ℕ} (C : _root_.FiveAndSevenXOneTwoAndThreeCycles.AxbMCycle 3 1 m), m ≤ 9 → C.K ≤ 118212939 → ∀ i, C.t i = 1) :=
+  _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.seventy_nine_thousand_three_hundred_thirty_four_and_one_billion_master
+
+#print axioms verify333_valley_ge_one_billion_raw
+#print axioms verify333_le_79334_zero_pnt_raw
+#print axioms verify333_master_capstone_raw
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_valley_ge_1073741824
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_valley_ge_1073741824
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_le_79334_odd_steps_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_le_79334_odd_steps_all_iterates_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_le_79334_odd_steps_all_one_zero_pnt
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_le_111201_ne_79335_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_le_111201_ne_79335_all_one_zero_pnt
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_le_126802_ne_79335_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_le_126802_ne_79335_all_one_zero_pnt
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_m_le_3934_le_190536_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_m_le_69_le_10781273_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_m_le_13_le_64497106_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.three_x_plus_one_m_le_9_le_118212939_only_one
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.mCycle_m_le_9_le_118212939_all_one_zero_pnt
+#print axioms _root_.SeventyNineThousandThreeHundredThirtyFourOddStepAndOneBillionValleyZeroPNT.seventy_nine_thousand_three_hundred_thirty_four_and_one_billion_master
 end CollatzAudit
