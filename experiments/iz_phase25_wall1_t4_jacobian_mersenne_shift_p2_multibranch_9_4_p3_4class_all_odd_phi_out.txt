@@ -1,0 +1,70 @@
+======================================================================================
+[IZ1] PILLAR 1: 3-ADIC T_4-JACOBIAN 2^{v_min}, BARRIER #8, MERSENNE SHIFT, & V>=0..3
+======================================================================================
+
+--- [IZ1A] Exact 3-Adic T_4-Orbit Jacobian = 2^{v_min} at Fixed Point y_* = 1/(2^{v_min}-3) ---
+  V>=0: pi(k_* + 3^4) - pi(k_*) == 1 * 3^3 (mod 3^5) [EXACT!] -> NEUTRAL (1:1 lock!)
+  V>=1: pi(k_* + 3^4) - pi(k_*) == 2 * 3^3 (mod 3^5) [EXACT!] -> HYPERBOLIC (2x stretch)
+  V>=2: pi(k_* + 3^4) - pi(k_*) == 4 * 3^3 (mod 3^5) [EXACT!] -> HYPERBOLIC (4x stretch)
+  V>=3: pi(k_* + 3^4) - pi(k_*) == 8 * 3^3 (mod 3^5) [EXACT!] -> HYPERBOLIC (8x stretch)
+
+--- Barrier #8: Zero-Mean Pure T_4-Cosine Amplification (m_0 = 4 -> d = 1, 2, 3, p = 1/2) ---
+  SHIFT (V>=0): max pure T_4-cosine L^2 ratio: d=1:1.6622(w=1), d=2:1.6584(w=2), d=3:1.6594(w=2) > 1.64!
+  TRUE  (V>=1): max pure T_4-cosine L^2 ratio: d=1:1.6622(w=1), d=2:1.6510(w=2), d=3:1.6863(w=6) > 1.64!
+  V>=2        : max pure T_4-cosine L^2 ratio: d=1:1.6622(w=1), d=2:1.6436(w=2), d=3:1.6634(w=2) > 1.64!
+
+--- [IZ1B] Universal Mersenne a = 2^t - 1 L=4 SHIFT_a Blowup + a = 5, 9 Exact Certs ---
+  Mersenne a= 3 (t=2, p_c=1/ 2): L=4 exact collision W=    55, Z_4(p_c) >= 1 + 3.296e-03 > 1 => p_L2*(SHIFT_3) < 0.50000!
+  Mersenne a= 7 (t=3, p_c=1/ 4): L=4 exact collision W=   463, Z_4(p_c) >= 1 + 5.305e-03 > 1 => p_L2*(SHIFT_7) < 0.25000!
+  Mersenne a=15 (t=4, p_c=1/ 8): L=4 exact collision W=  3871, Z_4(p_c) >= 1 + 3.040e-03 > 1 => p_L2*(SHIFT_15) < 0.12500!
+  Mersenne a=31 (t=5, p_c=1/16): L=4 exact collision W= 31807, Z_4(p_c) >= 1 + 9.768e-04 > 1 => p_L2*(SHIFT_31) < 0.06250!
+  Mersenne a=63 (t=6, p_c=1/32): L=4 exact collision W=258175, Z_4(p_c) >= 1 + 2.174e-04 > 1 => p_L2*(SHIFT_63) < 0.03125!
+  Non-Mersenne certs: a=5 (L=4, W=187 => p_L2*(SHIFT_5) < 1/3), a=9 (L=5, W=8203 => p_L2*(SHIFT_9) < 1/5)!
+
+--- [IZ1C] V >= 0..3 Frequency-Band T4exc Split at p = 1/2 (m = 10 -> 11, 10/21 = 0.47619) ---
+  V>=0: sh(8..11)=[0.37195, 0.37313, 0.37593, 0.38016] | m=11 T4exc=-0.09603 (low=+0.4839, high=-0.5800, pos_frac=0.3701)
+  V>=1: sh(8..11)=[0.46592, 0.46666, 0.46739, 0.46817] | m=11 T4exc=-0.00802 (low=+0.6279, high=-0.6359, pos_frac=0.3987)
+  V>=2: sh(8..11)=[0.51792, 0.51926, 0.51794, 0.51855] | m=11 T4exc=+0.04236 (low=+0.7729, high=-0.7306, pos_frac=0.4273)
+  V>=3: sh(8..11)=[0.53489, 0.53494, 0.53381, 0.53215] | m=11 T4exc=+0.05596 (low=+0.7970, high=-0.7410, pos_frac=0.4278)
+  [IZ1] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[IZ2] PILLAR 2: MULTI-BRANCH 2-ADIC SELF-BOOTSTRAP UP TO 9/4 & J_a-CYCLE SIGN DUALITY
+======================================================================================
+
+--- [IZ2A] Multi-Branch 2-Adic Self-Bootstrap for x_max < C * x_min (ONLY 12 odd checks {3..25}!) ---
+  x_max < (201/100)*x_min (2.0100): depth=59, leaves= 2 (0 closures!), RIGOROUS x_min >= 5.149e+27 (93 bits) & K > 59!
+  x_max < (205/100)*x_min (2.0500): depth=60, leaves= 4 (0 closures!), RIGOROUS x_min >= 5.149e+27 (93 bits) & K > 60!
+  x_max < (213/100)*x_min (2.1300): depth=46, leaves= 8 (0 closures!), RIGOROUS x_min >= 1.008e+21 (70 bits) & K > 46!
+  x_max < (  9/  4)*x_min (2.2500): depth=42, leaves=64 (0 closures!), RIGOROUS x_min >= 7.558e+18 (63 bits) & K > 42!
+  DOUBLE FALSIFICATION PASS: Z_(2) cycle K=17, S=27 has x_min=104.0430 (> 25!) & x_max/x_min=2.171100 in (2.00, 2.25)!
+
+--- [IZ2B] Exact J_a-Cycle Sign-Duality Theorem (Unique a = 3 vs ALL odd a >= 5!) ---
+  Verified EXACT J_3(bsRat(w)) == bsRat(w_bar) across ALL 2026 nontrivial words S=2..10 (pos integer regime => J_3 > 0 ALWAYS!)
+    a=3, x0=  1 (S= 2, K= 1 -> K'= 1): J_3(1) =          2 (+2.00000)
+    a=3, x0= -5 (S= 3, K= 2 -> K'= 1): J_3(-5) =        4/5 (+0.80000)
+    a=3, x0=-17 (S=11, K= 7 -> K'= 4): J_3(-17) =  5296/1967 (+2.69243)
+    a=5, x0=  1 (S= 5, K= 2 -> K'= 3): J_5(1) =     -52/31 (-1.67742)
+    a=5, x0= 13 (S= 7, K= 3 -> K'= 4): J_5(13) =    -232/71 (-3.26761)
+    a=5, x0= 17 (S= 7, K= 3 -> K'= 4): J_5(17) =    -132/71 (-1.85915)
+  [IZ2] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[IZ3] PILLAR 3: GRAND 4-CLASS ALL-ODD-a Phi_a NOWHERE-DIFF THEOREM & M(n) 3-ADIC CHECK
+======================================================================================
+
+--- [IZ3A] Universal 4-Class Phi_a Formula (ALL 32 odd a in [3..65]) + 128-Case Proof ---
+  VERIFIED 100% across ALL 32 odd a in [3..65] and x=0..31: Phi_a(x) == -x + 2^t*u*psi_{a%8}(x%8) (mod 2^{t+3})!
+  Class a == 1 mod 8 (tbl=[0, 1, 2, 1, 4, 5, 2, 1]): 32-case max_v2 = 2 < 3 => |D_{r,k} - D_{r,1}|_2 >= |a-1|_2 / 4!
+  Class a == 3 mod 8 (tbl=[0, 3, 6, 3, 4, 3, 6, 7]): 32-case max_v2 = 2 < 3 => |D_{r,k} - D_{r,1}|_2 >= |a-1|_2 / 4!
+  Class a == 5 mod 8 (tbl=[0, 1, 2, 5, 4, 5, 2, 5]): 32-case max_v2 = 2 < 3 => |D_{r,k} - D_{r,1}|_2 >= |a-1|_2 / 4!
+  Class a == 7 mod 8 (tbl=[0, 7, 6, 3, 4, 7, 6, 7]): 32-case max_v2 = 2 < 3 => |D_{r,k} - D_{r,1}|_2 >= |a-1|_2 / 4!
+  GRAND 4-WAY EQUIVALENCE COMPLETE (ALL odd a >= 1): a = 1 <=> Phi_a diff <=> Phi_a^{-1} diff <=> J_a diff!
+
+--- [IZ3B] 3-Adic Distribution of v_3(M(n) - (-1)^{t_1(n)}) over n = 1..5000 (#1750 check) ---
+  Empirical fracs v=1..5: [0.6647, 0.2264, 0.0712, 0.0232, 0.0088] vs pure geometric 2/3^k: [0.6667, 0.2222, 0.0741, 0.0247, 0.0082] (NO hidden 3-adic signal!)
+  [IZ3] 100% ASSERTIONS PASSED!
+
+======================================================================================
+REPORT IZ COMPLETE — 100% ASSERTIONS PASSED in 0.09s (budget < 15.0s)!
+======================================================================================

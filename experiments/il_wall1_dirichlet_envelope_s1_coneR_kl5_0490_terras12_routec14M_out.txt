@@ -1,0 +1,38 @@
+============================================================================================================================
+REPORT IL: WALL 1 DIRICHLET ENVELOPE/S1/CONE-R, WALL 2 KL5 0.490 & CF ENGINE, [2^30..5.37B] t12 TERRAS, & 14M RC / d=+192!
+============================================================================================================================
+
+[IL1] WALL 1 BREAKTHROUGH: DIRICHLET DIAGONALIZATION, SHARP [3/5, 5/3] ENVELOPE, MONOTONIC S_1 REDUCTION, & CONE-R L_theta!
+  * Exact Shell Factorization F_m = A_m F_{m-1} (m=2..12): max_imprim=2.1e-16, max_sym=3.3e-16, max_env=1.1e-15, max_Gram_H3=8.9e-16!
+  * Sharp 1-Step [3/5, 5/3] Envelope (m=2..6 exact SVD): m=6 sigma_max^2=1.666172 (->5/3), sigma_min^2=0.600016 (->3/5), mean=1.000000!
+  * Multi-Step ||A_{6+d-1}...A_6||_2^2 (d=1..6): d=1:1.6519(root 1.6519) | d=2:1.8511(root 1.3606) | d=3:2.0827(root 1.2770) | d=4:2.2931(root 1.2306) | d=5:2.4751(root 1.1987) | d=6:2.6319(root 1.1750) | top x (d=3 mod 243)=[242, 1, 61, 15] (242 == -1!)
+  * NEW Monotonic S_1 2-Mode Reduction (E_m <= (4/3)||w_0||^2, m=2..12): ||w_0||^2 = 0.714286 (5/7) -> 0.661661 (m=7) -> 0.645060 (m=12, STRICTLY DECREASING!), |<w_0,w_1>|=0.462925, E_12=0.468941!
+    - Fourier l^p Spectrum M_p(12): M_1=321.75 (M_1(12)/M_1(11)=1.7049<sqrt3), M_2=0.468941, M_3=0.001288, M_4=0.000009!
+  * Cone-R L_theta Spectral Identity rho(L_theta) == 3^{-theta}/(2^{1-theta}-1) == kappa_{1-theta} (X_1/X_2 err<1e-8, dt=0.76s):
+    - th=-0.75:0.964428 | th=-0.50:0.947290 | th=-0.25:0.954774 | th=+0.00:1.000000 | th=+0.25:1.114467 | th=+0.50:1.393847 (min kappa_{3/2}=0.947290 @ -1/2; >1 for th>0 -> Sharp Dichotomy!)
+
+[IL2] WALL 2 BREAKTHROUGH: CF-TIGHT KL5/KL7 ENGINE (0.004%-0.007% LOSS), 5x+1 49/100=0.490 PASS, & v*_K CAPACITY BARRIER!
+  * CF-Convergent Params Verified in Exact Z: KL5 49/100 & 1/2 (p/q=339/146 < log2(5), 0.0072%/0.0060% loss) + KL7 3/10 (p/q=306/109 < log2(7), 0.0041% loss)!
+  * FIRST PURE-__int128 5x+1 KLMinTree5 49/100=0.490 PASS (0 fails, dt=4.12s): leaves=8,399,997 (stored=6,859,480, internal=2,099,999, d=[8..12]),
+    rmin=1.0003808, c=[8,000..5,764,894], min_slack=+1,363,532 (29.1x fewer checks / 28.5x fewer stored vs uniform K=12!)
+  * 3x+1 v*_K Capacity-Saturation Barrier (K=3..9, dt=0.33s): K=3:3^Kv*=5.8(a=0.53,10^2.4) | K=6:3^Kv*=77.4(a=0.66,10^8.7) | K=8:3^Kv*=97.5(a=0.52,10^10.9) | K=9:3^Kv*=198.7(a=0.54,10^13.5) -> D_u(x)=o(x/3^K)!
+
+[IL3] @cycles-4 COMPLETE [2^30..5.369B] TERRAS KERNEL BENCHMARK (W=30, W=31, & [4*2^30..5*2^30) CLOSING 5.214B ZERO-PNT!)
+  * Exact Identical-Sibling Decision-Tree Pruning (0 proof cost): t6:63->48(-23.8%, 20b) | t8:255->192(-24.7%, 26b) | t10:1023->763(-25.4%, 32b) | t12:4095->3015(-26.4%, 40b)
+  * Exact Full-Window checkTerrasBitTree Benchmarks (dt=0.32s, 0 fails, 0 dead-code rem=0 d<B hits!):
+    - W=29 [2^29..2^30)               : nodes=13,937,332 | leaves= 6,385,637 (3!|B= 4,256,445) | t8=12,669,495 (mx=41) | t10=11,241,250 (mx=37) | t12= 9,799,008 (mx=29)
+    - W=30 [2^30..2^31)               : nodes=26,708,606 | leaves=12,771,274 (3!|B= 8,514,829) | t8=24,179,367 (mx=51) | t10=20,801,077 (mx=41) | t12=18,317,421 (mx=34)
+    - W=31 [2^31..2^32)               : nodes=50,350,684 | leaves=23,642,078 (3!|B=15,760,613) | t8=49,271,608 (mx=55) | t10=40,353,851 (mx=44) | t12=34,017,289 (mx=37)
+    - W=30 [4*2^30..5*2^30) (>5.214B!): nodes=26,708,606 | leaves=12,771,274 (3!|B= 8,514,829) | t8=24,180,607 (mx=51) | t10=20,800,123 (mx=44) | t12=18,325,084 (mx=34)
+  * W=31 vs 4*W=29 DROP: nodes -9.7%, leaves -7.4% | t12 vs t8 on W=31: -31.0% calls, -12.5% ops | [4*2^30..5*2^30) clears 5.214B in ONLY 2.00x W=29!
+
+[IL4] FOURTEEN MILLION (14,000,004) ROUTE-C ([4,333,337..4,666,669], PURE B=23!), 48-PT d=+192, & DR [1,801..1,849]!
+  * [IL4A] FOURTEEN MILLION ROUTE-C [4,333,337..4,666,669] (166,667 mod = 1,000,002 cases, dt=1.787s -> [3..4,666,669] = 14,000,004 CASES / 2,333,334 ODD MOD!): 0 non-{1} & 0 {1}!
+    - Pure B=23/E=109 4-Stage SCALE75: 0 <=60, 13 (0.008%) 65, 164,663 (98.80%) 70, 1,991 (1.19%) 75, 0 > SCALE75!
+    - max CF a_i=13,173,267@a=4424663, max_e=947, max_q=3.861e+37@a=4421715, 21,749 primes + 144,918 comp (max_pf=1,555,553); max K_sm=25,860, max_br=9, max_T=1,850 (4360583x+1 (m=3)), max_st=27
+  * [IL4B] First Explicit 48-Pt d=+192 Witness (u1536 beam, S_8 lock-in 10/128, dt=1.12s):
+    - Primary S_1301 merge (o=822 = MIN_O[1301]+1, mod128=95, K=1280 delta=189.21427, c1-c2=192*3^822): r1=24,527,344,407,224,570,650,480,881,836,705,158,759,426,152,646,508,135,949,141,462,525,542,599,131,941,645,060,918,991,505,822,918,411,728,723,830,498,385,650,004,945,924,134,564,695,386,141,534,745,647,909,076,281,117,426,214,355,624,014,023,223,244,881,270,712,781,231,105,552,907,886,056,109,282,835,496,829,877,123,771,498,253,445,352,081,307,070,085,593,817,971,091,492,918,336,211,888,866,323,577,182,933,954,199,701,897,862,721,580,401,457,551,705,039,350,971,048,768,039,491,676,896,876,838,606,601,841,314,412,511
+    - Verified off=0 & off=2^1321 (tails=[(1, 0), (0, 0), (1, 0)]) | Tight MIN_O S_1308 (o=826==MIN_O[1308], mod128=103) also verified; 48-pt OLS ~ 6.6970*d + 13.9468!
+  * [IL4C] DR [1,801..1,849] (<= 250, dt=0.136s): 50/50 signs EMPTY (closing [21..1,849] = 1,830 signs!), max+=(585, '1837x+1(k=51,K=553)'), max-=(174, '1817x-1(k=139,K=1505)')
+
+ALL REPORT IL ASSERTIONS PASSED | wall = 9.52s, cpu = 23.83s (EXIT=0)

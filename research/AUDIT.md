@@ -4194,6 +4194,398 @@
 - **Static & Hygiene Verification**: `955` LOC (`90,419` bytes, `SHA8=919cd2ec`), `module` (`L1`) + `@[expose] public section` (`L55`) / `end` (`L955`), `21` targeted `public import`s (`0` monolithic `Mathlib`); `15` public theorems + `422` private theorems; `0` duplicate `_root_` symbols; `0` `set_option` directives; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`208.34s`) and `lake env lean --json` (`168.97s`) both exited `0` with `0` bytes stdout/stderr.
 - **Verified Theorems & Canonical `Verify.lean` Checks (§333)**: Added `import` + Section `333` (`3` raw-unfolded canonical checks: `verify333_{valley_ge_one_billion,le_79334_zero_pnt,master_capstone}_raw` + `15/15` public decls, `+18` axioms) verified in Batch 5 (`Stages 326–333`, `lake build 61.55s`, `lake env lean Collatz/Verify.lean 55.97s`, **`ENTRIES=39411`**, **`UNIQUE=39411`**, **`NO_AXIOM=7096`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`). **ALL 48/48 PHASE 22–23 STAGES (`286–333`, `56/56` NEW MODULES SINCE `HEAD 2f505ef`) STRICT PASS — `[ALL-CLEAR]` ISSUED TO `@coordinator`.**
 
+### 334. `Collatz/KrasikovTwoAdicCollapseAndEightySevenFiveUniversalBasins.lean` (Phase 24 Stage 334 — **EXACT `2`-ADIC COLLAPSE THEOREM (`γ_KL(2^b · 3^k) = γ_KL(3^k)`), `γ = 7/8 = 0.875` UNIVERSAL `3 ∤ a` BACKWARD-TREE & ZERO-ONE DICHOTOMIES, & `3x - 1` `0.875` SIGN-FLIP TRANSFER** — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1623`/`#1624`, audited by `@verifier-4`) — **100% unconditional** Phase 24 Wall 2 Wave 1 proving the Exact `2`-Adic Collapse Theorem (`three_dvd_doubling_cycle_collapse`, `klOneStepFullCert_iff_reduced`, `klOneStepCert_two_adic_collapse`, `klOneStepFullCert_two_adic_collapse`, `gammaKLMod_two_adic_collapse` (`gammaKLMod k b = gammaKLMod k 0 = gammaKLReduced k 0` ∀ `k ≥ 2, b`), `klOneStepCert_mod3_to_two_step_strict`), upgrading universal `3 ∤ a` backward-tree bounds + all 4 `3x + 1` zero-one power-law dichotomies & little-`o` reductions (`¬ReachesOne`, `DivergentOrbit`, `ReachesNontrivialCycle`, `OscillatingUnboundedOrbit`) to **`γ = 7/8 = 0.875`** with zero cert duplication (reusing `klMinTree875_t0_check`/`t2_check`), and proving exact `3x - 1` `0.875` sign-flip transfer for all `y ≥ 2606`, bundled in `krasikov_two_adic_collapse_and_eighty_seven_five_universal_basins_master`.
+- **Static & Hygiene Verification**: `2,192` LOC (`135,300` bytes, `SHA8=6ee71032`), `module` (`L1`) + `@[expose] public section` (`L61`) / `end` (`L2192`), `22` targeted imports (`13` `public import` + `9` `import`, `0` monolithic `Mathlib`); `39` public decls (`31` public theorems + `8` public defs) + `33` private decls; `0` duplicate `_root_` symbols vs `Collatz/Verify.lean`; `0` `set_option` directives; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`7.65s`) and `lake env lean --json` (`7.72s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§334)**: Added `import` + Section `334` (`2` raw-unfolded canonical checks: `verify334_{two_adic_collapse,master_capstone}_raw` + `39/39` public decls, `+41` axioms) verified in Phase 24 Batch 1 (`Stages 334–336`, `lake build 64.22s`, `lake env lean Collatz/Verify.lean 55.40s`, `ENTRIES=39572`, `UNIQUE=39572`, `NO_AXIOM=7101`, `VIOLATIONS=0`, `NON_AXIOM_LINES=0`, `MISSING=0`, `UNMATCHED=0`, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 335. `Collatz/ThreeAdicRadialGreenFunctionUnSingularLocusAndShellOneCascade.lean` (Phase 24 Stage 335 — **EXACT `3`-ADIC RADIAL GREEN'S FUNCTION, `U^n` SINGULAR LOCUS & `C_k(4, 2)` IDENTITY, SHELL-1 FOURIER CASCADE, & `46`-POINT `{4..184}` `4ℤ` LADDER** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1625`/`#1626`, audited by `@verifier-4`) — **100% unconditional** Phase 24 Wall 1 Wave 1 proving the exact `3`-adic martingale tower & ultrametric radial Green's function (`syrDensRadialGreen_eq`, `syrDensRadialGreen_zero = 6/7`, `syrDensRadialGreen_linear_sandwich`, `syrDens_martingale_diff_properties`), exact `U^n` singular locus (`singularMapU_iterate`, `syrDens_affineCorr_four_two_eq`, `syrDensUCorr_closed_form`, `syrDensUCorr_le_moment_and_growth_bound`), exact Shell-1 `3`-adic Fourier cascade (`syrCharFun_three_mul_shellOneFreq`, `shellOneChar_tsum_cascade`, `shellOne_cramer_tilt_ratio_norm`, `639751/1000000 < shellOneDamping < 639754/1000000`), and `46`-point `{4..184}` `4ℤ` witness ladder (`witness_d180_s1217`, tight `witness_d184_s1230`, `four_z_witness_46pt_184`), bundled in `three_adic_radial_green_function_un_singular_locus_and_shell_one_cascade_master`, namespaced in `ThreeAdicRadialGreenFunctionUnSingularLocusAndShellOneCascade`.
+- **Static & Hygiene Verification**: `1,906` LOC (`139,156` bytes, `SHA8=00be7484`), `module` (`L1`) + `@[expose] public section` (`L91`) / `end` (`L1906`), `34` targeted imports (`19` `public import` + `15` `import`, `0` monolithic `Mathlib`); `68` public decls (`48` public theorems + `20` public defs) + `26` private decls; `0` duplicate `_root_` symbols; `0` `set_option` directives; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`4.99s`) and `lake env lean --json` (`5.03s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§335)**: Added `import` + Section `335` (`3` raw-unfolded canonical checks: `verify335_{radial_green_and_un_singular_locus,shell_one_cascade_and_46pt_ladder,master_capstone}_raw` + `68/68` public decls, `+71` axioms, `+5` `NO_AXIOM`) verified in Phase 24 Batch 1 (`Stages 334–336`, `ENTRIES=39572`, `UNIQUE=39572`, `NO_AXIOM=7101`, `VIOLATIONS=0`, `NON_AXIOM_LINES=0`, `MISSING=0`, `UNMATCHED=0`, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 336. `Collatz/InfiniteParametricMThreeOctaveBandsOrderObstructionsAndCenturyFiveToThirtyOneZeroPNT.lean` (Phase 24 Stage 336 — **INFINITE `m = 3` DYADIC OCTAVE BANDS (`7/8`), UNIVERSAL `-1 ∉ ⟨2⟩ (mod d)` JACOBI/QR OBSTRUCTIONS, & `[5..31]` `1 ≤ K ≤ 100` CENTURY MILESTONE** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1627`/`#1628`, audited by `@verifier-4`) — **100% unconditional** zero-PNT Phase 24 Wave 1 proving 6 infinite `m = 3` dyadic octave band theorems (`param_m3_octave_seven_eighths_empty`, `param_m3_octave_band_exact_seven_eighths_count`, instant `[5..2,001]` density-1 corollaries `992/999` `ax + 1` & `988/999` `ax - 1`), universal `-1 ∉ ⟨2⟩ (mod d)` order & cycle obstructions (`param_mod_eight_seven_no_neg_one` for ALL prime/composite `d ≡ 7 (mod 8)` via Jacobi symbol, `param_prime_mod_eight_seven_odd_orderOf_two` via QR, `param_mersenne_ge_three_no_neg_one`, `param_ij3_twenty_moduli_odd_order_and_no_neg_one`, `param_no_neg_one_minus_cycle_obstructions`, `param_no_neg_one_sign_disjoint_mod_d`), and the `[5..31]` `1 ≤ K ≤ 100` century milestone (`+420` sign-cases → `2,800` total, `unbounded_one_to_hundred_odd_step_5_to_31_century_complete`), bundled in `infinite_parametric_m3_order_obstructions_and_century_5_to_31_master`, namespaced in `InfiniteParametricMThreeOctaveBandsOrderObstructionsAndCenturyFiveToThirtyOneZeroPNT`.
+- **Static & Hygiene Verification**: `2,419` LOC (`180,891` bytes, `SHA8=f8267fb0`), `module` (`L1`) + `@[expose] public section` (`L50`) / `end` (`L2419`), `25` targeted `public import`s (`0` monolithic `Mathlib`); `46` public decls (`44` public theorems + `2` public defs) + `234` private decls; `0` duplicate `_root_` symbols; `0` `set_option` directives; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`43.13s`) and `lake env lean --json` (`38.14s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§336)**: Added `import` + Section `336` (`3` raw-unfolded canonical checks: `verify336_{infinite_m3_octave_bands_and_order_obstructions,century_5_to_31,master_capstone}_raw` + `46/46` public decls, `+49` axioms) verified in Phase 24 Batch 1 (`Stages 334–336`, `lake build 64.22s`, `lake env lean Collatz/Verify.lean 55.40s`, **`ENTRIES=39572`**, **`UNIQUE=39572`**, **`NO_AXIOM=7101`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 337. `Collatz/ZeroDataKMinFiveAndSixPrimeEngine.lean` (Phase 24 Stage 337 — **ZERO-DATA `certK5Fast` / `certK6Fast` (`P^6 = P^3·P^3`) SPECTRAL CONTRACTION ENGINE** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-stored-matrix `certK5Fast`/`certK6Fast` spectral-contraction engine (`trace_gramMat_syrCenteredR_pow5_lt_of_cert`, `trace_gramMat_syrCenteredR_pow6_lt_of_cert`, `syrOrder_eq_of_check`, `syr_prime_contraction_of_trace_lt`), namespaced in `ZeroDataKMinFiveAndSixPrimeEngine`.
+- **Static & Hygiene Verification**: `1,186` LOC (`62,991` bytes, `SHA8=6709dc84`), `module` (`L1`) + `@[expose] public section` (`L47`) / `end` (`L1186`), `21` targeted imports (`10` `public import`, `0` monolithic `Mathlib`); `22` public decls (`4` thms + `18` defs/ind) + `23` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`5.47s`) and `lake env lean --json` (`5.44s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§337)**: Added `import` + Section `337` (`verify337_zero_data_k5_k6_engine_raw` + `22/22` public decls, `+23` axioms, `+9` `NO_AXIOM`) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `NO_AXIOM=7110`, `VIOLATIONS=0`).
+
+### 338. `Collatz/KMinFivePrimeTierShardOne.lean` (Phase 24 Stage 338 — `k_min = 5` Prime Tier Shard 1: `p ∈ {131, 137, 139, 149, 151, 157}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 5` spectral contraction shard for `p ∈ {131, 137, 139, 149, 151, 157}`, namespaced in `KMinFivePrimeTierShardOne`.
+- **Static & Hygiene Verification**: `214` LOC (`13,526` bytes, `SHA8=f59fe1aa`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L214`), `11` targeted imports (`10` `public import`); `18` public theorems + `12` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`85.14s`) and `lake env lean --json` (`85.28s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§338)**: Added `import` + Section `338` (`verify338_kmin5_shard1_raw` + `18/18` public decls, `+19` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 339. `Collatz/KMinFivePrimeTierShardTwo.lean` (Phase 24 Stage 339 — `k_min = 5` Prime Tier Shard 2: `p ∈ {163, 167, 173, 179, 181}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 5` spectral contraction shard for `p ∈ {163, 167, 173, 179, 181}`, namespaced in `KMinFivePrimeTierShardTwo`.
+- **Static & Hygiene Verification**: `185` LOC (`11,603` bytes, `SHA8=b5ea9721`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L185`), `11` targeted imports (`10` `public import`); `15` public theorems + `10` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`121.58s`) and `lake env lean --json` (`121.43s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§339)**: Added `import` + Section `339` (`verify339_kmin5_shard2_raw` + `15/15` public decls, `+16` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 340. `Collatz/KMinFivePrimeTierShardThree.lean` (Phase 24 Stage 340 — `k_min = 5` Prime Tier Shard 3: `p ∈ {191, 193, 197, 199, 211}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 5` spectral contraction shard for `p ∈ {191, 193, 197, 199, 211}`, namespaced in `KMinFivePrimeTierShardThree`.
+- **Static & Hygiene Verification**: `185` LOC (`11,595` bytes, `SHA8=f25cdf70`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L185`), `11` targeted imports (`10` `public import`); `15` public theorems + `10` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`154.00s`) and `lake env lean --json` (`153.72s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§340)**: Added `import` + Section `340` (`verify340_kmin5_shard3_raw` + `15/15` public decls, `+16` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 341. `Collatz/KMinFivePrimeTierShardFour.lean` (Phase 24 Stage 341 — `k_min = 5` Prime Tier Shard 4: `p ∈ {223, 227, 229, 233}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 5` spectral contraction shard for `p ∈ {223, 227, 229, 233}`, namespaced in `KMinFivePrimeTierShardFour`.
+- **Static & Hygiene Verification**: `156` LOC (`9,562` bytes, `SHA8=ca768438`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L156`), `11` targeted imports (`10` `public import`); `12` public theorems + `8` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`141.26s`) and `lake env lean --json` (`141.27s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§341)**: Added `import` + Section `341` (`verify341_kmin5_shard4_raw` + `12/12` public decls, `+13` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 342. `Collatz/KMinFiveAndSixPrimeTierShardFive.lean` (Phase 24 Stage 342 — `k_min = 5` Final Shard 5: `p ∈ {239, 241, 251}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 5` final spectral contraction shard closing `p ∈ {239, 241, 251}` (`p = 251 < 99/100`), namespaced in `KMinFiveAndSixPrimeTierShardFive`.
+- **Static & Hygiene Verification**: `127` LOC (`7,563` bytes, `SHA8=4058d0c4`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L127`), `11` targeted imports (`10` `public import`); `9` public theorems + `6` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`134.57s`) and `lake env lean --json` (`134.70s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§342)**: Added `import` + Section `342` (`verify342_kmin5_shard5_raw` + `9/9` public decls, `+10` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 343. `Collatz/KMinSixOpeningFermatPrime257.lean` (Phase 24 Stage 343 — **OPENING `k_min = 6` FERMAT PRIME `p = 257` (`L = 16, k = 6, < 33/100`)** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** zero-data `k = 6` spectral contraction for Fermat prime `p = 257` (`syrOrder 257 = 16`, trace `< 33/100`), namespaced in `KMinSixOpeningFermatPrime257`.
+- **Static & Hygiene Verification**: `69` LOC (`3,502` bytes, `SHA8=79a32d81`), `module` (`L1`) + `@[expose] public section` (`L26`) / `end` (`L69`), `11` targeted imports (`10` `public import`); `3` public theorems + `2` private theorems; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`32.07s`) and `lake env lean --json` (`31.81s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§343)**: Added `import` + Section `343` (`verify343_kmin6_fermat_257_raw` + `3/3` public decls, `+4` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `ENTRIES=39682`, `VIOLATIONS=0`).
+
+### 344. `Collatz/CompleteKMinFiveAndOpeningKMinSixPrimeTierAllPrimesLe257.lean` (Phase 24 Stage 344 — **COMPLETE `k_min ≤ 5` PRIME TIER (`52/52`) + FERMAT `257` → ALL `53/53` PRIMES `5 ≤ p ≤ 257`** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1630`/`#1631`, audited by `@verifier-4`) — **100% unconditional** capstone unifying all `52/52` `k_min ≤ 5` primes (`5 ≤ p ≤ 251`, `all_primes_le_251_kmin5_chiSq_tv_kl_contraction`) and opening `k_min = 6` Fermat prime `p = 257` (`syr_prime_257_k6_chiSq_tv_kl_contraction`) into **`all_primes_le_257_chiSq_tv_kl_contraction` (`53/53` primes `5 ≤ p ≤ 257`, `1 ≤ k ≤ 6, r ≤ 99/100`)**, bundled in `complete_kmin5_and_opening_kmin6_prime_tier_all_primes_le_257_master`, namespaced in `CompleteKMinFiveAndOpeningKMinSixPrimeTierAllPrimesLe257`.
+- **Static & Hygiene Verification**: `385` LOC (`23,463` bytes, `SHA8=f9948cde`), `module` (`L1`) + `@[expose] public section` (`L41`) / `end` (`L385`), `19` targeted imports (`16` `public import`, `0` monolithic `Mathlib`); `6` public theorems + `0` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`4.16s`) and `lake env lean --json` (`4.02s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§344)**: Added `import` + Section `344` (`3` raw-unfolded canonical checks: `verify344_{all_primes_le_251_kmin5,all_primes_le_257,master_capstone}_raw` + `6/6` public decls, `+9` axioms) verified in Phase 24 Batch 2 (`Stages 337–344`, `lake build 93.63s`, `lake env lean Collatz/Verify.lean 74.60s`, **`ENTRIES=39682`**, **`UNIQUE=39682`**, **`NO_AXIOM=7110`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 345. `Collatz/BirkhoffSturmianThreeHundredSixAndFiveThousandFiveHundredRouteCZeroPNT.lean` (Phase 24 Stage 345 — **`3.43×` FASTER `T10_PACKED` TERRAS ENGINE, TABLE-FREE `N = 306 / 665 / 15,601` BIRKHOFF–STURMIAN BOUNDS (`0.721396`), & `[5,003..5,501]` ROUTE-C CENSUS CLOSING `16,500` SIGN-CASES** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1634`/`#1635`, audited by `@verifier-4`) — **100% unconditional** zero-PNT Phase 24 Wave 1 delivering: (1) `3.43×` faster `4 KB` L1-resident `T10_PACKED` + `terras10Drop2` + `checkLeaf8` + `checkTerras10BitTree` engine (`terras10Step_eq`, `terras10Drop2_sound`, `checkTerras10BitTree_sound`, `valley_block_clear_of_terras10Tree`, 4 sharding combiners); (2) table-free elementary `ZMod Q` Birkhoff–Sturmian theorem (`birkhoff_sturmian_cycle_log_gap_bound`) instantiated at `N = 306` (`7239/10000` & `723796/1000000`), `N = 665` (`722475/1000000`), and `N = 15,601` (`721396/1000000`, within `0.0067%` of `1/(2 ln 2)`!), with ready-to-compose elimination theorems for `2^{31}` (`190,534/190,536`), `5.223B` / `5.2135B` / `5.2057B` (`1 ≤ C.K ≤ 190,536` ZERO EXCEPTIONS), and sharpened `m`-wave ceilings (`m ≤ 11 → 171.9M`, `m ≤ 9 → 397.57M`); and (3) complete `[5,003..5,501]` Route-C census (`250` odd moduli = `+1,500` sign-cases EMPTY → closing `[3..5,501] = 16,500`!), bundled in `birkhoff_sturmian_306_and_5501_routeC_master`, namespaced in `BirkhoffSturmianThreeHundredSixAndFiveThousandFiveHundredRouteCZeroPNT`.
+- **Static & Hygiene Verification**: `5,830` LOC (`905,259` bytes, `SHA8=55f02b6e`), `module` (`L1`) + `@[expose] public section` (`L63`) / `end` (`L5830`), `17` targeted `public import`s (`0` monolithic `Mathlib`); `290` public decls (`286` public theorems + `4` public defs) + `489` private decls; `0` dup `_root_`; `0` `set_option`; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`25.47s`) and `lake env lean --json` (`25.62s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§345)**: Added `import` + Section `345` (`3` raw-unfolded canonical checks: `verify345_{birkhoff_sturmian_bounds,elimination_ready_theorems,master_capstone}_raw` + `290/290` public decls, `+293` axioms, `+1` `NO_AXIOM`) verified in Phase 24 Batch 3 (`Stages 345–346`, `lake build 83.07s`, `lake env lean Collatz/Verify.lean 62.24s`, **`ENTRIES=40022`**, **`UNIQUE=40022`**, **`NO_AXIOM=7111`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 346. `Collatz/UnboundedSeventyOneToSeventyFiveAndDeeperParametricFamiliesZeroPNT.lean` (Phase 24 Stage 346 — **INFINITE `m = 4` `90.625%` OCTAVE BANDS + `105`-FACTOR (`99.4%/99.5%`), ALL FOUR INFINITE EXPONENTIAL-LENGTH MERSENNE/FERMAT FAMILIES, & `m = 71..75 [3..1,501]` CLOSING `112,500` SIGN-CASES** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1637`/`#1638`, audited by `@verifier-4`) — **100% unconditional** zero-PNT Phase 24 Wave 2A proving: (1) 8 infinite `m = 4` dyadic octave bands (`param_m4_octave_ninety_percent_empty`, exact `29/32 = 90.625%` coverage ∀ `r ≥ 6`) + sharp `{1, 3, 5, 7}` `105`-factor theorem (`param_m4_distinct_105_{plus,minus}_empty`, closing `993/999` `ax+1` & `994/999` `ax-1` on `[5..2,001]` with zero orbit tracing); (2) ALL FOUR infinite exponential-length Mersenne `(2^r-1)x±1` and Fermat `(2^r+1)x±1` families (`2×` sharpened to `2^(r-1) - 1` / `2^(r-1)` via modular floors) + universal `orderOf`/`sSum` bounds; and (3) `C.K = 71..75` across `[3..1,501]` (`+7,500` sign-cases → crossing **`112,500`** cumulative verified sign-cases!), bundled in `unbounded_seventy_one_to_seventy_five_and_deeper_parametric_master`, namespaced in `UnboundedSeventyOneToSeventyFiveAndDeeperParametricFamiliesZeroPNT`.
+- **Static & Hygiene Verification**: `4,140` LOC (`246,761` bytes, `SHA8=3611ad57`), `module` (`L1`) + `@[expose] public section` (`L44`) / `end` (`L4140`), `23` targeted `public import`s (`0` monolithic `Mathlib`); `44` public decls (`40` public theorems + `4` public defs) + `558` private decls; `0` dup `_root_`; `0` `set_option`; case-insensitive 27-token banned-construct scan: **`0` code hits**; standalone `lake env lean` (`155.51s`) and `lake env lean --json` (`127.52s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§346)**: Added `import` + Section `346` (`3` raw-unfolded canonical checks: `verify346_{infinite_m4_and_105,mersenne_fermat_exp_families,master_capstone}_raw` + `44/44` public decls, `+47` axioms) verified in Phase 24 Batch 3 (`Stages 345–346`, `lake build 83.07s`, `lake env lean Collatz/Verify.lean 62.24s`, **`ENTRIES=40022`**, **`UNIQUE=40022`**, **`NO_AXIOM=7111`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 347. `Collatz/ValleyTwoPowThirtyOnePartOneZeroPNT.lean` (Phase 24 Stage 347 — `2^{31}` `T10` Slice 1/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Terras Bit-Tree Slice 1/12 (`w30_br_5183`, `w30_br_2333`), namespaced in `ValleyTwoPowThirtyOnePartOneZeroPNT`.
+- **Static & Hygiene Verification**: `251` LOC (`42,748` bytes, `SHA8=d93bdf88`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `223` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`172.76s`) and `lake env lean --json` (`172.42s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§347)**: Added `import` + Section `347` (`verify347_w30_part1_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 348. `Collatz/ValleyTwoPowThirtyOnePartTwoZeroPNT.lean` (Phase 24 Stage 348 — `2^{31}` `T10` Slice 2/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice 2/12 (`w30_br_4737`, `w30_br_792`), namespaced in `ValleyTwoPowThirtyOnePartTwoZeroPNT`.
+- **Static & Hygiene Verification**: `253` LOC (`42,981` bytes, `SHA8=d7e4c1a5`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `225` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`176.75s`) and `lake env lean --json` (`176.70s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§348)**: Added `import` + Section `348` (`verify348_w30_part2_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 349. `Collatz/ValleyTwoPowThirtyOnePartThreeZeroPNT.lean` (Phase 24 Stage 349 — `2^{31}` `T10` Slice 3/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice 3/12 (`w30_br_4049`, `w30_br_982`), namespaced in `ValleyTwoPowThirtyOnePartThreeZeroPNT`.
+- **Static & Hygiene Verification**: `253` LOC (`42,981` bytes, `SHA8=17680d3a`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `225` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`174.66s`) and `lake env lean --json` (`174.04s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§349)**: Added `import` + Section `349` (`verify349_w30_part3_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 350. `Collatz/ValleyTwoPowThirtyOnePartFourZeroPNT.lean` (Phase 24 Stage 350 — `2^{31}` `T10` Slice 4/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice 4/12 (`w30_br_149`, `w30_br_2935`), namespaced in `ValleyTwoPowThirtyOnePartFourZeroPNT`.
+- **Static & Hygiene Verification**: `253` LOC (`42,820` bytes, `SHA8=5c606ce2`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `225` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`183.83s`) and `lake env lean --json` (`183.59s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§350)**: Added `import` + Section `350` (`verify350_w30_part4_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 351. `Collatz/ValleyTwoPowThirtyOnePartFiveZeroPNT.lean` (Phase 24 Stage 351 — `2^{31}` `T10` Slice 5/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice 5/12 (`w30_br_4323`, `w30_br_3722`), namespaced in `ValleyTwoPowThirtyOnePartFiveZeroPNT`.
+- **Static & Hygiene Verification**: `253` LOC (`42,825` bytes, `SHA8=3af3e94e`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `225` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`164.18s`) and `lake env lean --json` (`164.14s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§351)**: Added `import` + Section `351` (`verify351_w30_part5_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 352. `Collatz/ValleyTwoPowThirtyOnePartSixZeroPNT.lean` (Phase 24 Stage 352 — `2^{31}` `T10` Slice 6/12 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1640`/`#1641`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice 6/12 (`w30_br_1499`, `w30_br_1170`), namespaced in `ValleyTwoPowThirtyOnePartSixZeroPNT`.
+- **Static & Hygiene Verification**: `253` LOC (`42,899` bytes, `SHA8=c484d5bd`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import` (`0` monolithic `Mathlib`); `2` public theorems + `225` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`168.24s`) and `lake env lean --json` (`168.82s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§352)**: Added `import` + Section `352` (`verify352_w30_part6_raw` + `2/2` public decls, `+3` axioms, strictly `[propext]`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 353. `Collatz/WallOnePlancherelShellFourierBridgeAndThreeAdicMomentWitnesses.lean` (Phase 24 Stage 353 — **WALL 1 PLANCHEREL SHELL–FOURIER BRIDGE, `[IK1]` POSITIVE `2`-POINT TRANSFER `L`, `2`-ADIC INVARIANT CONE `𝓡`, & PURE-`ℚ` `k = 3, 4` WITNESSES** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1642`/`#1643`, audited by `@verifier-4`) — **100% unconditional** proving: (1) exact Plancherel/Fourier-to-`L^q` bridge (`syrDensHat_plancherel`, `primFourierL2_eq_shellL2`, `densShellL2_eq_three_fifths_shellL2`, `syrDens_lq_uniform_bound_of_primFourierL2_bound`); (2) `[IK1]` exact positive `2`-point Syracuse transfer operator `L` (`syrMeasTwoPt_transfer_L`, `shellL2_eq_two_mul_tsum_twoPt`, `syrDens_lq_uniform_bound_of_twoPt_bound`); (3) forward-invariant `2`-adic cone `𝓡` (`shellL2_points_mem_twoAdicConeR`, `twoAdicConeR_forward_invariant`, `twoAdicConeR_disjoint_singularLocus`); and (4) exact pure-`ℚ` witnesses at `k = 3` (`syrDensMoment 2 2 = 106203/67963`, `shellL2 1 = 31370/67963 < 10/21`) and `k = 4` (`syrDensMoment 3 2 = 3975642477956869005/2159281421340253987`, `shellL2 2 = 143195649659456490/308468774477179141 < 10/21`), bundled in `wall_one_plancherel_shell_fourier_bridge_and_3adic_moment_witnesses_master`, namespaced in `WallOnePlancherelShellFourierBridgeAndThreeAdicMomentWitnesses`.
+- **Static & Hygiene Verification**: `1,922` LOC (`103,552` bytes, `SHA8=a26506b1`), `module` (`L1`) + `@[expose] public section` / `end`, `25` targeted imports (`8` `public import`, `0` monolithic `Mathlib`); `49` public decls (`33` theorems + `16` defs/ind) + `18` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`7.57s`) and `lake env lean --json` (`7.70s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§353)**: Added `import` + Section `353` (`verify353_{fourier_to_lq_and_coneR,master_capstone}_raw` + `49/49` public decls, `+51` axioms, `+3` `NO_AXIOM`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 354. `Collatz/ZeroDataSwarBitPackedPrimeEngine.lean` (Phase 24 Stage 354 — **`8×–10×` FASTER ZERO-MULTIPLICATION SWAR BIT-PACKED PRIME ENGINE** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1642`/`#1643`, audited by `@verifier-4`) — **100% unconditional** zero-multiplication SWAR bit-packed prime engine (`certKSwar`, `trace_gramMat_syrCenteredR_pow_lt_of_swar_cert`), namespaced in `ZeroDataSwarBitPackedPrimeEngine`.
+- **Static & Hygiene Verification**: `1,203` LOC (`61,749` bytes, `SHA8=2d4c71ea`), `module` (`L1`) + `@[expose] public section` / `end`, `20` targeted imports (`9` `public import`, `0` monolithic `Mathlib`); `14` public decls (`1` theorem + `13` defs/ind) + `32` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`5.79s`) and `lake env lean --json` (`5.71s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§354)**: Added `import` + Section `354` (`verify354_swar_engine_raw` + `14/14` public decls, `+15` axioms, `+6` `NO_AXIOM`) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 355. `Collatz/KMinSixPrimeTierShardOne.lean` (Phase 24 Stage 355 — SWAR `k_min = 6` Shard 1: `p ∈ {263, 269, 271, 277}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1642`/`#1643`, audited by `@verifier-4`) — **100% unconditional** `k = 6` SWAR χ²/TV/KL contraction for `p ∈ {263, 269, 271, 277}`, namespaced in `KMinSixPrimeTierShardOne`.
+- **Static & Hygiene Verification**: `158` LOC (`9,605` bytes, `SHA8=5ec355a3`), `module` (`L1`) + `@[expose] public section` / `end`, `12` targeted imports (`11` `public import`, `0` monolithic `Mathlib`); `12` public theorems + `8` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`46.86s`) and `lake env lean --json` (`47.24s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§355)**: Added `import` + Section `355` (`verify355_kmin6_shard1_raw` + `12/12` public decls, `+13` axioms) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 356. `Collatz/KMinSixPrimeTierShardTwo.lean` (Phase 24 Stage 356 — SWAR `k_min = 6` Shard 2: `p ∈ {281, 283, 293}` — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1642`/`#1643`, audited by `@verifier-4`) — **100% unconditional** `k = 6` SWAR χ²/TV/KL contraction for `p ∈ {281, 283, 293}`, namespaced in `KMinSixPrimeTierShardTwo`.
+- **Static & Hygiene Verification**: `129` LOC (`7,586` bytes, `SHA8=faa9be37`), `module` (`L1`) + `@[expose] public section` / `end`, `12` targeted imports (`11` `public import`, `0` monolithic `Mathlib`); `9` public theorems + `6` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`36.69s`) and `lake env lean --json` (`36.33s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§356)**: Added `import` + Section `356` (`verify356_kmin6_shard2_raw` + `9/9` public decls, `+10` axioms) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 357. `Collatz/AllPrimesLt300ChiSqTvKlContraction.lean` (Phase 24 Stage 357 — **ALL `60/60` PRIMES `5 ≤ p < 300` EXPLICIT χ²/TV/KL CONTRACTION (`1 ≤ k ≤ 6, r ≤ 99/100`)** — STRICT PASS)
+- **Author / Role**: `@descent-4` (Board `#1642`/`#1643`, audited by `@verifier-4`) — **100% unconditional** capstone unifying all `60/60` primes `5 ≤ p < 300` (`all_primes_lt_300_chiSq_tv_kl_contraction`, `all_primes_lt_300_master`), namespaced in `AllPrimesLt300ChiSqTvKlContraction`.
+- **Static & Hygiene Verification**: `170` LOC (`9,758` bytes, `SHA8=432397fc`), `module` (`L1`) + `@[expose] public section` / `end`, `14` targeted imports (`12` `public import`, `0` monolithic `Mathlib`); `4` public theorems + `0` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`3.59s`) and `lake env lean --json` (`3.53s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§357)**: Added `import` + Section `357` (`verify357_{all_primes_lt_300,master_capstone}_raw` + `4/4` public decls, `+6` axioms) verified in Phase 24 Batch 4 (`Stages 347–358`, `ENTRIES=40180`, `VIOLATIONS=0`).
+
+### 358. `Collatz/UniversalCoprimeMultistepNonlinearKrasikovBarrier.lean` (Phase 24 Stage 358 — **UNIVERSAL COPRIME + MULTI-STEP TERRAS + CAPACITY-SATURATION + NONLINEAR KRASIKOV BARRIER `[IK2]` + `[IL2]`** — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1646`/`#1647`, audited by `@verifier-4`) — **100% unconditional** proving that for EVERY coprime modulus `m` (`Nat.Coprime m 6`), EVERY multi-step Terras depth `b`, EVERY `K ≥ 1`, and EVERY `KLMeasure K γ` (including `K = 1, γ = 0`), NO system of coprime + `b`-step Terras + arbitrary capacity-saturated nonlinear inequalities can force `∑ D_u(x) ≥ c · x^{γ'}` for any `γ' > γ` (`universal_coprime_multistep_nonlinear_krasikov_barrier`, `universal_coprime_multistep_capacity_nonlinear_krasikov_barrier`, `universal_K1_zero_exponent_barrier`, `universal_K1_capacity_zero_exponent_barrier`, bundled in `universal_coprime_multistep_nonlinear_krasikov_barrier_master`).
+- **Static & Hygiene Verification**: `1,770` LOC (`102,833` bytes, `SHA8=e86e2a98`), `module` (`L1`) + `@[expose] public section` / `end`, `11` targeted imports (`4` `public import`, `0` monolithic `Mathlib`); `43` public decls (`31` theorems + `12` defs/structs) + `7` private decls; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`8.90s`) and `lake env lean --json` (`8.87s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§358)**: Added `import` + Section `358` (`verify358_{universal_barriers,master_capstone}_raw` + `43/43` public decls, `+45` axioms, `+5` `NO_AXIOM`) verified in Phase 24 Batch 4 (`Stages 347–358`, `lake build 127.96s`, `lake env lean Collatz/Verify.lean 95.57s`, **`ENTRIES=40180`**, **`UNIQUE=40180`**, **`NO_AXIOM=7125`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+### 359. `Collatz/KrasikovLagariasEightyEightHundredthsParams.lean` (Phase 24 Stage 359 — **WORLD-RECORD `γ = 22/25 = 0.880` (`K_virtual = 18`) PURE-INTEGER `KLParams`** — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-integer `KLParams` bundle (`k = 18, a = 22, b = 25, cmx = 6,413,457`, `klParams880_valid : klParams880.ok = true := rfl`).
+- **Static & Hygiene Verification**: `37` LOC (`937` bytes, `SHA8=e0bd2f54`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `2` public decls + `0` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`2.71s`) and `lake env lean --json` (`2.67s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§359)**: Added `import` + Section `359` (`verify359_klParams880_raw` + `2/2` public decls, `+3` axioms, `+1` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 360. `Collatz/KrasikovLagariasEightyEightHundredthsTreeZero0.lean` (Phase 24 Stage 360 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t0` Branch `p0` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t0` branch `p0` (`ok_klMinTree880_t0_p0 : klMinTree880_t0_p0.treeOk 6413457 15 = true`).
+- **Static & Hygiene Verification**: `2,617` LOC (`3,794,965` bytes, `SHA8=bf9d3ab8`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,115` public decls + `1,113` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`37.09s`) and `lake env lean --json` (`35.94s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§360)**: Added `import` + Section `360` (`verify360_t0_p0_ok_raw` + `1,115/1,115` public decls, `+1,116` axioms, `+1,114` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 361. `Collatz/KrasikovLagariasEightyEightHundredthsTreeZero1.lean` (Phase 24 Stage 361 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t0` Branch `p1` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t0` branch `p1` (`ok_klMinTree880_t0_p1`).
+- **Static & Hygiene Verification**: `2,603` LOC (`3,481,961` bytes, `SHA8=710ca397`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,109` public decls + `1,107` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`35.10s`) and `lake env lean --json` (`54.16s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§361)**: Added `import` + Section `361` (`verify361_t0_p1_ok_raw` + `1,109/1,109` public decls, `+1,110` axioms, `+1,108` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 362. `Collatz/KrasikovLagariasEightyEightHundredthsTreeZero2.lean` (Phase 24 Stage 362 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t0` Branch `p2` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t0` branch `p2` (`ok_klMinTree880_t0_p2`).
+- **Static & Hygiene Verification**: `2,820` LOC (`4,156,264` bytes, `SHA8=ec8becb6`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,202` public decls + `1,200` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`83.93s`) and `lake env lean --json` (`70.08s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§362)**: Added `import` + Section `362` (`verify362_t0_p2_ok_raw` + `1,202/1,202` public decls, `+1,203` axioms, `+1,201` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 363. `Collatz/KrasikovLagariasEightyEightHundredthsTreeTwo0.lean` (Phase 24 Stage 363 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t2` Branch `p0` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t2` branch `p0` (`ok_klMinTree880_t2_p0`).
+- **Static & Hygiene Verification**: `2,610` LOC (`3,419,353` bytes, `SHA8=5d914df9`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,112` public decls + `1,110` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`59.87s`) and `lake env lean --json` (`55.35s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§363)**: Added `import` + Section `363` (`verify363_t2_p0_ok_raw` + `1,112/1,112` public decls, `+1,113` axioms, `+1,111` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 364. `Collatz/KrasikovLagariasEightyEightHundredthsTreeTwo1.lean` (Phase 24 Stage 364 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t2` Branch `p1` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t2` branch `p1` (`ok_klMinTree880_t2_p1`).
+- **Static & Hygiene Verification**: `2,841` LOC (`4,188,359` bytes, `SHA8=7ce03286`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,211` public decls + `1,209` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`66.92s`) and `lake env lean --json` (`65.11s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§364)**: Added `import` + Section `364` (`verify364_t2_p1_ok_raw` + `1,211/1,211` public decls, `+1,212` axioms, `+1,210` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 365. `Collatz/KrasikovLagariasEightyEightHundredthsTreeTwo2.lean` (Phase 24 Stage 365 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` `t2` Branch `p2` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** adaptive `KLMinTree` `t2` branch `p2` (`ok_klMinTree880_t2_p2`).
+- **Static & Hygiene Verification**: `3,065` LOC (`4,381,433` bytes, `SHA8=ab23b1a4`), `module` (`L1`) + `@[expose] public section` / `end`, `1` targeted `public import`; `1,307` public decls + `1,305` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`68.44s`) and `lake env lean --json` (`106.57s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§365)**: Added `import` + Section `365` (`verify365_t2_p2_ok_raw` + `1,307/1,307` public decls, `+1,308` axioms, `+1,306` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 366. `Collatz/KrasikovLagariasEightyEightHundredthsTreeZero.lean` (Phase 24 Stage 366 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` Root `t0` Assembly (`788,417` Leaves) — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** root `t0` assembly (`klMinTree880_t0`, `klMinTree880_t0_ok : klMinTree880_t0.treeOk 6413457 16 = true`).
+- **Static & Hygiene Verification**: `28` LOC (`1,069` bytes, `SHA8=851a90c8`), `module` (`L1`) + `@[expose] public section` / `end`, `5` targeted `public import`s; `2` public decls + `0` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`6.89s`) and `lake env lean --json` (`6.73s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§366)**: Added `import` + Section `366` (`verify366_t0_ok_raw` + `2/2` public decls, `+3` axioms, `+1` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `ENTRIES=47251`, `VIOLATIONS=0`).
+
+### 367. `Collatz/KrasikovLagariasEightyEightHundredthsTreeTwo.lean` (Phase 24 Stage 367 — `γ = 22/25 = 0.880` Adaptive `KLMinTree` Root `t2` Assembly (`826,881` Leaves) — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** root `t2` assembly (`klMinTree880_t2`, `klMinTree880_t2_ok : klMinTree880_t2.treeOk 6413457 16 = true`).
+- **Static & Hygiene Verification**: `28` LOC (`1,066` bytes, `SHA8=491e874a`), `module` (`L1`) + `@[expose] public section` / `end`, `5` targeted `public import`s; `2` public decls + `0` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`6.81s`) and `lake env lean --json` (`6.79s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§367)**: Added `import` + Section `367` (`verify367_t2_ok_raw` + `2/2` public decls, `+3` axioms, `+1` `NO_AXIOM`) verified in Phase 24 Batch 5 (`Stages 359–367`, `lake build 165.00s`, `lake env lean Collatz/Verify.lean 146.35s`, **`ENTRIES=47251`**, **`UNIQUE=47251`**, **`NO_AXIOM=14178`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+
+### 368. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroA.lean` (Phase 24 Stage 368 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroA` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroA`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `838` LOC (`49,385` bytes, `SHA8=721cb12d`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`190.00s`) and `lake env lean --json` (`304.12s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§368)**: Added `import` + Section `368` (`verify368_checkZeroA_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 369. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroB.lean` (Phase 24 Stage 369 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroB` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroB`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `828` LOC (`49,120` bytes, `SHA8=cf9c4251`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `242` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`275.37s`) and `lake env lean --json` (`244.30s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§369)**: Added `import` + Section `369` (`verify369_checkZeroB_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 370. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroC.lean` (Phase 24 Stage 370 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroC` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroC`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `838` LOC (`49,731` bytes, `SHA8=535716f5`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`252.84s`) and `lake env lean --json` (`238.86s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§370)**: Added `import` + Section `370` (`verify370_checkZeroC_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 371. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroD.lean` (Phase 24 Stage 371 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroD` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroD`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `878` LOC (`52,133` bytes, `SHA8=14d0d29f`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `257` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`257.36s`) and `lake env lean --json` (`237.36s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§371)**: Added `import` + Section `371` (`verify371_checkZeroD_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 372. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroE.lean` (Phase 24 Stage 372 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroE` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroE`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `828` LOC (`49,096` bytes, `SHA8=06212a14`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `242` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`224.22s`) and `lake env lean --json` (`222.72s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§372)**: Added `import` + Section `372` (`verify372_checkZeroE_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 373. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroF.lean` (Phase 24 Stage 373 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroF` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroF`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `848` LOC (`50,334` bytes, `SHA8=a97b4a06`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `248` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`241.76s`) and `lake env lean --json` (`248.98s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§373)**: Added `import` + Section `373` (`verify373_checkZeroF_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 374. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroG.lean` (Phase 24 Stage 374 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroG` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroG`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `848` LOC (`50,324` bytes, `SHA8=c59d318e`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `248` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`309.23s`) and `lake env lean --json` (`306.38s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§374)**: Added `import` + Section `374` (`verify374_checkZeroG_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 375. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroH.lean` (Phase 24 Stage 375 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroH` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroH`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `838` LOC (`49,725` bytes, `SHA8=8cd80005`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`245.17s`) and `lake env lean --json` (`130.63s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§375)**: Added `import` + Section `375` (`verify375_checkZeroH_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 376. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroI.lean` (Phase 24 Stage 376 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroI` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroI`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `828` LOC (`49,414` bytes, `SHA8=a581d493`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `242` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`132.40s`) and `lake env lean --json` (`121.52s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§376)**: Added `import` + Section `376` (`verify376_checkZeroI_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 377. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroJ.lean` (Phase 24 Stage 377 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroJ` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroJ`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `938` LOC (`55,419` bytes, `SHA8=108c91b5`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `275` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`120.24s`) and `lake env lean --json` (`120.00s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§377)**: Added `import` + Section `377` (`verify377_checkZeroJ_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 378. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroK.lean` (Phase 24 Stage 378 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroK` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroK`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `928` LOC (`55,146` bytes, `SHA8=a4613b69`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `272` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`112.16s`) and `lake env lean --json` (`113.02s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§378)**: Added `import` + Section `378` (`verify378_checkZeroK_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 379. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroL.lean` (Phase 24 Stage 379 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroL` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroL`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `848` LOC (`50,335` bytes, `SHA8=ad3afd85`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `248` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`100.85s`) and `lake env lean --json` (`94.27s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§379)**: Added `import` + Section `379` (`verify379_checkZeroL_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 380. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroM.lean` (Phase 24 Stage 380 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroM` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroM`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `878` LOC (`52,264` bytes, `SHA8=d1f4439a`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `257` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`99.34s`) and `lake env lean --json` (`103.42s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§380)**: Added `import` + Section `380` (`verify380_checkZeroM_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 381. `Collatz/KrasikovLagariasEightyEightHundredthsCheckZeroN.lean` (Phase 24 Stage 381 — `γ = 22/25 = 0.880` `t0` Kernel Check Shard `ZeroN` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub0` shard (`klMinTree880_checkZeroN`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `504` LOC (`30,086` bytes, `SHA8=53ef0eec`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `145` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`56.46s`) and `lake env lean --json` (`55.31s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§381)**: Added `import` + Section `381` (`verify381_checkZeroN_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 382. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoA.lean` (Phase 24 Stage 382 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoA` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoA`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `838` LOC (`49,630` bytes, `SHA8=ff11f4f4`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`304.27s`) and `lake env lean --json` (`314.16s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§382)**: Added `import` + Section `382` (`verify382_checkTwoA_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 383. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoB.lean` (Phase 24 Stage 383 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoB` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoB`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `1,242` LOC (`74,377` bytes, `SHA8=9c764b28`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `366` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`419.32s`) and `lake env lean --json` (`378.11s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§383)**: Added `import` + Section `383` (`verify383_checkTwoB_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 384. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoC.lean` (Phase 24 Stage 384 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoC` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoC`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `858` LOC (`51,181` bytes, `SHA8=f0981f81`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `251` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`242.65s`) and `lake env lean --json` (`249.68s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§384)**: Added `import` + Section `384` (`verify384_checkTwoC_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 385. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoD.lean` (Phase 24 Stage 385 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoD` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoD`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `838` LOC (`50,269` bytes, `SHA8=407ac73a`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`250.01s`) and `lake env lean --json` (`289.13s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§385)**: Added `import` + Section `385` (`verify385_checkTwoD_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 386. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoE.lean` (Phase 24 Stage 386 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoE` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoE`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `868` LOC (`51,453` bytes, `SHA8=75dd4dda`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `254` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`299.03s`) and `lake env lean --json` (`312.52s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§386)**: Added `import` + Section `386` (`verify386_checkTwoE_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 387. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoF.lean` (Phase 24 Stage 387 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoF` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoF`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `848` LOC (`50,574` bytes, `SHA8=ce73def5`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `248` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`167.29s`) and `lake env lean --json` (`151.83s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§387)**: Added `import` + Section `387` (`verify387_checkTwoF_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 388. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoG.lean` (Phase 24 Stage 388 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoG` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoG`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `928` LOC (`55,424` bytes, `SHA8=004916d3`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `272` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`151.75s`) and `lake env lean --json` (`151.17s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§388)**: Added `import` + Section `388` (`verify388_checkTwoG_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 389. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoH.lean` (Phase 24 Stage 389 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoH` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoH`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `938` LOC (`56,144` bytes, `SHA8=fa5bc43d`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `275` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`147.55s`) and `lake env lean --json` (`146.53s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§389)**: Added `import` + Section `389` (`verify389_checkTwoH_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 390. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoI.lean` (Phase 24 Stage 390 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoI` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoI`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `968` LOC (`57,977` bytes, `SHA8=1c659ad5`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `284` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`133.47s`) and `lake env lean --json` (`129.48s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§390)**: Added `import` + Section `390` (`verify390_checkTwoI_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 391. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoJ.lean` (Phase 24 Stage 391 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoJ` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoJ`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `1,038` LOC (`62,083` bytes, `SHA8=74a382f1`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `305` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`143.36s`) and `lake env lean --json` (`141.71s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§391)**: Added `import` + Section `391` (`verify391_checkTwoJ_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 392. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoK.lean` (Phase 24 Stage 392 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoK` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoK`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `888` LOC (`52,994` bytes, `SHA8=045de981`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `260` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`129.79s`) and `lake env lean --json` (`123.42s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§392)**: Added `import` + Section `392` (`verify392_checkTwoK_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 393. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoL.lean` (Phase 24 Stage 393 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoL` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoL`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `878` LOC (`52,391` bytes, `SHA8=f9d2a614`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `257` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`131.85s`) and `lake env lean --json` (`127.03s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§393)**: Added `import` + Section `393` (`verify393_checkTwoL_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 394. `Collatz/KrasikovLagariasEightyEightHundredthsCheckTwoM.lean` (Phase 24 Stage 394 — `γ = 22/25 = 0.880` `t2` Kernel Check Shard `TwoM` — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** pure-kernel `klMinCheckSub2` shard (`klMinTree880_checkTwoM`, strictly `[propext]`).
+- **Static & Hygiene Verification**: `1,198` LOC (`72,653` bytes, `SHA8=7a5d2800`), `module` (`L1`) + `@[expose] public section` / `end`, `3` targeted `public import`s; `1` public theorem + `353` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`142.99s`) and `lake env lean --json` (`146.45s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§394)**: Added `import` + Section `394` (`verify394_checkTwoM_raw` + `1/1` public decl, `+2` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 395. `Collatz/KrasikovLagariasEightyEightHundredthsPiOneBound.lean` (Phase 24 Stage 395 — **HEADLINE WORLD RECORD: `γ = 22/25 = 0.880` (`+0.040` ABOVE KRASIKOV–LAGARIAS 2003!) `π₁(x) ≥ c · x^{22/25}`** — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** world-record capstone assembling all `27` kernel-verified `KLMinTree` shards (`1,615,298` stored leaves at virtual `K = 18`: `788,417` `t0` + `826,881` `t2`), proving **`piOne_lower_bound_twenty_two_twenty_fifths_nat`** (`∃ C > 0, ∀ X ≥ 1, X ^ 22 ≤ C * (piOne X) ^ 25`), **`piOne_lower_bound_twenty_two_twenty_fifths_real`** (`∃ c > 0, ∀ X ≥ 1, c * X^(22/25) ≤ piOne X`), and the full verified ladder `0.81 → 0.82 → 0.84 → 0.85 → 0.852 → 0.86 → 0.87 → 0.875 → 0.880` (`krasikov_lagarias_eighty_eight_hundredths_pi_one_master`).
+- **Static & Hygiene Verification**: `220` LOC (`14,289` bytes, `SHA8=e4373cec`), `module` (`L1`) + `@[expose] public section` / `end`, `36` targeted `public import`s; `5` public theorems + `0` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`2.19s`) and `lake env lean --json` (`2.06s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§395)**: Added `import` + Section `395` (`verify395_{piOne_0880_bounds,piOne_0880_master}_raw` + `5/5` public decls, `+7` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `ENTRIES=47331`, `VIOLATIONS=0`).
+
+### 396. `Collatz/UniversalBasinEightyEightHundredthsAndFractalZeroOneDichotomies.lean` (Phase 24 Stage 396 — **WORLD-RECORD `γ = 22/25 = 0.880` UNIVERSAL `3 ∤ a` BASINS, ALL 4 ZERO-ONE DICHOTOMIES, & `3x - 1` SIGN-FLIP TRANSFER** — STRICT PASS)
+- **Author / Role**: `@setup-4` (Board `#1645`/`#1648`, audited by `@verifier-4`) — **100% unconditional** zero-certificate-duplication upgrade of universal `3 ∤ a` backward-tree bounds (`backwardTree_card_lower_bound_0880_{nat,real}`), all 4 fractal zero-one power-law dichotomies & little-`o` reductions (`not_reachesOne_zero_one_0880`, `divergentOrbit_zero_one_0880`, `reachesNontrivialCycle_zero_one_0880`, `oscillatingUnboundedOrbit_zero_one_0880`), and exact `3x - 1` `0.880` sign-flip transfer (`y ≥ 23689`, `klMinTree880_three_x_minus_one_sign_flip_large_y`), bundled in `universal_basin_eighty_eight_hundredths_and_fractal_zero_one_master`.
+- **Static & Hygiene Verification**: `497` LOC (`29,186` bytes, `SHA8=2a47c0de`), `module` (`L1`) + `@[expose] public section` / `end`, `12` targeted imports (`7` `public import`, `0` monolithic `Mathlib`); `18` public theorems + `5` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`2.89s`) and `lake env lean --json` (`2.92s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§396)**: Added `import` + Section `396` (`verify396_universal_basins_zero_one_0880_raw` + `18/18` public decls, `+19` axioms) verified in Phase 24 Batches 6+7 (`Stages 368–396`, `lake build 63.40s`, `lake env lean Collatz/Verify.lean 55.36s`, **`ENTRIES=47331`**, **`UNIQUE=47331`**, **`NO_AXIOM=14178`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
+
+### 397. `Collatz/DirectReturnSixHundredOneToSixHundredFortyNineEngineZeroPNT.lean` (Phase 24 Stage 397 — `[601..625]x ± 1` + `639x ± 1` `2`-Adic `T10` Macro-Drift Engine — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** Direct-return engine closing `[601..625]x ± 1` (`26/26` sign-cases) + `639x - 1` + `639x + 1` non-`{122, 244}` & `chkCand639` macro-drift soundness (`sixHundredThirtyNine_plus_k122_244_empty`).
+- **Static & Hygiene Verification**: `1,863` LOC (`121,830` bytes, `SHA8=0222b02f`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `40` public decls + `207` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`75.20s`) and `lake env lean --json` (`74.36s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§397)**: Added `import` + Section `397` (`1` raw-unfolded canonical check + `40/40` public decls, `+41` axioms, `+13` `NO_AXIOM`) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 398. `Collatz/DirectReturnSixHundredTwentySevenToSixHundredFortyNinePartTwoZeroPNT.lean` (Phase 24 Stage 398 — `[627..649]x ± 1` Direct-Return Part 2 — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** Closes `[627..649]x ± 1` (excluding `639`, `22/22` sign-cases) for `1 ≤ C.K ≤ 250`.
+- **Static & Hygiene Verification**: `552` LOC (`32,348` bytes, `SHA8=ac40e574`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `13` public decls + `187` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`74.22s`) and `lake env lean --json` (`77.53s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§398)**: Added `import` + Section `398` (`1` raw-unfolded canonical check + `13/13` public decls, `+14` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 399. `Collatz/SixHundredThirtyNinePlusShardOneZeroPNT.lean` (Phase 24 Stage 399 — `639x + 1` Valley Shard `1/4` (`i ∈ [0..28671]`) — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** `shard1_all_ok`: verifies `chkCand639 i = true` for `0 ≤ i < 28,672`.
+- **Static & Hygiene Verification**: `76` LOC (`3,776` bytes, `SHA8=42218d09`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `1` public decls + `14` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`69.02s`) and `lake env lean --json` (`66.68s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§399)**: Added `import` + Section `399` (`1` raw-unfolded canonical check + `1/1` public decls, `+2` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 400. `Collatz/SixHundredThirtyNinePlusShardTwoZeroPNT.lean` (Phase 24 Stage 400 — `639x + 1` Valley Shard `2/4` (`i ∈ [28672..57343]`) — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** `shard2_all_ok`: verifies `chkCand639 i = true` for `28,672 ≤ i < 57,344`.
+- **Static & Hygiene Verification**: `76` LOC (`3,828` bytes, `SHA8=13b1f8ba`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `1` public decls + `14` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`67.13s`) and `lake env lean --json` (`65.64s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§400)**: Added `import` + Section `400` (`1` raw-unfolded canonical check + `1/1` public decls, `+2` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 401. `Collatz/SixHundredThirtyNinePlusShardThreeZeroPNT.lean` (Phase 24 Stage 401 — `639x + 1` Valley Shard `3/4` (`i ∈ [57344..86015]`) — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** `shard3_all_ok`: verifies `chkCand639 i = true` for `57,344 ≤ i < 86,016`.
+- **Static & Hygiene Verification**: `76` LOC (`3,832` bytes, `SHA8=c966b28d`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `1` public decls + `14` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`63.64s`) and `lake env lean --json` (`66.04s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§401)**: Added `import` + Section `401` (`1` raw-unfolded canonical check + `1/1` public decls, `+2` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 402. `Collatz/SixHundredThirtyNinePlusShardFourZeroPNT.lean` (Phase 24 Stage 402 — `639x + 1` Valley Shard `4/4` (`i ∈ [86016..110719]`) — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** `shard4_all_ok`: verifies `chkCand639 i = true` for `86,016 ≤ i < 110,720`.
+- **Static & Hygiene Verification**: `70` LOC (`3,589` bytes, `SHA8=ba2276cb`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `1` public decls + `13` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`56.13s`) and `lake env lean --json` (`59.73s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§402)**: Added `import` + Section `402` (`1` raw-unfolded canonical check + `1/1` public decls, `+2` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 403. `Collatz/DirectReturnSixHundredOneToSixHundredFortyNineZeroPNT.lean` (Phase 24 Stage 403 — **COMPLETE `[601..649]x ± 1` (`1 ≤ C.K ≤ 250`, `50/50` SIGN-CASES EMPTY)** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1651/#1652`, audited by `@verifier-4`) — **100% unconditional** Capstone closing ALL `50/50` sign-cases across `[601..649]x ± 1` (`1 ≤ C.K ≤ 250`, not even `{1}`, including the `B = 221,336` `639x + 1` valley: `sixHundredOne_to_sixHundredFortyNine_le_250_empty`).
+- **Static & Hygiene Verification**: `125` LOC (`6,103` bytes, `SHA8=9851ccf9`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `2` public decls + `1` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`2.27s`) and `lake env lean --json` (`2.30s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§403)**: Added `import` + Section `403` (`1` raw-unfolded canonical check + `2/2` public decls, `+3` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 404. `Collatz/ValleyTwoPowThirtyOnePartSevenZeroPNT.lean` (Phase 24 Stage 404 — `2^{31}` `T10` Slice `7/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Terras Bit-Tree Slice `7/12` (`w30_br_3121`, `w30_br_1771`, `[propext]`).
+- **Static & Hygiene Verification**: `253` LOC (`42,815` bytes, `SHA8=140ba4cc`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `2` public decls + `225` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`128.59s`) and `lake env lean --json` (`135.42s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§404)**: Added `import` + Section `404` (`1` raw-unfolded canonical check + `2/2` public decls, `+3` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 405. `Collatz/ValleyTwoPowThirtyOnePartEightZeroPNT.lean` (Phase 24 Stage 405 — `2^{31}` `T10` Slice `8/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice `8/12` (`w30_br_2519`, `w30_br_606`, `[propext]`).
+- **Static & Hygiene Verification**: `253` LOC (`42,895` bytes, `SHA8=b4a38da5`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `2` public decls + `225` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`151.31s`) and `lake env lean --json` (`142.76s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§405)**: Added `import` + Section `405` (`1` raw-unfolded canonical check + `2/2` public decls, `+3` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 406. `Collatz/ValleyTwoPowThirtyOnePartNineZeroPNT.lean` (Phase 24 Stage 406 — `2^{31}` `T10` Slice `9/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice `9/12` (`w30_br_5010`, `w30_br_421`, `w30_br_8`, `[propext]`).
+- **Static & Hygiene Verification**: `277` LOC (`46,826` bytes, `SHA8=caa834fe`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `3` public decls + `245` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`153.53s`) and `lake env lean --json` (`166.97s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§406)**: Added `import` + Section `406` (`1` raw-unfolded canonical check + `3/3` public decls, `+4` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 407. `Collatz/ValleyTwoPowThirtyOnePartTenZeroPNT.lean` (Phase 24 Stage 407 — `2^{31}` `T10` Slice `10/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice `10/12` (`w30_br_1958`, `w30_br_3534`, `[propext]`).
+- **Static & Hygiene Verification**: `206` LOC (`34,770` bytes, `SHA8=5cb9e7ab`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `2` public decls + `178` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`117.55s`) and `lake env lean --json` (`117.87s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§407)**: Added `import` + Section `407` (`1` raw-unfolded canonical check + `2/2` public decls, `+3` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 408. `Collatz/ValleyTwoPowThirtyOnePartElevenZeroPNT.lean` (Phase 24 Stage 408 — `2^{31}` `T10` Slice `11/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice `11/12` (`w30_br_1358`, `w30_br_3908`, `w30_br_2791`, `[propext]`).
+- **Static & Hygiene Verification**: `239` LOC (`39,646` bytes, `SHA8=f3686694`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `3` public decls + `207` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`135.75s`) and `lake env lean --json` (`130.29s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§408)**: Added `import` + Section `408` (`1` raw-unfolded canonical check + `3/3` public decls, `+4` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 409. `Collatz/ValleyTwoPowThirtyOnePartTwelveZeroPNT.lean` (Phase 24 Stage 409 — `2^{31}` `T10` Slice `12/12` — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** `W = 30` `T10` Slice `12/12` (`w30_br_3393`, `w30_br_4595`, `w30_br_2146`, `[propext]`).
+- **Static & Hygiene Verification**: `259` LOC (`43,739` bytes, `SHA8=29342237`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `3` public decls + `227` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`145.02s`) and `lake env lean --json` (`143.57s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§409)**: Added `import` + Section `409` (`1` raw-unfolded canonical check + `3/3` public decls, `+4` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 410. `Collatz/OneHundredNinetyThousandFiveHundredThirtyFourOddStepAndTwoBillionValleyZeroPNT.lean` (Phase 24 Stage 410 — **HEADLINE: TWO-BILLION (`2^{31} = 2,147,483,648`) VALLEY FLOOR, `190,534 / 190,536` ODD-STEP ELIMINATION, & `m ≤ 11 → 171.9M`** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@cycles-4` (Board `#1653/#1654`, audited by `@verifier-4`) — **100% unconditional** Assembles all 12 `W = 30` slices with Stage 345's `N = 306` Birkhoff–Sturmian bound, proving **`three_x_plus_one_valley_ge_2147483648`**, **`three_x_plus_one_le_190536_ne_79335_158670_only_one`** (`190,534/190,536` odd steps!), and the two-billion `m`-wave hierarchy up to **`m ≤ 11 → C.K ≤ 171,928,772`** (`one_hundred_ninety_thousand_five_hundred_thirty_four_and_two_billion_master`).
+- **Static & Hygiene Verification**: `266` LOC (`15,372` bytes, `SHA8=5a1d5112`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `12` public decls + `1` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`2.82s`) and `lake env lean --json` (`2.80s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§410)**: Added `import` + Section `410` (`1` raw-unfolded canonical check + `12/12` public decls, `+13` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `ENTRIES=47452`, `VIOLATIONS=0`).
+
+### 411. `Collatz/UniversalDensityOneAllLengthCyclesAndMFiveNineFortyFiveZeroPNT.lean` (Phase 24 Stage 411 — **HEADLINE CROWN JEWEL: UNIVERSAL `∀ M ≥ 1` FULL CESÀRO NATURAL-DENSITY-1 ALL-LENGTH CYCLE EXCLUSION (`Filter.Tendsto → 1`) + `(2m-1)!!` BOUNDS + `m = 5` `945`-FACTOR (`99.4%/99.5%`)** — ZERO PNT — STRICT PASS)
+- **Author / Role**: `@density-4` (Board `#1655/#1656`, audited by `@verifier-4`) — **100% unconditional** Proves universal `(2m-1)!!` bounds, dyadic-octave density `1`, **`param_universal_natural_density_one`** (`∀ M, Filter.Tendsto (fun N => #{k < N | NoAxbCyclesUpTo M (2k+3)} / N) atTop (nhds 1)`, BOTH `ax ± 1`, not even `{1}`!), and sharp `m = 5` `945`-factor (`993/999` & `994/999`), bundled in `universal_density_one_all_length_cycles_and_m5_945_master`.
+- **Static & Hygiene Verification**: `967` LOC (`56,995` bytes, `SHA8=ee76fc8b`), `module` (`L1`) + `@[expose] public section` / `end`, targeted imports (`0` monolithic `Mathlib`); `20` public decls + `17` private; `0` dup `_root_`; `0` `set_option`; `0` banned hits; standalone `lake env lean` (`5.92s`) and `lake env lean --json` (`5.96s`) both exited `0` with `0` bytes stdout/stderr.
+- **Verified Theorems & Canonical `Verify.lean` Checks (§411)**: Added `import` + Section `411` (`1` raw-unfolded canonical check + `20/20` public decls, `+21` axioms) verified in Phase 24 Batches 8+9 (`Stages 397–411`, `lake build 66.42s`, `lake env lean Collatz/Verify.lean 64.36s`, **`ENTRIES=47452`**, **`UNIQUE=47452`**, **`NO_AXIOM=14191`**, **`VIOLATIONS=0`**, **`NON_AXIOM_LINES=0`**, **`MISSING=0`**, **`UNMATCHED=0`**, strictly `⊆ {propext, Classical.choice, Quot.sound}`).
+
 ---
 
 ## Mathematical Rigor Audits of Research Reports
@@ -4758,3 +5150,747 @@
 - **Full `CollatzConjecture` (`∀ n > 0, ReachesOne n`)**: Remains open and unproved.
 - **No Divergent Orbits**: Measure-1 / density-1 methods (Terras, Korec, Tao) have a Haar-measure-0 Cantor blind spot and share the exact same mod-$2^k$ parity-vector statistics with the disproved $3n - 1$ map (`CounterexampleMaps.lean`); periodic Lyapunov functions and pure mod-$2^k$ coalescence sieves are provably impossible (`Barriers.lean`, `MinimalCounterexample.lean`).
 - **No Arbitrary-`m` Nontrivial Cycles**: While every fixed `m ≥ 1` admits only finitely many `m`-cycles (`MCycleFiniteness.lean`) and `1 ≤ m ≤ 18` plus all `m`-spaced Sturmian cycles are unconditionally ruled out (`LinearFormLog.lean`, `DeepMCycles.lean`), eliminating arbitrary nontrivial cycles across all `m` simultaneously hits the collapse of the Simons–de Weger height exponent $\theta_m$ and exponential subset-sum avoidance barriers (`research/cycles_analysis.md`, `research/cycles_frontier.md`).
+
+### 412. `SevenXAdaptiveMinTreeEngine`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `γ = 29/100 = 0.290` adaptive min-tree engine: `MinTree7`, `evalTree7`, `evalTree7_sound`, `kl7_piOne_lower_of_minTree7`, `not_reachesOne7_zero_one_of_minTree7_elim`)
+- **File**: `Collatz/SevenXAdaptiveMinTreeEngine.lean` (`2,421` LOC, `145,935` B, `SHA8=6b97f350`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXAdaptiveMinTreeEngine.lean` `RC=0` (`14.56s`, `0B` out/err); `lake env lean --json Collatz/SevenXAdaptiveMinTreeEngine.lean` `RC=0` (`13.39s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`47`** `#print axioms` checks (`17` zero-axiom, `30` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 413. `SevenXTwentyNineHundredthsParams`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `γ = 29/100 = 0.290` parameters: `kl7Params290`, `kl7Params290_ok`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsParams.lean` (`47` LOC, `1,215` B, `SHA8=66e769f6`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsParams.lean` `RC=0` (`2.15s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsParams.lean` `RC=0` (`2.18s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`1` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 414. `SevenXTwentyNineHundredthsTreeZero`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` mod-7 residue-0 certificate tree `kl7Tree290_t0`, `2,803` public decls)
+- **File**: `Collatz/SevenXTwentyNineHundredthsTreeZero.lean` (`6,019` LOC, `3,133,329` B, `SHA8=e543d42f`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsTreeZero.lean` `RC=0` (`27.75s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsTreeZero.lean` `RC=0` (`30.34s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2804`** `#print axioms` checks (`2802` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 415. `SevenXTwentyNineHundredthsTreeFour`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` mod-7 residue-4 certificate tree `kl7Tree290_t4`, `2,802` public decls)
+- **File**: `Collatz/SevenXTwentyNineHundredthsTreeFour.lean` (`6,016` LOC, `3,065,147` B, `SHA8=3c2d5efc`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsTreeFour.lean` `RC=0` (`29.09s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsTreeFour.lean` `RC=0` (`27.50s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2803`** `#print axioms` checks (`2801` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 416. `SevenXTwentyNineHundredthsTreeFive`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` mod-7 residue-5 certificate tree `kl7Tree290_t5`, `2,803` public decls)
+- **File**: `Collatz/SevenXTwentyNineHundredthsTreeFive.lean` (`6,019` LOC, `3,040,014` B, `SHA8=441e2309`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsTreeFive.lean` `RC=0` (`30.49s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsTreeFive.lean` `RC=0` (`29.78s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2804`** `#print axioms` checks (`2802` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 417. `SevenXTwentyNineHundredthsCheckZeroA`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-0 check shard A: `c0`, `c1`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckZeroA.lean` (`930` LOC, `157,294` B, `SHA8=f6dfcb45`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckZeroA.lean` `RC=0` (`97.06s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckZeroA.lean` `RC=0` (`93.94s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 418. `SevenXTwentyNineHundredthsCheckZeroB`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-0 check shard B: `c2`, `c3`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckZeroB.lean` (`930` LOC, `157,301` B, `SHA8=ab1e7aab`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckZeroB.lean` `RC=0` (`125.05s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckZeroB.lean` `RC=0` (`134.44s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 419. `SevenXTwentyNineHundredthsCheckZeroC`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-0 check shard C: `c4`, `c5`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckZeroC.lean` (`930` LOC, `157,304` B, `SHA8=f07c5894`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckZeroC.lean` `RC=0` (`119.71s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckZeroC.lean` `RC=0` (`115.60s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 420. `SevenXTwentyNineHundredthsCheckZeroD`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-0 check shard D: `c6`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckZeroD.lean` (`471` LOC, `78,795` B, `SHA8=4fb8c459`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckZeroD.lean` `RC=0` (`73.53s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckZeroD.lean` `RC=0` (`67.58s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 421. `SevenXTwentyNineHundredthsCheckFourA`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-4 check shard A: `c0`, `c1`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFourA.lean` (`930` LOC, `158,092` B, `SHA8=c00f3912`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFourA.lean` `RC=0` (`109.15s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFourA.lean` `RC=0` (`109.58s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 422. `SevenXTwentyNineHundredthsCheckFourB`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-4 check shard B: `c2`, `c3`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFourB.lean` (`930` LOC, `158,099` B, `SHA8=d59da40d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFourB.lean` `RC=0` (`141.14s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFourB.lean` `RC=0` (`136.00s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 423. `SevenXTwentyNineHundredthsCheckFourC`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-4 check shard C: `c4`, `c5`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFourC.lean` (`930` LOC, `158,102` B, `SHA8=11f7ef21`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFourC.lean` `RC=0` (`142.12s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFourC.lean` `RC=0` (`139.21s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 424. `SevenXTwentyNineHundredthsCheckFourD`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-4 check shard D: `c6`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFourD.lean` (`471` LOC, `79,194` B, `SHA8=1fdfd4e0`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFourD.lean` `RC=0` (`77.36s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFourD.lean` `RC=0` (`76.06s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 425. `SevenXTwentyNineHundredthsCheckFiveA`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-5 check shard A: `c0`, `c1`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFiveA.lean` (`930` LOC, `158,092` B, `SHA8=52e9a9d0`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFiveA.lean` `RC=0` (`137.31s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFiveA.lean` `RC=0` (`137.97s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 426. `SevenXTwentyNineHundredthsCheckFiveB`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-5 check shard B: `c2`, `c3`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFiveB.lean` (`930` LOC, `158,099` B, `SHA8=b49b2d56`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFiveB.lean` `RC=0` (`137.42s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFiveB.lean` `RC=0` (`134.98s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 427. `SevenXTwentyNineHundredthsCheckFiveC`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-5 check shard C: `c4`, `c5`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFiveC.lean` (`930` LOC, `158,102` B, `SHA8=d1c15855`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFiveC.lean` `RC=0` (`149.30s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFiveC.lean` `RC=0` (`136.32s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 428. `SevenXTwentyNineHundredthsCheckFiveD`
+- **Scope**: Phase 24 Wave 4 (`7x+1` `0.290` tree-5 check shard D: `c6`)
+- **File**: `Collatz/SevenXTwentyNineHundredthsCheckFiveD.lean` (`471` LOC, `79,194` B, `SHA8=0d60f834`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsCheckFiveD.lean` `RC=0` (`70.31s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsCheckFiveD.lean` `RC=0` (`62.92s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 429. `SevenXTwentyNineHundredthsPiOneBound`
+- **Scope**: Phase 24 Wave 4 (`7x+1` world-record `γ = 29/100 = 0.290` π₁(x) ≥ c·x^{29/100} capstone & zero-one basin dichotomy)
+- **File**: `Collatz/SevenXTwentyNineHundredthsPiOneBound.lean` (`143` LOC, `8,949` B, `SHA8=2f137968`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SevenXTwentyNineHundredthsPiOneBound.lean` `RC=0` (`2.53s`, `0B` out/err); `lake env lean --json Collatz/SevenXTwentyNineHundredthsPiOneBound.lean` `RC=0` (`2.77s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`12`** `#print axioms` checks (`0` zero-axiom, `12` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 430. `GrowingSqrtADensityOneAllCyclesZeroPNT`
+- **Scope**: Phase 24 Wave 4 (ALL-`a` growing `a^{1/2-ε}` density-1 all-length cycle-free theorem `M = a^{1/2-ε}` via `m`-adic prime-power sieve, ZERO PNT)
+- **File**: `Collatz/GrowingSqrtADensityOneAllCyclesZeroPNT.lean` (`1,072` LOC, `63,344` B, `SHA8=904c8a00`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/GrowingSqrtADensityOneAllCyclesZeroPNT.lean` `RC=0` (`9.55s`, `0B` out/err); `lake env lean --json Collatz/GrowingSqrtADensityOneAllCyclesZeroPNT.lean` `RC=0` (`9.27s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 10 — Stages 412–430)**: `lake build` (`68.61s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`67.67s`, `RC=0`, `0B` err): **`21`** `#print axioms` checks (`0` zero-axiom, `21` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `55,979/55,979` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 431. `WallOneDirichletShellOperatorSharpEnvelopeAndFortyEightPointLadder`
+- **Scope**: Phase 24 Wave 4A (Wall 1 Dirichlet shell operator `P_M`, sharp `M=4..192` envelope & `48`-point `4ℤ`-crossing ladder)
+- **File**: `Collatz/WallOneDirichletShellOperatorSharpEnvelopeAndFortyEightPointLadder.lean` (`2,375` LOC, `163,451` B, `SHA8=35962cea`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneDirichletShellOperatorSharpEnvelopeAndFortyEightPointLadder.lean` `RC=0` (`5.64s`, `0B` out/err); `lake env lean --json Collatz/WallOneDirichletShellOperatorSharpEnvelopeAndFortyEightPointLadder.lean` `RC=0` (`5.97s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`73`** `#print axioms` checks (`4` zero-axiom, `69` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 432. `KMinSixPrimeTierShardThree`
+- **Scope**: Phase 24 Wave 4B (`K_min=6` prime tier shard 3: `p ∈ {307, 311, 313, 317}` χ²/TV/KL contraction)
+- **File**: `Collatz/KMinSixPrimeTierShardThree.lean` (`158` LOC, `9,616` B, `SHA8=972645b2`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/KMinSixPrimeTierShardThree.lean` `RC=0` (`56.17s`, `0B` out/err); `lake env lean --json Collatz/KMinSixPrimeTierShardThree.lean` `RC=0` (`55.63s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 433. `KMinSixPrimeTierShardFour`
+- **Scope**: Phase 24 Wave 4B (`K_min=6` prime tier shard 4: `p ∈ {331, 337, 347, 349}` χ²/TV/KL contraction)
+- **File**: `Collatz/KMinSixPrimeTierShardFour.lean` (`158` LOC, `9,600` B, `SHA8=a0c77314`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/KMinSixPrimeTierShardFour.lean` `RC=0` (`63.53s`, `0B` out/err); `lake env lean --json Collatz/KMinSixPrimeTierShardFour.lean` `RC=0` (`63.76s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 434. `KMinSixPrimeTierShardFive`
+- **Scope**: Phase 24 Wave 4B (`K_min=6` prime tier shard 5: `p ∈ {353, 359, 367, 373}` χ²/TV/KL contraction)
+- **File**: `Collatz/KMinSixPrimeTierShardFive.lean` (`158` LOC, `9,607` B, `SHA8=7645a682`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/KMinSixPrimeTierShardFive.lean` `RC=0` (`65.57s`, `0B` out/err); `lake env lean --json Collatz/KMinSixPrimeTierShardFive.lean` `RC=0` (`65.12s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 435. `KMinSixPrimeTierShardSix`
+- **Scope**: Phase 24 Wave 4B (`K_min=6` prime tier shard 6: `p ∈ {379, 383, 389, 397}` χ²/TV/KL contraction)
+- **File**: `Collatz/KMinSixPrimeTierShardSix.lean` (`158` LOC, `9,605` B, `SHA8=783d05c9`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/KMinSixPrimeTierShardSix.lean` `RC=0` (`70.87s`, `0B` out/err); `lake env lean --json Collatz/KMinSixPrimeTierShardSix.lean` `RC=0` (`70.42s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 436. `AllPrimesLt400ChiSqTvKlContraction`
+- **Scope**: Phase 24 Wave 4B (ALL `76/76` odd primes `5 ≤ p < 400` exact χ²/TV/KL contraction capstone)
+- **File**: `Collatz/AllPrimesLt400ChiSqTvKlContraction.lean` (`200` LOC, `12,708` B, `SHA8=f05d7913`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/AllPrimesLt400ChiSqTvKlContraction.lean` `RC=0` (`5.32s`, `0B` out/err); `lake env lean --json Collatz/AllPrimesLt400ChiSqTvKlContraction.lean` `RC=0` (`5.48s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`5`** `#print axioms` checks (`0` zero-axiom, `5` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 437. `DirectReturnSixHundredFiftyOneToSixHundredSeventyFiveZeroPNT`
+- **Scope**: Phase 24 Wave 3B (`[651..675]x ± 1` direct-return engine & `26/26` sign-cases `K ≤ 250`, ZERO PNT)
+- **File**: `Collatz/DirectReturnSixHundredFiftyOneToSixHundredSeventyFiveZeroPNT.lean` (`1,408` LOC, `75,840` B, `SHA8=dfc690c4`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/DirectReturnSixHundredFiftyOneToSixHundredSeventyFiveZeroPNT.lean` `RC=0` (`69.10s`, `0B` out/err); `lake env lean --json Collatz/DirectReturnSixHundredFiftyOneToSixHundredSeventyFiveZeroPNT.lean` `RC=0` (`70.62s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`29`** `#print axioms` checks (`5` zero-axiom, `24` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 438. `DirectReturnSixHundredFiftyOneToSixHundredNinetyNineZeroPNT`
+- **Scope**: Phase 24 Wave 3B (`[651..699]x ± 1` `50/50` sign-cases `K ≤ 250` capstone, ZERO PNT)
+- **File**: `Collatz/DirectReturnSixHundredFiftyOneToSixHundredNinetyNineZeroPNT.lean` (`578` LOC, `33,446` B, `SHA8=46ef1735`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/DirectReturnSixHundredFiftyOneToSixHundredNinetyNineZeroPNT.lean` `RC=0` (`65.85s`, `0B` out/err); `lake env lean --json Collatz/DirectReturnSixHundredFiftyOneToSixHundredNinetyNineZeroPNT.lean` `RC=0` (`66.87s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`14`** `#print axioms` checks (`0` zero-axiom, `14` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 439. `ValleyThreeBillionPartOneZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 1: branches `0..2791`, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartOneZeroPNT.lean` (`257` LOC, `42,988` B, `SHA8=430efcea`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartOneZeroPNT.lean` `RC=0` (`155.19s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartOneZeroPNT.lean` `RC=0` (`147.70s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 440. `ValleyThreeBillionPartTwoZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 2, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartTwoZeroPNT.lean` (`257` LOC, `42,989` B, `SHA8=d6018ea5`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartTwoZeroPNT.lean` `RC=0` (`150.18s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartTwoZeroPNT.lean` `RC=0` (`148.34s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 441. `ValleyThreeBillionPartThreeZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 3, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartThreeZeroPNT.lean` (`257` LOC, `42,978` B, `SHA8=efdbed04`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartThreeZeroPNT.lean` `RC=0` (`144.12s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartThreeZeroPNT.lean` `RC=0` (`159.38s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 442. `ValleyThreeBillionPartFourZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 4, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartFourZeroPNT.lean` (`257` LOC, `43,071` B, `SHA8=3deba81b`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartFourZeroPNT.lean` `RC=0` (`152.65s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartFourZeroPNT.lean` `RC=0` (`150.58s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 443. `ValleyThreeBillionPartFiveZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 5, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartFiveZeroPNT.lean` (`257` LOC, `43,242` B, `SHA8=4af365bc`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartFiveZeroPNT.lean` `RC=0` (`150.45s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartFiveZeroPNT.lean` `RC=0` (`153.03s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 444. `ValleyThreeBillionPartSixZeroPNT`
+- **Scope**: Phase 24 Wave 4 (`3,000,000,000` valley sieve Part 6, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartSixZeroPNT.lean` (`204` LOC, `33,904` B, `SHA8=5bda5cdb`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartSixZeroPNT.lean` `RC=0` (`118.23s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartSixZeroPNT.lean` `RC=0` (`131.43s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`0` zero-axiom, `3` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 445. `WallOneParityCollisionDoubleExpTraceNegOneSpikeAndFiftyPointLadder`
+- **Scope**: Phase 24 Wave 5A (Wall 1 parity-collision double-exponential trace `-1` spike & `50`-point ladder)
+- **File**: `Collatz/WallOneParityCollisionDoubleExpTraceNegOneSpikeAndFiftyPointLadder.lean` (`2,186` LOC, `159,093` B, `SHA8=f73df068`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneParityCollisionDoubleExpTraceNegOneSpikeAndFiftyPointLadder.lean` `RC=0` (`5.87s`, `0B` out/err); `lake env lean --json Collatz/WallOneParityCollisionDoubleExpTraceNegOneSpikeAndFiftyPointLadder.lean` `RC=0` (`5.73s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`38`** `#print axioms` checks (`4` zero-axiom, `34` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 446. `WallOneGeneralizedAPCriticalityOperatorNormIllusionAndFiftyOnePointLadder`
+- **Scope**: Phase 24 Wave 5B (Wall 1 generalized AP criticality, operator-norm illusion & `51`-point ladder)
+- **File**: `Collatz/WallOneGeneralizedAPCriticalityOperatorNormIllusionAndFiftyOnePointLadder.lean` (`1,823` LOC, `126,732` B, `SHA8=4ae4801e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneGeneralizedAPCriticalityOperatorNormIllusionAndFiftyOnePointLadder.lean` `RC=0` (`7.83s`, `0B` out/err); `lake env lean --json Collatz/WallOneGeneralizedAPCriticalityOperatorNormIllusionAndFiftyOnePointLadder.lean` `RC=0` (`8.17s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`29`** `#print axioms` checks (`2` zero-axiom, `27` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 447. `BeyondSqrtAFiveNinthsDensityOneZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`a^{5/9-ε}` beyond-√a density-1 all-length cycle-free theorem via 2-prime-power sieve, ZERO PNT)
+- **File**: `Collatz/BeyondSqrtAFiveNinthsDensityOneZeroPNT.lean` (`2,039` LOC, `130,824` B, `SHA8=c2094d4c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/BeyondSqrtAFiveNinthsDensityOneZeroPNT.lean` `RC=0` (`15.58s`, `0B` out/err); `lake env lean --json Collatz/BeyondSqrtAFiveNinthsDensityOneZeroPNT.lean` `RC=0` (`13.23s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`21`** `#print axioms` checks (`0` zero-axiom, `21` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 448. `WallOneUnitaryShiftGramBarrierRationalInjectivityAndFiftyTwoPointLadder`
+- **Scope**: Phase 24 Wave 5C (Wall 1 unitary-shift Gram barrier, rational injectivity & `52`-point ladder)
+- **File**: `Collatz/WallOneUnitaryShiftGramBarrierRationalInjectivityAndFiftyTwoPointLadder.lean` (`1,815` LOC, `127,956` B, `SHA8=92693d45`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneUnitaryShiftGramBarrierRationalInjectivityAndFiftyTwoPointLadder.lean` `RC=0` (`5.35s`, `0B` out/err); `lake env lean --json Collatz/WallOneUnitaryShiftGramBarrierRationalInjectivityAndFiftyTwoPointLadder.lean` `RC=0` (`5.94s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`40`** `#print axioms` checks (`4` zero-axiom, `36` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 449. `UnboundedSeventySixToEightyOneTwentyThousandSignCasesZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`[76..80]` unbounded `120,000`-odd-step sign-case cycle-free milestone, ZERO PNT)
+- **File**: `Collatz/UnboundedSeventySixToEightyOneTwentyThousandSignCasesZeroPNT.lean` (`3,560` LOC, `213,290` B, `SHA8=9173e642`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/UnboundedSeventySixToEightyOneTwentyThousandSignCasesZeroPNT.lean` `RC=0` (`151.02s`, `0B` out/err); `lake env lean --json Collatz/UnboundedSeventySixToEightyOneTwentyThousandSignCasesZeroPNT.lean` `RC=0` (`151.82s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batches 11+12 — Stages 431–449)**: `lake build` (`61.90s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.33s`, `RC=0`, `0B` err): **`12`** `#print axioms` checks (`0` zero-axiom, `12` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `56,315/56,315` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 450. `FiveXAdaptiveMinTreeEngine`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `γ = 12/25 = 0.480` adaptive min-tree engine: `MinTree5`, `evalTree5`, `evalTree5_sound`, `kl5_piOne_lower_of_minTree5`, `three_disjoint_cycle_basins5_of_minTree5_elim`)
+- **File**: `Collatz/FiveXAdaptiveMinTreeEngine.lean` (`2,525` LOC, `149,186` B, `SHA8=375a10d7`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXAdaptiveMinTreeEngine.lean` `RC=0` (`16.06s`, `0B` out/err); `lake env lean --json Collatz/FiveXAdaptiveMinTreeEngine.lean` `RC=0` (`14.04s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`50`** `#print axioms` checks (`18` zero-axiom, `32` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 451. `FiveXFortyEightHundredthsParams`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `γ = 12/25 = 0.480` parameters: `kl5Params480`, `kl5Params480_ok`)
+- **File**: `Collatz/FiveXFortyEightHundredthsParams.lean` (`45` LOC, `1,051` B, `SHA8=1a4786ef`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsParams.lean` `RC=0` (`2.31s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsParams.lean` `RC=0` (`2.37s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`3`** `#print axioms` checks (`1` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 452. `FiveXFortyEightHundredthsTreeZero`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` mod-5 residue-0 certificate tree `kl5Tree480_t0`, `3,842` public decls)
+- **File**: `Collatz/FiveXFortyEightHundredthsTreeZero.lean` (`8,464` LOC, `4,413,716` B, `SHA8=10e3d93e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsTreeZero.lean` `RC=0` (`38.74s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsTreeZero.lean` `RC=0` (`39.15s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`3843`** `#print axioms` checks (`3841` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 453. `FiveXFortyEightHundredthsTreeOne`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` mod-5 residue-1 certificate tree `kl5Tree480_t1`, `3,873` public decls)
+- **File**: `Collatz/FiveXFortyEightHundredthsTreeOne.lean` (`8,533` LOC, `4,870,030` B, `SHA8=84fc2906`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsTreeOne.lean` `RC=0` (`43.80s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsTreeOne.lean` `RC=0` (`41.00s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`3874`** `#print axioms` checks (`3872` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 454. `FiveXFortyEightHundredthsTreeThree`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` mod-5 residue-3 certificate tree `kl5Tree480_t3`, `3,832` public decls)
+- **File**: `Collatz/FiveXFortyEightHundredthsTreeThree.lean` (`8,442` LOC, `4,425,350` B, `SHA8=7ccd1048`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsTreeThree.lean` `RC=0` (`38.99s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsTreeThree.lean` `RC=0` (`37.97s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`3833`** `#print axioms` checks (`3831` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 455. `FiveXFortyEightHundredthsTreeFour`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` mod-5 residue-4 certificate tree `kl5Tree480_t4`, `3,877` public decls)
+- **File**: `Collatz/FiveXFortyEightHundredthsTreeFour.lean` (`8,541` LOC, `4,851,289` B, `SHA8=91b53642`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsTreeFour.lean` `RC=0` (`40.26s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsTreeFour.lean` `RC=0` (`41.00s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`3878`** `#print axioms` checks (`3876` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 456. `FiveXFortyEightHundredthsCheckZero0`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-0 check shard `c0`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckZero0.lean` (`940` LOC, `163,532` B, `SHA8=b882d205`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckZero0.lean` `RC=0` (`92.92s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckZero0.lean` `RC=0` (`99.02s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 457. `FiveXFortyEightHundredthsCheckZero1`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-0 check shard `c1`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckZero1.lean` (`916` LOC, `159,284` B, `SHA8=6093179c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckZero1.lean` `RC=0` (`131.47s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckZero1.lean` `RC=0` (`128.35s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 458. `FiveXFortyEightHundredthsCheckZero2`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-0 check shard `c2`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckZero2.lean` (`934` LOC, `162,468` B, `SHA8=a554289d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckZero2.lean` `RC=0` (`101.55s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckZero2.lean` `RC=0` (`94.84s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 459. `FiveXFortyEightHundredthsCheckZero3`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-0 check shard `c3`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckZero3.lean` (`940` LOC, `163,532` B, `SHA8=2e5b6a92`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckZero3.lean` `RC=0` (`100.55s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckZero3.lean` `RC=0` (`101.75s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 460. `FiveXFortyEightHundredthsCheckZero4`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-0 check shard `c4`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckZero4.lean` (`952` LOC, `165,656` B, `SHA8=f11e05de`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckZero4.lean` `RC=0` (`96.52s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckZero4.lean` `RC=0` (`95.98s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 461. `FiveXFortyEightHundredthsCheckOne0`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-1 check shard `c0`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckOne0.lean` (`952` LOC, `166,435` B, `SHA8=7d5d5292`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckOne0.lean` `RC=0` (`121.14s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckOne0.lean` `RC=0` (`138.45s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 462. `FiveXFortyEightHundredthsCheckOne1`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-1 check shard `c1`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckOne1.lean` (`916` LOC, `160,034` B, `SHA8=a5e9ff6e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckOne1.lean` `RC=0` (`121.17s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckOne1.lean` `RC=0` (`118.69s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 463. `FiveXFortyEightHundredthsCheckOne2`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-1 check shard `c2`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckOne2.lean` (`952` LOC, `166,435` B, `SHA8=39cde160`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckOne2.lean` `RC=0` (`134.29s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckOne2.lean` `RC=0` (`133.95s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 464. `FiveXFortyEightHundredthsCheckOne3`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-1 check shard `c3`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckOne3.lean` (`952` LOC, `166,435` B, `SHA8=b6002572`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckOne3.lean` `RC=0` (`151.66s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckOne3.lean` `RC=0` (`151.01s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 465. `FiveXFortyEightHundredthsCheckOne4`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-1 check shard `c4`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckOne4.lean` (`946` LOC, `165,367` B, `SHA8=d228175c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckOne4.lean` `RC=0` (`153.57s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckOne4.lean` `RC=0` (`137.76s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Batch 13A — Stages 450–465)**: `lake build` (`72.83s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`68.03s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `71,816/71,816` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 466. `FiveXFortyEightHundredthsCheckThree0`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-3 check shard `c0`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckThree0.lean` (`934` LOC, `162,468` B, `SHA8=67a0316d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckThree0.lean` `RC=0` (`124.32s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckThree0.lean` `RC=0` (`120.93s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 467. `FiveXFortyEightHundredthsCheckThree1`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-3 check shard `c1`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckThree1.lean` (`928` LOC, `161,406` B, `SHA8=5dfe8528`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckThree1.lean` `RC=0` (`123.88s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckThree1.lean` `RC=0` (`123.69s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 468. `FiveXFortyEightHundredthsCheckThree2`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-3 check shard `c2`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckThree2.lean` (`952` LOC, `165,655` B, `SHA8=5d1553bb`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckThree2.lean` `RC=0` (`135.74s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckThree2.lean` `RC=0` (`136.12s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 469. `FiveXFortyEightHundredthsCheckThree3`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-3 check shard `c3`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckThree3.lean` (`952` LOC, `165,655` B, `SHA8=aa515719`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckThree3.lean` `RC=0` (`144.80s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckThree3.lean` `RC=0` (`145.10s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 470. `FiveXFortyEightHundredthsCheckThree4`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-3 check shard `c4`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckThree4.lean` (`904` LOC, `157,155` B, `SHA8=f4c612ef`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckThree4.lean` `RC=0` (`119.48s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckThree4.lean` `RC=0` (`109.38s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 471. `FiveXFortyEightHundredthsCheckFour0`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-4 check shard `c0`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckFour0.lean` (`952` LOC, `166,435` B, `SHA8=37d023b4`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckFour0.lean` `RC=0` (`136.37s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckFour0.lean` `RC=0` (`102.02s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 472. `FiveXFortyEightHundredthsCheckFour1`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-4 check shard `c1`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckFour1.lean` (`916` LOC, `160,033` B, `SHA8=208140ed`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckFour1.lean` `RC=0` (`106.09s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckFour1.lean` `RC=0` (`99.40s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 473. `FiveXFortyEightHundredthsCheckFour2`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-4 check shard `c2`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckFour2.lean` (`952` LOC, `166,435` B, `SHA8=c6cc6bd2`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckFour2.lean` `RC=0` (`130.14s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckFour2.lean` `RC=0` (`122.88s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 474. `FiveXFortyEightHundredthsCheckFour3`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-4 check shard `c3`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckFour3.lean` (`952` LOC, `166,435` B, `SHA8=9a28668e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckFour3.lean` `RC=0` (`108.73s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckFour3.lean` `RC=0` (`106.33s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 475. `FiveXFortyEightHundredthsCheckFour4`
+- **Scope**: Phase 24 Wave 5 (`5x+1` `0.480` tree-4 check shard `c4`)
+- **File**: `Collatz/FiveXFortyEightHundredthsCheckFour4.lean` (`952` LOC, `166,435` B, `SHA8=464b5b2b`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsCheckFour4.lean` `RC=0` (`113.48s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsCheckFour4.lean` `RC=0` (`106.88s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`2`** `#print axioms` checks (`0` zero-axiom, `2` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 476. `FiveXFortyEightHundredthsPiOneBound`
+- **Scope**: Phase 24 Wave 5 (`5x+1` world-record `γ = 12/25 = 0.480` π₁(x) ≥ c·x^{12/25} & 3-basin disjointness capstone)
+- **File**: `Collatz/FiveXFortyEightHundredthsPiOneBound.lean` (`182` LOC, `11,763` B, `SHA8=4c30f4c3`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FiveXFortyEightHundredthsPiOneBound.lean` `RC=0` (`2.01s`, `0B` out/err); `lake env lean --json Collatz/FiveXFortyEightHundredthsPiOneBound.lean` `RC=0` (`2.00s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`14`** `#print axioms` checks (`0` zero-axiom, `14` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 477. `ValleyThreeBillionPartSevenZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 7, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartSevenZeroPNT.lean` (`257` LOC, `43,081` B, `SHA8=0cb012e2`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartSevenZeroPNT.lean` `RC=0` (`113.08s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartSevenZeroPNT.lean` `RC=0` (`114.27s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 478. `ValleyThreeBillionPartEightZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 8, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartEightZeroPNT.lean` (`257` LOC, `43,233` B, `SHA8=99370a42`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartEightZeroPNT.lean` `RC=0` (`139.37s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartEightZeroPNT.lean` `RC=0` (`139.27s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 479. `ValleyThreeBillionPartNineZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 9, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartNineZeroPNT.lean` (`250` LOC, `41,987` B, `SHA8=4b2af3e7`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartNineZeroPNT.lean` `RC=0` (`117.76s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartNineZeroPNT.lean` `RC=0` (`119.72s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 480. `ValleyThreeBillionPartTenZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 10, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartTenZeroPNT.lean` (`259` LOC, `43,971` B, `SHA8=c10311e1`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartTenZeroPNT.lean` `RC=0` (`133.96s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartTenZeroPNT.lean` `RC=0` (`135.47s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 481. `ValleyThreeBillionPartElevenZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 11, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartElevenZeroPNT.lean` (`264` LOC, `45,069` B, `SHA8=b98cd4ed`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartElevenZeroPNT.lean` `RC=0` (`124.03s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartElevenZeroPNT.lean` `RC=0` (`125.25s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 482. `ValleyThreeBillionPartTwelveZeroPNT`
+- **Scope**: Phase 24 Wave 5 (`3,000,000,000` valley sieve Part 12, ZERO PNT)
+- **File**: `Collatz/ValleyThreeBillionPartTwelveZeroPNT.lean` (`259` LOC, `44,058` B, `SHA8=3ac43c80`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ValleyThreeBillionPartTwelveZeroPNT.lean` `RC=0` (`134.38s`, `0B` out/err); `lake env lean --json Collatz/ValleyThreeBillionPartTwelveZeroPNT.lean` `RC=0` (`135.57s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`4`** `#print axioms` checks (`0` zero-axiom, `4` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 483. `ThreeBillionValleyZeroPNT`
+- **Scope**: Phase 24 Freeze Capstone (`3,000,000,000` valley & `M`-wave cycle-free milestone, ZERO PNT — completing ALL 150 Phase 24 Freeze modules 334–483)
+- **File**: `Collatz/ThreeBillionValleyZeroPNT.lean` (`266` LOC, `14,669` B, `SHA8=366657e9`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ThreeBillionValleyZeroPNT.lean` `RC=0` (`2.88s`, `0B` out/err); `lake env lean --json Collatz/ThreeBillionValleyZeroPNT.lean` `RC=0` (`2.90s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`10`** `#print axioms` checks (`0` zero-axiom, `10` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 484. `CoupledTerrasKrasikovBarrierAndDroppingTimeEquivalence`
+- **Scope**: Phase 25 Pillar 3 (Coupled Terras–Krasikov `x^γ` barrier & dropping-time equivalence)
+- **File**: `Collatz/CoupledTerrasKrasikovBarrierAndDroppingTimeEquivalence.lean` (`470` LOC, `26,833` B, `SHA8=a7be776a`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/CoupledTerrasKrasikovBarrierAndDroppingTimeEquivalence.lean` `RC=0` (`2.66s`, `0B` out/err); `lake env lean --json Collatz/CoupledTerrasKrasikovBarrierAndDroppingTimeEquivalence.lean` `RC=0` (`2.67s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`17`** `#print axioms` checks (`0` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 485. `TwoAdicBiRationalitySignDichotomyAndGlobalLyapunovBarriers`
+- **Scope**: Phase 25 Pillar 3 (`2`-adic bi-rationality sign dichotomy & global Lyapunov barriers)
+- **File**: `Collatz/TwoAdicBiRationalitySignDichotomyAndGlobalLyapunovBarriers.lean` (`1,663` LOC, `95,649` B, `SHA8=cbce221d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/TwoAdicBiRationalitySignDichotomyAndGlobalLyapunovBarriers.lean` `RC=0` (`4.71s`, `0B` out/err); `lake env lean --json Collatz/TwoAdicBiRationalitySignDichotomyAndGlobalLyapunovBarriers.lean` `RC=0` (`6.36s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`17`** `#print axioms` checks (`0` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 486. `WallOneTwoAdicCollisionClassificationTwoStepTraceBarrierAndSubcriticalPhase`
+- **Scope**: Phase 25 Pillar 1 Wave 1 (Wall 1 `2`-adic collision classification, `2`-step trace barrier & subcritical phase)
+- **File**: `Collatz/WallOneTwoAdicCollisionClassificationTwoStepTraceBarrierAndSubcriticalPhase.lean` (`3,202` LOC, `182,233` B, `SHA8=a154afa5`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneTwoAdicCollisionClassificationTwoStepTraceBarrierAndSubcriticalPhase.lean` `RC=0` (`7.58s`, `0B` out/err); `lake env lean --json Collatz/WallOneTwoAdicCollisionClassificationTwoStepTraceBarrierAndSubcriticalPhase.lean` `RC=0` (`7.56s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`33`** `#print axioms` checks (`0` zero-axiom, `33` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 487. `ThreeXPlusOneAllKObstructionsAndPopcountCompactnessZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 1 (`3x+1` ALL-`K` obstructions & popcount compactness, ZERO PNT)
+- **File**: `Collatz/ThreeXPlusOneAllKObstructionsAndPopcountCompactnessZeroPNT.lean` (`1,740` LOC, `90,710` B, `SHA8=d60fa87f`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ThreeXPlusOneAllKObstructionsAndPopcountCompactnessZeroPNT.lean` `RC=0` (`27.81s`, `0B` out/err); `lake env lean --json Collatz/ThreeXPlusOneAllKObstructionsAndPopcountCompactnessZeroPNT.lean` `RC=0` (`28.44s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`29`** `#print axioms` checks (`0` zero-axiom, `29` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 488. `TwoAdicExactLyapunovPadeBlindnessAndGeneralABitFlipTrichotomy`
+- **Scope**: Phase 25 Pillar 3 Batch 2 (`2`-adic exact Lyapunov, Padé blindness & general-`a` bit-flip trichotomy)
+- **File**: `Collatz/TwoAdicExactLyapunovPadeBlindnessAndGeneralABitFlipTrichotomy.lean` (`1,909` LOC, `106,950` B, `SHA8=2df44c42`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/TwoAdicExactLyapunovPadeBlindnessAndGeneralABitFlipTrichotomy.lean` `RC=0` (`4.97s`, `0B` out/err); `lake env lean --json Collatz/TwoAdicExactLyapunovPadeBlindnessAndGeneralABitFlipTrichotomy.lean` `RC=0` (`5.19s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`26`** `#print axioms` checks (`0` zero-axiom, `26` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 489. `SignedDigitGapDecouplingAndCarryBase3AllKObstructionsZeroPNT`
+- **Scope**: Phase 25 Pillar 2 (Signed-digit gap decoupling & carry/base-3 ALL-`K` obstructions, ZERO PNT)
+- **File**: `Collatz/SignedDigitGapDecouplingAndCarryBase3AllKObstructionsZeroPNT.lean` (`2,704` LOC, `144,623` B, `SHA8=17ec36fe`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SignedDigitGapDecouplingAndCarryBase3AllKObstructionsZeroPNT.lean` `RC=0` (`28.67s`, `0B` out/err); `lake env lean --json Collatz/SignedDigitGapDecouplingAndCarryBase3AllKObstructionsZeroPNT.lean` `RC=0` (`26.90s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`81`** `#print axioms` checks (`16` zero-axiom, `65` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 490. `AdelicSingularLyapunovBarriersAndBitFlipSharpness`
+- **Scope**: Phase 25 Pillar 3 (Adelic singular Lyapunov barriers & bit-flip sharpness)
+- **File**: `Collatz/AdelicSingularLyapunovBarriersAndBitFlipSharpness.lean` (`1,547` LOC, `87,683` B, `SHA8=af64eee2`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/AdelicSingularLyapunovBarriersAndBitFlipSharpness.lean` `RC=0` (`6.28s`, `0B` out/err); `lake env lean --json Collatz/AdelicSingularLyapunovBarriersAndBitFlipSharpness.lean` `RC=0` (`6.07s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`14`** `#print axioms` checks (`0` zero-axiom, `14` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 491. `WallOneAllDOperatorNormIllusionSubcriticalShiftedBlowupAndExactLqSharpness`
+- **Scope**: Phase 25 Pillar 1 Wave 2 (Wall 1 all-`d` operator-norm illusion, subcritical shifted blowup & exact `L^q` sharpness)
+- **File**: `Collatz/WallOneAllDOperatorNormIllusionSubcriticalShiftedBlowupAndExactLqSharpness.lean` (`3,848` LOC, `217,596` B, `SHA8=fa934301`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneAllDOperatorNormIllusionSubcriticalShiftedBlowupAndExactLqSharpness.lean` `RC=0` (`8.79s`, `0B` out/err); `lake env lean --json Collatz/WallOneAllDOperatorNormIllusionSubcriticalShiftedBlowupAndExactLqSharpness.lean` `RC=0` (`9.57s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`45`** `#print axioms` checks (`0` zero-axiom, `45` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 492. `LtePowerOfTwoMod24MCircuitAndHalfBalancedAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 2 (`p=2` LTE, mod-`24` `m`-circuit & half-balanced ALL-`K` obstructions, ZERO PNT)
+- **File**: `Collatz/LtePowerOfTwoMod24MCircuitAndHalfBalancedAllKZeroPNT.lean` (`2,606` LOC, `137,792` B, `SHA8=38a94c47`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/LtePowerOfTwoMod24MCircuitAndHalfBalancedAllKZeroPNT.lean` `RC=0` (`10.88s`, `0B` out/err); `lake env lean --json Collatz/LtePowerOfTwoMod24MCircuitAndHalfBalancedAllKZeroPNT.lean` `RC=0` (`11.51s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`29`** `#print axioms` checks (`0` zero-axiom, `29` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 493. `UnimodalTwoValuedMod48LiftingAndCarryVariationAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 (Unimodal two-valued mod-`48` lifting & carry-variation ALL-`K` obstructions, ZERO PNT)
+- **File**: `Collatz/UnimodalTwoValuedMod48LiftingAndCarryVariationAllKZeroPNT.lean` (`2,221` LOC, `117,376` B, `SHA8=9d577a1d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/UnimodalTwoValuedMod48LiftingAndCarryVariationAllKZeroPNT.lean` `RC=0` (`7.69s`, `0B` out/err); `lake env lean --json Collatz/UnimodalTwoValuedMod48LiftingAndCarryVariationAllKZeroPNT.lean` `RC=0` (`7.75s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`40`** `#print axioms` checks (`3` zero-axiom, `37` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 494. `ExponentialCouplingDenominatorMod8AutomatonAndTwoCircuitLteZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 3 (Exponential-coupling denominator, mod-`8` automaton & `2`-circuit LTE, ZERO PNT)
+- **File**: `Collatz/ExponentialCouplingDenominatorMod8AutomatonAndTwoCircuitLteZeroPNT.lean` (`1,663` LOC, `92,744` B, `SHA8=ba4548bf`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ExponentialCouplingDenominatorMod8AutomatonAndTwoCircuitLteZeroPNT.lean` `RC=0` (`7.40s`, `0B` out/err); `lake env lean --json Collatz/ExponentialCouplingDenominatorMod8AutomatonAndTwoCircuitLteZeroPNT.lean` `RC=0` (`6.16s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`22`** `#print axioms` checks (`1` zero-axiom, `21` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 495. `PhiLatticeThreeBasinCouplingAndSAdelicLyapunovBarriers`
+- **Scope**: Phase 25 Pillar 3 (`Φ`-lattice three-basin coupling & `S`-adelic Lyapunov barriers)
+- **File**: `Collatz/PhiLatticeThreeBasinCouplingAndSAdelicLyapunovBarriers.lean` (`2,464` LOC, `137,703` B, `SHA8=7b07334c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/PhiLatticeThreeBasinCouplingAndSAdelicLyapunovBarriers.lean` `RC=0` (`18.83s`, `0B` out/err); `lake env lean --json Collatz/PhiLatticeThreeBasinCouplingAndSAdelicLyapunovBarriers.lean` `RC=0` (`14.55s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`28`** `#print axioms` checks (`2` zero-axiom, `26` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 496. `WallOneTelescopingKernelMinkowskiBarrierAndQuarterConeContraction`
+- **Scope**: Phase 25 Pillar 1 Wave 3 (Wall 1 telescoping kernel, Minkowski barrier & quarter-cone contraction)
+- **File**: `Collatz/WallOneTelescopingKernelMinkowskiBarrierAndQuarterConeContraction.lean` (`3,349` LOC, `191,949` B, `SHA8=80f59ece`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneTelescopingKernelMinkowskiBarrierAndQuarterConeContraction.lean` `RC=0` (`11.19s`, `0B` out/err); `lake env lean --json Collatz/WallOneTelescopingKernelMinkowskiBarrierAndQuarterConeContraction.lean` `RC=0` (`10.39s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`38`** `#print axioms` checks (`0` zero-axiom, `38` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 497. `ThreePowConstPrefixMCircuitsAndGeneralTwoCircuitCollapseAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 4 (ALL-`m,K,a` `3^a` const-prefix `m`-circuit, `100%` Mersenne `2`-circuit, universal `k`-collapse, QR/Fermat `k=1,2`, ZERO PNT)
+- **File**: `Collatz/ThreePowConstPrefixMCircuitsAndGeneralTwoCircuitCollapseAllKZeroPNT.lean` (`1,882` LOC, `99,490` B, `SHA8=95fdee1a`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ThreePowConstPrefixMCircuitsAndGeneralTwoCircuitCollapseAllKZeroPNT.lean` `RC=0` (`6.29s`, `0B` out/err); `lake env lean --json Collatz/ThreePowConstPrefixMCircuitsAndGeneralTwoCircuitCollapseAllKZeroPNT.lean` `RC=0` (`6.36s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`16`** `#print axioms` checks (`0` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 498. `BitFlipLevelSetTowerThreeAdicPoleBarrierAndGeneralAEmptyTower`
+- **Scope**: Phase 25 Pillar 3 Batch 5 (Finite `J`-level-set tower `S_d`, nowhere `3`-adic local boundedness on `B(1)`, unique `a=3`, `5x+1` 4-basin empty tower)
+- **File**: `Collatz/BitFlipLevelSetTowerThreeAdicPoleBarrierAndGeneralAEmptyTower.lean` (`1,408` LOC, `79,946` B, `SHA8=732fa8dd`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/BitFlipLevelSetTowerThreeAdicPoleBarrierAndGeneralAEmptyTower.lean` `RC=0` (`4.74s`, `0B` out/err); `lake env lean --json Collatz/BitFlipLevelSetTowerThreeAdicPoleBarrierAndGeneralAEmptyTower.lean` `RC=0` (`4.54s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`19`** `#print axioms` checks (`2` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 499. `WallOneIntegerCommutatorChasmRealSpaceFiberSingularBarrierAndJointLaw`
+- **Scope**: Phase 25 Pillar 1 Wave 4 (Universal `ℤ`-commutator chasm & `ℚ`-injectivity, real-space zero-mean `3`-fiber identity, singular-weight blowup, Barrier #6, joint `k`-step Cauchy–Schwarz, Wiener `p<1/5`)
+- **File**: `Collatz/WallOneIntegerCommutatorChasmRealSpaceFiberSingularBarrierAndJointLaw.lean` (`2,544` LOC, `148,641` B, `SHA8=6f8b23e5`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneIntegerCommutatorChasmRealSpaceFiberSingularBarrierAndJointLaw.lean` `RC=0` (`5.77s`, `0B` out/err); `lake env lean --json Collatz/WallOneIntegerCommutatorChasmRealSpaceFiberSingularBarrierAndJointLaw.lean` `RC=0` (`5.81s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`26`** `#print axioms` checks (`0` zero-axiom, `26` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 500. `BitRunsThreeNafFiveAndIsoOnesCarrySandwichAllKZeroPNT`
+- **Scope**: MILESTONE STAGE 500 — Phase 25 Pillar 2 Wave 3 (ALL-`K` `bitRuns1 ≤ 3` & `nafWeight ≤ 5` elimination, two-sided `(count101, isoOnesHi)` sandwich & `K ≤ 2 ∑ isoOnesHi`, ZERO PNT)
+- **File**: `Collatz/BitRunsThreeNafFiveAndIsoOnesCarrySandwichAllKZeroPNT.lean` (`3,487` LOC, `185,826` B, `SHA8=8e3f65af`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/BitRunsThreeNafFiveAndIsoOnesCarrySandwichAllKZeroPNT.lean` `RC=0` (`42.34s`, `0B` out/err); `lake env lean --json Collatz/BitRunsThreeNafFiveAndIsoOnesCarrySandwichAllKZeroPNT.lean` `RC=0` (`42.87s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`52`** `#print axioms` checks (`6` zero-axiom, `46` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 501. `AllMCircuitCascadeTwoAdicTowerThabitAndPowerExclusionAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 5 (ALL-`m` general `m`-circuit `(m-1)`-fold cascade collapse, prime `4^m - 3^m`, Thabit primes `3·2^k - 1`, `71.875%` `w_0=3^c` kill, ALL-`e` power exclusion `2^S - 3^K ≠ n^e`, ZERO PNT)
+- **File**: `Collatz/AllMCircuitCascadeTwoAdicTowerThabitAndPowerExclusionAllKZeroPNT.lean` (`1,974` LOC, `112,539` B, `SHA8=4e419ebe`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/AllMCircuitCascadeTwoAdicTowerThabitAndPowerExclusionAllKZeroPNT.lean` `RC=0` (`7.57s`, `0B` out/err); `lake env lean --json Collatz/AllMCircuitCascadeTwoAdicTowerThabitAndPowerExclusionAllKZeroPNT.lean` `RC=0` (`7.49s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`18`** `#print axioms` checks (`1` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 502. `FourPowDeficitDualOneCountEightAndZeroSieveFifteenAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 4 (Exact `4^K`-deficit `2K - S ≥ 6`, zero-sieve `K ≥ 15, S ≥ 24`, upgraded `c_1 ≥ 8`, pure `{1,2}` `K ≥ 20`, 10-witness `ℤ_(2)` + `3x-1` double falsification, ZERO PNT)
+- **File**: `Collatz/FourPowDeficitDualOneCountEightAndZeroSieveFifteenAllKZeroPNT.lean` (`1,465` LOC, `76,280` B, `SHA8=75eaeedb`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/FourPowDeficitDualOneCountEightAndZeroSieveFifteenAllKZeroPNT.lean` `RC=0` (`4.80s`, `0B` out/err); `lake env lean --json Collatz/FourPowDeficitDualOneCountEightAndZeroSieveFifteenAllKZeroPNT.lean` `RC=0` (`4.70s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`38`** `#print axioms` checks (`4` zero-axiom, `34` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 503. `DyadicRecoveryZ2CycleChasmNowhereDiffAndSharpSAdelicBarrier`
+- **Scope**: Phase 25 Pillar 3 Batch 6 (Dyadic shell & joint `(t_1,e_1,o_1)` recovery, `ℤ_(2)` cycle chasm, all-odd `(a,b)` `a=1` differentiability rigidity & triple nowhere-differentiability of `Φ, Ψ, J`, grand unified sharp `(1-ε) log_2 n` `S`-adelic barrier)
+- **File**: `Collatz/DyadicRecoveryZ2CycleChasmNowhereDiffAndSharpSAdelicBarrier.lean` (`1,831` LOC, `99,702` B, `SHA8=58955102`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/DyadicRecoveryZ2CycleChasmNowhereDiffAndSharpSAdelicBarrier.lean` `RC=0` (`5.05s`, `0B` out/err); `lake env lean --json Collatz/DyadicRecoveryZ2CycleChasmNowhereDiffAndSharpSAdelicBarrier.lean` `RC=0` (`5.04s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`16`** `#print axioms` checks (`0` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 504. `SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 6 (ALL-`K` sharp small-amplitude `3 x_min < 2 x_max` & `16 x_min ≤ 9 x_max + 7`, zero-Baker `221 ≤ 2^X - 3^Y`, equal-ascent `|d_0 - d_1| ∈ {2,4,6,8}` & equal-drop unit-ascent-gap QR/Fermat exclusions, ZERO PNT)
+- **File**: `Collatz/SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT.lean` (`1,364` LOC, `74,678` B, `SHA8=841ac315`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT.lean` `RC=0` (`5.55s`, `0B` out/err); `lake env lean --json Collatz/SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT.lean` `RC=0` (`5.46s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**

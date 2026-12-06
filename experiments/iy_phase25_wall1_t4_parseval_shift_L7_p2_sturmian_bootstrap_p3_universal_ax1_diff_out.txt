@@ -1,0 +1,86 @@
+====================================================================================
+[IY1] PILLAR 1: T_4-ORBIT PARSEVAL IDENTITY, SHIFT L=4..7 BOUND, & delta_{-1} DICHOTOMY
+====================================================================================
+
+--- [IY1A] Exact T_4-Orbit Parseval Identity (max err = 2.66e-15) ---
+  At p = 1/2: shellL2(m) = 10/21 + T4exc(m-1)  [10/21 = 0.476190, arccos(1/4)/pi = 0.419569]
+  m= 2: TRUE[sh=0.476190 exc=+0.000000 pos=0.0000] | SHIFT[sh=0.476190 exc=+0.000000 pos=0.0000]
+  m= 3: TRUE[sh=0.461575 exc=-0.014616 pos=0.1929] | SHIFT[sh=0.461575 exc=-0.014616 pos=0.1929]
+  m= 5: TRUE[sh=0.465515 exc=-0.010676 pos=0.3452] | SHIFT[sh=0.388702 exc=-0.087489 pos=0.2803]
+  m= 8: TRUE[sh=0.465921 exc=-0.010269 pos=0.3866] | SHIFT[sh=0.371947 exc=-0.104243 pos=0.3438] | shU2: TR=1.94e-04 SH=1.31e-04
+  m= 9: TRUE[sh=0.466659 exc=-0.009531 pos=0.3918] | SHIFT[sh=0.373129 exc=-0.103061 pos=0.3535] | shU2: TR=8.56e-05 SH=6.59e-05
+  m=10: TRUE[sh=0.467387 exc=-0.008803 pos=0.3957] | SHIFT[sh=0.375934 exc=-0.100257 pos=0.3626] | shU2: TR=3.87e-05 SH=3.59e-05
+  m=11: TRUE[sh=0.468169 exc=-0.008022 pos=0.3987] | SHIFT[sh=0.380158 exc=-0.096032 pos=0.3701] | shU2: TR=1.80e-05 SH=2.12e-05
+  m=12: TRUE[sh=0.468941 exc=-0.007249 pos=0.4010] | SHIFT[sh=0.385268 exc=-0.090922 pos=0.3767]
+  m=13: TRUE[sh=0.469615 exc=-0.006576 pos=0.4028] | SHIFT[sh=0.391389 exc=-0.084802 pos=0.3822]
+  Shell Gowers U^2 ratio (m=10->11, p=1/2): TRUE=0.4646 vs SHIFT=0.5910 (SHIFT localizing!)
+
+--- [IY1B] Rigorous Supermultiplicative Affine-Collision Bound: p_{L^2}^*(SHIFT) < 0.4977114 ---
+  10-line Lean-ready single-family L=4 cert ((0,0,4,k)<->(1,0,1,k+2), W=55): Z_4(1/2) >= 1+27/8192 => p* < 0.4996904!
+  Full L=4 (s_last<=14): colliding_W=  20, Z_L(1/2)=1.00466919 => RIGOROUS p_L2*(SHIFT) < 0.4995608!
+  Full L=5 (s_last<=13): colliding_W= 266, Z_L(1/2)=1.01252250 => RIGOROUS p_L2*(SHIFT) < 0.4990543!
+  Full L=6 (s_last<=12): colliding_W=1268, Z_L(1/2)=1.02580199 => RIGOROUS p_L2*(SHIFT) < 0.4983710!
+  Full L=7 (s_last<=12): colliding_W=4554, Z_L(1/2)=1.04221220 => RIGOROUS p_L2*(SHIFT) < 0.4977114!
+
+--- [IY1C] Subcritical vs Critical Single-Delta P_p^d(delta_{-1}) Dichotomy (m_0 = 6) ---
+  p=0.2500 (Lam=0.4286): d=1..5 L^2 ratios = [0.42857, 0.25148, 0.12138, 0.05609, 0.02625]
+  p=0.3333 (Lam=0.6000): d=1..5 L^2 ratios = [0.6, 0.47852, 0.32692, 0.21086, 0.13334]
+  p=0.4500 (Lam=0.8710): d=1..5 L^2 ratios = [0.87097, 0.93465, 0.92104, 0.86815, 0.7986]
+  p=0.5000 (Lam=1.0000): d=1..5 L^2 ratios = [1.0, 1.1875, 1.32813, 1.43427, 1.51599]
+  [IY1] 100% ASSERTIONS PASSED!
+
+====================================================================================
+[IY2] PILLAR 2: ZERO-NECKLACE 2K-S>=7 & SELF-BOOTSTRAPPING 2-ADIC STURMIAN RIGIDITY
+====================================================================================
+
+--- [IY2A] Zero-Necklace Upgrade of [IX2]: 15 Odd Checks {3..31} => 5S < 8K, 2K-S >= 7, K >= 17 ---
+  x_min >= 33 (15 odd checks): 33^5*2^8 = 10,018,660,608 > 100^5 => 5S < 8K => 2K - S >= 7, K >= 17, S >= 27 (0 necklaces!)
+  Crandall ladder: x_min >= 147 (73 odd checks) => 2K-S >= 12, K >= 29; x_min >= 387 (193 checks) => 2K-S >= 17, K >= 41.
+
+--- [IY2B] BRAND-NEW ALL-K THEOREM: Self-Bootstrapping 2-Adic Sturmian Amplitude Rigidity ---
+  j=  1, S=   1: x_max/x_min > 3^1/2^1 = 1.5000000000 (M_req=     2, r_j=1)
+  j=  3, S=   4: x_max/x_min > 3^3/2^4 = 1.6875000000 (M_req=     5, r_j=11)
+  j=  5, S=   7: x_max/x_min > 3^5/2^7 = 1.8984375000 (M_req=    25, r_j=123)
+  j= 17, S=  26: x_max/x_min > 3^17/2^26 = 1.9243383855 (M_req=   109, r_j=29252603)
+  j= 29, S=  45: x_max/x_min > 3^29/2^45 = 1.9505926436 (M_req=   282, r_j=~2^39 (40 bits))
+  j= 41, S=  64: x_max/x_min > 3^41/2^64 = 1.9772050955 (M_req=   868, r_j=~2^63 (64 bits))
+  j=306, S= 484: x_max/x_min > 3^306/2^484 = 1.9979565664 (M_req= 72059, r_j=~2^483 (484 bits))
+  j=971, S=1538: x_max/x_min > 3^971/2^1538 = 1.9980437873 (M_req=238671, r_j=~2^1532 (1533 bits))
+  BOOTSTRAP CHAIN FROM ONLY x_min >= 25 (12 odd checks): 25 -> 123 -> 29,252,603 -> 2^483 -> 2^1532 (ALL j<=1500 PASS!)
+  DOUBLE FALSIFICATION (sharp to < 1 at EVERY convergent!):
+    * 3x - 1: {5, 7} has x_max/x_min = 7/5 = 1.400000 < 3/2 = 1.500000 (escapes at j=1!)
+    * Z_(2) 3x+1 Sturmian cycle K= 3, S= 5: x_min=  4.6000 (M_req=  5), x_max/x_min=1.608696!
+    * Z_(2) 3x+1 Sturmian cycle K= 5, S= 8: x_min= 24.5385 (M_req= 25), x_max/x_min=1.746082!
+    * Z_(2) 3x+1 Sturmian cycle K=17, S=27: x_min=108.0125 (M_req=109), x_max/x_min=1.921511!
+    * Z_(2) 3x+1 Sturmian cycle K=29, S=46: x_min=281.9439 (M_req=282), x_max/x_min=1.953324!
+    * Z_(2) 3x+1 Sturmian cycle K=41, S=65: x_min=867.1395 (M_req=868), x_max/x_min=1.966657!
+  [IY2] 100% ASSERTIONS PASSED!
+
+====================================================================================
+[IY3] PILLAR 3: UNIVERSAL ALL-ODD-a J_a & Phi_a NOWHERE DIFF, MAHLER, vdP, & S_d^+ EQUIDIST
+====================================================================================
+
+--- [IY3A-B] Universal All-Odd-a 2-Adic Nowhere-Diff, van der Put, & Mahler Laws ---
+  a= 1 (t=inf): Phi_1(z) == -z, J_1(z) == 1 - z (globally linear; a_k == 0 for all k >= 2!)
+  a= 3 (t=1): D_r(J_a)==-a^r mod 2^2 OK | v2(a_{2^r}(J))=[2, 3, 4, 5, 6] | v2(a_{2^r}(Phi))=[inf,4,5,6,7] | Phi_a max_v2=3 (|diff|_2>=2^-3)
+  a= 5 (t=2): D_r(J_a)==-a^r mod 2^3 OK | v2(a_{2^r}(J))=[3, 4, 5, 6, 7] | v2(a_{2^r}(Phi))=[inf,5,6,7,8] | Phi_a max_v2=4 (|diff|_2>=2^-4)
+  a= 7 (t=1): D_r(J_a)==-a^r mod 2^2 OK | v2(a_{2^r}(J))=[2, 3, 4, 5, 6] | v2(a_{2^r}(Phi))=[inf,4,5,6,7] | Phi_a max_v2=3 (|diff|_2>=2^-3)
+  a= 9 (t=3): D_r(J_a)==-a^r mod 2^4 OK | v2(a_{2^r}(J))=[4, 5, 6, 7, 8] | v2(a_{2^r}(Phi))=[inf,6,7,8,9] | Phi_a max_v2=5 (|diff|_2>=2^-5)
+  a=11 (t=1): D_r(J_a)==-a^r mod 2^2 OK | v2(a_{2^r}(J))=[2, 3, 4, 5, 6] | v2(a_{2^r}(Phi))=[inf,4,5,6,7] | Phi_a max_v2=3 (|diff|_2>=2^-3)
+  a=13 (t=2): D_r(J_a)==-a^r mod 2^3 OK | v2(a_{2^r}(J))=[3, 4, 5, 6, 7] | v2(a_{2^r}(Phi))=[inf,5,6,7,8] | Phi_a max_v2=4 (|diff|_2>=2^-4)
+  a=15 (t=1): D_r(J_a)==-a^r mod 2^2 OK | v2(a_{2^r}(J))=[2, 3, 4, 5, 6] | v2(a_{2^r}(Phi))=[inf,4,5,6,7] | Phi_a max_v2=3 (|diff|_2>=2^-3)
+  a=17 (t=4): D_r(J_a)==-a^r mod 2^5 OK | v2(a_{2^r}(J))=[5, 6, 7, 8, 9] | v2(a_{2^r}(Phi))=[inf,7,8,9,10] | Phi_a (t=4 skipped exhaust)
+
+--- [IY3C] Exact S_d^+ Level-Set Tower Growth & Mod-3 Equidistribution (d = 0..16) ---
+  d= 1: |S_d|=   6, |S_d^+|=   3, mod3=[0, 2, 1] (0.0000, 0.6667, 0.3333)
+  d= 2: |S_d|=  11, |S_d^+|=   6, mod3=[1, 2, 3] (0.1667, 0.3333, 0.5000)
+  d= 3: |S_d|=  16, |S_d^+|=   9, mod3=[2, 4, 3] (0.2222, 0.4444, 0.3333)
+  d= 4: |S_d|=  24, |S_d^+|=  14, mod3=[4, 5, 5] (0.2857, 0.3571, 0.3571)
+  d= 8: |S_d|= 126, |S_d^+|=  85, mod3=[27, 29, 29] (0.3176, 0.3412, 0.3412)
+  d=12: |S_d|= 602, |S_d^+|= 401, mod3=[136, 135, 130] (0.3392, 0.3367, 0.3242)
+  d=16: |S_d|=3004, |S_d^+|=1988, mod3=[666, 664, 658] (0.3350, 0.3340, 0.3310)
+  [IY3] 100% ASSERTIONS PASSED!
+
+====================================================================================
+REPORT IY COMPLETE — 100% ASSERTIONS PASSED in 0.38s (budget < 15.0s)!
+====================================================================================

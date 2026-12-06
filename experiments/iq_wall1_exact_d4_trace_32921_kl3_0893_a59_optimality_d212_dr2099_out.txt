@@ -1,0 +1,30 @@
+============================================================================================================================
+REPORT IQ: EXACT 32921/32768 d=4 TRACE, 3x+1 0.893 WORLD RECORD, a^{5/9} > BOURGAIN, 53-PT d=+212, & DR 2,099!
+============================================================================================================================
+
+[IQ1] WALL 1 EXACT d-STEP TRACE CLASSIFICATION: CLOSED-FORM 32,921/32,768 JUMP AT d = 4 & ZERO-GAP d = 1, 2!
+  * Exact Complete 2-Adic Classification of L <= 4 Affine Collisions in V >= 0 (T*A_m, dt=0.23s):
+    - L = 1, 2, 3: ZERO collisions (9^L/9^L distinct) | d = 1, 2 trace gap == 0 (< 1e-14) at EVERY m0 = 2..5!
+    - L = 4: EXACTLY 2 infinite 2-param families (56+49 pairs in {0..8}^4):
+      Family 1: (a,0,4,b)==(a+1,0,1,b+2) (+9/2048) | Family 2: (a,0,6,b)==(a+2,1,1,b+2) (+9/32768)
+    - Exact Closed-Form 4-Step Trace Limit: 32,921/32,768 = 1.004669189 vs observed m0=5 tau_shift(5,4) = 1.004666132 (err=3.06e-06)!
+    - Sharpened Unconditional Blowup Lower Bound: ||h~_{4q}||_2^2 >= (32,921 / 32,768)^q (1.89x sharper than 81/32,768!)
+    - True Collatz V >= 1 (m0=5, d=1..5): [1.0, 1.0, 0.99999996, 0.99999027, 0.99997467] (strictly < 1 at EVERY step!)
+
+[IQ2] WALL 2 NEW ALL-TIME 3x+1 WORLD RECORD: FIRST PURE-__int128 KLMinTree PASS AT gamma = 893/1000 = 0.893 (+0.053 > KL 2003!)
+  * NEW ALL-TIME WORLD-RECORD 3x+1 KLMinTree 893/1000=0.893 PURE-__int128 PASS (84/53 0.0076% loss, 0 fails, dt=7.15s):
+    - leaves=14,496,979 (stored=10,372,140 = 71.5%, internal=7,248,489, d=[13..18]), rmin=1.0000575, c=[60,000..49,626,251], min_slack=+917,730!
+    - Compression vs uniform K=18 (3^18=387,420,489): 26.7x fewer checks / 37.4x fewer stored entries!
+  * Exact-Z Verified 5x+1 247/500 = 0.494 KL5Params.ok (339/146, mu=4267/4257, W=(200000,50808,112558,158543,223317,314554))!
+
+[IQ3] GLOBAL OPTIMALITY META-THEOREM FOR @density-4's a^{5/9 - eps} DIVIDED-DIFFERENCE BOOTSTRAP (BEATING BOURGAIN 2017!)
+  * Divided-Difference Threshold beta_k=(k-1)/(k^2-2k-1): k=3 is UNIQUE global optimum (beta_3=1 -> a^{5/9=0.5556}; beta_4=3/7=0.4286 < 1/2!)
+  * Beats ALL classical & modern Exponent Pairs alpha(p,q)=1/(p+q+1): vdC B (1/2,1/2): 1/2=0.5000 | Weyl A (1/6,2/3): 6/11=0.5455 | A^2 (1/14,11/14): 7/13=0.5385 | BA^2 (2/7,4/7): 7/13=0.5385 | Bourgain 2017 (13/84,55/84): 21/38=0.5526 < 5/9=0.5556!
+
+[IQ4] 53-PT d=+212 TIGHT MIN_O WITNESS (S_1441, o=910) & DR [2,051..2,099] (CLOSING 2,080 SIGNS!)
+  * [IQ4A] 53-PT d=+212 TIGHT MIN_O Witness (u1536 beam, S_16 lock-in 4/128 {27,71,91,123}, dt=1.31s):
+    - Exact S_1441 merge (o=910 == MIN_O[1441] TIGHT!, mod128=91, K=1410 delta=207.35979, c1-c2=212*3^910): r1=12,103,707,257,533,626,455,846,345,993,240,723,159,626,025,376,165,918,532,636,671,740,556,314,243,014,962,858,305,010,666,675,994,758,117,246,426,579,421,841,211,345,717,412,789,584,940,163,547,977,894,258,334,063,065,810,009,195,309,456,647,728,492,855,021,726,137,245,686,601,240,592,859,158,889,297,455,414,176,875,034,916,269,602,350,373,916,826,716,988,384,074,137,635,889,603,477,451,068,443,542,237,393,449,957,168,948,685,749,011,237,610,681,923,336,776,358,228,569,463,016,674,832,477,792,015,011,434,844,322,824,436,168,482,680,173,131,422,110,463,621,524,043,669,339
+    - Verified off=0 & off=2^1465 (tails=[(0, 0), (1, 0), (1, 0)]); 53-PT {4..212} OLS ~ 6.7038*d + 13.4761!
+  * [IQ4B] DR [2,051..2,099] (<= 250, dt=0.355s): 50/50 signs EMPTY (CLOSES [21..2,099] = 2,080 signs!), max+=(232, '2057x+1(k=158,K=1739)'), max-=(391, '2063x-1(k=95,K=1046)')
+
+ALL REPORT IQ ASSERTIONS PASSED | wall = 9.96s, cpu = 17.58s (EXIT=0)

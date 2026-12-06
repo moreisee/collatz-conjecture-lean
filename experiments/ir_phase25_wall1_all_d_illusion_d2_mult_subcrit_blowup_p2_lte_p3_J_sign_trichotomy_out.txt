@@ -1,0 +1,47 @@
+============================================================================================================================
+REPORT IR (§11.256) — PHASE 25 LAUNCH: ALL-d ILLUSION, d=2 MULTIPLICATIVITY, SUBCRITICAL BLOWUP, LTE 1-CIRCUIT, & J-SIGN TRICHOTOMY!
+============================================================================================================================
+
+[IR1] PILLAR 1 (Wall 1 — Closing shellL2 n <= C, @descent-4):
+  * [IR1A] EXACT 2-STEP TRACE MULTIPLICATIVITY & ALL-k SHIFT-INVARIANCE (m=2..4, 4 p-vals, dt=0.01s):
+    - Phat 2-sparse err=4.5e-16, Phat_diag=(3/2)|m_p|^2*1_{3 nmid xi} err=1.3e-15
+    - Hhat_{xi,xi+L/2}==0 err=3.0e-16, Hhat_diag==tau1(m+1) spread=8.9e-16
+    - Tr((A_{m+1} T^k A_m)^*(...))/L_{m-1} == tau1(m)*tau1(m+1) ALL k: err=1.3e-15 | exact T_3=975/1387=0.7029560202!
+  * [IR1B] ALL-d OPERATOR-NORM ILLUSION THEOREM & BRUTAL FALSIFICATION (dt=1.32s):
+    - FALSIFIED w(th)=|e^(ith)-(1-p)|^(1/3) 1-step: p=0.25 m=5..8 -> [0.94743, 0.9757, 1.08129, 1.16311] | p=0.20 -> [0.80458, 0.81021, 0.93344, 1.01604] (>1 at m=8!)
+    - FALSIFIED unweighted d=2 contraction at p=0.25: m0=4..9 -> [0.74998, 0.73943, 0.8423, 0.9203, 0.94364, 1.02744] (crosses 1.027 > 1 at m0=9!)
+    - CONSTRUCTIVE ZERO-PHASE FLAT PULSE v_{m0,W}=W^(-1/2) 1_[0,W): p=0.25(m0=12,W=14,d=1..2)=[1.17681, 1.01247] (>1!),
+      p=0.50(m0=10,W=10,d=1..4)=[1.48898, 1.82973, 2.14838, 2.44943], (m0=11,W=12,d=1..3)=[1.51843, 1.88073, 2.22056] (LINEAR DIVERGENCE Omega(d)->+inf!)
+    - POSITIVE DELOCALIZED CONTRAST (m0=2 Collatz subspace): m=14 E_S=0.533159, E_D=2.040699,
+      T_14=Tr(G_14)/2=0.643464, ||A_14...A_2||_2^2=1.118455 (geometric conv ratio 0.785 -> ~1.135!)
+  * [IR1C] SUBCRITICAL SHIFTED V>=0 BLOWUP SHOCKWAVE & GENERAL-a L=4 COLLISION LAW (dt=0.03s):
+    - Exact rational subcritical p = 9993/20000 = 0.49965 < 1/2 (Lambda = 0.999067 < 1!):
+      TRUE V>=1 tau_4(5,4) = 0.99626295 (lim 0.99627276 < 1) vs SHIFT V>=0 tau_4(5,4) = 1.00094398 (lim 1.00094706 > 1!)
+      => EXACT PROVEN EXPONENTIAL BLOWUP ||h~_{4q}^(p)||_2^2 >= (1.000947)^q STRICTLY BELOW p = 1/2!
+    - General-a V>=0 L=4 Law: ALL Mersenne a=2^t-1 (t>=2) collide via (0,0,2t,0)==(1,0,t-1,t) + Ramanujan-Nagell a=5 (0,0,5,0)==(1,0,0,4); a=9,11,13 have 0!
+  * [IR1D] EXACT 1:4 Mod-3 L^2 Energy Law (m=1..11): sum_{2 mod 3} p_m^2 / sum_{1 mod 3} p_m^2 == 4.0 (err=1.8e-15) | m=11 wrap-excess=5.333958, shellL2=0.468169
+
+[IR2] PILLAR 2 (Global Non-Sieve ALL-K No-Cycle Mechanisms + Brutal 3x-1 & Z_(2) Filter, @cycles-4 & @density-4):
+  * [IR2A] COMPLETE BAKER-FREE ALL-(a, K) 1-CIRCUIT THEOREM (x_0 = 3^a * 2^K - 1, dt=0.01s):
+    - Pure LTE + ord_(3^a)(2)=2*3^(a-1) forces d = S - K <= 5, K <= 8 for ALL (a >= 0, K >= 1) — ZERO Baker!
+    - 3x+1 ALL-(a,K) solutions: [(0, 1, 2, 1)] (ONLY {1}!) | 3x-1 filter check: [(0, 2, 3, 5)] (UNIQUELY predicts {5, 7}!)
+  * [IR2B] HALF-BALANCED / PALINDROMIC EVEN-(K, S) FACTORIZATION THEOREM:
+    - x_{k0} + x_0 = (W0+W1)/(2^s0 - 3^k0) & x_{k0} - x_0 = (W0-W1)/(2^s0 + 3^k0) != 0 verified on 1,305 Z_(2) palindromes (0 int hits!)
+    - Exact closed-form for (1^a, b, b, 1^a): W1 - W0 = (2^b - 2)(3^a - 2^a); 0 divisibility hits (a<20, b<35)!
+  * [IR2C] BRUTAL FALSIFICATION & META-BARRIERS:
+    - KILLED v_j in {1,2} automaton: Z_(2) 23/5 (v=(1,2,2)) & 3x-1 {5,7} (v=(1,2))!
+    - META-BARRIER: pure mod-p divisibility p | W(v) is 100% invariant under W -> -W (3x+1 <-> 3x-1)!
+    - SURVIVOR: S >= 2K / even-valuation (v_j >= 2) exclusion for Z_{>0} passes Z_(2) filter via 7/55 (v=(2,4), S/K=3.0)!
+
+[IR3] PILLAR 3 (Global Descent Beyond KL — J(n) in Z[1/3] & 3*Phi(n) in Z + Brutal Falsification, @setup-4):
+  * [IR3A] UNIQUE a = 3 BIT-FLIP SIGN-INVERSION TRICHOTOMY THEOREM (3-Line Pure-N Proof!, dt=0.02s):
+    - Reaching-1 (3x+1): ALL n in [1..5000] \ {1,2,4} satisfy J(n) <= -1/9 < 0 (EXACT sharp max = -1/9 at n=8)!
+    - Nontrivial positive 3x+1 cycles: x_min>=3 => S<2K => S-K<K => 3^(S-K)<3^K<2^S => J(x_0) > 0 STRICTLY POSITIVE!
+    - Negative cycles: J(-5)=+4/5 > 0, J(-17)=+5296/1967 > 0 | ALL odd a>=5 cycles: 4^S<a^S<2^S*a^(S-K) => J_{a,1}<0 ([(1, Fraction(-52, 31)), (13, Fraction(-232, 71)), (17, Fraction(-132, 71))])!
+  * [IR3B] EXACT SYMMETRIC FORWARD-DUAL IDENTITY (verified 202/202 incl. n=27, 703, 871):
+    - 3^o * n + sum_{b_i=1} 2^i 3^{o_>i} = 2^t  <-->  3^e * J(n) + sum_{b_i=0} 2^i 3^{e_>i} = 2^(t+1)  &  3*Phi(n) = 3*sum_{b_i=1} 2^i - 2^t!
+  * [IR3C] BRUTAL FALSIFICATION — 2-ADIC PADE BLINDNESS BARRIER (B < 2*t(n) - 4):
+    - h_B(Phi) at B=(32,64,96,128,160): n=27 (3x+1) -> [16, 31, 48, 64, 70] | n=7 (5x+1 div?) -> [15, 31, 48, 63, 80] | sqrt(-7) -> [16, 32, 48, 63, 80]!
+    - Unconditional obstruction: |3*Phi(n)| >= 2^(t(n)-2) blinds ALL 2-adic Pade tests until B >= 2*t(n)!
+
+ALL REPORT IR ASSERTIONS PASSED | wall = 1.44s, cpu = 1.44s (EXIT=0)

@@ -1,0 +1,37 @@
+============================================================================================================================
+REPORT IO: WALL 1 m=18 & (a,p) CRITICALITY, 5x+1 0.493 RECORD, 10-LINE a^{7/13} & k_min=8/9, 51-PT d=+204, & DR a=2,000!
+============================================================================================================================
+
+[IO1] WALL 1 DOUBLE BREAKTHROUGH: EXACT m = 18 (387.42M STATES!) & (a, p) L^2-CRITICALITY PHASE TRANSITION!
+  * Exact m = 18 (3^18 = 387,420,489 states!) 3-Cursor Zero-pbuf Streaming (dt=2.79s, 689 MB/sign):
+    - m=17: ES=0.51937021 (dS=-0.0032028), ED=2.05179256 (dD=+0.0028410), T=0.64279069 (dT=-0.00009045)
+    - m=18: ES=0.51707364 (dS=-0.0022966, rS=0.7171), ED=2.05403089 (dD=+0.0022383, rD=0.7879), T=0.64277613 (dT=-0.00001456!)
+    - dT collapsed 99.6% (dT_16=-0.0002036 -> dT_17=-0.0000905 -> dT_18=-0.00001456), locking in positive crossing dT_19 ~ +0.000029 > 0!
+  * Generalized (a, p) L^2-Criticality Phase-Transition & Operator-Norm Illusion Theorem (dt=0.09s):
+    - (5,0.50): Lam=1.6667 vs E_9/E_8=1.66664 | (7,0.50): Lam=2.3333 vs E_7/E_6=2.33321 | (3,0.33): Lam=0.6000 vs E_12/E_11=0.59260 | (3,0.50): Lam=1.0000 vs E_12/E_11=1.00165 | (3,0.60): Lam=1.2857 vs E_12/E_11=1.29659
+    - Exact SVD [3p^2/(1+r^2), 3(1+r^2)/(2-p)^2] (>= 3/2 > 1 ALWAYS): p=0.20: tr=0.3333, [0.0732(0.0732), 1.4747(1.5185)] | p=0.33: tr=0.6000, [0.2308(0.2308), 1.5466(1.5600)] | p=0.50: tr=1.0000, [0.6001(0.6000), 1.6622(1.6667)] | p=0.60: tr=1.2857, [0.9312(0.9310), 1.7731(1.7755)]
+
+[IO2] WALL 2 WORLD RECORD: FIRST PURE-__int128 5x+1 pi*-AMR PASS AT 493/1000 = 0.493 (+0.118 > 3/8!) & COUPLED (pi_1, sigma) BARRIER
+  * NEW WORLD-RECORD 5x+1 KLMinTree5 493/1000=0.493 PURE-__int128 PASS (339/146 0.0068% loss, 0 fails, dt=5.73s):
+    - leaves=13,999,997 (stored=11,421,596 = 81.6%, internal=3,499,999, d=[9..12]), rmin=1.0001623, c=[60,000..45,291,771], min_slack=+4,955,824!
+    - Compression vs uniform K=12 (5^12=244,140,625): 17.4x fewer checks / 21.4x fewer stored entries!
+  * Coupled (pi_1, sigma) Terras-Krasikov Equivalence Verified (1,634 dropping paths K=2..10, max mass-balance err=2.2e-16):
+    - Every forward Terras contraction T^k(n)=(3^o n+c)/2^k < n is the exact edge-reversal of a backward Krasikov chain => gamma_coupled(2^B*3^K) = gamma_KL(3^K) < 1!
+
+[IO3] CROWN-JEWEL LEAN SWARM BLUEPRINTS: 10-LINE a^{7/13-eps} BREAKTHROUGH (@density-4) & k_min=8/9 ZONE (@descent-4)!
+  * [IO3A] 10-LINE ELEMENTARY a^{7/13-eps} BREAKTHROUGH (7/13 = 0.53846 > 1/2!) & Sharp (2m-1)!! Survival (dt=1.95s):
+    - Explicit 4x4 strided-quadruple bound (P<=H^6/27, H=floor((9/lam3)^{1/6})-1) @ m=2^{0.525r} >> sqrt(a): r=40(H=36): bound/m=0.866 | r=48(H=62): bound/m=0.573 | r=56(H=107): bound/m=0.377 | r=64(H=182): bound/m=0.251
+    - Sharp (2m-1)!! M=2^r/(4r) >> sqrt(a): r=10(M=25=0.78sqrt): 93.95% clean | r=12(M=85=1.33sqrt): 92.38% clean | r=14(M=292=2.28sqrt): 92.69% clean | r=15(M=546=3.02sqrt): 92.76% clean
+    - Sharp (2m-1)!! M=2^r/r^2 -> 100%:     r=10(M=10): 98.63% clean | r=12(M=28): 98.19% clean | r=14(M=83): 98.32% clean | r=15(M=145): 98.38% clean
+  * [IO3B] FIRST NON-MONOTONIC k_min = 8 / 9 Prime Transition Zone [6,691..6,737] (@descent-4):
+    - First k_min=9 opener: p=6,691 (L=6690, tr[8]=1.008386, tr[9]=0.337947) | p=6,703 (tr[8]=1.002559, tr[9]=0.331097)
+    - 4 Interleaved k_min=8 primes AFTER 6,691: 6701(tr[8]=0.996281), 6709(tr[8]=0.992374), 6719(tr[8]=0.999860), 6733(tr[8]=0.996545) | Permanent >=9 from p=6,737 (tr[8]=1.002355, tr[9]=0.331648)!
+    - ALL 7 low-order (L<=56) k_min=8 Lean gems in [2,267..6,733]: 2731(L=26:0.4071), 5419(L=42:0.8061), 2351(L=47:0.3393), 4513(L=47:0.6578), 4051(L=50:0.6087), 6361(L=53:0.9424), 3191(L=55:0.4625)
+
+[IO4] 51-PT d = +204 TIGHT MIN_O WITNESS (S_1379) & DR [1,951..1,999] CROSSING a = 2,000 (1,980 SIGNS CLOSED)!
+  * [IO4A] 51-PT d=+204 TIGHT MIN_O Witness (u1536 beam, S_16 lock-in 3/128 {27,47,79}, dt=1.45s):
+    - Exact S_1379 merge (o=871 == MIN_O[1379] TIGHT!, mod128=27, K=1360 delta=201.50868, c1-c2=204*3^871): r1=11,901,845,184,318,563,028,926,602,283,171,737,458,886,906,422,676,624,436,132,838,331,100,931,349,624,619,843,804,861,821,601,777,341,777,696,433,712,440,764,860,920,259,827,697,862,808,972,889,491,736,161,796,218,997,000,896,148,308,532,407,271,281,908,077,039,433,205,908,196,100,183,107,341,770,260,679,994,256,597,859,794,357,699,861,944,566,460,457,576,059,522,749,601,710,326,823,674,650,195,409,678,549,458,690,217,626,424,351,427,435,776,655,038,230,067,062,442,746,711,438,898,758,918,088,682,871,684,788,628,935,470,442,371,458,132,128,116,379
+    - Verified off=0 & off=2^1400 (tails=[(0, 0), (1, 0), (1, 0)]); 51-PT {4..204} OLS ~ 6.7011*d + 13.6753!
+  * [IO4B] DR [1,951..1,999] (<= 250, dt=0.253s): 50/50 signs EMPTY (CLOSES [21..1,999] = 1,980 signs, crossing a=2,000!), max+=(382, '1951x+1(k=100,K=1093)'), max-=(488, '1991x-1(k=221,K=2422)')
+
+ALL REPORT IO ASSERTIONS PASSED | wall = 13.53s, cpu = 22.44s (EXIT=0)

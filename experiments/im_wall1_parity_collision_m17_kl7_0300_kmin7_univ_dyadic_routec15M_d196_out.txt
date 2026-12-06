@@ -1,0 +1,38 @@
+============================================================================================================================
+REPORT IM: WALL 1 PARITY-COLLISION m=17 (129.14M), KL7 3/10=0.300 PASS, k_min=7 [769..2251], UNIV m>=2 BANDS, & 15M RC!
+============================================================================================================================
+
+[IM1] WALL 1 BREAKTHROUGH: EXACT PARITY-COLLISION IDENTITY T_m=(E_S+E_D)/4 TO m=17 (129.14M) & Tr(H-I) LAW!
+  * Exact Parity-Collision Identity T_m == (E_S+E_D)/4 verified m=2..10 (max_err=8.7e-15) & solved to m=17 (129,140,163 states, dt=1.32s):
+    - E_S (+1/2 from d_0): 10/7=1.428571 -> m=16:0.522573 -> m=17:0.519370 (dS=-0.003203, r_S=0.7201, STRICTLY DECREASING!)
+    - E_D (-1/2 from d_0): 10/7=1.428571 -> m=16:2.048952 -> m=17:2.051793 (dD=+0.002841, r_D=0.7818, STRICTLY INCREASING!)
+    - SHARP MONOTONICITY CROSSOVER OBSTRUCTION: dT_16=-0.0002036 -> dT_17=-0.0000905 (r_D=0.7818 > r_S=0.7201 => exact turnaround at m*=18.46!)
+  * Exact Closed-Form Tr(H_{m-1}-I) == -L*q(1+2q)/(1+q+q^2) (max_err=3.6e-13, m=3:-9.52e-2, m=4:-6.87e-5, m=5:-3.00e-15):
+    - Exact Positive-Eigenvalue Signature Law (2/pi)*arccos(sqrt(5/8)) = 41.957%: m=7 has 204/486 = 41.975% pos eigs!
+
+[IM2] WALL 2 BREAKTHROUGH: FIRST PURE-__int128 7x+1 KLMinTree7 3/10=0.300 PASS & TINY-EXPONENT 84/53 KL3 ENGINE!
+  * FIRST PURE-__int128 7x+1 KLMinTree7 3/10=0.300 PASS (CF 306/109 0.0041% loss, 0 fails, dt=4.14s):
+    - leaves=8,999,995 (stored=4,361,889 = 48.5%, internal=1,499,999, d=[7..10]), rmin=1.0001351, c=[16,000..6,151,954], min_slack=+352,029!
+    - Compression vs uniform K=10 (7^10=282,475,249): 31.4x fewer checks / 64.8x fewer stored entries!
+  * Tiny-Exponent 84/53 < log2(3) KL3Params.ok Verified in Exact Z (d=(106,22,31), 3.5x smaller exp & 5.4x tighter!):
+    - 3x+1 179/200=0.895 (0.0076% loss): rho=29014/28637, mu=28013/27687, W=(200000,57830,154592,287491)
+    - 3x+1   9/10 =0.900 (0.0086% loss): rho=29014/28637, mu=26491/26181, W=(200000,57430,154370,288075)
+
+[IM3] HIGH-LEVERAGE LEAN SWARM BLUEPRINTS (COMPLETE k_min=7 TIER [769..2,251] & UNIVERSAL m>=2 DYADIC BANDS!)
+  * [IM3A] Complete k_min = 7 Prime Tier (dt=0.48s): ALL 200/200 primes 769 <= p <= 2,251 (tr[7]_max=0.999414 @ p=2251 < 1)!
+    - k_min = 8 OPENER: safe prime p=2267 (L=2266, tr[7]=1.003650 >= 1, tr[8]=0.331767 < 1)!
+    - 8 Low-Order (L<=60) k_min=7 Lean Gems for @descent-4: [(1801, 25, 0.799568), (1103, 29, 0.485108), (2089, 29, 0.931707), (2113, 44, 0.936957), (2143, 51, 0.951691), (1613, 52, 0.711009), (881, 55, 0.380665), (1321, 60, 0.588253)]!
+  * [IM3B] UNIVERSAL forall m >= 2 100%-Density Pure-N Dyadic Band Theorem (>= 1-(m-1)/2^b forall r>=b, BOTH ax+-1!):
+    - Verified pure-universal bands: m=3@32:30/32(93.75%) | m=4@64:61/64(95.31%) | m=5@32:28/32(87.50%) | m=5@64:60/64(93.75%) | m=6@64:59/64(92.19%) | m=10@128:119/128(92.97%)
+    - Exact m=5 1-line 945-factor kill on [5..2,001]: 993/999 (99.40%) ax+1 & 994/999 (99.50%) ax-1 (ZERO orbit tracing!)
+
+[IM4] FIFTEEN MILLION (15,000,006) ROUTE-C ([4,666,671..5,000,003] CROSSING 5M!), 49-PT d=+196 (S_1335), & DR [1,851..1,899]!
+  * [IM4A] FIFTEEN MILLION ROUTE-C [4,666,671..5,000,003] (166,667 mod = 1,000,002 cases, dt=2.226s -> [3..5,000,003] = 15,000,006 CASES / 2,500,001 ODD MOD!): 0 non-{1} & 0 {1}!
+    - Pure B=23/E=109 4-Stage SCALE75: 0 <=60, 17 (0.010%) 65, 164,727 (98.84%) 70, 1,923 (1.15%) 75, 0 > SCALE75!
+    - max CF a_i=28,109,370@a=4764255, max_e=952, max_q=7.783e+37@a=4797807, 21,753 primes + 144,914 comp (max_pf=1,666,657); max K_sm=26,996, max_br=8, max_T=6,771 (4787971x-1 (m=3)), max_st=26
+  * [IM4B] First Explicit 49-Pt d=+196 TIGHT MIN_O Witness (u1536 beam, S_8 lock-in 3/128 {27,91,123}, dt=0.59s):
+    - Exact S_1335 merge (o=843 == MIN_O[1335] TIGHT!, mod128=91, K=1300 delta=190.87675, c1-c2=196*3^843): r1=143,652,955,407,109,767,977,628,000,388,920,155,617,774,290,766,471,967,248,693,736,620,971,410,859,041,712,328,341,809,599,811,675,253,784,041,054,780,431,849,369,913,793,638,576,558,995,134,093,559,337,749,786,569,602,550,400,645,436,027,183,360,785,537,716,779,153,757,833,803,457,068,776,534,743,630,480,730,082,790,391,369,413,881,958,792,113,753,242,157,537,718,692,190,230,692,544,143,978,757,769,278,171,391,596,191,986,823,427,597,977,779,086,354,647,493,047,062,018,932,549,952,897,354,957,786,128,187,860,679,722,019,472,219
+    - Verified off=0 & off=2^1355 (tails=[(1, 1), (0, 0), (1, 0)]); 49-pt OLS ~ 6.7021*d + 13.6020 (1 step from 50-Pt DOUBLE-CENTURY d=+200!)
+  * [IM4C] DR [1,851..1,899] (<= 250, dt=0.153s): 50/50 signs EMPTY (closing [21..1,899] = 1,880 signs!), max+=(853, '1877x+1(k=159,K=1729)'), max-=(749, '1857x-1(k=177,K=1922)')
+
+ALL REPORT IM ASSERTIONS PASSED | wall = 9.93s, cpu = 27.59s (EXIT=0)

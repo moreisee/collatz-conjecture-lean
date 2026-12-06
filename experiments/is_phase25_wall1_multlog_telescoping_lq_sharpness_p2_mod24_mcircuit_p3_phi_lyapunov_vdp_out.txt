@@ -1,0 +1,37 @@
+============================================================================================================================
+REPORT IS (§11.257) — PHASE 25: WALL-1 TELESCOPING KERNEL & EXACT q=2 L^q SHARPNESS, MOD-24 ALL-m m-CIRCUITS, & Phi/VdP RIGIDITY!
+============================================================================================================================
+
+[IS1] PILLAR 1 (Wall 1 — Telescoping Multiplicative-Log Kernel, m=1..16 Dichotomy, & Exact q=2 L^q Sharpness, @descent-4):
+  * [IS1A] EXACT 4^k-AUTOCORRELATION & TELESCOPING MULTIPLICATIVE-LOG KERNEL THEOREM (dt=0.05s):
+    - All-p mult-log identity err=1.6e-14 | Pure ZMod(3^(m-1)) 2*sum 4^(-k) R_m(k) err=1.3e-15
+    - Exact telescoping shellL2(m)-shellL2(m-1) == sum_{3 nmid eta} |r_hat(eta)|^2 K_(1/2)(2pi eta/3^(m-1)):
+      TRUE V>=1 err=1.6e-15 | SHIFTED V>=0 err=3.7e-15 (EXACT SAME EQUATION FOR BOTH!!)
+    - m=10 Cone-Bias Dichotomy: TRUE bias=+0.00363 (E[K]=+0.001561) vs SHIFT bias=+0.01321 (E[K]=+0.007516)!
+  * [IS1B] EXACT m = 1..16 TRUE V>=1 vs SHIFTED V>=0 DICHOTOMY (O(L) C solver, dt=1.64s):
+    - IDENTICAL at m=1,2,3 (0.66667, 10/21=0.47619, 0.46157), SPLIT at m=4 (0.46421 vs 0.41025)!
+    - TRUE V>=1 m=11..16: shellL2(16)=0.47135164, R_16(1)=0.7290985 < 3/4,
+      Delta shellL2(11..16) = [0.000781, 0.000773, 0.000674, 0.000639, 0.000573, 0.000524] (PEAKS at m=11, strictly decaying ~0.91x/step -> ~0.477!)
+    - SHIFT V>=0 m=11..16: shellL2~(16)=0.41477428, step ratio surges 1.01124 -> 1.02108 (exponential blowup!)
+  * [IS1C] UNCONDITIONAL EXACT L^q SHARPNESS AT q = 2 (5-Line Proof, ZERO Assumptions!, dt=0.06s):
+    - Lambda_q(3, 1/2) = 3^(q-1)/(2^q - 1): strictly < 1 on (1,2), == 1 at q=2, STRICTLY > 1 for ALL q > 2 (q=3: 9/7)!
+    - Verified m=9 ||h_9||_(L^q)^q >= Lambda_q^9: q=1.5: Lam=0.94729, LB=0.6143, obs=1.9793 | q=2.0: Lam=1.0, LB=1.0, obs=5.3984 | q=2.05: Lam=1.009023, LB=1.0842, obs=6.0667 | q=2.5: Lam=1.115807, LB=2.681, obs=19.475 | q=3.0: Lam=1.285714, LB=9.6006, obs=86.8455 | q=4.0: Lam=1.8, LB=198.3593, obs=2539.4623
+    - Exact L^inf threshold p_inf^* = 1/3 (Lambda_inf = 3p, m=13): p=0.25(3p=0.75): ||h_13||_inf=2.5968(r=1.0025) | p=0.3333(3p=1.0): ||h_13||_inf=6.4482(r=1.0617) | p=0.4(3p=1.2): ||h_13||_inf=25.381(r=1.2095) | p=0.5(3p=1.5): ||h_13||_inf=284.464(r=1.5004)
+
+[IS2] PILLAR 2 (Global Non-Sieve ALL-K, ALL-m Cycle Obstructions + Brutal 3x-1 Filter, @cycles-4 & @density-4):
+  * [IS2A] COMPLETE MOD-24 CONSTANT-PREFIX ALL-m m-CIRCUIT THEOREM (10-Line Pure-N Proof, ZERO Baker!, dt=0.00s):
+    - 3x+1 KILLED (6/8 = 75% of gcd(m0,6)=1, ALL m>=1, ALL K>=1): [(1, 1), (5, 2), (7, 2), (11, 1), (13, 1), (23, 1)] -> ONLY {1} (m0=1,a_i=1)! Survivors: [17, 19] mod 24!
+    - BRUTAL 3x-1 FILTER PASS (MIRROR FLIP {17,19} <-> {5,7} mod 24!): KILLED [(1, 1), (11, 1), (13, 1), (17, 2), (19, 2), (23, 1)] (uniquely predicts {5,7} at m0=1,a_i=2),
+      Survivors: [5, 7] mod 24 — matching 3x-1's {17..91} 2-circuit valley 41 = 5*2^3 + 1 (m2 = 5 in {5,7} mod 24!)
+  * [IS2B] Odd-Power 5^(2c+1) 1-Circuit Mod-16 Obstruction (ALL c>=0, K>=1, ZERO Baker!): 5^(2c+1)*3^K != 1 mod 16 always!
+    - BRUTAL FALSIFICATION FLAG: even 5^(2c) allows 25*3^2 - 1 = 224 = 32*7 (2-parameter 25^c * 9^j == 1 mod 2^d), so pure LTE stops at odd b!
+
+[IS3] PILLAR 3 (Global Descent Beyond KL — Sharp Phi/J Sandwiches, M=-3*Phi Halving Lyapunov, & Van-der-Put Rigidity, @setup-4):
+  * [IS3A] SHARP (5/8, 1] SANDWICH & EXACT 1-STEP HALVING LYAPUNOV ON M(n) = -3*Phi(n) (n=3..5000, dt=0.08s):
+    - (5/8)*2^(t_1) + 3 <= M(n) <= 2^(t_1): obs ratio in [0.71875 (n=3), 1.00000 (n=8)] subset (5/8, 1]!
+    - Exact 1-step halving Lyapunov on B(1)\{1,2}: M(2x)=2M(x) (strict /2), M(2x+1)=2M(3x+2)-3 (strict (M+3)/2 < M)!
+    - Sharp |J(n)|*3^e/2^(t_1) >= 3/8 (EXACT equality 0.375000 at n=3 & n=8)!
+  * [IS3B] EXACT ALL-k VAN-DER-PUT ISOMETRY RIGIDITY (64/64 exact for BOTH J & Phi!):
+    - ||v_k(J)||_2 == ||v_k(Phi)||_2 == 2^(-floor(log2 k)) for EVERY k >= 1 (2-line proof of non-C^1(Z_2) for ANY 2-adic isometry!)
+
+ALL REPORT IS ASSERTIONS PASSED | wall = 1.99s, cpu = 1.82s (EXIT=0)
