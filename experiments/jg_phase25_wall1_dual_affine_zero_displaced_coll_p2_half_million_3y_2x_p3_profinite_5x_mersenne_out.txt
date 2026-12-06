@@ -1,0 +1,57 @@
+========================================================================================
+[JG1] PILLAR 1: DUAL AFFINE WALK ON Aff(Z_3) + 5-LINE ZERO DISPLACED-Q-COLLISION + A_{3^k}
+========================================================================================
+
+--- [JG1A] Exact Dual Affine Walk Recursion on Aff(Z_3) (N=5->6, p=0.50) ---
+  TRUE : max|B_6(a,b) - DualWalk(B_5)(a,b)| across 7 affine pairs = 9.02e-14!
+  V>=2 : max|B_6(a,b) - DualWalk(B_5)(a,b)| across 7 affine pairs = 8.37e-14!
+  SHIFT: max|B_6(a,b) - DualWalk(B_5)(a,b)| across 7 affine pairs = 9.37e-14!
+  beta=0 line vs beta!=0 at N=10 (p=0.50):
+    TRUE : (1,0)=5.8658  (2,0)=3.2834  (4,0)=2.3428  (4,1)=0.7228  (1,1)=0.4456
+    V>=2 : (1,0)=6.3587  (2,0)=3.5678  (4,0)=2.5608  (4,1)=0.7734  (1,1)=0.6595
+    SHIFT: (1,0)=5.2775  (2,0)=2.9207  (4,0)=2.0243  (4,1)=0.5590  (1,1)=0.5058
+
+--- [JG1B] Universal Zero Displaced-Q-Collision (v_min>=1) vs SHIFT L=2..4 Explosion ---
+  TRUE  X_L(v) == 4*X_L(w)+1 counts (L=1..4): [0, 0, 0, 0]
+  V>=2  X_L(v) == 4*X_L(w)+1 counts (L=1..4): [0, 0, 0, 0]
+  SHIFT X_L(v) == 4*X_L(w)+1 counts (L=1..4): [0, 1, 11, 79] [(0,1)<->(0,4): X_2(0,1)=2=4*(1/4)+1!]
+  TRUE general X_3(v) == 2^k X_3(w) + c (k in [-2..4], c in [-3..5]\{0}): 0/ALL Q-solutions!
+
+--- [JG1C] Exact A_{3^k}(12) vs k = v_3(d) (k=0..5, critical p=1/2) ---
+  TRUE : A_1=0.7257  A_3=1.2370  A_9=2.1109  A_27=2.3623  A_81=2.7820  A_243=3.2677  (mean step=0.5084 ~ 10/21=0.4762)
+  V>=2 : A_1=0.7720  A_3=1.6314  A_9=1.7219  A_27=2.3749  A_81=2.9890  A_243=3.5085  (mean step=0.5473 ~ 10/21=0.4762)
+  SHIFT: A_1=0.5788  A_3=1.3517  A_9=1.8833  A_27=2.3393  A_81=2.7741  A_243=3.1854  (mean step=0.5213 ~ 10/21=0.4762)
+  [JG1] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JG2] PILLAR 2: HALF-MILLION ZERO-BAKER FLOOR (545,747 <= 3^Y - 2^X) & SYMMETRIC |2^X - 3^Y| >= 7,153
+========================================================================================
+  Step 1 (mod 81, mod 1024, p_1=262657): kills 545636/545,746 (99.98%) -> 110 survivors (12 < 7,153)!
+  Step 2 (mod 3^9, mod 64, p_2=209953): 31 survivors (ONLY 1 < 7,153: [3299])!
+  Step 3 (mod 3^11, mod 16, p_3=472393): 0 survivors < 7,153 (SYMMETRIC |2^X - 3^Y| >= 7,153 PROVED!), 18 < 545,747!
+  Step 4 (mod 2^11, mod 9, p_4=12289): kills 2 -> 16 survivors!
+  Step 5 (mod 2^18, mod 3, p_5=65537): kills 14/16 -> ONLY 2 survivors: [7153, 269297]!
+    D=  7153: -2^354313 == D (mod 3^13), 3^0 == D (mod 8) -> p_6 coset check = 82287030 != 1 (KILLED!)
+    D=269297: -2^708606 == D (mod 3^13), 3^0 == D (mod 8) -> p_6 coset check = 88219206 != 1 (KILLED!)
+  HALF-MILLION FLOOR COMPLETE: forall Y>=13, X>=1, 2^X<3^Y ==> 545,747 <= 3^Y - 2^X (413.8x Stage 508, SHARP!)
+  [JG2] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JG3] PILLAR 3: UNIVERSAL ALL-PRIME PROFINITE COMMUTATOR + Z_hat x H_p (MERSENNE) & Z_hat x Z_5
+========================================================================================
+
+--- [JG3A] Universal All-Odd-Prime Pure Translation Commutator (T_p o D o T_p^{-1} o D^{-1})(u) == u + (2p)^{-1} ---
+  VERIFIED across ALL odd primes p in {3,5,7,11,13,31} and ALL coprime M in {3..35}!
+
+--- [JG3B] Complete Profinite Z_hat x H_p Density for Mersenne p = 7 (100% Closed-Form!) ---
+  Mersenne p=7, M=3 (EM=2, e=0, U0=D^5R): 252/252 = 100% CONSTRUCTIVELY VERIFIED!
+  Mersenne p=7, M=5 (EM=4, e=0, U0=D^11R): 420/420 = 100% CONSTRUCTIVELY VERIFIED!
+
+--- [JG3C] Complete Profinite Z_hat x Z_5 Graph Density of B_5(1) (M=3, M=7!) ---
+  5x+1 M=3 (EM=1, U0='DDDR'->z0=3): 300/300 = 100% CONSTRUCTIVELY VERIFIED!
+  5x+1 M=7 (EM=3, U0='DDDDDDDDDDDR'->z0=819): 700/700 = 100% CONSTRUCTIVELY VERIFIED!
+  [JG3] 100% ASSERTIONS PASSED!
+
+========================================================================================
+REPORT JG COMPLETE — 100% ASSERTIONS PASSED in 0.27s (budget < 15.0s)!
+========================================================================================

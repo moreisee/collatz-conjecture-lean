@@ -1,0 +1,71 @@
+======================================================================================
+[JA1] PILLAR 1: BARRIER #9 — ZERO-MEAN L^2_0 MULTISTEP CONTRACTION ILLUSION (m_0 -> 8)
+======================================================================================
+
+--- Zero-Mean ||P_p^d||_{L^2_0 -> L^2_0}^2 Scaling as m_0 = 4 -> 8 (TRUE vs SHIFT) ---
+  p = 0.1000 (Lam = 0.1579, K_p(0) = 1.5042):
+    m_0=4: d=2[TRUE=0.24757, SHIFT=0.25042] | d=3[TRUE=0.04017, SHIFT=0.04284]
+    m_0=5: d=2[TRUE=0.31745, SHIFT=0.31932] | d=3[TRUE=0.05191, SHIFT=0.05629]
+    m_0=6: d=2[TRUE=0.32915, SHIFT=0.32758] | d=3[TRUE=0.07096, SHIFT=0.07609]
+    m_0=7: d=2[TRUE=0.35337, SHIFT=0.35513] | d=3[TRUE=0.07581, SHIFT=0.08053]
+    m_0=8: d=2[TRUE=0.37404, SHIFT=0.37506]
+  p = 0.2500 (Lam = 0.4286, K_p(0) = 1.5306):
+    m_0=4: d=2[TRUE=0.73963, SHIFT=0.74431] | d=3[TRUE=0.35969, SHIFT=0.38135]
+    m_0=5: d=2[TRUE=0.84217, SHIFT=0.83757] | d=3[TRUE=0.44338, SHIFT=0.47382]
+    m_0=6: d=2[TRUE=0.92021, SHIFT=0.91680] | d=3[TRUE=0.56689, SHIFT=0.58892]
+    m_0=7: d=2[TRUE=0.92998, SHIFT=0.92947] | d=3[TRUE=0.61478, SHIFT=0.65695]
+    m_0=8: d=2[TRUE=1.01764, SHIFT=1.01726]
+  p = 0.3333 (Lam = 0.6000, K_p(0) = 1.5600):
+    m_0=4: d=2[TRUE=1.05095, SHIFT=1.05354] | d=3[TRUE=0.72539, SHIFT=0.74234]
+    m_0=5: d=2[TRUE=1.14313, SHIFT=1.13359] | d=3[TRUE=0.83889, SHIFT=0.86297]
+    m_0=6: d=2[TRUE=1.22646, SHIFT=1.22094] | d=3[TRUE=0.97547, SHIFT=0.98986]
+    m_0=7: d=2[TRUE=1.24798, SHIFT=1.24478] | d=3[TRUE=1.03961, SHIFT=1.07406]
+    m_0=8: d=2[TRUE=1.30171, SHIFT=1.29653]
+  BARRIER #9 VERIFIED: p=0.25 d=2 crosses 1.0 at m_0=8 (1.018 > 1), p=1/3 d=3 crosses 1.0 at m_0=7 (1.040 > 1)!
+  [JA1] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[JA2] PILLAR 2: SELF-BOOTSTRAP ALL THE WAY TO 8/3 & SHARP ZERO-BAKER 2^X - 3^Y >= 1319
+======================================================================================
+
+--- [JA2A] Multi-Branch 2-Adic Self-Bootstrap PAST 9/4 up to 2.66 < 8/3 (ONLY x_min >= 25!) ---
+  x_max < (230/100)*x_min (2.3000): depth=40, leaves= 256 (0 closures!), RIGOROUS x_min >= 7.734e+16 (57 bits) & K > 40!
+  x_max < (240/100)*x_min (2.4000): depth=39, leaves=1024 (0 closures!), RIGOROUS x_min >= 3.526e+14 (49 bits) & K > 39!
+  x_max < (250/100)*x_min (2.5000): depth=36, leaves=4096 (0 closures!), RIGOROUS x_min >= 4.648e+13 (46 bits) & K > 36!
+  x_max < (260/100)*x_min (2.6000): depth=31, leaves=4096 (0 closures!), RIGOROUS x_min >= 5.327e+11 (39 bits) & K > 31!
+  x_max < (266/100)*x_min (2.6600): depth=30, leaves=4096 (0 closures!), RIGOROUS x_min >= 1.540e+10 (34 bits) & K > 30!
+  DOUBLE FALSIFICATION PASS: Z_(2) cycle K=17, S=27 (v=(1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2)) has x_min=100.6937 (>25!) & amp=2.557630 in (2.25, 2.66)!
+
+--- [JA2B] SHARP Zero-Baker 2^X - 3^Y Floor (8 primes -> 295!, +p=12289 -> 1,319!) ---
+  X >= 10, Y >= 1 (8 primes [5, 7, 13, 17, 73, 97, 257, 577], 24 lifts): survivors < 1500 = [295, 781, 943, 997, 1319] => EXACT SHARP FLOOR 295 = 2^10 - 3^6!
+  X >= 11, Y >= 1 (+p=12289 1-line coset test!): survivors < 1500 = [1319] => EXACT SHARP FLOOR 1,319 = 2^11 - 3^6 (6x > 221!)
+  Immediate corollary for @density-4 Wave 7: 2 * 1319 = 2638 > 2047 = 2^11 - 1 => Equal-Ascent even-gap |d_0-d_1| <= 10 KILLED!
+  [JA2] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[JA3] PILLAR 3: REVERSE-TREE RUELLE ZETA M_a(s) & UNIQUE a = 3 HARMONIC DICHOTOMY
+======================================================================================
+
+--- Exact Ruelle Zeta Multiplier M_a(s) = 2^{-s}/(1 - a^{s-1}*2^{-s}) Criticality ---
+  a= 3: M_a(1)=1, M_a'(1)=log(3/4)=-0.28768, second root s_*(3) = 2.000000 (SUPER-1 (3x+1 ONLY!))
+  a= 5: M_a(1)=1, M_a'(1)=log(5/4)=+0.22314, second root s_*(5) = 0.650919 (SUB-1 (zero density / harmonic collapse!))
+  a= 7: M_a(1)=1, M_a'(1)=log(7/4)=+0.55962, second root s_*(7) = 0.373501 (SUB-1 (zero density / harmonic collapse!))
+  a= 9: M_a(1)=1, M_a'(1)=log(9/4)=+0.81093, second root s_*(9) = 0.258108 (SUB-1 (zero density / harmonic collapse!))
+  a=11: M_a(1)=1, M_a'(1)=log(11/4)=+1.01160, second root s_*(11) = 0.195852 (SUB-1 (zero density / harmonic collapse!))
+
+--- Exact Shell Harmonic Sum H_d(s=1) & Z_d(0.8), Z_d(1.2): 3x+1 vs 5x+1 ---
+  3x+1 d= 2: |Shell|=   3, H_d(1)=0.65833 (Theta(1)!), Z_d(0.8)=0.88065 (GROWS!), Z_d(1.2)=0.49501 (DECAYS!)
+  3x+1 d= 4: |Shell|=   5, H_d(1)=0.28913 (Theta(1)!), Z_d(0.8)=0.50653 (GROWS!), Z_d(1.2)=0.16574 (DECAYS!)
+  3x+1 d= 8: |Shell|=  29, H_d(1)=0.31769 (Theta(1)!), Z_d(0.8)=0.74678 (GROWS!), Z_d(1.2)=0.13813 (DECAYS!)
+  3x+1 d=12: |Shell|= 130, H_d(1)=0.23577 (Theta(1)!), Z_d(0.8)=0.76369 (GROWS!), Z_d(1.2)=0.07571 (DECAYS!)
+  3x+1 d=16: |Shell|= 658, H_d(1)=0.21929 (Theta(1)!), Z_d(0.8)=0.95340 (GROWS!), Z_d(1.2)=0.05355 (DECAYS!)
+  5x+1 d= 2: |Shell|=   2, H_d(1)=0.11458 (COLLAPSES!), Z_d(0.8)=0.19948 (COLLAPSES!), Z_d(1.2)=0.06632
+  5x+1 d= 4: |Shell|=   4, H_d(1)=0.10089 (COLLAPSES!), Z_d(0.8)=0.20369 (COLLAPSES!), Z_d(1.2)=0.05070
+  5x+1 d= 8: |Shell|=   9, H_d(1)=0.02988 (COLLAPSES!), Z_d(0.8)=0.08891 (COLLAPSES!), Z_d(1.2)=0.01024
+  5x+1 d=12: |Shell|=  19, H_d(1)=0.00975 (COLLAPSES!), Z_d(0.8)=0.03993 (COLLAPSES!), Z_d(1.2)=0.00249
+  5x+1 d=14: |Shell|=  29, H_d(1)=0.00471 (COLLAPSES!), Z_d(0.8)=0.02473 (COLLAPSES!), Z_d(1.2)=0.00093
+  [JA3] 100% ASSERTIONS PASSED!
+
+======================================================================================
+REPORT JA COMPLETE — 100% ASSERTIONS PASSED in 1.97s (budget < 15.0s)!
+======================================================================================

@@ -1,0 +1,88 @@
+========================================================================================
+[JD1] PILLAR 1: 3-FIBER DIAG3+CROSS (97.3% SUBCRIT) + P^(v+2)=P^(v)oT4 + HADAMARD BARRIER #10
+========================================================================================
+
+--- [JD1A] Exact 3-Fiber Slice Decomposition: K_p^{(3)}(0) < 1 on 97.27% of (0, 1/2) ---
+  Exact root K_p^(3)(0) = 1: p_3^* = 0.48635140 (97.27% of (0, 1/2)!)
+  Exact values: K_0^(3)(0)=1/2, K_(1/4)^(3)(0)=14475/23569=0.614154, K_(1/2)^(3)(0)=65/63=1.031746
+  m=10->11 Exact 3-Fiber Split (Diag3_rat + Cross_rat == shellL2(11)/shellL2(10) to 1e-13):
+  p=0.25 (Lam=0.42857, K_p^(3)(0)=0.61415):
+    TRUE (V>=1): Diag3_rat=0.428316 (Diag3-Lam=-0.000255), Cross_rat=-0.012516, Total=0.415800
+    V>=2       : Diag3_rat=0.428174 (Diag3-Lam=-0.000397), Cross_rat=-0.002393, Total=0.425781
+    SHIFT(V>=0): Diag3_rat=0.423508 (Diag3-Lam=-0.005064), Cross_rat=+0.059079, Total=0.482587
+  p=0.40 (Lam=0.75000, K_p^(3)(0)=0.82341):
+    TRUE (V>=1): Diag3_rat=0.749941 (Diag3-Lam=-0.000059), Cross_rat=-0.005261, Total=0.744680
+    V>=2       : Diag3_rat=0.749857 (Diag3-Lam=-0.000143), Cross_rat=-0.001964, Total=0.747893
+    SHIFT(V>=0): Diag3_rat=0.747734 (Diag3-Lam=-0.002266), Cross_rat=+0.024564, Total=0.772298
+  p=0.48 (Lam=0.94737, K_p^(3)(0)=0.98558):
+    TRUE (V>=1): Diag3_rat=0.947314 (Diag3-Lam=-0.000054), Cross_rat=+0.000035, Total=0.947349
+    V>=2       : Diag3_rat=0.947291 (Diag3-Lam=-0.000077), Cross_rat=+0.000876, Total=0.948167
+    SHIFT(V>=0): Diag3_rat=0.946849 (Diag3-Lam=-0.000520), Cross_rat=+0.014063, Total=0.960911
+  p=0.50 (Lam=1.00000, K_p^(3)(0)=1.03175):
+    TRUE (V>=1): Diag3_rat=0.999957 (Diag3-Lam=-0.000043), Cross_rat=+0.001715, Total=1.001671
+    V>=2       : Diag3_rat=0.999939 (Diag3-Lam=-0.000061), Cross_rat=+0.001238, Total=1.001177
+    SHIFT(V>=0): Diag3_rat=0.999667 (Diag3-Lam=-0.000333), Cross_rat=+0.011570, Total=1.011237
+
+--- [JD1B] Exact P^(v_min+2) = P^(v_min) o T_4, Block-Hadamard Flatness, & Barrier #10 ---
+  2-Step Conjugation ||P^(vm+2) g - P^(vm)(g o T_4)||_inf across b=2..5, p, vm: max err = 1.78e-15!
+  Block-Hadamard b=1 (  6x  2): |U0|^2/3^b=3*1_same (err=2.93e-15), |U1|^2/3^b=3*1_diff (err=4.89e-15)
+  Block-Hadamard b=2 ( 18x  6): |U0|^2/3^b=3*1_same (err=2.80e-14), |U1|^2/3^b=3*1_diff (err=4.41e-14)
+  Block-Hadamard b=3 ( 54x 18): |U0|^2/3^b=3*1_same (err=2.31e-13), |U1|^2/3^b=3*1_diff (err=2.56e-13)
+  Block-Hadamard b=4 (162x 54): |U0|^2/3^b=3*1_same (err=1.40e-12), |U1|^2/3^b=3*1_diff (err=1.49e-12)
+  Block-Hadamard b=5 (486x162): |U0|^2/3^b=3*1_same (err=9.98e-12), |U1|^2/3^b=3*1_diff (err=9.67e-12)
+  Barrier #10 (b=4, p=0.25): Q*|ws1| in {0.7200, 1.2800} EXACT; EVERY w->cone = 50/162 = 0.308642 (identical for SHIFT, TRUE, V>=2)!
+  Barrier #10 (b=4, p=0.50): Q*|ws1| in {0.4000, 1.6000} EXACT; EVERY w->cone = 68/162 = 0.419753 (identical for SHIFT, TRUE, V>=2)!
+  [JD1] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JD2] PILLAR 2: FORCED MOD-48/24 PEAK-EXIT & MOD-12 VALLEY LOCKS + BALANCED-HALF no-(1,1)
+========================================================================================
+
+--- [JD2A] Exhaustive Forced-Residue Classification & Mod-48/24 Peak-Exit Lock (ALL K>=1) ---
+  mod  4 ( 2 odd coprime-to-3 states): forced residues = [1, 3]
+  mod  8 ( 4 odd coprime-to-3 states): forced residues = [3]
+  mod 12 ( 4 odd coprime-to-3 states): forced residues = [5]
+  mod 16 ( 8 odd coprime-to-3 states): forced residues = []
+  mod 24 ( 8 odd coprime-to-3 states): forced residues = []
+  mod 36 (12 odd coprime-to-3 states): forced residues = []
+  mod 48 (16 odd coprime-to-3 states): forced residues = []
+  EXACT PEAK-EXIT LOCK (ALL K>=1): v_j=2 => [(11, 17), (43, 17)] (mod 48 -> mod 24); v_j>=3 => [(19, 5), (35, 5)]!
+  EXACT VALLEY LOCK (ALL K>=1): even drop v_{i-1} => x_valley == 7 mod 12; odd drop => x_valley == 11 mod 12!
+  DOUBLE FALSIFICATION PASS: 3x-1 {5,7} avoids 3 mod 8 & ALL 3x-1 peaks {5->7, 37->55, 61->91} lock at 5 mod 8 -> 7 mod 12; Z_(2) K=3 obeys peak 35->5 (mod 48->24) & valley 11 (mod 12)!
+
+--- [JD2B] Balanced-Half 2m-Cycle Ratio (W_max - W_min) / (2*(2^r + 3^m)): {1,2} vs no-(1,1) ---
+  (m= 3, r= 5) [K= 6, S=10]: {1,2} ratio=0.1186 -> no-(1,1) ratio=0.1186 (KILL(<1)!)
+  (m= 5, r= 8) [K=10, S=16]: {1,2} ratio=0.3707 -> no-(1,1) ratio=0.2385 (KILL(<1)!)
+  (m= 6, r=10) [K=12, S=20]: {1,2} ratio=0.4991 -> no-(1,1) ratio=0.3588 (KILL(<1)!)
+  (m= 7, r=12) [K=14, S=24]: {1,2} ratio=0.6215 -> no-(1,1) ratio=0.4735 (KILL(<1)!)
+  (m= 8, r=13) [K=16, S=26]: {1,2} ratio=1.0058 -> no-(1,1) ratio=0.5442 (KILL(<1)!)
+  (m=10, r=16) [K=20, S=32]: {1,2} ratio=1.7567 -> no-(1,1) ratio=0.7321 (KILL(<1)!)
+  (m=11, r=18) [K=22, S=36]: {1,2} ratio=2.1007 -> no-(1,1) ratio=0.9820 (KILL(<1)!)
+  (m=12, r=20) [K=24, S=40]: {1,2} ratio=2.4262 -> no-(1,1) ratio=1.2184 (open)
+  (m=17, r=27) [K=34, S=54]: {1,2} ratio=7.7364 -> no-(1,1) ratio=1.7847 (open)
+  NEW no-(1,1) balanced-half kills (ZERO necklaces!): [(8, 13), (9, 15), (10, 16), (10, 17), (11, 18), (12, 22), (13, 24), (14, 26), (15, 28), (16, 30)] (total 32 vs 22!)
+  [JD2] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JD3] PILLAR 3: EXPLICIT 2-PARAM p-ADIC GRAPH BIJECTIONS & 3-WAY SPHERE/BALL/HALF-SPHERE TRICHOTOMY
+========================================================================================
+
+--- [JD3A-1] 3x+1: Depth-1 S_1^+ Exact Bijection onto (Z/3^k Z) x (Z/3^k Z)^x (FULL SPHERE!) ---
+  3x+1 S_1^+ k=1 (mod  3):    6/   6 EXACT BIJECTION onto (Z/3Z) x (Z/3Z)^x!
+  3x+1 S_1^+ k=2 (mod  9):   54/  54 EXACT BIJECTION onto (Z/9Z) x (Z/9Z)^x!
+  3x+1 S_1^+ k=3 (mod 27):  486/ 486 EXACT BIJECTION onto (Z/27Z) x (Z/27Z)^x!
+  3x+1 S_1^+ k=4 (mod 81): 4374/4374 EXACT BIJECTION onto (Z/81Z) x (Z/81Z)^x!
+
+--- [JD3A-2] 5x+1: Seed n_0=3 Exact Unit Bijection + 1-Step Zero-Fiber Cover (FULL UNIT BALL!) ---
+  5x+1 k=1 (mod   5): units=   20/   20 BIJECTION + zeros=  5/  5 (1-step R) => 100% of (Z/5Z)^2!
+  5x+1 k=2 (mod  25): units=  500/  500 BIJECTION + zeros=125/125 (1-step R) => 100% of (Z/25Z)^2!
+  5x+1 k=3 (mod 125): units=12500/12500 EXACT BIJECTION onto (Z/125Z) x (Z/125Z)^x!
+
+--- [JD3A-3] 7x+1: Exact Half-Sphere (QR_7={1,2,4} mod 7) Lock & Bijection (50% OF SPHERE!) ---
+  7x+1 S_1^+ k=1 (mod  7):   21/  21 EXACT BIJECTION onto (Z/7Z) x (QR_7 + 7Z/7Z) (50% half-sphere)!
+  7x+1 S_1^+ k=2 (mod 49): 1029/1029 EXACT BIJECTION onto (Z/49Z) x (QR_7 + 7Z/49Z) (50% half-sphere)!
+  [JD3] 100% ASSERTIONS PASSED!
+
+========================================================================================
+REPORT JD COMPLETE — 100% ASSERTIONS PASSED in 0.15s (budget < 15.0s)!
+========================================================================================

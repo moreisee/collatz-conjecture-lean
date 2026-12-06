@@ -1,0 +1,52 @@
+====================================================================================
+REPORT JL (§11.276) — PHASE 25 PURE 3-PILLAR FRONTIER
+====================================================================================
+
+[JL1] PILLAR 1 — C_1(k) to k=12, Barrier #14, General-p Shell-Cancel, & m=2 Excursion
+------------------------------------------------------------------------------------
+[JL1A] C_1(k) = E[delta_k(u) delta_k(4u+1)] (k=2..12) & Barrier #14 Phase-Blind Overlap (p=1/2):
+  TRUE : k=2  sh=0.47619 C1=+0.027211 (|C1|/sh=0.0571) | k=8  sh=0.46592 C1=+0.002174 | k=10 ModOv/sh=0.76248 (vs |C1|/sh=0.00360) | k=12 sh=0.46894 C1=+0.001390 (0.00296)
+  SHIFT: k=2  sh=0.47619 C1=+0.027211 (|C1|/sh=0.0571) | k=8  sh=0.37195 C1=+0.002667 | k=10 ModOv/sh=0.80164 (vs |C1|/sh=0.02071) | k=12 sh=0.38527 C1=+0.010678 (0.02771)
+  V>=2 : k=2  sh=0.47619 C1=+0.149660 (|C1|/sh=0.3143) | k=8  sh=0.51792 C1=+0.003256 | k=10 ModOv/sh=0.79220 (vs |C1|/sh=0.00265) | k=12 sh=0.51810 C1=-0.000738 (0.00142)
+
+[JL1B] General-p Zero-Cutoff Shell-Cancellation Identity (TRUE, N=1..7, ZERO truncation!):
+  p=0.25 (Lam=0.42857, const=+0.530612, c_1(p)=0.636175): max_err(N=1..7) = 1.11e-16
+  p=0.40 (Lam=0.75000, const=+0.593750, c_1(p)=0.415682): max_err(N=1..7) = 4.44e-16
+  p=0.50 (Lam=1.00000, const=+0.666667, c_1(p)=0.285714): max_err(N=1..7) = 2.11e-15
+
+[JL1C] Exact m-Invariance of {v_3(beta)=0} Return-Time Excursion Operator E_B^{(m)}(gamma) at p=1/2, gamma=0.50:
+  SHIFT: m=1->m=2 rho(M_WW)=0.776471, rho(E_B)=2.195498 (diff < 1e-12!), max_row: 4.64464 -> 7.38282
+  TRUE : m=1->m=2 rho(M_WW)=0.549048, rho(E_B)=0.900741 (diff < 1e-12!), max_row: 1.75721 -> 2.12450
+  V>=2 : m=1->m=2 rho(M_WW)=0.388236, rho(E_B)=0.517858 (diff < 1e-12!), max_row: 0.96355 -> 0.98400
+
+[JL2] PILLAR 2 — Base-3 Constant-Digit Run Automata (INFINITE s_3!) & 9.49M / 5.077M Floors
+------------------------------------------------------------------------------------
+[JL2A] Base-3 Constant-Digit Run Automata (tritRuns(x), INFINITE s_3 families!):
+  r3<=2_v2_C5_+1  : states=    59, edges=    3 -> STRICT DAG (rank-certified, max  1 steps)
+  r3<=2_v2_C5_-1  : states=    59, edges=    6 -> CYCLIC (2 non-DAG states!)
+  r3<=4_v2_C5_+1  : states= 7,059, edges=  470 -> STRICT DAG (rank-certified, max  8 steps)
+  r3<=5_v2_C5_+1  : states=75,809, edges=4,757 -> STRICT DAG (rank-certified, max 19 steps)
+  r3<=5_v2_C5_-1  : states=75,809, edges=3,409 -> CYCLIC (2 non-DAG states!)
+  r3<=4_v4_C5_+1  : states= 7,059, edges=  533 -> STRICT DAG (rank-certified, max 15 steps)
+  r3<=4_v4_C5_-1  : states= 7,059, edges=  534 -> CYCLIC (22 non-DAG states!)
+  r3<=5_v4_C5_+1  : states=75,809, edges=5,131 -> STRICT DAG (rank-certified, max 27 steps)
+  r3<=5_v4_C5_-1  : states=75,809, edges=4,258 -> CYCLIC (81 non-DAG states!)
+  Giant-trit soundness audits (0 violations!): v<=2 r3<=4 (510 hits), v<=4 r3<=4 (489 hits)
+
+[JL2B] NINE-AND-A-HALF MILLION FREE Dual Floor (SAME 5 Primes!) & 5.077M Two-Sided Floor (+p6 = 2*3^17 + 1):
+  [3Y-2X] 9,492,288 -> 536 -> 68 -> 43 -> 3 -> 0 survivors []
+  [2X-3Y] 5,077,564 -> 376 -> 35 -> 14 -> 5 -> 1 -> 0 survivors []
+  PROVED (0 extra primes!): forall Y >= 16, X >= 1, 2^X < 3^Y => 9,492,289 <= 3^Y - 2^X (7,197x Stage 508!)
+  PROVED (+p6=2*3^17+1):    forall X >= 25, Y >= 1, 3^Y < 2^X => 5,077,565 <= 2^X - 3^Y (3,850x Stage 508!)
+  TWO-SIDED SYMMETRIC FLOOR (6 primes!): forall X >= 25, Y >= 16 => 5,077,565 <= |2^X - 3^Y|!
+
+[JL3] PILLAR 3 — Complete px+1 Adelic Spectrum Closure (1x+1 Total Collapse & 5x+1 S_1^{(5)+} 7-Lock)
+------------------------------------------------------------------------------------
+[JL3A] 1x+1 Total Collapse: p-1=0 annihilates BOTH 2D commutators => Phi_1(n) == -n verified on 2,000 integers!
+[JL3B] 5x+1 Odd-Depth Stratum S_d^{(5)+} (3*5^{d+1} n' + z' = 2(3*5^d n + z) + (31 - 3*5^d)):
+  d=1 MIRACLE (7 | 28 = 31-3!): 15 n + 31 Phi_5(n) = 28*2^k locks 100% of S_1^(5)+ onto n+z==0 mod 7:
+    mod 7 coverage: d=1: 7/49 (14.29% LOCKED!) -> d=2: 15/49 -> d=3: 33/49 -> B_5(1): 49/49!
+
+====================================================================================
+REPORT JL COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.08s (< 15.0s)
+====================================================================================

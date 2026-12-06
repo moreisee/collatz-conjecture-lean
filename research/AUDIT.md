@@ -5894,3 +5894,203 @@
 - **Standalone verification**: `lake env lean Collatz/SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT.lean` `RC=0` (`5.55s`, `0B` out/err); `lake env lean --json Collatz/SmallAmplitudeRigidityEqualAscentAndEqualDropTwoCircuitsAllKZeroPNT.lean` `RC=0` (`5.46s`, `0B` out/err)
 - **Combined `Collatz/Verify.lean` audit (Phase 24 Freeze Completion + Phase 25 Wave 1 Unified Batch — Stages 466–504)**: `lake build` (`66.13s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.88s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`0` zero-axiom, `13` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,501/72,501` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
 - **Verdict**: **STRICT PASS**
+
+### 505. `WallOneSharpNineSeventhsBoundAndAllDPositiveConeLasotaYorkeBarrier`
+- **Scope**: Phase 25 Pillar 1 Wave 5 (Unconditional sharp `9/7` mod-`3` shell `L^2` bound `∀ n, shellL2 (n+1) ≤ (9/7) shellL2 n`, exact `T_4`-orbit sharpness killing ALL `1`-step positive-cone Lasota–Yorke ∀ `p ∈ (0,1)`, & complete ALL-`d` `δ_{-1}` lower bound `≥ (7/4 - (3/4)^d) 3^m` closing Positive-Cone Lasota–Yorke Barrier #7 ∀ `d ≥ 1`)
+- **File**: `Collatz/WallOneSharpNineSeventhsBoundAndAllDPositiveConeLasotaYorkeBarrier.lean` (`2,447` LOC, `144,604` B, `SHA8=4072efa5`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneSharpNineSeventhsBoundAndAllDPositiveConeLasotaYorkeBarrier.lean` `RC=0` (`8.08s`, `0B` out/err); `lake env lean --json Collatz/WallOneSharpNineSeventhsBoundAndAllDPositiveConeLasotaYorkeBarrier.lean` `RC=0` (`8.04s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 2 — Stages 505–507)**: `lake build` (`65.60s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.23s`, `RC=0`, `0B` err): **`30`** `#print axioms` checks (`0` zero-axiom, `30` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,580/72,580` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 506. `ZeroNecklaceDeficitSevenAndSturmianTwoAdicAmplitudeBootstrapAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 5 (Zero-necklace `5S < 8K ⇒ 2K - S ≥ 7, K ≥ 17, S ≥ 27`, self-bootstrapping `2`-adic Sturmian amplitude tower `x_max / x_min > 3^{971}/2^{1538} > 1.99804` & `x_max < 2 x_min ⇒ 2^{1532} ≤ x_min ∧ 972 ≤ K`, + 5 `ℤ_{(2)}` convergent octave witnesses, ZERO PNT)
+- **File**: `Collatz/ZeroNecklaceDeficitSevenAndSturmianTwoAdicAmplitudeBootstrapAllKZeroPNT.lean` (`1,231` LOC, `76,426` B, `SHA8=1f842832`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ZeroNecklaceDeficitSevenAndSturmianTwoAdicAmplitudeBootstrapAllKZeroPNT.lean` `RC=0` (`2.94s`, `0B` out/err); `lake env lean --json Collatz/ZeroNecklaceDeficitSevenAndSturmianTwoAdicAmplitudeBootstrapAllKZeroPNT.lean` `RC=0` (`2.93s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 2 — Stages 505–507)**: `lake build` (`65.60s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.23s`, `RC=0`, `0B` err): **`33`** `#print axioms` checks (`6` zero-axiom, `27` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,580/72,580` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 507. `ThreeAdicDensityPhiOscillationAllOddMahlerVanDerPutAndLevelSetExpGrowth`
+- **Scope**: Phase 25 Pillar 3 Batch 7 (`3`-adic density of `B(1)` in `100%` of `ℤ_[3]`, exact `‖Φ(n)‖_3 = 3` sphere & nowhere `3`-adic continuity, universal all-odd `(a,b)` Van der Put & Mahler `2^{-(k+v)}` + Grand `4`-Way Analyticity Equivalence, & unconditional `2^((d-2)/6) ≤ |S_d^+| ≤ 2^{d+1}`)
+- **File**: `Collatz/ThreeAdicDensityPhiOscillationAllOddMahlerVanDerPutAndLevelSetExpGrowth.lean` (`1,721` LOC, `97,332` B, `SHA8=3bfff7a3`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ThreeAdicDensityPhiOscillationAllOddMahlerVanDerPutAndLevelSetExpGrowth.lean` `RC=0` (`8.94s`, `0B` out/err); `lake env lean --json Collatz/ThreeAdicDensityPhiOscillationAllOddMahlerVanDerPutAndLevelSetExpGrowth.lean` `RC=0` (`9.04s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 2 — Stages 505–507)**: `lake build` (`65.60s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.23s`, `RC=0`, `0B` err): **`16`** `#print axioms` checks (`1` zero-axiom, `15` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,580/72,580` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 508. `SharpThirteenNineteenFloorEqualDropEvenGapAndGeneralKCascadeAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 7 (Sharp `6×` Zero-Baker floor `1,319 ≤ 2^X - 3^Y`, Equal-Drop `|a_1 - a_0| ≤ 10` & Prime-`(3^Δ - 2^Δ)` Fermat-drop `d = 2^t` exclusions, Equal-Ascent `|d_0 - d_1| ≤ 10`, ALL-`m,k` uniform `k`-cascade & Mersenne-valley LTE dichotomy `k = 2 → False`, ZERO PNT)
+- **File**: `Collatz/SharpThirteenNineteenFloorEqualDropEvenGapAndGeneralKCascadeAllKZeroPNT.lean` (`1,797` LOC, `98,637` B, `SHA8=d74d5956`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SharpThirteenNineteenFloorEqualDropEvenGapAndGeneralKCascadeAllKZeroPNT.lean` `RC=0` (`6.89s`, `0B` out/err); `lake env lean --json Collatz/SharpThirteenNineteenFloorEqualDropEvenGapAndGeneralKCascadeAllKZeroPNT.lean` `RC=0` (`6.56s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 3 — Stages 508–509)**: `lake build` (`66.02s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.26s`, `RC=0`, `0B` err): **`16`** `#print axioms` checks (`0` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,627/72,627` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 509. `MultiBranchTwoAdicAmplitudeBootstrapThroughSixAndBernoulliKLadderAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 6 (Pure-`ℕ` Bernoulli linear slope cap & unimodular convergent `K`-ladder through `K ≥ 16,266`, doubled-modulus `mod 2^{S+1}` 10-rung multi-branch `2`-adic amplitude bootstrap through `x_max < 6 x_min` [`9/4 ⇒ 2^{69} ≤ x_min ∧ 16,266 ≤ K`, first `v = 4` bootstrap], + 9 `ℤ_{(2)}` & `3x - 1` witnesses, ZERO PNT)
+- **File**: `Collatz/MultiBranchTwoAdicAmplitudeBootstrapThroughSixAndBernoulliKLadderAllKZeroPNT.lean` (`1,026` LOC, `117,034` B, `SHA8=17d562e1`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/MultiBranchTwoAdicAmplitudeBootstrapThroughSixAndBernoulliKLadderAllKZeroPNT.lean` `RC=0` (`4.12s`, `0B` out/err); `lake env lean --json Collatz/MultiBranchTwoAdicAmplitudeBootstrapThroughSixAndBernoulliKLadderAllKZeroPNT.lean` `RC=0` (`4.07s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 3 — Stages 508–509)**: `lake build` (`66.02s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.26s`, `RC=0`, `0B` err): **`31`** `#print axioms` checks (`4` zero-axiom, `27` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,627/72,627` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 510. `WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian`
+- **Scope**: Phase 25 Pillar 1 Wave 6 (Exact `T_4`-orbit Parseval identity & critical Wall-1 equivalence `shellL2 n = 10/21 + tFourExcess n`, universal Mersenne `a = 2^t - 1` + `a = 5, 9` subcritical `SHIFT_a` `L^2` blowup vs `TRUE_a`'s ZERO affine collisions, exact all-`v_min` `3`-adic `T_4`-orbit Jacobian `2^{v_min}`, & Barrier #8 zero-mean pure `T_4`-cosine amplification `> 3/2` ∀ `p ∈ (0,1)`)
+- **File**: `Collatz/WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian.lean` (`2,702` LOC, `165,826` B, `SHA8=f582a057`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian.lean` `RC=0` (`6.27s`, `0B` out/err); `lake env lean --json Collatz/WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian.lean` `RC=0` (`6.47s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 4 — Stages 510–511)**: `lake build` (`63.47s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.78s`, `RC=0`, `0B` err): **`34`** `#print axioms` checks (`0` zero-axiom, `34` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,678/72,678` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 511. `AllOddPhiMahlerSpectrumFourDirJumpLogSAdelicBarriersAndNegTowerGrowth`
+- **Scope**: Phase 25 Pillar 3 Batch 8 (Exact all-odd `(a,b)` all-`k ≥ 2` Mahler non-`C^1` spectrum `‖a_{2^k}(Φ_{a,b})‖ = 2^{-(k+1+v)}`, universal `4`-direction quantitative jump `≥ ‖a-1‖_2/4` & minimality of `{-1,3,5}`, additive `log n + g(n)` & Hölder `(log n)^β` `S`-adelic sub-logarithmic barriers, & unconditional negative level-set tower sandwich `2^(d/6) ≤ |S_d^-| ≤ 2^d`)
+- **File**: `Collatz/AllOddPhiMahlerSpectrumFourDirJumpLogSAdelicBarriersAndNegTowerGrowth.lean` (`2,217` LOC, `127,206` B, `SHA8=4f304d1c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/AllOddPhiMahlerSpectrumFourDirJumpLogSAdelicBarriersAndNegTowerGrowth.lean` `RC=0` (`6.61s`, `0B` out/err); `lake env lean --json Collatz/AllOddPhiMahlerSpectrumFourDirJumpLogSAdelicBarriersAndNegTowerGrowth.lean` `RC=0` (`5.85s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 4 — Stages 510–511)**: `lake build` (`63.47s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.78s`, `RC=0`, `0B` err): **`17`** `#print axioms` checks (`1` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,678/72,678` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 512. `AllMNearUniformMCircuitConservationAndFourParameterAnnihilationZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 8 (Four universal ALL-`m` near-uniform `m`-circuit conservation laws with `m`-independent divisibility RHS, `Δ = m` ∀ `m ≥ 2` & `δ = m` ∀ `m ≥ 3` impossibilities, two 4-parameter `m ≥ 4` ALL-`k`/ALL-`s` annihilations, ALL-`m` `Δ = 1` parity/QR/Fermat dichotomy & odd-`K` prime-`(3^Δ - 2^Δ)` Fermat-drop exclusion, ZERO PNT)
+- **File**: `Collatz/AllMNearUniformMCircuitConservationAndFourParameterAnnihilationZeroPNT.lean` (`1,700` LOC, `93,258` B, `SHA8=af3f50c0`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/AllMNearUniformMCircuitConservationAndFourParameterAnnihilationZeroPNT.lean` `RC=0` (`9.05s`, `0B` out/err); `lake env lean --json Collatz/AllMNearUniformMCircuitConservationAndFourParameterAnnihilationZeroPNT.lean` `RC=0` (`8.94s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 5 — Stages 512–513)**: `lake build` (`65.27s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`60.98s`, `RC=0`, `0B` err): **`17`** `#print axioms` checks (`0` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,735/72,735` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 513. `CyclotomicBalancedBlockCyclesPrefixRigidityAndModThreeFourAllDAllMZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 7 (ALL-`d`, ALL-`m` cyclotomic balanced-block cycle identities, arbitrary-`v` `m ≤ 3` kill ∀ `d ≥ 2`, `{1,2}` exact weight spread killing ALL `m ≤ 7` ∀ `d ≥ 2`, mod-`3` end-parity killing `{1,2}` `m ≤ 12 (K ≤ 24)`, doubled-modulus common-prefix `2`-adic rigidity `2^{s_t + m} < 3^{m-1}` & `2^{s_t + a} < 3^a`, + 6 `ℤ_{(2)}` & `3x - 1` witnesses, ZERO PNT)
+- **File**: `Collatz/CyclotomicBalancedBlockCyclesPrefixRigidityAndModThreeFourAllDAllMZeroPNT.lean` (`1,662` LOC, `92,081` B, `SHA8=bb0ce443`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/CyclotomicBalancedBlockCyclesPrefixRigidityAndModThreeFourAllDAllMZeroPNT.lean` `RC=0` (`5.71s`, `0B` out/err); `lake env lean --json Collatz/CyclotomicBalancedBlockCyclesPrefixRigidityAndModThreeFourAllDAllMZeroPNT.lean` `RC=0` (`5.64s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 5 — Stages 512–513)**: `lake build` (`65.27s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`60.98s`, `RC=0`, `0B` err): **`40`** `#print axioms` checks (`2` zero-axiom, `38` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,735/72,735` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 514. `TwoBlockBalancedMCircuitConservationAndCompleteAnnihilationZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 9 (ALL-`(u,r)` two-block equal-ascent & equal-drop conservation laws, two complete 4-parameter Zero-Baker annihilations of ALL balanced two-block `2r`-circuits `∀ r ≥ 3, a, d, δ/Δ ≥ 1`, `r = 2 (m = 4)` annihilations, & 6 `m = 4, 6` `ℤ_{(2)}` + `3x - 1` witnesses, ZERO PNT)
+- **File**: `Collatz/TwoBlockBalancedMCircuitConservationAndCompleteAnnihilationZeroPNT.lean` (`1,220` LOC, `70,050` B, `SHA8=0fe80f60`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/TwoBlockBalancedMCircuitConservationAndCompleteAnnihilationZeroPNT.lean` `RC=0` (`6.48s`, `0B` out/err); `lake env lean --json Collatz/TwoBlockBalancedMCircuitConservationAndCompleteAnnihilationZeroPNT.lean` `RC=0` (`6.44s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 6 — Stages 514–515)**: `lake build` (`64.32s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.67s`, `RC=0`, `0B` err): **`15`** `#print axioms` checks (`0` zero-axiom, `15` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,770/72,770` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 515. `ModNineLevelSetTreeTwoPointTwoFiveXRuelleZetaCriticalityAndMersenneVsFiveAdicDensity`
+- **Scope**: Phase 25 Pillar 3 Batch 9 (`6`-case mod-`9` collision-free tree simultaneously upgrading BOTH `|S_d^+|` & `|S_d^-|` by `2.25×` to `≥ (2/13)(13/10)^d ≥ (2/13) 2^{3d/8}`, exact Reverse-Tree Ruelle Zeta criticality `M_a'(1) = log(a/4) < 0 ↔ a = 3`, `s_*(3) = 2` vs unique `s_*(a) < min(2/3, log 2 / log(a/2))` ∀ `a ≥ 5`, & universal Mersenne-prime `a`-adic sphere `‖Φ_a(n)‖_a = a` vs `5x+1` closed unit ball + zero-hitting + complete `5`-adic density in `100%` of `ℤ_[5]`)
+- **File**: `Collatz/ModNineLevelSetTreeTwoPointTwoFiveXRuelleZetaCriticalityAndMersenneVsFiveAdicDensity.lean` (`2,331` LOC, `135,597` B, `SHA8=461bbf97`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ModNineLevelSetTreeTwoPointTwoFiveXRuelleZetaCriticalityAndMersenneVsFiveAdicDensity.lean` `RC=0` (`10.45s`, `0B` out/err); `lake env lean --json Collatz/ModNineLevelSetTreeTwoPointTwoFiveXRuelleZetaCriticalityAndMersenneVsFiveAdicDensity.lean` `RC=0` (`10.41s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 6 — Stages 514–515)**: `lake build` (`64.32s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`59.67s`, `RC=0`, `0B` err): **`20`** `#print axioms` checks (`6` zero-axiom, `14` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,770/72,770` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 516. `WallOnePureShellTFourParsevalSplitHalfSubmultiplicativityAndOffDiagChasm`
+- **Scope**: Phase 25 Pillar 1 Wave 7 (Pure-Shell `T_4`-Orbit Parseval `3 ∣ ω ⇒ δ̂_b(ω) = 0` & amplification cone `cos θ > (1-p)^2`, exact Split-Half Parseval & universal submultiplicativity `shellL2P p (a+b) ≤ syrL2P p a · shellL2P p b`, 4-way `OffDiag` decomposition with permanent `b`-uniform `a = 4` `SHIFT` `ExactCollExcess` injection vs `TRUE` `0` collisions, & Barrier #9 zero-mean `L^2_0` Lasota–Yorke failure)
+- **File**: `Collatz/WallOnePureShellTFourParsevalSplitHalfSubmultiplicativityAndOffDiagChasm.lean` (`3,890` LOC, `244,120` B, `SHA8=65b1a1fb`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOnePureShellTFourParsevalSplitHalfSubmultiplicativityAndOffDiagChasm.lean` `RC=0` (`11.87s`, `0B` out/err); `lake env lean --json Collatz/WallOnePureShellTFourParsevalSplitHalfSubmultiplicativityAndOffDiagChasm.lean` `RC=0` (`11.84s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 7 — Stages 516–518)**: `lake build` (`65.65s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.38s`, `RC=0`, `0B` err): **`30`** `#print axioms` checks (`0` zero-axiom, `30` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,917/72,917` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 517. `ModFortyEightForcedResiduesPeakValleyLocksAndExactNoOneOneBalancedAllDZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 8 (ALL-`K` mod-`48`/`24` peak-exit & mod-`12` valley locks, complete ALL-`(a,b)` `{2,3}`-smooth forced-residue classification `∀ M = 2^a · 3^b`, exact closed-form `no-(1,1)` `{1,2}` block weight sandwich, ALL-`d` `m ≤ 16`, fused Part-A × Part-B `100%` balanced-half annihilation `m ≤ 21 (K ≤ 42)` & `27/30` through `m = 30`, + `3x - 1` & `4` `ℤ_{(2)}` witnesses, ZERO PNT)
+- **File**: `Collatz/ModFortyEightForcedResiduesPeakValleyLocksAndExactNoOneOneBalancedAllDZeroPNT.lean` (`2,425` LOC, `124,243` B, `SHA8=c05b866e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ModFortyEightForcedResiduesPeakValleyLocksAndExactNoOneOneBalancedAllDZeroPNT.lean` `RC=0` (`5.89s`, `0B` out/err); `lake env lean --json Collatz/ModFortyEightForcedResiduesPeakValleyLocksAndExactNoOneOneBalancedAllDZeroPNT.lean` `RC=0` (`5.98s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 7 — Stages 516–518)**: `lake build` (`65.65s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.38s`, `RC=0`, `0B` err): **`85`** `#print axioms` checks (`17` zero-axiom, `68` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,917/72,917` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 518. `SharpSeventyTwoKFloorEvenGapsSixteenAndFiveParamDivisibilityBlockZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 10 (Sharp `325.9×` Zero-Baker floor ladder `72,023 / 6,487 / 1,631 / 1,319`, BOTH equal-ascent `|d_0 - d_1| ≤ 16` & equal-drop `|a_1 - a_0| ≤ 16` `2`-circuit annihilations, two complete 5-parameter `r = u·q` divisibility-block annihilations `∀ u ≥ 2, q ≥ 1 (u + uq ≥ 6), a, d, δ/Δ ≥ 1`, & `10` `ℤ_{(2)}` + `3x - 1` witnesses, ZERO PNT)
+- **File**: `Collatz/SharpSeventyTwoKFloorEvenGapsSixteenAndFiveParamDivisibilityBlockZeroPNT.lean` (`2,600` LOC, `142,865` B, `SHA8=f8650988`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SharpSeventyTwoKFloorEvenGapsSixteenAndFiveParamDivisibilityBlockZeroPNT.lean` `RC=0` (`23.95s`, `0B` out/err); `lake env lean --json Collatz/SharpSeventyTwoKFloorEvenGapsSixteenAndFiveParamDivisibilityBlockZeroPNT.lean` `RC=0` (`25.07s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 7 — Stages 516–518)**: `lake build` (`65.65s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.38s`, `RC=0`, `0B` err): **`32`** `#print axioms` checks (`6` zero-axiom, `26` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `72,917/72,917` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 519. `UniversalMersenneGraphBijectionSphereFractionAndJointTwoThreeFiveAdicDensity`
+- **Scope**: Phase 25 Pillar 3 Batch 10 (ZERO-Wieferich all-Mersenne-prime `p = 2^r - 1` automatic order laws & exact `2`-parameter graph bijection with sphere fraction `r / (p - 1)` [`p = 3` unique `100%` full sphere], universal complete joint `(2, p)`-adic graph density `ℤ_[2] × ℤ_[p] × H_p` for ALL Mersenne primes & complete joint `(2, 5)`-adic graph density in `100%` of `ℤ_[2] × ℤ_[5] × ℤ_[5]` from seed `n_0 = 3`)
+- **File**: `Collatz/UniversalMersenneGraphBijectionSphereFractionAndJointTwoThreeFiveAdicDensity.lean` (`2,248` LOC, `126,898` B, `SHA8=93a6bae9`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/UniversalMersenneGraphBijectionSphereFractionAndJointTwoThreeFiveAdicDensity.lean` `RC=0` (`9.95s`, `0B` out/err); `lake env lean --json Collatz/UniversalMersenneGraphBijectionSphereFractionAndJointTwoThreeFiveAdicDensity.lean` `RC=0` (`10.62s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 8 — Stages 519–521)**: `lake build` (`64.05s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.30s`, `RC=0`, `0B` err): **`17`** `#print axioms` checks (`1` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,014/73,014` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 520. `WallOneThreeFiberSliceContractionTwoStepConjugationBlockHadamardAndTwoStepIsometry`
+- **Scope**: Phase 25 Pillar 1 Wave 8 (Exact `3`-fiber slice decomposition `K_p^{(3)}(0) < 1` on `> 97.27%` of `(0, 1/2)`, exact `2`-line conjugation `P_p^{(v_min+2)} = P_p^{(v_min)} ∘ T_4` & Barrier #11A `1`- and `2`-step pure-shell singular-value isometry, ALL-`b ≥ 1` exact Block-Hadamard flatness + Two-Value Modulus Theorem + Barrier #10 `1`-step incoherent collapse, & exact `1`-step physical-space `T_4`-pairing laws)
+- **File**: `Collatz/WallOneThreeFiberSliceContractionTwoStepConjugationBlockHadamardAndTwoStepIsometry.lean` (`2,678` LOC, `168,463` B, `SHA8=a6fa8fcc`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneThreeFiberSliceContractionTwoStepConjugationBlockHadamardAndTwoStepIsometry.lean` `RC=0` (`7.32s`, `0B` out/err); `lake env lean --json Collatz/WallOneThreeFiberSliceContractionTwoStepConjugationBlockHadamardAndTwoStepIsometry.lean` `RC=0` (`7.31s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 8 — Stages 519–521)**: `lake build` (`64.05s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.30s`, `RC=0`, `0B` err): **`31`** `#print axioms` checks (`0` zero-axiom, `31` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,014/73,014` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 521. `ThreeAdicSymmetricTowerShiftedMonomialBalanceAndTwoSidedWindowRigidityAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 9 (ALL-`K` `3`-adic pure-valuation conservation tower mod `3, 9, 27` [ZERO `x_j` on RHS], arbitrary-`v` polynomial moment tower & exact `2`-adic balance, `{1,2}` shifted-monomial `(x ± 1)^k` duality + Bhatia–Davis/Popoviciu variance floor, two-sided `(2,3)`-adic window rigidity `2^{s_t+1}·3^m ∣ (x_{p+m}-x_{q+m})` + super-polynomial `K^{1.585}` & super-quadratic Fibonacci `K^{2.283}` diameter floors, ZERO PNT)
+- **File**: `Collatz/ThreeAdicSymmetricTowerShiftedMonomialBalanceAndTwoSidedWindowRigidityAllKZeroPNT.lean` (`1,816` LOC, `97,474` B, `SHA8=16c93817`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/ThreeAdicSymmetricTowerShiftedMonomialBalanceAndTwoSidedWindowRigidityAllKZeroPNT.lean` `RC=0` (`5.41s`, `0B` out/err); `lake env lean --json Collatz/ThreeAdicSymmetricTowerShiftedMonomialBalanceAndTwoSidedWindowRigidityAllKZeroPNT.lean` `RC=0` (`5.38s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 8 — Stages 519–521)**: `lake build` (`64.05s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`61.30s`, `RC=0`, `0B` err): **`49`** `#print axioms` checks (`5` zero-axiom, `44` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,014/73,014` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 522. `MWavePeakValleyProductCRTTowerOneWaveKillAndRBonacciDiameterAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 10 (ALL-`(r,d)` peak/valley CRT lock tower & `{1,2}` excess `K < 6(N_22 - N_11)` forcing `65 mod 96`, `{43,107} mod 192`, `19 mod 36`, exact `m`-wave peak-valley product identities `2^S ∏(y+1)(z-1) = 3^K ∏(y-1)(z+1)` + wave-count floor `7K < 29m` + unconditional `1`-wave annihilation `a ≤ 66 [161 ≤ K]`, sharp ALL-`r` `r`-bonacci diameter floors `∀ r ≥ 1`, ZERO PNT)
+- **File**: `Collatz/MWavePeakValleyProductCRTTowerOneWaveKillAndRBonacciDiameterAllKZeroPNT.lean` (`1,849` LOC, `101,283` B, `SHA8=14e3c406`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/MWavePeakValleyProductCRTTowerOneWaveKillAndRBonacciDiameterAllKZeroPNT.lean` `RC=0` (`6.72s`, `0B` out/err); `lake env lean --json Collatz/MWavePeakValleyProductCRTTowerOneWaveKillAndRBonacciDiameterAllKZeroPNT.lean` `RC=0` (`6.66s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 9 — Stages 522–523)**: `lake build` (`69.95s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.80s`, `RC=0`, `0B` err): **`44`** `#print axioms` checks (`4` zero-axiom, `40` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,098/73,098` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 523. `SharpHalfMillionFloorEvenGapsEighteenAndThreeBlockBalancedAnnihilationZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 11 (Sharp `2,275×` half-million Zero-Baker floor `502,829 ≤ 2^X - 3^Y` & sharp ladder `X ≥ 17..20`, BOTH equal-ascent `|d_0 - d_1| ≤ 18` & equal-drop `|a_1 - a_0| ≤ 18` `2`-circuit annihilations, two complete 5-parameter three-block balanced `3r`-circuit annihilations `∀ r ≥ 5` with cyclic rotation invariance, & full `ℤ_{(2)}` + `3x - 1` double falsification, ZERO PNT)
+- **File**: `Collatz/SharpHalfMillionFloorEvenGapsEighteenAndThreeBlockBalancedAnnihilationZeroPNT.lean` (`3,027` LOC, `183,580` B, `SHA8=b0e91811`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/SharpHalfMillionFloorEvenGapsEighteenAndThreeBlockBalancedAnnihilationZeroPNT.lean` `RC=0` (`44.80s`, `0B` out/err); `lake env lean --json Collatz/SharpHalfMillionFloorEvenGapsEighteenAndThreeBlockBalancedAnnihilationZeroPNT.lean` `RC=0` (`48.02s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 9 — Stages 522–523)**: `lake build` (`69.95s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.80s`, `RC=0`, `0B` err): **`40`** `#print axioms` checks (`10` zero-axiom, `30` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,098/73,098` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 524. `UniversalProfiniteMersenneAndFiveXPlusOneGraphDensity`
+- **Scope**: Phase 25 Pillar 3 Batch 11 (Universal all-odd-prime pure translation commutator on `ZMod M`, `5x + 1` joint `(ZMod M) × (ZMod 5)` commutator, universal all-Mersenne-prime `ℤ̂ × H_p`, Collatz `ℤ̂ × ℤ_[3]^×`, and `5x + 1` `ℤ̂ × ℤ_[5]` complete profinite graph density across ALL moduli `N ≥ 1`)
+- **File**: `Collatz/UniversalProfiniteMersenneAndFiveXPlusOneGraphDensity.lean` (`3,020` LOC, `177,629` B, `SHA8=3ebc6154`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/UniversalProfiniteMersenneAndFiveXPlusOneGraphDensity.lean` `RC=0` (`7.61s`, `0B` out/err); `lake env lean --json Collatz/UniversalProfiniteMersenneAndFiveXPlusOneGraphDensity.lean` `RC=0` (`7.62s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 10 — Stages 524–525)**: `lake build` (`65.80s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.04s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`2` zero-axiom, `11` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,134/73,134` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 525. `WallOnePositiveDisplacedCollisionDualAffineWalkTwoAdicTrapAndBellmanBarrier`
+- **Scope**: Phase 25 Pillar 1 Wave 9 (Exact positive displaced-collision identity `shellL2 n = ∑' d, 2·(1/4)^(d+1)·A_{d+1}(n+1)` with ZERO minus signs & exact `10/21` origin, exact shell telescoping & `1`-step resolvent pairings, exact untruncated dual affine random walk recursion on `Aff(ℤ_3)` + `{β = 0}` 1-step jump floor, `6`-line exact `2`-adic invariant trap `Ω_{≥1}` & `8`-line universal zero displaced-`ℚ`-collision theorem vs `SHIFT` step-`2` shattering & `L = 2, 3` explosions, and all-`m ≥ 1` / all-`p ∈ (0, 1)` dual-walk MAX-Bellman Barrier #12)
+- **File**: `Collatz/WallOnePositiveDisplacedCollisionDualAffineWalkTwoAdicTrapAndBellmanBarrier.lean` (`2,804` LOC, `181,993` B, `SHA8=e87cf01c`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOnePositiveDisplacedCollisionDualAffineWalkTwoAdicTrapAndBellmanBarrier.lean` `RC=0` (`20.35s`, `0B` out/err); `lake env lean --json Collatz/WallOnePositiveDisplacedCollisionDualAffineWalkTwoAdicTrapAndBellmanBarrier.lean` `RC=0` (`20.38s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 10 — Stages 524–525)**: `lake build` (`65.80s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.04s`, `RC=0`, `0B` err): **`23`** `#print axioms` checks (`0` zero-axiom, `23` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,134/73,134` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 526. `UnrestrictedBalancedBlockWeightSandwichArbitraryVMWaveAndExactBinaryCarryConservationAllKZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 11 (Unrestricted `{1, 2}` `d`-balanced-block exact weight sandwich & infinite annihilations `a = 1, 2, 3` & all `2 ≤ m ≤ 9, ∀ d ≥ 2` with ZERO `no-(1, 1)` hypothesis, unrestricted arbitrary-`v` `m`-wave product conservation + universal `2^S(x_min - 1)^m < 3^K(x_min + 1)^m` + `t`-octave wave-count floor + `1`-wave `S = ⌈K log₂ 3⌉` pinning, exact binary-carry decomposition + ALL-`K` conservation `∑ κ₂ = K + ∑ s₂` & odd-`v` popcount floor `S + N_odd ≤ K + ∑ s₂`, and full `3x - 1` + `ℤ_{(2)}` double falsification, ZERO PNT)
+- **File**: `Collatz/UnrestrictedBalancedBlockWeightSandwichArbitraryVMWaveAndExactBinaryCarryConservationAllKZeroPNT.lean` (`2,322` LOC, `131,835` B, `SHA8=916c030d`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/UnrestrictedBalancedBlockWeightSandwichArbitraryVMWaveAndExactBinaryCarryConservationAllKZeroPNT.lean` `RC=0` (`11.59s`, `0B` out/err); `lake env lean --json Collatz/UnrestrictedBalancedBlockWeightSandwichArbitraryVMWaveAndExactBinaryCarryConservationAllKZeroPNT.lean` `RC=0` (`11.65s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 11 — Stages 526–527)**: `lake build` (`66.88s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.04s`, `RC=0`, `0B` err): **`21`** `#print axioms` checks (`5` zero-axiom, `16` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,173/73,173` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 527. `WallOneThreeLineShiftBlowupFractionalMomentContractionDyadicFloorAndBarrierThirteen`
+- **Scope**: Phase 25 Pillar 1 Wave 10 (`3`-line ZERO-Fourier dual-walk `SHIFT` subcritical blowup `∀ p ∈ [498344/1000000, 1)` & critical `(1 + 9/2048) E_N ≤ E_{N+4}`, ALL-`m ≥ 1` Haar-stationary `Aff(ℤ/3^m ℤ)` fractional-moment contraction `Φ_{1,1/2}(γ) < 1` vs `SHIFT > 1` & Archimedean drift sign-flip `log(2/3) < 0 < log(4/3)`, `4`-line dyadic integrality `β ∈ ℤ[1/2] \ {0}` & hard adelic floor `min 1 (2^k) ≤ |β|` on `Ω_{≥1}`, and Barrier #13 diagonal drift-flip `1 < 3^{1+γ}/(2^{2+γ}-1)` + `(3^{N+1}-1)/2` `v_3 = 0` jump spike `9 p^4 (1-p) E_{N-1} ≤ B_{N+1}(2, (3^{N+1}-1)/2)`)
+- **File**: `Collatz/WallOneThreeLineShiftBlowupFractionalMomentContractionDyadicFloorAndBarrierThirteen.lean` (`1,912` LOC, `125,109` B, `SHA8=55afc646`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/WallOneThreeLineShiftBlowupFractionalMomentContractionDyadicFloorAndBarrierThirteen.lean` `RC=0` (`15.32s`, `0B` out/err); `lake env lean --json Collatz/WallOneThreeLineShiftBlowupFractionalMomentContractionDyadicFloorAndBarrierThirteen.lean` `RC=0` (`15.40s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 11 — Stages 526–527)**: `lake build` (`66.88s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`62.04s`, `RC=0`, `0B` err): **`18`** `#print axioms` checks (`1` zero-axiom, `17` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,173/73,173` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 528. `GrandFullAdelicCollatzMersenneAndFiveXPlusOneGraphDensity`
+- **Scope**: Phase 25 Pillar 3 Batch 12 (Universal `2D`/`3D` affine-commutator transitivity, ALL-Mersenne `q ∣ (p - 1)` diagonal lock + `5x + 1` `mod 31` coset lock + `p = 3` unique lock-free Mersenne prime, grand full-adelic Collatz finite-prime product graph density across `100%` of `Γ_2(Φ_3) × (ℤ_[3] × ℤ_[3]^×) × ∏_{ℓ ≥ 5} (ℤ_[ℓ] × ℤ_[ℓ])` in actual `ℚ_[ℓ]`/`ℤ_[ℓ]` norms, and `5x + 1` full-adelic finite-prime product density across `∏_{ℓ ∉ {2, 5, 31}}`)
+- **File**: `Collatz/GrandFullAdelicCollatzMersenneAndFiveXPlusOneGraphDensity.lean` (`4,332` LOC, `259,054` B, `SHA8=6d00e747`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/GrandFullAdelicCollatzMersenneAndFiveXPlusOneGraphDensity.lean` `RC=0` (`14.42s`, `0B` out/err); `lake env lean --json Collatz/GrandFullAdelicCollatzMersenneAndFiveXPlusOneGraphDensity.lean` `RC=0` (`14.41s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 12 — Stages 528–529)**: `lake build` (`72.16s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`69.09s`, `RC=0`, `0B` err): **`13`** `#print axioms` checks (`1` zero-axiom, `12` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,250/73,250` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**
+
+### 529. `TwoSidedMultiMillionFloorEvenGapsTwentyTwoAllKBlockTowerAndThreeBlockDivisibilityZeroPNT`
+- **Scope**: Phase 25 Pillar 2 Wave 12 (SHARP CRT-parameterized `(1024, 257)` multi-million two-sided Zero-Baker floors `2,428,309 ≤ 2^X - 3^Y` [`X ≥ 22`], `5,960,299 ≤ 3^Y - 2^X` [`Y ≥ 15`], and `2,428,309 ≤ |2^X - 3^Y|`, BOTH equal-ascent & equal-drop `2`-circuit even-gap annihilations through `≤ 22`, ALL-`k` arbitrary-block conservation tower `∀ k ≥ 2, r ≥ 1` + Raney-prefix / sub-critical annihilations `∀ k ≥ 2, r ≥ 2k`, TWO complete 6-parameter three-block divisibility `(u, u, u·q)` annihilations `∀ u ≥ 5, q ≥ 1`, and full `ℤ_{(2)}` + `3x - 1` double falsification, ZERO PNT)
+- **File**: `Collatz/TwoSidedMultiMillionFloorEvenGapsTwentyTwoAllKBlockTowerAndThreeBlockDivisibilityZeroPNT.lean` (`4,548` LOC, `276,744` B, `SHA8=3a0a928e`)
+- **Static hygiene**: PASS (`module` at L1, `@[expose] public section`/`end`, targeted imports only, `0` `set_option`, `0` banned tokens, `0` `_root_` collisions)
+- **Standalone verification**: `lake env lean Collatz/TwoSidedMultiMillionFloorEvenGapsTwentyTwoAllKBlockTowerAndThreeBlockDivisibilityZeroPNT.lean` `RC=0` (`170.72s`, `0B` out/err); `lake env lean --json Collatz/TwoSidedMultiMillionFloorEvenGapsTwentyTwoAllKBlockTowerAndThreeBlockDivisibilityZeroPNT.lean` `RC=0` (`170.77s`, `0B` out/err)
+- **Combined `Collatz/Verify.lean` audit (Phase 25 Wave 12 — Stages 528–529)**: `lake build` (`72.16s`, `RC=0`, `0B` err) + `lake env lean Collatz/Verify.lean` (`69.09s`, `RC=0`, `0B` err): **`64`** `#print axioms` checks (`18` zero-axiom, `46` strictly `⊆ {propext, Classical.choice, Quot.sound}`); cumulative `73,250/73,250` unique (`0` violations, `0` non-axiom lines, `0` missing, `0` unmatched).
+- **Verdict**: **STRICT PASS**

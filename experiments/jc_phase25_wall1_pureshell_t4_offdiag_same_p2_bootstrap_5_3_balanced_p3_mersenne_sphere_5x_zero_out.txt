@@ -1,0 +1,67 @@
+======================================================================================
+[JC1] PILLAR 1: PURE-SHELL T_4 PARSEVAL (3|w => 0!) & SAME-VS-DIFF SLOPE OFFDIAG CHASM
+======================================================================================
+
+--- [JC1A] Pure-Shell T_4 Parseval: shellL2(b+1)/shellL2(b) = E_{nu_b}[K_p(theta)] ---
+  p=0.25 (Lam=0.42857, uniform cone arccos(r^2)/pi = 0.3098):
+    TRUE (V>=1) (div3=1.5e-16, pars=1.7e-17): m=9..11 (E[K]/Lam, cone) = [(9, 0.95966, 0.2881), (10, 0.9702, 0.2958), (11, 0.97582, 0.2972)]
+    SHIFT(V>=0) (div3=2.9e-16, pars=6.9e-18): m=9..11 (E[K]/Lam, cone) = [(9, 1.06841, 0.349), (10, 1.12604, 0.3784), (11, 1.19286, 0.402)]
+    V>=2        (div3=1.6e-16, pars=2.1e-17): m=9..11 (E[K]/Lam, cone) = [(9, 0.97734, 0.2998), (10, 0.99349, 0.3068), (11, 0.99551, 0.3078)]
+  p=0.45 (Lam=0.87097, uniform cone arccos(r^2)/pi = 0.4022):
+    TRUE (V>=1) (div3=2.6e-16, pars=8.3e-17): m=9..11 (E[K]/Lam, cone) = [(9, 0.99563, 0.3992), (10, 0.99746, 0.4008), (11, 0.99856, 0.4005)]
+    SHIFT(V>=0) (div3=4.9e-16, pars=2.2e-16): m=9..11 (E[K]/Lam, cone) = [(9, 1.01191, 0.4242), (10, 1.01962, 0.4245), (11, 1.02513, 0.4321)]
+    V>=2        (div3=4.0e-16, pars=1.1e-16): m=9..11 (E[K]/Lam, cone) = [(9, 0.99505, 0.3976), (10, 0.99991, 0.4029), (11, 0.99841, 0.4003)]
+  p=0.50 (Lam=1.00000, uniform cone arccos(r^2)/pi = 0.4196):
+    TRUE (V>=1) (div3=4.1e-16, pars=2.8e-16): m=9..11 (E[K]/Lam, cone) = [(9, 1.00156, 0.4232), (10, 1.00167, 0.4223), (11, 1.00165, 0.4213)]
+    SHIFT(V>=0) (div3=3.0e-16, pars=3.3e-16): m=9..11 (E[K]/Lam, cone) = [(9, 1.00752, 0.4328), (10, 1.01124, 0.4348), (11, 1.01344, 0.4388)]
+    V>=2        (div3=2.7e-16, pars=2.2e-16): m=9..11 (E[K]/Lam, cone) = [(9, 0.99745, 0.4131), (10, 1.00118, 0.422), (11, 0.99913, 0.4185)]
+
+--- [JC1B] Opposite-Sign Same-Slope OffDiag Chasm (a=4, b=3, Vmax=14) ---
+  p=0.25: TRUE [OffSame=-0.000017 (EC=+0.000012), OffDiff=-0.000344] | SHIFT[OffSame=+0.000036 (EC=+0.000058,   4.9x!), OffDiff=-0.000652]
+  p=0.40: TRUE [OffSame=-0.000157 (EC=+0.000023), OffDiff=-0.010811] | SHIFT[OffSame=+0.000727 (EC=+0.000903,  39.8x!), OffDiff=-0.022578]
+  p=0.50: TRUE [OffSame=-0.000390 (EC=+0.000009), OffDiff=+0.004319] | SHIFT[OffSame=+0.001360 (EC=+0.002158, 235.9x!), OffDiff=-0.088905]
+  [JC1] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[JC2] PILLAR 2: {1,2,3} BOOTSTRAP TO 5.30 < 16/3 & BALANCED-HALF 2m-CYCLE THEOREM
+======================================================================================
+
+--- [JC2A] Entire 3-Letter {1,2,3} Regime [1, 16/3) (ONLY 12 odd checks {3..25}, 0 closures!) ---
+  x_max < (450/100)*x_min (4.50 < 16/3): depth=16, leaves=10368 (0 closures!), RIGOROUS x_min >= 3,751 & K > 16!
+  x_max < (500/100)*x_min (5.00 < 16/3): depth=15, leaves= 8100 (0 closures!), RIGOROUS x_min >= 1,487 & K > 15!
+  x_max < (530/100)*x_min (5.30 < 16/3): depth=15, leaves= 9900 (0 closures!), RIGOROUS x_min >=   991 & K > 15!
+  (Right up to 3x - 1's {17..91} at 91/17 = 5.3529 > 16/3 where v_j = 4 first enters!)
+
+--- [JC2B] Balanced-Half 2m-Cycle Exact Difference Theorem: 2*(2^r + 3^m) <= |W_1 - W_2| ---
+  (K= 6, S=10, m=3, r=5): W_max - W_min =   14 < 2*(2^5+3^3) =  118 => KILLED IN 1 LINE (0 necklaces!)
+  (K= 8, S=14, m=4, r=7): W_max - W_min =   74 < 2*(2^7+3^4) =  418 => KILLED IN 1 LINE (0 necklaces!)
+  (K=10, S=16, m=5, r=8): W_max - W_min =  370 < 2*(2^8+3^5) =  998 => KILLED IN 1 LINE (0 necklaces!)
+  (K=10, S=18, m=5, r=9): W_max - W_min =  350 < 2*(2^9+3^5) = 1510 => KILLED IN 1 LINE (0 necklaces!)
+  DOUBLE FALSIFICATION PASS: Z_(2) balanced-half cycle K=6, S=10 v=(1, 2, 2, 2, 1, 2) -> x_0=1549/295, x_3=1519/295 (59*(x_3-x_0) = -6!)
+  [JC2] 100% ASSERTIONS PASSED!
+
+======================================================================================
+[JC3] PILLAR 3: MERSENNE a-ADIC SPHERE VS 5x+1 ZERO-HITTING & S_d^- 2^{3d/8} UPGRADE
+======================================================================================
+
+--- [JC3A] Exact Mersenne-Prime a-Adic Sphere (a=3,7) vs 5x+1 Zero-Hitting Family ---
+  Mersenne a=3: Phi_3(1) = -1/3 locks ||Phi_3(n)||_3 == 3 CONSTANTLY across 100% of B_3(1) (v_3 = {-1})!
+  Mersenne a=7: Phi_7(1) = -1/7 locks ||Phi_7(n)||_7 == 7 CONSTANTLY across 100% of B_7(1) (v_7 = {-1})!
+  5x+1 seed n_0 = 993 in B_5(1): Phi_5(993) = -16786083/31 (== 2 mod 5); Hensel family n_k = (2*16^{m_k}*993 - 1)/5 in B_5(1):
+    k=1: m_k=  0 < 5^0, v_5(Phi_5(n_k)) = 1 >= 1 => ||Phi_5(n_k)||_5 <= 5^-1 -> 0!
+    k=2: m_k=  1 < 5^1, v_5(Phi_5(n_k)) = 3 >= 2 => ||Phi_5(n_k)||_5 <= 5^-2 -> 0!
+    k=3: m_k=  1 < 5^2, v_5(Phi_5(n_k)) = 3 >= 3 => ||Phi_5(n_k)||_5 <= 5^-3 -> 0!
+    k=4: m_k= 26 < 5^3, v_5(Phi_5(n_k)) = 4 >= 4 => ||Phi_5(n_k)||_5 <= 5^-4 -> 0!
+    k=5: m_k=276 < 5^4, v_5(Phi_5(n_k)) = 6 >= 5 => ||Phi_5(n_k)||_5 <= 5^-5 -> 0!
+
+--- [JC3B] Negative Level-Set Tower S_d^- 6-Case Mod-9 Upgrade (|S_d^-| >= c * 2^{3d/8}) ---
+  S_d^- exact d= 0: |S_d^-| =    1 >= (13/10)^0 =   1.00 >= 2^(3*0/8) =   1.00
+  S_d^- exact d= 4: |S_d^-| =    9 >= (13/10)^4 =   2.86 >= 2^(3*4/8) =   2.83
+  S_d^- exact d= 8: |S_d^-| =   40 >= (13/10)^8 =   8.16 >= 2^(3*8/8) =   8.00
+  S_d^- exact d=12: |S_d^-| =  200 >= (13/10)^12 =  23.30 >= 2^(3*12/8) =  22.63
+  S_d^- exact d=16: |S_d^-| = 1015 >= (13/10)^16 =  66.54 >= 2^(3*16/8) =  64.00
+  [JC3] 100% ASSERTIONS PASSED!
+
+======================================================================================
+REPORT JC COMPLETE — 100% ASSERTIONS PASSED in 0.65s (budget < 15.0s)!
+======================================================================================

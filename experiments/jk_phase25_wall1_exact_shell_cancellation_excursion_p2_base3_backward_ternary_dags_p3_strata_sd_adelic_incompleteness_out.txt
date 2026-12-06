@@ -1,0 +1,59 @@
+====================================================================================
+REPORT JK (§11.275) — PHASE 25 PURE 3-PILLAR FRONTIER
+====================================================================================
+
+[JK1] PILLAR 1 — Zero-Cutoff Shell-Cancellation, {v_3=0} Excursion E_B(gamma), & SHIFT Push
+------------------------------------------------------------------------------------
+[JK1A] Exact Zero-Cutoff Shell-Cancellation Identity: shellL2(N+1) + sum c_k shellL2(k) = 2/3 + T(N)
+  Universal positive coefficients: c_1 = 2/7 = 0.28571429, c_2 = 1386/87381 = 0.01586157, c_3 = 3.8147e-06
+  TRUE  (max_err=4.50e-15): N=1: T=+0.00000 | N=2: T=-0.00706 | N=4: T=-0.00312 | N=6: T=-0.00314 | N=8: T=-0.00198 | N=9: T=-0.00125
+  SHIFT (max_err=2.72e-15): N=1: T=+0.00000 | N=2: T=-0.00706 | N=4: T=-0.07993 | N=6: T=-0.09460 | N=8: T=-0.09551 | N=9: T=-0.09270
+  V>=2  (max_err=3.22e-15): N=1: T=+0.00000 | N=2: T=+0.07651 | N=4: T=+0.04944 | N=6: T=+0.05437 | N=8: T=+0.05063 | N=9: T=+0.04930
+
+[JK1B] Exact {v_3(beta)=0} Return-Time / Excursion Operator E_B(gamma) at p = 1/2:
+  SHIFT gamma=0.50: rho(M_WW)=0.776471, rho(E_B)=2.195498, max_row(E_B)=4.644645
+  SHIFT gamma=0.75: rho(M_WW)=0.957410, rho(E_B)=11.326854, max_row(E_B)=27.678358
+  TRUE  gamma=0.50: rho(M_WW)=0.549048, rho(E_B)=0.900741, max_row(E_B)=1.757207
+  TRUE  gamma=0.75: rho(M_WW)=0.569279, rho(E_B)=0.931793, max_row(E_B)=1.900565
+  V>=2  gamma=0.50: rho(M_WW)=0.388236, rho(E_B)=0.517858, max_row(E_B)=0.963553
+  V>=2  gamma=0.75: rho(M_WW)=0.338495, rho(E_B)=0.421949, max_row(E_B)=0.798718
+
+[JK1C] Multi-Path Dual-Walk SHIFT Blowup (L<=4, d=1..3, ZERO Fourier!):
+  p* = 0.49702065 (9.62x [IY1B]!), factor(p=1/2) = 1.007850
+
+[JK2] PILLAR 2 — Base-3 Backward Ternary-Gap Strict-DAG Theorems (Dual to Base-2 Forward!)
+------------------------------------------------------------------------------------
+  s3<=3_v2_C4_+1  : states=     24, edges=     4 -> STRICT DAG (rank-certified, max  1 steps)
+  s3<=3_v2_C4_-1  : states=     24, edges=     6 -> CYCLIC (2 non-DAG states!)
+  s3<=5_v2_C4_+1  : states=    584, edges=   137 -> STRICT DAG (rank-certified, max  3 steps)
+  s3<=7_v2_C5_+1  : states= 42,360, edges= 1,858 -> STRICT DAG (rank-certified, max  5 steps)
+  s3<=9_v2_C4_+1  : states=318,024, edges=27,726 -> STRICT DAG (rank-certified, max 16 steps)
+  s3<=5_v4_C5_+1  : states=  1,235, edges=   213 -> STRICT DAG (rank-certified, max  9 steps)
+  s3<=5_v4_C5_-1  : states=  1,235, edges=   163 -> CYCLIC (23 non-DAG states!)
+  s3<=7_v4_C5_+1  : states= 42,360, edges= 2,475 -> STRICT DAG (rank-certified, max 15 steps)
+  s3<=7_v4_C5_-1  : states= 42,360, edges= 3,025 -> CYCLIC (48 non-DAG states!)
+  s3<=5_v6_C5_+1  : states=  1,235, edges=   218 -> STRICT DAG (rank-certified, max  9 steps)
+  s3<=5_v6_C5_-1  : states=  1,235, edges=   173 -> CYCLIC (29 non-DAG states!)
+  Giant-trit soundness audits (0 violations!): v<=2 s3<=7 (1651 hits), v<=4 s3<=5 (1810 hits), v<=6 s3<=5 (1782 hits)
+
+[JK3] PILLAR 3 — Odd-Depth Stratum S_d^+ Adelic Incompleteness & d = 2 Pure-Power-of-2 Miracle
+------------------------------------------------------------------------------------
+[JK3A] Exact d=1 & d=2 Pure-Power-of-2 Miracle verified on 100% of S_1^{(p)+} & S_2^{(p)+} (p=3 & p=7):
+  p=3: 3 n - z = 2^k on S_1^+ AND 9 n - z = 2^k on S_2^+ (since 1 - 3^0 == 0 cancels identically!)
+  p=7: 7 n - z = 6*2^k on S_1^{(7)+} AND 49 n - z = 6*2^k on S_2^{(7)+}!
+
+[JK3B] Exact d=2 vs d=3 vs d=4 Adelic Projection of S_d^+ onto (Z/qZ)^2 (3x+1):
+  q= 5 (ord2= 4, 3 in <2>_q=True ): d=1:  8/ 25(0=N) | d=2: 16/ 25(0=N) | d=3: 25/ 25(0=Y) | d=4: 25/ 25(0=Y)
+  q= 7 (ord2= 3, 3 in <2>_q=False): d=1:  9/ 49(0=N) | d=2: 15/ 49(0=N) | d=3: 33/ 49(0=N) | d=4: 48/ 49(0=Y)
+  q=11 (ord2=10, 3 in <2>_q=True ): d=1: 40/121(0=N) | d=2: 90/121(0=N) | d=3:120/121(0=Y) | d=4:121/121(0=Y)
+  q=13 (ord2=12, 3 in <2>_q=True ): d=1: 40/169(0=N) | d=2:106/169(0=N) | d=3:156/169(0=Y) | d=4:168/169(0=Y)
+  q=17 (ord2= 8, 3 in <2>_q=False): d=1: 32/289(0=N) | d=2: 72/289(0=N) | d=3:200/289(0=N) | d=4:272/289(0=Y)
+  q=23 (ord2=11, 3 in <2>_q=True ): d=1: 40/529(0=N) | d=2:105/529(0=N) | d=3:269/529(0=Y) | d=4:476/529(0=Y)
+  q=31 (ord2= 5, 3 in <2>_q=False): d=1: 20/961(0=N) | d=2: 70/961(0=N) | d=3:195/961(0=N) | d=4:505/961(0=N)
+  Mersenne prime q = 2^5 - 1 =   31 (ord_q(2)= 5): S_d^+ STRICTLY INCOMPLETE for ALL d in [1, 2, 3] (t^(d-1) < q)!
+  Mersenne prime q = 2^7 - 1 =  127 (ord_q(2)= 7): S_d^+ STRICTLY INCOMPLETE for ALL d in [1, 2, 3] (t^(d-1) < q)!
+  Mersenne prime q = 2^13 - 1 = 8191 (ord_q(2)=13): S_d^+ STRICTLY INCOMPLETE for ALL d in [1, 2, 3, 4] (t^(d-1) < q)!
+
+====================================================================================
+REPORT JK COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.11s (< 15.0s)
+====================================================================================

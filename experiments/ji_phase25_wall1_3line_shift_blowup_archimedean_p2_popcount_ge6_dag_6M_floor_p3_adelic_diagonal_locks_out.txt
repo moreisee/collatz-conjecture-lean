@@ -1,0 +1,95 @@
+================================================================================
+REPORT JI (§11.273) — PHASE 25 PURE 3-PILLAR FRONTIER
+================================================================================
+
+[JI1] PILLAR 1 — 3-Line Dual-Walk SHIFT Blowup & Archimedean Height-Drift Sign-Flip
+--------------------------------------------------------------------------------
+[JI1A] Exact 3-Step SHIFT Dual-Walk Path (ALL terms >= 0):
+  (4, 1) ->^(1,4) (Fraction(1, 2), Fraction(1, 2)) ->^(0,0) (Fraction(1, 2), Fraction(0, 1)) ->^(k+1,k) (Fraction(1, 1), Fraction(0, 1))  (verified k=0..9)
+  Single-path (k=0):   A_1^(SHIFT)(N+3) >= 27 p^6 r^6 E_N
+    => E_(N+4) >= Lam(3,p)(1 + 54 p^6 r^8) E_N > E_N  for p > 0.49876103 (4.00x stronger than [IY1B])
+    At p=1/2: E_(N+4) >= (1 + 27/8192) E_N = 1.0032958984 E_N
+  Summed-k (k >= 0):   A_1^(SHIFT)(N+3) >= (27 p^6 r^6 / (1 - r^2)) E_N
+    => E_(N+4) >= Lam(3,p)(1 + 54 p^6 r^8/(1-r^2)) E_N > E_N  for p > 0.49834305 (5.35x stronger than [IY1B])
+    At p=1/2: E_(N+4) >= (1 + 9/2048) E_N = 1.0043945312 E_N
+  Verified SHIFT p=0.25: summed-k LB = 0.002682 <= A_1(N+3)/E_N (N=1..5: [0.48365, 0.45879, 0.45111, 0.44927, 0.4487])
+  Verified SHIFT p=0.50: summed-k LB = 0.008789 <= A_1(N+3)/E_N (N=1..5: [0.34159, 0.25808, 0.20971, 0.18012, 0.16033])
+
+[JI1B] Archimedean Dual-Walk Height-Drift Sign-Flip (beta' = (2^V/3) beta + (2^{k'}-1)/3):
+  SHIFT (v_min=0): lambda_inf(p=1/2) = -0.405465 (ratio 2/3), lambda_inf(p=1/4) = +0.980829, flips negative at p > 0.386853
+  TRUE  (v_min=1): lambda_inf(p=1/2) = +0.287682 (ratio 4/3), lambda_inf(p=1/4) = +1.673976, flips negative at p > 0.630930
+  V>=2  (v_min=2): lambda_inf(p=1/2) = +0.980829 (ratio 8/3), lambda_inf(p=1/4) = +2.367124, flips negative at p > 1.709511
+  Exact 6x6 Haar-stationary Aff(Z/3Z) Dual-Walk Lyapunov Drift at p = 1/2:
+    SHIFT: rho(M_3) = 1.000000 (Haar pi=1/6 exact), E_Haar[V] = 1.000000, lambda_inf^(3-adic) = -0.405465
+    TRUE : rho(M_3) = 1.000000 (Haar pi=1/6 exact), E_Haar[V] = 2.000000, lambda_inf^(3-adic) = +0.287682
+    V>=2 : rho(M_3) = 1.000000 (Haar pi=1/6 exact), E_Haar[V] = 3.000000, lambda_inf^(3-adic) = +0.980829
+  Step-1 parity lock at T_4=(4,1): weight=0.666667 (2/3 exact), V forced odd -> SHIFT & TRUE share Step-1 drift +0.056632
+
+[JI2] PILLAR 2 — ALL-K Binary Popcount Rigidity (max s_2 >= 6) & 6M Zero-Baker Floor
+--------------------------------------------------------------------------------
+  Falsification target 3x-1 {5,7}: K=2, S=3, s_2=[2, 3], max s_2 = 3
+  Falsification target 3x-1 {17..91}: K=7, S=11, s_2=[2, 3, 3, 5, 3, 5, 5], max s_2 = 5
+
+[JI2A] Exact Binary-Gap Automaton Strict DAG Theorems (0/2000 giant-int violations, 1078 hits):
+  3x+1 s_2 <= 3 (C=5):   30 states,  19 edges -> STRICT DAG (max 7 steps -> <= 8 consec. odd)
+  3x+1 s_2 <= 4 (C=5):  155 states,  66 edges -> STRICT DAG (max 9 steps -> <= 10 consec. odd)
+  3x+1 s_2 <= 5 (C=6): 1554 states, 572 edges -> STRICT DAG (max 23 steps -> <= 24 consec. odd)
+  3x-1 s_2 <= 3 (C=5):   30 states,  16 edges -> CYCLIC (2 non-DAG states!)
+  3x-1 s_2 <= 4 (C=5):  155 states,  44 edges -> CYCLIC (2 non-DAG states!)
+  3x-1 s_2 <= 5 (C=6): 1554 states, 491 edges -> CYCLIC (9 non-DAG states!)
+  Sharp real-integer orbits: W<=3 (7 steps): [65, 49, 37, 7, 11, 17, 13, 5] -> 1
+                             W<=4 (9 steps): [57, 43, 65, 49, 37, 7, 11, 17, 13, 5] -> 1
+
+[JI2B] SIX-MILLION Zero-Baker Dual Floor & 2.428M Two-Sided Symmetric Floor (ONLY 5 Primes!):
+  p =    262657: p-1 =    262656, ord_p(2) =       27, ord_p(3) =    14592
+  p =    209953: p-1 =    209952, ord_p(2) =     6561, ord_p(3) =   104976
+  p =    472393: p-1 =    472392, ord_p(2) =    59049, ord_p(3) =    78732
+  p =  13631489: p-1 =  13631488, ord_p(2) =   524288, ord_p(3) =  1048576
+  p = 155189249: p-1 = 155189248, ord_p(2) = 19398656, ord_p(3) =  4194304
+  Trivial branch X <= 22, Y >= 15: 3^Y - 2^X >= 3^15 - 2^22 = 10,154,603 > 5,960,299!
+  Main branch X >= 23, Y >= 15 (so 2^23 | 2^X and 3^15 | 3^Y) — 5-Prime Hierarchical Filter:
+    [3Y-2X] Step 1 (p1=   262657, mod 3^4 & 2^10, |<3^256>|=57): 5,960,298 -> 374 survivors
+    [3Y-2X] Step 2 (p2=   209953, mod 3^9  & 2^6 , exp=6561 ): -> 60 survivors 
+    [3Y-2X] Step 3 (p3=   472393, mod 3^11 & 2^4 , exp=19683): -> 42 survivors 
+    [3Y-2X] Step 4 (p4= 13631489, mod 2^22 & 3^1, lifts=1): -> 2 survivors [7153, 588665]
+    [3Y-2X] Step 5 (p5=155189249, mod 2^23 & 3^1, lifts=2): -> 0 survivors []
+  PROVED (0 survivors!): forall Y >= 15, X >= 1, 2^X < 3^Y => 5,960,299 <= 3^Y - 2^X
+  SHARP at 3^15 - 2^23 = 5,960,299 (4518.8x Stage 508!)
+    [2X-3Y] Step 1 (p1=   262657, mod 3^4 & 2^10, |<3^256>|=57): 2,428,308 -> 251 survivors
+    [2X-3Y] Step 2 (p2=   209953, mod 3^9  & 2^6 , exp=6561 ): -> 25 survivors 
+    [2X-3Y] Step 3 (p3=   472393, mod 3^11 & 2^4 , exp=19683): -> 9 survivors [84997, 264263, 347141, 465239, 502829, 517135, 871429, 1565711, 1920005]
+    [2X-3Y] Step 4 (p4= 13631489, mod 2^22 & 3^1, lifts=1): -> 0 survivors []
+  Fused with [JH2] (first 4 of the SAME 5 primes -> 0 survivors <= 2,428,308):
+  TWO-SIDED SYMMETRIC FLOOR: forall X >= 22, Y >= 15 => 2,428,309 <= |2^X - 3^Y| (SHARP at |2^24 - 3^15|!)
+
+[JI3] PILLAR 3 — Complete Prime-by-Prime Adelic Anatomy & q | (p-1) Diagonal-Lock Theorem
+--------------------------------------------------------------------------------
+[JI3A] Exact 2D Commutator Algebra for General px+1 (z = c_p * Phi_p):
+  p= 3, c_p= -3: HORIZ = (+(p-1)/(2p^2), 0), VERT = (0, -c_p(p-1)/2) verified on M=[5, 7, 11, 13, 25, 35]
+  p= 5, c_p= 31: HORIZ = (+(p-1)/(2p^2), 0), VERT = (0, -c_p(p-1)/2) verified on M=[3, 7, 9, 11, 13, 31]
+  p= 7, c_p= -7: HORIZ = (+(p-1)/(2p^2), 0), VERT = (0, -c_p(p-1)/2) verified on M=[3, 5, 9, 11, 13, 15]
+  p=31, c_p=-31: HORIZ = (+(p-1)/(2p^2), 0), VERT = (0, -c_p(p-1)/2) verified on M=[3, 5, 7, 11, 15]
+
+[JI3B] Exact Prime-by-Prime Adelic Basin Projections (ACTUAL B_p(1) integers -> (Z/MZ)^2):
+  3x+1  mod  5:  25/ 25 (100.00%)  | 100% uncoupled (gcd(5, 2*3*2)=1)
+  3x+1  mod  7:  49/ 49 (100.00%)  | 100% uncoupled (gcd(7, 2*3*2)=1)
+  3x+1  mod 11: 121/121 (100.00%)  | 100% uncoupled (gcd(11, 2*3*2)=1)
+  7x+1  mod  3:   3/  9 ( 33.33%)  | LOCKED -7*Phi_7(n) == n (mod 3)! [3 | 7-1]
+  7x+1  mod  9:  27/ 81 ( 33.33%)  | LOCKED mod 3 lift (27/81 = 1/3)! [3 | 7-1]
+  7x+1  mod  5:  25/ 25 (100.00%)  | 100% uncoupled (gcd(5, 6)=1)
+  7x+1  mod 11: 121/121 (100.00%)  | 100% uncoupled (gcd(11, 6)=1)
+  31x+1 mod  3:   3/  9 ( 33.33%)  | LOCKED -31*Phi_31(n) == n (mod 3)! [3 | 31-1]
+  31x+1 mod  5:   5/ 25 ( 20.00%)  | LOCKED -31*Phi_31(n) == n (mod 5)! [5 | 31-1]
+  31x+1 mod 15:  15/225 (  6.67%)  | LOCKED -31*Phi_31(n) == n (mod 15)! [15 | 31-1]
+  31x+1 mod  7:  49/ 49 (100.00%)  | 100% uncoupled (gcd(7, 30)=1)
+  5x+1  mod  3:   9/  9 (100.00%)  | 100% uncoupled (5-1=4 has NO odd factor!)
+  5x+1  mod  7:  49/ 49 (100.00%)  | 100% uncoupled
+  5x+1  mod 11: 121/121 (100.00%)  | 100% uncoupled
+  5x+1  mod 31: 155/961 ( 16.13%)  | 31-ADIC COSET LOCK: 31*Phi_5 in -3*<2>_31 (155/961 = 5/31)!
+  UNIQUE-3x+1 ADELIC COMPLETENESS: p = 2^t - 1 has (p-1) = 2(2^{t-1}-1) odd-divisor-free <=> t = 2 (p = 3)!
+  And unlike 5x+1 (which suffers the extra q=31 5/31 coset lock from Phi_5(1)=-3/31), 3x+1 has
+  ZERO extra locks at ANY prime q >= 5 (100% of Gamma_2(Phi_3) x (Z_3 x Z_3^*) x prod_{q>=5} (Z_q x Z_q))!
+
+================================================================================
+REPORT JI COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.36s (< 15.0s)
+================================================================================

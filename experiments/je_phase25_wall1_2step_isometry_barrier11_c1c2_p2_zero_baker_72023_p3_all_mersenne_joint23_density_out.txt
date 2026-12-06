@@ -1,0 +1,74 @@
+========================================================================================
+[JE1] PILLAR 1: 2-STEP ISOMETRY (BARRIER #11A), d=3..5 REVERSAL (#11B), & C_1,C_2 CROSS DOMINANCE
+========================================================================================
+
+--- [JE1A] Exact 2-Step Pure-Shell Singular-Value Isometry: sv((P^(vm+2))^2) == sv((P^(vm))^2) ---
+  b=3 (18 SVs), p=0.25: max|sv((P^(V>=2))^2) - sv((P^(SHIFT))^2)| = 4.44e-16!
+  b=3 (18 SVs), p=0.40: max|sv((P^(V>=2))^2) - sv((P^(SHIFT))^2)| = 8.88e-16!
+  b=3 (18 SVs), p=0.50: max|sv((P^(V>=2))^2) - sv((P^(SHIFT))^2)| = 1.11e-15!
+
+--- [JE1B] d=1..5 Pure-Shell Operator Norms ||P^d||_{W_b->W_{b+d}}^{2/d} (Barrier #11B) ---
+  p=0.25 (b=1, W_1 -> W_(1+d)):
+    TRUE : d=1:0.15593  d=2:0.27717  d=3:0.31414  d=4:0.33556  d=5:0.35150
+    V>=2 : d=1:0.15593  d=2:0.27717  d=3:0.31391  d=4:0.33204  d=5:0.35066
+    SHIFT: d=1:0.15593  d=2:0.27717  d=3:0.32861  d=4:0.36388  d=5:0.38109
+  p=0.40 (b=1, W_1 -> W_(1+d)):
+    TRUE : d=1:0.43824  d=2:0.63189  d=3:0.68581  d=4:0.70884  d=5:0.71824
+    V>=2 : d=1:0.43824  d=2:0.63189  d=3:0.67063  d=4:0.67190  d=5:0.68826
+    SHIFT: d=1:0.43824  d=2:0.63189  d=3:0.65733  d=4:0.68381  d=5:0.69890
+  p=0.50 (b=1, W_1 -> W_(1+d)):
+    TRUE : d=1:0.71429  d=2:0.91094  d=3:0.96894  d=4:0.99260  d=5:1.00191
+    V>=2 : d=1:0.71429  d=2:0.91094  d=3:0.94319  d=4:0.93977  d=5:0.95185
+    SHIFT: d=1:0.71429  d=2:0.91094  d=3:0.92178  d=4:0.94189  d=5:0.95181
+
+--- [JE1C] Exact T_4-Autocorrelations C_d = E[delta(u) delta(T_4^d u)]/shellL2 (m=10) ---
+  p=0.25:
+    TRUE : C_1=-0.0278 C_2=+0.0024 C_3=-0.0017 C_4=+0.0046 C_5=-0.0039 | (d=1,2)=-0.01275 vs Cross=-0.01252
+    V>=2 : C_1=-0.0034 C_2=-0.0034 C_3=-0.0027 C_4=+0.0021 C_5=+0.0004 | (d=1,2)=-0.00258 vs Cross=-0.00239
+    SHIFT: C_1=+0.1004 C_2=+0.0452 C_3=-0.0321 C_4=-0.0153 C_5=-0.0068 | (d=1,2)=+0.06068 vs Cross=+0.05908
+  p=0.40:
+    TRUE : C_1=-0.0094 C_2=-0.0003 C_3=-0.0010 C_4=-0.0034 C_5=-0.0041 | (d=1,2)=-0.00514 vs Cross=-0.00526
+    V>=2 : C_1=-0.0030 C_2=-0.0023 C_3=-0.0022 C_4=+0.0047 C_5=-0.0005 | (d=1,2)=-0.00208 vs Cross=-0.00196
+    SHIFT: C_1=+0.0400 C_2=+0.0160 C_3=-0.0317 C_4=-0.0063 C_5=-0.0009 | (d=1,2)=+0.02473 vs Cross=+0.02456
+  p=0.50:
+    TRUE : C_1=+0.0036 C_2=-0.0005 C_3=-0.0015 C_4=-0.0023 C_5=-0.0026 | (d=1,2)=+0.00174 vs Cross=+0.00171
+    V>=2 : C_1=+0.0027 C_2=-0.0009 C_3=-0.0020 C_4=+0.0025 C_5=-0.0000 | (d=1,2)=+0.00122 vs Cross=+0.00124
+    SHIFT: C_1=+0.0207 C_2=+0.0100 C_3=-0.0104 C_4=-0.0046 C_5=-0.0019 | (d=1,2)=+0.01161 vs Cross=+0.01157
+  [JE1] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JE2] PILLAR 2: 54.6x UPGRADE OF STAGE 508 ZERO-BAKER FLOOR (72,023 <= 2^X - 3^Y, 3 PRIMES!)
+========================================================================================
+  Step 1 (mod 81, mod 1024, p_1=262657): kills 71970/72,022 (99.93%) -> ONLY 52 survivors!
+  Step 2 (mod 3^9, mod 64, p_2=209953): kills 48/52 -> ONLY 4 survivors: [3575, 6487, 13085, 45853]!
+  RUNG 1 COMPLETE (X >= 14, Y >= 1 => 6,487 <= 2^X - 3^Y, 5x Stage 508, SHARP at 2^16-3^10): 3 primes {262657, 209953, 5}!
+  Step 3 (mod 3^11, mod 16, p_3=472393): kills ALL 4 remaining survivors -> 0 left!
+    D= 3575: 2^107581 == D (mod 3^11), -3^2 == D (mod 16) -> p_3 coset check = 39341 != 1 (KILLED!)
+    D= 6487: 2^ 78748 == D (mod 3^11), -3^2 == D (mod 16) -> p_3 coset check = 241898 != 1 (KILLED!)
+    D=13085: 2^ 52503 == D (mod 3^11), -3^1 == D (mod 16) -> p_3 coset check = 433052 != 1 (KILLED!)
+    D=45853: 2^ 26260 == D (mod 3^11), -3^1 == D (mod 16) -> p_3 coset check = 206113 != 1 (KILLED!)
+  RUNG 2 COMPLETE (X >= 17, Y >= 1 => 72,023 <= 2^X - 3^Y, 54.6x Stage 508, SHARP at 2^17-3^10): 3 primes {262657, 209953, 472393}!
+  COROLLARY: 2 * 72,023 = 144046 > 2^17 - 1 = 131071 => Equal-Ascent 2-circuit even-gap kills upgraded to |d_0 - d_1| <= 16!
+  [JE2] 100% ASSERTIONS PASSED!
+
+========================================================================================
+[JE3] PILLAR 3: ALL-MERSENNE SPHERE-FRACTION LAW & COMPLETE JOINT (2,3)/(2,5)-ADIC GRAPH DENSITY
+========================================================================================
+
+--- [JE3A] Universal All-Mersenne-Prime p = 2^t - 1 Sphere-Fraction Law (ZERO Wieferich Assumption!) ---
+  Mersenne p=  3 (t=2): v_p(2^t-1)=1 AUTOMATIC; k=1..2 EXACT BIJECTION; cluster-set sphere fraction = 1 (100.00%)!
+  Mersenne p=  7 (t=3): v_p(2^t-1)=1 AUTOMATIC; k=1..2 EXACT BIJECTION; cluster-set sphere fraction = 1/2 (50.00%)!
+  Mersenne p= 31 (t=5): v_p(2^t-1)=1 AUTOMATIC; k=1..2 EXACT BIJECTION; cluster-set sphere fraction = 1/6 (16.67%)!
+  Mersenne p=127 (t=7): v_p(2^t-1)=1 AUTOMATIC; k=1..1 EXACT BIJECTION; cluster-set sphere fraction = 1/18 (5.56%)!
+  UNIQUENESS: t = p - 1 = 2^t - 2 has UNIQUE solution t = 2 (p = 3) => 3x+1 is the UNIQUE full-sphere Mersenne map!
+
+--- [JE3B] Complete Joint (2, 3)-Adic Graph Density: {(n, n, -3*Phi_3(n)) : n in B_3(1)} dense in Z_2 x Z_3 x Z_3^x ---
+  3x+1 Joint (2,3)-adic density on (Z/8Z) x (Z/9Z) x (Z/9Z)^x: 432/432 = 100% EXACT (286 end-to-end orbit-verified)!
+
+--- [JE3C] Complete Joint (2, 5)-Adic Graph Density: {(n, n, Phi_5(n)) : n in B_5(1)} dense in Z_2 x Z_5 x Z_5 ---
+  5x+1 Joint (2,5)-adic density on (Z/4Z) x (Z/5Z) x (Z/5Z): 100/100 = 100% EXACT!
+  [JE3] 100% ASSERTIONS PASSED!
+
+========================================================================================
+REPORT JE COMPLETE — 100% ASSERTIONS PASSED in 0.16s (budget < 15.0s)!
+========================================================================================

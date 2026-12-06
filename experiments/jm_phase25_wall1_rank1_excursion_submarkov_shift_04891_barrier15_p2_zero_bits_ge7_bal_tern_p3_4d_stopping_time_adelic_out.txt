@@ -1,0 +1,61 @@
+========================================================================================
+REPORT JM (§11.277) — PHASE 25 PURE 3-PILLAR FRONTIER
+========================================================================================
+
+[JM1] PILLAR 1 — Rank-1 E_B Closed Form, 35.2x Sub-Markovian SHIFT Prover, & Barrier #15
+----------------------------------------------------------------------------------------
+[JM1A] Exact Left-Lumpability Q_m M_m = M_1 Q_m & Rank-1 Closed-Form rho(E_B^{(m)}(gamma)):
+  SHIFT (p=0.50, g=0.50): w_same=0.776471, w_flip=0.563199, Phi=1.339670, rho(E_B)=2.195498 (rk1=1, rk2=9, err_QM=1.1e-16)
+  TRUE  (p=0.50, g=0.50): w_same=0.549048, w_flip=0.398242, Phi=0.947290, rho(E_B)=0.900741 (rk1=1, rk2=9, err_QM=1.1e-16)
+  V>=2  (p=0.50, g=0.50): w_same=0.388236, w_flip=0.281600, Phi=0.669835, rho(E_B)=0.517858 (rk1=1, rk2=9, err_QM=5.6e-17)
+  18/18 (v_min, p, gamma) triples verified: max|Q M_2 - M_1 Q|=2.22e-16, max|rho(E_B)-closed_form|=2.84e-14
+
+[JM1B] Finite-Matrix Sub-Markovian SHIFT Blowup Prover L_S(p) (B_N|_S >= L_S(p)^N * 1, ZERO Fourier!):
+  K= 40: SHIFT rho(0.50)=1.014621 (cert lam>=1.014621), p*=0.4940852 (19.1x [IY1B], cert@p*+1e-5: 1.000025>1) | TRUE rho(0.50)=0.999985 < 1
+  K=100: SHIFT rho(0.50)=1.021547 (cert lam>=1.021547), p*=0.4906704 (30.1x [IY1B], cert@p*+1e-5: 1.000023>1) | TRUE rho(0.50)=0.999985 < 1
+  K=220: SHIFT rho(0.50)=1.024186 (cert lam>=1.024186), p*=0.4890972 (35.2x [IY1B], cert@p*+1e-5: 1.000022>1) | TRUE rho(0.50)=0.999985 < 1
+
+[JM1C] Barrier #15 — Uniform-in-b Pure-Shell ||P_p^d|_{W_b}||_2 Fails Even at Deep Subcritical p:
+  p=0.10 | d=1 exact b=1..5: [0.1484, 0.3617, 0.8251, 1.1512, 1.2173] -> lim=1.2264 > sqrt(3/2)
+         | d=2 b=1..10:      [0.0462, 0.1617, 0.4225, 0.4976, 0.5677, 0.5747, 0.5931, 0.616, 0.6918, 0.7499]
+  p=0.20 | d=1 exact b=1..5: [0.3099, 0.6773, 1.0951, 1.2144, 1.2303] -> lim=1.2323 > sqrt(3/2)
+         | d=2 b=1..10:      [0.1823, 0.4442, 0.751, 0.7512, 0.8187, 0.8552, 0.8567, 0.91, 0.938, 0.9925]
+  p=0.25 | d=1 exact b=1..5: [0.3949, 0.8028, 1.1495, 1.2264, 1.236] -> lim=1.2372 > sqrt(3/2)
+         | d=2 b=1..10:      [0.2772, 0.5866, 0.866, 0.8585, 0.9177, 0.9592, 0.9713, 1.0133, 1.0336, 1.0777]
+
+[JM2] PILLAR 2 — Binary Zero-Bit (z_2, ALL v_j>=1!) & Balanced-Ternary (s_BT) Strict-DAGs
+----------------------------------------------------------------------------------------
+[JM2A] Binary Zero-Bit z_2(x) Giant-180-bit Soundness Audit (C=5, lifts {C,C+1,C+2}): 4,456 hits, 0 violations!
+  3x+1 z_2<=1 (C=5)                   :      29 st,     10 ed, STRICT DAG (rank cert OK!), max= 1 steps => max z_2 >= 2
+  3x+1 z_2<=2 (C=5)                   :     154 st,     26 ed, STRICT DAG (rank cert OK!), max= 3 steps => max z_2 >= 3
+  3x+1 z_2<=3 (C=5)                   :     779 st,    239 ed, STRICT DAG (rank cert OK!), max= 6 steps => max z_2 >= 4
+  3x+1 z_2<=4 (C=5)                   :   3,904 st,    726 ed, STRICT DAG (rank cert OK!), max=14 steps => max z_2 >= 5
+  3x+1 z_2<=5 (C=6)                   :  55,985 st,  8,114 ed, STRICT DAG (rank cert OK!), max=18 steps => max z_2 >= 6
+  3x+1 z_2<=6 (C=6)                   : 335,921 st, 29,361 ed, STRICT DAG (rank cert OK!), max=42 steps => max z_2 >= 7
+  3x-1 z_2<=1 (C=5) [{5,7}!]          :      29 st,     11 ed, non_dag= 2 (CAUGHT 3x-1 CYCLE!)
+  3x-1 z_2<=3 (C=5) [{5,7}&{17..91}!] :     779 st,    281 ed, non_dag= 9 (CAUGHT 3x-1 CYCLE!)
+  3x-1 z_2<=5 (C=6) [FALSIF!]         :  55,985 st,  9,507 ed, non_dag= 9 (CAUGHT 3x-1 CYCLE!)
+
+[JM2B] Balanced-Ternary s_BT(x) Giant-100-trit Soundness Audit (Vmax=4, C=5, lift=3): 2,098 hits, 0 violations!
+  3x+1 {1,2} s_BT<=3 (C=5,L=2)          :    100 st,    21 ed, STRICT DAG (rank cert OK!), max= 3 steps => max s_BT >= 5
+  3x+1 {1,2} s_BT<=5 (C=5,L=2)          : 10,100 st, 1,011 ed, STRICT DAG (rank cert OK!), max=15 steps => max s_BT >= 7
+  3x+1 {1..4} s_BT<=5 (C=5,L=3)         : 10,100 st, 1,231 ed, STRICT DAG (rank cert OK!), max=24 steps => max s_BT >= 7
+  3x+1 {1..4} s_BT<=5 (C=6,L=3)         : 20,880 st, 1,656 ed, STRICT DAG (rank cert OK!), max=24 steps => max s_BT >= 7
+  3x-1 {1,2} s_BT<=3 [{5,7}!]           :    100 st,    22 ed, non_dag= 2 (CAUGHT 3x-1 CYCLE!)
+  3x-1 {1..4} s_BT<=5 [{5,7}&{17..91}!] : 10,100 st, 1,235 ed, non_dag=71 (CAUGHT 3x-1 CYCLE!)
+
+[JM3] PILLAR 3 — 4D Adelic Stopping-Time tau(n) & Odd-Depth d(n) Coupling Theorem on B_3(1)
+----------------------------------------------------------------------------------------
+[JM3A] Exact 1-Line Parity Lock (-3 Phi_3(n)) == 2^{tau(n)} (mod 3): VERIFIED on 25,000/25,000 nodes (100.00%!)
+[JM3B] Complete 4D Adelic Decoupling (n mod M, -3 Phi_3(n) mod M, tau(n) mod L, d(n) mod L'):
+  (M=3, L=2, L'=2):  12/ 12 admissible 4D tuples hit (100.00%!)
+  (M=3, L=4, L'=3):  36/ 36 admissible 4D tuples hit (100.00%!)
+  (M=5, L=2, L'=2): 100/100 admissible 4D tuples hit (100.00%!)
+  (M=5, L=3, L'=3): 225/225 admissible 4D tuples hit (100.00%!)
+  (M=5, L=4, L'=2): 200/200 admissible 4D tuples hit (100.00%!)
+  (M=7, L=2, L'=2): 196/196 admissible 4D tuples hit (100.00%!)
+  (M=7, L=3, L'=2): 294/294 admissible 4D tuples hit (100.00%!)
+
+========================================================================================
+REPORT JM COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.16s (< 15.0s)
+========================================================================================
