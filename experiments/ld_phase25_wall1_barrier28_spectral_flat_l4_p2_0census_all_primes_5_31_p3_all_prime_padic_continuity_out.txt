@@ -1,0 +1,44 @@
+====================================================================================================
+REPORT LD (§11.320) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification
+====================================================================================================
+
+[LD1] PILLAR 1 — Formal Barrier #28 (k=2 Shell C_1 Reversal) & Spectral Flatness vs L^4 Blowup
+----------------------------------------------------------------------------------------------------
+[LD1A] Formal Barrier #28 — Exact k = 2 Worst-Case Shell C_1(N+2) Points 100% Backwards:
+  k=2 N=2 (M= 9-> 81): SHIFT:[-0.13721,+0.15507] | TRUE:[-0.37569,+0.25555] | V>=2:[-0.33413,+0.31129] [REVERSED: V>=2 > TRUE > SHIFT!]
+  k=2 N=3 (M=27->243): SHIFT:[-0.21172,+0.21504] | TRUE:[-0.37539,+0.26072] | V>=2:[-0.34562,+0.32329] [REVERSED: V>=2 > TRUE > SHIFT!]
+
+[LD1B] O(1) S^1 Spectral Flatness (M*sum mu_N^2) vs Exponential L^4 Physical-Space Kurtosis (N = 6..12):
+  SHIFT: N= 6:IPR=2.600,K4=  43.2 | N= 8:IPR=3.024,K4= 143.5 | N=10:IPR=3.131,K4= 453.8 | N=12:IPR=3.231,K4=1399.0
+  TRUE : N= 6:IPR=2.661,K4=  34.0 | N= 8:IPR=2.893,K4= 116.6 | N=10:IPR=3.268,K4= 395.8 | N=12:IPR=3.604,K4=1333.4
+  V>=2 : N= 6:IPR=2.793,K4=  37.3 | N= 8:IPR=2.994,K4= 117.6 | N=10:IPR=3.065,K4= 382.3 | N=12:IPR=3.095,K4=1242.0
+
+[LD2] PILLAR 2 — Complete 0-Census Prime Valley-Divisor Table (ALL 9 Primes 5 <= q <= 31)
+----------------------------------------------------------------------------------------------------
+  q= 5 (ord= 4, m<=4): B<=16 (A<=27) -> 8,550 necklaces => 0 sols (=> B>=20) | Z_(2): 1/11
+  q= 7 (ord= 3, m<=4): B<=12 (A<=20) -> 2,990 necklaces => 0 sols (=> B>=15) | Z_(2): 5/23
+  q=11 (ord=10, m<=2): B<=20 (A<=34) ->   340 necklaces => 0 sols (=> B>=30) | Z_(2): 5/4087
+  q=13 (ord=12, m<=2): B<=24 (A<=41) ->   481 necklaces => 0 sols (=> B>=36) | Z_(2): 1/3275
+  q=17 (ord= 8, m<=3): B<=24 (A<=41) -> 4,645 necklaces => 0 sols (=> B>=32) | Z_(2): 1/203
+  q=19 (ord=18, m<=2): B<=36 (A<=61) -> 1,021 necklaces => 0 sols (=> B>=54) | Z_(2): 5/1048567
+  q=23 (ord=11, m<=2): B<=22 (A<=37) ->   397 necklaces => 0 sols (=> B>=33) | Z_(2): 5/8183
+  q=29 (ord=28, m<=1): B<=28 (A<=47) ->    47 necklaces => 0 sols (=> B>=56) | Z_(2): 1/214748363
+  q=31 (ord= 5, m<=3): B<=15 (A<=25) -> 1,194 necklaces => 0 sols (=> B>=20) | Z_(2): 5/119
+  3-Line Pure-N 1-Circuit Coprime(a, b) Factoring Bound (2^{g(u+v)}-3^{gu} > 2^{gv}-1 for g>=2): VERIFIED!
+
+[LD3] PILLAR 3 — Complete All-Prime p-Adic Continuity Classification of J_a & a=+7 k=4 Dip
+----------------------------------------------------------------------------------------------------
+[LD3A] Complete All-Prime p-Adic Continuity Classification of J_a (p=2 vs p|a vs p|(a-1) vs p not| 2a(a-1)):
+  J_ 3: p=2 C^0 not C^1 | p=3|a BLOWUP v(2^k)=[-2, -3, -4, -5, -6] | p|(a-1)=[] floor v_p>=v_p(a-1) | ALL odd p not| a DISCONTINUOUS at n=2 (jump -(a-1)/a^2)!
+  J_ 5: p=2 C^0 not C^1 | p=5|a BLOWUP v(2^k)=[-2, -3, -4, -5, -6] | p|(a-1)=[] floor v_p>=v_p(a-1) | ALL odd p not| a DISCONTINUOUS at n=2 (jump -(a-1)/a^2)!
+  J_ 7: p=2 C^0 not C^1 | p=7|a BLOWUP v(2^k)=[-2, -3, -4, -5, -6] | p|(a-1)=[3] floor v_p>=v_p(a-1) | ALL odd p not| a DISCONTINUOUS at n=2 (jump -(a-1)/a^2)!
+  J_11: p=2 C^0 not C^1 | p=11|a BLOWUP v(2^k)=[-2, -3, -4, -5, -6] | p|(a-1)=[5] floor v_p>=v_p(a-1) | ALL odd p not| a DISCONTINUOUS at n=2 (jump -(a-1)/a^2)!
+
+[LD3B] Exact Asymptotic Recursion a_{2^k-1}(J_a) ~ (2(a+1)/a) a_{2^{k-1}-1}(J_a) & a=+7 k=4 Overshoot:
+  a=+3: k=3:(v_m=5,v_pred=5,v_rem=8) | k=4:(v_m=8,v_pred=8,v_rem=9) | k=5:(v_m=11,v_pred=11,v_rem=13)
+  a=+5: k=3:(v_m=5,v_pred=5,v_rem=9) | k=4:(v_m=7,v_pred=7,v_rem=10) | k=5:(v_m=9,v_pred=9,v_rem=13)
+  a=+7: k=3:(v_m=6,v_pred=6,v_rem=8) | k=4:(v_m=9,v_pred=10,v_rem=9) | k=5:(v_m=13,v_pred=13,v_rem=14)
+
+====================================================================================================
+REPORT LD (§11.320) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.29s (< 15.0s)
+====================================================================================================

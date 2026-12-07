@@ -1,0 +1,43 @@
+====================================================================================================
+REPORT LF (§11.322) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification (Answering #2027!)
+====================================================================================================
+
+[LF1] PILLAR 1 — Formal Barrier #30 (L^1 Shell Norm -> 1) & Exact BoxL_q Prediction of q_c
+----------------------------------------------------------------------------------------------------
+[LF1A] Formal Barrier #30 — Exact k-Step L^1 Shell Norm ||L^k|_{shell}||_{L^1->L^1} (ALL 3^N Fiber Dipoles!):
+  N=2 (M= 9) SHIFT: k=1:[0.984138,0.984138] | k=2:[0.810509,0.975515] | k=3:[0.746802,0.914092]
+  N=2 (M= 9) TRUE : k=1:[0.984138,0.984138] | k=2:[0.728942,0.965883] | k=3:[0.580733,0.905557]
+  N=2 (M= 9) V>=2 : k=1:[0.984138,0.984138] | k=2:[0.810509,0.975515] | k=3:[0.744557,0.891375]
+  N=3 (M=27) SHIFT: k=1:[0.999996,0.999996] | k=2:[0.861813,0.995975]
+  N=3 (M=27) TRUE : k=1:[0.999996,0.999996] | k=2:[0.743520,0.997967]
+  N=3 (M=27) V>=2 : k=1:[0.999996,0.999996] | k=2:[0.861813,0.995975]
+  => N=3 k=2 BARRIER #30: TRUE (0.997967) > SHIFT == V>=2 (0.995975) -> 1 as N->infty!
+
+[LF1B] Exact BoxL_q Analytic Theory Predicting q_c(TRUE)=2.000 & q_c(SHIFT)~1.86–1.87:
+  Collision-free (v_min>=1) (3^{q-1}/(2^q-1))^{1/q}: q=1.50:0.96454 | q=1.75:0.97952 | q=1.90:0.99144 | q=2.00:1.00000 | q=2.25:1.02233 | q=3.00:1.08738
+  SHIFT BoxL_q incremental k=2->3: BoxL_2 rat=1.009887 | root q_c=1.93922 (actual N=14 SHIFT: rat=1.0179, q_c=1.8740!)
+  SHIFT BoxL_q incremental k=3->4: BoxL_2 rat=1.013064 | root q_c=1.91487 (actual N=14 SHIFT: rat=1.0179, q_c=1.8740!)
+  SHIFT BoxL_q incremental k=4->5: BoxL_2 rat=1.019646 | root q_c=1.86488 (actual N=14 SHIFT: rat=1.0179, q_c=1.8740!)
+  SHIFT BoxL_q incremental k=5->6: BoxL_2 rat=1.019724 | root q_c=1.85752 (actual N=14 SHIFT: rat=1.0179, q_c=1.8740!)
+
+[LF2] PILLAR 2 — 5-Line Zero-Zsigmondy Elementary omega(2^S - 3^K) Theorem & Prime-Power Corollary
+----------------------------------------------------------------------------------------------------
+  Elementary omega(2^S - 3^K) >= Omega(gcd(S, K)) + 1_{base>1}: VERIFIED 425/425 pairs (0 err!)
+  Sharp g>=2 attainments: [(4, 2, 2, 7, 1), (6, 2, 2, 55, 2), (8, 2, 2, 247, 2), (12, 2, 2, 4087, 2), (14, 2, 2, 16375, 2)]
+  Prime-power D with g>=2 (S<=37): ALL are (2p, p) prime-index 4^p-3^p: [(4, 2, 2, 7), (6, 3, 3, 37), (14, 7, 7, 14197), (34, 17, 17, 17050729021)]!
+  Double Falsification PASS: 3x-1 {5,7} (|D|=1, om=0), {17..91} (D=139 prime, g=1), Z_(2) 5/7 ((4,2), D=7)!
+  0-Census 1-Circuit y = 3^c * p^d (p==5,7 mod 8): odd d ALWAYS gives y in {5,7} mod 8 => 2 | d (p^2 | y)!
+
+[LF3] PILLAR 3 — Exact 2-Line Binary-Carry Conservation Law for s_2(F(x)) (-3*Phi(x))
+----------------------------------------------------------------------------------------------------
+  x=1..5,000: s_2(F(x)) == L + 1 - v_2(x) - 2*K + kappa_2 & v_2(F)==v_2(x): 100% EXACT!
+  Empirical means (x=1..5,000): mean s_2(F)/L = 0.5047, mean K/L = 0.4498
+  Sharp lower-bound (kappa_2=0 <=> NO adj odd steps): [(5, 4, 1, 3), (13, 7, 2, 4), (17, 9, 3, 4), (21, 6, 1, 5), (45, 12, 4, 5), (53, 9, 2, 6)]
+  Sharp upper-bound (s_2(3*Phi_trunc)=2):             [(3, 5, 2, 4), (5, 4, 1, 3), (21, 6, 1, 5), (75, 11, 3, 10), (85, 8, 1, 7), (227, 11, 2, 10)]
+  Record x=             27: L= 70, K= 41 (K/L=0.5857), s_2(F)= 33 (s_2/L=0.4714<0.5!), kappa_2= 44 > 2K-L=+12!
+  Record x=            703: L=108, K= 62 (K/L=0.5741), s_2(F)= 51 (s_2/L=0.4722<0.5!), kappa_2= 66 > 2K-L=+16!
+  Record x=989,345,275,647: L=842, K=506 (K/L=0.6010), s_2(F)=397 (s_2/L=0.4715<0.5!), kappa_2=566 > 2K-L=+170!
+
+====================================================================================================
+REPORT LF (§11.322) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.43s (< 15.0s)
+====================================================================================================

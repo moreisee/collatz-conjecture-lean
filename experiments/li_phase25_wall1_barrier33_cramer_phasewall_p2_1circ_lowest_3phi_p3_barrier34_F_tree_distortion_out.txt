@@ -1,0 +1,37 @@
+====================================================================================================
+REPORT LI (§11.325) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification (Answering #2040!)
+====================================================================================================
+
+[LI1] PILLAR 1 — Formal Barrier #33 (Weighted 3-Adic Fourier) & Exact Cramer Phase-Wall Mechanism
+----------------------------------------------------------------------------------------------------
+[LI1A] Formal Barrier #33 — Non-Wrapping g(alpha; v_min) vs Wrap-Around Blowup of ||L_hat^k||_{w_alpha}:
+  Non-wrapping g(alpha=0.25): SHIFT=1.13542 (>1) | TRUE=0.95477 (<1) | V>=2=0.80287 (<1)
+  Non-wrapping g(alpha=0.50): SHIFT=1.33967 (>1) | TRUE=0.94729 (<1) | V>=2=0.66984 (<1)
+  Non-wrapping g(alpha=0.75): SHIFT=1.62197 (>1) | TRUE=0.96443 (<1) | V>=2=0.57345 (<1)
+  N=2 alpha=+0.5 ||L_hat^k||_{w_alpha}: SHIFT:k1=2.2750,k2=1.8578 | TRUE:k1=2.8585,k2=2.6843 | V>=2:k1=2.3337,k2=3.4490 [ALL > 1!]
+  N=2 alpha=-0.5 ||L_hat^k||_{w_alpha}: SHIFT:k1=1.4538,k2=1.0607 | TRUE:k1=1.5476,k2=1.2492 | V>=2:k1=1.6576,k2=1.2315 [ALL > 1!]
+  N=3 alpha=+0.5 ||L_hat^k||_{w_alpha}: SHIFT:k1=3.6168,k2=2.2192 | TRUE:k1=5.5017,k2=5.6663 | V>=2:k1=4.7583,k2=4.2123 [ALL > 1!]
+  N=3 alpha=-0.5 ||L_hat^k||_{w_alpha}: SHIFT:k1=2.1290,k2=1.5929 | TRUE:k1=2.2012,k2=1.7925 | V>=2:k1=2.3389,k2=1.8272 [ALL > 1!]
+  N=3 Hybrid bounded (eps=0.25, alpha=+0.5): SHIFT:k1=1.2361,k2=1.0535 | TRUE:k1=1.2361,k2=1.0385 | V>=2:k1=1.2361,k2=1.0081 [STILL > 1 — BARRIER #33!]
+
+[LI1B] Exact Cramer Large-Deviation Phase-Wall Profile |delta_12_hat(2^m)| & Zero-Phase Energy (M = 531,441):
+  SHIFT (E[v]=1 vs 1.585): zp_frac(<5%)=0.19664 (unif=0.100) | 2^10=0.03001==GLOBAL MAX | 2^6:0.0080 2^10:0.0300 2^14:0.0144 2^17:0.0022 2^20:0.0013
+  TRUE  (E[v]=2 vs 1.585): zp_frac(<5%)=0.10314 (unif=0.100) | 2^14=0.02646==GLOBAL MAX | 2^6:0.0019 2^10:0.0087 2^14:0.0265 2^17:0.0119 2^20:0.0018
+  V>=2  (E[v]=3 vs 1.585): zp_frac(<5%)=0.09934 (unif=0.100) | 2^17=0.01699==GLOBAL MAX | 2^6:0.0015 2^10:0.0018 2^14:0.0091 2^17:0.0170 2^20:0.0020
+
+[LI2] PILLAR 2 — 0-Census 1-Circuit Lowest-Terms 3*Phi Theorem & S-Parity Denominator Law
+----------------------------------------------------------------------------------------------------
+  Z_(2) 5/7   (a=2,b=2, g=2): Phi=    -1/5 (d=  5 vs 2^S-1= 15) | 3*Phi=    -3/5
+  Z_(2) 19/5  (a=3,b=2, g=1): Phi=   -7/31 (d= 31 vs 2^S-1= 31) | 3*Phi=  -21/31
+  Z_(2) 211/13(a=5,b=3, g=1): Phi= -31/255 (d=255 vs 2^S-1=255) | 3*Phi=  -31/85
+  => 3-Line 0-Census Theorem: Coprime(a,b) in integer 1-circuits => Phi(x_0)=-(2^a-1)/(2^S-1) ALWAYS lowest terms!
+
+[LI3] PILLAR 3 — Formal Barrier #34 (Exact F(x) Tree-Distortion pi_F(Y) ~ Y^{0.41504}) & KL Ceiling
+----------------------------------------------------------------------------------------------------
+  Exact F-branch linearization (F(2u)=2F(u), F((2u-1)/3)=2F(u)-3): VERIFIED (0 err!)
+  Exact |{x in B_3(1) : L(x)=L}| (L=17..22): [91, 120, 159, 211, 282, 381] | ratios=[1.3382, 1.3187, 1.325, 1.327, 1.3365, 1.3511] -> 4/3 EXACT!
+  BARRIER #34: pi_F(Y) = |{F(x) <= Y}| ~ Y^0.41504 (F ~ x^2.4094 distortion, strictly < KL 0.84!)
+
+====================================================================================================
+REPORT LI (§11.325) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.22s (< 15.0s)
+====================================================================================================

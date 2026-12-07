@@ -1,0 +1,69 @@
+==================================================================================================
+REPORT KW (§11.313) — Phase 25 Pure 3-Pillar Deep Theory
+==================================================================================================
+
+[KW1] PILLAR 1 — Diagonal Scaling, Actual delta_N to N=12 (531K!), & Exact C_1(N+1) = (2/5)<u,Pi u>/||u||^2 Law
+--------------------------------------------------------------------------------------------------
+[KW1A] Diagonal Scaling F_k(TRUE; N_0) vs F_k(SHIFT; N_0) at k = N_0, 2*N_0 (up to 3^{10} = 59,049) & Actual delta_N to N = 12:
+  N_0=1: F_{N_0} TRUE=0.714286 (1-F=2.86e-01) vs SHIFT=0.714286 | F_{2} TRUE=0.702956 (1-F=2.97e-01) vs SHIFT=0.702956
+  N_0=2: F_{N_0} TRUE=0.984135 (1-F=1.59e-02) vs SHIFT=0.984135 | F_{4} TRUE=0.981574 (1-F=1.84e-02) vs SHIFT=0.986961
+  N_0=3: F_{N_0} TRUE=0.999949 (1-F=5.09e-05) vs SHIFT=0.999975 | F_{6} TRUE=0.999362 (1-F=6.38e-04) vs SHIFT=1.025646
+  N_0=4: F_{N_0} TRUE=0.999990 (1-F=9.73e-06) vs SHIFT=1.004666 | F_{6} TRUE=0.999932 (1-F=6.78e-05) vs SHIFT=1.025781
+  Actual delta_N SHIFT C_1(N=7..12): -0.00847, +0.00717, +0.01480, +0.02071, +0.02406, +0.02771 | ratio(11->12)=1.01344
+  Actual delta_N TRUE  C_1(N=7..12): +0.00579, +0.00467, +0.00389, +0.00360, +0.00321, +0.00296 | ratio(11->12)=1.00165
+  Actual delta_N V>=2  C_1(N=7..12): -0.01982, +0.00629, -0.00625, +0.00265, -0.00129, -0.00142 | ratio(11->12)=0.99913
+
+[KW1B] CROWN JEWEL — Exact 1-Step Shifted Gram Operator Law C_1(N+1) == (2/5) * <u, Pi_{v_min} u> / ||u||^2:
+  Collatz N=2 SHIFT: M_mid == (2/5)*Pi_0, Pi_0(y)=(8*y+3) mod  9 | op_err=5.6e-17, law_err=0.0e+00, |C_1|<=2/5!
+  Collatz N=2 TRUE : M_mid == (2/5)*Pi_1, Pi_1(y)=(2*y+1) mod  9 | op_err=5.6e-17, law_err=2.8e-17, |C_1|<=2/5!
+  Collatz N=2 V>=2 : M_mid == (2/5)*Pi_2, Pi_2(y)=(8*y+5) mod  9 | op_err=5.6e-17, law_err=4.2e-17, |C_1|<=2/5!
+  Collatz N=4 SHIFT: M_mid == (2/5)*Pi_0, Pi_0(y)=(8*y+3) mod 81 | op_err=5.6e-17, law_err=2.8e-17, |C_1|<=2/5!
+  Collatz N=4 TRUE : M_mid == (2/5)*Pi_1, Pi_1(y)=(2*y+1) mod 81 | op_err=5.6e-17, law_err=3.5e-18, |C_1|<=2/5!
+  Collatz N=4 V>=2 : M_mid == (2/5)*Pi_2, Pi_2(y)=(8*y+5) mod 81 | op_err=5.6e-17, law_err=2.6e-18, |C_1|<=2/5!
+  Contrast m=5 (5,2) SHIFT: ||M_mid||_2=1.13902 > 1, max C_1=0.92875 (|C_1|<=2/5 is exact L=2 Collatz law!)
+  Contrast m=5 (5,3) SHIFT: ||M_mid||_2=1.13004 > 1, max C_1=0.85289 (|C_1|<=2/5 is exact L=2 Collatz law!)
+
+[KW2] PILLAR 2 — C^*(w,W) Phase-Boundary Shattering (wNAF_2 W<=6!) & 0-Census Pure-Algebra Valley Obstructions
+--------------------------------------------------------------------------------------------------
+[KW2A] Universal C=infty No-Infinite-Gap Theorem + Triple ZERO-v-Cap Phase-Boundary Shattering (21-for-21 Minimax!):
+  wNAF_4 W<=3 (0-vcap): C=11 LOOP(cyc= 77) -> C=12 STRICT DAG (st=   21,028, ed=  5,706, max=60, rk=1, 2011h/0v)
+    EXACT MINIMAX = 61 @ x=8,705 -> 1 | 3x-1 FALSIFICATION: all 9 cycle nodes have wNAF_4 <= 2 <= 3!
+  wNAF_3 W<=4 (0-vcap): C=11 LOOP(cyc= 97) -> C=12 STRICT DAG (st=  131,282, ed= 31,985, max=62, rk=1, 2358h/0v)
+    EXACT MINIMAX = 63 @ x=7,617 -> 1 | 3x-1 FALSIFICATION: all 9 cycle nodes have wNAF_3 <= 3 <= 4!
+  wNAF_2 W<=6 (0-vcap): C= 9 LOOP(cyc=121) -> C=12 STRICT DAG (st=5,399,043, ed=110,556, max=63, rk=1, 1692h/0v)
+    EXACT MINIMAX = 64 @ x=10,121 -> 1 | 3x-1 FALSIFICATION: all 9 cycle nodes have wNAF_2 <= 4 <= 6!
+
+[KW2B] 100% ZERO-CENSUS Pure-Algebra All-m, All-K Valley Obstructions (Double-Falsified vs 3x-1 & Z_(2)!):
+  1) {2,3}-Smooth (-1)-Valley (x_j = 2^a 3^c - 1): 3^n > 16 n^2 2^n forall n >= 23; finite n=1..22 ONLY (1->1, 2->1, 4->2->1)!
+     Falsified by 3x-1 {5,7} (n=2 -> 2 fixed point) & Z_(2) 5/7 (5/7 + 1 = 2^2*3/7)!
+  2) {2,3}-Smooth (+1)-Orbit (x_j = 2^e 3^f + 1): e>=3 drops by 3/4; e=1,2 exact factoring 3^{2t}-1 & mod-8 3^k+1 => NO CYCLE!
+     Falsified by 3x-1 {5,7}: BOTH 5 = 2^2*3^0 + 1 AND 7 = 2^1*3^1 + 1 lie 100% inside {2^e 3^f + 1}!
+  3) Universal v_3-LTE Valley Rigidity (ARBITRARY m-circuits, 0-census!): odd-b_j => 3 nmid y_{j+1} & y_{j+1} == (-1)^{a_{j+1}+1} (mod 3)
+     VIOLATED at EVERY valley of BOTH 3x-1 cycles {5,7} & {17..91} (which satisfy opposite sign (-1)^{a_{j+1}} mod 3)!
+
+[KW3] PILLAR 3 — Universal Zero-Lock k=3 L^2(pi_p) Poincare (NO Lock A/B!), J(n) Mod-8 Localization, & 3*Phi(x) in Z
+--------------------------------------------------------------------------------------------------
+[KW3A] Universal Zero-Lock k=3 All-Odd-Prime L^2(pi_p) Poincare Theorem (Stage 570 Householder + [KV3] Arrowhead PSD):
+  3x+1 (3,5)                  : 1-||Q2Q1Q0||^2 = 0.316121 >= 0.000668 ( 473.0x) [ZERO LOCKS!]
+  PURE LOCK B (3,11) cn=0     : 1-||Q2Q1Q0||^2 = 0.110570 >= 0.000167 ( 661.4x) [ZERO LOCKS!]
+  LOCK A (7,3) cn=1           : 1-||Q2Q1Q0||^2 = 0.162441 >= 0.000318 ( 510.6x) [ZERO LOCKS!]
+  DOUBLE A+B (7,3) cn=0       : 1-||Q2Q1Q0||^2 = 0.289536 >= 0.000318 ( 910.0x) [ZERO LOCKS!]
+  DOUBLE A+B (7,9) cn=3,xi=3  : 1-||Q2Q1Q0||^2 = 0.125212 >= 0.000318 ( 393.5x) [ZERO LOCKS!]
+  DOUBLE A+B (7,15) cn=5,xi=5 : 1-||Q2Q1Q0||^2 = 0.120839 >= 0.000318 ( 379.8x) [ZERO LOCKS!]
+  LOCK A (11,5) cn=1          : 1-||Q2Q1Q0||^2 = 0.016528 >= 0.000032 ( 509.6x) [ZERO LOCKS!]
+  DOUBLE A+B (11,5) cn=0      : 1-||Q2Q1Q0||^2 = 0.041983 >= 0.000032 (1294.3x) [ZERO LOCKS!]
+  LOCK A (13,3) cn=1          : 1-||Q2Q1Q0||^2 = 0.025003 >= 0.000028 ( 907.5x) [ZERO LOCKS!]
+  DOUBLE A+B (13,9) cn=3,xi=3 : 1-||Q2Q1Q0||^2 = 0.025003 >= 0.000028 ( 907.5x) [ZERO LOCKS!]
+  SHARP GEOMETRIC-DOUBLING CONVERSE (7,3) [2*d1-d2=0]: ||Q2 Q1 Q0|| = 1.000000000000 == 1 EXACT!
+
+[KW3B] Exact Mod-8 2-Adic Bit-Flip Localization of J(n) in Z[1/3] & 2-Adic Integrality 3*Phi(x) in Z:
+  J(n) Mod-8 Bit-Flip Localization: v_2(J(n+2^k)-J(n)) == k & /2^k == 3^{-(r+1)} - 4*bit_{k+1}(n) (mod 8) [1280 pairs, 0 err!]
+  3x+1 (x = 1..200): 3*Phi(x) in Z (200/200!) & Bernstein-Lagarias -J(Phi(x) mod 2^25) == x (mod 2^25)!
+  FALSIFICATION 3x-1 {5,7}    : Phi( 5) = -3/7         => 3*Phi( 5) = -9/7 NOT in Z (denom = 7)!
+  FALSIFICATION 3x-1 {17..91} : Phi(17) = -239/2047    => 3*Phi(17) = -717/2047 NOT in Z (denom = 2047)!
+  FALSIFICATION 5x+1 {13..83} : Phi(13) = -7/127       => 3*Phi(13) = -21/127 NOT in Z (denom = 127)!
+  FALSIFICATION 5x+1 {17..43} : Phi(17) = -19/127      => 3*Phi(17) = -57/127 NOT in Z (denom = 127)!
+
+==================================================================================================
+REPORT KW (§11.313) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 2.55s (< 15.0s)
+==================================================================================================

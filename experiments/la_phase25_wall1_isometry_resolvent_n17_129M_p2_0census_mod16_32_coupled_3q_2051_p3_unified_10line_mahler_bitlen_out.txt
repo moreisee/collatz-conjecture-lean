@@ -1,0 +1,63 @@
+====================================================================================================
+REPORT LA (§11.317) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification
+====================================================================================================
+
+[LA1] PILLAR 1 — Exact E_{v_min} F_N Isometry-Resolvent, Causal Resonance, & N=17 (129.14M) C Stream
+----------------------------------------------------------------------------------------------------
+[LA1A] Exact 3-Line Isometry-Resolvent & Conjugacy Laws (N = 3, 4):
+  N=3 (M=27): E^T E==(45/16)I (err<1e-14), E^T T4 E==(9/8)Pi (err<1e-14), Pi0=Pi1*T4, Pi2=T4*Pi1, 4^t'==2(4^t+1) EXACT!
+  N=4 (M=81): E^T E==(45/16)I (err<1e-14), E^T T4 E==(9/8)Pi (err<1e-14), Pi0=Pi1*T4, Pi2=T4*Pi1, 4^t'==2(4^t+1) EXACT!
+
+[LA1B] Exact 344 MB Streaming C Solver to N = 17 (129,140,163 States!) + N = 12 (531K) S^1 Profile:
+  TRUE N= 1 (M=        3): shell=0.666667 rat=0.000000 C1=-0.5000000 (c1_rat=0.0000) C2=-0.5000000 C3=+1.0000000 N*C1=-0.500000
+  TRUE N= 2 (M=        9): shell=0.476190 rat=0.714286 C1=+0.0571429 (c1_rat=-0.1143) C2=-0.3714286 C3=-0.5000000 N*C1=0.114286
+  TRUE N=11 (M=   177147): shell=0.468169 rat=1.001671 C1=+0.0032111 (c1_rat=0.8918) C2=+0.0004431 C3=-0.0005348 N*C1=0.035322
+  TRUE N=12 (M=   531441): shell=0.468941 rat=1.001651 C1=+0.0029636 (c1_rat=0.9229) C2=-0.0001852 C3=-0.0008427 N*C1=0.035563
+  TRUE N=13 (M=  1594323): shell=0.469615 rat=1.001436 C1=+0.0026962 (c1_rat=0.9098) C2=+0.0000773 C3=+0.0000333 N*C1=0.035051
+  TRUE N=14 (M=  4782969): shell=0.470254 rat=1.001362 C1=+0.0024409 (c1_rat=0.9053) C2=-0.0000395 C3=+0.0000109 N*C1=0.034172
+  TRUE N=15 (M= 14348907): shell=0.470828 rat=1.001219 C1=+0.0021871 (c1_rat=0.8960) C2=+0.0001517 C3=-0.0000175 N*C1=0.032807
+  TRUE N=16 (M= 43046721): shell=0.471352 rat=1.001113 C1=+0.0019392 (c1_rat=0.8867) C2=+0.0001569 C3=+0.0000878 N*C1=0.031028
+  TRUE N=17 (M=129140163): shell=0.471820 rat=1.000994 C1=+0.0017100 (c1_rat=0.8818) C2=+0.0001240 C3=+0.0001614 N*C1=0.029070 [344MB STREAM!]
+
+  Exact N = 12 (M = 531,441) S^1 Spectral Measure Contrast (1D FFT along T_4-cycle):
+    SHIFT (v>=0): K_int=1.015886, peak_cone_ex=+0.02030, TV_27=0.02110, max_spk=0.000046
+    TRUE  (v>=1): K_int=1.001436, peak_cone_ex=+0.00198, TV_27=0.00263, max_spk=0.000054
+    V>=2  (v>=2): K_int=0.998926, peak_cone_ex=-0.00045, TV_27=0.00360, max_spk=0.000044
+
+[LA2] PILLAR 2 — 0-Census Mod-16/32 & Coupled 3-Adic/q-Adic Valley Rigidity + 2,051 Dissection
+----------------------------------------------------------------------------------------------------
+[LA2A] Complete 0-Census Mod-16/32 Valley-Carry & Coupled 3-Adic / q-Adic Rigidity Theorem:
+  1) Exact 2|b_j <=> 3|y_{j+1} & Mod-16/32 Transition Table: VERIFIED (1024/1024 transitions, 0 err!)
+  2) Coupled 3-adic / q-adic Rigidity (5<=q<200): 30/44 (68.2%) primes have even ord_q(2)
+     (100% of q==3,5 mod 8 => 3|y_{j+1}!); 11 force 9|y_{j+1} ([13, 19, 37, 61, 67, 97]...); 5 force 27|y_{j+1} ([19, 37, 109, 163, 181]!)
+  3) Mod-16 b_j>=4 lock: 3x+1 [(1, 0), (3, 3), (9, 2), (11, 1)] vs 3x-1 [(5, 1), (7, 2), (13, 3), (15, 0)] (100% DISJOINT!)
+  4) Double Falsification PASS:
+     - 3x-1 {17..91} (y=5,a=3): 3^a*y==7 mod 16 hits b=3 (violating 3x+1's b=1 lock!)
+     - Z_(2) 19/5 (a=3, y=3/5==7 mod 16): 3^3*y==13 mod 16 -> b=2, a_next=3>=2, 3|y (obeys 2/3-adic laws, cycles via denom 5!)
+
+[LA2B] Exact Algebraic Dissection of the Universal C^* = 12 Cap-Phase Boundary (29-Step 2,051 Loop):
+  3-step lifted bridge: 2051=3+2^11 --(lift+2)--> 8195=3+2^13 -> 12293 -> 2305 -> 1729
+  26-step real descent: 1729 -> 1297 -> ... -> 1367 -> 2051 (unique max wNAF_4 gap = 11 at 2051!)
+  Exact max weights along orbit: W_2<=6, W_3<=4, W_4<=3, W_5<=3 (simultaneously obstructs ALL 4 automata at C<=11!)
+  At C = 12 > 11: 2051 is uncapped and plunges straight 2051 -> 3077 -> 577 -> ... -> 5 -> 1 in 10 odd steps!
+
+[LA3] PILLAR 3 — Unified 10-Line 1-Lipschitz & 2-Homogeneous Mahler Theorem + bit_length(F)==L(x)
+----------------------------------------------------------------------------------------------------
+[LA3A] Unified 10-Line Proof Verification for BOTH J_a AND Phi_a (a in {+3,+5,+7,+11,+17,-3}, m=0..32):
+  a= +3 (v2(a-1)=1): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+  a= +5 (v2(a-1)=2): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+  a= +7 (v2(a-1)=1): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+  a=+11 (v2(a-1)=1): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+  a=+17 (v2(a-1)=4): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+  a= -3 (v2(a-1)=2): J_a & Phi_a BOTH 1-Lip, h_a==2*1_{3 mod 4} mod 4, 2a_j id, strict k>=3 ultrametric, ALL 2^k & 3*2^k EXACT!
+
+[LA3B] Exact 3-Line Bit-Length = Total-Stopping-Time Theorem for F(x) = -3*Phi(x) + 2-Adic Cocycle:
+  Record seed x=             27: L(x)= 70, bit_length(F(x))== 70 EXACT, F==(-1)^L=1 mod 3!
+  Record seed x=            703: L(x)=108, bit_length(F(x))==108 EXACT, F==(-1)^L=1 mod 3!
+  Record seed x=989,345,275,647: L(x)=842, bit_length(F(x))==842 EXACT, F==(-1)^L=1 mod 3!
+  x=1..2,000: 100% pass for bit_length(F)==L(x), sharp lower bound 5*2^(L-3)+3 attained IFF x in [3, 5]!
+  Exact 2-adic derivative cocycle (F(x+2^k)-F(x))/2^k == F(T^k(x)+3^r)-F(T^k(x)) [odd!]: 320/320 EXACT!
+
+====================================================================================================
+REPORT LA (§11.317) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 2.97s (< 15.0s)
+====================================================================================================

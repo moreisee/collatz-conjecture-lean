@@ -1,0 +1,59 @@
+====================================================================================================
+REPORT LB (§11.318) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification
+====================================================================================================
+
+[LB1] PILLAR 1 — Exact Q(Pi_1)=(4/5)Pi_1 Eigenoperator & SHIFT (8/25)(I+T_4) 2-Step Identity Lock
+----------------------------------------------------------------------------------------------------
+[LB1A] Exact 1-Step Pullback Q(Pi) = (16/45) E^T Pi E Dichotomy (N = 3, M = 27):
+  SHIFT: Q(Pi_0) == (2/5)*(P_(16x+7) + P_(4x+2)) (err=0.00e+00, splits into 2 perms!)
+  TRUE : Q(Pi_1) == (4/5)*Pi_1 (err=0.00e+00) | k=3 pure-E pullback == (2/5)*(4/5)^2*Pi_1 (err=5.55e-17)!
+  V>=2 : Q(Pi_2) == (4/5)*P_(8x+9) (err=0.00e+00, single shifted perm!)
+
+[LB1B] Exact 2-Step Identity-Lock Theorem: SHIFT Op(2,0) == (8/25)*(I + T_4) vs O(3^{-N}) for v_min>=1:
+  N=2 (M= 9) SHIFT: Op(2,0) == (8/25)*(I + T_4) EXACT (err=0.00e+00) | min_diag=0.320000, Tr/M=0.320000 CONST!
+  N=2 (M= 9) TRUE : max min_diag=0.000000 (ZERO!) | max Tr/M=0.106667 at (2, 1) (O(3^-N) decay!)
+  N=2 (M= 9) V>=2 : max min_diag=0.000000 (ZERO!) | max Tr/M=0.071111 at (3, 3) (O(3^-N) decay!)
+  N=3 (M=27) SHIFT: Op(2,0) == (8/25)*(I + T_4) EXACT (err=0.00e+00) | min_diag=0.320000, Tr/M=0.320000 CONST!
+  N=3 (M=27) TRUE : max min_diag=0.000000 (ZERO!) | max Tr/M=0.035556 at (2, 1) (O(3^-N) decay!)
+  N=3 (M=27) V>=2 : max min_diag=0.000000 (ZERO!) | max Tr/M=0.023704 at (3, 3) (O(3^-N) decay!)
+
+  Actual Trajectory N=10->11 Causal-Resonance (2, 0) Audit:
+    SHIFT: C1(11)=+0.024063 | (0,0)=+0.011472, (2,0)=+0.009248 (white-noise SHIFT floor = +0.008000!)
+    TRUE : C1(11)=+0.003211 | (0,0)=+0.002696, (2,0)=+0.000305 (white-noise SHIFT floor = +0.008000!)
+    V>=2 : C1(11)=-0.001293 | (0,0)=-0.000640, (2,0)=+0.000035 (white-noise SHIFT floor = +0.008000!)
+
+[LB2] PILLAR 2 — 0-Census ALL-m B<=7,8 Pure-Algebra Kills + wNAF/tNAF Carry-Dynamics Cross-Check
+----------------------------------------------------------------------------------------------------
+[LB2A] 100% 0-Census Pure-Algebra ALL-m (∀ m >= 1) B = sum b_j <= 7 & B <= 8 Kills (for @density-4 Wave 28):
+  ALL-m B <= 7 (m=1..7, A<=11):  6,232 canonical necklaces => 0 nontrivial 3x+1 integer solutions!
+  ALL-m B <= 8 (m=1..8, A<=13): 31,697 canonical necklaces => 0 nontrivial 3x+1 integer solutions!
+  Double Falsification PASS: 3x-1 {5,7} (B=1), {17..91} (B=4) | Z_(2) 5/7 (B=2), 19/5 (B=2), 2249/233 (B=5)!
+
+[LB2B] Cross-Check for @cycles-4 Wave 26 — Exact w-NAF 3x Gap-Stretch Ratio & Backward tNAF_w Shrinkage:
+  wNAF_2 gap-stretch witness A=(2^6-1)/3: W=3, gaps(A)=[2, 2] -> gaps(3A)=[6] (exact ratio 2.00x!)
+  wNAF_3 gap-stretch witness A=(2^12-1)/3: W=4, gaps(A)=[3, 3, 3] -> gaps(3A)=[12] (exact ratio 3.00x!)
+  wNAF_4 gap-stretch witness A=(2^12-1)/3: W=3, gaps(A)=[4, 4] -> gaps(3A)=[12] (exact ratio 4.00x!)
+  wNAF_5 gap-stretch witness A=(2^20-1)/3: W=4, gaps(A)=[5, 5, 5] -> gaps(3A)=[20] (exact ratio 5.00x!)
+  tNAF_1: top(2A)-top(A) in [0, 1] | min-v bwd gap shrinkage (v in {1,2}) in [0, 2] EXACT!
+  tNAF_2: top(2A)-top(A) in [0, 2] | min-v bwd gap shrinkage (v in {1,2}) in [0, 3] EXACT!
+  tNAF_3: top(2A)-top(A) in [-2, 3] | min-v bwd gap shrinkage (v in {1,2}) in [-2, 4] EXACT!
+  tNAF_4: top(2A)-top(A) in [-2, 4] | min-v bwd gap shrinkage (v in {1,2}) in [-3, 5] EXACT!
+
+[LB3] PILLAR 3 — 2-Adic Cauchy Unit Limit u_infty, |a|-Adic Mahler Blowup, & Mersenne vs 5x+1 F_a
+----------------------------------------------------------------------------------------------------
+[LB3A] Exact 2-Adic Cauchy Unit Limit u_k(f) = a_{2^k}(f) / 2^{k+1+v_2(a-1)} in Z_2^x (k=2..6, m=64) & |a|-Adic Blowup:
+  a= +3 (va=1): u_inf(J)%16= 7 (v2_diff=[1, 3, 6, 9]) | u_inf(Phi)%16= 9 (v2_diff=[1, 4, 5, 6]) | v_|a|(a_{2^k}(J))=-k!
+  a= +5 (va=2): u_inf(J)%16= 3 (v2_diff=[1, 6, 6, 8]) | u_inf(Phi)%16= 5 (v2_diff=[1, 3, 4, 5]) | v_|a|(a_{2^k}(J))=-k!
+  a= +7 (va=1): u_inf(J)%16= 5 (v2_diff=[1, 3, 7, 10]) | u_inf(Phi)%16= 5 (v2_diff=[1, 3, 9, 5]) | v_|a|(a_{2^k}(J))=-k!
+  a=+17 (va=4): u_inf(J)%16= 3 (v2_diff=[1, 4, 7, 999]) | u_inf(Phi)%16= 7 (v2_diff=[1, 4, 8, 10]) | v_|a|(a_{2^k}(J))=-k!
+  a= -3 (va=2): u_inf(J)%16=13 (v2_diff=[1, 5, 6, 8]) | u_inf(Phi)%16= 7 (v2_diff=[1, 3, 9, 7]) | v_|a|(a_{2^k}(J))=-k!
+
+[LB3B] Universal Mersenne (a = 2^t - 1) bit_length(F_a) == L_a Theorem vs Non-Mersenne a = 5 Falsification:
+  Mersenne a= 3 (t=2, 141 non-pow2 in B_a(1)): bit_length(F_a)==L_a 100% PASS, F_a >= 5*2^(L-3)+3!
+  Mersenne a= 7 (t=3,  32 non-pow2 in B_a(1)): bit_length(F_a)==L_a 100% PASS, F_a >= 25*2^(L-5)+7!
+  Mersenne a=15 (t=4,  14 non-pow2 in B_a(1)): bit_length(F_a)==L_a 100% PASS, F_a >= 113*2^(L-7)+15!
+  Non-Mersenne a=5 (M_1=31, c_1=3, 39 non-pow2 in B_5(1)): 35/39 VIOLATE bit_length==L (e.g. x=3: L=4, F_5=17 [5 bits]!)
+
+====================================================================================================
+REPORT LB (§11.318) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.22s (< 15.0s)
+====================================================================================================

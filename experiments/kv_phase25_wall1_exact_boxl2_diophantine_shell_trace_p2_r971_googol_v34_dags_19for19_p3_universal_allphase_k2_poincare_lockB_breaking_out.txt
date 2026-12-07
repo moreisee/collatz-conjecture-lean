@@ -1,0 +1,81 @@
+==================================================================================================
+REPORT KV (§11.312) — Phase 25 Pure 3-Pillar Frontier
+==================================================================================================
+
+[KV1] PILLAR 1 — Exact Shell-Trace / BoxL_2 Diophantine Theorem, N_0=1..5, & (5,3) Finite-Depth Audit
+--------------------------------------------------------------------------------------------------
+[KV1A] Exact O(m^{N+k}) Matrix-Free L_{v_min} (dense err=0.0e+00) & Exact Trace Identity F_k = (m*tau_k(N) - tau_k(N-1))/(m-1):
+  EXACT Diophantine k=4 SHIFT (3,2): 2 families | BoxL_2(SHIFT) = 32921/32768 (1.0046691895) | BoxL_2(v_min>=1) == 1 EXACT!
+  EXACT Diophantine k=4 SHIFT (5,2): 1 families | BoxL_2(SHIFT) = 4834169/4782969 (1.0107046481) | BoxL_2(v_min>=1) == 1 EXACT!
+  EXACT Diophantine k=4 SHIFT (5,3): 0 families | BoxL_2(SHIFT) = 1 (1.0000000000) | BoxL_2(v_min>=1) == 1 EXACT!
+  Collatz SHIFT F_4(N_0=1..5): 0.64757621, 0.98696091, 1.00462183, 1.00466613, 1.00466918 | shellL2(4)=tau(0)=3.014679
+  Collatz TRUE  F_4(N_0=1..5): 0.68112195, 0.98157429, 0.99982395, 0.99999027, 0.99999996 | shellL2(4)=tau(0)=3.068646
+  Collatz V>=2  F_4(N_0=1..5): 0.65086034, 0.98747410, 0.99919798, 0.99995880, 0.99999990 | shellL2(4)=tau(0)=3.243154
+  Collatz N_0=3 SHIFT F_1..6: 0.999996, 0.999996, 0.999975, 1.004622, 1.012444, 1.025646
+  Collatz N_0=3 TRUE  F_1..6: 0.999996, 0.999996, 0.999949, 0.999824, 0.999593, 0.999362
+  Collatz N_0=3 V>=2  F_1..6: 0.999996, 0.999996, 0.999817, 0.999198, 0.999124, 0.998730
+
+[KV1B] Brutal Finite-Depth Audit on (5, 2) vs (5, 3) across N_0 = 1, 2, 3 (dim=100 -> 5^7 = 78,125!):
+  (5,2) N_0=2 SHIFT: F_1..4 = 0.999850, 0.999850, 0.999831, 1.010268  [L=4 COLLISION JUMP > 1!]
+  (5,2) N_0=2 TRUE : F_1..4 = 0.999850, 0.999850, 0.999792, 0.999791  [STAYS < 1!]
+  (5,3) N_0=2 SHIFT: F_1..4 = 0.999850, 0.999850, 0.999959, 1.002199  [5^2-ADIC TRANSIENT BUMP > 1!]
+  (5,3) N_0=2 TRUE : F_1..4 = 0.999850, 0.999850, 1.000059, 1.000005  [5^2-ADIC TRANSIENT BUMP > 1!]
+  (5,2) N_0=3 SHIFT: F_1..4 = 1.000000, 1.000000, 1.000000, 1.010699  [LOCKS ONTO 4834169/4782969!]
+  (5,2) N_0=3 TRUE : F_1..4 = 1.000000, 1.000000, 1.000000, 0.999975  [STAYS < 1!]
+  (5,3) N_0=3 SHIFT: F_1..4 = 1.000000, 1.000000, 0.999963, 0.999315  [DROPS BACK < 1 (BUMP GONE!)]
+  (5,3) N_0=3 TRUE : F_1..4 = 1.000000, 1.000000, 0.999916, 0.999907  [DROPS BACK < 1 (BUMP GONE!)]
+
+[KV2] PILLAR 2 — r=306->971 Single-Rung Jump, ONE GOOGOL (10^{100}) Unrestricted, & v<=3,4 High-Weight DAGs
+--------------------------------------------------------------------------------------------------
+[KV2A] Single-Rung 317-Decade Semiconvergent Jump (r=306 -> r=971, 3^{971}=1.69e463!), ONE GOOGOL Unrestricted, & 43d CF Cascade:
+  EXACT SINGLE-RUNG JUMP: killing 49,889 odd ints (3..99,779, r=306) kills ALL r <= 970 (incl. 612, 918!)
+    => NEXT RUNG is r=971 (S=1539, x_max=330,749, 165,374 ints): 3^971 = 10^463.28 (+317.3 DECADES IN ONE RUNG!)
+  UNRESTRICTED r>=200 (3,361 ints), Gen m=240 (frac=0.051036): K <= 10^100.16 [ONE GOOGOL (10^100) FROM JUST 3,361 INTS!]
+  UNRESTRICTED r>=306 (13,556 ints), Gen m=300 (frac=0.870715): K <= 10^123.03 [10^123 FROM @density-4 WAVE 26 (13,556 INTS)!]
+  UNRESTRICTED r>=971 (49,889 ints), Gen m=600 (frac=0.672294): K <= 10^243.45 [10^243 FROM r>=971 (49,889 INTS)!]
+  UNRESTRICTED r>=971 (49,889 ints), Gen m=900 (frac=0.240609): K <= 10^364.09 [10^364 FROM r>=971 (49,889 INTS)!]
+  Exact 43-digit CF convergent cascade (n=7..90, exact alternating signs verified to 550 digits):
+    n= 7 ( 3d): q_n=306 | p_n=485 | p_n - q_n*log2(3) = +1.47e-03
+    n= 8 ( 3d): q_n=665 | p_n=1054 | p_n - q_n*log2(3) = -6.30e-05
+    n= 9 ( 5d): q_n=15601 | p_n=24727 | p_n - q_n*log2(3) = +2.62e-05
+    n=70 (35d): q_n=29273063706365420044220228429739542 | p_n=46396708255810652908771924524365171 | p_n - q_n*log2(3) = -1.77e-35
+    n=90 (43d): q_n=1907982376372936661174533424217656928480502 | p_n=3024080518587943907662978975235597217368769 | p_n - q_n*log2(3) = -3.17e-44
+
+[KV2B] High-Weight Backward t-NAF Strict DAGs at v <= 3 & v <= 4 (16x-Drop!) + 19-for-19 Exact Minimax:
+  BT     W<=7 (v<=3, C=6,  L=0..3): st=3,257,437, ed= 89,532 | STRICT DAG max=44 (rk_ok=1, max_p3=54, 3x-1 cyc=2)
+    Giant-trit audit:  249h/0v (max_need=0) | EXACT MINIMAX = 45 @ x=6,829 (exit v=4, W=5) | 3|x => 46 @ x=9,105!
+  tNAF_4 W<=3 (v<=4, C=12, L=0..5): st=6,390,441, ed=669,174 | STRICT DAG max=86 (rk_ok=1, max_p3=34, 3x-1 cyc=9)
+    Giant-trit audit:  652h/0v (max_need=3) | EXACT MINIMAX = 87 @ x=760,625 (exit v=7, W=2)!
+  tNAF_2 W<=5 (v<=3, C=7,  L=0..3): st=5,182,815, ed=415,508 | STRICT DAG max=48 (rk_ok=1, max_p3=40, 3x-1 cyc=2)
+    Giant-trit audit:  502h/0v (max_need=0) | EXACT MINIMAX = 49 @ x=351,709 (exit v=4, W=4)!
+
+[KV3] PILLAR 3 — Universal All-Phase (phi_0, phi_1) 6-Line k=2 L^2(pi_p) Poincare, Lock B Breaking, & Lock A Converse
+--------------------------------------------------------------------------------------------------
+[KV3A] Universal 6-Line k=2 L^2(pi_p) Poincare across 1D (V_perp), 2D, 3D_{xi!=0}, & Irrational Phases (p = 3..13):
+  1D V_perp   ( 3, 5)         : para_err=8.9e-16 | 1-||Q^2|_perp||^2=0.174571 >= 0.012000 ( 14.5x!)
+  1D V_perp   ( 3,11)         : para_err=5.5e-15 | 1-||Q^2|_perp||^2=0.161795 >= 0.002783 ( 58.1x!)
+  1D V_perp   ( 5, 7)         : para_err=1.9e-15 | 1-||Q^2|_perp||^2=0.062351 >= 0.002516 ( 24.8x!)
+  1D V_perp   ( 7, 5)         : para_err=8.9e-16 | 1-||Q^2|_perp||^2=0.073146 >= 0.003603 ( 20.3x!)
+  1D V_perp   (11, 7)         : para_err=4.3e-15 | 1-||Q^2|_perp||^2=0.016261 >= 0.000547 ( 29.7x!)
+  1D V_perp   (13, 5)         : para_err=8.9e-16 | 1-||Q^2|_perp||^2=0.012611 >= 0.000724 ( 17.4x!)
+  2D (3,5) phi0=1         : para_err=9.5e-16 | lam_H=1.29634>=0.29460 | 1-||Q1Q0||^2=0.155525>=0.005152 ( 30.2x!)
+  3x-1 2D (3,17)          : para_err=1.2e-14 | lam_H=0.65704>=0.03320 | 1-||Q1Q0||^2=0.105739>=0.000583 (181.3x!)
+  3D (3,13) xi=1,eta=1/4  : para_err=6.1e-15 | lam_H=0.99733>=0.05568 | 1-||Q1Q0||^2=0.115073>=0.000978 (117.7x!)
+  IRRATIONAL (3,11)       : para_err=7.8e-15 | lam_H=0.87713>=0.02005 | 1-||Q1Q0||^2=0.099396>=0.000352 (282.1x!)
+  5x+1 2D (5,7) phi0=1    : para_err=2.8e-15 | lam_H=0.75302>=0.17206 | 1-||Q1Q0||^2=0.030557>=0.001151 ( 26.5x!)
+  7x+1 2D (7,5)           : para_err=1.0e-15 | lam_H=1.37221>=0.29460 | 1-||Q1Q0||^2=0.064199>=0.001539 ( 41.7x!)
+  11x+1 2D (11,7)         : para_err=3.3e-15 | lam_H=0.75302>=0.17206 | 1-||Q1Q0||^2=0.006655>=0.000250 ( 26.6x!)
+  13x+1 2D (13,5)         : para_err=9.5e-16 | lam_H=1.29634>=0.29460 | 1-||Q1Q0||^2=0.008638>=0.000309 ( 28.0x!)
+
+[KV3B] COMPLETE MECHANISM B BREAKING FOR ALL phi_1 != phi_0 (EVEN PURE c_n = 0!) & SHARP LOCK A CONVERSE AT k = 2:
+  B_3(-5) M=35 d=5 2D xi=1    : d= 5 | lam_H=0.03214>=0.01607 | 1-||Q1Q0||^2=0.003819>=0.000282 (13.5x) [LOCK B BROKEN!]
+  B_3(-5) M=35 d=5 2D xi=5    : d= 5 | lam_H=0.75302>=0.17206 | 1-||Q1Q0||^2=0.087168>=0.003015 (28.9x) [LOCK B BROKEN!]
+  B_3(-17) M=85 d=17 2D xi=17 : d=17 | lam_H=0.80377>=0.29460 | 1-||Q1Q0||^2=0.072089>=0.005152 (14.0x) [LOCK B BROKEN!]
+  B_5(-7) M=21 d=7 2D xi=7    : d= 7 | lam_H=1.35425>=0.54545 | 1-||Q1Q0||^2=0.053187>=0.003640 (14.6x) [LOCK B BROKEN!]
+  PURE c_n=0 M=11 d=11 2D!    : d=11 | lam_H=0.31749>=0.15875 | 1-||Q1Q0||^2=0.037361>=0.002783 (13.4x) [LOCK B BROKEN!]
+  SHARP LOCK A CONVERSE (7,3) 2D Floquet: step n=1->2 lam_H=-9.9e-32, ||Q2 Q1||=1.000000000000 == 1 EXACT!
+    vs step n=0->1 ||Q1 Q0||=0.941824 < 1, full period-3 ||Q2 Q1 Q0||=0.889364 < 1 (rho=0.671875)!
+
+==================================================================================================
+REPORT KV (§11.312) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 4.34s (< 15.0s)
+==================================================================================================

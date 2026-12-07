@@ -1,0 +1,54 @@
+====================================================================================================
+REPORT LJ (§11.326) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification (Answering #2045!)
+====================================================================================================
+
+[LJ1] PILLAR 1 — Exact N=6..15 3-Adic Fourier Cramer Rate, Core/Bulk L^2 Split, & Formal Barrier #35
+----------------------------------------------------------------------------------------------------
+[LJ1A] Full FFT Core vs Bulk L^2 Energy Split (N=6..12, 531K states; uniform core5%=10.0%, core1%=2.0%):
+  SHIFT (v_min=0): core1%(N=6..12)=[0.0134, 0.0231, 0.0479, 0.0498, 0.0673, 0.0724, 0.0836] | core5%(N=12)=0.1966 | L2(12)=0.38527
+  TRUE  (v_min=1): core1%(N=6..12)=[0.0093, 0.0141, 0.0222, 0.0189, 0.0213, 0.0204, 0.0212] | core5%(N=12)=0.1031 | L2(12)=0.46894
+  V>=2  (v_min=2): core1%(N=6..12)=[0.0210, 0.0177, 0.0217, 0.0205, 0.0211, 0.0201, 0.0192] | core5%(N=12)=0.0993 | L2(12)=0.51810
+
+[LJ1B] Exact N=6..15 (14,348,907 states!) Power-of-2 Fourier Peak & 1D Phase-Wall Match:
+  SHIFT: N=15 peak@2^13=0.022910 (d_alpha=0.0760, L2=0.406211) | 1D-from-N6/Exact @N=10,12,15: (1.0118, 1.0166, 1.0225)
+  TRUE : N=15 peak@2^18=0.016284 (d_alpha=0.1465, L2=0.470828) | 1D-from-N6/Exact @N=10,12,15: (0.9762, 0.9115, 0.8316)
+  V>=2 : N=15 peak@2^22=0.006405 (d_alpha=0.3452, L2=0.516864) | 1D-from-N6/Exact @N=10,12,15: (0.9911, 0.9861, 0.9450)
+
+[LJ1C] Exact N=20..200 1D Asymptotics, Three-Regime Trichotomy, & FORMAL BARRIER #35:
+  SHIFT (E[v]=1 < 1.585): alpha_inf = 0.00000 EXACT (Local CLT N^(-1/2)): pk*sqrt(N) @N=100,200 = (0.07484, 0.07216), da_10(200) = 0.00251 -> 0!
+  TRUE  (1 < 1.585 < 2):  alpha_Cramer = J_2(log2(3)-1)/log2(3) = 0.050044 > 0; m*/N(200)=1.5500 -> 1.585; da_10(200)=0.05774 vs Ballot pred 0.05687!
+  FORMAL BARRIER #35: 0 < alpha_inf(TRUE) = 0.050044 << 1/2 = 0.50000 (10x below L^2!) => NO pointwise l^inf Fourier decay bound alone can prove shellL2(N) = O(1)!
+
+[LJ2] PILLAR 2 — Wave 28 Double-Divisibility Sandwich x 3*Phi(x) Order Lock & 2-Adic Rigidity
+----------------------------------------------------------------------------------------------------
+  Double-Falsification 3x-1 {5,7}    : K=2, B=1, S= 3, d_cyc=   7, ord_2(d_cyc)= 3 == S!
+  Double-Falsification 3x-1 {17..91} : K=7, B=4, S=11, d_cyc=2047, ord_2(d_cyc)=11 == S!
+  Double-Falsification Z_(2) 5/7     : K=2, B=2, S= 4, d_cyc=   5, ord_2(d_cyc)= 4 == S!
+  ALL 294 primitive positive Z_(2) m-circuits (m=1..3, 73 with 2|g_d) PASSED 100%!
+  [LJ2A-C] ord_{d_cyc}(2)==S, L_0|u, G|(M_j-(2^K-1)), v_2(x_i-x_j)==v_2(M_i-M_j)<=S-3 (SHARP at [(1, 1), (1, 2)] S=5 v2=2!), G*2^{v2}|(x_i-x_j)!
+  [LJ2D] 0-Census Integer Lock: Wave 28 B>=8 => K>=11, S>=19 => d_cyc>=25 (d(3*Phi)>=25), falsified by Z_(2) 5/7 (d=5) & 3x-1 {5,7} (d=7)!
+
+[LJ3] PILLAR 3 — Formal Barrier #36, Exact Wall 1 => Wall 2 L^2 Cauchy-Schwarz Bridge, & m<4 vs m>4
+----------------------------------------------------------------------------------------------------
+[LJ3A] FORMAL BARRIER #36 — Exact Positive Conservation Solution F_v(x)=p*_v x^{gamma_k} at gamma_KL(3^k):
+  k=2 (n=  6): gamma_KL=0.4365883 | exact F_v=p*_v x^g eq_err=1.11e-16, q_min=0.00e+00 | kappa(p*_k)=1.151 (EXPLODING!)
+  k=3 (n= 18): gamma_KL=0.6112622 | exact F_v=p*_v x^g eq_err=5.55e-17, q_min=0.00e+00 | kappa(p*_k)=2.502 (EXPLODING!)
+  k=4 (n= 54): gamma_KL=0.6891089 | exact F_v=p*_v x^g eq_err=4.86e-17, q_min=-4.34e-19 | kappa(p*_k)=4.258 (EXPLODING!)
+  k=5 (n=162): gamma_KL=0.7335798 | exact F_v=p*_v x^g eq_err=2.22e-16, q_min=-4.34e-19 | kappa(p*_k)=9.482 (EXPLODING!)
+
+[LJ3B] Exact Quantitative Wall 1 => Wall 2 Cauchy-Schwarz Bridge (2-Line Dual Certificates n*y0^2/||gp||^2):
+  gamma=0.80: mod9>=1.00295 | k=3:1.0135 | k=4:1.0267 | k=5:1.0706 | k=6:1.2634 | k=7:1.9638
+  gamma=0.85: mod9>=1.00144 | k=3:1.0063 | k=4:1.0119 | k=5:1.0200 | k=6:1.0410 | k=7:1.0907 | k=8:1.1856
+  gamma=0.90: mod9>=1.00056 | k=3:1.0023 | k=4:1.0043 | k=5:1.0066 | k=6:1.0096 | k=7:1.0152 | k=8:1.0250
+  gamma=0.95: mod9>=1.00012 | k=3:1.0005 | k=4:1.0009 | k=5:1.0013 | k=6:1.0018 | k=7:1.0023 | k=8:1.0029
+  gamma=1.00: mod9>=1.00000 | k=3:1.0000 | k=4:1.0000 | k=5:1.0000 | k=6:1.0000 | k=7:1.0000 | k=8:1.0000
+
+[LJ3C] Mandatory Brutal Falsification — Exact m < 4 vs m > 4 Bifurcation & Real Basin L^2 Energies:
+  Uniform m-adic balance h_m(g)=2^(-g)+(1/m)(m/2)^g=1 (h_m'(1)=0.5*ln(m/4)): 3x+1: g_unif=1.00000 (UNIQUE!) | 5x+1: g_unif=0.65092 (<1!) | 7x+1: g_unif=0.37350 (<1!)
+  5x+1 B_5(1) cap [1..500k] (|B|=1499): kappa(5^1)=1.0001, kappa(5^2)=1.0058 (UNIFORM despite sparsity!)
+  3x-1 basins [1..50k] mod 3^5: kappa(B_1)=1.0105, kappa(B_5)=1.0101, kappa(B_17)=1.0105 (all ~1.01!)
+  3x+1 depth shells L=16,18,20,22,24 mod 3^5: kappa=[5.053, 3.088, 2.062, 1.632, 1.295] (mixing -> 1!)
+
+====================================================================================================
+REPORT LJ (§11.326) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.73s (< 15.0s)
+====================================================================================================

@@ -1,0 +1,50 @@
+==================================================================================================
+REPORT KZ (§11.316) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification
+==================================================================================================
+
+[KZ1] PILLAR 1 — Exact S^1 Spectral Measure of delta_N (N=6..11, 177K!) & Pi_{v_min} T_4-Eigenbasis MUB
+--------------------------------------------------------------------------------------------------
+[KZ1A] Exact 1D T_4-Cycle FFT S^1 Spectral Measure (Peak-Cone Bulge vs Smooth Flattening, N = 6..11):
+  SHIFT N= 8 (M=  6561): rat=1.00318, C_1=+0.00717 | peak_cone_ex=-0.00146, TV_27=0.02620, max_spk=0.00183
+  SHIFT N=11 (M=177147): rat=1.01344, C_1=+0.02406 | peak_cone_ex=+0.01924, TV_27=0.01934, max_spk=0.00012
+  TRUE  N= 8 (M=  6561): rat=1.00158, C_1=+0.00467 | peak_cone_ex=+0.00323, TV_27=0.04304, max_spk=0.00159
+  TRUE  N=11 (M=177147): rat=1.00165, C_1=+0.00321 | peak_cone_ex=+0.00174, TV_27=0.00627, max_spk=0.00014
+  V>=2  N= 8 (M=  6561): rat=1.00260, C_1=+0.00629 | peak_cone_ex=+0.00450, TV_27=0.02399, max_spk=0.00134
+  V>=2  N=11 (M=177147): rat=0.99913, C_1=-0.00129 | peak_cone_ex=-0.00105, TV_27=0.00326, max_spk=0.00009
+
+[KZ1B] Exact T_4-Eigenbasis 3-Adic MUB Property & 2-Cycle Fixed-Point Splitting of Pi_{v_min}:
+  N=4 SHIFT(8y+3): max|<psi_l, Pi psi_k>| = 0.192450 == 3^(-3/2) EXACT MUB! | fix(Pi, Pi^2) = (1, 9)!
+  N=4 TRUE (2y+1): max|<psi_l, Pi psi_k>| = 0.192450 == 3^(-3/2) EXACT MUB! | fix(Pi, Pi^2) = (1, 3)!
+  N=4 V>=2 (8y+5): max|<psi_l, Pi psi_k>| = 0.192450 == 3^(-3/2) EXACT MUB! | fix(Pi, Pi^2) = (1, 9)!
+
+[KZ2] PILLAR 2 — Signed Gap-Shrinkage L^*(w)=w+1 (Falsifying <=2!) & 0-Census Valley / 2,3-Circuit Kills
+--------------------------------------------------------------------------------------------------
+[KZ2A] Brutal Falsification Correction to [KX2A] — Exact All-w Signed Gap-Shrinkage Bound L^*(w) = w + 1:
+  wNAF_2: signed B_lo max gap shrinkage = max(pos=2, neg=2) == 2 [EXACT L^*(w) = 2!]
+  wNAF_3: signed B_lo max gap shrinkage = max(pos=4, neg=4) == 4 [EXACT L^*(w) = w+1!]
+  wNAF_4: signed B_lo max gap shrinkage = max(pos=5, neg=5) == 5 [EXACT L^*(w) = w+1!]
+  wNAF_5: signed B_lo max gap shrinkage = max(pos=6, neg=6) == 6 [EXACT L^*(w) = w+1!]
+
+[KZ2B] Universal Mod-8 Parity Coprimality Law & 0-Census 2-Circuit B<=6 / 3-Circuit B<=5 Pure-Algebra Kills:
+  1) Mod-8 Parity Coprimality (3^a*y in {3,7} mod 8 => b=1 => gcd(y, y')=1): VERIFIED (360 transitions, 0 err!)
+  2) 0-Census 2-Circuit B<=6 (K<=10, 405 tuples => 0 sols; falsified by 3x-1 {17..91} at B=4!)
+  3) 0-Census 3-Circuit B<=5 (K<=8,  406 tuples => 0 sols; falsified by Z_(2) (1, 1, 1, 1, 6, 3) => 2249/233!)
+
+[KZ3] PILLAR 3 — All-m, All-a Mahler (a-1)-Divisibility & Valuation Theorem + Strict Lyapunov vs Barrier #26
+--------------------------------------------------------------------------------------------------
+[KZ3A] Exact 0-First-Term Un-Divided Recurrence, (a-1)-Divisibility, & Universal All-m, All-a Bounds:
+  a= +3: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_3(a_{2^k-1,2^k})=-k!
+  a= +5: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_5(a_{2^k-1,2^k})=-k!
+  a= +7: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_7(a_{2^k-1,2^k})=-k!
+  a=+11: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_11(a_{2^k-1,2^k})=-k!
+  a=+17: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_17(a_{2^k-1,2^k})=-k!
+  a= -3: 0-first-term rec EXACT (m=2..32), (a-1)|a_m*|a|^r, min(v_2-fl_log2-v_2(a-1))=0, v_3(a_{2^k-1,2^k})=-k!
+
+[KZ3B] Strict 1-Step Global Lyapunov F(T(x)) < F(x) on 989B Record Delay vs Formal Barrier #26:
+  x=            27 (peak=          4,616, x rises  41/ 70): F(T(x))<F(x) on 70/70 steps (0 rises!) | BARRIER #26: F mod 2^16 rises  23/ 70!
+  x=           703 (peak=        125,252, x rises  62/108): F(T(x))<F(x) on 108/108 steps (0 rises!) | BARRIER #26: F mod 2^16 rises  44/108!
+  x=989,345,275,647 (peak=609,812,135,549,882, x rises 506/842): F(T(x))<F(x) on 842/842 steps (0 rises!) | BARRIER #26: F mod 2^16 rises 391/842!
+
+==================================================================================================
+REPORT KZ (§11.316) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.14s (< 15.0s)
+==================================================================================================

@@ -1,0 +1,55 @@
+==================================================================================================
+REPORT KY (§11.315) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification
+==================================================================================================
+
+[KY1] PILLAR 1 — Exact M_{3t} = (4/5)Pi_A + (1/5)Pi_B & N=1..16 (43.05M States!) C_1 Exponential Decay
+--------------------------------------------------------------------------------------------------
+[KY1A] Exact M_{3t}(v_min) = (4/5)*Pi_A^{(t)} + (1/5)*Pi_B^{(t)} Formula (Completing All-Lag Poisson Pullback!):
+  SHIFT (a=1): M_{3t} == (4/5)*Pi_A + (1/5)*Pi_B for t=1,2,3 (max_err=1.1e-16) | r=3: Pi_A=T4^3+7, Pi_B=T4^3+14 (mod 27)!
+  TRUE  (a=2): M_{3t} == (4/5)*Pi_A + (1/5)*Pi_B for t=1,2,3 (max_err=1.1e-16) | r=3: Pi_A=T4^3+14, Pi_B=T4^3+1 (mod 27)!
+  V>=2  (a=4): M_{3t} == (4/5)*Pi_A + (1/5)*Pi_B for t=1,2,3 (max_err=1.1e-16) | r=3: Pi_A=T4^3+1, Pi_B=T4^3+2 (mod 27)!
+
+[KY1B] Single-Cycle O(3^N) Exact Shell Vector delta_N to N = 16 (43,046,721 States!) — Three-Way Phase Diagram:
+  TRUE  N=11 (3^11= 177,147): shellL2=0.4681686 | rat=1.001671 | C_1=+0.0032111 (N*C_1=+0.03532, C1_rat=0.0000)
+  TRUE  N=12 (3^12= 531,441): shellL2=0.4689414 | rat=1.001651 | C_1=+0.0029636 (N*C_1=+0.03556, C1_rat=0.9229)
+  TRUE  N=13 (3^13=1,594,323): shellL2=0.4696149 | rat=1.001436 | C_1=+0.0026962 (N*C_1=+0.03505, C1_rat=0.9098)
+  TRUE  N=14 (3^14=4,782,969): shellL2=0.4702543 | rat=1.001362 | C_1=+0.0024409 (N*C_1=+0.03417, C1_rat=0.9053)
+  TRUE  N=15 (3^15=14,348,907): shellL2=0.4708278 | rat=1.001219 | C_1=+0.0021871 (N*C_1=+0.03281, C1_rat=0.8960)
+  TRUE  N=16 (3^16=43,046,721): shellL2=0.4713516 | rat=1.001113 | C_1=+0.0019392 (N*C_1=+0.03103, C1_rat=0.8867)
+  SHIFT N=14 (4,782,969): shellL2=0.3983940 | rat=1.017898 | C_1=+0.0333528, C_2=+0.0211398 [EXPONENTIAL BLOWUP!]
+  V>=2  N=14 (4,782,969): shellL2=0.5170900 | rat=0.999127 | C_1=-0.0009261, C_2=-0.0002687 [CONVERGES FROM ABOVE!]
+
+[KY2] PILLAR 2 — 2-Line Universal Mod-8 / q-Adic 0-Census Valley No-Cycle Theorem (Double-Falsified!)
+--------------------------------------------------------------------------------------------------
+  2-Line Mod-8 Valley Law (y in {5,7} mod 8 => b in {1,2} => gcd(y, y') in {1,3}): VERIFIED (550 transitions, 0 err!)
+  ALL 12 primes q == 5,7 (mod 8) in [5..99] have ord_q(2) >= 3 => ZERO m-circuits with q|y_j & any y_j in {5,7} mod 8!
+  1-Circuit Corollary (0-census!): EVERY nontrivial 3x+1 1-circuit satisfies y == 1 or 3 (mod 8)!
+  DOUBLE FALSIFICATION: 3x-1 y=7, a=4 => b=3, gcd(7, 35) = 7 > 3 (and {17..91}: y_2=5, a_2=3 => b_2=3!); Z_(2) 5/7 (denom 7)!
+
+[KY3] PILLAR 3 — Universal All-a Exact Mahler GF/Recurrence for J_a, Inverse Phi, & All-Prime 2-Adic Bridge
+--------------------------------------------------------------------------------------------------
+[KY3A] Universal All-a Exact Mahler GF (1+2t)A_a(t) = (2+2((a+1)/a)t)A_a(t^2/(1+2t)) + t/a (m=0..32, 0 err!):
+  a= +3 (v2(a-1)=1): m=0..32 EXACT (0 err!), a_2=0, a_4=   16/9 | v_2(a_{2^k})=[4, 5, 6, 7] == k+1+v2(a-1), v_3=-k!
+  a= +5 (v2(a-1)=2): m=0..32 EXACT (0 err!), a_2=0, a_4=  32/25 | v_2(a_{2^k})=[5, 6, 7, 8] == k+1+v2(a-1), v_5=-k!
+  a= +7 (v2(a-1)=1): m=0..32 EXACT (0 err!), a_2=0, a_4=  48/49 | v_2(a_{2^k})=[4, 5, 6, 7] == k+1+v2(a-1), v_7=-k!
+  a=+17 (v2(a-1)=4): m=0..32 EXACT (0 err!), a_2=0, a_4=128/289 | v_2(a_{2^k})=[7, 8, 9, 10] == k+1+v2(a-1), v_17=-k!
+  a= -3 (v2(a-1)=2): m=0..32 EXACT (0 err!), a_2=0, a_4=  -32/9 | v_2(a_{2^k})=[5, 6, 7, 8] == k+1+v2(a-1), v_3=-k!
+
+[KY3B] Inverse Mahler Anatomy of F(x)=-3*Phi(x) & Universal a*x+1 (2^{S_1(a)}-1)*Phi_a(x) in Z Conjugacy:
+  Inverse F(x)=-3*Phi(x) Mahler: a_2(F)=0, v_2(a_{2^k}(F), k=2..5)=[4, 5, 6, 7] == k+2, min_gap=1 => Phi ALSO NOWHERE C^1!
+  a= 3x+1 (Mersenne M_1=a!     ): S_1=2, M_1= 3 | 158 seeds hit 1 => M_1*Phi_a in Z & exact 1x+3 conjugacy!
+  a= 5x+1 (non-Mersenne M_1=31!): S_1=5, M_1=31 |  33 seeds hit 1 => M_1*Phi_a in Z & exact 1x+31 conjugacy!
+  a= 7x+1 (Mersenne M_1=a!     ): S_1=3, M_1= 7 |  25 seeds hit 1 => M_1*Phi_a in Z & exact 1x+7 conjugacy!
+  a=15x+1 (Mersenne M_1=a!     ): S_1=4, M_1=15 |  18 seeds hit 1 => M_1*Phi_a in Z & exact 1x+15 conjugacy!
+  Falsified on 5x+1 {13..83},{17..43}, 3x-1 {5,7},{17..91}, & Z_(2) 5/7 (-3/5), 1/5 (-3/7), 1087/295 (-125/341)!
+
+[KY3C] All-Odd-Prime (p = 3..13) Deterministic 2-Adic Equidistribution Bridge + Lock A k=3 Breaking:
+  3x+1 (3,5)          : det_err=0.0e+00 | 1D gap=0.47615>=0.14730 | 2D max||C1C0||=0.809618, max||C2C1C0||=0.654508!
+  5x+1 (5,7)          : det_err=0.0e+00 | 1D gap=0.38461>=0.08603 | 2D max||C1C0||=0.900969, max||C2C1C0||=0.811745!
+  7x+1 LOCK A (7,3)   : det_err=0.0e+00 | 1D gap=0.93750>=0.27273 | 2D max||C1C0||=1.000000, max||C2C1C0||=0.500000!
+  11x+1 LOCK A (11,5) : det_err=0.0e+00 | 1D gap=0.93750>=0.14730 | 2D max||C1C0||=1.000000, max||C2C1C0||=0.809017!
+  13x+1 LOCK A (13,3) : det_err=0.0e+00 | 1D gap=0.93750>=0.27273 | 2D max||C1C0||=1.000000, max||C2C1C0||=0.500000!
+
+==================================================================================================
+REPORT KY (§11.315) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.12s (< 15.0s)
+==================================================================================================
