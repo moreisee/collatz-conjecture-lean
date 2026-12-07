@@ -1,0 +1,58 @@
+==============================================================================================
+REPORT KD (§11.294) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KD1] PILLAR 1 — Universal m-Adic Geometric Block-Hadamard & Exact L^2->L^4 Spike-Crushing Theorem
+----------------------------------------------------------------------------------------------
+[KD1A-B] Universal m-Adic Geometric Block-Hadamard Isometry & Exact Closed-Form L^2->L^4 Spike Kurtosis:
+  m=3 N=2 p=0.3000: iso=1.8e-15 rowU(1/m)=9.4e-16 geom(2 vals)=2.0e-14 | k4=1.11715688 == pred (err=1.3e-15)!
+  m=3 N=2 p=0.5000: iso=1.8e-15 rowU(1/m)=8.3e-16 geom(2 vals)=2.2e-14 | k4=1.36000000 == pred (err=1.6e-15)!
+  m=3 N=3 p=0.5000: iso=4.4e-15 rowU(1/m)=2.2e-15 geom(2 vals)=8.4e-14 | k4=1.36000000 == pred (err=2.9e-15)!
+  m=3 N=4 p=0.5000: iso=8.1e-15 rowU(1/m)=4.3e-15 geom(2 vals)=2.6e-13 | k4=1.36000000 == pred (err=8.2e-15)!
+  m=3 N=2 p=0.7000: iso=1.8e-15 rowU(1/m)=6.7e-16 geom(2 vals)=2.4e-14 | k4=1.69699520 == pred (err=2.4e-15)!
+  m=5 N=2 p=0.3333: iso=6.1e-15 rowU(1/m)=2.4e-15 geom(4 vals)=1.6e-13 | k4=1.66339291 == pred (err=1.2e-14)!
+  m=5 N=3 p=0.3333: iso=1.5e-14 rowU(1/m)=7.4e-15 geom(4 vals)=8.2e-13 | k4=1.66339291 == pred (err=2.2e-14)!
+  m=7 N=2 p=0.2500: iso=9.4e-15 rowU(1/m)=5.4e-15 geom(6 vals)=5.6e-13 | k4=1.78991422 == pred (err=1.4e-14)!
+  m->inf critical limit: 2*coth(2) = 2.074629 (m=999: 2.072855) | m=3 p=1/2 multi-step spike k4 (<2.00!): d=1:[1.3600,1.3600] d=2:[1.4238,1.4615] d=3:[1.5540,1.6912] d=4:[1.6923,1.7734]
+
+[KD2] PILLAR 2 — Grand Hybrid (rho-Balanced + Non-Periodic (R, C)) & Triple Backward tNAF World Record
+----------------------------------------------------------------------------------------------
+[KD2A] Grand Hybrid (rho-Balanced + Non-Periodic (R, C)) Unification Theorem (m <= 242 ZERO exceptions!):
+  (m= 6, R=1, C=1, rho=3): GRAND g>=20  STRICTLY BEATS BOTH (R,C) (g>=21) AND rho-Hybrid (g>=23)!
+  (m= 8, R=1, C=1, rho=3): GRAND g>=29  STRICTLY BEATS BOTH (R,C) (g>=38) AND rho-Hybrid (g>=32)!
+  (m= 9, R=2, C=1, rho=4): GRAND g>=44  STRICTLY BEATS BOTH (R,C) (g>=80) AND rho-Hybrid (g>=47)!
+  (m= 8, R=2, C=2, rho=3): GRAND g>=31  STRICTLY BEATS BOTH (R,C) (g>=43) AND rho-Hybrid (g>=32)!
+  (m=10, R=1, C=1, rho=4): GRAND g>=47  STRICTLY BEATS BOTH (R,C) (g>=64) AND rho-Hybrid (g>=53)!
+  Verified across 24,558 random non-periodic rho-balanced circuits: 0 VIOLATIONS!
+  Mandatory Z_(2) falsifications (r=5!): (6,1,1,rho=3,g=20) (159b/152b) & (8,1,1,rho=3,g=29) (242b/232b)!
+
+[KD2B] Triple Backward tNAF Giant-100-digit Soundness Audits (4,564h/0v total!): tNAF_2(W<=3,v<=16):1,254h/0v | tNAF_2(W<=4,v<=8):1,396h/0v | tNAF_3(W<=3,v<=8):1,914h/0v
+  3x+1 BWD tNAF_2 W<=3 (C=15,L=8, v<=14):  21,422 st,  2,555 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: 46!)
+  3x+1 BWD tNAF_2 W<=3 (C=17,L=9, v<=16):  27,938 st,  3,217 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: 46!)
+  3x+1 BWD tNAF_2 W<=4 (C=10,L=5, v<= 8): 481,304 st, 39,990 ed, STRICT DAG (rank OK!), max=67 => max s_{tNAF2} >= 5 (3x-1: 221!)
+  3x+1 BWD tNAF_3 W<=3 (C=12,L=6, v<= 8): 293,228 st, 26,805 ed, STRICT DAG (rank OK!), max=68 => max s_{tNAF3} >= 4 (3x-1: 487!)
+
+[KD3] PILLAR 3 — Breaking O(1/M^2): General k-Step Dyadic Super-Poincare & 3D Partial Mechanism B
+----------------------------------------------------------------------------------------------
+[KD3A] 5-Line General k-Step Centroid-Variance & k = ceil(log2 M) + 1 Dyadic Super-Poincare Theorem:
+  1D_n: Omega(M^{-log2((p+1)/p)} / log M) [p=3: M^{-0.415}, p=5: M^{-0.263}, p=7: M^{-0.193}]!
+  2D/3D_{xi!=0}: Omega(M^{-2*log2((p+1)/p)}) [p=3: M^{-0.830}, p=5: M^{-0.526}, p=7: M^{-0.385}, ZERO trig/irrat!]
+  p=3, M= 5, L'=2 (k=4): 1D 0.5274<=ex(0.7775)<=dyad(0.9733) | 3D_xi 0.6536<=dyad(0.9962) < 1!
+  p=3, M=11, L'=5 (k=5): 1D 0.4237<=ex(0.8619)<=dyad(0.9841) | 3D_xi 0.6320<=dyad(0.9977) < 1!
+  p=3, M=25, L'=3 (k=6): 1D 0.3940<=ex(0.8534)<=dyad(0.9901) | 3D_xi 0.5756<=dyad(0.9986) < 1!
+  p=3, M=35, L'=5 (k=7): 1D 0.3757<=ex(0.8839)<=dyad(0.9936) | 3D_xi 0.4863<=dyad(0.9991) < 1!
+  p=3, M=77, L'=7 (k=8): 1D 0.3317<=ex(0.9188)<=dyad(0.9958) | 3D_xi 0.4416<=dyad(0.9994) < 1!
+  p=5, M= 7, L'=3 (k=4): 1D 0.7446<=ex(0.8684)<=dyad(0.9756) | 3D_xi 0.7815<=dyad(0.9965) < 1!
+  p=5, M=13, L'=2 (k=5): 1D 0.5790<=ex(0.8462)<=dyad(0.9838) | 3D_xi 0.7097<=dyad(0.9977) < 1!
+  p=7, M= 5, L'=4 (k=4): 1D 0.6678<=ex(0.8282)<=dyad(0.9788) | 3D_xi 0.7926<=dyad(0.9970) < 1!
+  p=7, M= 3, L'=2 (k=3, LOCKED q|p-1): 1D 0.5507<=ex(0.8992)<=dyad(0.9676) STILL!
+
+[KD3B] Complete 3D Partially-Locked Mechanism B (d = gcd(c_add, M) > 1, forall L' >= 1) Decomposition:
+  B_3(-5)  M= 35 (d= 7, L'=3): ONLY  7 lock / ALL  3,668 comp contract! S1=0.9070<=0.9985 | S2=0.9070<=0.9985 | S3=0.9319<=0.9998
+  B_3(-5)  M= 77 (d= 7, L'=5): ONLY  7 lock / ALL 29,638 comp contract! S1=0.9277<=0.9997 | S2=0.9277<=0.9997 | S3=0.9555<=1.0000
+  B_3(-17) M=115 (d=23, L'=3): ONLY 23 lock / ALL 39,652 comp contract! S1=0.9354<=0.9999 | S2=0.9354<=0.9999 | S3=0.9529<=1.0000
+  5x+1     M=217 (d=31, L'=3): ONLY 31 lock / ALL 141,236 comp contract! S1=0.9646<=1.0000 | S2=0.9646<=1.0000 | S3=0.9653<=1.0000
+
+==============================================================================================
+REPORT KD COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 2.45s (< 15.0s)
+==============================================================================================

@@ -1,0 +1,88 @@
+============================================================================================
+REPORT JW (§11.287) — PHASE 25 PURE 3-PILLAR FRONTIER
+============================================================================================
+
+[JW1] PILLAR 1 — Universal m-Adic Fermat-Quotient Legendre-Gauss Law & 2-Step Semigroup
+--------------------------------------------------------------------------------------------
+[JW1A] Universal m-Adic Fermat-Quotient Legendre-Gauss Stationary-Phase Law:
+  FULL m= 3, g=2, N=6 (1,417,176 entries): q_m(g)= 1 | EVEN (Leg(-2*1*r/3)*i)       | max_err=1.156e-13
+  FULL m= 5, g=2, N=2 (    8,000 entries): q_m(g)= 3 | EVEN (Leg(-2*3*r/5)*1)       | max_err=1.788e-14
+  FULL m= 5, g=2, N=3 (  200,000 entries): q_m(g)= 3 | ODD (+1)                     | max_err=4.894e-14
+  FULL m= 5, g=3, N=2 (    8,000 entries): q_m(g)= 1 | EVEN (Leg(-2*1*r/5)*1)       | max_err=1.945e-14
+  FULL m= 7, g=3, N=2 (   74,088 entries): q_m(g)= 6 | EVEN (Leg(-2*6*r/7)*i)       | max_err=3.291e-14
+  FULL m= 7, g=3, N=3 (3,630,312 entries): q_m(g)= 6 | ODD (+1)                     | max_err=1.111e-13
+  FULL m=11, g=2, N=2 (1,331,000 entries): q_m(g)= 5 | EVEN (Leg(-2*5*r/11)*i)      | max_err=7.286e-14
+  EXTRA 9 (m,g,N) spot-checks up to m=19 (incl. g=2,3,5,6): 9/9 EXACT (max_err=1.257e-13)!
+  TOTAL FULL-MATRIX ENTRIES VERIFIED: 6,668,576 (100% exact amplitude + phase to <= 1.16e-13)!
+
+[JW1B] Exact 2-Step Fixed-v_1 Jacobi-Hadamard Semigroup & Actual c_N|_{prim} L^4 Kurtosis (N=2..10):
+  N=2 (v1=0..3): |P^(v1)| == 1/(2*3^{(N-1)/2}) (amp_err=9.88e-15, dir_err=4.13e-15) | T_{N+1}T_N row_l2 in [0.07744, 0.14619] (mean=0.10935, 1/9=0.11111)
+  N=3 (v1=0..3): |P^(v1)| == 1/(2*3^{(N-1)/2}) (amp_err=1.87e-14, dir_err=8.04e-15) | T_{N+1}T_N row_l2 in [0.09992, 0.12208] (mean=0.11111, 1/9=0.11111)
+  N=4 (v1=0..3): |P^(v1)| == 1/(2*3^{(N-1)/2}) (amp_err=4.66e-14, dir_err=1.24e-14) | T_{N+1}T_N row_l2 in [0.10888, 0.11319] (mean=0.11111, 1/9=0.11111)
+  TRUE  (p=0.5, up to d=39,366): raw c_N kurt (CN=2.00)=[N=4:1.378 N=6:1.774 N=8:1.929 N=10:2.179] | filt H_p*c kurt (10/3=3.33)=[N=4:2.072 N=6:2.529 N=8:3.095 N=10:3.705]
+  SHIFT (p=0.5, up to d=39,366): raw c_N kurt (CN=2.00)=[N=4:1.529 N=6:1.733 N=8:2.016 N=10:2.088] | filt H_p*c kurt (10/3=3.33)=[N=4:1.788 N=6:2.803 N=8:3.196 N=10:3.469]
+  V>=2  (p=0.5, up to d=39,366): raw c_N kurt (CN=2.00)=[N=4:1.791 N=6:1.862 N=8:1.996 N=10:2.043] | filt H_p*c kurt (10/3=3.33)=[N=4:2.900 N=6:3.042 N=8:3.025 N=10:3.309]
+
+[JW2] PILLAR 2 — 7-Line Universal ALL-m Anti-Order Theorem & Signed Base-1024 / Base-729 Strict-DAGs
+--------------------------------------------------------------------------------------------
+[JW2A] 7-Line Universal ALL-m (forall m >= 2) Anti-Order Cyclotomic Annihilation (ZERO LP/Baker/Floor!):
+  Proof: S < 2K => r >= 3; monotone R_0<=..<=R_{m-1} cut j* => Pi_{k,t} <= (3/2)^{a_{j*}+..+a_{k-1}};
+         2^{a_k} | (x_k+1) => K < F_m * log2(m/(1-3^K/2^S)); Bernoulli 1-3^K/2^S >= g/(3^r+g)!
+  m= 2: F_m=     2.000, (log2 3)F_m=     3.170 => KILLS ALL g >=       4 | m/g + m/27 = 0.5741 < 1 (vs General Stage 538: g>=  5)
+  m= 3: F_m=     3.585, (log2 3)F_m=     5.682 => KILLS ALL g >=       6 | m/g + m/27 = 0.6111 < 1 (vs General Stage 538: g>=  9)
+  m= 4: F_m=     6.097, (log2 3)F_m=     9.664 => KILLS ALL g >=      10 | m/g + m/27 = 0.5481 < 1 (vs General Stage 538: g>= 15)
+  m= 5: F_m=    10.079, (log2 3)F_m=    15.974 => KILLS ALL g >=      16 | m/g + m/27 = 0.4977 < 1 (vs General Stage 538: g>= 25)
+  m= 6: F_m=    16.389, (log2 3)F_m=    25.976 => KILLS ALL g >=      26 | m/g + m/27 = 0.4530 < 1 (vs General Stage 538: g>= 41)
+  m= 7: F_m=    26.392, (log2 3)F_m=    41.830 => KILLS ALL g >=      42 | m/g + m/27 = 0.4259 < 1 (vs General Stage 538: g>= 66)
+  m= 8: F_m=    42.245, (log2 3)F_m=    66.956 => KILLS ALL g >=      67 | m/g + m/27 = 0.4157 < 1 (vs General Stage 538: g>=106)
+  m=10: F_m=   107.196, (log2 3)F_m=   169.901 => KILLS ALL g >=     170 | m/g + m/27 = 0.4292 < 1
+  m=15: F_m=  1078.580, (log2 3)F_m=  1709.508 => KILLS ALL g >=   1,710 | m/g + m/27 = 0.5643 < 1
+  m=20: F_m= 10794.543, (log2 3)F_m= 17108.946 => KILLS ALL g >=  17,109 | m/g + m/27 = 0.7419 < 1
+  m=26: F_m=171137.412, (log2 3)F_m=271246.381 => KILLS ALL g >= 271,247 | m/g + m/27 = 0.9631 < 1
+  Exact integer check (all r=3, s<2r): m=3,d=6: 324/324 (max min_k M_k/D = 0.0508 < 1) | m=4,d=10: 13,184/13,184 (max = 0.0195 < 1)!
+  Mandatory Z_(2) Anti-Order falsifications: m=3,d=6: x0=569239951/98045905 | m=4,d=10: x0=10710773874708601/920008774747975 (odd/odd!) | m=5,d=16: odd/odd verified!
+
+[JW2B] Giant-150-bit Soundness Audit Forward S512 (C=3,L=2, ∀ v>=1): 1,165h/0v!
+
+[JW2B] Giant-150-bit Soundness Audit Forward S1024 (C=3,L=2, ∀ v>=1): 1,209h/0v!
+[JW2B] Giant-100-digit Soundness Audit Backward S729 (C=3,L=2, v<=12): 1,497h/0v!
+  3x+1 FWD ∀v>=1 s_{S512} <=2 (C=3,L=2)             : 196,735 st,  81,022 ed, STRICT DAG (rank OK!), max= 93 => max s_{S512} >= 3
+  3x-1 FWD ∀v>=1 s_{S512} <=2 [{5,7}&{17..91}!]     : 196,735 st,  81,022 ed, non_dag=9 (CAUGHT BOTH 3x-1 CYCLES!)
+  3x+1 FWD ∀v>=1 s_{S1024}<=2 (C=3,L=2)             : 786,687 st, 322,619 ed, STRICT DAG (rank OK!), max=124 => max s_{S1024} >= 3
+  3x-1 FWD ∀v>=1 s_{S1024}<=2 [{5,7}&{17..91}!]     : 786,687 st, 322,620 ed, non_dag=9 (CAUGHT BOTH 3x-1 CYCLES!)
+  3x+1 BWD {1..4}  s_{S729}<=2 (C=3,L=2)            : 530,954 st, 102,308 ed, STRICT DAG (rank OK!), max= 84 => max s_{S729} >= 3
+  3x+1 BWD {1..8}  s_{S729}<=2 (C=3,L=2)            : 530,954 st, 107,886 ed, STRICT DAG (rank OK!), max=105 => max s_{S729} >= 3
+  3x+1 BWD {1..12} s_{S729}<=2 (v<=12!)             : 530,954 st, 108,326 ed, STRICT DAG (rank OK!), max=105 => max s_{S729} >= 3
+  3x-1 BWD {1..4}  s_{S729}<=2 [{5,7}&{17..91}!]    : 530,954 st, 102,306 ed, non_dag=3,168 (CAUGHT BOTH 3x-1 CYCLES!)
+  Honest negative audit (s_NAF <= 6, L=3): C=6:non_dag=300 | C=7:non_dag=116 | C=8:non_dag=119 (cap-independent carry loop; s_NAF<=5 is sharp!)
+
+[JW3] PILLAR 3 — Extended B_3(1) q-Adic Tower Pure-Shell Atlas & Complete 7x+1 31-Prime Atlas
+--------------------------------------------------------------------------------------------
+[JW3A] Extended B_3(1) q-Adic Tower Pure-Shell Spectrum (6 Prime Towers up to M = 343, 361):
+  M=  5: 1D_n=0.85016 | 2D_z!=0=0.81712 | pure-z-prim=0.81712 | total_2D=0.85016
+  M= 25: 1D_n=0.85016 | 2D_z!=0=0.81712 | pure-z-prim=0.77746 | total_2D=0.85016
+  M=125: 1D_n=0.85016 | 2D_z!=0=0.81712 | pure-z-prim=0.78871 | total_2D=0.85016
+  M=  7: 1D_n=0.86448 | 2D_z!=0=0.87397 | pure-z-prim=0.87397 | total_2D=0.87397
+  M= 49: 1D_n=0.86448 | 2D_z!=0=0.87397 | pure-z-prim=0.77546 | total_2D=0.87397
+  M=343: 1D_n=0.86448 | 2D_z!=0=0.87397 | pure-z-prim=0.78916 | total_2D=0.87397
+  M= 11: 1D_n=0.77919 | 2D_z!=0=0.79498 | pure-z-prim=0.79498 | total_2D=0.79498
+  M=121: 1D_n=0.80749 | 2D_z!=0=0.81117 | pure-z-prim=0.81117 | total_2D=0.81117
+  M= 13: 1D_n=0.78185 | 2D_z!=0=0.78013 | pure-z-prim=0.78013 | total_2D=0.78185
+  M=169: 1D_n=0.79893 | 2D_z!=0=0.79884 | pure-z-prim=0.79023 | total_2D=0.79893
+  M= 17: 1D_n=0.81778 | 2D_z!=0=0.82031 | pure-z-prim=0.82031 | total_2D=0.82031
+  M=289: 1D_n=0.81778 | 2D_z!=0=0.82031 | pure-z-prim=0.79160 | total_2D=0.82031
+  M= 19: 1D_n=0.77886 | 2D_z!=0=0.77639 | pure-z-prim=0.77639 | total_2D=0.77886
+  M=361: 1D_n=0.78842 | 2D_z!=0=0.79204 | pure-z-prim=0.79204 | total_2D=0.79204
+  Exact total_2D invariance: 5->25->125 (0.85016), 7->49->343 (0.87397), 17->289 (0.82031);
+  ALL 6 higher pure-z-prim shells converge into universal bulk band [0.77546, 0.81117] < 0.82!
+
+[JW3B] Complete 31-Prime 2D Expander Atlas for 7x+1 (ALL unlocked q <= 139, floor 7/8 = 0.87500):
+  ALL 31 unlocked primes strictly in [0.88025 (q=101), 0.93670 (q=127)]!
+  Top-5 (ALL small-ord_q(2)!): [(127, 'ord=7', 0.9367), (31, 'ord=5', 0.92782), (73, 'ord=9', 0.91692), (43, 'ord=14', 0.91263), (17, 'ord=8', 0.9103)]
+  Bot-5 (5/5 Artin prim-root!): [(101, 'ord=100', 0.88025), (83, 'ord=82', 0.88033), (131, 'ord=130', 0.88057), (59, 'ord=58', 0.88065), (53, 'ord=52', 0.88083)]
+  2D_z!=0 > 1D_n at 20/31 primes!
+  TRIPLE-FAMILY (3x+1 [44], 5x+1 [31], 7x+1 [31] = 106 PRIMES): 15/15 Top-5 small-ord_q(2) & 15/15 Bot-5 Artin prim-roots!
+
+============================================================================================
+REPORT JW COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.47s (< 15.0s)
+============================================================================================

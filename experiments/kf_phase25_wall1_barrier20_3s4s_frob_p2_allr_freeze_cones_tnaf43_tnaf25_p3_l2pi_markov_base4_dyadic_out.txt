@@ -1,0 +1,47 @@
+==============================================================================================
+REPORT KF (§11.296) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KF1] PILLAR 1 — Barrier #20: 3-Step/4-Step Isotropic Frobenius Reversal & 2-Step L^4 Blindness
+----------------------------------------------------------------------------------------------
+  p = 0.3:
+    SHIFT: Frob/prodW 2s=1.000000 3s=1.001229 4s=0.984407 | mean spike k4: 2s=1.662629 3s=1.732716
+    TRUE : Frob/prodW 2s=1.000000 3s=0.977483 4s=0.967528 | mean spike k4: 2s=1.613477 3s=1.818011
+    V>=2 : Frob/prodW 2s=1.000000 3s=1.036604 4s=1.014583 | mean spike k4: 2s=1.662629 3s=1.751927
+  p = 0.5:
+    SHIFT: Frob/prodW 2s=1.000000 3s=0.999071 4s=0.997909 | mean spike k4: 2s=1.445976 3s=1.561756
+    TRUE : Frob/prodW 2s=1.000000 3s=0.998755 4s=0.997821 | mean spike k4: 2s=1.441605 3s=1.605329
+    V>=2 : Frob/prodW 2s=1.000000 3s=1.004438 4s=1.001172 | mean spike k4: 2s=1.445976 3s=1.583166
+  BARRIER #20 CONFIRMED: At p=0.5, bounded V>=2 has >1 3s/4s Frobenius while exploding SHIFT has <1,
+  and SHIFT vs V>=2 share IDENTICAL 2-step L^4 spike kurtosis (diff < 1e-13), separating only at d=3!
+
+[KF2] PILLAR 2 — Universal ALL-r Structural-Freezing Cones & Backward tNAF_4 W<=3 / tNAF_2 W<=5 World Records
+----------------------------------------------------------------------------------------------
+[KF2A] 1-Line Universal ALL-r Structural-Freezing & Two-Sided Global Ratio-Cone Theorem (ZERO Baker/Sieves!):
+  Gen m=2 (g=4)    (frac=0.0971): ALL blocks frozen within +-0.0971r! a_max/(K/g) in (2.415,2.512) | a_max/a_min in (1.5237,1.6884) [1.108x]
+  Gen m=3 (g=8)    (frac=0.0787): ALL blocks frozen within +-0.0787r! a_max/(K/g) in (3.903,3.982) | a_max/a_min in (2.4625,2.6433) [1.073x]
+  Gen m=4 (g=14)   (frac=0.3893): ALL blocks frozen within +-0.3893r! a_max/(K/g) in (5.921,6.311) | a_max/a_min in (3.7359,5.2782) [1.413x]
+  Gen m=5 (g=24)   (frac=0.3915): ALL blocks frozen within +-0.3915r! a_max/(K/g) in (9.611,10.002) | a_max/a_min in (6.0637,8.3810) [1.382x]
+  Gen m=6 (g=40)   (frac=0.2446): ALL blocks frozen within +-0.2446r! a_max/(K/g) in (15.608,15.853) | a_max/a_min in (9.8479,11.8276) [1.201x]
+  Gen m=7 (g=65)   (frac=0.3712): ALL blocks frozen within +-0.3712r! a_max/(K/g) in (24.755,25.127) | a_max/a_min in (15.6189,20.7009) [1.325x]
+  Alt m=8 (g=37)   (frac=0.1959): ALL blocks frozen within +-0.1959r! a_max/(K/g) in (9.806,10.002) | a_max/a_min in (6.1871,7.2007) [1.164x]
+  Alt m=10 (g=63)  (frac=0.0512): ALL blocks frozen within +-0.0512r! a_max/(K/g) in (15.802,15.853) | a_max/a_min in (9.9699,10.3360) [1.037x]
+  Exact structural-freezing cone verification across 20,000 feasible polytope points: 0 VIOLATIONS!
+  Mandatory Z_(2) falsification (OUTSIDE Alt m=10 g=63 cone, a_max/a_min=1.10 << 9.97!): odd/odd (508b/504b)!
+
+[KF2B] Backward tNAF World Records Giant-100-digit Audits (3,695h/0v total!): tNAF_4(W<=3):1,707h/0v | tNAF_2(W<=5):1,988h/0v
+  WORLD RECORD BWD tNAF_4 W<=3 (C=10,L=5, v<=4): 3,868,100 st, 480,035 ed, STRICT DAG (rank OK!, max=86 => max s_{tNAF4} >= 4, 3x-1: 4,886!)
+  WORLD RECORD BWD tNAF_2 W<=5 (C= 7,L=3, v<=4): 5,182,814 st, 425,426 ed, STRICT DAG (rank OK!, max=74 => max s_{tNAF2} >= 6, 3x-1: 1,983!)
+
+[KF3] PILLAR 3 — Direct Quantitative L^2(pi) Converse to Stage 544 Folner Obstruction on True 2M-State Q_{3,M}
+----------------------------------------------------------------------------------------------
+  M= 5,L'=2 (k= 7,r=3): k=3 0.7629<=P3(0.9897) | 1D_k 0.4477<=ex(0.9822)<=dy4(0.9964) | 3D_eta 0.4477<=max(0.4396,0.9964)!
+  M= 7,L'=3 (k= 7,r=3): k=3 0.7888<=P3(0.9944) | 1D_k 0.3850<=ex(0.9543)<=dy4(0.9964) | 3D_eta 0.3850<=max(0.5652,0.9964)!
+  M=11,L'=5 (k= 7,r=3): k=3 0.8054<=P3(0.9976) | 1D_k 0.3365<=ex(0.9757)<=dy4(0.9964) | 3D_eta 0.3545<=max(0.7895,0.9964)!
+  M=25,L'=3 (k= 9,r=4): k=3 0.8616<=P3(0.9995) | 1D_k 0.3448<=ex(0.9850)<=dy4(0.9985) | 3D_eta 0.2860<=max(0.4673,0.9985)!
+  M=35,L'=5 (k= 9,r=4): k=3 0.8753<=P3(0.9998) | 1D_k 0.3448<=ex(0.9850)<=dy4(0.9985) | 3D_eta 0.3216<=max(0.7297,0.9985)!
+  M=77,L'=7 (k=11,r=5): k=3 0.9041<=P3(1.0000) | 1D_k 0.2207<=ex(0.9903)<=dy4(0.9993) | 3D_eta 0.4354<=max(0.8131,0.9993)!
+
+==============================================================================================
+REPORT KF COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 14.07s (< 15.0s)
+==============================================================================================

@@ -1,0 +1,62 @@
+==============================================================================================
+REPORT JZ (§11.290 — MILESTONE JZ!) — PHASE 25 PURE 3-PILLAR FRONTIER
+==============================================================================================
+
+[JZ1] PILLAR 1 — Universal m-Adic Row-L^2 Audit & 3-Step Frobenius Destructive Interference
+----------------------------------------------------------------------------------------------
+[JZ1A] Universal m-Adic Row-L^2 Critical Audit (p_2(m) = 2/(m+1), target 1/m):
+  m=3, N=3 (1/m=0.33333333): min=0.33333206, max=0.33333206, spread=4.22e-15 | EXACT CONST <= 1/m
+  m=3, N=4 (1/m=0.33333333): min=0.33333333, max=0.33333333, spread=7.61e-15 | EXACT CONST <= 1/m
+  m=5, N=2 (1/m=0.20000000): min=0.19994406, max=0.19999577, spread=5.17e-05 | even-N mod (max-1/m=-4.23e-06)
+  m=5, N=3 (1/m=0.20000000): min=0.20000000, max=0.20000000, spread=1.45e-14 | EXACT CONST <= 1/m
+  m=7, N=2 (1/m=0.14285714): min=0.14285643, max=0.14285718, spread=7.53e-07 | even-N mod (max-1/m=+3.98e-08)
+
+[JZ1B] 3-Step Frobenius Destructive Interference ||T_{N+2} T_{N+1} T_N||_F^2 / d_N < prod W_bar_prim:
+  p=0.3 (Lam^3=0.148382): N=2: 0.12620508 < 0.12911236 (-2.91e-03) | N=3: 0.14762879 < 0.14813982 (-5.11e-04) [STRICT DESTRUCTIVE!]
+  p=0.5 (Lam^3=1.000000): N=2: 0.98290977 < 0.98413467 (-1.22e-03) | N=3: 0.99997898 < 0.99999619 (-1.72e-05) [STRICT DESTRUCTIVE!]
+  p=0.7 (Lam^3=4.215294): N=2: 4.21217535 < 4.21221839 (-4.30e-05) | N=3: 4.21529356 < 4.21529358 (-1.95e-08) [STRICT DESTRUCTIVE!]
+
+[JZ2] PILLAR 2 — Square-Root Collapse for Alternating 2k-Circuits & Backward tNAF_2 W<=3,4 DAGs
+----------------------------------------------------------------------------------------------
+[JZ2A] 5-Line Raney + Bernoulli Square-Root Exponential Collapse for ALL Alternating 2k-Circuits:
+  Raney odd-start (+,-,+,-,...) arc bound verified on 19,669 random alternating 2k-circuits: 0 violations!
+  m= 4 (k= 2): (1+L23)G_k=     6.68 => KILLS g>=    11 (vs General g>=       15:    1.36x sharper!) | bern=0.5118<1
+  m= 6 (k= 3): (1+L23)G_k=    13.18 => KILLS g>=    21 (vs General g>=       41:    1.95x sharper!) | bern=0.5079<1
+  m= 8 (k= 4): (1+L23)G_k=    23.47 => KILLS g>=    38 (vs General g>=      106:    2.79x sharper!) | bern=0.5068<1
+  m=10 (k= 5): (1+L23)G_k=    39.78 => KILLS g>=    64 (vs General g>=      269:    4.20x sharper!) | bern=0.5266<1
+  m=12 (k= 6): (1+L23)G_k=    65.64 => KILLS g>=   105 (vs General g>=      679:    6.47x sharper!) | bern=0.5587<1
+  m=14 (k= 7): (1+L23)G_k=   106.62 => KILLS g>=   169 (vs General g>=    1,708:   10.11x sharper!) | bern=0.6014<1
+  m=16 (k= 8): (1+L23)G_k=   171.57 => KILLS g>=   272 (vs General g>=    4,295:   15.79x sharper!) | bern=0.6514<1
+  m=20 (k=10): (1+L23)G_k=   437.68 => KILLS g>=   694 (vs General g>=   27,117:   39.07x sharper!) | bern=0.7696<1
+  m=26 (k=13): (1+L23)G_k=  1755.83 => KILLS g>= 2,783 (vs General g>=  429,915:  154.48x sharper!) | bern=0.9723<1
+  Mandatory Z_(2) alternating falsifications: (m=6,g=21) odd/odd (112b/105b) & (m=8,g=38) odd/odd (197b/188b)!
+
+[JZ2B] Backward tNAF_2 Multi-Weight Giant-100-digit Soundness Audits (6,385h/0v total!):
+  W<=3(v<=4):1,682h/0v | W<=3(v<=8):1,967h/0v | W<=4(v<=4):2,736h/0v
+  3x+1 BWD tNAF_2 W<=3 (C= 8,L=4, v<=4):   5,420 st,    827 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: non_dag=46!)
+  3x+1 BWD tNAF_2 W<=3 (C= 9,L=5, v<=6):   7,058 st,  1,033 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: non_dag=46!)
+  3x+1 BWD tNAF_2 W<=3 (C=10,L=5, v<=8):   8,912 st,  1,246 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: non_dag=46!)
+  3x+1 BWD tNAF_2 W<=4 (C= 8,L=4, v<=4): 227,684 st, 21,759 ed, STRICT DAG (rank OK!), max=58 => max s_{tNAF2} >= 5 (3x-1: non_dag=221!)
+
+[JZ3] PILLAR 3 — Explicit Closed-Form Quantitative 2-Step Poincare Spectral Gap (1D_n & ALL 2D_{z!=0}!)
+----------------------------------------------------------------------------------------------
+  p= 3, M=  5 (UNLOCKED): 1D 0.80650 <= 0.95931 < 1 | 2D 0.85555 <= 0.99556 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M=  7 (UNLOCKED): 1D 0.84264 <= 0.97804 < 1 | 2D 0.89318 <= 0.99758 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 11 (UNLOCKED): 1D 0.84546 <= 0.99080 < 1 | 2D 0.90530 <= 0.99898 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 13 (UNLOCKED): 1D 0.88390 <= 0.99337 < 1 | 2D 0.89960 <= 0.99927 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 25 (UNLOCKED): 1D 0.89536 <= 0.99819 < 1 | 2D 0.97076 <= 0.99980 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 49 (UNLOCKED): 1D 0.91211 <= 0.99953 < 1 | 2D 0.99232 <= 0.99995 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M=121 (UNLOCKED): 1D 0.94318 <= 0.99992 < 1 | 2D 0.99874 <= 0.99999 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 35 (UNLOCKED): 1D 0.90699 <= 0.99907 < 1 | 2D 0.98499 <= 0.99990 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 55 (UNLOCKED): 1D 0.92363 <= 0.99962 < 1 | 2D 0.99390 <= 0.99996 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 3, M= 77 (UNLOCKED): 1D 0.92770 <= 0.99981 < 1 | 2D 0.99688 <= 0.99998 < 1 (c_1=0.2308, c_2=0.0256)
+  p= 5, M=  7 (UNLOCKED): 1D 0.88543 <= 0.98099 < 1 | 2D 0.92475 <= 0.99791 < 1 (c_1=0.2000, c_2=0.0222)
+  p= 5, M= 11 (UNLOCKED): 1D 0.89133 <= 0.99203 < 1 | 2D 0.92771 <= 0.99912 < 1 (c_1=0.2000, c_2=0.0222)
+  p= 7, M=  5 (UNLOCKED): 1D 0.89500 <= 0.97006 < 1 | 2D 0.92271 <= 0.99672 < 1 (c_1=0.1707, c_2=0.0190)
+  p= 7, M=  3 (LOCKED  ): 1D 0.67188 <= 0.93378 < 1 STILL! (2D locked by q|p-1)
+  p=11, M=  5 (LOCKED  ): 1D 0.80451 <= 0.97739 < 1 STILL! (2D locked by q|p-1)
+  p=13, M=  3 (LOCKED  ): 1D 0.80102 <= 0.95589 < 1 STILL! (2D locked by q|p-1)
+
+==============================================================================================
+REPORT JZ COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.00s (< 15.0s)
+==============================================================================================

@@ -1,0 +1,54 @@
+==========================================================================================
+REPORT JS (§11.283) — PHASE 25 PURE 3-PILLAR FRONTIER
+==========================================================================================
+
+[JS1] PILLAR 1 — Multiplicative-Character Parseval & 4^m-Affine Poisson Autocorrelation Master Law
+------------------------------------------------------------------------------------------
+  SHIFT p=0.5 (N=7->8): sh_diff=-0.002085 (pois_err=3.17e-16) | amp_band=41.98% vs prim_in_band=42.02% | corr(m=1..4)=[-0.0085, -0.0059, -0.0229, 0.013]
+  TRUE  p=0.5 (N=7->8): sh_diff=+0.000430 (pois_err=4.34e-16) | amp_band=41.98% vs prim_in_band=41.91% | corr(m=1..4)=[0.0058, -0.0139, -0.007, -0.0049]
+  V>=2  p=0.5 (N=7->8): sh_diff=-0.005091 (pois_err=3.73e-16) | amp_band=41.98% vs prim_in_band=40.59% | corr(m=1..4)=[-0.0198, 0.0015, -0.0012, 0.0068]
+[JS1] ALL EXACT IDENTITIES VERIFIED (v_min in {0,1,2}, p in {0.1,0.3,0.5}):
+  E[h^2]_err=1.78e-15 | shL2_err=2.22e-16 | prim_sum_err=1.11e-16 | pois_err=4.34e-16!
+  Exact Haar average E_theta[(3/2) W_p(theta)] == Lambda(3,p) = 3p/(2-p) | Two-sided sandwich 100% verified!
+
+[JS2] PILLAR 2 — Sharp 9/8 & 55/49 Q_3 ED 2-Circuit Kill & Signed Base-27 / Base-32..256 DAGs
+------------------------------------------------------------------------------------------
+[JS2A] 4-Line ZERO-EXCEPTION Sharp 9/8 & 55/49 Q_3 Kill of 3|gcd(S,K) ED 2-Circuits:
+  v_2(3^k+1) <= 2 < 3 <= min(b,s) => R >= 3 Q_3 (exact 1-line exclusion of R=Q_3, 2 Q_3)!
+  8*a_max >= 9*a_min (2^27 > 3^17)   : 958/958 (100.00%, 0 fails!)
+  49*a_max >= 55*a_min (2^165 > 3^104): 959/959 (100.00%, 0 fails! Within 0.0023 of 1.12008 limit!)
+  Brutal r->inf Audit (r<=90): R>=3*Q_3 survivors reach R/Q_3=82.4 ONLY for a_max/a_min <= 1.07317 < 1.122!
+  Mandatory Z_(2) falsification (a=(7,8), b=6, 49*8>=55*7): exact odd Z_(2) cycle x_0 = 65159659/119868821!
+
+[JS2B] Giant Soundness Audits: S27(80-digit, C=3,L=2): v<=4:981h/0v, v<=6:1057h/0v | S256(200-bit, C=3,L=2): 3,559h/0v!
+  3x+1 BWD {1..4} s_{S27}<=2 (C=3,L=2)        :    706 st,    138 ed, STRICT DAG (rank OK!), max=17 => max s_{S27} >= 3
+  3x+1 BWD {1..4} s_{S27}<=3 (C=3,L=2)        : 55,462 st,  5,802 ed, STRICT DAG (rank OK!), max=59 => max s_{S27} >= 4
+  3x+1 BWD {1..6} s_{S27}<=3 (C=3,L=2)        : 55,462 st,  6,137 ed, STRICT DAG (rank OK!), max=61 => max s_{S27} >= 4
+  3x-1 BWD {1..4} s_{S27}<=2 [{5,7}&{17..91}!]:    706 st,    138 ed, non_dag=38 (CAUGHT BOTH 3x-1 CYCLES!)
+  3x+1 FWD s_{S32 }<=2 (C=3,L=2, ∀v>=1!)        :    775 st,    334 ed, STRICT DAG (rank OK!), max=22 | 3x-1 non_dag=9!
+  3x+1 FWD s_{S64 }<=2 (C=3,L=2, ∀v>=1!)        :  3,087 st,  1,319 ed, STRICT DAG (rank OK!), max=42 | 3x-1 non_dag=9!
+  3x+1 FWD s_{S128}<=2 (C=3,L=2, ∀v>=1!)        : 12,319 st,  5,168 ed, STRICT DAG (rank OK!), max=62 | 3x-1 non_dag=9!
+  3x+1 FWD s_{S256}<=2 (C=3,L=2, ∀v>=1!)        : 49,215 st, 20,445 ed, STRICT DAG (rank OK!), max=71 | 3x-1 non_dag=9!
+
+[JS3] PILLAR 3 — Universal Closed-Form Odd-Depth d(n) Gap & 3D (n, z, d) Adelic Expander
+------------------------------------------------------------------------------------------
+  p= 3 (floor 3/4=0.75000): L'=2:0.75000 | L'=3:0.75000 | L'=4:0.79057 | L'=5:0.86074 | L'=6:0.90139
+  p= 5 (floor 5/6=0.83333): L'=2:0.83333 | L'=3:0.83333 | L'=4:0.84984 | L'=5:0.89892 | L'=6:0.92796
+  p= 7 (floor 7/8=0.87500): L'=2:0.87500 | L'=3:0.87500 | L'=4:0.88388 | L'=5:0.92133 | L'=6:0.94373
+  p=11 (floor 11/12=0.91667): L'=2:0.91667 | L'=3:0.91667 | L'=4:0.92045 | L'=5:0.94574 | L'=6:0.96105
+[JS3A] Universal Formula max(p/(p+1), sqrt(p^2+2p cos(2pi/L')+1)/(p+1)) VERIFIED 20/20 (max_err=1.89e-15)!
+
+[JS3B] Exact 3D (n mod q, z mod q, d mod L') Joint Adelic Expander on B_3(1) (16 pairs):
+  q= 5: L'=2:0.85016 | L'=3:0.85016 | L'=4:0.85016 | L'=5:0.86074
+  q= 7: L'=2:0.87397 | L'=3:0.88770 | L'=4:0.87678 | L'=5:0.87817
+  q=11: L'=2:0.79720 | L'=3:0.79523 | L'=4:0.79720 | L'=5:0.86074
+  q=13: L'=2:0.79136 | L'=3:0.78185 | L'=4:0.79136 | L'=5:0.86074
+  ALL 16 (q, L') 3D gaps strictly in [0.78185, 0.88770] (< 0.888!)
+  Empirical B_3(1) tau=12 (|alive|=   14): 3D d_TV = (5,2):0.7600 | (5,3):0.8267 | (7,2):0.8673 | (7,3):0.9116
+  Empirical B_3(1) tau=18 (|alive|=   77): 3D d_TV = (5,2):0.3922 | (5,3):0.3946 | (7,2):0.5000 | (7,3):0.6599
+  Empirical B_3(1) tau=24 (|alive|=  441): 3D d_TV = (5,2):0.1374 | (5,3):0.1628 | (7,2):0.2426 | (7,3):0.3129
+  Empirical B_3(1) tau=30 (|alive|=2,492): 3D d_TV = (5,2):0.0739 | (5,3):0.0689 | (7,2):0.1120 | (7,3):0.1470
+
+==========================================================================================
+REPORT JS COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.54s (< 15.0s)
+==========================================================================================

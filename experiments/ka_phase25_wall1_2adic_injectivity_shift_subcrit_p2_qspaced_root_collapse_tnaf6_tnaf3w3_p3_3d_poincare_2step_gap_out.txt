@@ -1,0 +1,62 @@
+==============================================================================================
+REPORT KA (§11.291) — PHASE 25 PURE 3-PILLAR FRONTIER
+==============================================================================================
+
+[KA1] PILLAR 1 — 3-Line 2-Adic Injectivity Theorem (v_min >= 1) & Subcritical SHIFT L^2 Blowup
+----------------------------------------------------------------------------------------------
+[KA1A] Exact 2-Adic Collision-Free Injectivity (v_min >= 1) vs Subcritical SHIFT L^2 Blowup (p < p_2):
+  m=3, L=4, v>=1 (paths=      941): F_L(2;p2)=1.000000 | ZERO COLLISIONS (100% 2-adic injective => F_L == 1 identically!)
+  m=3, L=6, v>=1 (paths=   17,304): F_L(2;p2)=1.000000 | ZERO COLLISIONS (100% 2-adic injective => F_L == 1 identically!)
+  m=3, L=8, v>=1 (paths=  295,746): F_L(2;p2)=1.000000 | ZERO COLLISIONS (100% 2-adic injective => F_L == 1 identically!)
+  m=5, L=6, v>=1 (paths=    6,748): F_L(2;p2)=1.000000 | ZERO COLLISIONS (100% 2-adic injective => F_L == 1 identically!)
+  m=7, L=6, v>=1 (paths=    6,748): F_L(2;p2)=1.000000 | ZERO COLLISIONS (100% 2-adic injective => F_L == 1 identically!)
+  m=3, L=4, v>=0 (paths=      861): F_L(2;p2)=1.004662 | COLL=39 => SUBCRITICAL L^2 BLOWUP p > 0.499561 < 0.5000 (Lam=0.9988 < 1!)
+  m=3, L=9, v>=0 (paths=1,089,074): F_L(2;p2)=1.080586 | COLL=257,736 => SUBCRITICAL L^2 BLOWUP p > 0.496604 < 0.5000 (Lam=0.9910 < 1!)
+  m=5, L=6, v>=0 (paths=   15,792): F_L(2;p2)=1.038687 | COLL=875 => SUBCRITICAL L^2 BLOWUP p > 0.331551 < 0.3333 (Lam=0.9936 < 1!)
+  m=7, L=6, v>=0 (paths=   28,479): F_L(2;p2)=1.034372 | COLL=1,577 => SUBCRITICAL L^2 BLOWUP p > 0.248761 < 0.2500 (Lam=0.9943 < 1!)
+  Explicit 1-line L=4 SHIFT collision (0,0,A,0) ~ (1,0,B-1,A-B) verified for m in {3, 5, 7, 15, 31} (ALL Mersenne + m=5)!
+
+[KA1B] 2-Step Row-L^2 Concentration of T_{N+1}(0.5) U_N(0.5) & T_{N+1}(0.5) T_N(0.5) Around 1/9:
+  N=2: ||row(T_{N+1}U_N)||_2^2 in [0.090992, 0.132166] | ||row(T_{N+1}T_N)||_2^2 in [0.077437, 0.146194] (1/9=0.111111)
+  N=3: ||row(T_{N+1}U_N)||_2^2 in [0.101002, 0.121236] | ||row(T_{N+1}T_N)||_2^2 in [0.099920, 0.122080] (1/9=0.111111)
+  N=4: ||row(T_{N+1}U_N)||_2^2 in [0.109022, 0.113200] | ||row(T_{N+1}T_N)||_2^2 in [0.108876, 0.113195] (1/9=0.111111)
+
+[KA2] PILLAR 2 — Universal q-Spaced q-th Root Collapse & Backward tNAF_6 / tNAF_3 W<=3 World Records
+----------------------------------------------------------------------------------------------
+[KA2A] Universal q-Spaced Expanding (1-in-q) q-th Root Exponential Collapse (ZERO Ordering/Symmetry!):
+  Raney q-spaced expanding-start arc bound verified on 19,998 random (q=3,4) circuits: 0 violations!
+  --- q = 3 (1-in-3 expanding, growth O(L23^(m/3) = 1.1659^m) vs General O(1.585^m)) ---
+    m= 6 (k=2): KILLS g >=   18 (vs General g >=      41:   2.28x sharper!) | bern=0.5556 < 1
+    m= 9 (k=3): KILLS g >=   34 (vs General g >=     169:   4.97x sharper!) | bern=0.5980 < 1
+    m=12 (k=4): KILLS g >=   61 (vs General g >=     679:  11.13x sharper!) | bern=0.6412 < 1
+    m=15 (k=5): KILLS g >=  102 (vs General g >=   2,709:  26.56x sharper!) | bern=0.7026 < 1
+    m=18 (k=6): KILLS g >=  168 (vs General g >=  10,793:  64.24x sharper!) | bern=0.7738 < 1
+    m=24 (k=8): KILLS g >=  439 (vs General g >= 171,136: 389.83x sharper!) | bern=0.9436 < 1
+  --- q = 4 (1-in-4 expanding, growth O(L23^(m/4) = 1.1220^m) vs General O(1.585^m)) ---
+    m= 8 (k=2): KILLS g >=   24 (vs General g >=     106:   4.42x sharper!) | bern=0.6296 < 1
+    m=12 (k=3): KILLS g >=   47 (vs General g >=     679:  14.45x sharper!) | bern=0.6998 < 1
+    m=16 (k=4): KILLS g >=   83 (vs General g >=   4,295:  51.75x sharper!) | bern=0.7854 < 1
+    m=24 (k=6): KILLS g >=  232 (vs General g >= 171,136: 737.66x sharper!) | bern=0.9923 < 1
+  Mandatory Z_(2) q-spaced falsifications: (q=3,m=6,g=18) odd/odd (91b/86b) & (q=4,m=8,g=24) odd/odd (124b/118b)!
+
+[KA2B] Backward tNAF_6 (v<=12) & tNAF_3 W<=3 (v<=6) Giant-100-digit Audits: tNAF_6:1,016h/0v | tNAF_3 W<=3:5,489h/0v!
+  3x+1 BWD tNAF_6 W<=2 (C=15,L=8, v<=12!): 1,181,222 st, 231,569 ed, STRICT DAG (rank OK!), max=105 => max s_{tNAF6} >= 3 (3x-1: non_dag=3,804!)
+  3x+1 BWD tNAF_3 W<=3 (C= 9,L=5, v<= 4 ):   144,026 st,  16,213 ed, STRICT DAG (rank OK!), max= 63 => max s_{tNAF3} >= 4 (3x-1: non_dag=487!)
+  3x+1 BWD tNAF_3 W<=3 (C=10,L=5, v<= 6 ):   187,928 st,  20,103 ed, STRICT DAG (rank OK!), max= 68 => max s_{tNAF3} >= 4 (3x-1: non_dag=487!)
+
+[KA3] PILLAR 3 — Complete Explicit Closed-Form Quantitative 2-Step Poincare Spectral Gap for ALL 3D (n, z, d)
+----------------------------------------------------------------------------------------------
+  p=3, M= 5, L'=2: xi!=0 (L'-indep!) 0.85555 <= 0.99556 < 1 | xi=0,eta!=0 0.80650 <= 0.99556 < 1
+  p=3, M= 5, L'=3: xi!=0 (L'-indep!) 0.92061 <= 0.99556 < 1 | xi=0,eta!=0 0.77936 <= 0.99667 < 1
+  p=3, M= 7, L'=2: xi!=0 (L'-indep!) 0.88149 <= 0.99758 < 1 | xi=0,eta!=0 0.84264 <= 0.99758 < 1
+  p=3, M= 7, L'=3: xi!=0 (L'-indep!) 0.88149 <= 0.99758 < 1 | xi=0,eta!=0 0.84264 <= 0.99819 < 1
+  p=3, M=11, L'=5: xi!=0 (L'-indep!) 0.95554 <= 0.99898 < 1 | xi=0,eta!=0 0.84546 <= 0.99965 < 1
+  p=3, M=25, L'=3: xi!=0 (L'-indep!) 0.97076 <= 0.99980 < 1 | xi=0,eta!=0 0.89518 <= 0.99985 < 1
+  p=3, M=35, L'=5: xi!=0 (L'-indep!) 0.98499 <= 0.99990 < 1 | xi=0,eta!=0 0.90696 <= 0.99996 < 1
+  p=5, M= 7, L'=3: xi!=0 (L'-indep!) 0.91647 <= 0.99791 < 1 | xi=0,eta!=0 0.88543 <= 0.99843 < 1
+  p=5, M=13, L'=2: xi!=0 (L'-indep!) 0.95305 <= 0.99936 < 1 | xi=0,eta!=0 0.94170 <= 0.99936 < 1
+  p=7, M= 5, L'=4: xi!=0 (L'-indep!) 0.94873 <= 0.99672 < 1 | xi=0,eta!=0 0.89500 <= 0.99836 < 1
+
+==============================================================================================
+REPORT KA COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.10s (< 15.0s)
+==============================================================================================

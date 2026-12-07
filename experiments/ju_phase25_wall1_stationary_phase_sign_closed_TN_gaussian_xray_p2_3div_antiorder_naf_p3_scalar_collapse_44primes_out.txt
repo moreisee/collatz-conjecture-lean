@@ -1,0 +1,43 @@
+==========================================================================================
+REPORT JU (§11.285) — PHASE 25 PURE 3-PILLAR FRONTIER
+==========================================================================================
+
+[JU1] PILLAR 1 — Stationary-Phase Sign Law, Closed-Form |T_N|, Gaussian Flatness, & N=3..8 X-Ray Audit
+------------------------------------------------------------------------------------------
+  [JU1A] N=4, p=0.1: sgn_err=1.82e-14 | |T_N| closed_err=6.88e-15 | row||T_N||_2^2==0.05245 (spread=3.9e-15 <= p/(2-p)=0.05263)
+  [JU1A] N=4, p=0.5: sgn_err=1.82e-14 | |T_N| closed_err=9.57e-15 | row||T_N||_2^2==0.33333 (spread=8.6e-15 <= p/(2-p)=0.33333)
+  [JU1A] Universal m= 5, N=3 (500x400=200,000 entries): |J_pp|^2 == 1/400 (err=1.89e-15) | J^*J=5/4 I (err=2.22e-14)
+  [JU1A] Universal m=11, N=2 (1210x1100=1,331,000 entries): |J_pp|^2 == 1/1100 (err=1.76e-15) | J^*J=11/10 I (err=2.86e-14)
+
+[JU1B] Actual Syracuse c_N|_prim Complex-Gaussian Flatness (N=9, d=13,122) & N=3..8 2-Step Norm X-Ray Audit:
+  SHIFT p=0.5 (N=9, d=13,122): L1_flat=0.8826 (CN=0.8862) | PR=0.4835 (CN=0.5000) | ||c||_inf*sqrt(d)/||c||_2=2.95 (sqrt(log d)=3.08)
+  TRUE  p=0.1 (N=9, d=13,122): L1_flat=0.8849 (CN=0.8862) | PR=0.4932 (CN=0.5000) | ||c||_inf*sqrt(d)/||c||_2=3.09 (sqrt(log d)=3.08)
+  TRUE  p=0.3 (N=9, d=13,122): L1_flat=0.8853 (CN=0.8862) | PR=0.5011 (CN=0.5000) | ||c||_inf*sqrt(d)/||c||_2=3.08 (sqrt(log d)=3.08)
+  TRUE  p=0.5 (N=9, d=13,122): L1_flat=0.8767 (CN=0.8862) | PR=0.4642 (CN=0.5000) | ||c||_inf*sqrt(d)/||c||_2=2.98 (sqrt(log d)=3.08)
+  V>=2  p=0.5 (N=9, d=13,122): L1_flat=0.8899 (CN=0.8862) | PR=0.5057 (CN=0.5000) | ||c||_inf*sqrt(d)/||c||_2=3.15 (sqrt(log d)=3.08)
+  Brutal X-Ray Audit TRUE p=0.1 ||D_{N+1} U_N D_N||_2 (N=3..8): [(3, 0.4225), (4, 0.4976), (5, 0.5678), (6, 0.5747), (7, 0.5955), (8, 0.6161)]
+  Brutal X-Ray Audit TRUE p=0.3 ||D_{N+1} U_N D_N||_2 (N=3..8): [(3, 0.9664), (4, 0.9602), (5, 1.0097), (6, 1.0509), (7, 1.0666), (8, 1.0994)]
+
+[JU2] PILLAR 2 — 3|gcd(S,K) General Anti-Order Kill & NAF (Signed-Binary) Strict-DAG World Record
+------------------------------------------------------------------------------------------
+[JU2A] 4-Line 3|gcd(S,K) General 4-Param Anti-Order (a_1 >= s, b_1 <= b_0) Kill:
+  Verified 42,920/42,920 (100.00%): Case 1 (s<=2r, M_1<Q_3): 33,240 | Case 2 (s>=2r+1, M_1<D): 9,680!
+  Mandatory Z_(2) falsification (a=(2,4), b=(4,2), 3|gcd(12,6), a_1=s=4): odd Z_(2) cycle x_0=4565/3367, x_1=905/3367!
+
+[JU2B] NAF (Minimum Signed-Binary Weight s_NAF, ∀ v_j >= 1!) Giant-180-bit Audit (C=6,L=3): 3,545h/0v!
+  3x+1 FWD s_NAF<=3 (C=6,L=3, ∀v>=1)      :    110 st,    50 ed, STRICT DAG (rank OK!), max= 7 => max s_NAF >= 4
+  3x+1 FWD s_NAF<=4 (C=6,L=3, ∀v>=1)      :  1,110 st,   326 ed, STRICT DAG (rank OK!), max=20 => max s_NAF >= 5
+  3x+1 FWD s_NAF<=5 (C=6,L=3, ∀v>=1)      : 11,110 st, 3,456 ed, STRICT DAG (rank OK!), max=53 => max s_NAF >= 6
+  3x-1 FWD s_NAF<=4 [{5,7}&{17..91}!]     :  1,110 st,   326 ed, non_dag= 9 (CAUGHT BOTH 3x-1 CYCLES!)
+
+[JU3] PILLAR 3 — Exact (p-1)M -> M Scalar Quotient Collapse & 44-Prime B_3(1) Atlas (q <= 199)
+------------------------------------------------------------------------------------------
+[JU3A] Exact (p-1)M -> M Scalar Quotient Collapse & Universal p/(p+1) Floor VERIFIED 7/7 (max_err=1.11e-15)!
+[JU3B] Complete 44-Prime 2D Expander Atlas on B_3(1) (ALL primes 5 <= q <= 199):
+  ALL 44 primes strictly in [0.77365 (q=29), 0.87397 (q=7)] | 2D_z!=0 > 1D_n at 16/44 primes!
+  Top-5 gaps (ALL small-ord_q(2) primes!): [(7, 'ord=3', 0.87397), (127, 'ord=7', 0.86561), (31, 'ord=5', 0.85212), (5, 'ord=4', 0.85016), (73, 'ord=9', 0.8453)]
+  Bot-5 gaps (near 3/4=0.75000 floor!)   : [(29, 'ord=28', 0.77365), (53, 'ord=52', 0.7758), (19, 'ord=18', 0.77886), (139, 'ord=138', 0.78061), (13, 'ord=12', 0.78185)]
+
+==========================================================================================
+REPORT JU COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.83s (< 15.0s)
+==========================================================================================

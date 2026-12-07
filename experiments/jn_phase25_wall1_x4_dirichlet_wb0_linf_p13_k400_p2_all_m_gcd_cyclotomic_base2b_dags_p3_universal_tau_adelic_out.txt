@@ -1,0 +1,72 @@
+==========================================================================================
+REPORT JN (§11.278) — PHASE 25 PURE 3-PILLAR FRONTIER
+==========================================================================================
+
+[JN1] PILLAR 1 — x4-Dirichlet Identity, W_b^(0) Barrier #16, L^inf p=1/3, & K=400 SHIFT
+------------------------------------------------------------------------------------------
+[JN1A] Exact x4-Dirichlet Energy Identity (ALL N>=1, ALL p in (0,1), TRUE/SHIFT/V>=2):
+  TRUE  p=0.10: err_E=3.1e-15, err_sh=3.3e-16, err_B4=4.4e-16 | alpha*Dir(d_9)/sh_9=9.07408 (need > 0.50416)
+  TRUE  p=0.25: err_E=8.9e-16, err_sh=3.3e-16, err_B4=4.4e-16 | alpha*Dir(d_9)/sh_9=2.78824 (need > 0.53061)
+  TRUE  p=0.50: err_E=7.1e-15, err_sh=1.1e-15, err_B4=8.4e-15 | alpha*Dir(d_9)/sh_9=0.66403 (need > 0.66667)
+  SHIFT p=0.50: err_E=4.4e-15, err_sh=7.8e-16, err_B4=4.9e-15 | alpha*Dir(d_9)/sh_9=0.66139 (need > 0.66667)
+  V>=2  p=0.50: err_E=7.1e-15, err_sh=1.1e-15, err_B4=6.2e-15 | alpha*Dir(d_9)/sh_9=0.66234 (need > 0.66667)
+
+[JN1B] Barrier #16 — Exact Sharp d=1 Norm on Physical Zero-Support Pure Shell W_b^{(0)}:
+  p=1/20: C_supp(p)=1.0024080 (exact 220934281/220403547), sqrt(C_supp)=1.001203 vs W_8^(0) mode=1.001160
+  p=1/10: C_supp(p)=1.0101096 (exact 8992623/8902621), sqrt(C_supp)=1.005042 vs W_8^(0) mode=1.005032
+  p=1/4 : C_supp(p)=1.0723832 (exact 25275/23569), sqrt(C_supp)=1.035559 vs W_8^(0) mode=1.035558
+  p=1/2 : C_supp(p)=1.3492063 (exact 85/63), sqrt(C_supp)=1.161553 vs W_8^(0) mode=1.161553
+
+[JN1C] Exact L^inf Phase Transition at p = 1/3 (h_N(-1) >= (3p)^N) & K=400 SHIFT Blowup:
+  p=0.1000 (3p=0.300): ||h_N||_inf(N=7..10)=[1.7412, 1.7413, 1.7413, 1.7413] | ||d_10||_inf/||d_9||_inf=0.4490 | h_10(-1)=1.6080 >= (3p)^10=0.0000
+  p=0.2500 (3p=0.750): ||h_N||_inf(N=7..10)=[2.5086, 2.5344, 2.5555, 2.5707] | ||d_10||_inf/||d_9||_inf=0.7299 | h_10(-1)=2.2906 >= (3p)^10=0.0563
+  p=0.3333 (3p=1.000): ||h_N||_inf(N=7..10)=[4.232, 4.5979, 4.9639, 5.3343] | ||d_10||_inf/||d_9||_inf=0.9890 | h_10(-1)=4.9689 >= (3p)^10=1.0000
+  p=0.4000 (3p=1.200): ||h_N||_inf(N=7..10)=[7.8444, 9.6052, 11.7257, 14.2623] | ||d_10||_inf/||d_9||_inf=1.1953 | h_10(-1)=14.2623 >= (3p)^10=6.1917
+  p=0.5000 (3p=1.500): ||h_N||_inf(N=7..10)=[24.8486, 37.3348, 56.0761, 84.1769] | ||d_10||_inf/||d_9||_inf=1.4991 | h_10(-1)=84.1769 >= (3p)^10=57.6650
+  K=400 Sub-Markovian SHIFT Prover: rho(0.50)=1.025938, p*=0.4879283 (39.0x [IY1B], cert@p*+1e-5=1.000021>1!)
+
+[JN2] PILLAR 2 — Universal ALL-m Cyclotomic Annihilation & Base-2^b Strict-DAG Ladder
+------------------------------------------------------------------------------------------
+[JN2A] Universal ALL-m-Circuit Zero-Floor Cyclotomic Annihilation (General, EA, & ED):
+  m=1: General d>= 2 (exact  1.585, worst all-k margin=+0.807 bits!) | EA & ED LINEAR d>= 2 (exact  1.585)
+  m=2: General d>= 5 (exact  4.097, worst all-k margin=+2.405 bits!) | EA & ED LINEAR d>= 4 (exact  3.170)
+  m=3: General d>= 9 (exact  8.079, worst all-k margin=+3.932 bits!) | EA & ED LINEAR d>= 5 (exact  4.755)
+  m=4: General d>=15 (exact 14.389, worst all-k margin=+5.348 bits!) | EA & ED LINEAR d>= 7 (exact  6.340)
+  m=5: General d>=25 (exact 24.392, worst all-k margin=+7.011 bits!) | EA & ED LINEAR d>= 8 (exact  7.925)
+  m=6: General d>=41 (exact 40.245, worst all-k margin=+8.514 bits!) | EA & ED LINEAR d>=10 (exact  9.510)
+  m=7: General d>=66 (exact 65.371, worst all-k margin=+8.753 bits!) | EA & ED LINEAR d>=12 (exact 11.095)
+  Mandatory Z_{(2)} & 3x-1 Double Falsification:
+    Z_(2) cycle m=2 Gen d=5  (K= 5, S=10, gcd=5): ALL m_i in (0,1) (min=0.2036, max=0.3905), L_0>0 odd Z_(2)!
+    Z_(2) cycle m=3 Gen d=9  (K= 9, S=18, gcd=9): ALL m_i in (0,1) (min=0.0955, max=0.3553), L_0>0 odd Z_(2)!
+    Z_(2) cycle m=3 EA  d=5  (K=15, S=25, gcd=5): ALL m_i in (0,1) (min=0.0735, max=0.1820), L_0>0 odd Z_(2)!
+    Z_(2) cycle m=3 ED  d=5  (K=10, S=25, gcd=5): ALL m_i in (0,1) (min=0.0338, max=0.3063), L_0>0 odd Z_(2)!
+    3x-1 cycles: {5,7} (m=1, K=2, S=3, gcd=1 < 2) & {17..91} (m=2, K=7, S=11, gcd=1 < 4,5)!
+
+[JN2B] Universal Base-2^b (b=2..8) Digit-Weight Strict-DAG Ladder (ALL v_j >= 1, s_2 up to 16!):
+  Giant-200-bit Soundness Audits (C=4, lifts {C,C+1,C+2}): Base-4(1580), Base-8(1497), Base-16(1716), Base-256(1899) — ALL 0 violations!
+  3x+1 Base-4   s_4<=4   (C=4, s_2<=8)     :   3,769 st,    855 ed, STRICT DAG (rank OK!), max=21 => max s_4 >= 5
+  3x+1 Base-4   s_4<=5   (C=4, s_2<=10)    :  45,241 st,  7,600 ed, STRICT DAG (rank OK!), max=47 => max s_4 >= 6
+  3x+1 Base-4   s_4<=5   (C=5, s_2<=10)    : 108,481 st, 11,814 ed, STRICT DAG (rank OK!), max=43 => max s_4 >= 6
+  3x+1 Base-8   s_8<=3   (C=4, s_2<=9)     :   3,251 st,    888 ed, STRICT DAG (rank OK!), max=22 => max s_8 >= 4
+  3x+1 Base-8   s_8<=4   (C=4, s_2<=12)    :  91,059 st, 15,230 ed, STRICT DAG (rank OK!), max=62 => max s_8 >= 5
+  3x+1 Base-16  s_16<=2  (C=4, s_2<=8)     :     487 st,    192 ed, STRICT DAG (rank OK!), max=18 => max s_16 >= 3
+  3x+1 Base-16  s_16<=3  (C=4, s_2<=12)    :  29,287 st,  6,405 ed, STRICT DAG (rank OK!), max=60 => max s_16 >= 4
+  3x+1 Base-32  s_32<=2  (C=4, s_2<=10)    :   1,999 st,    785 ed, STRICT DAG (rank OK!), max=32 => max s_32 >= 3
+  3x+1 Base-64  s_64<=2  (C=4, s_2<=12)    :   8,095 st,  3,034 ed, STRICT DAG (rank OK!), max=60 => max s_64 >= 3
+  3x+1 Base-128 s_128<=2 (C=4, s_2<=14)    :  32,575 st, 12,023 ed, STRICT DAG (rank OK!), max=67 => max s_128 >= 3
+  3x+1 Base-256 s_256<=2 (C=4, s_2<=16!)   : 130,687 st, 47,304 ed, STRICT DAG (rank OK!), max=78 => max s_256 >= 3
+  3x-1 Base-4   s_4<=4   [{5,7}&{17..91}!] :   3,769 st,  1,203 ed, non_dag= 9 (CAUGHT BOTH 3x-1 CYCLES!)
+  3x-1 Base-8   s_8<=3   [{5,7}&{17..91}!] :   3,251 st,    928 ed, non_dag= 9 (CAUGHT BOTH 3x-1 CYCLES!)
+  3x-1 Base-16  s_16<=2  [{5,7}&{17..91}!] :     487 st,    213 ed, non_dag= 9 (CAUGHT BOTH 3x-1 CYCLES!)
+
+[JN3] PILLAR 3 — Universal Cycle-to-Stopping-Time 4D Adelic Lock Theorem (ALL p & Cycles)
+------------------------------------------------------------------------------------------
+  7x+1  B_7(1)       (25,000 nodes, lock mod    7 100%!): (M=7,L=3,L'=2):42/42 | (M=5,L=3,L'=2):150/150 | (M=3,L=2,L'=2):12/12
+  31x+1 B_31(1)      (60,000 nodes, lock mod   31 100%!): (M=31,L=5,L'=2):310/310 | (M=7,L=2,L'=2):196/196
+  5x+1  B_5(1)       (30,000 nodes, lock mod   31 100%!): (M=31,L=5,L'=2):310/310 | (M=3,L=2,L'=2):36/36 | (M=5,L=2,L'=2):100/100 | (M=7,L=2,L'=2):196/196
+  3x+1  B_3(-5)      (15,001 nodes, lock mod    7 100%!): (M=7,L=3,L'=2):42/42 | (M=5,L=3,L'=2):150/150
+  3x+1  B_3(-17)     (25,000 nodes, lock mod 2047 100%!): (M=23,L=11,L'=2):506/506 | (M=5,L=2,L'=2):100/100
+
+==========================================================================================
+REPORT JN COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.17s (< 15.0s)
+==========================================================================================

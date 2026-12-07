@@ -1,0 +1,61 @@
+==============================================================================================
+REPORT JY (§11.289) — PHASE 25 PURE 3-PILLAR FRONTIER
+==============================================================================================
+
+[JY1] PILLAR 1 — Exact 2-Step Frobenius Energy-Decoupling & Multi-Step Bulk Compression
+----------------------------------------------------------------------------------------------
+[JY1A] Exact 2-Step Frobenius Identity ||T_{N+1}(p) T_N(p)||_F^2 / d_N == W_bar_prim(N)*W_bar_prim(N+1):
+  p=0.3 (Lam^2=0.28027682): N=2:0.24387890 (err=5.83e-16) | N=3:0.27981967 (err=1.28e-15) | N=4:0.28027682 (err=1.67e-16)
+  p=0.5 (Lam^2=1.00000000): N=2:0.98413467 (err=7.77e-16) | N=3:0.99999619 (err=1.44e-15) | N=4:1.00000000 (err=2.22e-16)
+  p=0.7 (Lam^2=2.60946746): N=2:2.60756377 (err=1.33e-15) | N=3:2.60946745 (err=1.78e-15) | N=4:2.60946746 (err=4.44e-16)
+
+[JY1B] Multi-Step Singular Bulk Compression of T_{N+d-1}(p) ... T_N(p):
+  p=0.5 (sqrtLam=1.0000) 1-step T_4         (d=54): [0.7747, 1.2893] | med=0.9437 | rms=1.0000 | frac>1=0.407
+  p=0.5 (sqrtLam=1.0000) 2-step T_5 T_4     (d=54): [0.8514, 1.1582] | med=0.9690 | rms=1.0000 | frac>1=0.407
+  p=0.5 (sqrtLam=1.0000) 3-step T_5 T_4 T_3 (d=18): [0.8944, 1.1102] | med=0.9761 | rms=1.0000 | frac>1=0.389
+  p=0.3 (sqrtLam=0.7276) 1-step T_4         (d=54): [0.4258, 1.2367] | med=0.5740 | rms=0.7276 | frac>1=0.185
+  p=0.3 (sqrtLam=0.7276) 2-step T_5 T_4     (d=54): [0.4957, 0.9834] | med=0.6434 | rms=0.7276 | frac>1=0.000
+  p=0.3 (sqrtLam=0.7276) 3-step T_5 T_4 T_3 (d=18): [0.5492, 0.8990] | med=0.6649 | rms=0.7270 | frac>1=0.000
+
+[JY2] PILLAR 2 — Master Universal (m, E) Expanding-Block Theorem & Brand-New tNAF_2..5 Strict-DAGs
+----------------------------------------------------------------------------------------------
+[JY2A] 6-Line Master Universal (m, E) Expanding-Block Cyclotomic Annihilation (ZERO Ordering/Symmetry!):
+  Raney-Lemma inductive arc bound verified on 27,088 random arbitrary (m=3..6) circuits: 0 violations!
+  m=3 (ZERO ordering!): E=0:g>= 5 | E=1:g>= 7 | E=2:g>= 9
+  m=4 (ZERO ordering!): E=0:g>= 7 | E=1:g>=10 | E=2:g>=13 | E=3:g>=15
+  m=5 (ZERO ordering!): E=0:g>= 8 | E=1:g>=12 | E=2:g>=17 | E=3:g>=21 | E=4:g>=25
+  m=6 (ZERO ordering!): E=0:g>=10 | E=1:g>=15 | E=2:g>=21 | E=3:g>=28 | E=4:g>=35 | E=5:g>=41
+  COROLLARY (Alternating 2-Valley 4-circuits, ZERO ordering!): g < 10.5908 => KILLS ALL g >= 11 (vs general g >= 15)!
+  Mandatory Z_(2) falsifications: (m=4,E=1,g=10) odd/odd (55b/50b) & (m=4,alt E=2,g=11) odd/odd (60b/55b)!
+
+[JY2B] Brand-New tNAF_w Backward Strict-DAG Family Giant-100-digit Audits (4,127h/0v total!):
+  tNAF_2(v<=4):988h/0v | tNAF_3(v<=6):967h/0v | tNAF_4(v<=8):1,088h/0v | tNAF_5(v<=10):1,084h/0v
+  3x+1 BWD tNAF_2 W<=2 (C= 7,L=4, v<= 4):     110 st,     21 ed, STRICT DAG (rank OK!), max= 6 => max s_{tNAF2} >= 3 (3x-1: non_dag=5!)
+  3x+1 BWD tNAF_3 W<=2 (C= 9,L=5, v<= 6):   1,142 st,    238 ed, STRICT DAG (rank OK!), max=18 => max s_{tNAF3} >= 3 (3x-1: non_dag=43!)
+  3x+1 BWD tNAF_4 W<=2 (C=11,L=6, v<= 8):  11,690 st,  2,536 ed, STRICT DAG (rank OK!), max=59 => max s_{tNAF4} >= 3 (3x-1: non_dag=142!)
+  3x+1 BWD tNAF_5 W<=2 (C=13,L=7, v<=10): 118,178 st, 23,908 ed, STRICT DAG (rank OK!), max=70 => max s_{tNAF5} >= 3 (3x-1: non_dag=843!)
+
+[JY3] PILLAR 3 — 6-Line 2-Step Commutator Operator-Norm Theorem ((sigma^{-1} o sigma_2)(n) == n - c)
+----------------------------------------------------------------------------------------------
+  p=3, M=  5, L'=1 (UNLOCKED   ): 1D_n 2-step=0.80650 < 1 | 2D/3D 2-step=0.85555 < 1 (sqrt=0.92496)
+  p=3, M=  7, L'=1 (UNLOCKED   ): 1D_n 2-step=0.84264 < 1 | 2D/3D 2-step=0.86475 < 1 (sqrt=0.92992)
+  p=3, M= 11, L'=1 (UNLOCKED   ): 1D_n 2-step=0.84546 < 1 | 2D/3D 2-step=0.88642 < 1 (sqrt=0.94150)
+  p=3, M= 25, L'=1 (UNLOCKED   ): 1D_n 2-step=0.89536 < 1 | 2D/3D 2-step=0.97076 < 1 (sqrt=0.98527)
+  p=3, M= 49, L'=1 (UNLOCKED   ): 1D_n 2-step=0.91211 < 1 | 2D/3D 2-step=0.99232 < 1 (sqrt=0.99615)
+  p=3, M=121, L'=1 (UNLOCKED   ): 1D_n 2-step=0.94318 < 1 | 2D/3D 2-step=0.99874 < 1 (sqrt=0.99937)
+  p=3, M= 35, L'=1 (UNLOCKED   ): 1D_n 2-step=0.90699 < 1 | 2D/3D 2-step=0.98499 < 1 (sqrt=0.99247)
+  p=3, M= 55, L'=1 (UNLOCKED   ): 1D_n 2-step=0.92363 < 1 | 2D/3D 2-step=0.99390 < 1 (sqrt=0.99694)
+  p=3, M= 77, L'=1 (UNLOCKED   ): 1D_n 2-step=0.92770 < 1 | 2D/3D 2-step=0.99688 < 1 (sqrt=0.99844)
+  p=3, M=  5, L'=2 (UNLOCKED   ): 1D_n 2-step=0.80650 < 1 | 2D/3D 2-step=0.85555 < 1 (sqrt=0.92496)
+  p=3, M=  7, L'=3 (UNLOCKED   ): 1D_n 2-step=0.84264 < 1 | 2D/3D 2-step=0.86475 < 1 (sqrt=0.92992)
+  p=3, M= 35, L'=5 (UNLOCKED   ): 1D_n 2-step=0.90699 < 1 | 2D/3D 2-step=0.91589 < 1 (sqrt=0.95702)
+  p=5, M=  7, L'=1 (UNLOCKED   ): 1D_n 2-step=0.88543 < 1 | 2D/3D 2-step=0.90392 < 1 (sqrt=0.95074)
+  p=5, M= 13, L'=3 (UNLOCKED   ): 1D_n 2-step=0.94170 < 1 | 2D/3D 2-step=0.92909 < 1 (sqrt=0.96389)
+  p=7, M=  5, L'=2 (UNLOCKED   ): 1D_n 2-step=0.89500 < 1 | 2D/3D 2-step=0.92019 < 1 (sqrt=0.95927)
+  p=7, M=  3, L'=1 (LOCKED q=3): 1D_n 2-step=0.67188 < 1 STILL! | 2D_lock 2-step=1.00000 == 1.00000 (EXACT CONVERSE!)
+  p=11, M=  5, L'=1 (LOCKED q=5): 1D_n 2-step=0.80451 < 1 STILL! | 2D_lock 2-step=1.00000 == 1.00000 (EXACT CONVERSE!)
+  p=13, M=  3, L'=1 (LOCKED q=3): 1D_n 2-step=0.80102 < 1 STILL! | 2D_lock 2-step=1.00000 == 1.00000 (EXACT CONVERSE!)
+
+==============================================================================================
+REPORT JY COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.66s (< 15.0s)
+==============================================================================================

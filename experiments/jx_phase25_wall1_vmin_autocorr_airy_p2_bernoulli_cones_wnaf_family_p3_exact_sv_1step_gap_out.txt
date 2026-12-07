@@ -1,0 +1,62 @@
+==============================================================================================
+REPORT JX (§11.288) — PHASE 25 PURE 3-PILLAR FRONTIER
+==============================================================================================
+
+[JX1] PILLAR 1 — Exact N=1..14 shellL2(N) Across v_min=0..6 & m=3, N=2 Cubic Airy-Gauss Proof
+----------------------------------------------------------------------------------------------
+[JX1A] Exact N=1..14 (4.78M residues!) shellL2(N) & 4-Affine Autocorrelation A_N(1) at p=1/2:
+  v_min=0 (SHIFT): sh12=0.385268, sh14=0.398394 (d14=+0.007005) | A_12(1)/sh12=+0.027715
+  v_min=1 (TRUE ): sh12=0.468941, sh14=0.470254 (d14=+0.000639) | A_12(1)/sh12=+0.002964
+  v_min=2 (V>=2 ): sh12=0.518098, sh14=0.517090 (d14=-0.000452) | A_12(1)/sh12=-0.001424
+  v_min=3 (V>=3 ): sh12=0.532749, sh14=0.532668 (d14=+0.000251) | A_12(1)/sh12=-0.000119
+  v_min=4 (V>=4 ): sh12=0.417762, sh13=0.417699 (d13=-0.000063) | A_12(1)/sh12=-0.000346
+  v_min=5 (V>=5 ): sh12=0.397302, sh13=0.397453 (d13=+0.000151) | A_12(1)/sh12=+0.000873
+  v_min=6 (V>=6 ): sh12=0.444234, sh13=0.444269 (d13=+0.000035) | A_12(1)/sh12=+0.000243
+  SHIFT (v_min=0) is UNIQUE blowup (+0.02772, 10x-230x larger!); ALL v_min in {1..6} < 15/28 = 0.535714!
+
+[JX1B] Exact m = 3, N = 2 Cubic Airy-Gauss Sum Proof of eps_{3,2}(r) = exp(-+ i pi/6):
+  r=1: 9*dphi(s=0,1,2) == 3*r*s*(s-2) mod 9 == [0, 6, 0] => (2 + omega)/sqrt(3) == exp(-i pi/6) (err < 1e-14, all k!)
+  r=2: 9*dphi(s=0,1,2) == 3*r*s*(s-2) mod 9 == [0, 3, 0] => (2 + omega)/sqrt(3) == exp(+i pi/6) (err < 1e-14, all k!)
+
+[JX2] PILLAR 2 — 5-Line Bernoulli (-1-Bit) General 2-/3-Circuit Cones & Brand-New w-NAF Strict-DAGs
+----------------------------------------------------------------------------------------------
+[JX2A] 5-Line Bernoulli (-1-Bit Bonus) Sharpening for General (ZERO Ordering!) 2- & 3-Circuits:
+  General 4|gcd(S,K) 2-circuits (ZERO ordering!): 100% KILLED for ALL r <= 26 (K <= 104) & ZERO int sols at r=27 (K<=108)!
+  ALL r >= 1 (ALL K >= 1): Anti-Order 100% KILLED; Same-Order trapped in TWO-SIDED CONE a_max/a_min in (1.52372, 1.68836)!
+  General 8|gcd(S,K) 3-circuits (ZERO ordering!): 100% KILLED for ALL r <= 91 (K <= 728) via -1.415-bit Bernoulli bonus!
+  Mandatory Z_(2) falsifications (r=3, 4|gcd(20,12)): a_max/a_min=1.40 (x0=3957361/517135) & 2.00 (x0=528125/103427) odd/odd!
+
+[JX2B] Brand-New w-NAF Strict-DAG Family Giant-150-bit Soundness Audits (14,237h/0v total!):
+  wNAF_3 W<=3 (C=8,L=4): 3,355h/0v | W<=2: w=4:1,612h/0v w=5:1,935h/0v w=6:1,738h/0v w=7:1,908h/0v w=8:1,839h/0v w=9:1,850h/0v
+  3x+1 wNAF_3 W<=3 (C= 8,L= 4, ∀v>=1):   1,201 st,     637 ed, STRICT DAG (rank OK!), max=19 => max s_{wNAF3} >= 4 (3x-1: non_dag=9!)
+  3x+1 wNAF_4 W<=2 (C=10,L= 5, ∀v>=1):     227 st,     109 ed, STRICT DAG (rank OK!), max=11 => max s_{wNAF4} >= 3 (3x-1: non_dag=9!)
+  3x+1 wNAF_5 W<=2 (C=12,L= 6, ∀v>=1):   1,031 st,     564 ed, STRICT DAG (rank OK!), max=22 => max s_{wNAF5} >= 3 (3x-1: non_dag=9!)
+  3x+1 wNAF_6 W<=2 (C=14,L= 7, ∀v>=1):   4,623 st,   2,245 ed, STRICT DAG (rank OK!), max=56 => max s_{wNAF6} >= 3 (3x-1: non_dag=9!)
+  3x+1 wNAF_7 W<=2 (C=16,L= 8, ∀v>=1):  20,511 st,   9,968 ed, STRICT DAG (rank OK!), max=65 => max s_{wNAF7} >= 3 (3x-1: non_dag=9!)
+  3x+1 wNAF_8 W<=2 (C=18,L= 9, ∀v>=1):  90,175 st,  41,313 ed, STRICT DAG (rank OK!), max=71 => max s_{wNAF8} >= 3 (3x-1: non_dag=9!)
+  3x+1 wNAF_9 W<=2 (C=20,L=10, ∀v>=1): 393,343 st, 176,316 ed, STRICT DAG (rank OK!), max=95 => max s_{wNAF9} >= 3 (3x-1: non_dag=9!)
+
+[JX3] PILLAR 3 — 3-Line Exact Singular-Value Theorem for C_{p,M}(phi) & Base-3 Wieferich Audit
+----------------------------------------------------------------------------------------------
+[JX3A] Exact Identity C(phi)* C(phi) == (1 + 1/p^2) I + (phi/p) U_sigma + (phi_bar/p) U_sigma*:
+  p=3, M=  5 (sigma cycs=[1, 4]      ): sv_err=2.22e-16 | rho=0.81712 <= L-UB=0.97706 <= 1-UB=0.99078 < 1
+  p=3, M=  7 (sigma cycs=[1, 6]      ): sv_err=2.22e-16 | rho=0.87397 <= L-UB=0.99024 <= 1-UB=0.99790 < 1
+  p=3, M= 11 (sigma cycs=[1, 5]      ): sv_err=8.88e-16 | rho=0.79498 <= L-UB=0.98660 <= 1-UB=0.99878 < 1
+  p=3, M= 13 (sigma cycs=[1, 3]      ): sv_err=4.44e-16 | rho=0.78013 <= L-UB=0.96355 <= 1-UB=0.99757 < 1
+  p=3, M= 25 (sigma cycs=[1, 4, 20]  ): sv_err=8.88e-16 | rho=0.77746 <= L-UB=0.99908 <= 1-UB=0.99963 < 1
+  p=3, M= 49 (sigma cycs=[1, 6, 42]  ): sv_err=4.44e-16 | rho=0.77546 <= L-UB=0.99980 <= 1-UB=0.99996 < 1
+  p=3, M=121 (sigma cycs=[1, 5]      ): sv_err=8.88e-16 | rho=0.81117 <= L-UB=0.98770 <= 1-UB=0.99999 < 1
+  p=5, M=  7 (sigma cycs=[1, 6]      ): sv_err=2.22e-16 | rho=0.91405 <= L-UB=0.99279 <= 1-UB=0.99845 < 1
+  p=5, M= 11 (sigma cycs=[1, 5]      ): sv_err=4.44e-16 | rho=0.85857 <= L-UB=0.99011 <= 1-UB=0.99909 < 1
+  p=7, M=  5 (sigma cycs=[1, 4]      ): sv_err=1.11e-16 | rho=0.90663 <= L-UB=0.98673 <= 1-UB=0.99463 < 1
+  p=7, M= 11 (sigma cycs=[1, 10]     ): sv_err=2.22e-16 | rho=0.88789 <= L-UB=0.99804 <= 1-UB=0.99982 < 1
+  p=7, M=  3 (sigma cycs=[3]         ): sv_err=4.44e-16 | LOCKED (ell=q => ub1==1.00000!)
+
+[JX3B] Base-3 Wieferich Resonance Audit at q = 11 (3^5 == 1 mod 121 vs non-Wieferich p = 5, 7):
+  p=3 (WIEFERICH!, ord_11= 5, ord_121=  5): 2D_prim(11)=0.79498 -> 2D_prim(121)=0.81117 (delta=+0.01618)
+  p=5 (non-Wief , ord_11= 5, ord_121= 55): 2D_prim(11)=0.85857 -> 2D_prim(121)=0.84544 (delta=-0.01313)
+  p=7 (non-Wief , ord_11=10, ord_121=110): 2D_prim(11)=0.88789 -> 2D_prim(121)=0.88058 (delta=-0.00731)
+
+==============================================================================================
+REPORT JX COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.60s (< 15.0s)
+==============================================================================================

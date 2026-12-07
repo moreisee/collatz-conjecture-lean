@@ -1,0 +1,52 @@
+==========================================================================================
+REPORT JT (§11.284) — PHASE 25 PURE 3-PILLAR FRONTIER
+==========================================================================================
+
+[JT1] PILLAR 1 — 3-Adic Jacobi-Hadamard Polar Decomposition & Universal (m, p) Phase Diagram
+------------------------------------------------------------------------------------------
+[JT1A] Exact Flat 3-Adic Jacobi-Hadamard Matrix J_{N+1}^{pp} (N=1..5) & Polar Decomposition T_N(p) = U_N(p) D_N(p):
+  N=1 (  6x  4): leak=(7.0e-16,1.2e-15) | |J_pp|^2 == 1/4   (err=6.7e-16) | J^*J=3/2 I (err=8.9e-16)
+  N=2 ( 18x 12): leak=(4.1e-15,4.1e-15) | |J_pp|^2 == 1/12  (err=1.5e-15) | J^*J=3/2 I (err=3.6e-15)
+  N=3 ( 54x 36): leak=(7.7e-15,8.8e-15) | |J_pp|^2 == 1/36  (err=1.8e-15) | J^*J=3/2 I (err=7.5e-15)
+  N=4 (162x108): leak=(1.3e-14,1.4e-14) | |J_pp|^2 == 1/108 (err=2.2e-15) | J^*J=3/2 I (err=1.5e-14)
+  N=5 (486x324): leak=(2.8e-14,8.0e-14) | |J_pp|^2 == 1/324 (err=3.4e-15) | J^*J=3/2 I (err=2.7e-14)
+  Polar Decomp (v_min=1, p=0.5, N=1..5): ||T c_{N-1}-c_N||_inf=9.09e-15 | ||U^*U-I||=8.88e-15 | |U|<=3^(-N/2) OK!
+  Polar Decomp (v_min=0, p=0.3, N=1..5): ||T c_{N-1}-c_N||_inf=7.06e-16 | ||U^*U-I||=1.21e-14 | |U|<=3^(-N/2) OK!
+
+[JT1B] Universal (m, p) L^q(Z_m) Phase Diagram (p_2(m) = 2/(m+1) vs p_ent(m): H(Geom(p)) = log m):
+  m=  3: p_2(m)=0.500000 | p_ent(m)=0.609090 | p_ent/p_2=1.21818 -> e/2=1.35914
+  m=  5: p_2(m)=0.333333 | p_ent(m)=0.423346 | p_ent/p_2=1.27004 -> e/2=1.35914
+  m=  7: p_2(m)=0.250000 | p_ent(m)=0.323481 | p_ent/p_2=1.29393 -> e/2=1.35914
+  m=  9: p_2(m)=0.200000 | p_ent(m)=0.261540 | p_ent/p_2=1.30770 -> e/2=1.35914
+  m= 11: p_2(m)=0.166667 | p_ent(m)=0.219444 | p_ent/p_2=1.31666 -> e/2=1.35914
+  m= 31: p_2(m)=0.062500 | p_ent(m)=0.083978 | p_ent/p_2=1.34364 -> e/2=1.35914
+  m=101: p_2(m)=0.019608 | p_ent(m)=0.026556 | p_ent/p_2=1.35433 -> e/2=1.35914
+
+[JT2] PILLAR 2 — 4|gcd(S,K) Anti-Order Total Kill & Backward Signed Base-81 Strict-DAGs (v<=8!)
+------------------------------------------------------------------------------------------
+[JT2A] 4-Line 100% TOTAL UNCONDITIONAL KILL of ALL 4|gcd(S,K) Anti-Order 2-Circuits (a_0<=a_1, b_1<=b_0):
+  Verified 121,791/121,791 (100.00%): Case 1 (s<=2r, M_1<Q_4): 76,578 | Case 2 (s>=2r+1, M_1<D): 45,213!
+  Mandatory Z_(2) falsification (a=(3,5), b=(5,3), 4|gcd(16,8)): odd Z_(2) cycle x_0=58633/58975, x_1=10561/58975!
+  Brutal Same-Order LP Audit: r=40, s=64, a=(62,98), b=(1,95) has M_0/Q_4=1.68, M_1/Q_4=1.01 >= 1 (caught!)
+
+[JT2B] Signed Base-81 Giant-100-digit Soundness Audits (C=3, L=2): v<=4:1,391h/0v, v<=6:1,368h/0v, v<=8:1,379h/0v!
+  3x+1 BWD {1..4} s_{S81}<=2 (C=3,L=2)         : 6,492 st, 1,252 ed, STRICT DAG (rank OK!), max=50 => max s_{S81} >= 3
+  3x+1 BWD {1..6} s_{S81}<=2 (C=3,L=2)         : 6,492 st, 1,310 ed, STRICT DAG (rank OK!), max=56 => max s_{S81} >= 3
+  3x+1 BWD {1..8} s_{S81}<=2 (C=3,L=2, v<=8!)  : 6,492 st, 1,330 ed, STRICT DAG (rank OK!), max=56 => max s_{S81} >= 3
+  3x-1 BWD {1..4} s_{S81}<=2 [{5,7}&{17..91}!] : 6,492 st, 1,252 ed, non_dag=129 (CAUGHT BOTH 3x-1 CYCLES!)
+
+[JT3] PILLAR 3 — Complete 3D (n, z, d) Lock Classification & Exact 3D q -> q^2 Tower Invariance
+------------------------------------------------------------------------------------------
+  3x+1 B_3(1) [c=3]   : q=5:(0.8502,0.8502) | q=7:(0.8740,0.8877) | q=11:(0.7972,0.7952) | q=13:(0.7914,0.7818)
+  3x+1 B_3(-5)[c=7]   : q=5:(0.8502,0.8502) | q=7:(1.0000,1.0000)[LOCKED] | q=11:(0.7972,0.7952)
+  5x+1 B_5(1) [c=31]  : q=3:(0.9280,0.9372) | q=7:(0.9237,0.9237) | q=31:(1.0000,1.0000)[LOCKED]
+  7x+1 B_7(1) [c=7]   : q=3:(1.0000,1.0000)[LOCKED] | q=5:(0.9094,0.9179) | q=11:(0.8943,0.8943)
+  Complete 3D Lock Classification: 26/26 exact match with q|(p-1)*c_add (ZERO new d-locks -> B_3(1) UNIQUE!)
+  3D Tower Invariance B_3(1) 5->25 (L'=2): gap(5)=0.85016 == gap(25)=0.85016 (diff=9.99e-16!)
+  3D Tower Invariance B_3(1) 5->25 (L'=3): gap(5)=0.85016 == gap(25)=0.85016 (diff=5.55e-16!)
+  3D Tower Invariance B_3(1) 7->49 (L'=2): gap(7)=0.87397 == gap(49)=0.87397 (diff=1.33e-15!)
+  3D Tower Invariance B_3(1) 7->49 (L'=3): gap(7)=0.88770 == gap(49)=0.88770 (diff=1.11e-16!)
+
+==========================================================================================
+REPORT JT COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 0.65s (< 15.0s)
+==========================================================================================

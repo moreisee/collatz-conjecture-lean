@@ -1,0 +1,70 @@
+==============================================================================================
+REPORT KC (§11.293) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KC1] PILLAR 1 — Equi-Diagonal Isometry L^2->L^inf Dispersion, 4-Step Destructive Interference, & N=14 Pinning
+----------------------------------------------------------------------------------------------
+[KC1A] Exact Equi-Diagonal Isometry (U_N^* U_N == I & diag(U_N U_N^*) == 1/3 I) & Closed-Form ||T_N||_{2->inf}:
+  p=0.3: iso_err=8.3e-15, rowU_err=5.2e-15, rowT_err=3.2e-15
+    Frob/prodW: 2-step=1.00000000 | 3-step=0.977483 < 1 | 4-step=0.967528 < 3-step (DEEPENING!)
+    ||P_d||_{2->inf} / sqrt(prodW / 3^d): d=1:1.000000 d=2:1.37213 d=3:1.39904 d=4:1.79286
+  p=0.5: iso_err=8.1e-15, rowU_err=4.3e-15, rowT_err=3.9e-15
+    Frob/prodW: 2-step=1.00000000 | 3-step=0.998755 < 1 | 4-step=0.997821 < 3-step (DEEPENING!)
+    ||P_d||_{2->inf} / sqrt(prodW / 3^d): d=1:1.000000 d=2:1.15627 d=3:1.26201 d=4:1.49552
+  p=0.7: iso_err=8.5e-15, rowU_err=2.9e-15, rowT_err=4.6e-15
+    Frob/prodW: 2-step=1.00000000 | 3-step=0.999990 < 1 | 4-step=0.999980 < 3-step (DEEPENING!)
+    ||P_d||_{2->inf} / sqrt(prodW / 3^d): d=1:1.000000 d=2:1.02564 d=3:1.09813 d=4:1.22363
+
+[KC1B] Direct N = 1..14 (3^{14} = 4,782,969) Subcritical SHIFT Pinning:
+  SHIFT p=0.491 (Lam=0.97614): r11=0.98840 -> r12=0.99098 -> r13=0.99384 -> r14=0.99625
+  SHIFT p=0.492 (Lam=0.97878): r11=0.99092 -> r12=0.99346 -> r13=0.99627 -> r14=0.99863
+  SHIFT p=0.493 (Lam=0.98142): r11=0.99345 -> r12=0.99594 -> r13=0.99871 -> r14=1.00102
+  SHIFT p=0.494 (Lam=0.98406): r11=0.99598 -> r12=0.99843 -> r13=1.00115 -> r14=1.00342
+  SHIFT p=0.495 (Lam=0.98671): r11=0.99851 -> r12=1.00092 -> r13=1.00359 -> r14=1.00581
+  TRUE  p=0.495 (Lam=0.98671): r11=0.98794 -> r12=0.98803 -> r13=0.98789 -> r14=0.98787
+  PINNED: SHIFT crosses 1.000 already at p=0.493 (Lam=0.98142, 1.86% subcritical!) => p_2^{SHIFT}(3) < 0.493!
+
+[KC2] PILLAR 2 — Universal Non-Periodic (R, C) Expanding-Run Theorem & tNAF_2 v<=12 / W<=4 World Records
+----------------------------------------------------------------------------------------------
+[KC2A] 4-Line Universal Non-Periodic (R, C) Expanding-Run Theorem (ZERO Ordering, ZERO Periodicity, m <= 242!):
+  EXHAUSTIVE ALL 18,387 cyclic (R,C)-patterns (m<=15) & 22,246 random non-periodic circuits: 0 VIOLATIONS!
+    (R=2,C=1,m= 6): kills ALL g>=    29 (vs general g>=       41,   1.41x sharper!)
+    (R=2,C=1,m= 7): kills ALL g>=    39 (vs general g>=       66,   1.69x sharper!)
+    (R=2,C=1,m= 9): kills ALL g>=    80 (vs general g>=      169,   2.11x sharper!)
+    (R=2,C=1,m=12): kills ALL g>=   208 (vs general g>=      679,   3.26x sharper!)
+    (R=2,C=1,m=24): kills ALL g>= 8,469 (vs general g>=  171,136,  20.21x sharper!)
+    (R=2,C=2,m= 8): kills ALL g>=    43 (vs general g>=      106,   2.47x sharper!)
+    (R=2,C=2,m=16): kills ALL g>=   310 (vs general g>=    4,295,  13.85x sharper!)
+    (R=3,C=1,m= 8): kills ALL g>=    72 (vs general g>=      106,   1.47x sharper!)
+    (R=3,C=1,m=16): kills ALL g>= 1,209 (vs general g>=    4,295,   3.55x sharper!)
+  Mandatory Z_(2) falsifications (r=5!): (R=2,C=1,m=6,g=29) (232b/232b) & non-per m=7,g=41 (325b/328b)!
+
+[KC2B] Backward tNAF_2 Giant-100-digit Soundness Audits (3,707h/0v total!): W<=3(v<=10):1,176h/0v | W<=3(v<=12):1,217h/0v | W<=4(v<=6):1,314h/0v
+  3x+1 BWD tNAF_2 W<=3 (C=12,L=6, v<=10):  13,268 st,  1,712 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: 46!)
+  3x+1 BWD tNAF_2 W<=3 (C=13,L=7, v<=12):  15,770 st,  1,973 ed, STRICT DAG (rank OK!), max=20 => max s_{tNAF2} >= 4 (3x-1: 46!)
+  3x+1 BWD tNAF_2 W<=4 (C= 9,L=5, v<= 6): 338,834 st, 30,135 ed, STRICT DAG (rank OK!), max=67 => max s_{tNAF2} >= 5 (3x-1: 221!)
+  HONEST SHARP NEGATIVE AUDIT wNAF_4 W<=3: cap-independent carry loop (C=10: 78, C=11: 77 non-DAG) => wNAF_3 W<=3 [JX2B] is SHARP in w!
+
+[KC3] PILLAR 3 — Unified 6-Term Pairwise-Norm Poincare Spectral Gap Theorem (1.63x - 77.5x Sharper!)
+----------------------------------------------------------------------------------------------
+  Exact 6-Term Pairwise-Norm Identity verified across (p,M)=((3, 5), (3, 11), (5, 7), (7, 5)): max_err=8.88e-16!
+  Pure rational Lean-4 step (24 < 25 => sqrt(6) < 5/2 => 1 - 1/7 - 2*sqrt(6)/7 > 1/7): 4/7 > 8/21 (ZERO irrationals!)
+  UNLOCK p= 3,M= 5,L'=2: 1D 0.80650<=0.93297 | 2D/3D_xi 0.85555<=0.99070 | 3D_eta 0.80650<=0.93848 ( 13.9x vs [KA3]!)
+  UNLOCK p= 3,M= 5,L'=3: 1D 0.80650<=0.93297 | 2D/3D_xi 0.92061<=0.99070 | 3D_eta 0.77936<=0.94012 ( 18.0x vs [KA3]!)
+  UNLOCK p= 3,M= 7,L'=3: 1D 0.84264<=0.96406 | 2D/3D_xi 0.88149<=0.99494 | 3D_eta 0.84264<=0.96622 ( 18.6x vs [KA3]!)
+  UNLOCK p= 3,M=11,L'=5: 1D 0.84546<=0.98501 | 2D/3D_xi 0.95554<=0.99787 | 3D_eta 0.84546<=0.98583 ( 40.3x vs [KA3]!)
+  UNLOCK p= 3,M=25,L'=3: 1D 0.89536<=0.99705 | 2D/3D_xi 0.97076<=0.99958 | 3D_eta 0.89518<=0.99707 ( 19.4x vs [KA3]!)
+  UNLOCK p= 3,M=35,L'=5: 1D 0.90699<=0.99849 | 2D/3D_xi 0.98499<=0.99978 | 3D_eta 0.90696<=0.99850 ( 42.1x vs [KA3]!)
+  UNLOCK p= 3,M=77,L'=7: 1D 0.92770<=0.99969 | 2D/3D_xi 0.99688<=0.99996 | 3D_eta 0.92770<=0.99969 ( 77.5x vs [KA3]!)
+  UNLOCK p= 5,M= 3,L'=2: 1D 0.81987<=0.88976 | 2D/3D_xi 0.86111<=0.98501 | 3D_eta 0.81987<=0.90805 ( 11.0x vs [KA3]!)
+  UNLOCK p= 5,M= 7,L'=3: 1D 0.88543<=0.97350 | 2D/3D_xi 0.91647<=0.99626 | 3D_eta 0.88543<=0.97509 ( 15.9x vs [KA3]!)
+  UNLOCK p= 5,M=13,L'=2: 1D 0.94170<=0.99201 | 2D/3D_xi 0.95305<=0.99886 | 3D_eta 0.94170<=0.99213 ( 12.4x vs [KA3]!)
+  UNLOCK p= 7,M= 5,L'=4: 1D 0.89500<=0.96147 | 2D/3D_xi 0.94873<=0.99459 | 3D_eta 0.89500<=0.96724 ( 20.0x vs [KA3]!)
+  LOCKED p= 7,M= 3,L'=2: 1D 0.67188<=0.91430 | 3D_eta 0.89062<=0.92835 (STILL CONTRACTS AT q|p-1!!)
+  LOCKED p= 7,M= 3,L'=5: 1D 0.67188<=0.91430 | 3D_eta 0.86258<=0.94533 (STILL CONTRACTS AT q|p-1!!)
+  LOCKED p=11,M= 5,L'=3: 1D 0.80451<=0.97325 | 3D_eta 0.96794<=0.97605 (STILL CONTRACTS AT q|p-1!!)
+  LOCKED p=13,M= 3,L'=4: 1D 0.80102<=0.94895 | 3D_eta 0.93367<=0.96314 (STILL CONTRACTS AT q|p-1!!)
+
+==============================================================================================
+REPORT KC COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.98s (< 15.0s)
+==============================================================================================
