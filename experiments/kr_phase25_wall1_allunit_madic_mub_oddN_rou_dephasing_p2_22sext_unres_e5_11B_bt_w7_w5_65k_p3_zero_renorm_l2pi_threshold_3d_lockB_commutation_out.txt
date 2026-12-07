@@ -1,0 +1,58 @@
+==================================================================================================
+REPORT KR (§11.308) — Phase 25 Pure 3-Pillar Frontier
+==================================================================================================
+
+[KR1] PILLAR 1 — Grand Unified All-Unit m-Adic MUB Theorem, Exact N=2/Odd-N Phase Law & Shell Dephasing
+--------------------------------------------------------------------------------------------------
+[KR1A] Grand Unified All-Unit MUB (nu = v_m(a - 1)), Exact N=2 Quadratic s(t), & Odd/Even-N Root-of-Unity Phase:
+  EXACT N=2 POLYNOMIAL PROOF s(t) == a*t - m*(c*a*(a-1)/2)*t^2 (mod m^2): 0 integer errors across ALL m=3,5,7 & ALL units a!
+  (m=3,g=2,N=4,M= 81) a= 2 (nu=0, mod m^1= 3): MUB_err=1.62e-15 | EVEN-N Gauss-phase (4M-th RoU) err=1.4e-11!
+  (m=3,g=2,N=4,M= 81) a= 4 (nu=1, mod m^2= 9): MUB_err=2.11e-15
+  (m=3,g=2,N=4,M= 81) a=10 (nu=2, mod m^3=27): MUB_err=5.38e-15
+  (m=3,g=2,N=5,M=243) a= 2 (nu=0, mod m^1= 3): MUB_err=2.02e-15 | ODD-N PURE M-th RoU err=3.1e-11!
+  (m=3,g=2,N=5,M=243) a= 4 (nu=1, mod m^2= 9): MUB_err=3.12e-15
+  (m=3,g=2,N=5,M=243) a=10 (nu=2, mod m^3=27): MUB_err=4.44e-15
+  (m=5,g=2,N=3,M=125) a= 2 (nu=0, mod m^1= 5): MUB_err=2.38e-15 | ODD-N PURE M-th RoU err=4.5e-12!
+  (m=5,g=2,N=3,M=125) a= 6 (nu=1, mod m^2=25): MUB_err=5.50e-15
+  (m=7,g=2,N=3,M=343) a= 2 (nu=0, mod m^1= 7): MUB_err=2.78e-15 | ODD-N PURE M-th RoU err=4.6e-11!
+  (m=7,g=2,N=3,M=343) a= 8 (nu=1, mod m^2=49): MUB_err=8.49e-15
+
+[KR1B] Exact Shell Dephasing Deficit Delta_coh(N) = shellL2(N+1)/shellL2(N) - MUB_incoh(N) at N=4..11:
+  SHIFT Delta_coh(N=6,8,10,12): -0.01333, +0.00318, +0.01124, +0.01589
+  TRUE  Delta_coh(N=6,8,10,12): -0.00145, +0.00158, +0.00167, +0.00144
+  V>=2  Delta_coh(N=6,8,10,12): +0.00697, +0.00260, +0.00118, -0.00107
+
+[KR2] PILLAR 2 — 22.16 SEXTILLION Unrestricted + E=5 6.22B/11.09B & Weight W<=7 + W<=5 (65,536-Drop!)
+--------------------------------------------------------------------------------------------------
+[KR2A] 120-Digit Decimal UNRESTRICTED 22.16 SEXTILLION (72 ints 3..145 => r >= 29!) & E=5 6.22B/11.09B (ZERO-int r >= 5!):
+  UNRESTRICTED Gen m=42 (g=   681,849,627, frac=0.317226, r>=29): K <= 2.3729e+19 (10^19.38!)
+  UNRESTRICTED Gen m=46 (g= 4,302,932,912, frac=0.564998, r>=29): K <= 5.8282e+20 (10^20.77!)
+  UNRESTRICTED Gen m=48 (g=10,809,424,145, frac=0.103241, r>=29): K <= 2.1033e+22 (10^22.32!)
+  UNRESTRICTED Gen m=50 (g=27,154,420,646, frac=0.645025, r>=29): K <= 2.2161e+22 (10^22.35!)
+  E=5 EXACT-QUARTIC (m=25, c=(2,5,5,2,6), g=196, frac=0.000013575, bonus=24x^0+21x^1+15x^2+9x^3+6x^4, 20K/0v!):
+    delta=1: K <=  6,216,187,040 (6.22B!) | delta=3: K <= 11,086,687,472 (11.09B!) | Z_(2) r=5: 1550b/1548b EXISTS!
+
+[KR2B] Weight W<=7 (v<=2) & 65,536-Drop Weight W<=5 (v<=16) Balanced Ternary Strict DAGs:
+  BT (tNAF_1) W<=7 (v<= 2, C= 5, L=0..3): 1,010,100 st, 133,418 ed, STRICT DAG (rk_ok=1, max=18, 3x-1:2) | Giant-trit: 2,863h/0v (max_need=2)!
+  BT (tNAF_1) W<=5 (v<=16, C=13, L=0..4):   457,652 st,  10,066 ed, STRICT DAG (rk_ok=1, max=25, 3x-1:9) | Giant-trit: 3,407h/0v (max_need=2)!
+
+[KR3] PILLAR 3 — Zero-Renorming L^2(pi_p) Geometric Contraction & Exact 3D Partial Lock B Commutation
+--------------------------------------------------------------------------------------------------
+[KR3A] Zero-Renorming Unweighted L^2(pi_p) Bound ||Q^{r m}|| <= (1 + C_p^{coup}/(d - q^m)) * d^r (ZERO r,M-factor!):
+  p= 3,M=11 [3x+1      ] m= 6 (d=0.4967>q^m=0.1780): r_*= 3 => ||Q^{r_* m}||_L2pi=0.04585 <= 0.78844 < 1 (ZERO renorming!)
+  p= 3,M=35 [B_3(-5)   ] m= 6 (d=0.3590>q^m=0.1780): r_*= 3 => ||Q^{r_* m}||_L2pi=0.06196 <= 0.48891 < 1 (ZERO renorming!)
+  p= 5,M= 7 [5x+1      ] m= 8 (d=0.5860>q^m=0.2326): r_*= 5 => ||Q^{r_* m}||_L2pi=0.01516 <= 0.81507 < 1 (ZERO renorming!)
+  p= 7,M= 5 [7x+1      ] m= 6 (d=0.7140>q^m=0.4488): r_*= 8 => ||Q^{r_* m}||_L2pi=0.02346 <= 0.81304 < 1 (ZERO renorming!)
+  p=11,M= 7 [11x+1     ] m=20 (d=0.4841>q^m=0.1755): r_*= 5 => ||Q^{r_* m}||_L2pi=0.00211 <= 0.64964 < 1 (ZERO renorming!)
+
+[KR3B] Exact Commutation of U = O_{Lp} x I_M with 3D Partial Lock B V_quot(d) + V_free(M-d) & Full Falsification Suite:
+  p=3,M= 5,cn= -1 [3x-1      ] (d_lock= 1): LL=5.0e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=1 == qC=1 (0 in fiber!)
+  p=3,M=35,cn= -5 [B_3(-5)35 ] (d_lock= 5): LL=5.0e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=2 == qC=2 (0 in fiber!)
+  p=3,M=85,cn=-17 [B_3(-17)85] (d_lock=17): LL=5.0e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=2 == qC=2 (0 in fiber!)
+  p=5,M=21,cn= -7 [B_5(-7) 21] (d_lock= 7): LL=1.3e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=2 == qC=2 (0 in fiber!)
+  p=5,M= 7,cn= -1 [5x-1      ] (d_lock= 1): LL=1.3e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=1 == qC=1 (0 in fiber!)
+  p=7,M= 3,cn=  1 [7x+1 LockA] (d_lock= 1): LL=2.1e-16, [U,P_quot]=0.0e+00 | #(|lam|=1): Q=1 == qC=1 (0 in fiber!)
+
+==================================================================================================
+REPORT KR (§11.308) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 7.79s (< 15.0s)
+==================================================================================================

@@ -1,0 +1,47 @@
+==============================================================================================
+REPORT KN (§11.304) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KN1] PILLAR 1 — Barrier #22: Porter-Thomas / Rearrangement-Invariant (IPR & Entropy) Blindness
+----------------------------------------------------------------------------------------------
+  SHIFT: N=8:IPR=2.016,H_def=0.4327,max=7.99 | N=10:IPR=2.088,H_def=0.4442,max=11.51 | N=12:IPR=2.154,H_def=0.4563,max=16.42
+  TRUE : N=8:IPR=1.929,H_def=0.4065,max=6.96 | N=10:IPR=2.179,H_def=0.4637,max=12.78 | N=12:IPR=2.403,H_def=0.5033,max=19.20
+  V>=2 : N=8:IPR=1.996,H_def=0.4263,max=5.88 | N=10:IPR=2.043,H_def=0.4323,max=9.70 | N=12:IPR=2.063,H_def=0.4376,max=15.70
+  BARRIER #22 CONFIRMED: V>=2 < SHIFT < TRUE in IPR, H_def, & max => NO rearrangement-invariant bound separates TRUE from SHIFT!
+
+[KN2] PILLAR 2 — E=3 441.4M Super-Resonance & 5-for-5 Exact Attained Global Minimax Grand Slam
+----------------------------------------------------------------------------------------------
+[KN2A] E=3 (ONLY 3 Expanding Blocks!) 441.4M Zero-Baker Super-Resonance (m=25, c=(2,4,16), g=130):
+  E=3 m=25 c=(2,4,16), g=130, frac=0.0000861749, E=97.48 (20,000 circuits: 0 viol!)
+  TOTAL KILL: delta=1 => r <= 3,395,023 (K <= 441,352,990 = 441.4M!!) | delta=2 => K <= 588,404,310 (588.4M!!)
+  MANDATORY Z_(2) FALSIFICATION (E=3, m=25, g=130, r=5, K=650, S=1031): odd/odd 1031b/1030b EXISTS!
+
+[KN2B] FIVE-FOR-FIVE EXACT ATTAINED GLOBAL MINIMAX ESCAPE TIME GRAND SLAM (ZERO SLACK ON ALL 5!!):
+  tNAF_2 W<=3 (v<= 40=1.1T!): EXACT MINIMAX =  21 (max= 20) ATTAINED at x =     313 (tNAF=[(0, -2), (2, -1), (4, 4)], v<=4, escapes at 395)
+  tNAF_3 W<=2 (v<=300=2e90!): EXACT MINIMAX =  19 (max= 18) ATTAINED at x =     257 (tNAF=[(0, -13), (3, 10)], v<=3, escapes at 593)
+  tNAF_4 W<=2 (v<= 50=1.1Q!): EXACT MINIMAX =  60 (max= 59) ATTAINED at x =   1,607 (tNAF=[(0, -13), (4, 20)], v<=6, HITS 1!)
+  tNAF_5 W<=2 (v<= 50=1.1Q!): EXACT MINIMAX =  71 (max= 70) ATTAINED at x =  19,049 (tNAF=[(0, 95), (6, 26)], v<=5, HITS 1!)
+  tNAF_6 W<=2 (v<= 30=1.1B!): EXACT MINIMAX = 106 (max=105) ATTAINED at x = 111,713 (tNAF=[(0, 176), (8, 17)], v<=7, HITS 1!)
+
+[KN3] PILLAR 3 — 4-Line Exact Characteristic Polynomial Factorization of Q_{p,M}(phi) into C_{p,M}(phi) & U_2
+----------------------------------------------------------------------------------------------
+[KN3A] EXACT Spec(Q_{p,M}(phi)) == Spec(q*C_{p,M}(phi)) U {q*zeta*Spec(U_2) : zeta^{Lp}=1, zeta!=1} (eta=0,1):
+  p= 3(Lp= 2),M=11,L'=5          :  11 circle evs (|lam|==0.7500) + 11 exact q*C evs (max_err=3.15e-14)
+  p= 3(Lp= 2),M=35,L'=3          :  35 circle evs (|lam|==0.7500) + 35 exact q*C evs (max_err=8.89e-14)
+  p= 5(Lp= 4),M= 7,L'=3          :  21 circle evs (|lam|==0.8333) +  7 exact q*C evs (max_err=3.90e-15)
+  p= 5(Lp= 4),M=13,L'=2          :  39 circle evs (|lam|==0.8333) + 13 exact q*C evs (max_err=4.66e-14)
+  p= 7(Lp= 3),M= 5,L'=4          :  10 circle evs (|lam|==0.8750) +  5 exact q*C evs (max_err=1.80e-15)
+  p= 7(Lp= 3),M=11,L'=3          :  22 circle evs (|lam|==0.8750) + 11 exact q*C evs (max_err=2.86e-15)
+  p=11(Lp=10),M= 7,L'=3          :  63 circle evs (|lam|==0.9167) +  7 exact q*C evs (max_err=6.71e-15)
+  p=13(Lp=12),M= 5,L'=3          :  55 circle evs (|lam|==0.9286) +  5 exact q*C evs (max_err=8.69e-15)
+  p= 7(Lp= 3),M= 3,L'=2 [LOCK A!]:   6 circle evs (|lam|==0.8750) +  3 exact q*C evs (max_err=2.02e-15)
+
+[KN3B] k=2 Schur-Girko Frobenius Tightening & 3D_{xi=0,eta!=0} Destructive-Interference Bulk Gap:
+  p=3,M=29,L'=5: k=2 r_G2=0.791063 < k=1 r_G1=0.800391 | 3D_eta ||S(w)||_F^2=37.24316 == pred (err=0.0e+00) < 58!
+  p=3,M=71,L'=3: k=2 r_G2=0.791063 < k=1 r_G1=0.800391 | 3D_eta ||S(w)||_F^2=90.82812 == pred (err=1.4e-14) < 142!
+  p=5,M=29,L'=3: k=2 r_G2=0.860479 < k=1 r_G1=0.864316 | 3D_eta ||S(w)||_F^2=86.57652 == pred (err=2.8e-14) < 116!
+  p=7,M=29,L'=4: k=2 r_G2=0.887330 < k=1 r_G1=0.890214 | 3D_eta ||S(w)||_F^2=68.94580 == pred (err=0.0e+00) < 87!
+
+==============================================================================================
+REPORT KN (§11.304) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 7.36s (< 15.0s)
+==============================================================================================

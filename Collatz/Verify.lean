@@ -534,6 +534,26 @@ import Collatz.UniversalSignedBaseTwoPowBForwardStrictDAGAllOrbitEscapeAllKZeroP
 import Collatz.UniversalQSpacedRootCollapseAndSharpMinusDropBernoulliTwoThreeCircuitConesZeroPNT
 import Collatz.UniversalBackwardSignedBaseThreePowBStrictDAGAllOrbitEscapeAllKZeroPNT
 import Collatz.WallOneThreeAdicStationaryPhaseClosedFormTwoStepSemigroupCubicAiryGaussAndUniversalPhaseDiagram
+import Collatz.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction
+import Collatz.UniversalForwardWNAFStrictDAGAllOrbitEscapeAllKZeroPNT
+import Collatz.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT
+import Collatz.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT
+import Collatz.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB
+import Collatz.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush
+import Collatz.UniversalBackwardTNAFStrictDAGAllOrbitEscapeAllKZeroPNT
+import Collatz.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT
+import Collatz.HighWidthForwardWNAFSevenExactMinimaxAndAnalyticalBoundsZeroPNT
+import Collatz.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT
+import Collatz.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation
+import Collatz.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare
+import Collatz.CosmicTwoPowTwoFiftySixBackwardTNAFThreeExactMinimaxAndAnalyticalBoundsZeroPNT
+import Collatz.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT
+import Collatz.SixtyFourBitQuintillionBackwardTNAFFourDoubleExactMinimaxZeroPNT
+import Collatz.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling
+import Collatz.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT
+import Collatz.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov
+import Collatz.OneTrillionWeightThreeBackwardTNAFTwoDoubleExactMinimaxZeroPNT
+import Collatz.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -122143,5 +122163,1931 @@ theorem verify548_three_adic_stationary_phase_closed_form_semigroup_dipole_and_p
 #print axioms _root_.WallOneThreeAdicStationaryPhaseClosedFormTwoStepSemigroupCubicAiryGaussAndUniversalPhaseDiagram.entropyCritP
 #print axioms _root_.WallOneThreeAdicStationaryPhaseClosedFormTwoStepSemigroupCubicAiryGaussAndUniversalPhaseDiagram.universal_mp_phase_diagram_and_e_over_two_law
 #print axioms _root_.WallOneThreeAdicStationaryPhaseClosedFormTwoStepSemigroupCubicAiryGaussAndUniversalPhaseDiagram.wall_one_three_adic_stationary_phase_closed_form_two_step_semigroup_dipole_and_phase_diagram_master
+
+/-!
+## 549. `UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction` (Phase 25 Pillar 3 Batch 18: Exact `3`-Line Gram Identity & Prime-Power `M = q^k` Cosine Spectral Gap, Pointwise `2`-Step Commutator & Explicit Closed-Form `1D_n`/`2D_{z≠0}` Poincaré Spectral Gap [incl. Locked `q ∣ (p - 1)`], Complete Closed-Form `3D` `(n, z, d)` `2`-Step Poincaré Gap [`L'`-Indep `ξ ≠ 0` & `6×`-Sharper Locked-Proof `ξ = 0, η ≠ 0`], Exact Mechanism A Converse, & True `2D`/`1D` Partially-Locked Mechanism B `V_quot ⊕ V_free` Quotient Reduction)
+-/
+
+theorem verify549_universal_exact_gram_two_step_poincare_3d_and_partial_lock_b_master_raw :
+    (∀ (p q k : ℕ) [Fact (Nat.Prime q)] [NeZero (q ^ k)] (c ξ : ℤ),
+      2 ≤ p → 1 ≤ k → ∀ (hcopq : Nat.Coprime q (2 * p * (p - 1))), Nat.Coprime ξ.natAbs q →
+      let hcop_pq : Nat.Coprime p q := (hcopq.coprime_dvd_right
+        (dvd_mul_of_dvd_left (dvd_mul_left p 2) (p - 1))).symm
+      let hcop_pM : Nat.Coprime p (q ^ k) := hcop_pq.pow_right k
+      let d : ℕ := orderOf (ZMod.unitOfCoprime p hcop_pq)
+      let φ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) / ((q ^ k : ℕ) : ℂ))
+      Real.sqrt (1 + 1 / (p : ℝ) ^ 2 + (2 / (p : ℝ)) * Real.cos (2 * Real.pi / (((q ^ k * d : ℕ) : ℝ)))) <
+        ((p : ℝ) + 1) / (p : ℝ) ∧
+      ∀ f : ZMod (q ^ k) → ℂ,
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm (q ^ k) (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.scalarOp p (q ^ k) c hcop_pM φ f) ≤
+          Real.sqrt (1 + 1 / (p : ℝ) ^ 2 + (2 / (p : ℝ)) * Real.cos (2 * Real.pi / (((q ^ k * d : ℕ) : ℝ)))) *
+            _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm (q ^ k) f) ∧
+    (∀ (p M : ℕ) [NeZero M] (c : ℤ),
+      2 ≤ p → 2 ≤ M → Nat.Coprime 2 M → ∀ (hcoppM : Nat.Coprime p M),
+      Nat.Coprime c.natAbs M →
+      ∀ f : ZMod M → ℂ, _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.IsZeroMean M f →
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM 1 (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM 1 f)) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / ((p : ℝ) ^ 2 + 4 * (p : ℝ) + 5)) * Real.sin (Real.pi / (M : ℝ)) ^ 2) *
+            _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f) ∧
+    (∀ (p M L' : ℕ) [NeZero M] [NeZero L'] (c : ℤ),
+      2 ≤ p → 2 ≤ M →
+      Nat.Coprime 2 M → ∀ (hcoppM : Nat.Coprime p M), Nat.Coprime c.natAbs M →
+      let φ₀ : ZMod M → ZMod L' → ℂ := fun ξ η =>
+        Complex.exp (2 * Real.pi * Complex.I * ((ξ.val : ℂ) / (M : ℂ) + (η.val : ℂ) / (L' : ℂ)))
+      let φ₁ : ZMod M → ZMod L' → ℂ := fun ξ η =>
+        Complex.exp (2 * Real.pi * Complex.I * ((2 * (ξ.val : ℂ)) / (M : ℂ) + (η.val : ℂ) / (L' : ℂ)))
+      (Nat.Coprime (p - 1) M → ∀ (ξ : ZMod M) (η : ZMod L'), ξ ≠ 0 → ∀ f : ZMod M → ℂ,
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM (φ₁ ξ η) (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM (φ₀ ξ η) f)) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / (9 * ((p : ℝ) ^ 2 + 4 * (p : ℝ) + 5))) * Real.sin (Real.pi / (M : ℝ)) ^ 2) *
+            _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f) ∧
+      (2 ≤ L' → ∀ (η : ZMod L'), η ≠ 0 → ∀ f : ZMod M → ℂ,
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM (φ₁ 0 η) (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM (φ₀ 0 η) f)) ≤
+          Real.sqrt (1 - (4 * (p : ℝ) / (3 * ((p : ℝ) ^ 2 + 4 * (p : ℝ) + 5))) *
+            Real.sin (Real.pi / (M : ℝ)) ^ 2 * Real.sin (Real.pi / (L' : ℝ)) ^ 2) * _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f)) ∧
+    (∀ (p M q : ℕ) [NeZero M] (c : ℤ),
+      2 ≤ p → 3 ≤ q → q ∣ M → q ∣ (p - 1) → ∀ (hcoppM : Nat.Coprime p M),
+      let φ₀ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (((M / q : ℕ) : ℤ) * c : ℂ) / (M : ℂ))
+      ∃ f : ZMod M → ℂ, 0 < _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f ∧
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM (φ₀ ^ 2) (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c hcoppM φ₀ f)) = _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f) ∧
+    (∀ (p M d : ℕ) [NeZero M] [NeZero d] (c_n : ℤ),
+      2 ≤ p → 2 ≤ M → Nat.Coprime 2 M → ∀ (hcoppM : Nat.Coprime p M) (hd_eq : d = Nat.gcd c_n.natAbs M),
+      let hd : d ∣ M := hd_eq ▸ Nat.gcd_dvd_right c_n.natAbs M
+      let q_red : ℕ := M / d
+      2 ≤ q_red →
+      ∀ f : ZMod M → ℂ, _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.IsCosetZeroMean M d hd f →
+        _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c_n hcoppM 1 (_root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp p M c_n hcoppM 1 f)) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / ((p : ℝ) ^ 2 + 4 * (p : ℝ) + 5)) * Real.sin (Real.pi / (q_red : ℝ)) ^ 2) *
+            _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm M f) :=
+  _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_exact_gram_two_step_poincare_3d_and_partial_lock_b_master
+
+#print axioms verify549_universal_exact_gram_two_step_poincare_3d_and_partial_lock_b_master_raw
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Inner
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2SqNorm
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.l2Norm
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.charMod
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.IsZeroMean
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.scalarOp
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.normScalarOp
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.sigmaMap
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.sigma2Map
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.sigmaInvMap
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.sigmaShiftOp
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.sigmaInvShiftOp
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.IsCosetConstant
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.IsCosetZeroMean
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_exact_gram_identity_and_one_step_prime_power_spectral_gap
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_two_step_commutator_and_explicit_closed_form_1d_2d_poincare_gap
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_complete_3d_closed_form_two_step_poincare_spectral_gap
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_partially_locked_mechanism_b_quotient_reduction_and_block_decomposition
+#print axioms _root_.UniversalExactGramSingularValuesTwoStepPoincareSpectralGapAndPartialLockBQuotientReduction.universal_exact_gram_two_step_poincare_3d_and_partial_lock_b_master
+
+/-!
+## 550. `UniversalForwardWNAFStrictDAGAllOrbitEscapeAllKZeroPNT` (Phase 25 Pillar 2 Wave 16: Global Minimum Signed-Binary Weight Optimality of Canonical NAF & Universal Forward `w`-NAF Strict-DAG Global All-Orbit Escape & ALL-`K` Cycle Rigidity [`NAF ≤ 5`, `wNAF_3 ≤ 3`, `wNAF_4..6 ≤ 2`, Arbitrary Non-Aligned `2^g` Shifts, ALL `v_j ≥ 1`, ZERO `v` Cap], & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO `2^{71}`, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify550_universal_forward_wnaf_strict_dag_escape_master_raw :
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 54, _root_.UniversalForwardWNAFStrictDAG.syracuseIter i x = 1 ∨
+      ∀ (L : List ℤ), (∀ d ∈ L, d = -1 ∨ d = 0 ∨ d = 1) →
+        _root_.UniversalForwardWNAFStrictDAG.evalSignedBin L = (_root_.UniversalForwardWNAFStrictDAG.syracuseIter i x : ℤ) → 6 ≤ _root_.UniversalForwardWNAFStrictDAG.signedBinWeight L) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 20, _root_.UniversalForwardWNAFStrictDAG.syracuseIter i x = 1 ∨ 4 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 3 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter i x : ℤ)) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 12, _root_.UniversalForwardWNAFStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 4 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter i x : ℤ)) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 23, _root_.UniversalForwardWNAFStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 5 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter i x : ℤ)) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 57, _root_.UniversalForwardWNAFStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 6 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter i x : ℤ)) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.UniversalForwardWNAFStrictDAG.syracuseIter K n₀ = n₀ →
+      (∃ j < K, ∀ (L : List ℤ), (∀ d ∈ L, d = -1 ∨ d = 0 ∨ d = 1) →
+        _root_.UniversalForwardWNAFStrictDAG.evalSignedBin L = (_root_.UniversalForwardWNAFStrictDAG.syracuseIter j n₀ : ℤ) → 6 ≤ _root_.UniversalForwardWNAFStrictDAG.signedBinWeight L) ∧
+      (∃ j < K, 4 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 3 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∧
+      (∃ j < K, 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 4 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∧
+      (∃ j < K, 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 5 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∧
+      (∃ j < K, 3 ≤ _root_.UniversalForwardWNAFStrictDAG.wnafWeight 6 (_root_.UniversalForwardWNAFStrictDAG.syracuseIter j n₀ : ℤ))) :=
+  _root_.UniversalForwardWNAFStrictDAG.universal_forward_wnaf_strict_dag_escape_master
+
+#print axioms verify550_universal_forward_wnaf_strict_dag_escape_master_raw
+#print axioms _root_.UniversalForwardWNAFStrictDAG.stripTwosAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.stripTwos
+#print axioms _root_.UniversalForwardWNAFStrictDAG.twoValAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.twoVal
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseStep
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseVal
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseIter
+#print axioms _root_.UniversalForwardWNAFStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseStep_mod_two
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseIter_succ'
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseIter_add
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wquot
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_add_mul_wquot
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_bounds
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_mod_two
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_odd_props
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_add_mul
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wquot_add_mul
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_idempotent
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wquot_of_wdig_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_eq_self_of_bounds
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wdig_neg_of_odd
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wquot_natAbs_lt
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeightAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTopAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncodeAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncode
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_zero
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_even
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_odd
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_pos
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_two_pow_mul
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_neg
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_zero
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_even
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_odd_zero
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_odd_ne
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_two_pow_mul
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_neg
+#print axioms _root_.UniversalForwardWNAFStrictDAG.evalSignedBin
+#print axioms _root_.UniversalForwardWNAFStrictDAG.signedBinWeight
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_two_add_unit
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeight_two_min_signed_binary
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf_isolation
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf_natAbs_lt
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTop_le_of_natAbs_le
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WRealizes
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wRealizes_props
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wRealizes_last_pos
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wRealizes_concat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncode_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wChunkVal
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wChunkTop
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wChunkVal_props
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wRealizes_no_cap
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wRealizes_split
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wSplitFirst
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wSplitFirst_spec
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf_mul3_carry_isolation
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf_syr_carry_isolation
+#print axioms _root_.UniversalForwardWNAFStrictDAG.encWDig
+#print axioms _root_.UniversalForwardWNAFStrictDAG.encWDig_bounds
+#print axioms _root_.UniversalForwardWNAFStrictDAG.encWDig_neg
+#print axioms _root_.UniversalForwardWNAFStrictDAG.encWDig_pos_iff
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWStep
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyW
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWAppend
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWNat_eq_keyW
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWAppend_eq_keyWNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyWAppend_step_keyW
+#print axioms _root_.UniversalForwardWNAFStrictDAG.keyW_lt_stride_pow
+#print axioms _root_.UniversalForwardWNAFStrictDAG.RankBst
+#print axioms _root_.UniversalForwardWNAFStrictDAG.RankBst.get
+#print axioms _root_.UniversalForwardWNAFStrictDAG.RankBst.maxLe
+#print axioms _root_.UniversalForwardWNAFStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WUpEntry
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WUpBst
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WUpBst.has
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WUpBst.allLt
+#print axioms _root_.UniversalForwardWNAFStrictDAG.WUpBst.allLt_of_has
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkRangeAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkRange
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkRange_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.snVal
+#print axioms _root_.UniversalForwardWNAFStrictDAG.snVal_natAbs
+#print axioms _root_.UniversalForwardWNAFStrictDAG.snAdd
+#print axioms _root_.UniversalForwardWNAFStrictDAG.snAdd_val
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wStepPos
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeightNatAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTopNatAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncodeNatAux
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncodeNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafWeightNatAux_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafTopNatAux_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncodeNatAux_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnafEncodeNat_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wKeyPosRest
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wKeyPosOdd
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wKeyPosOdd_eq
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wCheckAllDig
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wCheckAllDig_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wAllFromNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wAllFromNat_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wCheckUpInNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wAllUpOkNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.w_has_upEntry
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafChunksNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafChunksNat_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wAllBotFromNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wAllBotFromNat_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.fwdNumNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafBotNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafBotRowNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafBotNat_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafTwoRowNat
+#print axioms _root_.UniversalForwardWNAFStrictDAG.checkWnafTwoNat_sound
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf_fwd_escape_of_step
+#print axioms _root_.UniversalForwardWNAFStrictDAG.all_K_cycle_of_wnaf_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.canonical_naf_weight_le_five_global_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.global_min_signed_binary_weight_le_five_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.canonical_naf_all_K_cycle_max_weight_ge_six
+#print axioms _root_.UniversalForwardWNAFStrictDAG.all_K_cycle_global_min_signed_binary_weight_ge_six
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf3_weight_le_three_global_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf3_all_K_cycle_max_weight_ge_four
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf4_weight_le_two_global_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf4_all_K_cycle_max_weight_ge_three
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf5_weight_le_two_global_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf5_all_K_cycle_max_weight_ge_three
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf6_weight_le_two_global_all_orbit_escape
+#print axioms _root_.UniversalForwardWNAFStrictDAG.wnaf6_all_K_cycle_max_weight_ge_three
+#print axioms _root_.UniversalForwardWNAFStrictDAG.syracuseMinusStep
+#print axioms _root_.UniversalForwardWNAFStrictDAG.falsification_three_x_minus_one_all_five_wnaf_dags_break
+#print axioms _root_.UniversalForwardWNAFStrictDAG.falsification_z2_integrality_separation_wave16
+#print axioms _root_.UniversalForwardWNAFStrictDAG.universal_forward_wnaf_strict_dag_escape_master
+
+/-!
+## 551. `UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT` (Phase 25 Pillar 2 Wave 18: Pure-`ℕ` `y_j ≥ 7 ⇒ 7^K 2^S ≤ 22^K ⇒ r ≥ 5`, `9×` Zero-Exception Range Upgrade [`m ≤ 242` General/Anti-Order & `m ≤ 90` Pure-`ℕ` `2^g < 3^m`], Hybrid [`ρ`-Balanced + Raney] Annihilation + 7 Exact Ceilings, Universal Non-Periodic `(R, C)` Expanding-Run + Double-Hybrid Annihilation + 15 Exact Ceilings, & Full `3x - 1` + 7-Witness `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify551_r_five_two_forty_two_hybrid_and_non_periodic_rc_master_raw :
+    (∀ {m : ℕ} (c : _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.W18GeneralMCircuitPos m), _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsNontrivialMCircuitW18 c →
+      let K := ∑ j : Fin m, c.a j
+      let S := ∑ j : Fin m, (c.a j + c.d j)
+      (∀ j : Fin m, 7 ≤ 2 ^ c.a j * c.w j - 1) ∧ 7 ^ K * 2 ^ S ≤ 22 ^ K ∧
+      ∀ {g : ℕ}, g ∣ S → g ∣ K → 5 ≤ K / g) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.W18GeneralMCircuitPos m), _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsNontrivialMCircuitW18 c →
+      ∀ {g : ℕ}, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j →
+      let x : ℝ := Real.log 3 / Real.log 2
+      (m ≤ 242 → (g : ℝ) < x * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.geomSumW18 x m) ∧
+      ((_root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.expandingCountW18 c = 0 ∨ (∀ i j : Fin m, c.a i = c.a j)) → m ≤ 90 → 2 ^ g < 3 ^ m)) ∧
+    (∀ {m : ℕ} {ρ : ℝ}, 1 ≤ ρ → ∀ (c : _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.W18GeneralMCircuitPos m), _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsNontrivialMCircuitW18 c →
+      _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsRhoBalancedW18 c ρ →
+      ∀ {g : ℕ}, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j →
+      let x : ℝ := Real.log 3 / Real.log 2
+      (243 * m + m * g ≤ 243 * g → (g : ℝ) < x * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.hybridWeightW18 x m ρ) ∧
+      (g : ℝ) < max x (Real.log (3 * (m : ℝ)) / (5 * Real.log 2)) * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.hybridWeightW18 x m ρ) ∧
+    (∀ {m R C : ℕ} (c : _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.W18GeneralMCircuitPos m), _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsNontrivialMCircuitW18 c →
+      _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsRCExpandingRunBoundedW18 c R C →
+      ∀ {g : ℕ}, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j →
+      let x : ℝ := Real.log 3 / Real.log 2
+      (243 * m + m * g ≤ 243 * g → (g : ℝ) < x * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcWeightW18 x m R C) ∧
+      (g : ℝ) < max x (Real.log (3 * (m : ℝ)) / (5 * Real.log 2)) * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcWeightW18 x m R C ∧
+      ∀ {ρ : ℝ}, 1 ≤ ρ → _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsRhoBalancedW18 c ρ →
+        243 * m + m * g ≤ 243 * g → (g : ℝ) < x * _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcHybridWeightW18 x m R C ρ) ∧
+    ((3 ^ 2 * 1 + 1 = 2 ^ 1 * (2 ^ 2 * 1 + 1) ∧
+      3 ^ 4 * 1 + 1 = 2 ^ 1 * (2 ^ 3 * 5 + 1) ∧
+      3 ^ 3 * 5 + 1 = 2 ^ 3 * (2 ^ 4 * 1 + 1)) ∧
+     _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsValidRationalMCircuitW18 ![3] ![2] ![(3 : ℚ) / 5] ∧
+     _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsValidRationalMCircuitW18 ![4] ![3] ![(7 : ℚ) / 47] ∧
+     _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsValidRationalMCircuitW18 ![10, 12, 16, 17] ![8, 8, 8, 9]
+       ![(3120734492078137730268077 : ℚ) / 135035798812224889653610549,
+         (208578471870269109436293 : ℚ) / 135035798812224889653610549,
+         (8659439108748735943413 : ℚ) / 135035798812224889653610549,
+         (12135344386932636562599 : ℚ) / 135035798812224889653610549]) :=
+  _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.phase25_pillar2_wave18_r_five_two_forty_two_hybrid_and_non_periodic_rc_master
+
+#print axioms verify551_r_five_two_forty_two_hybrid_and_non_periodic_rc_master_raw
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.W18GeneralMCircuitPos
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsNontrivialMCircuitW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.expandingSetW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.expandingCountW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.expandingPrefixCountW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.geomSumW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.antiOrderWeightW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsRhoBalancedW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.hybridWeightW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcBoundW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcWeightW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rcHybridWeightW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsRCExpandingRunBoundedW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.rotateMCircuitW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.partialAscentW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.partialDropW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.partialStepW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_all_m_nontrivial_y_ge_seven_and_r_ge_five
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_nine_x_zero_exception_upgrade_two_forty_two_and_ninety
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_hybrid_rho_balanced_raney_annihilation
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_hybrid_rho_balanced_raney_exact_ceilings
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_non_periodic_rc_expanding_run_and_double_hybrid_annihilation
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.universal_non_periodic_rc_exact_ceilings
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.IsValidRationalMCircuitW18
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.wave18_mandatory_double_falsification
+#print axioms _root_.UniversalRFiveTwoFortyTwoUpgradeHybridRhoRaneyAndNonPeriodicRCExpandingRunsZeroPNT.phase25_pillar2_wave18_r_five_two_forty_two_hybrid_and_non_periodic_rc_master
+
+/-!
+## 552. `UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT` (Phase 25 Pillar 2 Wave 19: 1-Line Universal Fractional-Resonance Negative-Log Bernoulli `r`-Kill Law, Ten Flagship Pure-`ℕ` Total `r`-Kills Up to `r ≤ 32,741` [`K ≤ 1,964,460`], Universal ALL-`m` Near-Ceiling Blockwise Structural Freezing + Forced Strict Cyclic Monotonicity + Maximally Expanding Rigidity, ALL-`r` Ultra-Razor Pure-`ℕ` Ratio Cones, & Full `3x - 1` + 6-Witness `r = 5` `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify552_fractional_resonance_and_near_ceiling_rigidity_master_raw :
+    (∀ (c : _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.W19GeneralMCircuitPos 6), _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsNontrivialMCircuitW19 c →
+      40 ∣ ∑ j, (c.a j + c.d j) → 40 ∣ ∑ j, c.a j →
+      284 ≤ (∑ j, c.a j) / 40 ∧
+      ∃ r0 : Fin 6, let c' := _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.rotateMCircuitW19 c r0.1
+        (∀ i j : Fin 6, i.1 < j.1 → c'.a i < c'.a j) ∧ _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.expandingCountW19 c = 5 ∧
+        9845 * c'.a 0 < 1000 * c'.a 5 ∧ 1000 * c'.a 5 < 11834 * c'.a 0) ∧
+    (∀ (c : _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.W19GeneralMCircuitPos 9), _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsNontrivialMCircuitW19 c →
+      168 ∣ ∑ j, (c.a j + c.d j) → 168 ∣ ∑ j, c.a j →
+      1410 ≤ (∑ j, c.a j) / 168 ∧
+      ∃ r0 : Fin 9, let c' := _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.rotateMCircuitW19 c r0.1
+        (∀ i j : Fin 9, i.1 < j.1 → c'.a i < c'.a j) ∧ _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.expandingCountW19 c = 8 ∧
+        39609 * c'.a 0 < 1000 * c'.a 8 ∧ 1000 * c'.a 8 < 49911 * c'.a 0) ∧
+    (∀ (c : _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.W19GeneralMCircuitPos (2 * 5)), _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsNontrivialMCircuitW19 c → _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsQSpacedExpandingW19 c →
+      63 ∣ ∑ j, (c.a j + c.d j) → 63 ∣ ∑ j, c.a j →
+      2050 ≤ (∑ j, c.a j) / 63 ∧
+      ∃ r0 : Fin (2 * 5), let c' := _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.rotateMCircuitW19 c r0.1
+        9967 * c'.a ⟨0, by decide⟩ < 1000 * c'.a ⟨9, by decide⟩ ∧
+        1000 * c'.a ⟨9, by decide⟩ < 10339 * c'.a ⟨0, by decide⟩) ∧
+    (∀ (c : _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.W19GeneralMCircuitPos (3 * 4)), _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsNontrivialMCircuitW19 c → _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsQSpacedExpandingW19 c →
+      60 ∣ ∑ j, (c.a j + c.d j) → 60 ∣ ∑ j, c.a j →
+      32742 ≤ (∑ j, c.a j) / 60 ∧
+      ∃ r0 : Fin (3 * 4), let c' := _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.rotateMCircuitW19 c r0.1
+        6307 * c'.a ⟨0, by decide⟩ < 1000 * c'.a ⟨11, by decide⟩ ∧
+        1000 * c'.a ⟨11, by decide⟩ < 6322 * c'.a ⟨0, by decide⟩) ∧
+    ((3 ^ 2 * 1 + 1 = 2 ^ 1 * (2 ^ 2 * 1 + 1) ∧
+      3 ^ 4 * 1 + 1 = 2 ^ 1 * (2 ^ 3 * 5 + 1) ∧
+      3 ^ 3 * 5 + 1 = 2 ^ 3 * (2 ^ 4 * 1 + 1)) ∧
+     _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsValidRationalMCircuitW19 ![17, 18, 17, 18] ![10, 11, 10, 11]
+       ![(945818538679 : ℚ) / 22026048938928229, (538959385149 : ℚ) / 22026048938928229,
+         (945818538679 : ℚ) / 22026048938928229, (538959385149 : ℚ) / 22026048938928229] ∧
+     _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsValidRationalMCircuitW19 ![73, 1, 1, 73, 1, 1, 73, 1, 1, 73, 1, 1] ![1, 22, 22, 1, 22, 22, 1, 22, 22, 1, 22, 22]
+       ![(140737505132541 : ℚ) / 720961208071558163784123067661483269,
+         (2377943059938038780978023879375640262820124578903 : ℚ) / 720961208071558163784123067661483269,
+         (850419068782791404854618629499155980375127 : ℚ) / 720961208071558163784123067661483269,
+         (140737505132541 : ℚ) / 720961208071558163784123067661483269,
+         (2377943059938038780978023879375640262820124578903 : ℚ) / 720961208071558163784123067661483269,
+         (850419068782791404854618629499155980375127 : ℚ) / 720961208071558163784123067661483269,
+         (140737505132541 : ℚ) / 720961208071558163784123067661483269,
+         (2377943059938038780978023879375640262820124578903 : ℚ) / 720961208071558163784123067661483269,
+         (850419068782791404854618629499155980375127 : ℚ) / 720961208071558163784123067661483269,
+         (140737505132541 : ℚ) / 720961208071558163784123067661483269,
+         (2377943059938038780978023879375640262820124578903 : ℚ) / 720961208071558163784123067661483269,
+         (850419068782791404854618629499155980375127 : ℚ) / 720961208071558163784123067661483269]) :=
+  _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.phase25_pillar2_wave19_fractional_resonance_and_near_ceiling_rigidity_master
+
+#print axioms verify552_fractional_resonance_and_near_ceiling_rigidity_master_raw
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.W19GeneralMCircuitPos
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsNontrivialMCircuitW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.expandingSetW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.expandingCountW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.expandingPrefixCountW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.geomSumW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.qSpacedWeightW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsQSpacedExpandingW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.rotateMCircuitW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.partialAscentW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.partialDropW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.partialStepW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.universal_fractional_resonance_negative_log_bernoulli_r_kill
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.universal_fractional_resonance_ten_flagship_r_kills
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.universal_all_m_near_ceiling_structural_freezing_and_forced_monotonicity
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.universal_all_r_near_ceiling_pure_nat_ratio_cones
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.IsValidRationalMCircuitW19
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.wave19_mandatory_double_falsification
+#print axioms _root_.UniversalFractionalResonanceNegativeLogRKillsAndNearCeilingRigidityConesZeroPNT.phase25_pillar2_wave19_fractional_resonance_and_near_ceiling_rigidity_master
+
+/-!
+## 553. `UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB` (Phase 25 Pillar 3 Batch 19: Exact `m`-Term Convex Pairwise-Norm Identity & Sharp `6`-Term `2`-Step Poincaré, General `k`-Step Centroid-Variance & Exact Cubic SOS `S_k(M) ≥ 23/16 > 11/8`, Complete `1D + 2D + 3D` Dyadic Super-Poincaré Trilogy with Halved `2D/3D_{ξ≠0}` Exponent `M^{-log₂((p+1)/p)} / log M`, & Complete `3D` Partially-Locked Mechanism B Decomposition)
+-/
+
+theorem verify553_universal_sharp_pairwise_poincare_dyadic_super_poincare_and_3d_partial_lock_b_master_raw
+    {p M L' k : ℕ} [NeZero M] [NeZero L']
+    (hp : 2 ≤ p) (hM : 3 ≤ M) (hModd : M % 2 = 1) (hcop : Nat.Coprime M (2 * p))
+    {c_n : ℤ} (hcopcn : Nat.Coprime c_n.natAbs M) (c_add : ℤ) (hkM : M < 2 ^ (k - 1)) :
+    ((∀ f : ZMod M → ℂ, _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.IsZeroMean f →
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n (fun _ : Fin 2 => (1 : ℂ)) f) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / ((p : ℝ) + 1) ^ 2) *
+            (Real.sin (Real.pi / (M : ℝ))) ^ 2) * _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f) ∧
+      (2 ≤ L' → ∀ (η : ZMod L'), η ≠ 0 → ∀ (f : ZMod M → ℂ),
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n (fun t : Fin 2 => _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.threeDimPhase M L' 0 η t) f) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / ((p : ℝ) + 1) ^ 2) *
+            (4 * (Real.sin (Real.pi / (M : ℝ))) ^ 2 * (Real.sin (Real.pi / (L' : ℝ))) ^ 2 /
+              ((Real.sin (Real.pi / (M : ℝ))) ^ 2 +
+                4 * (Real.sin (Real.pi / (L' : ℝ))) ^ 2))) * _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f)) ∧
+    (∀ r : ℕ, 1 ≤ r → r < M →
+      (23 / 16 : ℝ) ≤ _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.dyadicSinSqSum k M r ∧ (11 / 8 : ℝ) ≤ _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.dyadicSinSqSum k M r) ∧
+    ((∀ f : ZMod M → ℂ, _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.IsZeroMean f →
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n (fun _ : Fin k => (1 : ℂ)) f) ≤
+          Real.sqrt (1 - (23 * (p : ℝ) ^ (k - 1)) / (4 * (k : ℝ) * ((p : ℝ) + 1) ^ k)) *
+            _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f) ∧
+      (2 ≤ L' → ∀ (η : ZMod L'), η ≠ 0 → ∀ (f : ZMod M → ℂ),
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n (fun t : Fin k => _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.threeDimPhase M L' 0 η t) f) ≤
+          max ((Real.sqrt (1 - (4 * (p : ℝ) / ((p : ℝ) + 1) ^ 2) *
+                (Real.sin (Real.pi / (L' : ℝ))) ^ 2)) ^ k)
+            (Real.sqrt (1 - (23 * (p : ℝ) ^ (k - 1)) / (4 * (k : ℝ) * ((p : ℝ) + 1) ^ k))) *
+            _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f)) ∧
+    (Nat.Coprime M (2 * p * (p - 1)) →
+      let d := Nat.gcd c_add.natAbs M
+      let q_red := M / d
+      Fintype.card {ξ : ZMod M // q_red ∣ ξ.val} = d ∧
+      Fintype.card {ξ : ZMod M // ¬ (q_red ∣ ξ.val)} = M - d ∧
+      (∀ (ξ : ZMod M), ¬ (q_red ∣ ξ.val) → ∀ (η : ZMod L') (f : ZMod M → ℂ),
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n
+            (fun t : Fin 2 => _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.threeDimPhase M L' ((c_add : ZMod M) * ξ) η t) f) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) / (7 * ((p : ℝ) + 1) ^ 2)) *
+            (Real.sin (Real.pi / (M : ℝ))) ^ 2) * _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f ∧
+        _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm (_root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp p M c_n
+            (fun t : Fin k => _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.threeDimPhase M L' ((c_add : ZMod M) * ξ) η t) f) ≤
+          Real.sqrt (1 - (23 * (p : ℝ) ^ (k - 1)) / (28 * (k : ℝ) * ((p : ℝ) + 1) ^ k)) *
+            _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm f)) :=
+  _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_sharp_pairwise_poincare_dyadic_super_poincare_and_3d_partial_lock_b_master
+    hp hM hModd hcop hcopcn c_add hkM
+
+#print axioms verify553_universal_sharp_pairwise_poincare_dyadic_super_poincare_and_3d_partial_lock_b_master_raw
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Inner
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2SqNorm
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.l2Norm
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.IsZeroMean
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.charMod
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.shiftOp
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.doublingOp
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.oddBranchOp
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.normTransferOp
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.kStepTransferOp
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.threeDimPhase
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.dyadicSinSqSum
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_exact_pairwise_norm_identity_and_six_term_sharp_two_step_poincare
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_general_k_step_centroid_variance_and_cubic_dyadic_lower_bound
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_complete_1d_2d_3d_dyadic_super_poincare_trilogy
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_complete_3d_partially_locked_mechanism_b_super_poincare_decomposition
+#print axioms _root_.UniversalPairwiseNormSharpPoincareKStepDyadicSuperPoincareAndThreeDimPartialLockB.universal_sharp_pairwise_poincare_dyadic_super_poincare_and_3d_partial_lock_b_master
+
+/-!
+## 554. `WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush` (Phase 25 Pillar 1 Wave 15: Exact `2`-Adic Collision-Free Injectivity & Universal `L ≤ 3` Zero-Collision + Strict Subcritical `TRUE < 1 < SHIFT` Separation [Collatz & ALL Mersenne `m = 2^k - 1`], Universal `m`-Adic Geometric Block-Hadamard & `L^2 → L^{2s}`/`L^∞` Spike-Crushing [`34/25 → 2 coth 2` Law + Barrier #19], & Concrete `3`-Adic Equi-Diagonal Polar Isometry + `1`-Line `2`-Step Frobenius Energy-Decoupling)
+-/
+
+open Filter Topology in
+theorem verify554_two_adic_injectivity_polar_isometry_frobenius_and_block_hadamard_l4_crush_master_raw :
+    (∀ (m v_min L : ℕ), m % 2 = 1 → 1 ≤ v_min →
+      ∀ (v w : Fin L → ℕ), (∀ i, v_min ≤ v i) → (∀ i, v_min ≤ w i) →
+      _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrTotalVal L v = _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrTotalVal L w → _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrAffineNum m L v = _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrAffineNum m L w → v = w) ∧
+    (∀ (m : ℕ), m % 2 = 1 →
+      ∀ v w : Fin 3 → ℕ, _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrTotalVal 3 v = _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrTotalVal 3 w → _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrAffineNum m 3 v = _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrAffineNum m 3 w → v = w) ∧
+    ((∀ V_max : ℕ, 1 ≤ V_max → _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrBoxL2Moment 3 1 4 V_max (4999 / 10000) < 1) ∧
+     (∀ V_max : ℕ, 6 ≤ V_max → 1 < _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrBoxL2Moment 3 0 4 V_max (4999 / 10000))) ∧
+    (_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosis4 3 (1 / 2) = 34 / 25 ∧
+     _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosisPow 3 3 (1 / 2) = 52 / 25 ∧
+     _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeLinfSq 3 (1 / 2) = 8 / 5 ∧
+     Tendsto (fun m : ℕ => _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosis4 m (2 / ((m : ℝ) + 1))) atTop
+       (𝓝 (2 * (Real.exp 2 + Real.exp (-2)) / (Real.exp 2 - Real.exp (-2))))) ∧
+    (∀ (b v_min : ℕ) (p : ℝ), 0 < p → p < 1 →
+      let PK := (Finset.univ : Finset (ZMod (3 ^ (b + 2)))).filter (fun k => k.val % 3 ≠ 0)
+      let PK2 := (Finset.univ : Finset (ZMod (3 ^ (b + 3)))).filter (fun k => k.val % 3 ≠ 0)
+      let HR := (Finset.univ : Finset (ZMod (2 * 3 ^ (b + 1)))).filter
+        (fun r => r.val < 3 ^ (b + 1) ∧ r.val % 3 ≠ 0)
+      (∀ k ∈ PK, ∑ r ∈ HR, ‖_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellPolarIso3 b v_min p k r‖ ^ 2 = 1 / 3) ∧
+      (∀ k ∈ PK, ∑ r ∈ HR, ‖_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellTransferMat3 b v_min p k r‖ ^ 2 = (1 / 3 : ℝ) * _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3 b p) ∧
+      ((1 / ((2 * 3 ^ b : ℕ) : ℝ)) *
+          ∑ k2 ∈ PK2, ∑ r1 ∈ HR, ‖_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.twoStepShellTransfer3 b v_min p k2 r1‖ ^ 2 =
+        _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3 b p * _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3 (b + 1) p) ∧
+      (_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3 b p * _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3 (b + 1) p < (3 * p / (2 - p)) ^ 2) ∧
+      (∀ (s : ℕ), 1 ≤ s → ∀ r ∈ HR,
+        (((2 * 3 ^ (b + 1) : ℕ) : ℝ) ^ (s - 1)) * (∑ k ∈ PK, ‖_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellTransferMat3 b v_min p k r‖ ^ (2 * s)) /
+          (∑ k ∈ PK, ‖_root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellTransferMat3 b v_min p k r‖ ^ 2) ^ s = _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosisPow 3 s p)) :=
+  _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.wall_one_two_adic_injectivity_equi_diagonal_polar_isometry_two_step_frobenius_and_block_hadamard_l4_crush_master
+
+#print axioms verify554_two_adic_injectivity_polar_isometry_frobenius_and_block_hadamard_l4_crush_master_raw
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrTotalVal
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrPartialVal
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrAffineNum
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrPathWeight
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.syrBoxL2Moment
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.exact_two_adic_collision_free_injectivity_and_shift_subcritical_separation
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.geomBlockSpikeWeight
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosisPow
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeKurtosis4
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.spikeLinfSq
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.geomFilterShift
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.universal_madic_geometric_block_hadamard_and_l2s_spike_crushing
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.geomTransferFilter3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellTransferMat3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellColWeight3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.shellPolarIso3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.primMeanWeight3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.twoStepShellTransfer3
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.concrete_three_adic_equi_diagonal_polar_isometry_two_step_frobenius_and_l2s_spike_crushing
+#print axioms _root_.WallOneTwoAdicInjectivityEquiDiagonalPolarIsometryTwoStepFrobeniusAndGeometricBlockHadamardL4Crush.wall_one_two_adic_injectivity_equi_diagonal_polar_isometry_two_step_frobenius_and_block_hadamard_l4_crush_master
+
+/-!
+## 555. `UniversalBackwardTNAFStrictDAGAllOrbitEscapeAllKZeroPNT` (Phase 25 Pillar 2 Wave 17: Universal `∀ w ≥ 2` Backward `t`-NAF Zero-Carry Decoupling & Prefix-Weight Cutoff Engine, Triple ONE-MILLION `v ≤ 20 = 1,048,576` Global All-Orbit Escape & ALL-`K` Cycle Rigidity World Records [`tNAF_2 W ≤ 3`, `tNAF_3 W ≤ 2`, `tNAF_4 W ≤ 2`], & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO `2^{71}`, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify555_universal_backward_tnaf_v_le_twenty_strict_dag_escape_master_raw :
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 22, _root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x = 1 ∨
+      (1 ≤ i ∧ 4 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 2 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x : ℤ)) ∨ (1 ≤ i ∧ 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x))) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 20, _root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x = 1 ∨
+      (1 ≤ i ∧ 3 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 3 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x : ℤ)) ∨ (1 ≤ i ∧ 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x))) ∧
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 61, _root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x = 1 ∨
+      (1 ≤ i ∧ 3 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 4 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x : ℤ)) ∨ (1 ≤ i ∧ 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter i x))) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.UniversalBackwardTNAFStrictDAG.syracuseIter K n₀ = n₀ →
+      ((∃ j < K, 4 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 2 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀))) ∧
+      ((∃ j < K, 3 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 3 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀))) ∧
+      ((∃ j < K, 3 ≤ _root_.UniversalBackwardTNAFStrictDAG.tnafWeight 4 (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 21 ≤ _root_.UniversalBackwardTNAFStrictDAG.syracuseVal (_root_.UniversalBackwardTNAFStrictDAG.syracuseIter j n₀)))) :=
+  _root_.UniversalBackwardTNAFStrictDAG.universal_backward_tnaf_v_le_twenty_strict_dag_escape_master
+
+#print axioms verify555_universal_backward_tnaf_v_le_twenty_strict_dag_escape_master_raw
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.stripTwosAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.stripTwos
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.twoValAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.twoVal
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseStep
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseVal
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseIter
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseStep_mod_two
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseIter_succ'
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseIter_add
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tquot
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_add_mul_tquot
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_bounds
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_natAbs_le
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_mod_three
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_add_mul
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tquot_add_mul
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_idempotent
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tquot_of_tdig_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_eq_self_of_bounds
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tdig_neg
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tquot_natAbs_lt
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeightAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTopAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncodeAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncode
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_zero
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_div3
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_cop3
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_pos
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_three_pow_mul
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeight_neg
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_zero
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_div3
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_cop3_zero
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_cop3_ne
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_three_pow_mul
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_neg
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_isolation
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_two_mul_natAbs_le_pred_pow
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_two_mul_natAbs_lt
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTop_le_of_two_mul_natAbs_lt
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TRealizes
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tRealizes_props
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tRealizes_last_pos
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tRealizes_concat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncode_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tChunkVal
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tChunkTop
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tChunkVal_props
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tRealizes_no_cap
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tRealizes_split
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tSplitFirst
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tSplitFirst_spec
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_bwd_mul_carry_isolation
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_bwd_syr_carry_isolation
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.encTDig
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.encTDig_bounds
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.encTDig_neg
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.encTDig_pos_iff
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTStep
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyT
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTAppend
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTNat_eq_keyT
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTAppend_eq_keyTNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyTAppend_step_keyT
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.keyT_lt_stride_pow
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.RankBst
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.RankBst.get
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.RankBst.maxLe
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TUpEntry
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TUpBst
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TUpBst.has
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TUpBst.allLt
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.TUpBst.allLt_of_has
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkRangeAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkRange
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkRange_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkValidV
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkValidV_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.snVal
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.snVal_natAbs
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.snAdd
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.snAdd_val
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tStepPos
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tWeightLeAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tWeightLeAux_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeightNatAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTopNatAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncodeNatAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncodeNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafWeightNatAux_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafTopNatAux_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncodeNatAux_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafEncodeNat_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tKeyPosRest
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tKeyPosCop3
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tKeyPosCop3_eq
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafPrefixCutAux
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnafPrefixCutAux_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tCheckCop3Dig
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tCheckCop3Dig_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tAllFromNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tAllFromNat_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tCheckUpInNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tAllUpOkNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.t_has_upEntry
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafChunksNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafChunksNat_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tAllPrefNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tAllPrefNat_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.bwdNumNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.snIsMod1
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafBotNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafBotRowNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafBotNat_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafTwoRowNat
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.checkTnafTwoNat_sound
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf_bwd_escape_of_step
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.all_K_cycle_of_tnaf_bwd_escape
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf2_weight_le_three_v_le_twenty_global_all_orbit_escape
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf2_all_K_cycle_max_weight_ge_four_or_v_ge_twenty_one
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf3_weight_le_two_v_le_twenty_global_all_orbit_escape
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf3_all_K_cycle_max_weight_ge_three_or_v_ge_twenty_one
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf4_weight_le_two_v_le_twenty_global_all_orbit_escape
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.tnaf4_all_K_cycle_max_weight_ge_three_or_v_ge_twenty_one
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseMinusStep
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.syracuseMinusVal
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.falsification_three_x_minus_one_all_three_tnaf_dags_break
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.falsification_z2_integrality_separation_wave17
+#print axioms _root_.UniversalBackwardTNAFStrictDAG.universal_backward_tnaf_v_le_twenty_strict_dag_escape_master
+
+/-!
+## 556. `UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT` (Phase 25 Pillar 2 Wave 20: Universal Exact Propagated `-d_j`-Bonus Theorem FOR EVERY `m`-Circuit in Existence, 22 Unconditional [`δ = 1`] + 6 Drop-Amplified [`δ = 2`] Pure-Algebra Total `r`-Kills Beyond `K ≤ 10,017,560` [`12,109,304` at `δ = 2`], Universal Exact `-G_j(x)`-Shifted Structural Freezing & Sharper Monotonicity, & Full `3x - 1` + 8-Witness `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify556_propagated_drop_bonus_ten_million_r_kills_master_raw :
+    (∀ {m : ℕ} (c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos m), _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c →
+      let K := ∑ j : Fin m, c.a j
+      let S := ∑ j : Fin m, (c.a j + c.d j)
+      let x : ℝ := Real.log 3 / Real.log 2
+      let L : ℝ := Real.log ((m : ℝ) / (1 - (3 : ℝ) ^ K / (2 : ℝ) ^ S)) / Real.log 2
+      ∃ r0 : Fin m,
+        let c' := _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.rotateMCircuitW20 c r0.1
+        let W_E : ℝ := ∑ k : Fin m, x ^ (_root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingPrefixCountW20 c' k)
+        (∀ k : Fin m, (c'.a k : ℝ) < x ^ (_root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingPrefixCountW20 c' k) * L - _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.geomSumW20 x (_root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingPrefixCountW20 c' k)) ∧
+        ((K : ℝ) < W_E * L - (W_E - (m : ℝ)) / (x - 1))) ∧
+    ((∀ c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos 13, _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c →
+      1076 ∣ ∑ j : Fin 13, (c.a j + c.d j) → 1076 ∣ ∑ j : Fin 13, c.a j → 9311 ≤ (∑ j : Fin 13, c.a j) / 1076) ∧
+     (∀ c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos (3 * 4), _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c → _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsQSpacedExpandingW20 c →
+      60 ∣ ∑ j : Fin (3 * 4), (c.a j + c.d j) → 60 ∣ ∑ j : Fin (3 * 4), c.a j → 50982 ≤ (∑ j : Fin (3 * 4), c.a j) / 60) ∧
+     (∀ c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos 15, _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c → _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsRCExpandingRunBoundedW20 c 2 1 →
+      529 ∣ ∑ j : Fin 15, (c.a j + c.d j) → 529 ∣ ∑ j : Fin 15, c.a j → 14198 ≤ (∑ j : Fin 15, c.a j) / 529)) ∧
+    ((∀ c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos 13, _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c →
+      (∀ j : Fin 13, j ∈ _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingSetW20 c → 2 ≤ c.d j) →
+      1076 ∣ ∑ j : Fin 13, (c.a j + c.d j) → 1076 ∣ ∑ j : Fin 13, c.a j → 11255 ≤ (∑ j : Fin 13, c.a j) / 1076) ∧
+     (∀ c : _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos (3 * 4), _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20 c → _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsQSpacedExpandingW20 c →
+      (∀ j : Fin (3 * 4), j ∈ _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingSetW20 c → 2 ≤ c.d j) →
+      60 ∣ ∑ j : Fin (3 * 4), (c.a j + c.d j) → 60 ∣ ∑ j : Fin (3 * 4), c.a j → 68071 ≤ (∑ j : Fin (3 * 4), c.a j) / 60)) ∧
+    ((3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ 2 ^ 3 < 3 ^ 2) ∧
+      _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsValidRationalMCircuitW20 _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_a _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_d _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_w ∧
+      _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsValidRationalMCircuitW20 _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_a _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_d _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_w ∧
+      _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsValidRationalMCircuitW20 _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_a _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_d _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_w) :=
+  _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.phase25_pillar2_wave20_propagated_drop_bonus_ten_million_r_kills_master
+
+#print axioms verify556_propagated_drop_bonus_ten_million_r_kills_master_raw
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.W20GeneralMCircuitPos
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsNontrivialMCircuitW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingSetW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingCountW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.expandingPrefixCountW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.geomSumW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.qSpacedWeightW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsQSpacedExpandingW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.geomBonusW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.qSpacedBonusW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.rcBoundW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.rcWeightW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.rcBonusW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsRCExpandingRunBoundedW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.rotateMCircuitW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.partialAscentW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.partialDropW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.partialStepW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.universal_exact_propagated_drop_bonus_all_m_circuits
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.universal_propagated_bonus_fractional_resonance_r_kill
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.universal_propagated_bonus_twenty_two_flagship_r_kills
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.universal_drop_amplified_delta_two_super_r_kills
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.universal_all_m_exact_minus_drop_structural_freezing_and_monotonicity
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.IsValidRationalMCircuitW20
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W1_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W2_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W2_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W2_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W3_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W3_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W3_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W4_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W4_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W4_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W5_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W5_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W5_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W6_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W6_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W6_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W7_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_a
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_d
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.w20W8_w
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.wave20_mandatory_double_falsification
+#print axioms _root_.UniversalPropagatedDropBonusAllMCircuitsThreeMillionRKillsAndExactMinusDropFreezingZeroPNT.phase25_pillar2_wave20_propagated_drop_bonus_ten_million_r_kills_master
+
+/-!
+## 557. `HighWidthForwardWNAFSevenExactMinimaxAndAnalyticalBoundsZeroPNT` (Phase 25 Pillar 2 Wave 18: Universal Forward `w`-NAF Prefix-Weight Cutoff Theorem, ZERO-`v`-Cap `wNAF_7 W ≤ 2` Exact Attained Minimax Escape Time `= 66` at `x = 4,551` & ALL-`K` Cycle Rigidity `wnafWeight 7 ≥ 3`, Universal `∀ w ≥ 2` Analytical `Ω(w)` Mersenne Escape Lower Bound & Unboundedness as `w → ∞`, & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify557_high_width_wnaf7_exact_minimax_and_analytical_lower_bound_master_raw :
+    (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 66, _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight 7 (_root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter i x : ℤ)) ∧
+    (∀ B < 66, ¬ (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ B, _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight 7 (_root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter i x : ℤ))) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter K n₀ = n₀ →
+      ∃ j < K, 3 ≤ _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight 7 (_root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter j n₀ : ℤ)) ∧
+    (∀ B, ∃ w ≥ 2, ∃ x, x % 2 = 1 ∧ 1 < x ∧
+      ∀ j < B, 1 < _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter j x ∧ _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight w (_root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter j x : ℤ) = 2) :=
+  _root_.HighWidthForwardWNAFSevenStrictDAG.high_width_wnaf7_exact_minimax_and_analytical_lower_bound_master
+
+#print axioms verify557_high_width_wnaf7_exact_minimax_and_analytical_lower_bound_master_raw
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.stripTwosAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.stripTwos
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.twoValAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.twoVal
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseStep
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseVal
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseStep_mod_two
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter_succ'
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseIter_add
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wquot
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_add_mul_wquot
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_bounds
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_mod_two
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_odd_props
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_add_mul
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wquot_add_mul
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_idempotent
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wquot_of_wdig_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_eq_self_of_bounds
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wdig_neg_of_odd
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wquot_natAbs_lt
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeightAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTopAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncodeAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncode
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_zero
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_even
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_odd
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_pos
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_two_pow_mul
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_neg
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_zero
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_even
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_odd_zero
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_odd_ne
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_two_pow_mul
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_neg
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_isolation
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_natAbs_lt
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTop_le_of_natAbs_le
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.WRealizes
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wRealizes_props
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wRealizes_last_pos
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wRealizes_concat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncode_sound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wChunkVal
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wChunkTop
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wChunkVal_props
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wRealizes_no_cap
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wRealizes_split
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wSplitFirst
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wSplitFirst_spec
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_mul3_carry_isolation
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_syr_carry_isolation
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.encWDig
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.encWDig_bounds
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.encWDig_neg
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.encWDig_pos_iff
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWStep
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWNat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyW
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWAppend
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWNat_eq_keyW
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWAppend_eq_keyWNat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyWAppend_step_keyW
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.keyW_lt_stride_pow
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.RankBst
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.RankBst.get
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.RankBst.maxLe
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.checkRangeAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.checkRange
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.checkRange_sound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.snVal
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.snVal_natAbs
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.snAdd
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.snAdd_val
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wStepPos
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeightNatAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTopNatAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncodeNatAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncodeNat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeightNatAux_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafTopNatAux_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncodeNatAux_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafEncodeNat_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wKeyPosRest
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wKeyPosOdd
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wKeyPosOdd_eq
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafPrefixCutAux
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafPrefixCutAux_sound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wCheckAllDig
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wCheckAllDig_sound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.fwdNumNat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.checkWnafTwoRowNat
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.checkWnafTwoNat_sound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_fwd_escape_of_step
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.all_K_cycle_of_wnaf_escape
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf7_weight_le_two_global_all_orbit_escape
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf7_all_K_cycle_max_weight_ge_three
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf7_minimax_witness_4551
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf7_exact_minimax_escape_time_eq_66
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseStep_odd_mul_two_pow_sub_one
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.mersenne_syracuse_orbit_exact
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnafWeight_two_of_odd_mul_two_pow_sub_one
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_weight_two_analytical_escape_lower_bound
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.wnaf_weight_two_escape_time_unbounded
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.syracuseMinusStep
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.falsification_three_x_minus_one_wnaf7_breaks
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.falsification_z2_integrality_separation_wave18
+#print axioms _root_.HighWidthForwardWNAFSevenStrictDAG.high_width_wnaf7_exact_minimax_and_analytical_lower_bound_master
+
+/-!
+## 558. `UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT` (Phase 25 Pillar 2 Wave 21: BREAKING ONE BILLION ODD STEPS ZERO-BAKER — 7-Step Binary-Squaring `3^15601 < 2^24727`, Universal Arbitrary-Topology Cyclic Signature Propagated `-d_j`-Bonus Theorem, Unique Cyclic Orientation Locking, 8 Unconditional Total `r`-Kills Up to `K ≤ 1,093,864,698` + 4 `δ = 2` Super-Kills Up to `K ≤ 1,395,079,422`, Five-Parts-Per-Million [`0.0005%`] ALL-`r` Razor Cones, & Full `3x - 1` + 4 Exact-Signature `r = 5` `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify558_arbitrary_signature_one_billion_r_kills_master_raw :
+    ((∀ c : _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos 11, _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21 c → _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKJ2A c →
+      186 ∣ ∑ j : Fin 11, (c.a j + c.d j) → 186 ∣ ∑ j : Fin 11, c.a j → 5880994 ≤ (∑ j : Fin 11, c.a j) / 186) ∧
+     (∀ c : _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos 13, _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21 c → _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP13_423 c →
+      288 ∣ ∑ j : Fin 13, (c.a j + c.d j) → 288 ∣ ∑ j : Fin 13, c.a j → 1465195 ≤ (∑ j : Fin 13, c.a j) / 288) ∧
+     (∀ c : _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos 11, _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21 c → _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKI2A c →
+      71 ∣ ∑ j : Fin 11, (c.a j + c.d j) → 71 ∣ ∑ j : Fin 11, c.a j → 172066 ≤ (∑ j : Fin 11, c.a j) / 71)) ∧
+    (∀ c : _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos 11, _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21 c → _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKJ2A c →
+      (∀ j : Fin 11, j ∈ _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.expandingSetW21 c → 2 ≤ c.d j) →
+      186 ∣ ∑ j : Fin 11, (c.a j + c.d j) → 186 ∣ ∑ j : Fin 11, c.a j → 7500428 ≤ (∑ j : Fin 11, c.a j) / 186) ∧
+    (∀ c : _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos 11, _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21 c → _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKJ2A c →
+      186 ∣ ∑ j : Fin 11, (c.a j + c.d j) → 186 ∣ ∑ j : Fin 11, c.a j →
+      let K := ∑ j : Fin 11, c.a j
+      ∃ r0 : Fin 11,
+        let c' := _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.rotateMCircuitW21 c r0.1
+        15848 * (K / 186) < 10000 * c'.a 0 ∧ 10000 * c'.a 0 < 15850 * (K / 186) ∧
+        398245 * (K / 186) < 10000 * c'.a 10 ∧ 10000 * c'.a 10 < 398247 * (K / 186) ∧
+        251264 * c'.a 0 < 10000 * c'.a 10 ∧ 10000 * c'.a 10 < 251284 * c'.a 0) ∧
+    ((3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ 2 ^ 3 < 3 ^ 2) ∧
+      _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsValidRationalMCircuitW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_a _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_d _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_w ∧
+      _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsValidRationalMCircuitW21 _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_a _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_d _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_w) :=
+  _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.phase25_pillar2_wave21_arbitrary_signature_one_billion_r_kills_master
+
+#print axioms verify558_arbitrary_signature_one_billion_r_kills_master_raw
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.W21GeneralMCircuitPos
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsNontrivialMCircuitW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.expandingSetW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.expandingCountW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.expandingPrefixCountW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.geomSumW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.geomBonusW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigPrefixCountW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigWeightW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigBonusW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigWeightNumAuxW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigWeightNumW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExpandingMaskW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.HasExactExpandingSignatureW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.rotateMCircuitW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.partialAscentW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.partialDropW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.partialStepW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.universal_cyclic_mask_propagated_drop_bonus_theorem
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKJ2A
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigKI2A
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP13_423
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP14_416
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP13_136
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP14_133
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP12_58
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.sigNP10_36
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.universal_eight_non_periodic_signature_all_r_ceilings_and_orientation_lock
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.universal_non_periodic_signature_one_billion_r_kills
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.universal_non_periodic_signature_delta_two_billion_super_kills
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.universal_non_periodic_signature_all_r_razor_freezing_cones
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.IsValidRationalMCircuitW21
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_a
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_d
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W1_w
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W2_a
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W2_d
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W2_w
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_a
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_d
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W3_w
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W4_a
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W4_d
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.w21W4_w
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.wave21_mandatory_double_falsification
+#print axioms _root_.UniversalArbitraryCyclicSignaturePropagatedDropBonusOneBillionRKillsZeroPNT.phase25_pillar2_wave21_arbitrary_signature_one_billion_r_kills_master
+
+/-!
+## 559. `WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation` (Phase 25 Pillar 1 Wave 16: Universal General-Base `g`-Adic Injectivity & `g = 2` Uniqueness of Mersenne `L = 4` `SHIFT` Collisions, Exact `1`-Line Physical-to-Fourier Poisson–Parseval Shell-Ratio & Lag Autocorrelation Bridge, Exact `0.00` Mod-`3` Martingale Cancellation & Telescoping on Tao's `syrMeasure`, Universal `3`-Line All-`(m, g, p, v_min, N)` Shell-`L^2` Conservation Law [ZERO Fourier!] + All-`v_min` `1`-Step Affine `R_N` Identity, & Universal `m`-Adic Fermat-Quotient Hessian + `v_min ↦ v_min + 2` Unitary Gauge)
+-/
+
+open scoped BigOperators in
+theorem verify559_general_base_shift_dichotomy_poisson_parseval_telescoping_and_exact_shell_conservation_master_raw :
+    (∀ (g a A B : ℕ), 2 ≤ g → 1 ≤ a → 1 ≤ B → B < A →
+      (g - 1) * (g ^ a - 1) * ((g ^ a - 1) + 1) = g ^ A - g ^ B → g = 2 ∧ B = a ∧ A = 2 * a) ∧
+    (∀ (N : ℕ) (p : ℝ) (f : ZMod (3 ^ N) → ℝ), 1 ≤ N → 0 < p → p < 1 →
+      0 < ∑ u : ZMod (3 ^ N), f u ^ 2 →
+      (∀ x : ZMod (3 ^ (N - 1)),
+        ∑ z ∈ (Finset.univ : Finset (ZMod (3 ^ N))).filter
+          (fun z => ((z.val : ℕ) : ZMod (3 ^ (N - 1))) = x), f z = 0) →
+      let PR := (Finset.univ : Finset (ZMod (3 ^ N))).filter (fun r => r.val % 3 ≠ 0)
+      ∑ r ∈ PR, _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.poissonShellWeight N p r * _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.specProb3 N f r =
+        (3 * p / (2 - p)) * (1 + ∑' d : ℕ, 2 * (1 - p) ^ (2 * (d + 1)) * _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.cycleLagCorr N f (d + 1))) ∧
+    (∀ (N : ℕ), 2 ≤ N →
+      let δ := _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.shellMartDiff3 N (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.taoFullDens N) (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.taoFullDens (N - 1))
+      (∀ y : ZMod (3 ^ N), y.val % 3 = 0 ∨ y.val % 3 = 2 → δ y * δ (4 * y + 1) = 0) ∧
+      (((3 ^ N : ℕ) : ℝ)⁻¹) * ∑ y : ZMod (3 ^ N), δ y * δ (4 * y + 1) =
+        (1 / 3 : ℝ) * (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.modOneCrossCorr3 N (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.taoFullDens N) - _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.modOneCrossCorr3 (N - 1) (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.taoFullDens (N - 1)))) ∧
+    (∀ (α : Type) [Fintype α] (T : α ≃ α) (m L : ℕ) (p : ℝ) (h G : α → ℝ) (E_next : ℝ),
+      0 < Fintype.card α → 1 ≤ L → 0 < p → p < 1 →
+      (∀ y : α, G y = h y + (1 - p) ^ L * G (T y)) →
+      E_next = ((m : ℝ) * p ^ 2 * ∑ j ∈ Finset.range L, (1 - p) ^ (2 * j)) *
+        (((Fintype.card α : ℝ)⁻¹) * ∑ y : α, G y ^ 2) →
+      E_next = ((m : ℝ) * p / (2 - p)) * (((Fintype.card α : ℝ)⁻¹) * ∑ y : α, h y ^ 2) +
+        2 * ((m : ℝ) * p / (2 - p)) * (1 - p) ^ L * (((Fintype.card α : ℝ)⁻¹) * ∑ y : α, h y * G (T y))) ∧
+    (∀ (N v_min : ℕ) (p : ℝ) (G : ZMod (3 ^ N) → ℝ), 0 < p → p < 1 →
+      let k := v_min / 2
+      let a : ℕ := if v_min % 2 = 0 then 8 else 2
+      let b : ℕ := 2 * 4 ^ k
+      _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.modOneCrossCorr3 (N + 1) (_root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.syrLift3FromG N v_min p G) =
+        9 * p ^ 2 * (1 - p) * ((((3 ^ N : ℕ) : ℝ)⁻¹) *
+          ∑ w ∈ (Finset.univ : Finset (ZMod (3 ^ (N + 1)))).filter (fun w => w.val % 3 = 1),
+            G (((w.val / 3 : ℕ) : ZMod (3 ^ N))) *
+              G (((((a : ZMod (3 ^ (N + 1))) * w + (b : ZMod (3 ^ (N + 1)))).val / 3 : ℕ) : ZMod (3 ^ N))))) ∧
+    (∀ (b v_min : ℕ) (p : ℝ) (k : ZMod (3 ^ (b + 2))) (r : ZMod (2 * 3 ^ (b + 1))),
+      _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.shellTransfer3W16 b (v_min + 2) p k r =
+        (_root_.WallOneThreeAdicStationaryPhaseClosedFormTwoStepSemigroupCubicAiryGaussAndUniversalPhaseDiagram.charTwoThreePow b (-r)) ^ 2 * _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.shellTransfer3W16 b v_min p k r) :=
+  _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.wall_one_general_base_shift_dichotomy_poisson_parseval_telescoping_and_exact_shell_conservation_master
+
+#print axioms verify559_general_base_shift_dichotomy_poisson_parseval_telescoping_and_exact_shell_conservation_master_raw
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.syrTotalValG
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.syrPartialValG
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.syrAffineNumG
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.universal_general_base_injectivity_L3_zero_collision_and_mersenne_g2_uniqueness
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.poissonShellWeight
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.dftZMod3
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.specProb3
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.cycleLagCorr
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.exact_poisson_parseval_shell_ratio_and_lag_autocorrelation_bridge
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.taoFullDens
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.coarseLift3
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.shellMartDiff3
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.modOneCrossCorr3
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.exact_mod_three_martingale_cancellation_telescoping_and_lag_d_zero_classes
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.syrLift3FromG
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.genCycleMap
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.universal_all_mg_exact_shell_l2_conservation_and_all_vmin_affine_RN_identity
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.fermatQuot
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.geomFilter3W16
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.shellTransfer3W16
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.universal_madic_fermat_quotient_hessian_k_independence_and_two_step_column_gauge
+#print axioms _root_.WallOneGeneralBaseShiftDichotomyPoissonParsevalBridgeModThreeMartingaleTelescopingAndExactShellConservation.wall_one_general_base_shift_dichotomy_poisson_parseval_telescoping_and_exact_shell_conservation_master
+
+/-!
+## 560. `UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare` (Phase 25 Pillar 3 Batch 20: Direct Quantitative All-Prime `1D + 2D + 3D` `L²(π_p)` Converse to Stage 544 on Weighted `L · M`-State Markov Chain `Q_{p, L, M, c}(φ)` — Exact Geometric Stationary Law & `k`-Step Markov-Variance Identity, `L`-Independent `k = 4` `1D_n` Poincaré & `3`-Line Schur-Test Fiber Contraction, Sharper `k = 4` `2D/3D_{ξ≠0}` Bound + Exact Mechanism A Converse, & Complete Base-`2^L` Dyadic Super-Poincaré Trilogy)
+-/
+
+open scoped BigOperators in
+theorem verify560_all_prime_weighted_markov_l2_pi_converse_to_stage_544_master_raw
+    {p L M L' : ℕ} [NeZero L] [NeZero M] [NeZero L']
+    (hp : 3 ≤ p) (hL : 2 ≤ L) (hM : 3 ≤ M) (hModd : M % 2 = 1) (hcop : Nat.Coprime M (2 * p))
+    {c : ℤ} (hcopc : Nat.Coprime c.natAbs M) :
+    (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomNormZ p L = ((p : ℝ) + 1) * (1 - _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomWeight p L) ∧
+      ∑ x : Fin L × ZMod M, _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.piState p L M x = 1 ∧
+      ∀ k : Fin L, (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.piFiber p L ⟨0, by omega⟩ / _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.piFiber p L k) *
+        _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.stepProb p L ⟨0, by omega⟩ (some k) = 1 / ((p : ℝ) + 1)) ∧
+    ((∀ f : Fin L × ZMod M → ℂ, _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.IsFiberZeroMean f →
+        _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp p L M c (fun _ : Fin 4 => (1 : ℂ)) f) ≤
+          Real.sqrt (1 - (2 * (p : ℝ) * (1 - 2 * (p : ℝ) / ((p : ℝ) + 1) ^ 3) / ((p : ℝ) + 1) ^ 4) *
+            (Real.sin (Real.pi / (M : ℝ))) ^ 2) * _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f) ∧
+      (2 ≤ L' → ∀ (η : ZMod L'), η ≠ 0 → ∀ (g : Fin L → ℂ),
+        _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.fiberL2PiNorm p L
+            (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepFiberOp p L (Complex.exp (2 * Real.pi * Complex.I * ((η.val : ℂ) / (L' : ℂ)))) L g) ≤
+          (1 - (2 / ((p : ℝ) + 1)) * _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomWeight p L * (Real.sin (Real.pi / (L' : ℝ))) ^ 2) *
+            _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.fiberL2PiNorm p L g)) ∧
+    ((Nat.Coprime M (2 * p * (p - 1)) →
+        ∀ (ξ : ZMod M), ξ ≠ 0 → ∀ (η : ZMod L') (f : Fin L × ZMod M → ℂ),
+          _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp p L M c (fun t : Fin 4 => _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.threeDimPhase M L' ξ η t) f) ≤
+            Real.sqrt (1 - (2 * (p : ℝ) * (1 - 2 * (p : ℝ) / ((p : ℝ) + 1) ^ 3) /
+              (7 * ((p : ℝ) + 1) ^ 4)) * (Real.sin (Real.pi / (M : ℝ))) ^ 2) *
+              _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f) ∧
+      (∀ q : ℕ, 2 ≤ q → q ∣ M → q ∣ (p - 1) →
+        ∃ (ξ : ZMod M) (f : Fin L × ZMod M → ℂ),
+          ξ ≠ 0 ∧ _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f = 1 ∧
+          ∀ k : ℕ,
+            _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp p L M c
+              (fun t : Fin k => _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.threeDimPhase M L' ξ 0 t) f) = _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f)) ∧
+    (Nat.Coprime M (2 ^ L - 1) → ∀ r : ℕ, M < (2 ^ L) ^ (r - 1) →
+      let α_r := _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomWeight p (L * r)
+      let W_A := (r : ℝ) * α_r * (1 - _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomWeight p L)
+      let sB := (Real.sin (Real.pi / ((2 * 2 ^ L : ℕ) : ℝ))) ^ 2
+      let d1 := (4 / ((p : ℝ) + 1)) * (1 - W_A) * (α_r / (r : ℝ)) * sB
+      (∀ f : Fin L × ZMod M → ℂ, _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.IsFiberZeroMean f →
+        _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp p L M c (fun _ : Fin (L * r + 1) => (1 : ℂ)) f) ≤
+          Real.sqrt (1 - d1) * _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f) ∧
+      (Nat.Coprime M (2 * p * (p - 1)) →
+        ∀ (ξ : ZMod M), ξ ≠ 0 → ∀ (η : ZMod L') (f : Fin L × ZMod M → ℂ),
+          _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M (_root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp p L M c
+              (fun t : Fin (L * r + 1) => _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.threeDimPhase M L' ξ η t) f) ≤
+            Real.sqrt (1 - min (2 * (p : ℝ) ^ 2 / (7 * ((p : ℝ) + 1) ^ 5)) (d1 / 7)) *
+              _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm p L M f)) :=
+  _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_weighted_markov_l2_pi_converse_to_stage_544_master
+    hp hL hM hModd hcop hcopc
+
+#print axioms verify560_all_prime_weighted_markov_l2_pi_converse_to_stage_544_master_raw
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomWeight
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.geomNormZ
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.piFiber
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.piState
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiSqNorm
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.l2PiNorm
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.fiberL2PiSqNorm
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.fiberL2PiNorm
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.IsFiberZeroMean
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.charMod
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.threeDimPhase
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.stepFiberNext
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.stepProb
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.stepNext
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.stepPhase
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.markovOp
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepMarkovOp
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.pathEnd
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.pathProb
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.pathPhase
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.fiberOp
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.kStepFiberOp
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.baseDyadicSinSqSum
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_geometric_stationary_law_and_k_step_markov_variance_identity
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_k_four_1d_poincare_and_schur_fiber_3d_eta_contraction
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_k_four_2d_3d_xi_markov_variance_and_lock_a_converse
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_base_two_pow_l_dyadic_super_poincare_trilogy_on_markov_chain
+#print axioms _root_.UniversalAllPrimeWeightedMarkovL2PiPoincareSchurFiberAndBaseTwoPowLDyadicSuperPoincare.universal_all_prime_weighted_markov_l2_pi_converse_to_stage_544_master
+
+/-!
+## 561. `CosmicTwoPowTwoFiftySixBackwardTNAFThreeExactMinimaxAndAnalyticalBoundsZeroPNT` (Phase 25 Pillar 2 Wave 19: 256-Bit Cosmic-Drop `v ≤ 256` [`2^{256} ≈ 1.158 × 10^{77}`] Backward `tNAF_3 W ≤ 2` Global Escape & ALL-`K` Cycle Rigidity [`tNAF_3 ≥ 3 ∨ v_j ≥ 257`], Double Exact Attained Minimax Equalities [`= 19` at `257` on `3 ∤ x`, `= 20` at `171` on all odd `x > 1`], Universal `∀ w ≥ 2` Analytical Fermat-Ternary `Ω(w)` Unbounded Escape Lower Bound, & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify561_cosmic_two_pow_256_tnaf3_exact_minimax_and_analytical_lower_bound_master_raw :
+    ((∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ 19,
+        _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight 3 (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x : ℤ) ∨ 257 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x)) ∧
+     (∀ B < 19, ¬ (∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ B,
+        _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight 3 (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x : ℤ) ∨ 257 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x)))) ∧
+    ((∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 20,
+        _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight 3 (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x : ℤ) ∨ 257 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x)) ∧
+     (∀ B < 20, ¬ (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ B,
+        _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight 3 (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x : ℤ) ∨ 257 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter i x)))) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter K n₀ = n₀ →
+      (∃ j < K, 3 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight 3 (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 257 ≤ _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter j n₀))) ∧
+    (∀ B, ∃ w ≥ 2, ∃ x, x % 2 = 1 ∧ 1 < x ∧ x % 3 ≠ 0 ∧
+      ∀ j < B, 1 < _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter j x ∧ _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight w (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter j x : ℤ) = 2 ∧
+        (j + 1 < B → _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal (_root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter j x) = 2)) :=
+  _root_.CosmicBackwardTNAFThreeStrictDAG.cosmic_two_pow_256_tnaf3_exact_minimax_and_analytical_lower_bound_master
+
+#print axioms verify561_cosmic_two_pow_256_tnaf3_exact_minimax_and_analytical_lower_bound_master_raw
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.stripTwosAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.stripTwos
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.twoValAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.twoVal
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseStep
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseStep_mod_two
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter_succ'
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseIter_add
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tquot
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_add_mul_tquot
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_bounds
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_natAbs_le
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_mod_three
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_add_mul
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tquot_add_mul
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_idempotent
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tquot_of_tdig_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_eq_self_of_bounds
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tdig_neg
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tquot_natAbs_lt
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeightAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTopAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncodeAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncode
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_zero
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_div3
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_cop3
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_pos
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_three_pow_mul
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_neg
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_zero
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_div3
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_cop3_zero
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_cop3_ne
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_three_pow_mul
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_neg
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_isolation
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_two_mul_natAbs_le_pred_pow
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_two_mul_natAbs_lt
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTop_le_of_two_mul_natAbs_lt
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.TRealizes
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tRealizes_props
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tRealizes_last_pos
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tRealizes_concat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncode_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tChunkVal
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tChunkTop
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tChunkVal_props
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tRealizes_no_cap
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tRealizes_split
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tSplitFirst
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tSplitFirst_spec
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_bwd_mul_carry_isolation
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_bwd_syr_carry_isolation
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.encTDig
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.encTDig_bounds
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.encTDig_neg
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.encTDig_pos_iff
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTStep
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTNat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyT
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTAppend
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTNat_eq_keyT
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTAppend_eq_keyTNat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyTAppend_step_keyT
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.keyT_lt_stride_pow
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.RankBst
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.RankBst.get
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.RankBst.maxLe
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkRangeAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkRange
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkRange_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkPow2
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkRangeFast
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkRangeFast_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkValidV
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkValidV_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.snVal
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.snVal_natAbs
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.snAdd
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.snAdd_val
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tStepPos
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tWeightLeAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tWeightLeAux_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeightNatAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTopNatAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncodeNatAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncodeNat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeightNatAux_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafTopNatAux_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncodeNatAux_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafEncodeNat_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tKeyPosRest
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tKeyPosCop3
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tKeyPosCop3_eq
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafPrefixCutAux
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafPrefixCutAux_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tCheckCop3Dig
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tCheckCop3Dig_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.bwdNumNat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.snIsMod1
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkTnafTwoRowNat
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.checkTnafTwoNat_sound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_bwd_escape_of_step_cop3
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_bwd_escape_of_step
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.all_K_cycle_of_tnaf_bwd_escape
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_cosmic256_cop3_global_escape
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_cosmic256_global_all_orbit_escape
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_cosmic256_all_K_cycle_rigidity
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_minimax_witness_257
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_minimax_witness_171
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf3_cosmic256_double_exact_minimax_escape_times
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseStep_fermat_ternary
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.fermat_ternary_syracuse_orbit_exact
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnafWeight_two_of_three_pow_mul_add_one
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_weight_two_analytical_escape_lower_bound
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.tnaf_weight_two_escape_time_unbounded
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseMinusStep
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.syracuseMinusVal
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.falsification_three_x_minus_one_cosmic_tnaf3_breaks
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.falsification_z2_integrality_separation_wave19
+#print axioms _root_.CosmicBackwardTNAFThreeStrictDAG.cosmic_two_pow_256_tnaf3_exact_minimax_and_analytical_lower_bound_master
+
+/-!
+## 562. `UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT` (Phase 25 Pillar 2 Wave 22: Tripled Zero-Exception `1 ≤ m ≤ 787` Upgrade, Universal ALL-`m ∈ [6, 787]` Self-Bootstrapped `Ω(m (log_2 3)^{2m})` Super-Growth, Completely Unrestricted General `m = 14..20` Kills Up to `49.51 BILLION` [`63.72 BILLION` at `δ = 3`], Exact-Polynomial Low-`E` [`E ≤ 1: 178.18M`, `E ≤ 2: 64.90M`, `E = 3: 438.33M / 730.70M`] Super-Resonances, & Full `3x - 1` + 4-Witness `r = 5, d_j = 3` `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify562_seven_eighty_seven_sixty_three_billion_and_low_e_master_raw :
+    (∀ {m : ℕ}, 1 ≤ m → m ≤ 787 → ∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos m, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c →
+      ∀ {g : ℕ}, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j →
+        (g : ℝ) < (Real.log 3 / Real.log 2) * _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.geomSumW22 (Real.log 3 / Real.log 2) m) ∧
+    ((∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 20, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c →
+        27116 ∣ ∑ j : Fin 20, (c.a j + c.d j) → 27116 ∣ ∑ j : Fin 20, c.a j → 1825750 ≤ (∑ j : Fin 20, c.a j) / 27116) ∧
+     (∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 20, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c →
+        (∀ j : Fin 20, j ∈ _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22 c → 3 ≤ c.d j) →
+        27116 ∣ ∑ j : Fin 20, (c.a j + c.d j) → 27116 ∣ ∑ j : Fin 20, c.a j → 2349918 ≤ (∑ j : Fin 20, c.a j) / 27116) ∧
+     (∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 11, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c → _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.HasExpandingMaskW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigKJ2AW22 c →
+        (∀ j : Fin 11, j ∈ _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22 c → 3 ≤ c.d j) →
+        186 ∣ ∑ j : Fin 11, (c.a j + c.d j) → 186 ∣ ∑ j : Fin 11, c.a j → 9119863 ≤ (∑ j : Fin 11, c.a j) / 186)) ∧
+    ((∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 242, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c → _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingCountW22 c ≤ 1 →
+        607 ∣ ∑ j : Fin 242, (c.a j + c.d j) → 607 ∣ ∑ j : Fin 242, c.a j → 293542 ≤ (∑ j : Fin 242, c.a j) / 607) ∧
+     (∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 46, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c → _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingCountW22 c ≤ 2 →
+        (∀ i ∈ _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22 c, ∀ j ∈ _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22 c, i ≠ j → 8 ≤ (j.1 + 46 - i.1) % 46) →
+        169 ∣ ∑ j : Fin 46, (c.a j + c.d j) → 169 ∣ ∑ j : Fin 46, c.a j → 384033 ≤ (∑ j : Fin 46, c.a j) / 169) ∧
+     (∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 25, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c → _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.HasExpandingMaskW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigKN2AW22 c →
+        130 ∣ ∑ j : Fin 25, (c.a j + c.d j) → 130 ∣ ∑ j : Fin 25, c.a j → 3371733 ≤ (∑ j : Fin 25, c.a j) / 130) ∧
+     (∀ c : _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos 25, _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22 c → _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.HasExpandingMaskW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigKN2AW22 c →
+        (∀ j : Fin 25, j ∈ _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22 c → 3 ≤ c.d j) →
+        130 ∣ ∑ j : Fin 25, (c.a j + c.d j) → 130 ∣ ∑ j : Fin 25, c.a j → 5620755 ≤ (∑ j : Fin 25, c.a j) / 130)) ∧
+    ((3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ 2 ^ 3 < 3 ^ 2) ∧
+      _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsValidRationalMCircuitW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_a _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_d _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_w ∧
+      _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsValidRationalMCircuitW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_a _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_d _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_w ∧
+      _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsValidRationalMCircuitW22 _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_a _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_d _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_w) :=
+  _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.phase25_pillar2_wave22_seven_eighty_seven_sixty_three_billion_and_low_e_master
+
+#print axioms verify562_seven_eighty_seven_sixty_three_billion_and_low_e_master_raw
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.W22GeneralMCircuitPos
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsNontrivialMCircuitW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingSetW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingCountW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.expandingPrefixCountW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.geomSumW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.geomBonusW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigPrefixCountW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigWeightW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigBonusW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigWeightNumAuxW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigWeightNumW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.HasExpandingMaskW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.HasExactExpandingSignatureW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.rotateMCircuitW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.partialAscentW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.partialDropW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.partialStepW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.universal_tripled_zero_exception_upgrade_seven_eighty_seven
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.universal_unrestricted_all_m_self_bootstrapped_super_growth_six_to_seven_eighty_seven
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigWeightNumDegAuxW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigWeightNumDegW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigKJ2AW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.universal_unrestricted_general_m_fourteen_to_twenty_sixty_three_billion_kills
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.sigKN2AW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.universal_low_expanding_exact_polynomial_bonus_and_seven_thirty_million_kills
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.IsValidRationalMCircuitW22
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_a
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_d
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W1_w
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_a
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_d
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W2_w
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W3_a
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W3_d
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W3_w
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_a
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_d
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.w22W4_w
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.wave22_mandatory_double_falsification
+#print axioms _root_.UniversalSevenEightySevenBootstrapSixtyThreeBillionAndLowEExactBonusZeroPNT.phase25_pillar2_wave22_seven_eighty_seven_sixty_three_billion_and_low_e_master
+
+/-!
+## 563. `SixtyFourBitQuintillionBackwardTNAFFourDoubleExactMinimaxZeroPNT` (Phase 25 Pillar 2 Wave 20: 64-Bit Quintillion-Drop `v ≤ 64` [`2^64 = 18,446,744,073,709,551,616`] Backward `tNAF_4 W ≤ 2` Global Escape & ALL-`K` Cycle Rigidity [`tNAF_4 ≥ 3 ∨ v_j ≥ 65`], Sharp `t`-NAF Prefix-Weight Cutoff Theorem, Quad-Witness Uniform `∀ V ∈ [6..64]` Double Exact Attained Minimax Equalities [`= 60` at `1,607` & `6,529`, `= 61` at `1,071` & `34,821`, ALL FOUR HITTING `1`], & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify563_quintillion_two_pow_64_tnaf4_double_exact_minimax_and_all_K_master_raw :
+    (∀ V, 6 ≤ V → V ≤ 64 →
+      ((∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ 60,
+          _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight 4 (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x)) ∧
+       (∀ B < 60, ¬ (∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ B,
+          _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight 4 (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x)))) ∧
+      ((∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 61,
+          _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight 4 (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x)) ∧
+       (∀ B < 61, ¬ (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ B,
+          _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x = 1 ∨ 3 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight 4 (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter i x))))) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter K n₀ = n₀ →
+      (∃ j < K, 3 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight 4 (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 65 ≤ _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal (_root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter j n₀))) :=
+  _root_.QuintillionBackwardTNAFFourStrictDAG.quintillion_two_pow_64_tnaf4_double_exact_minimax_and_all_K_master
+
+#print axioms verify563_quintillion_two_pow_64_tnaf4_double_exact_minimax_and_all_K_master_raw
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.stripTwosAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.stripTwos
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.twoValAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.twoVal
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseStep
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseStep_mod_two
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter_succ'
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseIter_add
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tquot
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_add_mul_tquot
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_bounds
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_natAbs_le
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_mod_three
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_add_mul
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tquot_add_mul
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_idempotent
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tquot_of_tdig_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_eq_self_of_bounds
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tdig_neg
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tquot_natAbs_lt
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeightAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTopAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncodeAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncode
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_zero
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_div3
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_cop3
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_pos
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_three_pow_mul
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeight_neg
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_zero
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_div3
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_cop3_zero
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_cop3_ne
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_three_pow_mul
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_neg
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_isolation
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_two_mul_natAbs_le_pred_pow
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_two_mul_natAbs_lt
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTop_le_of_two_mul_natAbs_lt
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.TRealizes
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tRealizes_props
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tRealizes_last_pos
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tRealizes_concat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncode_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tChunkVal
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tChunkTop
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tChunkVal_props
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tRealizes_no_cap
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tRealizes_split
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tSplitFirst
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tSplitFirst_spec
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_bwd_mul_carry_isolation
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_bwd_syr_carry_isolation
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.encTDig
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.encTDig_bounds
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.encTDig_neg
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.encTDig_pos_iff
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTStep
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTNat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyT
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTAppend
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTNat_eq_keyT
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTAppend_eq_keyTNat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyTAppend_step_keyT
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.keyT_lt_stride_pow
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.RankBst
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.RankBst.get
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.RankBst.maxLe
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkRangeAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkRange
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkRange_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkPow2
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkRangeFast
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkRangeFast_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkValidV
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkValidV_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.snVal
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.snVal_natAbs
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.snAdd
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.snAdd_val
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tStepPos
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tWeightLeAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tWeightLeAux_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeightNatAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTopNatAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncodeNatAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncodeNat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafWeightNatAux_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafTopNatAux_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncodeNatAux_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafEncodeNat_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tKeyPosRest
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tKeyPosCop3
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tKeyPosCop3_eq
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafPrefixCutAux
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnafPrefixCutAux_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkCop6
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkCop6_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tCheckCop3Dig
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tCheckCop3Dig_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.bwdNumNat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.snIsMod1
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkTnafTwoRowNat
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.checkTnafTwoNat_sound
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_bwd_escape_of_step_cop3
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf_bwd_escape_of_step
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.all_K_cycle_of_tnaf_bwd_escape
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_quint64_cop3_global_escape
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_quint64_global_all_orbit_escape
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_quint64_all_K_cycle_rigidity
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_minimax_witness_1607
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_minimax_witness_6529
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_minimax_witness_1071
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_minimax_witness_34821
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.tnaf4_quint64_uniform_double_exact_minimax_escape_times
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseMinusStep
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.syracuseMinusVal
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.falsification_three_x_minus_one_quint_tnaf4_breaks
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.falsification_z2_integrality_separation_wave20
+#print axioms _root_.QuintillionBackwardTNAFFourStrictDAG.quintillion_two_pow_64_tnaf4_double_exact_minimax_and_all_K_master
+
+/-!
+## 564. `WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling` (Phase 25 Pillar 1 Wave 17: Universal `m`-Adic `L^q` Criticality Strict-Convexity at `q = 2`, ALL-Mersenne & Non-Mersenne `m = 5` Sub-`L^2` `TRUE < 1 < SHIFT` Separation, Unconditional `L^∞` Spike & Exponential `L^q` Blowup Directly on Tao's `syrMeasure`, & Exact Jacobi Half-Period Parity + `v_min`-Independent `2`-Step Column/Frobenius Decoupling)
+-/
+
+open Filter Topology in
+theorem verify564_universal_madic_lq_criticality_sub_l2_mersenne_separation_fixed_point_spike_and_two_step_decoupling_master_raw :
+    (∀ (m : ℝ), 1 < m →
+      let p2 : ℝ := 2 / (m + 1)
+      _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 1 = 1 ∧ _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 2 = 1 ∧
+      (∀ q : ℝ, 1 < q → q < 2 → _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 q < 1) ∧
+      (∀ q : ℝ, 2 < q → 1 < _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 q)) ∧
+    (∀ (k : ℕ), 2 ≤ k →
+      let m : ℕ := 2 ^ k - 1
+      ∃ (V0 : ℕ) (q0 : ℝ), 1 < q0 ∧ q0 < 2 ∧
+        ∀ (V : ℕ) (q : ℝ) (v_min : ℕ), V0 ≤ V → q0 ≤ q → q < 2 → 1 ≤ v_min →
+          let p2 : ℝ := 2 / ((m : ℝ) + 1)
+          _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.boxLqTrunc m v_min 4 V p2 q < _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 q ^ 4 ∧
+          _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic m p2 q ^ 4 < 1 ∧
+          1 < _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.boxLqTrunc m 0 4 V p2 q) ∧
+    ((∀ m : ℕ, (3 / 2 : ℝ) ^ m ≤ (3 : ℝ) ^ m * _root_.syrMeasure m (-1)) ∧
+     (∀ q : ℝ, Real.log 3 / Real.log (3 / 2) < q →
+       Tendsto (fun m : ℕ => (((3 ^ m : ℕ) : ℝ)⁻¹) *
+         ∑ u : ZMod (3 ^ m), ((3 : ℝ) ^ m * _root_.syrMeasure m u) ^ q) atTop atTop) ∧
+     (∀ m : ℕ, (9 / 8 : ℝ) ^ m ≤
+       (((3 ^ m : ℕ) : ℝ)⁻¹) * ∑ u : ZMod (3 ^ m), ((3 : ℝ) ^ m * _root_.syrMeasure m u) ^ 3)) ∧
+    (∀ (b v_min : ℕ) (p : ℝ), 0 < p → p < 1 →
+      let PR := (Finset.univ : Finset (ZMod (3 ^ (b + 2)))).filter (fun k => k.val % 3 ≠ 0)
+      let HR := (Finset.univ : Finset (ZMod (2 * 3 ^ (b + 1)))).filter
+        (fun r => r.val % 3 ≠ 0 ∧ r.val < 3 ^ (b + 1))
+      (∀ v : ZMod (2 * 3 ^ (b + 1)) → ℂ,
+        ∑ k ∈ PR, ‖∑ r ∈ HR, _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.shellTransfer3W17 b v_min p k r * v r‖ ^ 2 =
+          ∑ r ∈ HR, _root_.WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian.tFourParsevalKernel p (2 * Real.pi * (r.val : ℝ) / ((3 ^ (b + 1) : ℕ) : ℝ)) * ‖v r‖ ^ 2) ∧
+      (∀ r ∈ HR,
+        ∑ k2 ∈ (Finset.univ : Finset (ZMod (3 ^ (b + 3)))).filter (fun k => k.val % 3 ≠ 0),
+          ‖_root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.twoStepShellTransfer3W17 b v_min p k2 r‖ ^ 2 =
+          _root_.WallOneTFourParsevalEquivalenceUniversalMersenneShiftBlowupAndJacobian.tFourParsevalKernel p (2 * Real.pi * (r.val : ℝ) / ((3 ^ (b + 1) : ℕ) : ℝ)) *
+            _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.meanPoissonShell3W17 (b + 1) p)) :=
+  _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.wall_one_universal_madic_lq_criticality_sub_l2_mersenne_separation_fixed_point_spike_and_two_step_decoupling_master
+
+#print axioms verify564_universal_madic_lq_criticality_sub_l2_mersenne_separation_fixed_point_spike_and_two_step_decoupling_master_raw
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.lamLqMAdic
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.universal_madic_lq_criticality_strict_convexity_at_q_two
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrTupleVal
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrTuplePrefix
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrTupleNum
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrTupleKey
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrTupleWt
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.boxLqTrunc
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.universal_all_mersenne_and_collision_sub_l2_true_lt_one_lt_shift_separation
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.uStar3
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.syrLift3StepW17
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.exact_fixed_point_spike_localization_and_tao_syrMeasure_lq_blowup
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.geomFilter3W17
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.shellTransfer3W17
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.twoStepShellTransfer3W17
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.meanPoissonShell3W17
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.exact_jacobi_parity_diagonal_parseval_and_vmin_independent_two_step_column_decoupling
+#print axioms _root_.WallOneUniversalMAdicLqCriticalitySubL2MersenneSeparationFixedPointSpikeAndExactTwoStepTransferDecoupling.wall_one_universal_madic_lq_criticality_sub_l2_mersenne_separation_fixed_point_spike_and_two_step_decoupling_master
+
+/-!
+## 565. `UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT` (Phase 25 Pillar 2 Wave 23: Exact Syracuse Orbit Embedding, 4-Rung Pure-`ℕ` `r ≥ 17 / 29 / 41 / 94` [`3^{94} = 7.07 × 10^{44}`] Ladder, 12-Step `3^{190537} < 2^{301994}`, Quattuordecillion `1 ≤ m ≤ 2.28 × 10^{45}` Zero-Exception & Self-Bootstrapped Super-Growth, Completely Unrestricted `6.620 QUINTILLION` [`7.684Q` at `δ = 3`] Odd-Step Kills, `28.91 TRILLION` `E ≤ 1` Super-Resonances, & Full `3x - 1` + 4-Rung `r = 17/29/41/94` `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify565_r_ninety_four_quattuordecillion_and_seven_quintillion_master_raw :
+    (∀ {m : ℕ} (c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos m), _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+      (∀ j : Fin m, 1193 ≤ _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.valleyW23 c j) ∧
+      ∀ g : ℕ, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j → 94 ≤ (∑ j : Fin m, c.a j) / g) ∧
+    (∀ {m : ℕ}, 1 ≤ m → m ≤ _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.mQuattuordecillionW23 → ∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos m, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+      ∀ {g : ℕ}, g ∣ ∑ j : Fin m, (c.a j + c.d j) → g ∣ ∑ j : Fin m, c.a j →
+        (g : ℝ) < (Real.log 3 / Real.log 2) * _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.geomSumW23 (Real.log 3 / Real.log 2) m) ∧
+    ((∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos 30, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+        2713065 ∣ ∑ j : Fin 30, (c.a j + c.d j) → 2713065 ∣ ∑ j : Fin 30, c.a j → 63504156 ≤ (∑ j : Fin 30, c.a j) / 2713065) ∧
+     (∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos 32, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+        6815512 ∣ ∑ j : Fin 32, (c.a j + c.d j) → 6815512 ∣ ∑ j : Fin 32, c.a j → 154121278 ≤ (∑ j : Fin 32, c.a j) / 6815512) ∧
+     (∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos 35, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+        27136612 ∣ ∑ j : Fin 35, (c.a j + c.d j) → 27136612 ∣ ∑ j : Fin 35, c.a j → 243946150322 ≤ (∑ j : Fin 35, c.a j) / 27136612) ∧
+     (∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos 35, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c →
+        (∀ j : Fin 35, j ∈ _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.expandingSetW23 c → 3 ≤ c.d j) →
+        27136612 ∣ ∑ j : Fin 35, (c.a j + c.d j) → 27136612 ∣ ∑ j : Fin 35, c.a j → 283168032818 ≤ (∑ j : Fin 35, c.a j) / 27136612)) ∧
+    (∀ c : _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos 18084, _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23 c → _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.expandingCountW23 c ≤ 1 →
+      45428 ∣ ∑ j : Fin 18084, (c.a j + c.d j) → 45428 ∣ ∑ j : Fin 18084, c.a j → 636425649 ≤ (∑ j : Fin 18084, c.a j) / 45428) ∧
+    ((3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ 2 ^ 3 < 3 ^ 2) ∧
+      _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsValidRationalMCircuitW23 _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_a _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_d _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_w ∧
+      _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsValidRationalMCircuitW23 _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_a _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_d _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_w ∧
+      _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsValidRationalMCircuitW23 _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_a _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_d _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_w ∧
+      _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsValidRationalMCircuitW23 _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_a _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_d _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_w) :=
+  _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.phase25_pillar2_wave23_r_ninety_four_quattuordecillion_and_seven_quintillion_master
+
+#print axioms verify565_r_ninety_four_quattuordecillion_and_seven_quintillion_master_raw
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.W23GeneralMCircuitPos
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsNontrivialMCircuitW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.expandingSetW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.expandingCountW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.expandingPrefixCountW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.geomSumW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.geomBonusW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.sigPrefixCountW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.sigWeightW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.sigBonusW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.sigWeightNumAuxW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.sigWeightNumW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.HasExpandingMaskW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.HasExactExpandingSignatureW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.rotateMCircuitW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.partialAscentW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.partialDropW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.partialStepW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.oddPartW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.syrStepW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.divTwoFuelW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.dropsBelowAuxW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.checkOddRangeDropW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.valleyW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.checkRRangeKillW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.universal_exact_syracuse_embedding_and_four_rung_r_ninety_four_ladder
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.mQuattuordecillionW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.universal_quattuordecillion_zero_exception_upgrade
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.universal_unrestricted_all_m_self_bootstrapped_super_growth_six_to_quattuordecillion
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.universal_unrestricted_general_m_six_quintillion_kills
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.universal_e_le_one_twenty_eight_trillion_super_resonances
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.IsValidRationalMCircuitW23
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_a
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_d
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W1_w
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_a
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_d
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W2_w
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_a
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_d
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W3_w
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_a
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_d
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.w23W4_w
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.wave23_mandatory_double_falsification
+#print axioms _root_.UniversalRNinetyFourQuattuordecillionBootstrapSixQuintillionUnrestrictedAndLowEZeroPNT.phase25_pillar2_wave23_r_ninety_four_quattuordecillion_and_seven_quintillion_master
+
+
+/-!
+## 566. UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov (`setup-4` Pillar 3 Batch 21 — Exact `4`-Line Non-Commutative `Q → C` Charpoly Factorization `[KN3A]`, `1D + 2D + 3D` Floquet Monodromy `[KO3]`, Exact `V_⊥` Frobenius Identity `[KM3]` + `[KN3B]`, & Factored Schur–Girko Bulk Eigenvalue Gap `19/32` (`≥ 40.625%` Open-Unit-Disk Mass) `[KP3]`)
+-/
+
+open scoped BigOperators in
+theorem verify566_all_prime_exact_charpoly_factorization_and_schur_girko_bulk_master_raw
+    {p L M : ℕ} [NeZero L] [NeZero M] (hp : 2 ≤ p) (hL : 2 ≤ L) (hM : 2 ≤ M)
+    (hcop : Nat.Coprime M (2 * p)) {c : ℤ} (hcopc : Nat.Coprime c.natAbs M) :
+    let q : ℂ := (p : ℂ) / ((p : ℂ) + 1)
+    let r0 : Fin L := ⟨0, NeZero.pos L⟩
+    let N : ℕ := L * (M - 1)
+    (∀ φ : ℂ,
+      (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.markovOpQMat p L M c φ).charpoly =
+        (q • _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.transferOpCMat p M c φ).charpoly *
+          ∏ r ∈ (Finset.univ : Finset (Fin L)).erase r0,
+            ((q * _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.rootOfUnity L r.val) • _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.doublingPermMat M).charpoly ∧
+      (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.markovOpQMat p L M c φ)).charpoly =
+        (q • _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat1D (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.transferOpCMat p M c φ)).charpoly *
+          ∏ r ∈ (Finset.univ : Finset (Fin L)).erase r0,
+            ((q * _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.rootOfUnity L r.val) • _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat1D (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.doublingPermMat M)).charpoly) ∧
+    (∀ φs : List ℂ,
+      ((φs.map (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.markovOpQMat p L M c)).prod).charpoly =
+        ((q ^ φs.length) • (φs.map (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.transferOpCMat p M c)).prod).charpoly *
+          ∏ r ∈ (Finset.univ : Finset (Fin L)).erase r0,
+            (((q * _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.rootOfUnity L r.val) ^ φs.length) • (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.doublingPermMat M ^ φs.length)).charpoly) ∧
+    (∀ φ : ℂ, ‖φ‖ = 1 →
+      _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.frobNormSq (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.symmMarkovSMat p L M c φ)) =
+        ((M : ℝ) - 1) * (L : ℝ) * _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.girkoBulkSq p L +
+          ((_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.collisionCount p M c : ℝ) - 1) * (2 * _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.geomWeight p L / ((p : ℝ) + 1)) * φ.re) ∧
+    (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.factGirkoBulkSq p L + ((L : ℝ) - 1) / ((L : ℝ) * ((p : ℝ) + 1) ^ 2) < _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.girkoBulkSq p L ∧
+      ∃ lam : Fin N → ℂ,
+        (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.markovOpQMat p L M c 1)).charpoly =
+          ∏ i : Fin N, (Polynomial.X - Polynomial.C (lam i)) ∧
+        (1 / (N : ℝ)) * ∑ i : Fin N, ‖lam i‖ ^ 2 ≤ _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.factGirkoBulkSq p L ∧
+        (2 * (L : ℝ) * (p : ℝ) + (L : ℝ) - 1) / ((L : ℝ) * ((p : ℝ) + 1) ^ 2) ≤
+          ((Finset.univ.filter fun i : Fin N => ‖lam i‖ < 1).card : ℝ) / (N : ℝ)) ∧
+    (_root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.factGirkoBulkSq 3 2 = 19 / 32 ∧ (13 / 32 : ℝ) = 1 - _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.factGirkoBulkSq 3 2 ∧
+      _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.girkoBulkSq 3 2 = 41 / 64 ∧ (23 / 64 : ℝ) = 1 - _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.girkoBulkSq 3 2) :=
+  _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_exact_charpoly_factorization_and_schur_girko_bulk_master hp hL hM hcop hcopc
+
+#print axioms verify566_all_prime_exact_charpoly_factorization_and_schur_girko_bulk_master_raw
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.geomWeight
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.geomNormZ
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.piFiber
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.charMod
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.rootOfUnity
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.doublingPermMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.oddBranchPermMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.transferOpCMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.markovOpQMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.symmMarkovSMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.fiberQMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.symmFiberSMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.dftMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.perpSubMat1D
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.frobNormSq
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.girkoBulkSq
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.factGirkoBulkSq
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.collisionCount
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_exact_charpoly_factorization_Q_into_C_and_U2
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_exact_floquet_monodromy_charpoly_and_spectral_reduction
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_exact_frobenius_norm_and_collision_dichotomy_on_V_perp
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_complex_matrix_schur_inequality
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_schur_girko_bulk_eigenvalue_gap_on_V_perp
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_factored_schur_girko_bulk_eigenvalue_gap_on_V_perp
+#print axioms _root_.UniversalAllPrimeExactCharpolyFactorizationAndSchurGirkoBulkGapOnWeightedMarkov.universal_all_prime_exact_charpoly_factorization_and_schur_girko_bulk_master
+
+
+/-!
+## 567. `OneTrillionWeightThreeBackwardTNAFTwoDoubleExactMinimaxZeroPNT` (Phase 25 Pillar 2 Wave 21: One-Trillion-Drop `v ≤ 40` [`2^{40} = 1,099,511,627,776`] Weight-`3` Backward `tNAF_2 W ≤ 3` Global All-Orbit Escape, Uniform `∀ V ∈ [4..40]` Double Exact Attained Minimax Equalities [`= 21` at `313`, `= 22` at `417 = 3 · 139`], ALL-`K` Cycle Rigidity [`tNAF_2 ≥ 4 ∨ v_j ≥ 41`], & Full `3x - 1` + `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify567_one_trillion_weight3_tnaf2_double_exact_minimax_and_all_K_master_raw :
+    (∀ V, 4 ≤ V → V ≤ 40 →
+      ((∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ 21,
+          _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x = 1 ∨ 4 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight 2 (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x)) ∧
+       (∀ B < 21, ¬ (∀ x, x % 2 = 1 → 1 < x → x % 3 ≠ 0 → ∃ i ≤ B,
+          _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x = 1 ∨ 4 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight 2 (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x)))) ∧
+      ((∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ 22,
+          _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x = 1 ∨ 4 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight 2 (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x)) ∧
+       (∀ B < 22, ¬ (∀ x, x % 2 = 1 → 1 < x → ∃ i ≤ B,
+          _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x = 1 ∨ 4 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight 2 (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x : ℤ) ∨ V + 1 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter i x))))) ∧
+    (∀ K n₀, n₀ % 2 = 1 → 1 < n₀ → 0 < K → _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter K n₀ = n₀ →
+      (∃ j < K, 4 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight 2 (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter j n₀ : ℤ)) ∨ (∃ j < K, 41 ≤ _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal (_root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter j n₀))) :=
+  _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.one_trillion_weight3_tnaf2_double_exact_minimax_and_all_K_master
+
+#print axioms verify567_one_trillion_weight3_tnaf2_double_exact_minimax_and_all_K_master_raw
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.stripTwosAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.stripTwos
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.twoValAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.twoVal
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseStep
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.twoVal_mul_stripTwos
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseVal_mul_syracuseStep
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseStep_mod_two
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter_succ'
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseIter_add
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tquot
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_add_mul_tquot
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_bounds
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_natAbs_le
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_mod_three
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_add_mul
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tquot_add_mul
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_idempotent
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tquot_of_tdig_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_eq_self_of_bounds
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tdig_neg
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tquot_natAbs_lt
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeightAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTopAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncodeAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncode
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_zero
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_div3
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_cop3
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_pos
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_three_pow_mul
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeight_neg
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_zero
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_div3
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_cop3_zero
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_cop3_ne
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_three_pow_mul
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_neg
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_isolation
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_two_mul_natAbs_le_pred_pow
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_two_mul_natAbs_lt
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTop_le_of_two_mul_natAbs_lt
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TRealizes
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tRealizes_props
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tRealizes_last_pos
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tRealizes_concat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncode_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tChunkVal
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tChunkTop
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tChunkVal_props
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tRealizes_no_cap
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tRealizes_split
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tSplitFirst
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tSplitFirst_spec
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_bwd_mul_carry_isolation
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_bwd_syr_carry_isolation
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.encTDig
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.encTDig_bounds
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.encTDig_neg
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.encTDig_pos_iff
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTStep
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyT
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTAppend
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTNat_eq_keyT
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTAppend_eq_keyTNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyTAppend_step_keyT
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.keyT_lt_stride_pow
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.RankBst
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.RankBst.get
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.RankBst.maxLe
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.RankBst.get_le_of_maxLe
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkRangeAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkRange
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkRange_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkPow2
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkRangeFast
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkRangeFast_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkValidV
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkValidV_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.snVal
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.snVal_natAbs
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.snAdd
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.snAdd_val
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tStepPos
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tWeightLeAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tWeightLeAux_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeightNatAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTopNatAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncodeNatAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncodeNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafWeightNatAux_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafTopNatAux_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncodeNatAux_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafEncodeNat_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tKeyPosRest
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tKeyPosCop3
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tKeyPosCop3_eq
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafPrefixCutAux
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnafPrefixCutAux_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkCop6
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkCop6_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TUpEntry
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TUpBst
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TUpBst.has
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TUpBst.allLt
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.TUpBst.allLt_of_has
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tCheckCop3Dig
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tCheckCop3Dig_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tCheckUpInNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tAllFromUpNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tAllUpOkNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.t_has_upEntry
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafChunksNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafChunksNat_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tAllPrefNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tAllPrefNat_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.bwdNumNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.snIsMod1
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafBotNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafBotRowNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafW3BandNat
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.checkTnafBotNat_sound
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_bwd_escape_of_step_cop3
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf_bwd_escape_of_step
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.all_K_cycle_of_tnaf_bwd_escape
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_tril_cop3_global_escape
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_tril_global_all_orbit_escape
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_tril_all_K_cycle_rigidity
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_minimax_witness_313
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_minimax_witness_417
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.tnaf2_w3_tril_uniform_double_exact_minimax_escape_times
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseMinusStep
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.syracuseMinusVal
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.falsification_three_x_minus_one_tril_tnaf2_w3_breaks
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.falsification_z2_integrality_separation_wave21
+#print axioms _root_.OneTrillionWeightThreeTNAFTwoStrictDAG.one_trillion_weight3_tnaf2_double_exact_minimax_and_all_K_master
+
+
+/-!
+## 568. `UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT` (Phase 25 Pillar 2 Wave 24: 16-Digit 2-Level CF Cascade `3^{10781274} < 2^{17087915}` [`err = +1.633 × 10^{-15}`], `[KQ2A]` `E = 4` [`3.442B / 5.673B`] & `[KR2A]` `E = 5` [`7.698B / 12.568B`] Exact-Polynomial Bonus Super-Resonances, Completely Unrestricted `20.91 Sextillion` → `129.04 Septillion` → `1.542 OCTILLION` [`1.682 OCTILLION` at `δ = 3`] Odd-Step Kills, & Full `3x - 1` + `E = 4/5` + `r = 94` `ℤ_{(2)}` Double Falsification, ZERO Baker, ZERO Sieves, ZERO PNT)
+-/
+
+open scoped BigOperators in
+theorem verify568_sixteen_digit_octillion_and_e_four_five_master_raw :
+    ((3 : ℝ) ^ 10781274 < (2 : ℝ) ^ 17087915 ∧ Real.log 3 / Real.log 2 < (17087915 : ℝ) / 10781274) ∧
+    ((∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 33, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c → _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExpandingMaskW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKQ2AW24 c →
+        215 ∣ ∑ j : Fin 33, (c.a j + c.d j) → 215 ∣ ∑ j : Fin 33, c.a j → 16011361 ≤ (∑ j : Fin 33, c.a j) / 215) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 33, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c → _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExpandingMaskW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKQ2AW24 c →
+        (∀ j : Fin 33, j ∈ _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingSetW24 c → 3 ≤ c.d j) →
+        215 ∣ ∑ j : Fin 33, (c.a j + c.d j) → 215 ∣ ∑ j : Fin 33, c.a j → 26384285 ≤ (∑ j : Fin 33, c.a j) / 215) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 25, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c → _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExpandingMaskW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKR2AW24 c →
+        196 ∣ ∑ j : Fin 25, (c.a j + c.d j) → 196 ∣ ∑ j : Fin 25, c.a j → 39274230 ≤ (∑ j : Fin 25, c.a j) / 196) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 25, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c → _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExpandingMaskW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKR2AW24 c →
+        (∀ j : Fin 25, j ∈ _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingSetW24 c → 3 ≤ c.d j) →
+        196 ∣ ∑ j : Fin 25, (c.a j + c.d j) → 196 ∣ ∑ j : Fin 25, c.a j → 64123717 ≤ (∑ j : Fin 25, c.a j) / 196)) ∧
+    ((∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 48, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c →
+        10809424145 ∣ ∑ j : Fin 48, (c.a j + c.d j) → 10809424145 ∣ ∑ j : Fin 48, c.a j → 1934030127211 ≤ (∑ j : Fin 48, c.a j) / 10809424145) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 58, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c →
+        1081415209936 ∣ ∑ j : Fin 58, (c.a j + c.d j) → 1081415209936 ∣ ∑ j : Fin 58, c.a j → 119328596576909 ≤ (∑ j : Fin 58, c.a j) / 1081415209936) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 61, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c →
+        4305756324169 ∣ ∑ j : Fin 61, (c.a j + c.d j) → 4305756324169 ∣ ∑ j : Fin 61, c.a j → 358110993768161 ≤ (∑ j : Fin 61, c.a j) / 4305756324169) ∧
+     (∀ c : _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos 61, _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24 c →
+        (∀ j : Fin 61, j ∈ _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingSetW24 c → 3 ≤ c.d j) →
+        4305756324169 ∣ ∑ j : Fin 61, (c.a j + c.d j) → 4305756324169 ∣ ∑ j : Fin 61, c.a j → 390579984272042 ≤ (∑ j : Fin 61, c.a j) / 4305756324169)) ∧
+    ((3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ 2 ^ 3 < 3 ^ 2) ∧
+      _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsValidRationalMCircuitW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_a _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_d _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_w ∧
+      _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsValidRationalMCircuitW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_a _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_d _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_w ∧
+      _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsValidRationalMCircuitW24 _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_a _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_d _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_w) :=
+  _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.phase25_pillar2_wave24_sixteen_digit_octillion_and_e_four_five_master
+
+#print axioms verify568_sixteen_digit_octillion_and_e_four_five_master_raw
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.W24GeneralMCircuitPos
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsNontrivialMCircuitW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingSetW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingCountW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.expandingPrefixCountW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.geomSumW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.geomBonusW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigPrefixCountW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigWeightW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigBonusW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigWeightNumAuxW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigWeightNumW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExpandingMaskW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.HasExactExpandingSignatureW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.rotateMCircuitW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.partialAscentW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.partialDropW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.partialStepW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.oddPartW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.syrStepW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.divTwoFuelW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.dropsBelowAuxW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.checkOddRangeDropW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.valleyW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.checkRRangeKillW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.universal_sixteen_digit_log2_three_cascade
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigWeightNumDegAuxW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigWeightNumDegW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKQ2AW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.sigKR2AW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.universal_e_four_and_e_five_exact_polynomial_bonus_super_resonances
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.universal_unrestricted_general_m_multi_octillion_kills
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.IsValidRationalMCircuitW24
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_a
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_d
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W1_w
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_a
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_d
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W2_w
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_a
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_d
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.w24W3_w
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.wave24_mandatory_double_falsification
+#print axioms _root_.UniversalSixteenDigitLogMultiOctillionUnrestrictedAndEFourFiveExactBonusZeroPNT.phase25_pillar2_wave24_sixteen_digit_octillion_and_e_four_five_master
 
 end CollatzAudit

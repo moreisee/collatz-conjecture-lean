@@ -1,0 +1,49 @@
+==============================================================================================
+REPORT KI (§11.299) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KI1] PILLAR 1 — Exact Mod-3 Cancellation & Telescoping of C_1(N) + Direct N=8..14 (4.78M) Scaling
+----------------------------------------------------------------------------------------------
+  EXACT IDENTITIES VERIFIED (N=8..14, 4.78M states): max |c0|+|c2| = 0.00e+00, max telescoping err = 4.57e-14!
+  SHIFT: N=8:rat=0.99443,C1=+0.00717 | N=10:rat=1.00752,C1=+0.02071 | N=12:rat=1.01344,C1=+0.02771 | N=14:rat=1.01790,C1=+0.03335
+  TRUE : N=8:rat=1.00092,C1=+0.00467 | N=10:rat=1.00156,C1=+0.00360 | N=12:rat=1.00165,C1=+0.00296 | N=14:rat=1.00136,C1=+0.00244
+  V>=2 : N=8:rat=0.99027,C1=+0.00629 | N=10:rat=0.99745,C1=+0.00265 | N=12:rat=0.99913,C1=-0.00142 | N=14:rat=0.99913,C1=-0.00093
+  TRUE C_1(N) decays geometrically (N=9..14 mean ratio = 0.9109 ~ 0.903^N!), SHIFT 13.7x larger & rising, V>=2 decreasing!
+
+[KI2] PILLAR 2 — 12.2M Non-Periodic Propagated -d_j-Bonus & Analytic L=1 One-Billion (v<=30) tNAF Suite
+----------------------------------------------------------------------------------------------
+[KI2A] Breaking 12 MILLION (ZERO Baker/Sieves/Floors!): Universal Arbitrary-Topology Propagated -d_j-Bonus:
+  m=11 sigma=(+,+,-,+,-,-,+,-,-,-,-): H_max=44.796666, g=71, frac=0.00103513, E=57.78 bits
+  Verified 20,000 random circuits (0 viol!) => TOTAL KILL forall 5 <= r <= 172,241 (K <= 12,229,111 — 12.23M!!)
+  MANDATORY Z_(2) FALSIFICATION (m=11, g=71, r=5, K=355, S=563): positive odd/odd cycle 563b/561b EXISTS!
+
+[KI2B] 4-Line Analytic L=1 Zero-Carry Decoupling (C = 2w + ceil(Vmax*log_3(2)), L=1) & v<=30 (1B!!) Suite:
+  Giant-100-digit L=1-ONLY Python Soundness Audit across tNAF_{3..6} W<=2 (v<=30=1B!!, g up to 110): 2,334 hits / 0 violations!
+  Bit-for-bit L=1 == L=13 identity confirmed across tNAF_{3,4,5} W<=2 at v<=20 (13x speedup!)
+  WORLD RECORD 1B-DROP tNAF_3 W<=2 (C=25,L=1, v<=30=1B!!):     3,734 st,     548 ed, STRICT DAG (rank OK!, max= 18, 3x-1: 43!)
+  WORLD RECORD 1B-DROP tNAF_4 W<=2 (C=27,L=1, v<=30=1B!!):    35,018 st,   5,564 ed, STRICT DAG (rank OK!, max= 59, 3x-1: 142!)
+  WORLD RECORD 1B-DROP tNAF_5 W<=2 (C=29,L=1, v<=30=1B!!):   328,130 st,  49,900 ed, STRICT DAG (rank OK!, max= 70, 3x-1: 843!)
+  WORLD RECORD 1B-DROP tNAF_6 W<=2 (C=31,L=1, v<=30=1B!!): 3,070,790 st, 468,153 ed, STRICT DAG (rank OK!, max=105, 3x-1: 3,804!)
+
+[KI3] PILLAR 3 — Breaking O(1/M^2) for 2D/3D_xi on Q_{p,M}(phi) & Partial Lock B on Q_{p,M}
+----------------------------------------------------------------------------------------------
+[KI3A] Universal Base-2^{Lp} Dyadic Super-Poincare for 2D/3D_xi on Q_{p,M}(phi) (M^{-log2((p+1)/p)} / log M!!):
+  p=3(Lp=2),M= 5,k= 8(r=3): sv=0.44774 <= ex(0.999387) <= cf(0.999692) [  0.8x vs k=4!]
+  p=3(Lp=2),M= 7,k= 8(r=3): sv=0.45246 <= ex(0.999270) <= cf(0.999692) [  1.5x vs k=4!]
+  p=3(Lp=2),M=11,k= 8(r=3): sv=0.41775 <= ex(0.999340) <= cf(0.999692) [  3.5x vs k=4!]
+  p=3(Lp=2),M=25,k=10(r=4): sv=0.30716 <= ex(0.999612) <= cf(0.999853) [  8.4x vs k=4!]
+  p=3(Lp=2),M=35,k=10(r=4): sv=0.32788 <= ex(0.999612) <= cf(0.999853) [ 16.4x vs k=4!]
+  p=5(Lp=4),M= 7,k=10(r=2): sv=0.53260 <= ex(0.999808) <= cf(0.999974) [  0.5x vs k=4!]
+  p=5(Lp=4),M=13,k=10(r=2): sv=0.50132 <= ex(0.999893) <= cf(0.999974) [  1.6x vs k=4!]
+  p=7(Lp=3),M= 5,k= 8(r=2): sv=0.65260 <= ex(0.999806) <= cf(0.999919) [  2.4x vs k=4!]
+  p=7(Lp=3),M=11,k=11(r=3): sv=0.54598 <= ex(0.999856) <= cf(0.999958) [  5.4x vs k=4!]
+
+[KI3B] Partial Mechanism B Quotient-Reduction (d = gcd(c_n, M) > 1) Directly on True L^2(pi_p) Q_{p,M}:
+  B3(-5) M=35 (d=5, M/d= 7): cross=1.5e-16 | V_free k=4 sv=0.65034 <= ub(M/d)=0.99800!
+  B3(-5) M=55 (d=5, M/d=11): cross=2.1e-16 | V_free k=4 sv=0.65637 <= ub(M/d)=0.99916!
+  B3(-7) M=77 (d=7, M/d=11): cross=2.0e-16 | V_free k=4 sv=0.65567 <= ub(M/d)=0.99916!
+  5x+7   M=21 (d=7, M/d= 3): cross=1.3e-16 | V_free k=4 sv=0.83476 <= ub(M/d)=0.99724!
+
+==============================================================================================
+REPORT KI COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 6.69s (< 15.0s)
+==============================================================================================

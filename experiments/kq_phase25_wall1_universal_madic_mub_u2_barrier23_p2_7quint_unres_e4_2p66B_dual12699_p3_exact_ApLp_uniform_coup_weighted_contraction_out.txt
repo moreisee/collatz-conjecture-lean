@@ -1,0 +1,54 @@
+==================================================================================================
+REPORT KQ (§11.307) — Phase 25 Pure 3-Pillar Frontier
+==================================================================================================
+
+[KQ1] PILLAR 1 — Universal m-Adic MUB Theorem for U_g & Barrier #23 (k-Step Shell Norm Reversal!)
+--------------------------------------------------------------------------------------------------
+[KQ1A] Universal m-Adic MUB Theorem |<psi_l, U_g psi_k>|^2 == (1/m^{N-1}) * 1_{l === g*k mod m} & Exact Poisson Contraction:
+  (m=3,g=2,L=2,N=2,M=  9): MUB_err=5.55e-16, Pois_err=5.55e-16 | <U_g psi_k,P U_g psi_k> in [0.984138, 0.984138]
+  (m=3,g=2,L=2,N=3,M= 27): MUB_err=1.15e-15, Pois_err=8.88e-16 | <U_g psi_k,P U_g psi_k> in [0.999996, 0.999996]
+  (m=3,g=2,L=2,N=4,M= 81): MUB_err=1.62e-15, Pois_err=1.67e-15 | <U_g psi_k,P U_g psi_k> in [1.000000, 1.000000]
+  (m=3,g=5,L=2,N=3,M= 27): MUB_err=1.04e-15, Pois_err=1.22e-15 | <U_g psi_k,P U_g psi_k> in [0.999996, 0.999996]
+  (m=5,g=2,L=4,N=3,M=125): MUB_err=2.38e-15, Pois_err=2.66e-15 | <U_g psi_k,P U_g psi_k> in [1.000000, 1.000000]
+  (m=5,g=3,L=4,N=3,M=125): MUB_err=2.46e-15, Pois_err=2.66e-15 | <U_g psi_k,P U_g psi_k> in [1.000000, 1.000000]
+  (m=7,g=2,L=3,N=3,M=343): MUB_err=2.78e-15, Pois_err=1.04e-14 | <U_g psi_k,P U_g psi_k> in [1.000000, 1.000000]
+  (m=7,g=3,L=6,N=3,M=343): MUB_err=2.69e-15, Pois_err=4.00e-15 | <U_g psi_k,P U_g psi_k> in [1.000000, 1.000000]
+  N=5 (M=243, 162 prim modes): U_2 MUB err=2.02e-15 (#supp=81=M/3!) | U_4 depth-1 MUB err=3.12e-15 (#supp=27=M/9!)
+
+[KQ1B] Exact Super-Exponential Random-Shell Conservation Law & BARRIER #23 (k-Step Shell Norm Reversal!):
+  Shell V_1-V_0 (dim= 2, 1-step MS=0.714286, k=5): top_sv TRUE=1.0048 > SHIFT=0.8838 (V>=2=0.8839) | k-step RMS=0.81865!
+  Shell V_2-V_1 (dim= 6, 1-step MS=0.984138, k=4): top_sv TRUE=1.3153 > SHIFT=1.2694 (V>=2=1.2650) | k-step RMS=0.99074!
+  Shell V_3-V_2 (dim=18, 1-step MS=0.999996, k=3): top_sv TRUE=1.3822 > SHIFT=1.3608 (V>=2=1.3685) | k-step RMS=0.99997!
+
+[KQ2] PILLAR 2 — 7.15 QUINTILLION Unrestricted + E=4 2.66B/4.89B & Dual 12,699 + W<=4 (v<=12=4K!)
+--------------------------------------------------------------------------------------------------
+[KQ2A] Exact Semiconvergent Ladder (r>=53 => 1.94e25!), 7.15 QUINTILLION Unrestricted (m=36), & E=4 2.66B/4.89B:
+  Exact Semiconvergent Ladder: r>=17 (15 ints) | r>=29 (72 ints) | r>=41 (192 ints) | r>=53 (ONLY 595 ints 3..1191, max 66 steps => 3^53 = 1.938e25!)
+  UNRESTRICTED Gen m=32 (g= 6,815,512, frac=0.541476, r>=17): r <=   153,553,510 => K <= 1,046,545,790,047,120 (   1.05Q!)
+  UNRESTRICTED Gen m=34 (g=17,121,294, frac=0.922690, r>=17): r <=   239,671,286 => K <= 4,103,482,550,964,084 (   4.10Q!)
+  UNRESTRICTED Gen m=36 (g=43,010,514, frac=0.003507, r>=17): r <= 166,255,361,096 => K <= 7,150,728,535,994,563,344 (7150.73Q!)
+  E=4 EXACT-CUBIC (m=33, c=(8,0,8,13), g=215, frac=0.00003383, bonus=32+23x+22x^2+13x^3, ZERO-int r>=5!):
+    delta=1: r <= 12,360,595 => K <= 2,657,527,925 (2.66B!) | delta=3: K <= 4,887,706,800 (4.89B!)
+    MANDATORY Z_(2) FALSIFICATION (r=5, K=1075, S=1704, d_j=3 on E=4): odd/odd 1725b/1701b EXISTS!
+
+[KQ2B] DUAL BINARY-TERNARY MINIMAX MIRACLE (x=12,699) + 3|x Double Minimax Suite + tNAF_2 W<=4 (v<=12=4K!):
+  DUAL BINARY-TERNARY MIRACLE x = 12,699 = 3*4,233 = 25*2^9 - 101: EXACT MINIMAX = 72 (-> 1!) in BOTH wNAF_8 W<=2 AND tNAF_5 W<=2!
+  DOUBLE MINIMAX tNAF_5 W<=2: 3 nmid x =>  71 @ x= 19,049 | 3 | x =>  72 @ x=12,699 = 3*4,233 (v0=1, max_v=5, HITS 1!)
+  DOUBLE MINIMAX tNAF_6 W<=2: 3 nmid x => 106 @ x=111,713 | 3 | x => 107 @ x=74,475 = 3*24,825 (v0=1, max_v=7, HITS 1!)
+  DOUBLE MINIMAX tNAF_2 W<=4: 3 nmid x =>  68 @ x= 16,045 | 3 | x =>  69 @ x=21,393 = 3*7,131 (v0=2, max_v=6, HITS 1!)
+  tNAF_2 W<=4 (v<=12=4,096-drop!, C=12, L=0..6): 875,756 st, 190,219 ed, STRICT DAG (rk_ok=1, stabilized max=67, 3x-1:9) | Giant-trit audit: 3,586h/0v (max_need=5)!
+
+[KQ3] PILLAR 3 — Exact A_p^{Lp} = q^{Lp} I, m,M-Indep ||E_m||_2 <= C_p^{coup}, & Weighted L^2(pi_p, alpha) 1-Block Contraction
+--------------------------------------------------------------------------------------------------
+[KQ3A] Exact Cyclic Scalar Identity A_p^{Lp} == q^{Lp} I_{Lp-1} & Uniform m,M-Independent Off-Diagonal Bound ||E_m||_2 <= C_p^{coup}:
+  p= 3,Lp= 2,M=11 [3x+1      ]: ||A^Lp-q^LpI||=3.3e-16 | max||E_t||=0.4544<=C_coup=1.7321 | m= 6: ||S_a^-1 P_m S_a||=0.49765 <= 1-g/2=0.74834 < 1!
+  p= 3,Lp= 2,M=35 [LOCK B d=5]: ||A^Lp-q^LpI||=3.3e-16 | max||E_t||=0.4315<=C_coup=1.7321 | m= 6: ||S_a^-1 P_m S_a||=0.36271 <= 1-g/2=0.67948 < 1!
+  p= 5,Lp= 4,M= 7 [5x+1      ]: ||A^Lp-q^LpI||=2.2e-16 | max||E_t||=0.4807<=C_coup=3.8158 | m= 8: ||S_a^-1 P_m S_a||=0.58615 <= 1-g/2=0.79299 < 1!
+  p= 7,Lp= 3,M= 5 [7x+1      ]: ||A^Lp-q^LpI||=1.1e-16 | max||E_t||=0.4061<=C_coup=2.9277 | m= 6: ||S_a^-1 P_m S_a||=0.71404 <= 1-g/2=0.85699 < 1!
+  p= 7,Lp= 3,M= 3 [LOCK A!   ]: ||A^Lp-q^LpI||=1.1e-16 | max||E_t||=0.2773<=C_coup=2.9277 | m= 6: ||S_a^-1 P_m S_a||=0.55075 <= 1-g/2=0.77536 < 1!
+  p=11,Lp=10,M= 7 [11x+1     ]: ||A^Lp-q^LpI||=1.7e-16 | max||E_t||=0.5058<=C_coup=7.2307 | m=20: ||S_a^-1 P_m S_a||=0.48422 <= 1-g/2=0.74206 < 1!
+  p=13,Lp=12,M= 5 [13x+1     ]: ||A^Lp-q^LpI||=1.7e-16 | max||E_t||=0.5073<=C_coup=8.0932 | m=24: ||S_a^-1 P_m S_a||=0.41191 <= 1-g/2=0.70580 < 1!
+
+==================================================================================================
+REPORT KQ (§11.307) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 4.13s (< 15.0s)
+==================================================================================================

@@ -1,0 +1,47 @@
+==============================================================================================
+REPORT KM (§11.303) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KM1] PILLAR 1 — Spectral Equidistribution on S^1 (TRUE vs SHIFT 10x-21x) & All-Mersenne Sub-L^2
+----------------------------------------------------------------------------------------------
+  SHIFT: N=6:TV=0.08272,pk=-0.03667 | N=8:TV=0.02652,pk=+0.00834 | N=10:TV=0.01546,pk=+0.01314 | N=12:TV=0.02125,pk=+0.01774
+  TRUE : N=6:TV=0.08641,pk=+0.00461 | N=8:TV=0.02352,pk=+0.00519 | N=10:TV=0.00407,pk=+0.00090 | N=12:TV=0.00224,pk=+0.00084
+  V>=2 : N=6:TV=0.07034,pk=-0.00815 | N=8:TV=0.03009,pk=-0.00238 | N=10:TV=0.00326,pk=-0.00040 | N=12:TV=0.00318,pk=-0.00175
+  SPECTRAL EQUIDISTRIBUTION SEPARATION: TRUE TV_16 drops 38.6x (->0.00224) vs SHIFT rebounds 9.5x higher (peak cone 21.1x!)
+
+[KM1B] Universal ALL-Mersenne (m = 2^k - 1) Sub-L^2 (q < 2) Collision Excess Verification (k=2,3,4):
+  Mersenne k=2 (m= 3, p_2=2/ 4): exact L=4 collision W=55 gives +2*m^4*w0^2 = +2.472e-03 > 0 at q=2 => sep for q < 2!
+  Mersenne k=3 (m= 7, p_2=2/ 8): exact L=4 collision W=463 gives +2*m^4*w0^2 = +2.321e-03 > 0 at q=2 => sep for q < 2!
+  Mersenne k=4 (m=15, p_2=2/16): exact L=4 collision W=3,871 gives +2*m^4*w0^2 = +7.125e-04 > 0 at q=2 => sep for q < 2!
+
+[KM2] PILLAR 2 — Dirichlet E=1/E=2 Super-Resonances (65M!) & COSMIC 300-Bit tNAF_3 Minimax=19
+----------------------------------------------------------------------------------------------
+[KM2A] Dirichlet Pigeonhole Infinite Super-Resonance Theorem for Simplest E=1 & E=2 Circuits:
+  E=1 (E_bon= 36 EXACT INT!) m= 37, g= 92, frac=0.0207831 => TOTAL KILL forall r <=  5,403 (K <=   497,076!!)
+  E=1 (E_bon= 77 EXACT INT!) m= 78, g=195, frac=0.0171344 => TOTAL KILL forall r <= 13,986 (K <= 2,727,270!!)
+  E=1 (E_bon=118 EXACT INT!) m=119, g=298, frac=0.0134857 => TOTAL KILL forall r <= 27,214 (K <= 8,109,772!!)
+  E=2 m=46 (c=(7,37)), g=169, frac=0.00078997, E=103.64 => TOTAL KILL forall r <= 384,595 (K <= 64,996,555 — 65.0M!!)
+  MANDATORY Z_(2) FALSIFICATION (E=1, m=37, g=92, r=5, K=460, S=730): odd/odd 727b/726b EXISTS!
+
+[KM2B] COSMIC 300-BIT DROP (v<=300 = 2.037e90!!) tNAF_3 W<=2 STRICT DAG & EXACT MINIMAX = 19 (at x = 257!):
+  Bit-for-bit V=50 match confirmed (5,840 st, 795 ed, max=18)!
+  COSMIC 256-BIT (v<=256 = 1.16e77!!): 26,900 st, 3,265 ed, STRICT DAG (rank OK!, max=18)
+  COSMIC 300-BIT (v<=300 = 2.04e90!!): 31,436 st, 3,797 ed, STRICT DAG (rank OK!, max=18, 3x-1: 43!)
+  EXACT GLOBAL MINIMAX = 19 ATTAINED AT FERMAT PRIME x = 257 (19 consecutive odd steps 257->...->395 in tNAF_3<=2, escaping at 593!)
+
+[KM3] PILLAR 3 — 4-Line Universal All-Odd-Prime Schur-Girko Bulk Eigenvalue Gap Theorem on Q_{p,M}|_{V_perp}
+----------------------------------------------------------------------------------------------
+  p= 3(Lp= 2),M= 5 [EXACT (coll=1)]: rms_ev=0.75103 <= rms_F=0.800391 <= r_Girko=0.800391 (frac<1 >= 35.9%)
+  p= 3(Lp= 2),M=77 [EXACT (coll=1)]: rms_ev=0.75076 <= rms_F=0.800391 <= r_Girko=0.800391 (frac<1 >= 35.9%)
+  p= 5(Lp= 4),M= 3 [EXACT (coll=1)]: rms_ev=0.83125 <= rms_F=0.864316 <= r_Girko=0.864316 (frac<1 >= 25.3%)
+  p= 5(Lp= 4),M=77 [EXACT (coll=1)]: rms_ev=0.83344 <= rms_F=0.864316 <= r_Girko=0.864316 (frac<1 >= 25.3%)
+  p= 7(Lp= 3),M= 3 [STRICT(LOCK A)]: rms_ev=0.85696 <= rms_F=0.874395 <= r_Girko=0.890214 (frac<1 >= 20.8%)
+  p= 7(Lp= 3),M= 5 [EXACT (coll=1)]: rms_ev=0.87516 <= rms_F=0.890214 <= r_Girko=0.890214 (frac<1 >= 20.8%)
+  p=11(Lp=10),M= 3 [EXACT (coll=1)]: rms_ev=0.91648 <= rms_F=0.931795 <= r_Girko=0.931795 (frac<1 >= 13.2%)
+  p=11(Lp=10),M= 5 [STRICT(LOCK A)]: rms_ev=0.91471 <= rms_F=0.930858 <= r_Girko=0.931795 (frac<1 >= 13.2%)
+  p=13(Lp=12),M= 3 [STRICT(LOCK A)]: rms_ev=0.92582 <= rms_F=0.940239 <= r_Girko=0.941539 (frac<1 >= 11.4%)
+  p=13(Lp=12),M=77 [EXACT (coll=1)]: rms_ev=0.92856 <= rms_F=0.941539 <= r_Girko=0.941539 (frac<1 >= 11.4%)
+
+==============================================================================================
+REPORT KM (§11.303) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.76s (< 15.0s)
+==============================================================================================

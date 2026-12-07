@@ -1,0 +1,55 @@
+==============================================================================================
+REPORT KH (§11.298) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KH1] PILLAR 1 — (m,g) L=4/g=2 Subcritical SHIFT Dichotomy & Physical-to-Fourier Cov Bridge
+----------------------------------------------------------------------------------------------
+[KH1A] Universal L=3 Zero-Collision, g=2 Uniqueness of Mersenne L=4 Collisions, & Controlled m^N Experiment:
+  2-Line Proof (g=2 Mersenne Uniqueness): W(0,0,0,b)=W(0,1,1,a) <=> (g-1)m(m+1) = g^a(g^{b-a}-1).
+  For m = g^a - 1: (g-1)(g^a-1) = g^{b-a}-1 => g^{a+1}-g^a-g+2 = g^{b-a} === 0 (mod g) => g | 2 => g = 2!
+  (m=3,g=2,ord=2, L4=6) p=0.495 (Lam=0.9867, N=13): TRUE=0.98789 | SHIFT=1.00359 -> EXPLODES (L=4>0!)
+  (m=3,g=5,ord=2, L4=0) p=0.495 (Lam=0.9867, N=13): TRUE=0.98701 | SHIFT=0.98679 -> DECAYS   (L=4==0)
+  (m=5,g=2,ord=4, L4=3) p=0.330 (Lam=0.9880, N= 9): TRUE=0.98722 | SHIFT=1.01043 -> EXPLODES (L=4>0!)
+  (m=5,g=3,ord=4, L4=0) p=0.330 (Lam=0.9880, N= 9): TRUE=0.98797 | SHIFT=0.99173 -> DECAYS   (L=4==0)
+  (m=7,g=2,ord=3, L4=2) p=0.249 (Lam=0.9954, N= 7): TRUE=0.99155 | SHIFT=1.01662 -> EXPLODES (L=4>0!)
+  (m=7,g=3,ord=6, L4=0) p=0.249 (Lam=0.9954, N= 7): TRUE=0.99160 | SHIFT=0.99693 -> DECAYS   (L=4==0)
+  (m=7,g=4,ord=3, L4=0) p=0.249 (Lam=0.9954, N= 7): TRUE=0.99944 | SHIFT=0.99427 -> DECAYS   (L=4==0)
+
+[KH1B] Exact 1-Line Physical-to-Fourier Poisson-Parseval Bridge: shellL2(N+1)/shellL2(N) == Lam*(1 + 2*sum q^{2d} C_d(N)):
+  SHIFT (bridge_err=0.0e+00): N=9:cov=+0.00752,2q2*C1=+0.00740(C1=+0.01480) | N=10:cov=+0.01124,2q2*C1=+0.01035(C1=+0.02071) | N=11:cov=+0.01344,2q2*C1=+0.01203(C1=+0.02406)
+  TRUE  (bridge_err=2.2e-16): N=9:cov=+0.00156,2q2*C1=+0.00195(C1=+0.00389) | N=10:cov=+0.00167,2q2*C1=+0.00180(C1=+0.00360) | N=11:cov=+0.00165,2q2*C1=+0.00161(C1=+0.00321)
+  V>=2  (bridge_err=2.2e-16): N=9:cov=-0.00255,2q2*C1=-0.00312(C1=-0.00625) | N=10:cov=+0.00118,2q2*C1=+0.00133(C1=+0.00265) | N=11:cov=-0.00087,2q2*C1=-0.00065(C1=-0.00129)
+  90-98% OF Cov(W_p, p_N) IS THE SINGLE LAG-1 CORRELATION C_1(N) ALONG y -> 4y+1 (SHIFT 7.5x > TRUE & falling!)
+
+[KH2] PILLAR 2 — Universal q-Spaced Propagated -d_j-Bonus (K<=3.21M!!) & v<=20 tNAF_6 W<=2
+----------------------------------------------------------------------------------------------
+[KH2A] Universal q-Spaced Propagated -d_j-Bonus Theorem E_q(q*k) = (q-1)*k + (1+(q-1)*L23)*E(k):
+  Direct q-Spaced Propagated -d_j-Bonus verification across 12,000 random forced-E (q=3,4) circuits: 0 VIOLATIONS!
+  q=2, m=10 (k=5, g= 63, frac=0.051181, E=5 FORCED!): E_q=50.91 bits => TOTAL KILL forall r <=  3,058 (K <=   192,654!!)
+  q=2, m=12 (k=6, g=104, frac=0.030827, E=6 FORCED!): E_q=91.69 bits => TOTAL KILL forall r <=  9,607 (K <=   999,128!!)
+  q=3, m=12 (k=4, g= 60, frac=0.002468, E=4 FORCED!): E_q=44.20 bits => TOTAL KILL forall r <= 53,528 (K <= 3,211,680!!)
+  MANDATORY Z_(2) FALSIFICATION (q=3, m=12, g=60, r=5, K=300, S=476): positive odd/odd cycle 119b/116b EXISTS!
+
+[KH2B] WORLD RECORD Backward tNAF_6 W<=2 at v<=20 (1,048,576!!): Giant-100-digit Audit & Strict DAG:
+  Giant-100-digit Python Soundness Audit tNAF_6 W<=2 (C=25,L=13, v<=20): 1,432 hits / 0 violations!
+  WORLD RECORD BWD tNAF_6 W<=2 (C=25,L=13, v<=20=1M!!): 2,362,202 st, 379,485 ed, STRICT DAG (rank OK!, max=105, 3x-1: 3,804!)
+
+[KH3] PILLAR 3 — Complete All-Odd-Prime 3D L^2(pi_p) Converse on Q_{p,M}(phi) (p = 3, 5, 7, 11, 13)
+----------------------------------------------------------------------------------------------
+[KH3A-B] 3-Line Schur-Test G_{Lp}(omega)^{Lp} (NO sqrt!) & 5-Line Lp-Indep k=4 2D/3D_xi Markov-Variance Theorem:
+  UNLOCK p= 3(Lp= 2),M= 5,L'=2: fib 0.5752<=0.71875 | 3D_eta 0.3880<=0.99266 | k=4 2D/3D_xi 0.7038<=0.999614
+  UNLOCK p= 3(Lp= 2),M= 7,L'=3: fib 0.5803<=0.78906 | 3D_eta 0.3478<=0.99600 | k=4 2D/3D_xi 0.7496<=0.999790
+  UNLOCK p= 3(Lp= 2),M=11,L'=5: fib 0.7472<=0.90283 | 3D_eta 0.3078<=0.99831 | k=4 2D/3D_xi 0.7717<=0.999911
+  UNLOCK p= 5(Lp= 4),M= 3,L'=2: fib 0.5030<=0.83925 | 3D_eta 0.3778<=0.98899 | k=4 2D/3D_xi 0.8695<=0.999790
+  UNLOCK p= 5(Lp= 4),M= 7,L'=3: fib 0.5110<=0.87944 | 3D_eta 0.3050<=0.99723 | k=4 2D/3D_xi 0.8772<=0.999947
+  UNLOCK p= 5(Lp= 4),M=13,L'=2: fib 0.5030<=0.83925 | 3D_eta 0.1654<=0.99916 | k=4 2D/3D_xi 0.8645<=0.999984
+  UNLOCK p= 7(Lp= 3),M= 5,L'=4: fib 0.7051<=0.91626 | 3D_eta 0.2999<=0.99828 | k=4 2D/3D_xi 0.8639<=0.999966
+  UNLOCK p=11(Lp=10),M= 7,L'=3: fib 0.4546<=0.94764 | 3D_eta 0.1830<=0.99901 | k=4 2D/3D_xi 0.9723<=0.999996
+  UNLOCK p=13(Lp=12),M= 5,L'=3: fib 0.4474<=0.95597 | 3D_eta 0.1762<=0.99861 | k=4 2D/3D_xi 0.9712<=0.999996
+  LOCKED p= 7(Lp= 3),M= 3,L'=2: fib 0.6741<=0.83252 | 3D_eta 0.5021<=0.99626 | k=4 2D/3D_xi == 1.000000 (LOCK A!)
+  LOCKED p=11(Lp=10),M= 5,L'=3: fib 0.4546<=0.94764 | 3D_eta 0.0989<=0.99819 | k=4 2D/3D_xi == 1.000000 (LOCK A!)
+  Verified ALL 11/11 (p,M,L') triples + 1,080 random unit vectors + BOTH Mechanism A locked converses!
+
+==============================================================================================
+REPORT KH COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 5.13s (< 15.0s)
+==============================================================================================

@@ -1,0 +1,54 @@
+==============================================================================================
+REPORT KG (§11.297) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KG1] PILLAR 1 — Breaking Barrier #20 on Actual Trajectory c_N: Exact Cov(W_p, p_N) & Cone Mass
+----------------------------------------------------------------------------------------------
+  p = 0.495 (Lam = 0.98671):
+    SHIFT (id_err=3.3e-16): N=6:rat=0.97261(cov=-0.01410,dC=-0.0001) | N=8:rat=0.98996(cov=+0.00325,dC=+0.0004) | N=10:rat=0.99851(cov=+0.01180,dC=+0.0153) | N=11:rat=1.00092(cov=+0.01421,dC=+0.0204)
+    TRUE  (id_err=4.4e-16): N=6:rat=0.98369(cov=-0.00303,dC=-0.0115) | N=8:rat=0.98750(cov=+0.00079,dC=-0.0001) | N=10:rat=0.98794(cov=+0.00123,dC=+0.0028) | N=11:rat=0.98803(cov=+0.00132,dC=+0.0017)
+    V>=2  (id_err=4.4e-16): N=6:rat=0.99393(cov=+0.00722,dC=+0.0129) | N=8:rat=0.98938(cov=+0.00267,dC=+0.0061) | N=10:rat=0.98781(cov=+0.00110,dC=+0.0016) | N=11:rat=0.98579(cov=-0.00092,dC=-0.0007)
+  p = 0.500 (Lam = 1.00000):
+    SHIFT (id_err=6.7e-16): N=6:rat=0.98667(cov=-0.01333,dC=+0.0087) | N=8:rat=1.00318(cov=+0.00318,dC=-0.0016) | N=10:rat=1.01124(cov=+0.01124,dC=+0.0152) | N=11:rat=1.01344(cov=+0.01344,dC=+0.0192)
+    TRUE  (id_err=6.7e-16): N=6:rat=0.99855(cov=-0.00145,dC=+0.0055) | N=8:rat=1.00158(cov=+0.00158,dC=+0.0030) | N=10:rat=1.00167(cov=+0.00167,dC=+0.0027) | N=11:rat=1.00165(cov=+0.00165,dC=+0.0017)
+    V>=2  (id_err=2.2e-16): N=6:rat=1.00697(cov=+0.00697,dC=+0.0184) | N=8:rat=1.00260(cov=+0.00260,dC=+0.0043) | N=10:rat=1.00118(cov=+0.00118,dC=+0.0024) | N=11:rat=0.99913(cov=-0.00087,dC=-0.0010)
+  EXACT IDENTITY VERIFIED (< 1e-12): shellL2(N+1)/shellL2(N) == sum_r W_p(r) p_N(r) across ALL 3 models!
+  CLEAN SEPARATION: SHIFT cov explodes to +0.0142 (dCone=+0.0204) while TRUE turns down (+0.00165) & V>=2 < 0!
+
+[KG2] PILLAR 2 — Exact Propagated -d_j-Bonus Theorem (K<=192,654!) & v<=20 (1M!) tNAF_3,4,5 W<=2
+----------------------------------------------------------------------------------------------
+[KG2A] Exact Propagated -d_j-Bonus Theorem E(m)=(G_m-m)/(L23-1) & E_alt(2k)=k+(1+L23)E(k):
+  Direct Propagated -d_j-Bonus verification across 24,000 random forced-E circuits (Gen m=2..5 & Alt m=8,10): 0 VIOLATIONS!
+  Gen m=2 (g= 4, E=1 FORCED!): E(m)= 1.000 bits => r_kill:   26 ->   36 (K <=     144!!)
+  Gen m=3 (g= 8, E=2 FORCED!): E(m)= 3.585 bits => r_kill:   91 ->  137 (K <=   1,096!!)
+  Gen m=4 (g=14, E=3 FORCED!): E(m)= 8.682 bits => r_kill:   42 ->   64 (K <=     896!!)
+  Gen m=5 (g=24, E=4 FORCED!): E(m)=17.761 bits => r_kill:   88 ->  134 (K <=   3,216!!)
+  Gen m=6 (g=40, E=5 FORCED!): E(m)=33.150 bits => r_kill:  284 ->  419 (K <=  16,760!!)
+  Gen m=7 (g=65, E=6 FORCED!): E(m)=58.542 bits => r_kill:  357 ->  514 (K <=  33,410!!)
+  Alt m= 8 (g=37, E=4 FORCED!): E_alt=26.443 bits => r_kill:  264 ->  399 (K <=  14,763!!)
+  Alt m=10 (g=63, E=5 FORCED!): E_alt=50.911 bits => r_kill: 2063 -> 3058 (K <= 192,654!!)
+
+[KG2B] Backward tNAF_3,4,5 W<=2 (v<=20 = 1,048,576!!) Giant-100-digit Audits (2,746h/0v!): tNAF_3(v<=20):868h/0v | tNAF_4(v<=20):940h/0v | tNAF_5(v<=20):938h/0v
+  WORLD RECORD BWD tNAF_3 W<=2 (C=19,L=13, v<=20=1M!!):   2,762 st,    434 ed, STRICT DAG (rank OK!, stabilized max=18, 3x-1: 43!)
+  WORLD RECORD BWD tNAF_4 W<=2 (C=21,L=13, v<=20=1M!!):  26,270 st,  4,436 ed, STRICT DAG (rank OK!, stabilized max=59, 3x-1: 142!)
+  WORLD RECORD BWD tNAF_5 W<=2 (C=23,L=13, v<=20=1M!!): 249,398 st, 40,168 ed, STRICT DAG (rank OK!, stabilized max=70, 3x-1: 843!)
+
+[KG3] PILLAR 3 — Universal All-Odd-Prime L^2(pi_p) Converse to Stage 544 (p = 3, 5, 7, 11, 13)
+----------------------------------------------------------------------------------------------
+[KG3A-B] Exact Geometric pi_p on <2>_p, Universal Lp-Indep k=4 Poincare, & Base-2^{Lp} Super-Poincare:
+  p= 3(Lp= 2),M= 5: k=4 0.6378<=0.99632 | k= 7(r=3): 0.4477<=ex(0.98417)<=cf(0.99667) [exp=-0.4150]
+  p= 3(Lp= 2),M=11: k=4 0.6502<=0.99916 | k= 7(r=3): 0.3365<=ex(0.97833)<=cf(0.99667) [exp=-0.4150]
+  p= 3(Lp= 2),M=35: k=4 0.7661<=0.99991 | k= 9(r=4): 0.3448<=ex(0.98563)<=cf(0.99849) [exp=-0.4150]
+  p= 5(Lp= 4),M= 3: k=4 0.8348<=0.99724 | M|(2^4-1) caught -> k=4 STILL contracts!
+  p= 5(Lp= 4),M= 7: k=4 0.8717<=0.99931 | k= 9(r=2): 0.5427<=ex(0.99444)<=cf(0.99972) [exp=-0.2630]
+  p= 5(Lp= 4),M=13: k=4 0.8492<=0.99979 | k= 9(r=2): 0.4313<=ex(0.99831)<=cf(0.99972) [exp=-0.2630]
+  p= 7(Lp= 3),M= 5: k=4 0.8058<=0.99943 | k= 7(r=2): 0.5981<=ex(0.98627)<=cf(0.99850) [exp=-0.1926]
+  p= 7(Lp= 3),M=11: k=4 0.8441<=0.99987 | k=10(r=3): 0.4329<=ex(0.98327)<=cf(0.99933) [exp=-0.1926]
+  p= 7(Lp= 3),M=25: k=4 0.9066<=0.99997 | k=10(r=3): 0.4848<=ex(0.99624)<=cf(0.99933) [exp=-0.1926]
+  p=11(Lp=10),M= 5: k=4 0.9213<=0.99982 | k=21(r=2): 0.2427<=ex(0.99597)<=cf(1.00000) [exp=-0.1255]
+  p=13(Lp=12),M= 5: k=4 0.9604<=0.99988 | M|(2^12-1) caught -> k=4 STILL contracts!
+  p=13(Lp=12),M= 7: k=4 0.9729<=0.99994 | M|(2^12-1) caught -> k=4 STILL contracts!
+
+==============================================================================================
+REPORT KG COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.29s (< 15.0s)
+==============================================================================================

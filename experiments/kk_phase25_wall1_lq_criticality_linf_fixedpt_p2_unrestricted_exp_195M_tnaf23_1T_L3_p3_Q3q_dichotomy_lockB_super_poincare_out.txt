@@ -1,0 +1,55 @@
+==============================================================================================
+REPORT KK (§11.301) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KK1] PILLAR 1 — Universal m-Adic L^q Criticality (q=2) & Exact L^inf Fixed-Point Localization (N=8..14)
+----------------------------------------------------------------------------------------------
+[KK1A] 2-Line Strict Holder Convexity of Lam_{m,q}(p_2) = m^{q-1} * p_2^q / (1 - (1-p_2)^q) at p_2 = 2/(m+1):
+  m= 3 (p_2=0.5000): L(1.5)=0.9473<1 | L(1.8)=0.9702<1 | L(2)=1.0000 | L(2.5)=1.1158>1 | L(3)=1.2857>1 | q_spike=2.7095
+  m= 5 (p_2=0.3333): L(1.5)=0.9444<1 | L(1.8)=0.9683<1 | L(2)=1.0000 | L(2.5)=1.1257>1 | L(3)=1.3158>1 | q_spike=3.1507
+  m= 7 (p_2=0.2500): L(1.5)=0.9436<1 | L(1.8)=0.9678<1 | L(2)=1.0000 | L(2.5)=1.1285>1 | L(3)=1.3243>1 | q_spike=3.4772
+  m=11 (p_2=0.1667): L(1.5)=0.9431<1 | L(1.8)=0.9675<1 | L(2)=1.0000 | L(2.5)=1.1302>1 | L(3)=1.3297>1 | q_spike=3.9560
+
+[KK1B] Direct N=8..14 (4.78M states) L^q Moments & EXACT Fixed-Point argmax (u_* = -1/2, -1, +1):
+  SHIFT (EXACT argmax=(3^N-1)/2 = -1/2): L1.5_inc=0.0908->0.0798->0.0720 | L3_r=1.3082>9/7 | max_14=520.7 (1.5633^14)
+  TRUE  (EXACT argmax=3^N - 1   = -1  ): L1.5_inc=0.1026->0.0855->0.0721 | L3_r=1.3409>9/7 | max_14=426.8 (1.5412^14)
+  V>=2  (EXACT argmax=1         = +1  ): L1.5_inc=0.1194->0.0992->0.0835 | L3_r=1.3177>9/7 | max_14=571.1 (1.5736^14)
+
+[KK2] PILLAR 2 — Unrestricted General m-Circuit 195.2M Super-Growth & Sharp L=2w-1 1T tNAF_2 W<=3
+----------------------------------------------------------------------------------------------
+[KK2A] 2-Line Universal Unrestricted General m-Circuit Exponential Super-Growth (ZERO Topology/Resonance Luck!):
+  For EVERY m in [6, 242], frac < 1 => K_kill(m) > g * (G_m*log2(g/m) + (G_m-m)/(L23-1)) = Omega(m*(log2 3)^{2m})!
+  UNRESTRICTED Gen m= 8 (g=  105, frac=0.1958, E=   99.8): r <=  1,768 => K <=      185,640 (univ lb >=      32,655!)
+  UNRESTRICTED Gen m=10 (g=  268, frac=0.3601, E=  272.4): r <=  2,986 => K <=      800,248 (univ lb >=     239,592!)
+  UNRESTRICTED Gen m=12 (g=  678, frac=0.2462, E=  711.0): r <= 13,004 => K <=    8,816,712 (univ lb >=   1,612,962!)
+  UNRESTRICTED Gen m=13 (g=1,076, frac=0.5797, E= 1139.0): r <=  9,429 => K <=   10,145,604 (univ lb >=   4,097,408!)
+  UNRESTRICTED Gen m=15 (g=2,708, frac=0.5797, E= 2895.8): r <= 27,095 => K <=   73,373,260 (univ lb >=  25,861,400!)
+  UNRESTRICTED Gen m=16 (g=4,294, frac=0.5821, E= 4604.7): r <= 45,463 => K <=  195,218,122 (univ lb >=  64,513,056!)
+  MANDATORY Z_(2) FALSIFICATION (UNRESTRICTED Gen m=12, g=678, r=5, K=3390, S=5374): odd/odd 5374b/5373b EXISTS!
+
+[KK2B] Sharp V_max-Independent Analytic L = 2w - 1 (= 3) Decoupling for W<=3 & ONE-TRILLION (v<=40) tNAF_2 W<=3:
+  Giant-130-trit L=3-ONLY Python Soundness Audit tNAF_2 W<=3 (C=30, L=3, v<=40=1T!!): 2,145 hits / 0 violations!
+  Exact L = 2w-1 = 3 saturation at v<=30 (1B!): L=1..8 edges = [5674, 5682, 5683, 5683, 5683]!
+  WORLD RECORD 1T-DROP tNAF_2 W<=3 (C=30, L=3, v<=40=1.10T!!): 91,352 st, 9,470 ed (L=3==L=5!), STRICT DAG (rank OK!, max=20, 3x-1: 46!)
+
+[KK3] PILLAR 3 — Q_{3,q} Spectral-Radius vs Amenability Dichotomy & Partial Lock B 23/16 Super-Poincare
+----------------------------------------------------------------------------------------------
+[KK3A] True L^2(pi_3) Markov Chain Q_{3,q} across ALL 29 Primes q = 5..127:
+  q=  5: |lam2|=0.85016 (gap=0.14984) | sv4=0.637846 | (1-sv4)*(log q)^2=0.9381
+  q= 11: |lam2|=0.77919 (gap=0.22081) | sv4=0.650236 | (1-sv4)*(log q)^2=2.0111
+  q= 23: |lam2|=0.82957 (gap=0.17043) | sv4=0.738622 | (1-sv4)*(log q)^2=2.5697
+  q= 47: |lam2|=0.81489 (gap=0.18511) | sv4=0.793406 | (1-sv4)*(log q)^2=3.0625
+  q= 89: |lam2|=0.80171 (gap=0.19829) | sv4=0.834264 | (1-sv4)*(log q)^2=3.3392
+  q=127: |lam2|=0.83390 (gap=0.16610) | sv4=0.851315 | (1-sv4)*(log q)^2=3.4891
+  ALL 29 PRIMES q=5..127: UNIFORM spectral-radius gap 1-|lam2| >= 0.1355 (|lam2| in [0.7671, 0.8645]) vs (1-sv4)(log q)^2 -> 3.49!
+
+[KK3B] True Base-2 Cubic 23/16 Super-Poincare for Partial Mechanism B (M/d) Directly on Q_{p,M}:
+  B3(-5) M= 35 (d=5, M/d= 7, k= 6, T=4): cross=1.5e-16 | V_free sv=0.4364 <= ub23/16=0.99525 ( 2.4x vs k=4!)
+  B3(-5) M= 55 (d=5, M/d=11, k= 8, T=6): cross=2.1e-16 | V_free sv=0.2564 <= ub23/16=0.99822 ( 2.1x vs k=4!)
+  B3(-5) M=175 (d=5, M/d=35, k=10, T=8): cross=2.5e-16 | V_free sv=0.3015 <= ub23/16=0.99925 ( 8.8x vs k=4!)
+  B3(-7) M= 77 (d=7, M/d=11, k= 8, T=6): cross=2.0e-16 | V_free sv=0.2564 <= ub23/16=0.99822 ( 2.1x vs k=4!)
+  5x+7   M= 21 (d=7, M/d= 3, k= 6, T=4): cross=1.3e-16 | V_free sv=0.7572 <= ub23/16=0.99807 ( 0.7x vs k=4!)
+
+==============================================================================================
+REPORT KK (§11.301) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 1.88s (< 15.0s)
+==============================================================================================

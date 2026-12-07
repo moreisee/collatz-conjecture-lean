@@ -1,0 +1,70 @@
+================================================================================================
+REPORT KP (§11.306) — Phase 25 Pure 3-Pillar Frontier
+================================================================================================
+
+[KP1] PILLAR 1 — Exact Polar/Gram Operator L^* L = Lam_m P_{q^L}(T_{g^L}) & Controlled S^1 Equidistribution
+------------------------------------------------------------------------------------------------
+[KP1A] Exact Unitary Left-Shift Factorization L_{v_min} = U_{g^{v_min}} L_0 & Gram Identity L^* L = Lam_m P_{q^L}(T_{g^L}):
+  (m=3,g=2,L=2,N=4): ||(1/m)L^T L - Lam*P(T)||=4.44e-16 | ||L_vm - U L_0||=0.00e+00 | SV in [0.7746, 1.2910]
+  (m=3,g=5,L=2,N=4): ||(1/m)L^T L - Lam*P(T)||=5.55e-16 | ||L_vm - U L_0||=0.00e+00 | SV in [0.7746, 1.2910]
+  (m=5,g=2,L=4,N=3): ||(1/m)L^T L - Lam*P(T)||=8.88e-16 | ||L_vm - U L_0||=0.00e+00 | SV in [0.8186, 1.2216]
+  (m=5,g=3,L=4,N=3): ||(1/m)L^T L - Lam*P(T)||=6.66e-16 | ||L_vm - U L_0||=0.00e+00 | SV in [0.8186, 1.2216]
+  (m=7,g=2,L=3,N=2): ||(1/m)L^T L - Lam*P(T)||=2.22e-16 | ||L_vm - U L_0||=0.00e+00 | SV in [0.6376, 1.5683]
+
+[KP1B] Exact Multiplicative Shell-L^2 Poisson Product & Pure Shell delta_N S^1 Equidistribution:
+  (3,2) SHIFT (prod_err=5.6e-16): N=8 rat=1.00318,TV=0.0265 | N=10 rat=1.01124,TV=0.0155 | N=12 rat=1.01589,TV=0.0212
+  (3,2) TRUE  (prod_err=4.4e-16): N=8 rat=1.00158,TV=0.0235 | N=10 rat=1.00167,TV=0.0041 | N=12 rat=1.00144,TV=0.0022
+  (3,2) V>=2  (prod_err=4.4e-16): N=8 rat=1.00260,TV=0.0301 | N=10 rat=1.00118,TV=0.0033 | N=12 rat=0.99893,TV=0.0032
+  (5,2) SHIFT [L=4 COLLIDE!] (err=2.2e-16): N=5 TV=0.0315 | N=6 TV=0.0258 | N=7 rat=1.02098, TV=0.0348
+  (5,2) TRUE  [L=4-free    ] (err=4.4e-16): N=5 TV=0.0202 | N=6 TV=0.0092 | N=7 rat=1.00021, TV=0.0044
+  (5,3) SHIFT [L=4-free    ] (err=5.6e-16): N=5 TV=0.0308 | N=6 TV=0.0100 | N=7 rat=1.00329, TV=0.0053
+  (5,3) TRUE  [L=4-free    ] (err=4.4e-16): N=5 TV=0.0213 | N=6 TV=0.0063 | N=7 rat=1.00171, TV=0.0065
+  CAUSAL PROOF: (5,2) SHIFT TV=0.0348 is 8.0x > (5,2) TRUE & 6.6x > (5,3) SHIFT (identical m,L,p_2,q)!
+
+[KP2] PILLAR 2 — 172 TRILLION Unrestricted Zero-Baker & 12-for-12 Minimax + Weight W<=4,5 Backward tNAF
+------------------------------------------------------------------------------------------------
+[KP2A] 100% Exact 80-Digit Decimal UNRESTRICTED General m-Circuits (ONLY 15 tiny odd ints 3..31 => r >= 17!):
+  UNRESTRICTED Gen m=20 (g=   27,116, frac=0.110937, r>=17): r <=  1,867,902 => K <=      50,650,030,632 (   0.05T!)
+  UNRESTRICTED Gen m=22 (g=   68,122, frac=0.645539, r>=17): r <=    885,811 => K <=      60,343,216,942 (   0.06T!)
+  UNRESTRICTED Gen m=24 (g=  171,135, frac=0.412430, r>=17): r <=  3,797,952 => K <=     649,962,515,520 (   0.65T!)
+  UNRESTRICTED Gen m=26 (g=  429,914, frac=0.415470, r>=17): r <= 10,261,609 => K <=   4,411,609,371,626 (   4.41T!)
+  UNRESTRICTED Gen m=28 (g=1,079,994, frac=0.734983, r>=17): r <= 15,698,224 => K <=  16,953,987,730,656 (  16.95T!)
+  UNRESTRICTED Gen m=30 (g=2,713,065, frac=0.489775, r>=17): r <= 63,413,197 => K <= 172,044,125,318,805 ( 172.04T!)
+  MANDATORY Z_(2) FALSIFICATION (r=29, K=116, S=184): positive odd/odd rational cycle 213b/181b EXISTS!
+
+[KP2B] TWELVE-FOR-TWELVE Exact Global Minimax & Weight W<=4,5 Backward tNAF Strict-DAG Breakthrough:
+  ZERO-v-cap Forward wNAF_ 7 W<=2:    20,511 st,   9,968 ed, STRICT DAG (rk_ok=1, max= 65) | EXACT MINIMAX =  66 at x=4,551 (-> 1!)
+  ZERO-v-cap Forward wNAF_ 8 W<=2:    90,175 st,  41,313 ed, STRICT DAG (rk_ok=1, max= 71) | EXACT MINIMAX =  72 at x=12,699 (-> 1!)
+  ZERO-v-cap Forward wNAF_ 9 W<=2:   393,343 st, 176,316 ed, STRICT DAG (rk_ok=1, max= 95) | EXACT MINIMAX =  96 at x=197,721 (-> 1!)
+  ZERO-v-cap Forward wNAF_10 W<=2: 1,704,191 st, 737,581 ed, STRICT DAG (rk_ok=1, max=124) | EXACT MINIMAX = 125 at x=412,857 (-> 1!)
+  Backward tNAF_3 W<=3 (v<=20=1M): EXACT ATTAINED GLOBAL MINIMAX = 69 at x=85,573 (max_v=6, HITS 1!)
+  Backward tNAF_2 W<=4 (v<=10=1K): EXACT ATTAINED GLOBAL MINIMAX = 68 at x=16,045 (max_v=6, HITS 1!)
+  Backward BT tNAF_1 W<=5 (v<=10): EXACT ATTAINED GLOBAL MINIMAX = 26 at x=185,813 (max_v=7, escapes at 445 (W=7))
+  tNAF_2 W<=4 (v<=10, C=11, L=0..6): 658,982 st, 160,707 ed, STRICT DAG (rk_ok=1, max=67, 3x-1:9) | Giant-trit audit: 3,660h/0v (max_need=5)!
+  BT W<=5     (v<=10, C= 9, L=0..5): 105,300 st,  6,894 ed, STRICT DAG (rk_ok=1, max=25, 3x-1:9) | Giant-trit audit: 4,174h/0v (max_need=2)!
+
+[KP3] PILLAR 3 — Exact L^2(pi_p)-Unitary Schur Block-Triangular Norm Transfer & Factored Schur-Girko Bulk
+------------------------------------------------------------------------------------------------
+[KP3A] Exact Householder Orthogonal U = O_{Lp} x I_M (ALL p, M, c_n, phi, incl. Lock A & Partial Lock B!):
+  p= 3,Lp= 2,M= 5 [3x+1      ]: LL=5.0e-16, B_err=4.4e-16 | ||A||=0.75000<=sqrt(q), 2||b_p||=0.43301 | 3D k=6 ||P_Q||=0.5595<=1.5057
+  p= 3,Lp= 2,M=11 [3x+1      ]: LL=5.0e-16, B_err=4.4e-16 | ||A||=0.75000<=sqrt(q), 2||b_p||=0.43301 | 3D k=6 ||P_Q||=0.5405<=1.5527
+  p= 3,Lp= 2,M=35 [LOCK B d=5]: LL=5.0e-16, B_err=4.4e-16 | ||A||=0.75000<=sqrt(q), 2||b_p||=0.43301 | 3D k=6 ||P_Q||=0.4796<=1.4058
+  p= 3,Lp= 2,M=77 [LOCK B d=7]: LL=5.0e-16, B_err=4.4e-16 | ||A||=0.75000<=sqrt(q), 2||b_p||=0.43301 | 3D k=6 ||P_Q||=0.5731<=1.6829
+  p= 5,Lp= 4,M= 7 [5x+1      ]: LL=1.3e-16, B_err=1.7e-16 | ||A||=0.91287<=sqrt(q), 2||b_p||=0.48379 | 3D k=6 ||P_Q||=0.7536<=2.4730
+  p= 5,Lp= 4,M=93 [5x+1 M=93 ]: LL=1.3e-16, B_err=1.7e-16 | ||A||=0.91287<=sqrt(q), 2||b_p||=0.48379 | 3D k=6 ||P_Q||=0.7368<=2.4817
+  p= 7,Lp= 3,M= 5 [7x+1      ]: LL=2.1e-16, B_err=7.6e-17 | ||A||=0.93541<=sqrt(q), 2||b_p||=0.32022 | 3D k=6 ||P_Q||=0.7403<=1.9908
+  p= 7,Lp= 3,M= 3 [LOCK A!   ]: LL=2.1e-16, B_err=7.6e-17 | ||A||=0.93541<=sqrt(q), 2||b_p||=0.32022 | 3D k=6 ||P_Q||=0.5560<=1.7340
+  p=11,Lp=10,M= 7 [11x+1     ]: LL=2.9e-16, B_err=2.3e-16 | ||A||=0.95743<=sqrt(q), 2||b_p||=0.40733 | 3D k=6 ||P_Q||=0.9279<=2.8589
+  p=13,Lp=12,M= 5 [13x+1     ]: LL=1.6e-16, B_err=1.3e-16 | ||A||=0.96362<=sqrt(q), 2||b_p||=0.38457 | 3D k=6 ||P_Q||=0.9410<=2.7827
+
+[KP3B] Exact Factored Schur-Girko Bulk Theorem (Eliminating Non-Normal B Inflation!):
+  p= 3,Lp= 2,M= 25: emp_RMS=0.750656 <= r_fact(ex)=0.770138 (asymp=0.770552) < [KM3] r_Girko=0.800391!
+  p= 3,Lp= 2,M=101: emp_RMS=0.750452 <= r_fact(ex)=0.770451 (asymp=0.770552) < [KM3] r_Girko=0.800391!
+  p= 5,Lp= 4,M= 29: emp_RMS=0.833349 <= r_fact(ex)=0.837381 (asymp=0.837490) < [KM3] r_Girko=0.864316!
+  p= 7,Lp= 3,M= 29: emp_RMS=0.875015 <= r_fact(ex)=0.877902 (asymp=0.877971) < [KM3] r_Girko=0.890214!
+  p=11,Lp=10,M= 23: emp_RMS=0.916685 <= r_fact(ex)=0.917030 (asymp=0.917045) < [KM3] r_Girko=0.931795!
+  p=13,Lp=12,M= 19: emp_RMS=0.928572 <= r_fact(ex)=0.928789 (asymp=0.928800) < [KM3] r_Girko=0.941539!
+
+================================================================================================
+REPORT KP (§11.306) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.54s (< 15.0s)
+================================================================================================

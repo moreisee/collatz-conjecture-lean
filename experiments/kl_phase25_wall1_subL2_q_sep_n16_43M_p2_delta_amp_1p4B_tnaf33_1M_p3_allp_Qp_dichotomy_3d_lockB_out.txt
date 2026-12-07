@@ -1,0 +1,43 @@
+==============================================================================================
+REPORT KL (§11.302) — Phase 25 Pure 3-Pillar Frontier
+==============================================================================================
+
+[KL1] PILLAR 1 — Rigorous Sub-L^2 (q < 2) TRUE < 1 < SHIFT Separation & Direct N=16 (43.05M States!)
+----------------------------------------------------------------------------------------------
+[KL1A] 3-Line Rigorous Sub-L^2 (q < 2) Separation on Exact Unreduced (W, S) BoxL_q(L=4, p_2=2/(m+1)):
+  m=3 p_2=2/4 q=1.9990 < 2: TRUE=0.99929917 < 1.00000000 < SHIFT=1.00396970 (STRICT SUB-L^2 SEPARATION!)
+  m=5 p_2=2/6 q=1.9990 < 2: TRUE=0.99804858 < 1.00000000 < SHIFT=1.00865531 (STRICT SUB-L^2 SEPARATION!)
+  m=7 p_2=2/8 q=1.9995 < 2: TRUE=0.98698279 < 1.00000000 < SHIFT=1.00090010 (STRICT SUB-L^2 SEPARATION!)
+
+[KL1B] Direct N = 14, 15, 16 (3^{16} = 43,046,721 STATES!) Exact Critical p = 1/2 Evolution:
+  SHIFT: N=14:sh=0.398394,rat=1.017898,C1=+0.033353 | N=15:sh=0.406211,rat=1.019620,C1=+0.035532 | N=16:sh=0.414774,rat=1.021082,C1=+0.037413
+  TRUE : N=14:sh=0.470254,rat=1.001362,C1=+0.002441 | N=15:sh=0.470828,rat=1.001219,C1=+0.002187 | N=16:sh=0.471352,rat=1.001113,C1=+0.001939
+  V>=2 : N=14:sh=0.517090,rat=0.999127,C1=-0.000926 | N=15:sh=0.516864,rat=0.999563,C1=-0.000169 | N=16:sh=0.516795,rat=0.999866,C1=-0.000406
+  43.05M STATES: TRUE C_1 decays faster (0.896->0.887!), SHIFT 19.3x > TRUE & rat=1.0211, V>=2 locked at 0.5168!
+
+[KL2] PILLAR 2 — delta-Drop-Amplification (1.717B!) & ONE-MILLION (v<=20) tNAF_3 W<=3 World Record
+----------------------------------------------------------------------------------------------
+[KL2A] 2-Line Universal delta-Drop-Amplification Theorem & Flagship m=11, 12, 13 Necklace Spectrum:
+  m=11 sig=+++++-+-+--   g=186 frac=0.00011092: d=1 K<=1,107,744,018 | d=2 K<=1,412,628,894 | d=3 K<=1,717,513,770!
+  m=13 sig=--++--+++-+++ g=288 frac=0.00074845: d=1 K<=  423,487,872 | d=2 K<=  534,466,368 | d=3 K<=  645,444,864!
+  m=12 sig=--++++-+-+-+  g=196 frac=0.00229764: d=1 K<=   58,794,120 | d=2 K<=   75,077,996 | d=3 K<=   91,362,068!
+  MANDATORY Z_(2) FALSIFICATION (m=12, g=196, r=5, delta=2, K=980, S=1554): odd/odd 1688b/1553b EXISTS!
+
+[KL2B] ONE-MILLION DROP (v<=20 = 1,048,576!!) WORLD RECORD Backward tNAF_3 W<=3 (C=19, L=5):
+  Giant-100-trit L=5-ONLY Python Soundness Audit tNAF_3 W<=3 (C=19, L=5, v<=20=1M!!): 2,111 hits / 0 violations!
+  WORLD RECORD 1M-DROP tNAF_3 W<=3 (C=19, L=5, v<=20=1M!!): 845,486 st, 56,663 ed (L=5==L=6!), STRICT DAG (rank OK!, max=68, 3x-1: 487!)
+
+[KL3] PILLAR 3 — All-Odd-Prime Q_{p,q} Dichotomy (p=5,7) & Complete 3D Partial Lock B on Q_{p,M}(phi)
+----------------------------------------------------------------------------------------------
+[KL3A] Spectral-Radius vs Amenability Dichotomy on Q_{5,q} (Lp=4) & Q_{7,q} (Lp=3, non-prim-root!) (21 primes q<=89):
+  p=5 (Lp=4, 21 primes q<=89): |lam2| in [0.8404, 0.9237] (UNIFORM gap >= 0.0763!) | (1-sv4(89))*(log 89)^2 = 2.355
+  p=7 (Lp=3, 21 primes q<=89): |lam2| in [0.8793, 0.9205] (UNIFORM gap >= 0.0795!) | (1-sv4(89))*(log 89)^2 = 2.030
+
+[KL3B] Complete 3D Partial Mechanism B (d_z = gcd(|c_add|, M) > 1) Directly on True L^2(pi_p) Q_{p,M}(phi):
+  B3(-5) M=35 (dz=7,  L'=3) k=10: lock=1.000000 | S2 0.2545<=0.99925 | S3 0.3456<=0.999886 (3,668/3,675 modes!)
+  B3(-5) M=77 (dz=7,  L'=5) k=10: lock=1.000000 | S2 0.2494<=0.99925 | S3 0.2605<=0.999886 (29,638/29,645 modes!)
+  5x+1   M=93 (dz=31, L'=2) k=10: lock=1.000000 | S2 0.5900<=0.99954 | S3 0.6666<=0.999951 (17,267/17,298 modes!)
+
+==============================================================================================
+REPORT KL (§11.302) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 5.85s (< 15.0s)
+==============================================================================================

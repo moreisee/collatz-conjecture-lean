@@ -1,0 +1,40 @@
+==================================================================================================
+REPORT KS (§11.309) — Phase 25 Pure 3-Pillar Frontier
+==================================================================================================
+
+[KS1] PILLAR 1 — Explicit Polar Isometry W_0, Exact 4/5+1/5 MUB, Barrier #24 & k=3 Phase Breaking
+--------------------------------------------------------------------------------------------------
+[KS1A] Explicit Polar Isometry W_0 (W_0^* W_0 == I) & Exact 4/5 + 1/5 MUB Law (Barrier #24: 2-Step v_min-Blindness):
+  N=3 (M0= 9->M1=27) SHIFT: ||W^*W-I||=1.1e-16, 4/5+1/5 MUB_err=1.44e-15 | 2-step v_min-blind err=4.44e-16!
+  N=3 (M0= 9->M1=27) TRUE : ||W^*W-I||=1.1e-16, 4/5+1/5 MUB_err=1.25e-15 | 2-step v_min-blind err=4.44e-16!
+  N=3 (M0= 9->M1=27) V>=2 : ||W^*W-I||=1.1e-16, 4/5+1/5 MUB_err=1.25e-15 | 2-step v_min-blind err=2.22e-16!
+  N=4 (M0=27->M1=81) TRUE : ||W^*W-I||=1.1e-16, 4/5+1/5 MUB_err=1.25e-15 | 2-step v_min-blind err=1.33e-15!
+  k=2 vs k=3 PHASE SYMMETRY BREAKING (N0=1, M0=3): k=2 |SHIFT-TRUE|=3.3e-16 == 0 | k=3 |SHIFT-TRUE|=0.03601 > 0!
+  k=2 vs k=3 PHASE SYMMETRY BREAKING (N0=2, M0=9): k=2 |SHIFT-TRUE|=4.4e-16 == 0 | k=3 |SHIFT-TRUE|=0.00493 > 0!
+
+[KS2] PILLAR 2 — 23.45 NONILLION Unrestricted + E=6 29.97B/52.73B & wNAF_11 (138) + Weight-5 tNAF_2
+--------------------------------------------------------------------------------------------------
+[KS2A] 150-Digit Decimal UNRESTRICTED 23.45 NONILLION (192 ints 3..385 => r >= 41!) & E=6 29.97B/52.73B (ZERO-int r >= 5!):
+  UNRESTRICTED Gen m=64 (frac=0.315050, r>=41): K <= 2.3351e+28 (10^28.37!)
+  UNRESTRICTED Gen m=68 (frac=0.103678, r>=41): K <= 3.0089e+30 (10^30.48!)
+  UNRESTRICTED Gen m=70 (frac=0.086493, r>=41): K <= 2.3454e+31 (10^31.37!)
+  E=6 EXACT-QUINTIC (m=26, c=(3,3,0,4,0,10), g=351, frac=0.0000103066, bonus=25x^0+21x^1+17x^2+16x^3+11x^4+10x^5, 20K/0v!):
+    delta=1: K <= 29,972,992,140 (29.97B!) | delta=3: K <= 52,731,581,877 (52.73B!) | Z_(2) r=5: 2782b/2780b EXISTS!
+
+[KS2B] ZERO-v-Cap Forward wNAF_11 W<=2 (13-for-13 Minimax!) & Weight-5 tNAF_2 (v<=2) Strict DAG:
+  ZERO-v-cap Forward wNAF_11 W<=2 (C=24): 7,340,543 st, 3,105,096 ed, STRICT DAG (rk_ok=1, max=137) | EXACT MINIMAX = 138 @ x=1,066,731 (-> 1!)
+  Backward tNAF_2 W<=5 (v<=2, C=6, L=0..3): 2,513,792 st, 846,984 ed, STRICT DAG (rk_ok=1, max=20, 3x-1:2) | Giant-trit: 2,547h/0v (max_need=3)!
+
+[KS3] PILLAR 3 — Exact 1-Step L^2(pi_p) Arrowhead-Matrix Singular-Value & All-Prime Spectral Gap Theorem
+--------------------------------------------------------------------------------------------------
+  p= 3,Lp= 2,M=11 [3x+1 1D   ]: SV_err=5.6e-16, det_err=3.6e-16, quad_err=3.3e-16 | #(sqrt(q))= 0>= 0 | ||Q||^2=1.000000<=1.000000
+  p= 3,Lp= 2,M=35 [B_3(-5)   ]: SV_err=1.3e-15, det_err=5.0e-16, quad_err=7.8e-16 | #(sqrt(q))= 0>= 0 | ||Q||^2=0.998225<=0.999611
+  p= 5,Lp= 4,M= 7 [5x+1      ]: SV_err=1.4e-15, det_err=6.9e-18, quad_err=4.4e-16 | #(sqrt(q))=14>=14 | ||Q||^2=0.996854<=0.999175
+  p= 7,Lp= 3,M= 5 [7x+1      ]: SV_err=4.4e-16, det_err=1.8e-17, quad_err=2.2e-16 | #(sqrt(q))= 5>= 5 | ||Q||^2=0.983610<=0.997041
+  p= 7,Lp= 3,M= 3 [LOCK A!   ]: SV_err=4.4e-16, det_err=9.5e-18, quad_err=0.0e+00 | #(sqrt(q))= 3>= 3 | ||Q||^2=1.000000<=1.000000
+  p=11,Lp=10,M= 7 [11x+1     ]: SV_err=5.2e-15, det_err=1.7e-25, quad_err=5.6e-16 | #(sqrt(q))=56>=56 | ||Q||^2=0.999216<=0.999770
+  p=13,Lp=12,M= 5 [13x+1     ]: SV_err=1.3e-15, det_err=7.4e-28, quad_err=4.4e-16 | #(sqrt(q))=50>=50 | ||Q||^2=0.999814<=0.999945
+
+==================================================================================================
+REPORT KS (§11.309) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 3.79s (< 15.0s)
+==================================================================================================
