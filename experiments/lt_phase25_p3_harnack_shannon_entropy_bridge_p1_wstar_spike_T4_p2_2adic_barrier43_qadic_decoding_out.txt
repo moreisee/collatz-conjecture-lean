@@ -1,0 +1,59 @@
+============================================================================================================
+REPORT LT (§11.336) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification (Answering #2145!)
+============================================================================================================
+
+[LT3] PILLAR 3 — Unconditional Harnack Fiber Monotonicity & Zero-Table Shannon-Entropy Bridge
+------------------------------------------------------------------------------------------------------------
+  [LT3A] Exact rational L=2 Harnack fiber bounds at gamma=1: t_min(2,1) = 2/7 (= 0.285714), t_max(2,1) = 11/7 (= 1.571429)!
+  [LT3B] Harnack Monotonicity + Telescoping Shannon Entropy + RN Domination (3x+1, L=2..10):
+    g=0.85 (log h3=0.02497, sum<piz,dB>=0.1974 <= 0.5651):
+      L= 4:tm=0.4438,D=0.0524,<piB,dB>=0.01920,chi2=0.05927,||dz||2^2=0.1788,||piB/piz||inf=1.72
+      L= 6:tm=0.4671,D=0.0273,<piB,dB>=0.00964,chi2=0.02738,||dz||2^2=0.1377,||piB/piz||inf=1.73
+      L= 8:tm=0.4773,D=0.0164,<piB,dB>=0.00581,chi2=0.01559,||dz||2^2=0.1072,||piB/piz||inf=1.65
+      L= 9:tm=0.4799,D=0.0130,<piB,dB>=0.00464,chi2=0.01224,||dz||2^2=0.0952,||piB/piz||inf=1.63
+    g=0.90 (log h3=0.01589, sum<piz,dB>=0.2418 <= 0.7278):
+      L= 4:tm=0.4146,D=0.0612,<piB,dB>=0.02268,chi2=0.07305,||dz||2^2=0.2159,||piB/piz||inf=1.84
+      L= 6:tm=0.4343,D=0.0336,<piB,dB>=0.01190,chi2=0.03521,||dz||2^2=0.1821,||piB/piz||inf=1.86
+      L= 8:tm=0.4424,D=0.0211,<piB,dB>=0.00747,chi2=0.02087,||dz||2^2=0.1544,||piB/piz||inf=1.78
+      L=10:tm=0.4464,D=0.0142,<piB,dB>=0.00502,chi2=0.01366,||dz||2^2=0.1324,||piB/piz||inf=1.74
+    g=0.95 (log h3=0.00757, sum<piz,dB>=0.2884 <= 0.9144):
+      L= 4:tm=0.3862,D=0.0709,<piB,dB>=0.02660,chi2=0.08959,||dz||2^2=0.2593,||piB/piz||inf=1.98
+      L= 6:tm=0.4026,D=0.0408,<piB,dB>=0.01452,chi2=0.04490,||dz||2^2=0.2389,||piB/piz||inf=2.02
+      L= 8:tm=0.4089,D=0.0268,<piB,dB>=0.00946,chi2=0.02759,||dz||2^2=0.2201,||piB/piz||inf=1.93
+      L=10:tm=0.4119,D=0.0187,<piB,dB>=0.00659,chi2=0.01874,||dz||2^2=0.2043,||piB/piz||inf=1.91
+    g=1.00 (log h3=0.00000, sum<piz,dB>=0.3304 <= 1.1054):
+      L= 4:tm=0.3585,D=0.0816,<piB,dB>=0.03099,chi2=0.10938,||dz||2^2=0.3095,||piB/piz||inf=2.14
+      L= 6:tm=0.3721,D=0.0492,<piB,dB>=0.01754,chi2=0.05679,||dz||2^2=0.3108,||piB/piz||inf=2.21
+      L= 8:tm=0.3770,D=0.0335,<piB,dB>=0.01182,chi2=0.03603,||dz||2^2=0.3106,||piB/piz||inf=2.12
+      L= 9:tm=0.3780,D=0.0284,<piB,dB>=0.00996,chi2=0.02991,||dz||2^2=0.3111,||piB/piz||inf=2.13
+  [LT3C] Brutal 5x+1 Shannon Entropy Falsification (g=0.45 < 0.5693 vs g=0.60 > 0.5693):
+    5x+1 g=0.45 (log h5=0.03354): H_6=0.3195, D_6=0.02357 (D_6/log h5=0.70x!)
+    5x+1 g=0.60 (log h5=0.00631): H_6=0.5453, D_6=0.05649 (D_6/log h5=8.96x!)
+
+[LT1] PILLAR 1 — Single-Point w_* = -1/2 Spike (T_4(w_*) = -1) & T_4 Autocorrelation Separation
+------------------------------------------------------------------------------------------------------------
+  SHIFT rho_k^(T4): k= 2:+0.0571 | k= 4:-0.0882 | k= 6:-0.0181 | k= 8:+0.0072 | k=10:+0.0207 | k=11:+0.0241 | k=12:+0.0277
+  TRUE k= 4: rho_T4=+0.00864 | w*=-1/2 share=+940.1%, 2 sibs=-572.7%, net=+367.4% | (p*/3^{k-1})/(3/4)^k=0.3576!
+  TRUE k= 6: rho_T4=+0.00774 | w*=-1/2 share=+585.2%, 2 sibs=-352.0%, net=+233.2% | (p*/3^{k-1})/(3/4)^k=0.3560!
+  TRUE k= 8: rho_T4=+0.00467 | w*=-1/2 share=+546.5%, 2 sibs=-325.2%, net=+221.4% | (p*/3^{k-1})/(3/4)^k=0.3560!
+  TRUE k=10: rho_T4=+0.00360 | w*=-1/2 share=+397.3%, 2 sibs=-235.2%, net=+162.2% | (p*/3^{k-1})/(3/4)^k=0.3562!
+  TRUE k=12: rho_T4=+0.00296 | w*=-1/2 share=+270.9%, 2 sibs=-160.2%, net=+110.7% | (p*/3^{k-1})/(3/4)^k=0.3565!
+  TRUE  rho_k^(T4): k= 2:+0.0571 | k= 4:+0.0086 | k= 6:+0.0077 | k= 8:+0.0047 | k=10:+0.0036 | k=11:+0.0032 | k=12:+0.0030
+  V>=2  rho_k^(T4): k= 2:+0.3143 | k= 4:-0.1386 | k= 6:+0.0238 | k= 8:+0.0063 | k=10:+0.0027 | k=11:-0.0013 | k=12:-0.0014
+
+[LT2] PILLAR 2 — 2-Adic Carry Rigidity (Barrier #43) & Universal All-r<=k q-Adic Shift-Tail Decoding
+------------------------------------------------------------------------------------------------------------
+  [LT2A] Odd d=5 (+ -> - mixed seam) 2-adic carry rigidity: unique r_* = 448453 (mod 2^20):
+         r == 5 (mod 8) kills 75% in 1 line, r == 5 (mod 64) kills 98.4%, and r_* mod 2^b > (b+6)/12 kills ALL b <= 20!
+         FORMAL BARRIER #43: All b >= 1 simultaneously <=> 2-adic Mahler/Baker bound v_2(3^{8r} - 33) < 12.68*r!
+  [LT2B] Universal All-r <= k q-Adic Shift-Tail Decoding & q^k-Distinctness (ALL 7 genuine cycles!):
+    3x-1 {5,7}      : q=3, c=1, k=2, ord_q=2, max_v=2 | ALL r=1..2 PASS! | dist_q=2/2, dist_q^k=True
+    3x-1 {17..91}   : q=3, c=1, k=7, ord_q=2, max_v=4 | ALL r=1..7 PASS! | dist_q=2/7, dist_q^k=True
+    5x+1 {1,3}      : q=5, c=1, k=2, ord_q=4, max_v=4 | ALL r=1..2 PASS! | dist_q=2/2, dist_q^k=True
+    5x+1 {17,43,27} : q=5, c=1, k=3, ord_q=4, max_v=3 | ALL r=1..3 PASS! | dist_q=2/3, dist_q^k=True
+    5x+1 {13,33,83} : q=5, c=1, k=3, ord_q=4, max_v=5 | ALL r=1..3 PASS! | dist_q=1/3, dist_q^k=True
+    3x+5 {19,31,49} : q=3, c=5, k=3, ord_q=2, max_v=3 | ALL r=1..3 PASS! | dist_q=1/3, dist_q^k=True
+    3x+7 {5,11}     : q=3, c=7, k=2, ord_q=2, max_v=3 | ALL r=1..2 PASS! | dist_q=1/2, dist_q^k=True
+============================================================================================================
+REPORT LT COMPLETE: ALL 100% ASSERTIONS PASSED IN 0.31s (0 warnings, pure exact + analytic theory!)
+============================================================================================================
