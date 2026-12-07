@@ -614,6 +614,17 @@ import Collatz.UniversalExactDGcdRigidityModPBypassOfBarrier46HalfOrderResonance
 import Collatz.WallOneDeadZoneCollapseCrossCovRGBridgeAndModTwentySevenEngine
 import Collatz.UniversalZeroCensusDenominatorRigidityPrimeAFermatPerfectPowerPellVaryingPPAndSemiprimeZeroPNT
 import Collatz.UniversalAllMBlockTwoShiftClosedFormExactDGcdProductUpperEnvelopeAndTwoBlockCriticalCollapseZeroPNT
+import Collatz.UniversalZeroCensusAllPrimePowerCRTSquareRunsAllQTwoStepSquareClassificationBarrier48AndModFourBudgetZeroPNT
+import Collatz.UniversalAllMCyclicMaxRotationDescentCeilingThreeBlockCollapseFiveBlockBoundAndConstantRunLawsZeroPNT
+import Collatz.UniversalGeneralShiftArgmaxArgminCycleSandwichHercherEliahouProximityAndZeroSieveSmallPeriodKillsZeroPNT
+import Collatz.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich
+import Collatz.UniversalZeroCensusKleinModEightTwoStepSquareMatrixAllKQRPrimeExclusionsAndInfiniteOddStepPellFamilyZeroPNT
+import Collatz.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge
+import Collatz.UniversalZeroCensusThreeStepSquareClassificationFivePeriodicQRFamiliesOneStepModEightKillAndValleyModThreeMixedExclusionZeroPNT
+import Collatz.UniversalGeneralShiftWeightConservationLocalValleyCollapseAndDescentSpectrumProximityZeroPNT
+import Collatz.UniversalZeroCensusAllQThreeModFourThreeStepSquareRigidityInfiniteMinusOnePellAndModNineQuadraticOffsetAtlasZeroPNT
+import Collatz.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty
+import Collatz.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -129049,5 +129060,845 @@ theorem verify628_universal_all_m_two_shift_closed_form_and_two_block_collapse_r
 #print axioms _root_.UniversalAllMBlockTwoShiftClosedFormAndTwoBlockCollapse.universal_all_odd_q_two_block_critical_line_collapse
 #print axioms _root_.UniversalAllMBlockTwoShiftClosedFormAndTwoBlockCollapse.collatz_two_block_critical_line_exponential_proximity_and_one_one_one_two_kill
 #print axioms _root_.UniversalAllMBlockTwoShiftClosedFormAndTwoBlockCollapse.falsification_all_m_two_block_affine_three_x_minus_one_and_five_x_plus_one_triple
+
+/-!
+## 629. `UniversalZeroCensusAllPrimePowerCRTSquareRunsAllQTwoStepSquareClassificationBarrier48AndModFourBudgetZeroPNT` (Phase 25 Wave 95 — `@density-4` Wave 38 — **PHASE 25 WAVE 8 OPENER**: `100%` Zero-Census Pure `ℕ/ℤ/ℚ` Universal All-Odd-Prime-Power `CRT mod (2^v q)^t` Square & Even-Power Run Kill, Original `t = 1` All-`k ≥ 2` Mersenne `k`-th-Power Run Kill Refining Formal Barrier `#48`, Complete All-`q` `2`-Step Square-to-Square Classification [`3x ± 1`, `q ≡ 3 mod 8`, `q ≡ 5 mod 8`, `q x - 1` `q ≡ 3 mod 4`], Global `m`-Circuit No-`3`-Consecutive-Squares / `2/3`-Density Ceiling / Sharp `#{x_j ≡ 1 mod 4}` Budget, & 9-Witness Multi-System Falsification, `0` `Collatz/` Deps)
+-/
+
+theorem verify629_universal_zero_census_wave38_master_raw :
+    (∀ {p e v t y0 yf : ℕ}, Nat.Prime p → 3 ≤ p → 1 ≤ e → 2 ≤ v → 1 ≤ t →
+      p ^ e < 2 ^ v → y0 % 2 = 1 → yf % 2 = 1 →
+      ((2 ^ (v * t) * yf) ^ 2 - ((p ^ e) ^ t * y0) ^ 2 = 2 ^ (2 * v * t) - (p ^ e) ^ (2 * t) ↔
+        y0 = 1 ∧ yf = 1)) ∧
+    (∀ {v k y0 yf : ℕ}, 2 ≤ v → 2 ≤ k → 1 ≤ y0 → 1 ≤ yf →
+      ((2 ^ v * yf) ^ k - ((2 ^ v - 1) * y0) ^ k = (2 ^ v) ^ k - (2 ^ v - 1) ^ k ↔
+        y0 = 1 ∧ yf = 1)) ∧
+    (∀ {y0 y2 x1 v1 : ℕ}, y0 % 2 = 1 → y2 % 2 = 1 → ¬ 3 ∣ y0 → ¬ 3 ∣ y2 → 1 ≤ v1 →
+      (4 * x1 = 3 * y0 ^ 2 + 1 ∧ 2 ^ v1 * y2 ^ 2 = 3 * x1 + 1 ↔
+        y0 = 1 ∧ y2 = 1 ∧ x1 = 1 ∧ v1 = 2)) ∧
+    (∀ {q y0 y2 x1 s : ℕ}, q % 8 = 5 → 1 ≤ y0 → 1 ≤ y2 → 1 ≤ s →
+      ¬ (2 * x1 = q * y0 ^ 2 + 1 ∧ 2 ^ (2 * s - 1) * y2 ^ 2 = q * x1 + 1)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.MCircuitW38 m),
+      (∀ S : Finset (Fin m), (∀ j ∈ S, ∃ y : ℕ, c.x j = y ^ 2) → 3 * S.card ≤ 2 * m) ∧
+      (let M1 := Finset.univ.filter (fun j : Fin m => c.x j % 4 = 1)
+       M1.card + ∑ j ∈ M1ᶜ, 4 * c.d j < ∑ j ∈ M1ᶜ, 3 * c.a j)) ∧
+    (3 * 37 ^ 2 + 1 = 4 * 1027 ∧ 3 * 1541 + 1 = 16 * 17 ^ 2 ∧
+      5 * 13 ^ 2 + 1 = 2 * 423 ∧ 5 * 423 + 1 = 4 * 23 ^ 2 ∧
+      3 * 5 ^ 3 + 3709 = 4 * 1021 ∧ 3 * 1693 + 3709 = 4 * 13 ^ 3) :=
+  _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.universal_zero_census_wave38_master_capstone
+
+#print axioms verify629_universal_zero_census_wave38_master_raw
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.nextIdxW38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.MCircuitW38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.valleyQuotW38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.totalK_w38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.totalB_w38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.totalS_w38
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.universal_zero_census_all_prime_power_crt_square_run_diophantine_and_barrier_48
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.universal_zero_census_all_q_two_step_square_to_square_classification
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.universal_zero_census_m_circuit_no_three_consecutive_squares_two_thirds_density_and_sharp_mod4_budget
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.wave38_mandatory_multi_system_falsification
+#print axioms _root_.UniversalZeroCensusCRTSquareRunsAllQTwoStepSquareBarrier48.universal_zero_census_wave38_master_capstone
+
+/-!
+## 630. `UniversalAllMCyclicMaxRotationDescentCeilingThreeBlockCollapseFiveBlockBoundAndConstantRunLawsZeroPNT` (Phase 25 Wave 95 — `@cycles-4` Milestone Wave 49: Pure-`ℕ` Cyclic-Max `argmax` Rotation Engine, All-`(m, d, q, c)` Upper-Half-Plane Logarithmic Descent Ceiling, Complete All-Odd-`q` `3`-Block Critical-Line Collapse `B = B₀`, `3x + 1` `m ≤ 5` `B ≤ B₀ + 1` & `m = 6` `B ≤ B₀ + 2` & Arbitrary-`m` Collapses, Constant-Run Factorization Rigidity & `b_j = 1, 2` Kills, & Triple Falsification)
+-/
+
+theorem verify630_universal_all_m_cyclic_max_rotation_three_block_collapse_raw :
+    (∀ {q v₀ : ℕ} {x y a b : ℕ → ℕ},
+      q % 2 = 1 → 1 ≤ v₀ → 2 ^ v₀ < q → q < 2 ^ (v₀ + 1) →
+      _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus q 1 v₀ (v₀ + 1) 3 x y a b →
+      (∀ j < 3, 1 < (2 ^ (v₀ + 1) - q) * x j) →
+      let A := _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a 3
+      let B := _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b 3
+      2 ^ (v₀ * A + (v₀ + 1) * (B - 1)) < q ^ (A + B - 1)) ∧
+    ((∀ {m : ℕ} {x y a b : ℕ → ℕ}, m ≤ 5 →
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus 3 1 1 2 m x y a b →
+        (∀ j < m, 1 < x j) →
+        2 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              2 * (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 2)) <
+          3 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 2)) ∧
+     (∀ {x y a b : ℕ → ℕ},
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus 3 1 1 2 6 x y a b →
+        (∀ j < 6, 1 < x j) →
+        2 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a 6 +
+              2 * (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b 6 - 3)) <
+          3 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a 6 +
+              _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b 6 - 3)) ∧
+     (∀ {m : ℕ} {x y a b : ℕ → ℕ},
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus 3 1 1 2 m x y a b →
+        (∀ j < m, 1 < x j) →
+        (∀ j < m, 4 * m - 1 ≤ 3 ^ b j) →
+        2 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              2 * (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 1)) <
+          3 ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 1)) ∧
+     (∀ {q v₀ m : ℕ} {x y a b : ℕ → ℕ},
+        q % 2 = 1 → 5 ≤ q → 1 ≤ v₀ → 2 ^ v₀ < q → q < 2 ^ (v₀ + 1) →
+        2 * m ≤ (q - 2 ^ v₀) * (2 ^ (v₀ + 1) - q) + 1 →
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus q 1 v₀ (v₀ + 1) m x y a b →
+        (∀ j < m, 1 < (2 ^ (v₀ + 1) - q) * x j) →
+        2 ^ (v₀ * _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              (v₀ + 1) * (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 1)) <
+          q ^ (_root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq a m +
+              _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.sumSeq b m - 1))) ∧
+    ((∀ {q v₁ v₂ m a₀ : ℕ} {a b : ℕ → ℕ},
+        (∀ j < m, a j = a₀) →
+        (q ^ a₀ - 2 ^ (v₁ * a₀)) ∣
+          _root_.UniversalAllMBlockTwoShiftClosedFormAndTwoBlockCollapse.blockSigmaA q v₁ v₂ a b m) ∧
+     (∀ {q v₁ v₂ m b₀ : ℕ} {a b : ℕ → ℕ},
+        (∀ j < m, b j = b₀) →
+        (2 ^ (v₂ * b₀) - q ^ b₀) ∣
+          _root_.UniversalAllMBlockTwoShiftClosedFormAndTwoBlockCollapse.blockSigmaB q v₁ v₂ a b m) ∧
+     (∀ {c m : ℕ} {x y a b : ℕ → ℕ}, 1 ≤ c →
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus 3 c 1 2 m x y a b →
+        c < x 0 → ¬ (∀ j < m, b j = 1)) ∧
+     (∀ {m : ℕ} {x y a b : ℕ → ℕ}, (m = 1 ∨ m = 2) →
+        _root_.UniversalTwoShiftPeakValleyCouplingAndBarrier46.TwoShiftBlockSystemPlus 3 1 1 2 m x y a b →
+        (∀ j < m, 1 < x j) → ¬ (∀ j < m, b j = 2))) :=
+  ⟨fun hq hv h1 h2 hs hx => _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_all_odd_q_three_block_critical_line_collapse hq hv h1 h2 hs hx,
+   _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.collatz_five_block_b_le_b0_plus_one_six_block_and_arbitrary_m_kills,
+   _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_constant_run_sigma_factorization_and_collatz_constant_b_kills⟩
+
+#print axioms verify630_universal_all_m_cyclic_max_rotation_three_block_collapse_raw
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_cyclic_max_rotation_weights
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_all_m_depth_d_descent_ceiling
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_all_odd_q_three_block_critical_line_collapse
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.collatz_five_block_b_le_b0_plus_one_six_block_and_arbitrary_m_kills
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.universal_constant_run_sigma_factorization_and_collatz_constant_b_kills
+#print axioms _root_.UniversalAllMCyclicMaxRotationAndThreeBlockCollapse.falsification_three_block_affine_upper_half_plane_constant_b_and_five_x_plus_one_triple
+
+/-!
+## 631. `UniversalGeneralShiftArgmaxArgminCycleSandwichHercherEliahouProximityAndZeroSieveSmallPeriodKillsZeroPNT` (Phase 25 Wave 96 — `@cycles-4` Half-Century Milestone Wave 50: Universal General-Shift Dual `argmax`/`argmin` Cycle-Element Sandwich Across ALL Odd `q ≥ 3`, ALL `c ≥ 1`, BOTH `q x ± c`; Pure-`ℕ` Two-Sided Hercher–Eliahou Min/Max Exponential Proximity & Depth-`d` Upper/Lower-Strip Kills; Instant Zero-Sieve Small-Period `3x + 1` Exclusions `k ∈ {1, 2, 3, 4, 6, 7}` + Exact `k = 5 ⇒ S = 8` Lock; & Mandatory Triple Falsification)
+-/
+
+theorem verify631_universal_general_shift_argmax_argmin_cycle_sandwich_raw :
+    ((∀ {q c k : ℕ} {x v : ℕ → ℕ},
+        q % 2 = 1 → 3 ≤ q → 1 ≤ c → 1 ≤ k →
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain q c x v k → x k = x 0 →
+        let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+        q ^ k < 2 ^ S ∧
+        (∃ r < k,
+          q * (2 ^ S - q ^ k) * x r ≤ c * (q ^ k + (k - 1) * 2 ^ S) ∧
+          (2 ≤ k → q * (2 ^ S - q ^ k) * x r < c * (q ^ k + (k - 1) * 2 ^ S)) ∧
+          q < 2 ^ v ((r + k - 1) % k)) ∧
+        (∃ r < k,
+          c * k * q ^ k ≤ q * (2 ^ S - q ^ k) * x r ∧
+          (2 ≤ k → c * k * q ^ k < q * (2 ^ S - q ^ k) * x r) ∧
+          q < 2 ^ v r)) ∧
+     (∀ {q c k : ℕ} {x v : ℕ → ℕ},
+        q % 2 = 1 → 3 ≤ q → 1 ≤ c → 1 ≤ k →
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CycleMinusChain q c x v k → x k = x 0 →
+        let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+        2 ^ S < q ^ k ∧
+        (∃ r < k,
+          q * (q ^ k - 2 ^ S) * x r ≤ c * k * q ^ k ∧
+          (2 ≤ k → q * (q ^ k - 2 ^ S) * x r < c * k * q ^ k) ∧
+          2 ^ v r < q) ∧
+        (∃ r < k,
+          c * (q ^ k + (k - 1) * 2 ^ S) ≤ q * (q ^ k - 2 ^ S) * x r ∧
+          (2 ≤ k → c * (q ^ k + (k - 1) * 2 ^ S) < q * (q ^ k - 2 ^ S) * x r) ∧
+          2 ^ v ((r + k - 1) % k) < q))) ∧
+    ((∀ {q c k M U : ℕ} {x v : ℕ → ℕ},
+        q % 2 = 1 → 3 ≤ q → 1 ≤ c → 1 ≤ k →
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain q c x v k → x k = x 0 →
+        (∀ i < k, M ≤ x i) → (∀ i < k, x i ≤ U) →
+        let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+        (q * U + c * k) * q ^ k ≤ q * U * 2 ^ S ∧
+        (2 ≤ k → (q * U + c * k) * q ^ k < q * U * 2 ^ S) ∧
+        (q * M - c * (k - 1)) * 2 ^ S ≤ (q * M + c) * q ^ k ∧
+        (2 ≤ k → c * (k - 1) ≤ q * M → (q * M - c * (k - 1)) * 2 ^ S < (q * M + c) * q ^ k) ∧
+        (∀ d, 1 ≤ d → d ≤ S → q ^ k < 2 ^ (S - d) →
+          q * (2 ^ d - 1) * M < c * (1 + (k - 1) * 2 ^ d))) ∧
+     (∀ {q c k M U : ℕ} {x v : ℕ → ℕ},
+        q % 2 = 1 → 3 ≤ q → 1 ≤ c → 1 ≤ k →
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CycleMinusChain q c x v k → x k = x 0 →
+        (∀ i < k, M ≤ x i) → (∀ i < k, x i ≤ U) →
+        let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+        (q * M - c * k) * q ^ k ≤ q * M * 2 ^ S ∧
+        (2 ≤ k → c * k ≤ q * M → (q * M - c * k) * q ^ k < q * M * 2 ^ S) ∧
+        (q * U + c * (k - 1)) * 2 ^ S ≤ (q * U - c) * q ^ k ∧
+        (2 ≤ k → c ≤ q * U → (q * U + c * (k - 1)) * 2 ^ S < (q * U - c) * q ^ k) ∧
+        (∀ d, 1 ≤ d → 2 ^ (S + d) < q ^ k → q * (2 ^ d - 1) * M < c * k * 2 ^ d))) ∧
+    ((∀ {k : ℕ} {x v : ℕ → ℕ}, 1 ≤ k →
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain 3 1 x v k → x k = x 0 →
+        (∀ i < k, 1 < x i) → ∀ i < k, 7 ≤ x i) ∧
+     (∀ k ∈ ([1, 2, 3, 4, 6, 7] : List ℕ),
+        ¬ ∃ (x v : ℕ → ℕ),
+          _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain 3 1 x v k ∧ x k = x 0 ∧
+          ∀ i < k, 1 < x i) ∧
+     (∀ {x v : ℕ → ℕ},
+        _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain 3 1 x v 5 → x 5 = x 0 →
+        (∀ i < 5, 1 < x i) → _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v 5 = 8)) :=
+  ⟨_root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.universal_general_shift_argmax_argmin_cycle_sandwich,
+   _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.universal_min_max_exponential_proximity_and_strip_kills,
+   _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.collatz_zero_sieve_min_ge_seven_and_small_period_kills_1_2_3_4_6_7⟩
+
+#print axioms verify631_universal_general_shift_argmax_argmin_cycle_sandwich_raw
+#print axioms _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.universal_general_shift_argmax_argmin_cycle_sandwich
+#print axioms _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.universal_min_max_exponential_proximity_and_strip_kills
+#print axioms _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.collatz_zero_sieve_min_ge_seven_and_small_period_kills_1_2_3_4_6_7
+#print axioms _root_.UniversalGeneralShiftArgmaxArgminCycleSandwich.falsification_general_shift_two_sided_band_three_x_minus_one_affine_and_five_x_plus_one_triple
+
+/-!
+## 632. `WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich` (Phase 25 Wave 97 — `@descent-4` Wave 29: `[LY3]` Universal All-Odd-`q` Wavelet-`L^2` Phase Transition Law `ρ_2^{(q)}(γ) = q/(1 + 2 q^{1-γ})`, `[MA1]` Exact `p`-Deformed `3`-Adic Martingale / Pythagorean ANOVA / Level-`1` Perron Fixed Point `[2(1-p)/(2-p), 2/(2-p)]` & Zero-Error `z_L(1) = (2/3) h_L` Reconciliation, ORIGINAL All-`v_min` All-`p` Sharp Two-Sided `shellL2` Sandwich Recovering Wave 27's `(7/9, 9/7)` at `q = 1/2`, & `p`-Deformed `(3p)^N` Spike / `3p^2` RG Wave / `(1-p)^3` Dead Zone, `0` `Collatz/` Deps)
+-/
+
+theorem verify632_wall_one_wave29_p_deformed_all_q_phase_law_perron_and_sandwich_raw :
+    ((∀ (q : ℕ), 3 ≤ q → ∀ γ : ℝ,
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q q γ =
+          (q : ℝ) / (1 + 2 * (q : ℝ) ^ (1 - γ)) ∧
+        (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q q γ < 1 ↔
+          γ < _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.gammaCritQ q)) ∧
+     (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.gammaCritQ 3 = 1 ∧
+      _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q 3 1 = 1 ∧
+      _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ 3 1 = 1 / 2) ∧
+     (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q 5 (45 / 100) < 1 ∧
+      1 < _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q 5 (60 / 100))) ∧
+    ((∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ N : ℕ,
+        (3 ^ N : ℝ)⁻¹ *
+          ∑ x : ZMod (3 ^ N),
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.hP3 v_min p N x ^ 2 =
+          1 + ∑ k ∈ Finset.range N,
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p k) ∧
+     (∀ (p : ℝ), 0 < p → p < 1 →
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.perronZP3 p 1 1 =
+          2 * (1 - p) / (2 - p) ∧
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.perronZP3 p 1 2 =
+          2 / (2 - p)) ∧
+     (∀ L u,
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.perronZP3 (1 / 2) L u =
+          (2 / 3 : ℝ) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.syrDensR3 1 L u) ∧
+     (∀ k : ℕ, 1 ≤ k →
+        (3 / 2 : ℝ) *
+          _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitShellL2P3 (1 / 2) k =
+          _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 1 (1 / 2) k)) ∧
+    ((∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ k : ℕ, 1 ≤ k →
+        let q := 1 - p
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p (k + 1) =
+          (3 * p / (2 - p)) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p k +
+          (4 * q / (3 * (2 - p))) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.waveletCrossCovP3 v_min p k ∧
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p (k + 1) ≤
+          (3 * (1 - q + q ^ 2) / (1 + q + q ^ 2)) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p k ∧
+        (q + q ^ 5 ≤ 1 →
+          (3 * (1 - q) ^ 2 * (1 + q + q ^ 2) / ((1 + q) ^ 2 * (1 - q + q ^ 2))) *
+              _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p k ≤
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3 v_min p (k + 1))) ∧
+     (∀ (p : ℝ), 0 < p → p < 1 → ∀ k : ℕ, 1 ≤ k →
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitShellL2P3 p (k + 1) =
+          (3 * p / (2 - p)) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitShellL2P3 p k +
+          (2 * (1 - p) / (2 - p)) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitActCrossCovP3 p k)) ∧
+    ((∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ N : ℕ,
+        (3 * p) ^ N ≤
+          _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.hP3 v_min p N
+            (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.uFix3 v_min N)) ∧
+     (∀ γ : ℝ,
+        1 < 3 * _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ 3 γ ↔
+          1 - Real.log 2 / Real.log 3 < γ) ∧
+     (∀ (p : ℝ), 0 < p → p < 1 → ∀ (k v : ℕ), 1 ≤ v → v ≤ k →
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellAutoCorrP3 p (k + 1) (v + 1) =
+          (3 * p ^ 2) *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellAutoCorrP3 p k v +
+          _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rgShellDefectP3 p k v) ∧
+     (∀ (p : ℝ), 0 < p → p < 1 → ∀ (k : ℕ), 2 ≤ k → ∀ w : ZMod (3 ^ (k + 1)), w.val % 9 = 7 →
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.deltaYP3 1 p k w =
+          (1 - p) ^ 3 *
+            _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.deltaYP3 1 p k (8 * w))) :=
+  _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.wall_one_wave29_p_deformed_all_q_phase_law_perron_reconciliation_and_sandwich_master
+
+#print axioms verify632_wall_one_wave29_p_deformed_all_q_phase_law_perron_and_sandwich_raw
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.isUnit_two_zmod_odd_pow
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.inv2OddPow
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.branchEmbQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.syrSourceQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitSetQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.hValQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rho2Q
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.gammaCritQ
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.inv2Three
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.t4Map3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.resolventP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.liftEP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.syrStepLP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.hP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.perronZP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.syrDensR3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.projMod3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.avgFiber3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.branchEmbThree
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.activeUnitSet3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.stratumSet3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.deltaYP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.deltaUP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.deltaXP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellL2P3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.resolventEnergyP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.waveletCrossCovP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitShellL2P3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.unitActCrossCovP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.isUnit_two_pow_sub_three
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.uFix3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.mul3Lift
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rgMap3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.wstarShell3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.shellAutoCorrP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.rgShellDefectP3
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.universal_all_odd_q_wavelet_l2_identity_and_phase_transition_law
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.exact_p_deformed_syracuse_martingale_perron_and_ma1_reconciliation
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.exact_p_deformed_t4_resolvent_l2_energy_and_stratum_law
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.exact_all_vmin_all_p_sharp_two_sided_shellL2_sandwich_and_rayleigh_envelope
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.exact_p_deformed_spike_transition_rg_wave_and_q_cubed_dead_zone
+#print axioms _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.wall_one_wave29_p_deformed_all_q_phase_law_perron_reconciliation_and_sandwich_master
+
+/-!
+## 633. `UniversalZeroCensusKleinModEightTwoStepSquareMatrixAllKQRPrimeExclusionsAndInfiniteOddStepPellFamilyZeroPNT` (Phase 25 Wave 98 — `@density-4` Wave 39: `100%` Zero-Census Pure `ℕ/ℤ/ℚ` Complete Klein `(ℤ/8ℤ)^×` All-`q` `2`-Step Square Matrix with ZERO Primality on `q` Killing `50%` of Odd `q` on `q x + 1` & `75%` of Odd `q` on `q x - 1`, Universal All-`k`/All-`q`/`m`-Circuit QR Prime-Factor Exclusions [`(-3/p)`, `(-7/p)` on `3x+1`/`5x+1`/`4`-Step, `(5/p)`, `(-111/p)`], Complete All-`t ≥ 0` Odd-Step `(2t + 1)`-Step `3x + 1` Square Parity Dichotomy + Unconditional Infinite Pell Family, & 12-Witness Giant Pell Falsification, `0` `Collatz/` Deps)
+-/
+
+theorem verify633_universal_zero_census_wave39_master_raw :
+    (∀ {q y0 y2 x1 v1 : ℕ}, q % 8 = 1 → 9 ≤ q → y0 % 2 = 1 → y2 % 2 = 1 → 1 ≤ v1 →
+      ¬ (2 * x1 = q * y0 ^ 2 + 1 ∧ 2 ^ v1 * y2 ^ 2 = q * x1 + 1)) ∧
+    (∀ {q y0 y2 x1 v1 : ℕ}, q % 8 = 3 → 1 ≤ v1 →
+      (4 * x1 = q * y0 ^ 2 + 1 ∧ 2 ^ v1 * y2 ^ 2 = q * x1 + 1 ↔
+        q = 3 ∧ y0 = 1 ∧ y2 = 1 ∧ x1 = 1 ∧ v1 = 2)) ∧
+    (∀ {q y0 y2 x1 v1 : ℕ}, q % 4 = 3 → 1 ≤ v1 →
+      (2 * x1 + 1 = q * y0 ^ 2 ∧ 2 ^ v1 * y2 ^ 2 + 1 = q * x1 ↔
+        q = 3 ∧ y0 = 1 ∧ y2 = 1 ∧ x1 = 1 ∧ v1 = 1)) ∧
+    (∀ {q y0 y2 x1 v1 : ℕ}, q % 8 = 5 → 1 ≤ v1 →
+      (4 * x1 + 1 = q * y0 ^ 2 ∧ 2 ^ v1 * y2 ^ 2 + 1 = q * x1 ↔
+        q = 5 ∧ y0 = 1 ∧ y2 = 1 ∧ x1 = 1 ∧ v1 = 2)) ∧
+    (∀ {p y0 x1 x2 v1 : ℕ}, Nat.Prime p → 3 ≤ p → (p % 7 = 3 ∨ p % 7 = 5 ∨ p % 7 = 6) →
+      4 * x1 = 3 * y0 ^ 2 + 1 → 2 ^ v1 * x2 = 3 * x1 + 1 → ¬ p ∣ x2) ∧
+    (∀ {t s y0 yf : ℕ}, 1 ≤ s →
+      2 ^ (4 * t + (2 * s - 1)) * yf ^ 2 ≠
+        3 ^ (2 * t + 1) * y0 ^ 2 + (4 ^ (2 * t + 1) - 3 ^ (2 * t + 1))) ∧
+    (∀ t N : ℕ, ∃ y0 yf s : ℕ, ∃ x : ℕ → ℕ,
+      N < y0 ∧ y0 % 2 = 1 ∧ yf % 2 = 1 ∧ 1 ≤ s ∧
+      x 0 = y0 ^ 2 ∧
+      (∀ j ≤ 2 * t, x j % 2 = 1) ∧
+      (∀ j < 2 * t, 4 * x (j + 1) = 3 * x j + 1) ∧
+      3 * x (2 * t) + 1 = 2 ^ (2 * s) * yf ^ 2) ∧
+    (3 * 1969759 ^ 2 + 1 = 4 * 2909962888561 ∧
+      3 * 2182472166421 + 1 = 64 * 319849 ^ 2 ∧
+      3 * 9270561 ^ 2 + 1 = 4 * 64457475941041 ∧
+      3 * 48343106955781 + 1 = 16 * 3010703 ^ 2 ∧
+      9 * 171 ^ 2 = 1024 * 257 + 1 ∧ 9 * 257 = 8 * 17 ^ 2 + 1) :=
+  _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.universal_zero_census_wave39_master_capstone
+
+#print axioms verify633_universal_zero_census_wave39_master_raw
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.MCircuitW39
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.nextIdxW39
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.universal_zero_census_complete_klein_mod8_all_q_two_step_square_matrix
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.universal_zero_census_all_k_all_q_qr_prime_factor_exclusions_and_m_circuit_square_valleys
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.pellUV3W39
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.pellOrbitOddStepW39
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.universal_zero_census_all_odd_step_square_to_square_parity_dichotomy_and_infinite_pell_family
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.wave39_mandatory_multi_system_and_giant_pell_falsification
+#print axioms _root_.UniversalZeroCensusKleinModEightAllKQRAndInfiniteOddStepPell.universal_zero_census_wave39_master_capstone
+
+/-!
+## 634. `UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge` (Phase 25 Wave 99 — `@setup-4` Batch 31: `100%` ZERO FINITE TABLES Pure Theory! `[LY3B]/[LZ3B]/[MA1]` Universal All-`q` Phase Transition Law `ρ_2^{(q)}(γ) = q/(1 + 2 q^{1-γ})`, Exact `3x + 1` Wavelet-`L^2` Energy Identity, `mod 9` Dead-Time, & Level-`1` Perron Fixed Point; `[LX3A]` `5`-Line `L^2(μ̂_z)` Cauchy–Schwarz & Hilbert–Schmidt Super-Contraction Bridge; `[LY3A]/[LZ3A]/[MA3]` General Finite-State Pinsker, KL Data-Processing, Dobrushin–Doeblin, & `3`-Line Jensen–KL Overlap Theorem; Exact Finite-Sum Excursion KL Inequality; & UNCONDITIONAL End-to-End `⟨π_B, d_B⟩ ≤ 5 ⟨π_z, d_B⟩ + (3/8) √(L · fwdKL) exp(2 sMaxJump + 2/e)` + Zero-Table Global Descent Knockout Bridge!)
+-/
+
+theorem verify634_universal_all_q_phase_law_wavelet_l2_hs_kl_dobrushin_raw :
+    (∀ (q : ℕ) (γ : ℝ), 3 ≤ q →
+      _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q q γ =
+        (q : ℝ) / (1 + 2 * (q : ℝ) ^ (1 - γ)) ∧
+      _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q q γ =
+        _root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.rhoShell q γ ∧
+      (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q q γ < 1 ↔
+        γ < _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.gammaCritQ q)) ∧
+    (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.gammaCritQ 3 = 1 ∧
+     _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q 5 (9 / 20) < 1 ∧
+     1 < _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q 5 (3 / 5)) ∧
+    (∀ (L : ℕ) (γ : ℝ), 3 ≤ L →
+      _root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.l2SqU3 L
+          (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.shellZ γ L) =
+        _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q 3 γ *
+          _root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.l2SqU3 (L - 1)
+            (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.shellZ γ (L - 1)) +
+          (2 * (1 - _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.pQ 3 γ) /
+            (2 - _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.pQ 3 γ)) *
+            ((1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L).card : ℝ)) *
+              ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L,
+                _root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.shellZ γ L
+                  (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.dbl3 L u) *
+                _root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.shellZ γ (L - 1)
+                  (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddBase3 L u))) ∧
+    (∀ (L : ℕ) (γ : ℝ), 2 ≤ L → 0 ≤ γ → γ ≤ 1 →
+      (1 / 5 : ℝ) < _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muZMass γ L ∧
+      (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+        _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbDefect L γ
+            (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) u ≤
+          ((343 / 176 : ℝ) ^ ((1 : ℝ) / 3) - 1) *
+            _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.pActB γ L u) ∧
+      (∀ (m : ℕ), 1 ≤ m →
+        0 ≤ _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.hsSqKL γ L m ∧
+        ∀ h : ℕ → ℝ,
+          ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L,
+            _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muHatZ γ L u * h u = 0 →
+          ∑ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L,
+            _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muHatZ γ L v *
+              ((_root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.opKL γ L)^[m] h v) ^ 2 ≤
+            _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.hsSqKL γ L m *
+              ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L,
+                _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muHatZ γ L u * (h u) ^ 2)) ∧
+    (∀ (L : ℕ) (γ : ℝ) (πB : ℕ → ℝ), 2 ≤ L → 0 ≤ γ → γ ≤ 1 →
+      (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, 0 ≤ πB u) →
+      (∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, πB u = 1) →
+      (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+        _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.pbKernelTrans γ L πB v = πB v) →
+      _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.dobrushinTV
+          (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L)
+          (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPow
+            (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 L)
+            (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.jumpML γ L) L) ≤
+        1 - Real.exp (-(2 * _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.sMaxJump γ L +
+              2 * Real.exp (-1))) ∧
+      ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+          πB u *
+            _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbDefect L γ
+              (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) u ≤
+        5 * (∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.piZ γ L u *
+                _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbDefect L γ
+                  (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) u) +
+          (3 / 8 : ℝ) *
+            Real.sqrt ((L : ℝ) * _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.fwdKL γ L) *
+            Real.exp (2 * _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.sMaxJump γ L +
+              2 * Real.exp (-1))) :=
+  _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.universal_all_q_phase_law_wavelet_l2_hs_supercontraction_and_kl_dobrushin_master
+
+#print axioms verify634_universal_all_q_phase_law_wavelet_l2_hs_kl_dobrushin_raw
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.pQ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.rho2Q
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.gammaCritQ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muZ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muZMass
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.muHatZ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.piHatZ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.klStepTB
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.jumpML
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.jumpMZ
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.hsSqKL
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finTV
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finKL
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPush
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPow
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.dobrushinTV
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.doeblinConst
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.sMaxJump
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.universal_all_q_phase_transition_law_exact_wavelet_l2_identity_and_mod9_dead_time
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.unconditional_defect_pActB_bound_muZ_floor_five_line_L2_bridge_and_hilbert_schmidt_supercontraction
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.universal_finite_state_pinsker_kl_data_processing_dobrushin_and_jensen_kl_overlap
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.exact_jump_chains_MZ_ML_one_step_KL_identity_unconditional_jensen_dobrushin_bridge_and_zero_table_knockout
+#print axioms _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.universal_all_q_phase_law_wavelet_l2_hs_supercontraction_and_kl_dobrushin_master
+
+/-!
+## 635. `UniversalZeroCensusThreeStepSquareClassificationFivePeriodicQRFamiliesOneStepModEightKillAndValleyModThreeMixedExclusionZeroPNT` (Phase 25 Wave 100 — `@density-4` Milestone Wave 40: `100%` Zero-Census Pure `ℕ/ℤ/ℚ` Universal `1`-Step Square-Target Parity & `r ≡ 7 (mod 8)` Total Annihilation on `q x - 1`, Complete `[MC2A]` `3`-Step Square Classification with `5` Infinite Periodic QR-Killed Families & `8/8` Closure of `v_1 = 1..8`, Universal `[MC2B]` `m`-Circuit Valley `mod 3` Congruence / Global `M_2` Budget / `x_j ≡ 47 mod 48` Witness Law / Mixed `{x ≡ 1 mod 8} ∪ {x ≡ 2 mod 3 ∧ a ≤ 3}` All-`m` Exclusion, & 10-Witness Five-Pell Falsification, `0` `Collatz/` Deps)
+-/
+
+theorem verify635_universal_zero_census_wave40_master_raw :
+    (∀ {q r v x y : ℕ}, Nat.Prime r → r ∣ q → r % 8 = 7 → 2 ^ v * y ^ 2 + 1 ≠ q * x) ∧
+    (∀ {v1 v2 y0 x1 x2 y3 : ℕ},
+      (v1 % 20 = 4 ∨ v1 % 20 = 8 ∨ v1 % 20 = 12 ∨ v1 % 20 = 16) →
+      ¬ (4 * x1 = 3 * y0 ^ 2 + 1 ∧ 2 ^ v1 * x2 = 3 * x1 + 1 ∧ 2 ^ v2 * y3 ^ 2 = 3 * x2 + 1)) ∧
+    (∀ {v1 v2 y0 x1 x2 y3 : ℕ}, (v1 = 4 ∨ v1 = 7 ∨ v1 = 8) →
+      ¬ (4 * x1 = 3 * y0 ^ 2 + 1 ∧ 2 ^ v1 * x2 = 3 * x1 + 1 ∧ 2 ^ v2 * y3 ^ 2 = 3 * x2 + 1)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.MCircuitW40 m),
+      (let M2 := Finset.univ.filter (fun j : Fin m => c.x j % 3 = 2)
+       m + M2.card ≤ _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.totalBW40 c ∧
+       4 * m + 4 * M2.card < 3 * _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.totalKW40 c) ∧
+      ((∀ j : Fin m, c.x j % 3 = 2) → ∃ j : Fin m, 4 ≤ c.a j ∧ c.x j % 48 = 47) ∧
+      (¬ ∀ j : Fin m, c.x j % 8 = 1 ∨ (c.x j % 3 = 2 ∧ c.a j ≤ 3)) ∧
+      (¬ ∀ j : Fin m, (∃ y : ℕ, c.x j = y ^ 2) ∨ (∃ y c0 : ℕ, c.x j = y ^ 2 + c0 ∧ c0 % 24 = 2))) ∧
+    (3 * 18455 ^ 2 + 1 = 4 * 255440269 ∧ 3 * 95790101 + 1 = 64 * 2119 ^ 2 ∧
+      3 * 369776217 ^ 2 + 1 = 4 * 102550837994123317 ∧ 3 * 9614141061949061 + 1 = 16 * 42457643 ^ 2 ∧
+      3 * 53653607 ^ 2 + 1 = 4 * 2159032158082837 ∧ 3 * 101204632410133 + 1 = 64 * 2178065 ^ 2 ∧
+      3 * (5 / 7 : ℚ) + 1 = 2 * (11 / 7 : ℚ) ∧ 3 * (11 / 7 : ℚ) + 1 = 8 * (5 / 7 : ℚ)) :=
+  _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.universal_zero_census_wave40_master_capstone
+
+#print axioms verify635_universal_zero_census_wave40_master_raw
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.MCircuitW40
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.nextIdxW40
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.totalKW40
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.totalBW40
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.totalSW40
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.universal_zero_census_one_step_square_target_parity_and_mod8_seven_annihilation
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.universal_zero_census_three_step_square_classification_five_periodic_qr_families_and_one_to_eight_closure
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.universal_zero_census_m_circuit_valley_mod3_congruence_budget_quadratic_offset_and_mixed_exclusion
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.wave40_mandatory_multi_system_and_five_pell_falsification
+#print axioms _root_.UniversalZeroCensusThreeStepSquarePeriodicQRAndValleyModThree.universal_zero_census_wave40_master_capstone
+
+/-!
+## 636. `UniversalGeneralShiftWeightConservationLocalValleyCollapseAndDescentSpectrumProximityZeroPNT` (Phase 25 Wave 101 — `@cycles-4` Milestone Wave 51: Universal General-Shift Exact Weight-Shift Flux Conservation & Cyclic Run Symmetry, Completely `k`-Independent `m`-Valley Cycle Bound & `m = 0` Collapse Across ALL `q x ± c`, Universal Descent/Ascent-Spectrum Bounds & `1`-Descent Collapse, Zero-Sieve All-`k` `3x + 1` Exclusions, & 11-Witness Triple Falsification)
+-/
+
+theorem verify636_universal_general_shift_flux_conservation_and_m_valley_collapse_raw :
+    (∀ {q v₀ c k : ℕ} {x v : ℕ → ℕ},
+      q % 2 = 1 → 3 ≤ q → 2 ^ v₀ < q → q < 2 ^ (v₀ + 1) → 1 ≤ c → 1 ≤ k →
+      let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+      let m := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.cyclicValleyCount q v k
+      let d₁ := q - 2 ^ v₀
+      let d₂ := 2 ^ (v₀ + 1) - q
+      (_root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain q c x v k → x k = x 0 →
+        q ^ k < 2 ^ S ∧
+        (∃ r < k,
+          d₁ * d₂ * (2 ^ S - q ^ k) * x r ≤ c * (2 ^ v₀ * m * 2 ^ S + d₁ * (2 ^ S - q ^ k)) ∧
+          (1 ≤ m →
+            d₁ * d₂ * (2 ^ S - q ^ k) * x r < c * (2 ^ v₀ * m * 2 ^ S + d₁ * (2 ^ S - q ^ k)))) ∧
+        (∀ M, (∀ i < k, M ≤ x i) →
+          d₁ * (d₂ * M - c) * (2 ^ S - q ^ k) ≤ c * 2 ^ v₀ * m * 2 ^ S ∧
+          (1 ≤ m → d₁ * (d₂ * M - c) * (2 ^ S - q ^ k) < c * 2 ^ v₀ * m * 2 ^ S) ∧
+          (∀ d, 1 ≤ d → 2 ^ d * q ^ k < 2 ^ S → c < d₂ * M →
+            d₁ * (d₂ * M - c) * (2 ^ d - 1) < c * 2 ^ v₀ * m * 2 ^ d)) ∧
+        ((∀ i < k, q < 2 ^ v i) →
+          m = 0 ∧ (∃ r < k, d₂ * x r ≤ c) ∧ (∀ M, (∀ i < k, M ≤ x i) → d₂ * M ≤ c))) ∧
+      (_root_.UniversalCycleNumeratorRigidityAndDecoding.CycleMinusChain q c x v k → x k = x 0 →
+        2 ^ S < q ^ k ∧
+        (∃ r < k,
+          d₁ * d₂ * (q ^ k - 2 ^ S) * x r ≤ c * (2 ^ v₀ * m * q ^ k + d₂ * (q ^ k - 2 ^ S)) ∧
+          (1 ≤ m →
+            d₁ * d₂ * (q ^ k - 2 ^ S) * x r < c * (2 ^ v₀ * m * q ^ k + d₂ * (q ^ k - 2 ^ S)))) ∧
+        (∀ M, (∀ i < k, M ≤ x i) →
+          d₂ * (d₁ * M - c) * (q ^ k - 2 ^ S) ≤ c * 2 ^ v₀ * m * q ^ k ∧
+          (1 ≤ m → d₂ * (d₁ * M - c) * (q ^ k - 2 ^ S) < c * 2 ^ v₀ * m * q ^ k) ∧
+          (∀ d, 1 ≤ d → 2 ^ d * 2 ^ S < q ^ k → c < d₁ * M →
+            d₂ * (d₁ * M - c) * (2 ^ d - 1) < c * 2 ^ v₀ * m * 2 ^ d)) ∧
+        ((∀ i < k, 2 ^ v i < q) →
+          m = 0 ∧ (∃ r < k, d₁ * x r ≤ c) ∧ (∀ M, (∀ i < k, M ≤ x i) → d₁ * M ≤ c)))) ∧
+    (∀ {q v₀ c k : ℕ} {x v : ℕ → ℕ},
+      q % 2 = 1 → 3 ≤ q → 2 ^ v₀ < q → q < 2 ^ (v₀ + 1) → 1 ≤ c → 1 ≤ k →
+      let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+      let d₁ := q - 2 ^ v₀
+      let d₂ := 2 ^ (v₀ + 1) - q
+      let B₁ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftEq v (v₀ + 1) k
+      let B₂ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftGe v (v₀ + 2) k
+      let A₁ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftEq v v₀ k
+      let A₂ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftLt v v₀ k
+      (_root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain q c x v k → x k = x 0 →
+        (∃ r < k,
+          2 * (d₁ * x r + c) * (2 ^ S - q ^ k) ≤ c * (B₁ + 2 * B₂) * 2 ^ S ∧
+          (1 ≤ B₂ → 2 * (d₁ * x r + c) * (2 ^ S - q ^ k) < c * (B₁ + 2 * B₂) * 2 ^ S) ∧
+          (B₁ + 2 * B₂ ≤ 2 →
+            d₁ * x r * 2 ^ S ≤ (d₁ * x r + c) * q ^ k ∧
+            (1 ≤ B₂ → d₁ * x r * 2 ^ S < (d₁ * x r + c) * q ^ k))) ∧
+        (q = 3 → v₀ = 1 → (∀ i < k, 1 ≤ v i) →
+          B₁ + 2 * B₂ + k ≤ S ∧
+          ∃ r < k, 2 * (x r + c) * (2 ^ S - 3 ^ k) ≤ c * (S - k) * 2 ^ S)) ∧
+      (_root_.UniversalCycleNumeratorRigidityAndDecoding.CycleMinusChain q c x v k → x k = x 0 →
+        ∃ r < k,
+          q * (d₂ * x r + c) * (q ^ k - 2 ^ S) ≤ c * (2 ^ v₀ * A₁ + 2 ^ (v₀ + 1) * A₂) * q ^ k)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalCycleNumeratorRigidityAndDecoding.CyclePlusChain 3 1 x v k → x k = x 0 →
+      (∀ i < k, 1 < x i) →
+      let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+      let m := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.cyclicValleyCount 3 v k
+      let B₁ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftEq v 2 k
+      let B₂ := _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftGe v 3 k
+      1 ≤ m ∧
+      3 * (2 ^ S - 3 ^ k) < m * 2 ^ S ∧
+      (m = 1 → 2 * 2 ^ S < 3 * 3 ^ k) ∧
+      (m = 2 → 2 ^ S < 3 * 3 ^ k) ∧
+      (B₁ + 2 * B₂ ≤ 2 → 7 * 2 ^ S < 8 * 3 ^ k) ∧
+      16 * (2 ^ S - 3 ^ k) ≤ (S - k) * 2 ^ S ∧
+      (2 * 3 ^ k < 2 ^ S → 9 ≤ S - k)) :=
+  ⟨fun hq hq3 hlo hhi hc hk =>
+      _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.universal_m_valley_ascent_independent_cycle_bound_proximity_and_zero_valley_collapse hq hq3 hlo hhi hc hk,
+   fun hq hq3 hlo hhi hc hk =>
+      _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.universal_descent_spectrum_and_ascent_spectrum_bounds_one_descent_collapse_and_excess_law hq hq3 hlo hhi hc hk,
+   fun hk hch hcyc hgt1 =>
+      _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.collatz_all_k_m_valley_one_valley_one_descent_and_all_descent_exclusions hk hch hcyc hgt1⟩
+
+#print axioms verify636_universal_general_shift_flux_conservation_and_m_valley_collapse_raw
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.stepW
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.ascFlux
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.desFlux
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countPrefix
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.cyclicValleyCount
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.cyclicDescentRunCount
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftEq
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftGe
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.countShiftLt
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.universal_general_shift_exact_flux_conservation_and_cyclic_run_symmetry
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.universal_m_valley_ascent_independent_cycle_bound_proximity_and_zero_valley_collapse
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.universal_descent_spectrum_and_ascent_spectrum_bounds_one_descent_collapse_and_excess_law
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.collatz_all_k_m_valley_one_valley_one_descent_and_all_descent_exclusions
+#print axioms _root_.UniversalGeneralShiftWeightConservationAndLocalValleyCollapse.falsification_flux_conservation_m_valley_descent_spectrum_and_triple_witnesses
+
+/-!
+## 637. `UniversalZeroCensusAllQThreeModFourThreeStepSquareRigidityInfiniteMinusOnePellAndModNineQuadraticOffsetAtlasZeroPNT` (Phase 25 Wave 101 — `@density-4` Grand-Finale Wave 41: `100%` Zero-Census Pure `ℕ/ℤ/ℚ` Closing ALL Pillar 2 Results Across Reports `MD`–`MF`: All-`q ≡ 3 (mod 4)` `q x - 1` Square Annihilation [`q ≡ 7 mod 8`] & `3`-Step Jacobi Rigidity [`q ≡ 3 mod 8`] with ZERO Primality, Unconditional Infinite `3x - 1` `v = (1, 1, 2s+1)` Pell Family, Universal `3^{a_j}` Valley-Carry Law + Complete `mod 9` / `c ≡ 6 (mod 8)` Quadratic-Offset Atlas, Complete `6/6` `mod 9` Single-Residue Valley Atlas + Universal All-`3^s`-th-Power Carry-Lock, & 12-Witness Falsification, `0` `Collatz/` Deps)
+-/
+
+theorem verify637_universal_zero_census_wave41_master_raw :
+    (∀ {q v x y : ℕ}, q % 8 = 7 → 2 ^ v * y ^ 2 + 1 ≠ q * x) ∧
+    (∀ {q v1 v2 y0 y3 : ℕ}, q % 8 = 3 → 1 ≤ v1 → 1 ≤ v2 → y0 % 2 = 1 →
+      q ^ 3 * y0 ^ 2 = 2 ^ (1 + v1 + v2) * y3 ^ 2 + (q ^ 2 + 2 * q + 2 ^ (1 + v1)) →
+      v1 = 1 ∧ v2 % 2 = 1) ∧
+    (∀ N : ℕ, ∃ y0 x1 x2 y3 s : ℕ,
+      N < y0 ∧ y0 % 2 = 1 ∧ x1 % 2 = 1 ∧ x2 % 2 = 1 ∧ y3 % 2 = 1 ∧
+      2 * x1 + 1 = 3 * y0 ^ 2 ∧ 2 * x2 + 1 = 3 * x1 ∧ 2 ^ (2 * s + 1) * y3 ^ 2 + 1 = 3 * x2) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.MCircuitW41 m),
+      (∀ j : Fin m,
+        3 ^ (c.a j) ∣
+          2 ^ (c.d j) *
+            c.x (_root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.nextIdxW41 c.hm j) + 1) ∧
+      (∀ c0 : ℕ, c0 % 8 = 2 → (c0 % 9 = 1 ∨ c0 % 9 = 2 ∨ c0 % 9 = 5 ∨ c0 % 9 = 7 ∨ c0 % 9 = 8) →
+        ¬ ∀ j : Fin m, ∃ y : ℕ, c.x j = y ^ 2 + c0) ∧
+      (∀ c0 : ℕ, c0 % 4 = 2 → c0 % 9 = 8 → (∀ j : Fin m, ∃ y : ℕ, c.x j = y ^ 2 + c0) →
+        ∃ j : Fin m, 11 ≤ c.a j) ∧
+      ((∀ j : Fin m, ∃ y : ℕ, c.x j + 2 = y ^ 2) → ∃ j : Fin m, 4 ≤ c.a j) ∧
+      (∀ (s : ℕ) (j : Fin m) (y : ℕ), 1 ≤ s →
+        c.x (_root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.nextIdxW41 c.hm j) = y ^ (3 ^ s) →
+        s + 1 ≤ c.a j → 3 ^ s ∣ c.d j ∧ 3 ^ s ≤ c.d j) ∧
+      ((∀ j : Fin m, ∃ y : ℕ, c.x j = y ^ 3) → ∃ j : Fin m, 6 ≤ c.a j)) ∧
+    (3 * 221 ^ 2 = 2 * 73261 + 1 ∧ 3 * 109891 = 8 * 203 ^ 2 + 1 ∧
+      19 * 57 ^ 2 = 2 * 30865 + 1 ∧ 19 * 293217 = 2 * 1669 ^ 2 + 1 ∧
+      9 * (5 ^ 2 + 162) + 5 = 8 * (7 ^ 2 + 162) ∧ 5 * 43 + 1 = 8 * 3 ^ 3) :=
+  _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_wave41_master_capstone
+
+#print axioms verify637_universal_zero_census_wave41_master_raw
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.MCircuitW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.nextIdxW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.totalKW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.totalBW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.totalSW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_all_q_three_mod4_minus_one_three_step_square_rigidity_and_jacobi_descent
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.pellMinusOneOrbitW41
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_three_x_minus_one_infinite_three_step_pell_family
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_valley_carry_law_mod9_quadratic_offset_atlas_and_c_mod8_six_bounds
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_complete_mod9_valley_atlas_and_all_three_pow_s_carry_lock
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.wave41_mandatory_multi_system_and_offset_falsification
+#print axioms _root_.UniversalZeroCensusAllQMinusOneThreeStepAndModNineOffsetAtlas.universal_zero_census_wave41_master_capstone
+
+/-!
+## 638. `WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty` (Phase 25 Wave 102 — `@descent-4` Grand-Finale Wave 30: Exact `T_4` Full-Cycle LTE Fiber-Shift Theorem & `3`-Step Bloch Compression, Unconditional `mod 9` Dead-Zone Sharpening Beating Wave 27's `9/7` for EVERY `v_min` [`9/7 → 609/500 = 1.218`, `|waveletCrossCovP3| < 1/2`, `|unitActCrossCovP3| < 1/3`], Exact All-`k ≥ 2` `mod 3^k` RMS Tower `Φ_k` & Closed-Form `k = 2` Wave-29 Reconciliation, & **FORMAL BARRIER `#50`** Unconditional All-`k ≥ 2`, All-`p ∈ (0, 1)` `RMS > AM` Positivity Obstruction, `0` `Collatz/` Deps)
+-/
+
+theorem verify638_wall_one_wave30_t4_full_cycle_mod_nine_sharpening_and_barrier_50_raw :
+    (∀ (k : ℕ) (x : ZMod (3 ^ (k + 1))),
+      _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.t4Iter3 (k + 1) (3 ^ k) x =
+        x + ((3 ^ k : ℕ) : ZMod (3 ^ (k + 1)))) ∧
+    (∀ (N : ℕ),
+      Function.Bijective (fun n : Fin (3 ^ N) =>
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.t4Iter3 N n.val 0)) ∧
+    (∀ (k : ℕ), 1 ≤ k →
+      Finset.univ.image (fun t : Fin (2 * 3 ^ (k - 1)) => (2 : ZMod (3 ^ k)) ^ t.val) =
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k) ∧
+    (∀ (p : ℝ), 0 < p → p ≤ 48 / 100 →
+      let q := 1 - p
+      (3 * (1 - q) / (1 + q)) * ((1 + q ^ 6) / (1 - q ^ 6)) < 1) ∧
+    (∀ (v_min k : ℕ), 2 ≤ k →
+      (v_min % 3 = 1 →
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 v_min (1 / 2) (k + 1) ≤
+          (609 / 500 : ℝ) *
+            _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 v_min (1 / 2) k ∧
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.waveletCrossCovP3 v_min (1 / 2) k ≤
+          (981 / 2000 : ℝ) *
+            _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 v_min (1 / 2) k) ∧
+      _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 v_min (1 / 2) (k + 1) ≤
+        (158 / 125 : ℝ) *
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 v_min (1 / 2) k) ∧
+    (∀ k : ℕ, 2 ≤ k →
+      _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitActCrossCovP3 (1 / 2) k ≤
+        (327 / 1000 : ℝ) *
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitShellL2P3 (1 / 2) k) ∧
+    (∀ (m d : ℕ) (p : ℝ), 0 < p → p < 1 →
+      (∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 (m + 2),
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.rmsProfile m (d + 1) p u ≤
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS (m + 2) p
+            (_root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.rmsProfile m d p) u) ∧
+      ((2 * 3 ^ (m + 1) : ℕ) : ℝ)⁻¹ *
+          ∑ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 (m + 2),
+            _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.rmsProfile m d p u ^ 2 =
+        (3 / 2 : ℝ) *
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3 1 p (m + 1 + d)) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 →
+      let q := 1 - p
+      ∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 2,
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS 2 p
+            (_root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS2EigenVec q) u =
+          Real.sqrt (3 * (1 - q + q ^ 2) / (1 + q + q ^ 2)) *
+            _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS2EigenVec q u) ∧
+    (∀ (k : ℕ), 2 ≤ k → ∀ (p : ℝ), 0 < p → p < 1 →
+      (∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k,
+        _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.perronZP3 p k u <
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS k p
+            (_root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.perronZP3 p k) u) ∧
+      (∀ (lam : ℝ) (v : ZMod (3 ^ k) → ℝ),
+        (∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k, 0 < v u) →
+        (∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k,
+          _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS k p v u ≤ lam * v u) →
+        1 < lam) ∧
+      (∀ C : ℝ,
+        (∀ X : ZMod (3 ^ k) → ℝ,
+          (∀ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k, 0 ≤ X u) →
+          ∑ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k,
+              _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS k p X u ^ 2 ≤
+            C * ∑ u ∈ _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3 k, X u ^ 2) →
+        1 < C)) :=
+  _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.wall_one_wave30_t4_full_cycle_mod_nine_sharpening_and_barrier_50_master
+
+#print axioms verify638_wall_one_wave30_t4_full_cycle_mod_nine_sharpening_and_barrier_50_raw
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.projMod3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.inv2Three
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.t4Map3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.t4Iter3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitSet3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.stratumSet3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.mod9Set3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.resolventP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.branchEmbThree
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.liftEP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.hP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.perronZP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.avgFiber3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.deltaYP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.deltaUP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.shellL2P3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.resolventEnergyP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.deltaXP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.waveletCrossCovP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitShellL2P3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitActCrossCovP3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.unitDblRes
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.exact_t4_full_cycle_lte_fiber_shift_and_unit_doubling_transitivity
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.cyc9Val
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.mod9A
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.mod9B
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.mod9UA
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.mod9UB
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.exact_mod_nine_dead_zone_sharpening_and_bloch_correlation_law
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.basePre3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.fiberStep3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.rmsTriple
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.amTriple
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.fiberSet3
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.rmsProfile
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.phiRMS2EigenVec
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.exact_mod_three_pow_k_rms_tower_and_monotone_shellL2_envelope
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.formal_barrier_50_unconditional_all_k_all_p_rms_gt_am_obstruction
+#print axioms _root_.WallOneT4FullCycleBlochModNineDeadZoneSharpeningAndRMSBarrierFifty.wall_one_wave30_t4_full_cycle_mod_nine_sharpening_and_barrier_50_master
+
+/-!
+## 639. `FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge` (Phase 25 Wave 103 — `@setup-4` Grand-Finale Batch 32 — **PHASE 25 WAVE 8 FINALE**: `100%` ZERO FINITE TABLES Pure Theory Closing ALL Pillar 3 Breakthroughs Across Reports `MB`–`MF`! `[MC3]` Universal Finite-State Bretagnolle–Huber Quadratic & Linear Overlap Inequalities; `[MB3]` **FORMAL BARRIER `#49`** Telescoping Corridor & Unconditional Foster–Lyapunov Obstruction Killing `v_3` & `z_L^β` Potentials; `[MC3]/[MD3]` `6`-Line Exact Triangular `π_z`-Wavelet Annihilation `M_{z,L}^{L-m}(Δ_m^{(z)} f) = 0` & `4`-Line Exact Rank-`1` Perfect Sampler `M_{z,L}^L = 1 · π_z^T`; `[ME3]/[MF3]` `10`-Line Unconditional Cylinder Log-Sum Proof of `S_max(L) ≤ (L/p) D_L + (9/2)(H(z_L) - H(z_1))`; & **PURE-ENTROPY `H(z_L) = O(1)` ZERO-TABLE GLOBAL DESCENT KNOCKOUT**!)
+-/
+
+theorem verify639_formal_barrier49_bretagnolle_huber_triangular_wavelet_zero_lyapunov_raw :
+    (∀ (S : Finset ℕ) (P Q : ℕ → ℝ),
+      (∀ i ∈ S, 0 ≤ P i) → (∑ i ∈ S, P i = 1) →
+      (∀ i ∈ S, 0 < Q i) → (∑ i ∈ S, Q i = 1) →
+      Real.exp (-_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finKL S P Q) ≤
+        1 - (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finTV S P Q) ^ 2 ∧
+      (1 / 2 : ℝ) *
+          Real.exp (-_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finKL S P Q) ≤
+        1 - _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finTV S P Q) ∧
+    ((∀ (γ : ℝ) (f : ℕ → ℝ) (lam b : ℝ),
+        (∀ n : ℕ, 0 ≤ f n) → (∀ M : ℝ, ∃ L : ℕ, 2 ≤ L ∧ M < f L) →
+        ¬ (∀ L : ℕ, 2 ≤ L →
+            ∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ γ L
+                  (fun w => f (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.v3PlusOneCap L w)) u ≤
+                lam * f (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.v3PlusOneCap L u) + b)) ∧
+     (∀ (γ β lam b : ℝ), (4 / 5 : ℝ) ≤ γ → 1 ≤ β → lam ≤ 1 →
+        ¬ (∀ L : ℕ, 3 ≤ L →
+            ∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ γ L
+                  (fun w => (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L w) ^ β) u ≤
+                lam * (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L u) ^ β + b))) ∧
+    (∀ (L : ℕ) (γ : ℝ) (f : ℕ → ℝ), 2 ≤ L →
+      (∀ m : ℕ, m ≤ L - 1 →
+        ∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+          ((_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ γ L)^[L - m]
+            (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.waveletZ γ L m f)) u = 0) ∧
+      (∀ j : ℕ, j ≤ L →
+        ∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+          ((_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ γ L)^[j] f) u =
+            ((_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ γ L)^[j]
+              (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.cylProjZ γ L (L - j) f)) u) ∧
+      (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+        ∀ w ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+          _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPow
+              (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L)
+              (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZKer γ L) L u w =
+            _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.piZ γ L w) ∧
+      _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.dobrushinTV
+        (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L)
+        (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPow
+          (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L)
+          (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZKer γ L) L) = 0) ∧
+    ((∀ (L : ℕ) (γ : ℝ) (u : ℕ), 2 ≤ L → γ ≤ 1 →
+        u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L →
+        _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.sPathFull γ L u ≤
+          ((L : ℝ) / (1 - (2 : ℝ) ^ (-γ) /
+            _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.h3 γ)) *
+            (∑ w ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.piZ γ L w *
+                _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.klStepTB γ L w) +
+            (9 / 2 : ℝ) *
+              (_root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ L -
+                _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ 1) ∧
+        _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.sPathFull γ L u ≤
+          (9 / 2 : ℝ) *
+            ((L : ℝ) * _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.fwdKL γ L +
+              _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ L) ∧
+        (1 / 2 : ℝ) *
+            Real.exp (-_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.sPathFull γ L u) ≤
+          1 - _root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.finTV
+            (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L)
+            (_root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.piZ γ L)
+            (_root_.UniversalAllQPhaseLawWaveletL2HilbertSchmidtSupercontractionAndKLDobrushinBridge.markovPow
+              (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L)
+              (_root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMBKer γ L) L u)) ∧
+     (∀ γ : ℝ, 0 ≤ γ → γ < 1 →
+        (∃ CH : ℝ, ∀ L : ℕ, 2 ≤ L →
+          _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ L ≤ CH) →
+        (∀ L : ℕ, 2 ≤ L →
+          ∃ πB φ : ℕ → ℝ,
+            (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, 0 ≤ πB u) ∧
+            (∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, πB u = 1) ∧
+            (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.pbKernelTrans γ L πB v = πB v) ∧
+            (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+              φ u - _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbKernelOp L γ
+                  (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) φ u ≤
+                (∑ w ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+                  πB w * _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbDefect L γ
+                    (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) w) -
+                _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.pbDefect L γ
+                  (_root_.GrandWallOneWallTwoUnificationHaarWaveletBarriers3738AndPythagoreanNineTenths.perronZ γ L) u)) →
+        ∃ L : ℕ, 2 ≤ L ∧ ∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+          ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q →
+            _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+            C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - L) ≤
+              _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) :=
+  _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.formal_barrier49_bretagnolle_huber_triangular_wavelet_annihilation_and_zero_lyapunov_master
+
+#print axioms verify639_formal_barrier49_bretagnolle_huber_triangular_wavelet_zero_lyapunov_raw
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullA
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullR0
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZ
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMZKer
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.fullMBKer
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.cylProjZ
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.waveletZ
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.cylFwdKL
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.klPathFull
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.sPathFull
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.linfU3
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.v3PlusOneCap
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.universal_finite_state_bretagnolle_huber_overlap_inequalities
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.formal_barrier_49_telescoping_corridor_and_foster_lyapunov_obstruction
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.exact_cylinder_intertwining_triangular_wavelet_annihilation_and_rank_one_perfect_sampler
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.zero_lyapunov_Smax_wavelet_bounds_bretagnolle_huber_overlap_and_entropy_knockout_bridge
+#print axioms _root_.FormalBarrier49BretagnolleHuberTriangularWaveletAnnihilationAndZeroLyapunovBridge.formal_barrier49_bretagnolle_huber_triangular_wavelet_annihilation_and_zero_lyapunov_master
 
 end CollatzAudit
