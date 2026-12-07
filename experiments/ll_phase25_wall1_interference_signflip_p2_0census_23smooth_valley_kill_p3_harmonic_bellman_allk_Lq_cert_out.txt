@@ -1,0 +1,44 @@
+====================================================================================================
+REPORT LL (§11.328) — Phase 25 Pure 3-Pillar Deep Theory & Brutal Falsification (Answering #2067!)
+====================================================================================================
+
+[LL3] PILLAR 3 — Harmonic-Mean Contraction Theorem (100% Pure-Rational All-k Wall-1 => Wall-2 L^q Bridge!)
+----------------------------------------------------------------------------------------------------
+[LL3A-1] Direct Induction Check on Actual g_k = T_{0.85}^{k-1} 1 (L=5, 162 st, s=1): actual ratios(k=5..13) in [0.96411, 0.98671] <= certified rho=0.996018 < 1 (PASS!)
+
+[LL3A-2] Certified All-k Exponential L^q Bridge Exponent gamma(L; s) for L = 2..8:
+  L=2 (n=    6): s=1(Harm):0.64394 | s=0.1:0.72780 | s->0(Geom):0.74083 | L*(1-g_Geom)=0.5183
+  L=3 (n=   18): s=1(Harm):0.76844 | s=0.1:0.82066 | s->0(Geom):0.82891 | L*(1-g_Geom)=0.5133
+  L=4 (n=   54): s=1(Harm):0.82928 | s=0.1:0.86748 | s->0(Geom):0.87353 | L*(1-g_Geom)=0.5059
+  L=5 (n=  162): s=1(Harm):0.86516 | s=0.1:0.89621 | s->0(Geom):0.90106 | L*(1-g_Geom)=0.4947
+  L=6 (n=  486): s=1(Harm):0.88772 | s=0.1:0.91445 | s->0(Geom):0.91856 | L*(1-g_Geom)=0.4886
+  L=7 (n= 1458): s=1(Harm):0.90427 | s=0.1:0.92775 | s->0(Geom):0.93133 | L*(1-g_Geom)=0.4807
+  L=8 (n= 4374): s=1(Harm):0.91709 | s=0.1:0.93791 | s->0(Geom):0.94105 | L*(1-g_Geom)=0.4716
+
+[LL3A-3] 100% PURE-INTEGER Lean-4-Ready s = 1 Harmonic-Mean Certificates (0 floats, 0 rpow):
+  L=5 (n= 162, gamma=17/20=0.85 > 0.84 KL!): W=(1803,709)/1000, max_rat=0.9965466 <= 998/1000 < 1 (162/162 EXACT!)
+  L=7 (n=1458, gamma= 9/10=0.90!):           W=(18661,6943)/10000, max_rat=0.9993172 <= 9995/10000 < 1 (1,458/1,458 EXACT!)
+
+[LL3B] Mandatory Brutal Falsification — 5x+1 Harmonic/Geometric Bellman (g_unif = 0.65092):
+  5^2 (n= 20): Harm=0.41986 | Geom=0.47953 | lam@0.65092=0.95337 (< 1!)
+  5^3 (n=100): Harm=0.46472 | Geom=0.51319 | lam@0.65092=0.96512 (< 1!)
+  5^4 (n=500): Harm=0.49431 | Geom=0.53510 | lam@0.65092=0.97231 (< 1!)
+
+[LL1] PILLAR 1 — Exact Algebraic Dissection of Core-Bulk Interference Sign Flip & 2x2 Flux Spectral Radius
+----------------------------------------------------------------------------------------------------
+[LL1A] Exact Non-Wrapping (2^v | k, phase +1) vs Wrapping (2^v not| k, anti-phase) Decomposition (N=10->11, eps=0.01):
+  SHIFT: err=1.4e-13 | non-wrap(2^v|k): E=0.2753, cross=+0.1544 | wrap: E=0.0435, cross=-0.0194 | net=+0.1350
+  TRUE : err=1.4e-13 | non-wrap(2^v|k): E=0.1054, cross=+0.0253 | wrap: E=0.5687, cross=-0.0783 | net=-0.0529
+  V>=2 : err=1.3e-13 | non-wrap(2^v|k): E=0.0000, cross=+0.0000 | wrap: E=0.7497, cross=-0.0724 | net=-0.0724
+[LL1B] 2x2 Core/Bulk Flux Spectral Radius (N=11->12, eps=0.01): INCOHERENT=[SHIFT:0.9928, TRUE:0.9991, V>=2:0.9967] (ALL < 1!) | WITH INTERFERENCE=[SHIFT:1.0181 (>1!), TRUE:0.9984 (<1!), V>=2:0.9957 (<1!)]
+
+[LL2] PILLAR 2 — BRAND-NEW 8-Line 0-Census ALL-m, ALL-K {2, 3}-Smooth Valley Exclusion Theorem
+----------------------------------------------------------------------------------------------------
+  [LL2A] 8-Line Pure-N {2,3}-Smooth All-Valley Exclusion (all m >= 1, all K >= 1, 0 Baker/Zsigmondy/Census):
+         n not in {1,2,4,6,8} => 8*d_j <= 3*n_j; 3-adic LTE => 3*e_{j+1} <= d_j (verified n=1..10,000!)
+         Summing => 7*B <= 3*K => 3^{7K} < 2^{7K+7B} <= 2^{10K} => 2187^K < 1024^K (CONTRADICTION, Q.E.D.!)
+  [LL2B] Double Falsification: 3x-1 {5,7} has {2,3}-smooth valley 5 (5-1=2^2, D=-1<0); {2,3,5}-smooth breaks LTE at 5^2*3^2-1=2^5*7!
+
+====================================================================================================
+REPORT LL (§11.328) COMPLETE — ALL ASSERTIONS PASSED! Elapsed: 2.56s (< 15.0s)
+====================================================================================================

@@ -574,6 +574,26 @@ import Collatz.WallOneIsometryResolventAllLagFiveSeventhsToNineSeventhsAndAllKId
 import Collatz.UniversalZeroCensusTwoSidedOmegaCyclotomicPrimePowerValleyTableAndThreeCircuitZeroPNT
 import Collatz.UniversalLogTwoThreeOneRunBitRunsAndThreeXPlusMinusOneDualityZeroPNT
 import Collatz.UniversalNineFourthsTrailingZerosAndAllOddQCollatzRunEntropyZeroPNT
+import Collatz.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory
+import Collatz.WallOneThreePhaseBoxLqDiagramBarrierThirtyLOneDipoleAndThreeAdicFourierBarriersThirtyOneThirtyThree
+import Collatz.UniversalParametricZeroRunCollapseGlobalBitRunsPopcountAndMersenneQEntropyZeroPNT
+import Collatz.UniversalZeroCensusTwoAdicPhiConjugacyHalfWeightSandwichUltrametricAndOrderLockZeroPNT
+import Collatz.UniversalSignedWNAFGapCollapseAndRationalTwoAdicCycleRepulsionZeroPNT
+import Collatz.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge
+import Collatz.UniversalNegativeRationalCycleRepulsionAndDualQXPlusMinusOneTwoAdicTheoryZeroPNT
+import Collatz.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonholeAndPrimeOrderLockZeroPNT
+import Collatz.WallOneCramerRateBarrierThirtyFiveThreeAdicMubCoreBulkFluxAndBarrierTwentyEight
+import Collatz.UniversalTwoAdicOrbitUltrametricSelfRepulsionAndPreperiodicBasinLiftingZeroPNT
+import Collatz.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge
+import Collatz.UniversalQAdicBackwardCarryIsolationBaseQZeroRunCollapseAndQPopcountZeroPNT
+import Collatz.UniversalZeroCensusCompositeOddModEightValleyExclusionsThreeAdicLawAndPrimePersistenceZeroPNT
+import Collatz.UniversalSimultaneousTwoAdicQAdicRepulsionAndAllWidthQNAFTheoryZeroPNT
+import Collatz.UniversalZeroCensusDualMinusOneSmoothValleysOneThreeModEightExclusionsAndThreeAdicCarryLockZeroPNT
+import Collatz.UniversalOrdQResidueDensityShiftExcessBudgetAndDynamicRatioSandwichZeroPNT
+import Collatz.UniversalAffineQXPlusCCarryIsolationTwoAdicJumpConservationAndTriangularSumLawsZeroPNT
+import Collatz.WallOneFullSpaceFourierFormulaFirstWrapAntiPhaseKStepNormsAndS1ResolventSpectrum
+import Collatz.UniversalZeroCensusAllThreeCoprimeDropThreeValleyDivisibilityPrimePowersAndMasterVThreeSquareZeroPNT
+import Collatz.UniversalPureNatHarmonicProductAMGMWeierstrassEnergyAndModQSquareMarkovBudgetZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -125970,5 +125990,1389 @@ theorem verify588_universal_nine_fourths_and_all_odd_q_entropy_raw :
 #print axioms _root_.UniversalNineFourthsAndAllOddQEntropy.falsification_three_x_minus_one_razor_edge_nine_fourths
 #print axioms _root_.UniversalNineFourthsAndAllOddQEntropy.falsification_five_x_plus_one_genuine_positive_cycles
 #print axioms _root_.UniversalNineFourthsAndAllOddQEntropy.falsification_rational_z2_positive_cycles
+
+
+/-!
+## 589. `UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory` (Phase 25 Pillar 3 Batch 25: `100%` Pure `ℕ / ℤ / ℚ` ZERO-`ℝ` ZERO-`ℂ` Unified `2`-Adic/`|a|`-Adic & All-Prime Theory of `J_a(n)` & `Φ_a(x)` — All-Odd-`a` Bit-Flip Duality, Full `2`-Adic Isometry, Nowhere `2`-Adic Differentiability at EVERY `n : ℕ`, Simultaneous `1`-Lipschitz + `2`-Homogeneous Newton-Mahler Exact Valuations `v_2(a_{2^k}) = v_2(a_{3·2^k}) = k + 1 + v_2(a - 1)` + Cauchy Unit Rate + `|a|`-Adic Blowup for BOTH `J_a` & `Φ_a`, `p = 2` UNIQUE Continuous Prime Dichotomy for BOTH `J_a` & `Φ_a`, Mersenne `1x + a` Conjugacy + Exact `bit_length(F_a) == L` + Strict `3x + 1` Global Lyapunov `F_3(T_3(x)) < F_3(x)` + Carry Conservation `s_2(F_3)`, & Brutal Falsification + Formal Barrier #26)
+-/
+
+theorem verify589_universal_all_odd_two_adic_mahler_unique_padic_mersenne_raw :
+    (∀ (a : ℤ), a % 2 = 1 →
+      (∀ x y : ℕ, x ≠ y →
+        _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoValNat ((x : ℤ) - (y : ℤ)).natAbs) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a x - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a y)) ∧
+      (∀ n : ℕ, 0 < n → (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a n).den = a.natAbs ^ (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.popcount n)) ∧
+      (a ≠ 1 → ∀ (n k : ℕ), n < 2 ^ k →
+        _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (1 + _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoValNat (a - 1).natAbs)
+          ((_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a (n + 2 ^ k) - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a n) / ((2 : ℚ) ^ k) -
+           (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a (n + 3 * 2 ^ k) - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a n) / (3 * (2 : ℚ) ^ k)))) ∧
+    (∀ (a : ℤ), a % 2 = 1 → a ≠ 1 →
+      let va := _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoValNat (a - 1).natAbs
+      (∀ k : ℕ, 2 ≤ k → _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (k + 1 + va) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a) (2 ^ k))) ∧
+      (∀ k : ℕ, _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (k + 1 + va) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a) (3 * 2 ^ k))) ∧
+      (∀ k : ℕ, 3 ≤ k →
+        _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicDvd (k - 2)
+          (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a) (2 ^ k) / ((2 : ℚ) ^ (k + 1 + va)) -
+            _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a) (2 ^ (k - 1)) / ((2 : ℚ) ^ (k + va)))) ∧
+      (∀ P : ℕ,
+        (∀ k : ℕ, 2 ≤ k → k + 2 + va ≤ P →
+          _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (k + 1 + va) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (fun n => (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc a (n : ℤ) P : ℚ)) (2 ^ k))) ∧
+        (∀ k : ℕ, k + 2 + va ≤ P →
+          _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact (k + 1 + va) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff (fun n => (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc a (n : ℤ) P : ℚ)) (3 * 2 ^ k))))) ∧
+    (∀ (a : ℤ), a % 2 = 1 → a ≠ 1 → ∀ (p : ℕ), Nat.Prime p → 3 ≤ p →
+      (¬ (p ∣ a.natAbs) →
+        ∀ r : ℕ, (a - 1).natAbs.factorization p < r →
+          let n_r := 1 + 2 ^ (Nat.totient (p ^ r))
+          p ^ r ∣ (n_r - 2) ∧
+          _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.pAdicExactPos p ((a - 1).natAbs.factorization p) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a n_r - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a 2)) ∧
+      (p ∣ a.natAbs →
+        ∀ r : ℕ, 1 ≤ r →
+          let n_r := 2 ^ (Nat.totient (p ^ r)) - 1
+          p ^ r ∣ n_r ∧
+          r ≤ Nat.totient (p ^ r) * a.natAbs.factorization p ∧
+          _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.pAdicExactNeg p (Nat.totient (p ^ r) * a.natAbs.factorization p) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a n_r - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ a 0))) ∧
+    (∀ (t : ℕ), 2 ≤ t →
+      let a : ℤ := (2 : ℤ) ^ t - 1
+      ∀ (x : ℤ) (L : ℕ), 1 ≤ L → 1 ≤ x →
+        _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneIter a L x = 1 → (∀ k < L, _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneIter a k x ≠ 1) → x ≠ (2 : ℤ) ^ L →
+        Nat.log 2 (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF a x L).toNat + 1 = L) ∧
+    (∀ (x : ℤ) (L : ℕ), 1 ≤ L → 2 ≤ x →
+      _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneIter 3 L x = 1 → (∀ k < L, _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneIter 3 k x ≠ 1) →
+      _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneStep 3 x) (L - 1) < _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 x L) ∧
+    (∀ (x : ℤ), 1 ≤ x → ∀ L : ℕ, 0 < _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc 3 x L → 3 * _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc 3 x L < 2 ^ L →
+      _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.popcount (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 x L).toNat + 2 * _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.popcount (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc 3 x L) =
+        L + 1 - _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoValNat x.toNat + _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.carryCount (2 * _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc 3 x L) (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc 3 x L)) ∧
+    (_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 62 68 < _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 41 69 ∧
+     _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 41 69 % (2 ^ 16 : ℤ) = 14217 ∧
+     _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF 3 62 68 % (2 ^ 16 : ℤ) = 39878) :=
+  ⟨_root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.2.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_prime_padic_continuity_dichotomy_for_J_and_phi.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.2.2.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.2.2.2.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.2.2.2.2.1,
+   _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master.2.2.2.2.2⟩
+
+#print axioms verify589_universal_all_odd_two_adic_mahler_unique_padic_mersenne_raw
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.popcount
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoValNat
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.carryCountAux
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.carryCount
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.bernsteinJ
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.scaledH
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.mahlerCoeff
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicDvd
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.twoAdicExact
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.pAdicDvd
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.pAdicExactPos
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.pAdicExactNeg
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneStep
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.axPlusOneIter
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.phiTrunc
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.conjF
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.oneXPlusAStep
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_bernsteinJ_bitflip_isometry_localization_and_nowhere_differentiability
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_mahler_exact_valuation_cauchy_and_dual_J_phi_theorem
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_prime_padic_continuity_dichotomy_for_J_and_phi
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_mersenne_conjugacy_bitlength_lyapunov_and_carry_conservation
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.batch25_mandatory_brutal_falsification_and_barrier26
+#print axioms _root_.UniversalAllOddTwoAdicMahlerBitFlipUniquePAdicContinuityAndMersenneConjugacyTheory.universal_all_odd_two_adic_mahler_bitflip_unique_padic_continuity_and_mersenne_conjugacy_master
+
+
+/-!
+## 590. `WallOneThreePhaseBoxLqDiagramBarrierThirtyLOneDipoleAndThreeAdicFourierBarriersThirtyOneThirtyThree` (Phase 25 Pillar 1 Wave 21: Complete Universal `3`-Phase `(m, p)` `BoxL_q` Regularity Diagram [`q_c = 2 ↔ p = 2/(m + 1)`, `5x + 1` Phase III], Formal Barrier #30 Exact Closed-Form `L^1`-Shell Fiber-Dipole Norm `→ 1` [`1365/1387` at `N = 2`], Exact `3`-Adic Pontryagin Fourier Phased-Shift Operator Law, Formal Barrier #31A [`ℓ^∞ → 1`] & #31B [`ℓ^4` Concrete + Universal `∀ q' > 2` Blowup], Formal Barrier #33 [`Ω(3^{|α| N})` Weighted Wrap-Around Blowup for BOTH `α > 0` & `α < 0`], & Exact Cramér Phase-Wall `g(α; v_min)` `3`-Way Dichotomy)
+-/
+
+theorem verify590_wall_one_three_phase_boxlq_barriers_30_31_33_raw :
+    ((∀ {m p : ℝ}, 1 < m → 0 < p → p ≤ 1 / m → ∀ {q : ℝ}, 1 < q → _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor m p q < 1) ∧
+     (∀ {m p : ℝ}, 1 < m → 1 / m < p → p < 1 → Real.log m < _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.geomEntropy p →
+       ∃ q_c : ℝ, 1 < q_c ∧ _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor m p q_c = 1 ∧
+         (∀ {q : ℝ}, 1 < q → q < q_c → _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor m p q < 1) ∧
+         (∀ {q : ℝ}, q_c < q → 1 < _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor m p q)) ∧
+     (∀ {m p : ℝ}, 1 < m → 0 < p → p < 1 → _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.geomEntropy p ≤ Real.log m →
+       ∀ {q : ℝ}, 1 < q → 1 < _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor m p q) ∧
+     (∀ {q : ℝ}, 1 < q → 1 < _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor 5 (1 / 2) q)) ∧
+    (∀ (v_min N : ℕ), 1 ≤ N →
+      ∃ f : ZMod (3 ^ N) → ℝ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroR N f ∧ (∑ x : ZMod (3 ^ N), |f x| = 1) ∧
+        (3 : ℝ)⁻¹ * ∑ y : ZMod (3 ^ (N + 1)), |_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLR v_min N f y| =
+          (1 - (1 / 4 : ℝ) ^ (2 * 3 ^ (N - 1))) /
+            (1 + (1 / 4 : ℝ) ^ (3 ^ (N - 1)) + (1 / 4 : ℝ) ^ (2 * 3 ^ (N - 1))) ∧
+        1 - 2 * (1 / 4 : ℝ) ^ (3 ^ (N - 1)) <
+          (3 : ℝ)⁻¹ * ∑ y : ZMod (3 ^ (N + 1)), |_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLR v_min N f y|) ∧
+    ((∀ (v_min N : ℕ) (f : ZMod (3 ^ N) → ℂ) (k : ZMod (3 ^ (N + 1))),
+        _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) k =
+          (1 - (1 / 4 : ℂ) ^ (3 ^ N))⁻¹ *
+            ∑ s ∈ Finset.range (2 * 3 ^ N),
+              (1 / 2 : ℂ) ^ (s + 1) *
+                _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.char3 (N + 1) (-(k * _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.inv2Z (N + 1) ^ (v_min + s))) *
+                _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f ((((k * _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.inv2Z (N + 1) ^ (v_min + s)).val : ℕ) : ZMod (3 ^ N)))) ∧
+     (∀ (v_min N : ℕ), 1 ≤ N →
+        ∃ f : ZMod (3 ^ N) → ℂ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC N f ∧
+          (∀ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ≤ 1) ∧
+          (∃ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ = 1) ∧
+          1 - 2 * (1 / 4 : ℝ) ^ (3 ^ (N - 1)) ≤
+            ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) ((2 : ZMod (3 ^ (N + 1))) ^ v_min)‖) ∧
+     (∀ (v_min N : ℕ), 4 ≤ N →
+        ∃ f : ZMod (3 ^ N) → ℂ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC N f ∧
+          (0 < ∑ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ^ (4 : ℕ)) ∧
+          (101 / 100 : ℝ) * (∑ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ^ (4 : ℕ)) <
+            ∑ k : ZMod (3 ^ (N + 1)), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) k‖ ^ (4 : ℕ)) ∧
+     (∀ {q' : ℝ}, 2 < q' →
+        ∃ N₀ : ℕ, ∀ (N : ℕ), N₀ ≤ N → ∀ (v_min : ℕ),
+          ∃ f : ZMod (3 ^ N) → ℂ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC N f ∧
+            (0 < ∑ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ^ q') ∧
+            (∑ m : ZMod (3 ^ N), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ^ q') <
+              ∑ k : ZMod (3 ^ (N + 1)), ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) k‖ ^ q')) ∧
+    ((∀ {α : ℝ}, 0 < α → ∀ (v_min : ℕ) (B : ℝ),
+        ∃ N₀ : ℕ, ∀ (N : ℕ), N₀ ≤ N →
+          ∃ f : ZMod (3 ^ N) → ℂ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC N f ∧
+            (∀ m : ZMod (3 ^ N), m.val % 3 ≠ 0 → ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ≤ _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.leeDist N m ^ α) ∧
+            ∃ k : ZMod (3 ^ (N + 1)), k.val % 3 ≠ 0 ∧
+              B * _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.leeDist (N + 1) k ^ α < ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) k‖) ∧
+     (∀ {α : ℝ}, α < 0 → ∀ (v_min : ℕ) (B : ℝ),
+        ∃ N₀ : ℕ, ∀ (N : ℕ), N₀ ≤ N →
+          ∃ f : ZMod (3 ^ N) → ℂ, _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC N f ∧
+            (∀ m : ZMod (3 ^ N), m.val % 3 ≠ 0 → ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 N f m‖ ≤ _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.leeDist N m ^ α) ∧
+            ∃ k : ZMod (3 ^ (N + 1)), k.val % 3 ≠ 0 ∧
+              B * _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.leeDist (N + 1) k ^ α < ‖_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3 (N + 1) (_root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC v_min N f) k‖) ∧
+     (∀ {α : ℝ}, 0 < α → 1 < _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.cramerPhaseWallG 0 α) ∧
+     (∀ {α : ℝ}, 0 < α → α < 1 → _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.cramerPhaseWallG 1 α < 1) ∧
+     (∀ (v_min : ℕ), 2 ≤ v_min → ∀ {α : ℝ}, 0 < α → _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.cramerPhaseWallG v_min α < 1) ∧
+     ((1 : ℝ) < Real.log 3 / Real.log 2 ∧ Real.log 3 / Real.log 2 < (2 : ℝ))) :=
+  _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.wall_one_three_phase_boxlq_barrier_thirty_fourier_phased_shift_and_barriers_thirty_one_thirty_three_master
+
+#print axioms verify590_wall_one_three_phase_boxlq_barriers_30_31_33_raw
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.boxLqFactor
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.geomEntropy
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.universal_three_phase_mp_boxlq_regularity_diagram
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.t4Map
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.liftER
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.resolventFR
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLR
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroR
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.inv2Z
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.formal_barrier_thirty_exact_l1_shell_dipole_norm_and_v_min_shift
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.char3
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.dft3
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.idft3
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.liftEC
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.resolventFC
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.syrStepLC
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.isShellZeroC
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.exact_three_adic_fourier_phased_shift_operator_law
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.formal_barrier_thirty_one_three_adic_fourier_linf_and_lq_blowup
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.leeDist
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.cramerPhaseWallG
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.formal_barrier_thirty_three_weighted_fourier_wraparound_blowup_and_cramer_phase_wall
+#print axioms _root_.WallOneThreePhaseBoxLqAndThreeAdicFourierBarriers.wall_one_three_phase_boxlq_barrier_thirty_fourier_phased_shift_and_barriers_thirty_one_thirty_three_master
+
+
+/-!
+## 591. `UniversalParametricZeroRunCollapseGlobalBitRunsPopcountAndMersenneQEntropyZeroPNT` (Phase 25 Pillar 2 Milestone Wave 31: Universal Parametric `(3 + 1/M)^k` Internal `0`-Run Collapse [`3^k · 2^{z₀} < 10^k`, `7^k · 2^{z₀} < 2 · 22^k`, `27^k · 2^{z₀} < 3 · 82^k ≈ 1.6027 k`], Shattered Global `bitRuns` [`x_j < 2^k · 10^{k(R - 1)}`, `82/9`] & `popcount` [`4^k x_j < 8 · 9^k` for `popcount = 2`, `10/3`, `82/27`] Exclusions Across ALL Odd `q ≥ 3` & Fermat-`q`, Universal Mersenne-`q` Trailing-Zero Entropy `2^{s k} (2^a)^{s - 1} < 2^{s^2 - s + 1} (2^s - 1)^{s k}`, & Mandatory Triple Falsification [`3x - 1`, `5x + 1`, `ℤ_{(2)}`], ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify591_universal_parametric_zero_run_global_bitruns_popcount_mersenne_raw :
+    (∀ {M T k z₀ A₀ B₀ : ℕ} {x v : ℕ → ℕ},
+      3 ≤ M → (∀ a < M, a % 2 = 1 → ∃ t ≤ T, _root_.UniversalNineFourthsAndAllOddQEntropy.posQLowerOrbit 3 a t = 1) →
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k → 0 < A₀ → A₀ % 2 = 1 → 0 < B₀ →
+      x j = A₀ + 2 ^ (_root_.UniversalNineFourthsAndAllOddQEntropy.bitLen A₀ + z₀) * B₀ →
+      9 ^ T * M ^ k * 2 ^ z₀ < 10 ^ T * (3 * M + 1) ^ k) ∧
+    (∀ {k z₀ A₀ B₀ : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k → 0 < A₀ → A₀ % 2 = 1 → 0 < B₀ →
+      x j = A₀ + 2 ^ (_root_.UniversalNineFourthsAndAllOddQEntropy.bitLen A₀ + z₀) * B₀ →
+      3 ^ k * 2 ^ z₀ < 10 ^ k ∧ 9 ^ 7 * 27 ^ k * 2 ^ z₀ < 10 ^ 7 * 82 ^ k ∧ 27 ^ k * 2 ^ z₀ < 3 * 82 ^ k) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k →
+      x j < 2 ^ k * 10 ^ (k * (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns (x j) - 1)) ∧
+      9 ^ (k * (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns (x j) - 1)) * x j < 2 ^ k * (3 * 82 ^ k) ^ (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns (x j) - 1) ∧
+      (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount (x j) = 2 → 4 ^ k * x j < 8 * 9 ^ k) ∧
+      27 ^ (k * (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount (x j) - 2)) * 4 ^ k * x j < 8 * 9 ^ k * (6 * 82 ^ k) ^ (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount (x j) - 2)) ∧
+    (∀ {q k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → q % 2 = 1 → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → x j < q ^ (k * _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns (x j)) * (q + 1) ^ (k * (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns (x j) - 1))) ∧
+    (∀ {s k : ℕ} {x v : ℕ → ℕ},
+      2 ≤ s → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain (2 ^ s - 1) x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ j ≤ k, _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x j - 1) ≤ s * k - 1 ∧
+        (_root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x j - 1) % s = 0 → 2 ^ (s * k) * (2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x j - 1)) ^ (s - 1) < (2 ^ s - 1) ^ (s * k)) ∧
+        2 ^ (s * k) * (2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x j - 1)) ^ (s - 1) < 2 ^ (s ^ 2 - s + 1) * (2 ^ s - 1) ^ (s * k)) :=
+  ⟨fun {_ _ _ _ _ _ _ _} hM hr hk hc hcyc hn {_} hj hAp hAo hBp hx =>
+     _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_parametric_zero_run_entropy hM hr hk hc hcyc hn hj hAp hAo hBp hx,
+   fun {_ _ _ _ _ _} hk hc hcyc hn {_} hj hAp hAo hBp hx =>
+     ⟨_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_ten_thirds_entropy hk hc hcyc hn hj hAp hAo hBp hx,
+      (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_eighty_two_twenty_sevenths_entropy hk hc hcyc hn hj hAp hAo hBp hx).1,
+      (_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_eighty_two_twenty_sevenths_entropy hk hc hcyc hn hj hAp hAo hBp hx).2⟩,
+   fun {_ _ _} hk hc hcyc hn {_} hj =>
+     ⟨_root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_bitRuns_ten_pow_k_exclusion hk hc hcyc hn hj,
+      _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_bitRuns_eighty_two_ninths_exclusion hk hc hcyc hn hj,
+      fun hp2 => _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_popcount_two_nine_fourths_exclusion hk hc hcyc hn hj hp2,
+      _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_popcount_eighty_two_twenty_sevenths_exclusion hk hc hcyc hn hj⟩,
+   fun {_ _ _ _} hq hqo hk hc hcyc {_} hj =>
+     _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.all_odd_q_plus_cycle_bitRuns_exclusion hq hqo hk hc hcyc hj,
+   fun {_ _ _ _} hs hk hc hcyc hn =>
+     _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.mersenne_q_cycle_trailing_zero_entropy hs hk hc hcyc hn⟩
+
+#print axioms verify591_universal_parametric_zero_run_global_bitruns_popcount_mersenne_raw
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitLen_one
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitLen_shift_add
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitLen_two_pow_sub_one
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcountAux
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_zero
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_one
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_pos_rec
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_shift_add
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_eq_zero_iff
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_eq_one_of_odd
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_ge_two_of_odd_gt_one
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_eq_two_of_odd
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.popcount_peel_top_bit
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRunsAux
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns_zero
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns_one
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns_pos_rec
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns_pos_of_pos
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.bitRuns_mul_two_pow
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.odd_bitRuns_peel_top
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_parametric_zero_run_entropy
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_ten_thirds_entropy
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_twenty_two_sevenths_entropy
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_internal_zero_run_eighty_two_twenty_sevenths_entropy
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.odd_bitRuns_master_bound
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.odd_popcount_master_bound
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_bitRuns_ten_pow_k_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_bitRuns_eighty_two_ninths_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_popcount_two_nine_fourths_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_popcount_ten_thirds_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.collatz_cycle_popcount_eighty_two_twenty_sevenths_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.all_odd_q_plus_cycle_bitRuns_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.fermat_q_plus_cycle_bitRuns_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.all_odd_q_plus_cycle_popcount_exclusion
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.q_syr_plus_step_upper
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.mersenne_q_cycle_trailing_zero_entropy
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.falsification_three_x_minus_one_breaks_bitRuns_ten_pow_k
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.falsification_five_x_plus_one_all_three_cycles_global_bounds
+#print axioms _root_.UniversalParametricZeroRunCollapseAndGlobalEntropy.falsification_z2_rational_one_cycles_break_ten_thirds_zero_run
+
+
+/-!
+## 592. `UniversalZeroCensusTwoAdicPhiConjugacyHalfWeightSandwichUltrametricAndOrderLockZeroPNT` (Phase 25 Pillar 2 Wave 30: `100%` ZERO-CENSUS Pure `ℕ / ℤ / ℚ` Algebraic Number Theory — Exact `2`-Adic `Φ` Conjugacy & `1`-Basin Integrality, Cycle-Invariant Exact Order Lock `ord_{d_cyc}(2) = S` & `1`-Circuit Lowest-Terms `Φ`, BRAND-NEW Universal `-1 ∈ ⟨2⟩ (mod q)` Half-Weight Complement Theorem `q ∣ 2^h + 1 ⇒ S = 2K` Killing Infinite Forbidden Denominator Families [`103 ≤ den(Φ)`, `37 ≤ den(3·Φ)`], Double-Divisibility Sandwich × `Φ` Coupling & All-Prime `p ∤ 3^K - 2^K ⇒ v_p(G) = v_p(2^{g_d} - 1)`, Exact `2`-Adic Ultrametric Valley-Quotient Rigidity `v_2(|x_i - x_j|) = v_2(|M_i - M_j|) ≤ S - 3` & `G · 2^{v_2} ∣ |x_i - x_j|`, & 7-Witness Brutal Double Falsification, ZERO `ℝ`, ZERO Baker, ZERO Census, ZERO PNT)
+-/
+
+theorem verify592_universal_zero_census_phi_half_weight_sandwich_ultrametric_raw :
+    (∀ b : Bool, ∀ bs : List Bool,
+      _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiWordW30 (b :: bs) = (if b then (1 : ℚ) else 0) + 2 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiWordW30 (bs ++ [b])) ∧
+    (∀ L n : ℕ, 1 ≤ n → _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.compTW30^[L] n = 1 →
+      -3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiBasinW30 L n = (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.fBasinNatW30 L n : ℚ) ∧ 1 ≤ _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.fBasinNatW30 L n) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.MCircuitW30 m),
+      ((∀ i j : Fin m, i ≠ j → c.x i ≠ c.x j) →
+        orderOf (2 : ZMod (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30 c).den) = _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumSW30 c) ∧
+      (∀ h : ℕ, 1 ≤ h → ¬((_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30 c).den ∣ 2 ^ h + 1)) ∧
+      (∀ p k : ℕ, p.Prime → (p % 8 = 3 ∨ p % 8 = 5) → 1 ≤ k → (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30 c).den ≠ p ^ k) ∧
+      103 ≤ (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30 c).den ∧
+      37 ≤ (3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30 c).den) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.MCircuitW30 m),
+      _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30 (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordW30 c) % _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitValleyGcdW30 c =
+        (2 ^ (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumAW30 c) - 1) % _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitValleyGcdW30 c ∧
+      (∀ p : ℕ, p.Prime → 3 ≤ p → ¬(p ∣ 3 ^ (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumAW30 c) - 2 ^ (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumAW30 c)) →
+        (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitValleyGcdW30 c).factorization p = (2 ^ (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitGcdDW30 c) - 1).factorization p)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.MCircuitW30 m) (i j : Fin m), c.x i ≠ c.x j →
+      (Int.natAbs ((c.x i : ℤ) - c.x j)).factorization 2 =
+        (Int.natAbs ((_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30 (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordAtW30 c i) : ℤ) -
+          _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30 (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordAtW30 c j))).factorization 2 ∧
+      (Int.natAbs ((c.x i : ℤ) - c.x j)).factorization 2 ≤ _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumSW30 c - 3 ∧
+      _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitValleyGcdW30 c *
+        2 ^ ((Int.natAbs ((_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30 (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordAtW30 c i) : ℤ) -
+          _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30 (_root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordAtW30 c j))).factorization 2) ∣
+        Int.natAbs ((c.x i : ℤ) - c.x j)) ∧
+    (∃ c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.NegMCircuitW30 1, 3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiNegCircW30 c = -9 / 7) ∧
+    (∃ c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.Z2RationalMCircuitW30 1, 3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiZ2CircW30 c = -1 / 3 ∧ (3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiZ2CircW30 c).den = 3) ∧
+    (∃ c : _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.Z2RationalMCircuitW30 2, 19 < c.w 0 ∧ 3 * _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiZ2CircW30 c = -11 / 17) :=
+  _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phase25_pillar2_wave30_zero_census_phi_half_weight_sandwich_ultrametric_master
+
+#print axioms verify592_universal_zero_census_phi_half_weight_sandwich_ultrametric_raw
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.nextIdxW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.rotIdxW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.MCircuitW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.Z2RationalMCircuitW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.NegMCircuitW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumAW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumDW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitSumSW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.valleyQuotW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitGcdAW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitGcdDW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitValleyGcdW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.compTW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiBasinW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.fBasinNatW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordValW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordCountW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordStepW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.natToBitsW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wordComplW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.rot1WordW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiWordW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.blockWordW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.rotCircW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.circuitWordAtW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiCircW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiZ2CircW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phiNegCircW30
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.universal_two_adic_phi_conjugacy_cycle_invariant_order_lock_and_one_circuit_laws
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.universal_neg_one_in_pow2_half_weight_theorem_and_phi_denominator_obstructions
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.universal_double_divisibility_sandwich_phi_coupling_and_all_prime_ord32_dichotomy
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.universal_two_adic_ultrametric_valley_quotient_rigidity_and_lcp_bound
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.wave30_mandatory_double_falsification
+#print axioms _root_.UniversalZeroCensusTwoAdicPhiHalfWeightSandwichUltrametric.phase25_pillar2_wave30_zero_census_phi_half_weight_sandwich_ultrametric_master
+
+
+/-!
+## 593. `UniversalSignedWNAFGapCollapseAndRationalTwoAdicCycleRepulsionZeroPNT` (Phase 25 Pillar 2 Milestone Wave 32: Universal Signed-Chunk & All-Width `w`-NAF [`∀ w ≥ 2`] Gap Collapse Shattering `2k + 1` Down to `log₂ 3` [`A₀ < 0`] / `1.6027 k` [`82/27`] + Canonical NAF Bottom Gap `1.000 k / 1.170 k` + Sparse-Cycle Exclusions, Universal `2`-Adic Repulsion Theorem from EVERY Positive `ℤ_{(2)}` Rational `K₀`-Cycle `r₀ / (2^{S₀} - q^{K₀})` [Sub-`k` `0.8774 k` from `1/5`, `0.7800 k` from `1/13`, `0.9749 k` from `5/23`, `1.1699 k` from `5/7`], & Mandatory Triple Falsification [`3x - 1`, `5x + 1`, `ℤ_{(2)}`], ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify593_universal_signed_wnaf_gap_collapse_and_rational_repulsion_raw :
+    (∀ {q k b₀ g B₀ : ℕ} {A₀ : ℤ} {x v : ℕ → ℕ},
+      3 ≤ q → q % 2 = 1 → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 ≤ b₀ → A₀ % 2 ≠ 0 → A₀.natAbs < 2 ^ b₀ → 0 < B₀ →
+      (x j : ℤ) = A₀ + (2 : ℤ) ^ (b₀ + g) * (B₀ : ℤ) →
+      (A₀ < 0 → 2 ^ g < q ^ k) ∧ 2 ^ g < (q + 1) ^ k) ∧
+    (∀ {w k : ℕ} {x v : ℕ → ℕ} {L₁ L₂ : List (ℕ × ℤ)},
+      2 ≤ w → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k → (h₁ : L₁ ≠ []) → (h₂ : L₂ ≠ []) →
+      _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.IsWNAF w (L₁ ++ L₂) → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF (L₁ ++ L₂) = (x j : ℤ) →
+      3 ^ k * 2 ^ ((L₂.head h₂).1 - (L₁.getLast h₁).1) < 2 ^ (w - 1) * 10 ^ k ∧
+      27 ^ k * 2 ^ ((L₂.head h₂).1 - (L₁.getLast h₁).1) < 3 * 2 ^ (w - 1) * 82 ^ k ∧
+      (_root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF L₁ < 0 → 2 ^ ((L₂.head h₂).1 - (L₁.getLast h₁).1) < 2 ^ (w - 1) * 3 ^ k)) ∧
+    (∀ {k p₀ p₁ : ℕ} {d₀ d₁ : ℤ} {rest : List (ℕ × ℤ)} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.IsWNAF 2 ((p₀, d₀) :: (p₁, d₁) :: rest) →
+      _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF ((p₀, d₀) :: (p₁, d₁) :: rest) = (x j : ℤ) →
+      p₀ = 0 ∧ (d₀ = -1 → p₁ ≤ k) ∧ 4 ^ k * 2 ^ p₁ < 4 * 9 ^ k) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ} {L : List (ℕ × ℤ)},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ i ≤ k, 1 < x i) →
+      ∀ {j : ℕ}, j ≤ k → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.IsWNAF 2 L → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF L = (x j : ℤ) →
+      2 ≤ L.length ∧
+      3 ^ (k * (L.length - 2)) * 4 ^ k * x j < 8 * 9 ^ k * (2 * 10 ^ k) ^ (L.length - 2) ∧
+      27 ^ (k * (L.length - 2)) * 4 ^ k * x j < 8 * 9 ^ k * (6 * 82 ^ k) ^ (L.length - 2)) ∧
+    (∀ {q K₀ d R k : ℕ} {r w x v : ℕ → ℕ},
+      3 ≤ q → q % 2 = 1 → 1 ≤ K₀ → d % 2 = 1 → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.RationalQCycle q K₀ d r w →
+      K₀ < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ → 1 ≤ R → (∀ i < K₀, r i ≤ R) →
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 → ∀ {j : ℕ}, j ≤ k → d * x j ≠ r 0 →
+      let S₀ := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((d * x j : ℤ) - (r 0 : ℤ)).natAbs
+      2 ^ (S₀ * k) * (2 ^ a) ^ (S₀ - K₀) <
+        R ^ (S₀ - K₀) * 2 ^ (S₀ * (S₀ - K₀)) * (r 0 + d + 1) ^ S₀ * q ^ (S₀ * k)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → ∀ {j : ℕ}, j ≤ k →
+      8 ^ k * 4 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (5 * x j - 1) < 21952 * 27 ^ k) :=
+  ⟨fun {_ _ _ _ _ _ _ _} hq hqo hk hc hcyc {_} hj hb hAo hAa hBp hx =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.all_odd_q_plus_cycle_signed_gap_collapse hq hqo hk hc hcyc hj hb hAo hAa hBp hx,
+   fun {_ _ _ _ _ _} hw hk hc hcyc hn {_} hj h₁ h₂ hW he =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_wnaf_adjacent_gap_collapse hw hk hc hcyc hn hj h₁ h₂ hW he,
+   fun {_ _ _ _ _ _ _ _} hk hc hcyc hn {_} hj hW he =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_canonical_naf_bottom_gap_nine_fourths hk hc hcyc hn hj hW he,
+   fun {_ _ _ _} hk hc hcyc hn {_} hj hW he =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_canonical_naf_sparse_exclusion hk hc hcyc hn hj hW he,
+   fun {_ _ _ _ _ _ _ _ _} hq hqo hK hd hrc hS hR1 hR hk hc hcyc {_} hj hne =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.universal_rational_cycle_two_adic_repulsion hq hqo hK hd hrc hS hR1 hR hk hc hcyc hj hne,
+   fun {_ _ _} hk hc hcyc {_} hj =>
+     _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_repulsion_from_one_fifth hk hc hcyc hj⟩
+
+#print axioms verify593_universal_signed_wnaf_gap_collapse_and_rational_repulsion_raw
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.all_odd_q_plus_cycle_signed_gap_collapse
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_signed_gap_parametric_collapse
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_signed_gap_ten_thirds_and_eighty_two_twenty_sevenths
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.IsWNAF
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.shiftWNAF
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF_append
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.evalWNAF_bounds_and_sign
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_wnaf_adjacent_gap_collapse
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_canonical_naf_bottom_gap_nine_fourths
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.wnaf_sparse_master_bound
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.canonical_naf_sparse_master_bound
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_canonical_naf_sparse_exclusion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.all_odd_q_and_collatz_all_width_wnaf_sparse_exclusion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_all_width_wnaf_sparse_exclusion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.RationalQCycle
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.universal_rational_cycle_two_adic_repulsion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.universal_rational_one_cycle_two_adic_repulsion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_repulsion_from_one_fifth
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_repulsion_from_one_thirteenth
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_repulsion_from_five_sevenths
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.collatz_cycle_repulsion_from_five_twenty_thirds
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.falsification_three_x_minus_one_breaks_canonical_naf_bottom_gap
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.falsification_five_x_plus_one_genuine_cycles_wnaf_and_repulsion
+#print axioms _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.falsification_z2_rational_cycles_exact_certificates
+
+
+/-!
+## 594. `UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge` (Phase 25 Pillar 3 Batch 26: Formal Barrier #32 Grand Universal Krasikov–Lagarias Collapse Double-Sided `IFF` on `mod (2^b · 3^k · M)` × `#odd mod L`, Formal Barrier #34 Exact `F`-Tree Linearization + `2^{L-1} < F(x) ≤ 2^L` Sandwich + Deterministic Fibonacci `π_F(2^M) ≤ 6 · (2^M)^{7/10}` Ceiling, Formal Barrier #36 Universal Nonlinear / `L^p` / Cauchy–Schwarz Fixed-`3^k` Collapse via Power-Law Solutions `F_v(x) = p_v x^γ`, ZERO-SOLVER Analytic Exponential Wall-1 `⇒` Wall-2 `L^q` Bridge [`⟨g_k, p⟩ == 1`, `mod 9` CS Gap, `3`-Term Hölder `κ_q(p) ≥ (E[g_k^{-s}])^{-(q-1)}`, `q_2(γ) < 1 ↔ γ ∈ (1/2, 1)`], `6`-Line Harmonic-Mean Contraction All-`k` `L^q` Bridge `κ_q(p) ≥ (c_min / Φ_L)^{q-1} (ρ^{-(q-1)})^{k-L}`, & Exact `m < 4` vs `m > 4` Uniform-Equilibrium Bifurcation Falsification [`m = 3` Unique vs `5x + 1, 7x + 1`])
+-/
+
+theorem verify594_universal_grand_kl_collapse_nonlinear_barrier_wall1_to_wall2_lq_bridge_raw :
+    (∀ (b k M L d : ℕ) [NeZero M] [NeZero L],
+      1 ≤ k → Nat.Coprime M 6 → ∀ {w2 w32 lam : ℝ}, 0 ≤ w2 → 0 ≤ w32 →
+      ((∃ c : ℕ × ZMod (2 ^ b) × ZMod M × ZMod L → ℝ,
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, ∀ x v l, 0 < c (u, x, v, l)) ∧
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, ∀ x v l, lam * c (u, x, v, l) ≤ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3BML b k M L w2 w32)^[d] c (u, x, v, l))) ↔
+        (∃ C : ℕ → ℝ,
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, 0 < C u) ∧
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, lam * C u ≤ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3 k w2 w32)^[d] C u))) ∧
+      ((∃ c : ℕ × ZMod (2 ^ b) × ZMod M × ZMod L → ℝ,
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, ∀ x v l, 0 < c (u, x, v, l)) ∧
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, ∀ x v l, (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3BML b k M L w2 w32)^[d] c (u, x, v, l) ≤ lam * c (u, x, v, l))) ↔
+        (∃ C : ℕ → ℝ,
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, 0 < C u) ∧
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3 k w2 w32)^[d] C u ≤ lam * C u)))) ∧
+    (∀ M : ℕ,
+      let Fset := (Finset.range (M + 1)).biUnion _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.depthShell
+      (∀ x L, 1 ≤ x → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.ReachesOneIn x L → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.collatzF x L ≤ (2 : ℤ) ^ M → x ∈ Fset) ∧
+      ((Fset.card : ℝ) ≤ 6 * ((2 : ℝ) ^ M) ^ ((7 : ℝ) / 10))) ∧
+    (∀ (k : ℕ) (γ : ℝ) (p : ℕ → ℝ), 2 ≤ k → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+      ∀ x : ℝ, 0 < x →
+        let F : ℕ → ℝ → ℝ := fun v y => p v * y ^ γ
+        (∑ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, F v x = x ^ γ) ∧
+        (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, 0 ≤ F v x - F (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 k v) (x / 2)) ∧
+        (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3 k,
+          ∑ j ∈ Finset.range 3,
+            (F (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddLift3 k u j) x - F (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 k (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddLift3 k u j)) (x / 2)) =
+              F u ((3 / 2 : ℝ) * x))) ∧
+    ((∀ (k : ℕ) (γ q s : ℝ) (p : ℕ → ℝ), 2 ≤ k → 1 < q → 0 < s → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+        (((1 : ℝ) / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k).card : ℝ)) * ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k, (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec k γ u) ^ (-s)) ^ (-(q - 1)) ≤
+          _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p) ∧
+      (∀ (k : ℕ) (γ : ℝ) (p : ℕ → ℝ), 2 ≤ k → 0 < γ → γ < 1 → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+        1 < 1 + (9 / 2 : ℝ) * ((1 / 3 : ℝ) - (((2 : ℝ) / 3) ^ γ - (3 : ℝ) ^ (-γ))) ^ 2 ∧
+        1 + (9 / 2 : ℝ) * ((1 / 3 : ℝ) - (((2 : ℝ) / 3) ^ γ - (3 : ℝ) ^ (-γ))) ^ 2 ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappa2 k p) ∧
+      (∀ γ : ℝ, _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.q2 γ < 1 ↔ (1 / 2 : ℝ) < γ ∧ γ < 1) ∧
+      (∀ {L : ℕ}, 2 ≤ L → ∀ (γ ρ cmin : ℝ), 0 < ρ → 0 < cmin →
+        ∀ {c θ : ℕ → ℝ},
+          (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, cmin ≤ c v) →
+          (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, ¬ (u % 9 = 2 ∨ u % 9 = 8) → θ u = 1) →
+          (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+            c (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 L v) * (θ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 L v)) ^ 2 * (2 : ℝ) ^ γ +
+              (1 / 3 : ℝ) * c (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.parentAct3 L v) * (1 - θ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.parentAct3 L v)) ^ 2 * ((2 : ℝ) / 3) ^ γ ≤
+              ρ * c v) →
+          let ΦL := (1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L).card : ℝ)) * ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, c u * (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec L γ u) ^ (-(1 : ℝ))
+          0 < ΦL ∧
+          ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+            (cmin / ΦL) ^ (q - 1) * (ρ ^ (-(q - 1))) ^ (k - L) ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    ((∀ γ : ℝ, 0 < γ → γ < 1 → 1 < _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.h3 γ) ∧
+      (∀ m : ℕ, 5 ≤ m → ∃ γu ∈ Set.Ioo (0 : ℝ) 1,
+        _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.hGen m γu = 1 ∧
+        ∀ k : ℕ, 2 ≤ k →
+          let p_unif : ℕ → ℝ := fun _ => (1 : ℝ) / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Um m k).card : ℝ)
+          _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasibleGen m k γu p_unif ∧ (∀ q : ℝ, 1 < q → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQGen m k q p_unif = 1)) ∧
+      (∃! γ5 : ℝ, γ5 ∈ Set.Ioo ((1 : ℝ) / 2) ((2 : ℝ) / 3) ∧ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.hGen 5 γ5 = 1) ∧
+      (∃! γ7 : ℝ, γ7 ∈ Set.Ioo ((1 : ℝ) / 3) ((1 : ℝ) / 2) ∧ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.hGen 7 γ7 = 1)) :=
+  _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.universal_grand_krasikov_collapse_nonlinear_barrier_and_analytic_wall1_to_wall2_lq_bridge_master
+
+#print axioms verify594_universal_grand_kl_collapse_nonlinear_barrier_wall1_to_wall2_lq_bridge_raw
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Um
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Act3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.halfModOdd
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.dbl3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddBase3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddLift3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.parentAct3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.klOp3BML
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.grand_universal_krasikov_lagarias_collapse_barrier32
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.collatzT
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.collatzBitVal
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.collatzF
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.ReachesOneIn
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.depthShell
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.phiGold
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.formal_barrier34_F_tree_distortion_and_deterministic_ceiling
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.formal_barrier36_nonlinear_fixed_3k_collapse
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.Tgamma
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.pushforward3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappa2
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.hGen
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.h3
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.q2
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.dualGrad
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.zero_solver_analytic_wall1_to_wall2_lq_bridge
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.harmonic_mean_contraction_all_k_lq_bridge
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.ActGen
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.oddLiftGen
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasibleGen
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQGen
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.exact_m_lt_4_vs_m_gt_4_uniform_equilibrium_bifurcation
+#print axioms _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.universal_grand_krasikov_collapse_nonlinear_barrier_and_analytic_wall1_to_wall2_lq_bridge_master
+
+
+/-!
+## 595. `UniversalNegativeRationalCycleRepulsionAndDualQXPlusMinusOneTwoAdicTheoryZeroPNT` (Phase 25 Pillar 2 Milestone Wave 33: Complete Universal Negative `ℤ_{(2)}` `K₀`-Cycle `2`-Adic Repulsion [`2^{S₀} < q^{K₀}`], Unimprovable Zero-Constant `twoVal((q - 2^v) x_j + 1) ≤ v · k` [Double Exact Equality on `5x + 1 {1, 3}` & `{13, 33, 83}`], Concrete `3x + 1` Sub-`log₂ 3` Repulsion from `{-5, -7}` [`1.500 k`], `{-17..-91}` [`1.5714 k`], & `-19/11` [`1.3333 k`], Complete Dual `q x - 1` Repulsion Theory [`exact` at `x = 5` in `3x - 1`, `8^k · 4^{v_2(5 x_j + 1)} < 64 · 27^k` at `-1/5`], Grand Pure-`ℕ` Two-Sided `2^{S₀} ≷ q^{K₀}` Slope Dichotomy, & Mandatory Triple Falsification, ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify595_universal_negative_rational_repulsion_and_dual_qx_raw :
+    (∀ {q K₀ d R k : ℕ} {r w x v : ℕ → ℕ},
+      q % 2 = 1 → 1 ≤ K₀ → 0 < d → d % 2 = 1 → _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQMinusCycle q K₀ d r w →
+      1 ≤ R → (∀ i < K₀, r i ≤ R) → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k →
+      let S₀ := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (d * x j + r 0)
+      (K₀ ∣ k → K₀ * a ≤ S₀ * k) ∧ 2 ^ (K₀ * a) ≤ R ^ K₀ * 2 ^ (K₀ * S₀) * 2 ^ (S₀ * k)) ∧
+    (∀ {q v k : ℕ} {x u : ℕ → ℕ},
+      q % 2 = 1 → 1 ≤ v → 2 ^ v < q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x u k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((q - 2 ^ v) * x j + 1) ≤ v * k) ∧
+    (∀ {q K₀ d R k : ℕ} {r w x v : ℕ → ℕ},
+      q % 2 = 1 → 1 ≤ K₀ → d % 2 = 1 → _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQMinusCycle q K₀ d r w →
+      1 ≤ R → (∀ i < K₀, r i ≤ R) → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrMinusChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → d * x j ≠ r 0 →
+      let S₀ := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((d * x j : ℤ) - (r 0 : ℤ)).natAbs
+      (K₀ ∣ k → r 0 < d * x j → K₀ * _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (d * x j - r 0) ≤ S₀ * k) ∧
+      2 ^ (K₀ * a) ≤ R ^ K₀ * 2 ^ (K₀ * S₀) * 2 ^ (S₀ * k)) ∧
+    (∀ {q K₀ d R k : ℕ} {r w x v : ℕ → ℕ},
+      3 ≤ q → q % 2 = 1 → 1 ≤ K₀ → 0 < d → d % 2 = 1 → _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQPlusCycle q K₀ d r w →
+      K₀ < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ → 1 ≤ R → (∀ i < K₀, r i ≤ R) →
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrMinusChain q x v k → x k = x 0 → ∀ {j : ℕ}, j ≤ k →
+      let S₀ := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (d * x j + r 0)
+      2 ^ (S₀ * k) * (2 ^ a) ^ (S₀ - K₀) < R ^ (S₀ - K₀) * 2 ^ (S₀ * (S₀ - K₀)) * q ^ (S₀ * k)) ∧
+    (∀ {q K₀ d : ℕ} {r w : ℕ → ℕ},
+      3 ≤ q → 1 ≤ K₀ → 0 < d → _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQMinusCycle q K₀ d r w → 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ < q ^ K₀) ∧
+    (∀ {q K₀ d : ℕ} {r w : ℕ → ℕ},
+      3 ≤ q → 1 ≤ K₀ → 0 < d → _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQPlusCycle q K₀ d r w →
+      q ^ K₀ < 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ ∧ K₀ < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ ∧
+      q ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ < 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ * q ^ (_root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ - K₀)) :=
+  ⟨fun {_ _ _ _ _ _ _ _ _} hqo hK hdp hdo hrc hR1 hR hk hc hcyc {_} hj =>
+     _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_negative_rational_cycle_two_adic_repulsion hqo hK hdp hdo hrc hR1 hR hk hc hcyc hj,
+   fun {_ _ _ _ _} hqo hv h2v hk hc hcyc {_} hj =>
+     _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_q_minus_two_pow_v_zero_constant_repulsion hqo hv h2v hk hc hcyc hj,
+   fun {_ _ _ _ _ _ _ _ _} hqo hK hdo hrc hR1 hR hk hc hcyc {_} hj hne =>
+     _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_qx_minus_positive_rational_repulsion hqo hK hdo hrc hR1 hR hk hc hcyc hj hne,
+   fun {_ _ _ _ _ _ _ _ _} hq hqo hK hdp hdo hrc hS hR1 hR hk hc hcyc {_} hj =>
+     _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_qx_minus_negative_rational_repulsion hq hqo hK hdp hdo hrc hS hR1 hR hk hc hcyc hj,
+   fun {_ _ _ _ _} hq hK hdp hrc => _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.rationalQMinusCycle_two_pow_lt_q_pow hq hK hdp hrc,
+   fun {_ _ _ _ _} hq hK hdp hrc => _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.rationalQPlusCycle_q_pow_lt_two_pow hq hK hdp hrc⟩
+
+#print axioms verify595_universal_negative_rational_repulsion_and_dual_qx_raw
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQMinusCycle
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.RationalQPlusCycle
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_negative_rational_cycle_two_adic_repulsion
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_q_minus_two_pow_v_zero_constant_repulsion
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.collatz_cycle_repulsion_from_neg_five_and_neg_seven
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.collatz_cycle_repulsion_from_neg_seventeen_cycle
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.collatz_cycle_repulsion_from_neg_nineteen_elevenths
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.q_syr_minus_step_upper
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_qx_minus_positive_rational_repulsion
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_qx_minus_q_minus_two_pow_v_repulsion
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.universal_qx_minus_negative_rational_repulsion
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.collatz_minus_cycle_repulsion_from_neg_one_fifth
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.rationalQMinusCycle_two_pow_lt_q_pow
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.rationalQPlusCycle_q_pow_lt_two_pow
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.falsification_three_x_minus_one_dual_sharpness_and_separation
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.falsification_five_x_plus_one_double_exact_equality_sharpness
+#print axioms _root_.UniversalNegativeRationalRepulsionAndDualQXTheory.falsification_negative_rational_cycles_exact_certificates
+
+
+/-!
+## 596. `UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonholeAndPrimeOrderLockZeroPNT` (Phase 25 Pillar 2 Wave 31: `100%` ZERO-CENSUS Pure `ℕ / ℤ / ℚ` Algebraic Number Theory — Sharp `4 B < 3 K` Excess-Ratio, Distinct-`a` Constant-Drop Collision & `a_min`-Shifted `2`-Adic Pigeonhole, `gcd(D, 2^S - 1)` Prime-Order Lock, `8`-Line ALL-`m`/ALL-`K` `{2, 3}`-Smooth All-Valley Exclusion, COMPLETE ZERO-EXCEPTION ALL-`m`/ALL-`K`/ALL-PRIME `{2, 3, p}`-Smooth [`p^2 ∤ x_j + 1`] Valley Exclusion for EVERY Prime `p ≡ 5, 7 (mod 8)` [Half of All Odd Primes!], & 6-Witness Brutal Double Falsification [`65/47`, `7/23`, `13/35`, `3x - 1 {5, 7}`, `3x - 1 {17..91}`], ZERO `ℝ`, ZERO Baker, ZERO Census, ZERO PNT)
+-/
+
+theorem verify596_universal_zero_census_smooth_valleys_sharp_ratio_pigeonhole_raw :
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.MCircuitW31 m),
+      4 * _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumDW31 c < 3 * _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumAW31 c ∧
+      (3 ≤ m → (∀ j : Fin m, c.d j = 1) →
+        ∃ i j : Fin m, i ≠ j ∧ c.a i = c.a j ∧
+          (c.x i ≠ c.x j → c.a i + 2 ≤ (Int.natAbs ((c.x i : ℤ) - c.x j)).factorization 2)) ∧
+      (2 ≤ m → (∀ i j : Fin m, i ≠ j → c.x i ≠ c.x j) →
+        let a_min := _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitMinAW31 c
+        let bonus := if ∀ j : Fin m, c.a j = a_min then 1 else 0
+        ∃ i j : Fin m, i ≠ j ∧
+          a_min + Nat.log 2 (m - 1) + bonus ≤ (Int.natAbs ((c.x i : ℤ) - c.x j)).factorization 2 ∧
+          a_min + Nat.log 2 (m - 1) + bonus + 3 ≤ _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumSW31 c) ∧
+      (∀ p : ℕ, p.Prime → p ∣ Nat.gcd (2 ^ (_root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumSW31 c) - 3 ^ (_root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumAW31 c))
+          (2 ^ (_root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumSW31 c) - 1) →
+        5 ≤ p ∧ orderOf (2 : ZMod p) ∣ _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumSW31 c ∧ orderOf (3 : ZMod p) ∣ _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumAW31 c)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.MCircuitW31 m),
+      ¬(∀ j : Fin m, ∃ e : ℕ, c.x j + 1 = 2 ^ (c.a j) * 3 ^ e)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.MCircuitW31 m) {p : ℕ}, p.Prime → (p % 8 = 5 ∨ p % 8 = 7) →
+      ¬(∀ j : Fin m, ∃ e ε : ℕ, ε ≤ 1 ∧ c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * p ^ ε)) ∧
+    (∃ c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.Z2RationalMCircuitW31 1, c.w 0 = 65 / 47 ∧ 4 * c.d 0 = 3 * c.a 0) ∧
+    (∃ c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.NegMCircuitW31 1, c.x 0 = 5 ∧ c.x 0 - 1 = 2 ^ (c.a 0) * 3 ^ 0) ∧
+    (∃ c : _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.NegMCircuitW31 2, c.x 0 = 17 ∧ c.x 1 = 41 ∧
+      (∀ j : Fin 2, ∃ e ε : ℕ, ε ≤ 1 ∧ c.x j - 1 = 2 ^ (c.a j) * 3 ^ e * 5 ^ ε)) :=
+  _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.phase25_pillar2_wave31_zero_census_smooth_valleys_sharp_ratio_pigeonhole_and_prime_order_lock_master
+
+#print axioms verify596_universal_zero_census_smooth_valleys_sharp_ratio_pigeonhole_raw
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.nextIdxW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.rotIdxW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.MCircuitW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.NegMCircuitW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.Z2RationalMCircuitW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.valleyQuotW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumAW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumDW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitSumSW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitGcdDW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitMinAW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.compTW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.blockWordW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.circuitWordW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.wordValW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.wordCountW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.wordStepW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.phiWordW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.phiCircW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.phiZ2CircW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.rotCircW31
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.universal_sharp_four_B_lt_three_K_distinct_a_pigeonhole_and_prime_order_lock
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.universal_zero_census_two_three_smooth_all_valley_exclusion
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.universal_zero_census_all_prime_five_seven_mod8_smooth_valley_exclusion
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.wave31_mandatory_double_falsification
+#print axioms _root_.UniversalZeroCensusSmoothValleyExclusionsSharpRatioPigeonhole.phase25_pillar2_wave31_zero_census_smooth_valleys_sharp_ratio_pigeonhole_and_prime_order_lock_master
+
+
+/-!
+## 597. `WallOneCramerRateBarrierThirtyFiveThreeAdicMubCoreBulkFluxAndBarrierTwentyEight` (Phase 25 Pillar 1 Wave 22: Exact `1D` Cramér–Ballot CGF/Legendre–Fenchel Rate Function + Two-Sided All-`N` Negative-Binomial Sandwich + `500/10000 < alphaCramerTrue < 501/10000` + Formal Barrier #35, Exact All-`N` `3`-Adic Gauss/Jacobi Sums & All-`N ≥ 2` `3`-Adic MUB Theorem `3^{-(N-1)/2} · 1_{3 ∣ (k+l)}` + `2`-Cycle Splitting [`3` vs `9`], Exact All-`N` Core/Bulk `2×2` `L^2` Flux + `2×` Matrix Wrapping Doubling Identity `bulkToCoreW 1 = 2 * bulkToCoreW 0` + Exact Non-Wrapping Norms [`0`, `1/2`, `(1 + √17)/8`] + `2×2` Dressed Perron–Frobenius Lyapunov Phase Transition, & Formal Barrier #28 `SHIFT < 17/100 < 25/100 < TRUE < 27/100 < 31/100 < V ≥ 2` Reversal)
+-/
+
+theorem verify597_wall_one_cramer_rate_mub_core_bulk_flux_barrier28_raw :
+    ((500 / 10000 : ℝ) < _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.alphaCramerTrue ∧ _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.alphaCramerTrue < (501 / 10000 : ℝ) ∧
+      (∀ {α C B : ℝ}, α < 1 / 2 → 0 < C → 0 < B →
+        ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+          ∃ f : ZMod (3 ^ N) → ℂ,
+            _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroC N f ∧
+            (∀ k : ZMod (3 ^ N), ‖_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.dft3 N f k‖ ≤ C * (3 : ℝ) ^ (-α * (N : ℝ))) ∧
+            B < (3 ^ N : ℝ)⁻¹ * ∑ x : ZMod (3 ^ N), ‖f x‖ ^ 2)) ∧
+    ((∀ (v_min N : ℕ), v_min ≤ 2 → 2 ≤ N → ∀ (l k : ZMod (3 ^ N)),
+        l.val % 3 ≠ 0 → k.val % 3 ≠ 0 →
+        ((k + l).val % 3 = 0 → ‖_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4MubEntry v_min N l k‖ = (Real.sqrt (3 ^ (N - 1) : ℝ))⁻¹) ∧
+        ((k + l).val % 3 ≠ 0 → _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4MubEntry v_min N l k = 0)) ∧
+      (∀ (N : ℕ), 2 ≤ N →
+        (Finset.univ.filter (fun y : ZMod (3 ^ N) => _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 1 N (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 1 N y) = y)).card = 3 ∧
+        (Finset.univ.filter (fun y : ZMod (3 ^ N) => _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 0 N (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 0 N y) = y)).card = 9 ∧
+        (Finset.univ.filter (fun y : ZMod (3 ^ N) => _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 2 N (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap 2 N y) = y)).card = 9)) ∧
+    ((∀ (N : ℕ), 1 ≤ N → ∀ (B_N : Finset (ZMod (3 ^ N))) (F : ZMod (3 ^ N) → ℂ) (k : ℤ),
+        _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.bulkToCoreW 1 N B_N F k = 2 * _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.bulkToCoreW 0 N B_N F k) ∧
+      (∀ (v_min N : ℕ), 2 ≤ v_min → ∀ (B_N : Finset (ZMod (3 ^ N))) (F : ZMod (3 ^ N) → ℂ) (k : ℤ),
+        _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.bulkToCoreNW v_min N B_N F k = 0)) ∧
+    ((∀ f : ZMod 9 → ℝ, _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroR 2 f → (∃ x : ZMod 9, f x ≠ 0) →
+        _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.lag1Corr 4 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 0 3 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 0 2 f)) < 17 / 100) ∧
+      (∃ f₁ : ZMod 9 → ℝ, _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroR 2 f₁ ∧ (∃ x : ZMod 9, f₁ x ≠ 0) ∧
+        25 / 100 < _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.lag1Corr 4 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 1 3 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 1 2 f₁))) ∧
+      (∀ f : ZMod 9 → ℝ, _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroR 2 f → (∃ x : ZMod 9, f x ≠ 0) →
+        _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.lag1Corr 4 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 1 3 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 1 2 f)) < 27 / 100) ∧
+      (∃ f₂ : ZMod 9 → ℝ, _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroR 2 f₂ ∧ (∃ x : ZMod 9, f₂ x ≠ 0) ∧
+        31 / 100 < _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.lag1Corr 4 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 2 3 (_root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR 2 2 f₂)))) :=
+  _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.wall_one_cramer_rate_mub_core_bulk_flux_and_barrier_twenty_eight_master
+
+#print axioms verify597_wall_one_cramer_rate_mub_core_bulk_flux_barrier28_raw
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4Map
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.piMap
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.inv2Z
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.liftER
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.resolventFR
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLR
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroR
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.char3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.dft3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.idft3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.liftEC
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.resolventFC
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.syrStepLC
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.isShellZeroC
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.lag1Corr
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4Map_orbit_bijective
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.cramerCGF
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.cramerRateI
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.alphaCramerTrue
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.phaseWallMass
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.exact_cramer_rate_legendre_sandwich_and_barrier_thirty_five
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4Pos
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4Psi
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.t4MubEntry
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.four_pow_sign_bijective
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.dirChar3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.gaussSum3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.jacobiSum3
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.exact_all_n_three_adic_mub_jacobi_gauss_and_two_cycle_splitting
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.fourierProj
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.spectralEnergyOn
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.spectralCrossOn
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.bulkToCoreNW
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.bulkToCoreW
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.exact_core_bulk_l2_energy_flux_nonwrapping_trichotomy_and_dressed_lyapunov_transition
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.formal_barrier_twenty_eight_two_step_worst_case_shell_c1_reversal
+#print axioms _root_.WallOneCramerRateMubCoreBulkFluxAndBarrierTwentyEight.wall_one_cramer_rate_mub_core_bulk_flux_and_barrier_twenty_eight_master
+
+
+/-!
+## 598. `UniversalTwoAdicOrbitUltrametricSelfRepulsionAndPreperiodicBasinLiftingZeroPNT` (Phase 25 Pillar 2 Milestone Wave 34: Exact Two-Orbit `2`-Adic Ultrametric First-Disagreement Identity `v_2 |x_0 - y_0| = S_t + min(v_t, u_t)` for BOTH `q x ± 1`, Zero-Constant Universal Same-Cycle [`v_2 |x_i - x_j| < S`, `2 · 3^k · 2^{v_2} < 10^k`] & Two-Distinct-Cycles `2`-Adic Self-Repulsion, Universal Pre-Periodic Basin `2`-Adic Repulsion Lifting Across ALL `y ∈ B_3(1)` [`3, 5, 7, 27`] & ALL `B_q(±r_0 / d)` [`-3, -11`], & Mandatory Triple Falsification Across All 5 Genuine Integral Cycles + `ℤ_{(2)}`, ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify598_universal_two_adic_ultrametric_self_repulsion_and_basin_lifting_raw :
+    (∀ {q L t : ℕ} {x v y u : ℕ → ℕ},
+      q % 2 = 1 → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v L → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q y u L →
+      t < L → (∀ r < t, v r = u r) → v t ≠ u t →
+      _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x 0 : ℤ) - (y 0 : ℤ)).natAbs = _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v t + min (v t) (u t)) ∧
+    (∀ {q k : ℕ} {x v : ℕ → ℕ},
+      q % 2 = 1 → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {i j : ℕ}, i ≤ k → j ≤ k → x i ≠ x j →
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x i : ℤ) - (x j : ℤ)).natAbs
+      let i' := i % k
+      let j' := j % k
+      a < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k ∧
+      (∃ t < k, a = _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum (fun n => v ((i' + n) % k)) t + min (v ((i' + t) % k)) (v ((j' + t) % k))) ∧
+      (∀ M : ℕ, 1 ≤ M → (∀ r ≤ k, M ≤ x r) → 2 * M ^ k * 2 ^ a ≤ (q * M + 1) ^ k)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      ∀ {i j : ℕ}, i ≤ k → j ≤ k → x i ≠ x j →
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x i : ℤ) - (x j : ℤ)).natAbs
+      a < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k ∧ 2 * 3 ^ k * 2 ^ a < 10 ^ k ∧
+      (∀ M : ℕ, 1 ≤ M → (∀ r ≤ k, M ≤ x r) → 2 * M ^ k * 2 ^ a ≤ (3 * M + 1) ^ k)) ∧
+    (∀ {k L : ℕ} {x v y u : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 y u L → y L = 1 → ∀ {j : ℕ}, j ≤ k →
+      let W := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum u L
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - (y 0 : ℤ)).natAbs
+      x j ≠ y 0 ∧ 4 ^ k * 2 ^ a < 4 * 2 ^ W * 9 ^ k) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) → ∀ {j : ℕ}, j ≤ k →
+      4 ^ k * 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - 3).natAbs < 4 * 2 ^ 5 * 9 ^ k ∧
+      4 ^ k * 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - 5).natAbs < 4 * 2 ^ 4 * 9 ^ k ∧
+      4 ^ k * 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - 7).natAbs < 4 * 2 ^ 11 * 9 ^ k ∧
+      4 ^ k * 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - 27).natAbs < 4 * 2 ^ 70 * 9 ^ k) ∧
+    (∀ {q K₀ d R L k : ℕ} {r w y u x v : ℕ → ℕ},
+      3 ≤ q → q % 2 = 1 → 1 ≤ K₀ → d % 2 = 1 → _root_.UniversalSignedWNAFGapCollapseAndRationalRepulsion.RationalQCycle q K₀ d r w →
+      K₀ < _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀ → 1 ≤ R → (∀ i < K₀, r i ≤ R) →
+      _root_.UniversalTwoAdicUltrametricAndBasinLifting.RationalQPlusPreChain q L d y u → y L = r 0 →
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 → ∀ {j : ℕ}, j ≤ k → d * x j ≠ y 0 →
+      let S₀ := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum w K₀
+      let W := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum u L
+      let a := _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((d * x j : ℤ) - (y 0 : ℤ)).natAbs
+      2 ^ (S₀ * k) * (2 ^ a) ^ (S₀ - K₀) <
+        R ^ (S₀ - K₀) * 2 ^ ((W + S₀) * (S₀ - K₀)) * (r 0 + d + 1) ^ S₀ * q ^ (S₀ * k)) :=
+  ⟨fun {_ _ _ _ _ _ _} hqo hx hy ht hm hd => _root_.UniversalTwoAdicUltrametricAndBasinLifting.two_orbit_plus_exact_ultrametric hqo hx hy ht hm hd,
+   fun {_ _ _ _} hqo hk hc hcyc {_ _} hi hj hne => _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_same_cycle_plus_two_adic_self_repulsion hqo hk hc hcyc hi hj hne,
+   fun {_ _ _} hk hc hcyc hn {_ _} hi hj hne => _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_same_cycle_two_adic_self_repulsion hk hc hcyc hn hi hj hne,
+   fun {_ _ _ _ _ _} hk hc hcyc hn hy hy1 {_} hj => _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_repulsion_from_one_basin hk hc hcyc hn hy hy1 hj,
+   fun {_ _ _} hk hc hcyc hn {_} hj => _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_repulsion_from_three_five_seven_twentyseven hk hc hcyc hn hj,
+   fun {_ _ _ _ _ _ _ _ _ _ _ _} hq hqo hK hdo hrc hS hR1 hR hy hye hk hc hcyc {_} hj hne =>
+     _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_preperiodic_positive_rational_basin_repulsion hq hqo hK hdo hrc hS hR1 hR hy hye hk hc hcyc hj hne⟩
+
+#print axioms verify598_universal_two_adic_ultrametric_self_repulsion_and_basin_lifting_raw
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.two_orbit_plus_prefix_lock
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.two_orbit_minus_prefix_lock
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.two_orbit_plus_exact_ultrametric
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.two_orbit_minus_exact_ultrametric
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_same_cycle_plus_two_adic_self_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_same_cycle_two_adic_self_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_same_cycle_minus_two_adic_self_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_two_distinct_cycles_plus_two_adic_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_disjoint_from_one_basin
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_repulsion_from_one_basin
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.syr3Step
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.syr3Iter
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.syr3Iter_posQSyrChain
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_repulsion_from_three_five_seven_twentyseven
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.RationalQPlusPreChain
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.RationalQMinusPreChain
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_preperiodic_positive_rational_basin_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.universal_preperiodic_negative_rational_basin_repulsion
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.collatz_cycle_repulsion_from_neg_three_and_neg_eleven
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.falsification_exact_ultrametric_on_all_five_genuine_cycles
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.falsification_three_x_minus_one_hits_one_basin_node_five
+#print axioms _root_.UniversalTwoAdicUltrametricAndBasinLifting.falsification_z2_rational_four_cycle_ultrametric_sharpness
+
+
+/-!
+## 599. `UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge` (Phase 25 Pillar 3 Batch 27: Universal All-`s > 0` Power-Mean Bellman Contraction & Monotone Ordering Continuum [`B_KL ≤ B_{s2} ≤ B_{s1} ≤ B_Geom ≤ B_Arith`], Universal `(L - 1)`-Step Zero-Loss Collapse Identity `(bellmanOp L γ M)^[L - 1] 1 == gVec L γ`, Exact Ruelle-Pressure Minimax Duality & KL Lift-Imbalance Penalty `P_0(w) = exp(D_KL(unif ‖ w))`, Compact `162`-Integer Pure-Kernel `TriNode` Certificates Shattering KL `0.84` Unconditionally to `γ = 17/20 = 0.85` [`s = 1`] AND `γ = 22/25 = 0.880` [`s = 1/2`, Exponential `L^q` Blowup `∀ k ≥ 5, ∀ q > 1`], & Mandatory Brutal Falsification Proving ALL-`L`/ALL-`q > 1` Contraction Impossibility on `5x + 1` & EVERY Odd `m ≥ 5`)
+-/
+
+theorem verify599_universal_all_s_bellman_zero_loss_ruelle_duality_shattered_kl_lq_raw :
+    (∀ {L : ℕ}, 2 ≤ L → ∀ (γ s ρ cmin : ℝ), 0 < s → 0 < ρ → 0 < cmin →
+      ∀ {c θ : ℕ → ℝ},
+        (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, cmin ≤ c v) →
+        (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, 0 ≤ θ u ∧ θ u ≤ 1) →
+        (∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, ¬ (u % 9 = 2 ∨ u % 9 = 8) → θ u = 1) →
+        (∀ v ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L,
+          c (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 L v) * (θ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.half3 L v)) ^ (1 + s) * (2 : ℝ) ^ (s * γ) +
+            (1 / 3 : ℝ) * c (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.parentAct3 L v) * (1 - θ (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.parentAct3 L v)) ^ (1 + s) *
+              ((2 : ℝ) / 3) ^ (s * γ) ≤ ρ * c v) →
+        let ΦLs := (1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L).card : ℝ)) * ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, c u * (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec L γ u) ^ (-s)
+        0 < ΦLs ∧
+        ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+          (cmin / ΦLs) ^ (q - 1) * (ρ ^ (-(q - 1))) ^ (k - L) ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p) ∧
+    (∀ (L : ℕ) (γ : ℝ) (M : ℝ → ℝ → ℝ → ℝ), 2 ≤ L → (∀ x, 0 < x → M x x x = x) →
+      ∀ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 L, (_root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp L γ M)^[L - 1] (fun _ => 1) u = _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec L γ u) ∧
+    ((∀ (L : ℕ) (γ s : ℝ) (y : ℕ → ℝ), 0 < s → (∀ v, 0 < y v) →
+        (∀ w : ℕ → Fin 3 → ℝ, (∀ u j, 0 < w u j) →
+          ∀ u, _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp L γ (_root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.powerMean3 s) y u ≤ _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp L γ s w y u) ∧
+        (∃ w : ℕ → Fin 3 → ℝ,
+          (∀ u j, 0 < w u j) ∧ (∀ u, w u 0 + w u 1 + w u 2 = 1) ∧
+          (∀ u, _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp L γ (_root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.powerMean3 s) y u = _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp L γ s w y u))) ∧
+      (∀ (L : ℕ) (γ : ℝ) (y : ℕ → ℝ), (∀ v, 0 < y v) →
+        (∀ w : ℕ → Fin 3 → ℝ, (∀ u j, 0 < w u j) →
+          ∀ u, _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp L γ _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.geomMean3 y u ≤ _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp0 L γ w y u) ∧
+        (∃ w : ℕ → Fin 3 → ℝ,
+          (∀ u j, 0 < w u j) ∧ (∀ u, w u 0 + w u 1 + w u 2 = 1) ∧
+          (∀ u, _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp L γ _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.geomMean3 y u = _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp0 L γ w y u)))) ∧
+    ((∃ C : ℝ, 0 < C ∧ ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), 5 ≤ k → 1 < q → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k (17 / 20) p →
+        C ^ (q - 1) * (((1000 : ℝ) / 998) ^ (q - 1)) ^ (k - 5) ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p) ∧
+      (∃ C : ℝ, 0 < C ∧ ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), 5 ≤ k → 1 < q → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k (22 / 25) p →
+        C ^ (q - 1) * (((100000 : ℝ) / 99999) ^ (q - 1)) ^ (k - 5) ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    (∀ m : ℕ, 5 ≤ m → ∀ γu : ℝ, γu ∈ Set.Ioo (0 : ℝ) 1 → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.hGen m γu = 1 →
+      ∀ (L : ℕ) (q C ρ : ℝ), 2 ≤ L → 1 < q → 0 < C → 0 < ρ → ρ < 1 →
+        ¬ (∀ (k : ℕ) (p : ℕ → ℝ), L ≤ k → _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasibleGen m k γu p →
+          C * (ρ⁻¹) ^ (k - L) ≤ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQGen m k q p)) :=
+  _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.universal_all_s_power_mean_bellman_zero_loss_ruelle_duality_and_shattered_kl_lq_master
+
+#print axioms verify599_universal_all_s_bellman_zero_loss_ruelle_duality_shattered_kl_lq_raw
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.powerMean3
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.geomMean3
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.arithMean3
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.minMean3
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.bellmanOp
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.general_all_s_power_mean_bellman_contraction_and_ordering_continuum
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.universal_bellman_L_minus_one_step_zero_loss_identity
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruellePenalty
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruellePenalty0
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.ruelleLinearOp0
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.exact_ruelle_pressure_minimax_duality_and_kl_penalty
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.formal_shattering_kl84_at_85_via_162_int_harmonic_cert
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.formal_shattering_kl84_at_880_via_162_int_shalf_cert
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.mandatory_falsification_odd_m_ge_5_contraction_impossibility
+#print axioms _root_.UniversalAllSPowerMeanBellmanZeroLossRuelleDualityAndShatteredKrasikovLqBridge.universal_all_s_power_mean_bellman_zero_loss_ruelle_duality_and_shattered_kl_lq_master
+
+
+/-!
+## 600. `UniversalQAdicBackwardCarryIsolationBaseQZeroRunCollapseAndQPopcountZeroPNT` (Phase 25 Pillar 2 Milestone Wave 35 — MILESTONE STAGE 600: Universal `q`-Adic Backward Carry-Isolation Engine [`(2^S - q^k) C_0 + y_k = A_0`], Zero-Constant `q^k ∤ (x_j - 1)` [`∀` odd `q ≥ 3, k ≥ 1`] & `3^k ∤ (x_j - c)` [`c ∈ {1..5}`], Universal Base-`q` Internal `0`-Run Collapse `z < k` [Sharp `z ≤ k - 2` Base-`3`, `z ≤ k - 3` Balanced Ternary, & `2`-Digit Ternary `x_j < 3^k`], Global Sparse `qPopcount` Exclusion `x_j < q^{(W-1)k + 1}`, Dual `q x - 1` `q^k ∤ (x_j + 1)` [Exact at `5 ∈ {5, 7}`], Cycle-Denominator-Times-Node Product Bound `(2^S - 3^k) x_j < 5^k`, & Mandatory Triple Falsification [`3x - 1`, `5x + 1`, `ℤ_{(2)}` `11/119`], ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify600_universal_q_adic_backward_isolation_base_q_collapse_raw :
+    (∀ {q k A₀ C₀ : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 ≤ A₀ → x j = A₀ + q ^ k * C₀ →
+      ∃ y_k : ℕ, 1 ≤ y_k ∧ (2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k - q ^ k) * C₀ + y_k = A₀) ∧
+    (∀ {q k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 < x j → ¬ (q ^ k ∣ (x j - 1))) ∧
+    (∀ {k c : ℕ} {x v : ℕ → ℕ},
+      2 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 ≤ c → c ≤ 5 → c < x j → ¬ (3 ^ k ∣ (x j - c))) ∧
+    (∀ {q k b z A₀ B₀ : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 ≤ A₀ → A₀ < q ^ b → 1 ≤ B₀ → x j = A₀ + q ^ (b + z) * B₀ → z < k) ∧
+    (∀ {q k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → ∀ {L : List (ℕ × ℕ)}, (hne : L ≠ []) →
+      _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.IsBaseQSparse q 0 L → x j = _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.evalBaseQ q L →
+      (L.head hne).1 = 0 ∧ (L.getLast hne).1 ≤ (L.length - 1) * k ∧ x j < q ^ ((L.length - 1) * k + 1)) ∧
+    (∀ {q k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrMinusChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → ¬ (q ^ k ∣ (x j + 1))) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      ∀ {j : ℕ}, j ≤ k → (2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k - 3 ^ k) * x j < 5 ^ k) :=
+  ⟨fun {_ _ _ _ _ _} hq hk hc hcyc {_} hj hA heq => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.q_adic_backward_carry_isolation_plus hq hk hc hcyc hj hA heq,
+   fun {_ _ _ _} hq hk hc hcyc {_} hj hgt => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_q_adic_unit_repulsion hq hk hc hcyc hj hgt,
+   fun {_ _ _ _} hk hc hcyc {_} hj hc1 hc5 hgt => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_cycle_small_residue_exclusion hk hc hcyc hj hc1 hc5 hgt,
+   fun {_ _ _ _ _ _ _ _} hq hk hc hcyc {_} hj hA1 hAlt hB1 heq => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_base_q_internal_zero_run_lt_k hq hk hc hcyc hj hA1 hAlt hB1 heq,
+   fun {_ _ _ _} hq hk hc hcyc {_} hj {_} hne hsp hev => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_base_q_sparse_gap_and_magnitude_exclusion hq hk hc hcyc hj hne hsp hev,
+   fun {_ _ _ _} hq hk hc hcyc {_} hj => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_qx_minus_q_adic_neg_unit_repulsion hq hk hc hcyc hj,
+   fun {_ _ _} hk hc hcyc hn {_} hj => _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_cycle_denominator_times_node_lt_five_pow_k hk hc hcyc hn hj⟩
+
+#print axioms verify600_universal_q_adic_backward_isolation_base_q_collapse_raw
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.posQSyrChain_q_pow_lt_two_pow_shift
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.posQSyrMinusChain_two_pow_shift_lt_q_pow
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.two_pow_sub_three_pow_ge_five
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.q_adic_backward_carry_isolation_plus
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_q_adic_unit_repulsion
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_q_adic_general_c_repulsion
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.posQSyrChain_not_dvd_node
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_cycle_small_residue_exclusion
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_base_q_internal_zero_run_lt_k
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_cycle_ternary_zero_run_sharp_bounds
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.evalBaseQ
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.IsBaseQSparse
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_base_q_sparse_gap_and_magnitude_exclusion
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_two_digit_ternary_cycle_lt_three_pow_k
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.q_adic_backward_carry_isolation_minus
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_qx_minus_q_adic_neg_unit_repulsion
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_qx_minus_base_q_max_digit_run_lt_k
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.universal_qx_plus_cycle_product_bound
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.collatz_cycle_denominator_times_node_lt_five_pow_k
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.falsification_three_x_minus_one_exact_q_adic_sharpness
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.falsification_five_x_plus_one_base_five_and_product_bounds
+#print axioms _root_.UniversalQAdicBackwardIsolationAndBaseQCollapse.falsification_z2_rational_cycle_breaks_q_adic_unit_repulsion
+
+/-!
+## 601. `UniversalZeroCensusCompositeOddModEightValleyExclusionsThreeAdicLawAndPrimePersistenceZeroPNT` (Phase 25 Pillar 2 Wave 32: `100%` ZERO-CENSUS Catalan-Free Pure `ℕ / ℤ / ℚ` — Master All-Prime `p ≥ 5` Infinite Varying-`D_j` Mod-`8` Exclusion Subsuming Complete Composite Odd `D ≡ 5, 7 (mod 8)` [`3 ∤ D`] Unbounded Odd-Power Tower `D^{f_j}` Kill + Zero-Mod-`8` Bounded-Drop `d_j ≤ 2` Kill, Universal `3`-Adic Valley-Exponent Law [`d_j` even `↔ 3 ∣ x_{next j} + 1`, `d_j = 2 ⇒ v_3 = 1`, `d_j ≤ 2 ⇒ ∑ v_3 = B - m`, `d_j = 1` Density Dichotomy], Exact Prime-Persistence Order Law `p ∣ x_{next j} + 1 ↔ ord_p(2) ∣ d_j` & All-Valley Prime Lock `4 · ord_p(2) · m < 3 K`, & 7-Witness Brutal Double Falsification, ZERO `ℝ`, ZERO Catalan, ZERO Census, ZERO PNT)
+-/
+
+theorem verify601_universal_zero_census_composite_mod8_three_adic_prime_persistence_raw :
+    ((∀ {m : ℕ} (c : _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32 m) {p : ℕ}, p.Prime → 5 ≤ p →
+        ¬(∀ j : Fin m, ∃ e D : ℕ, c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ∧
+          (D = 1 ∨ (p ∣ D ∧ (D % 8 = 5 ∨ D % 8 = 7) ∧ ¬(3 ∣ D))))) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32 m) {D : ℕ}, (D % 8 = 5 ∨ D % 8 = 7) → ¬(3 ∣ D) →
+        ¬(∀ j : Fin m, ∃ e f : ℕ, (f = 0 ∨ f % 2 = 1) ∧ c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ^ f)) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32 m) {p : ℕ}, p.Prime → 5 ≤ p → (∀ j : Fin m, c.d j ≤ 2) →
+        ¬(∀ j : Fin m, ∃ e D : ℕ, c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ∧
+          ¬(2 ∣ D) ∧ ¬(3 ∣ D) ∧ (D = 1 ∨ p ∣ D)))) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32 m),
+      (∀ j : Fin m, c.d j % 2 = 0 ↔ 3 ∣ c.x (_root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.nextIdxW32 c.hm j) + 1) ∧
+      (∀ j : Fin m, c.d j = 2 → _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyV3W32 c (_root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.nextIdxW32 c.hm j) = 1) ∧
+      ((∀ j : Fin m, c.d j ≤ 2) → (∑ j : Fin m, _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyV3W32 c j) = _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumDW32 c - m) ∧
+      ((∀ j : Fin m, c.d j = 1) →
+        4 * m < 3 * _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumAW32 c ∧ 4 * _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumAW32 c < 7 * m ∧
+        m < 4 * (Finset.univ.filter (fun j : Fin m => c.a j = 1)).card) ∧
+      ¬(∀ j : Fin m, (3 ^ (c.a j) * _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyQuotW32 c j) % 8 = 7) ∧
+      ¬(∀ j : Fin m, (3 ^ (c.a j) * _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyQuotW32 c j) % 8 = 3)) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32 m) {p : ℕ}, p.Prime → 5 ≤ p →
+      (∀ j : Fin m, p ∣ c.x j + 1 →
+        (p ∣ c.x (_root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.nextIdxW32 c.hm j) + 1 ↔ orderOf (2 : ZMod p) ∣ c.d j)) ∧
+      ((∀ j : Fin m, p ∣ c.x j + 1) →
+        (∀ j : Fin m, orderOf (2 : ZMod p) ∣ c.d j) ∧
+        4 * orderOf (2 : ZMod p) * m < 3 * _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumAW32 c ∧ 4 * m < _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumAW32 c)) ∧
+    ((3 ^ 5 * (211 / 13 : ℚ) + (3 ^ 5 - 2 ^ 5)) / 2 ^ (5 + 3) = 211 / 13 ∧
+      (3 ^ 7 * (2059 / 30581 : ℚ) + (3 ^ 7 - 2 ^ 7)) / 2 ^ (7 + 8) = 2059 / 30581 ∧
+      (3 ^ 2 * (85 / 47 : ℚ) + (3 ^ 2 - 2 ^ 2)) / 2 ^ (2 + 1) = 125 / 47 ∧
+      3 ^ 4 * 17 - (3 ^ 4 - 2 ^ 4) = 2 ^ (4 + 1) * 41 ∧
+      3 ^ 3 * 41 - (3 ^ 3 - 2 ^ 3) = 2 ^ (3 + 3) * 17) :=
+  _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.phase25_pillar2_wave32_zero_census_composite_mod8_exclusions_three_adic_law_and_prime_persistence_master
+
+#print axioms verify601_universal_zero_census_composite_mod8_three_adic_prime_persistence_raw
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.nextIdxW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.MCircuitW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumAW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumDW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitSumSW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyQuotW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.circuitGdW32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.valleyV3W32
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.universal_zero_census_all_prime_infinite_composite_five_seven_mod8_valley_exclusion
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.universal_zero_census_three_adic_valley_law_and_small_drop_dichotomy
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.universal_zero_census_prime_persistence_order_law_and_one_three_mod8_obstruction
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.wave32_mandatory_double_falsification
+#print axioms _root_.UniversalZeroCensusCompositeOddModEightValleyExclusions.phase25_pillar2_wave32_zero_census_composite_mod8_exclusions_three_adic_law_and_prime_persistence_master
+
+
+/-!
+## 602. `UniversalSimultaneousTwoAdicQAdicRepulsionAndAllWidthQNAFTheoryZeroPNT` (Phase 25 Pillar 2 Milestone Wave 36: Zero-Constant Universal Simultaneous `(2, q)`-Adic Joint Repulsion [`s·b + a ≤ s·k` & `a % s ≠ 0 ⇒ ≤ s·k - 1` for ALL Mersenne `q = 2^s - 1`, `2 b + a ≤ 2 k` on `3x + 1`, Dual `q x - 1` Attaining Double Exact Equality at BOTH `5` & `7` of `3x - 1 {5, 7}`, General `K₀`-Cycle Joint Law Giving `5 b + 2 a ≤ 5 k + 5` on `5x + 1`], Universal All-Odd-`q`/All-Width `qNAF_w` Magnitude Band + Zero-Baker Top Bound `p_top < 2 k` + Positive-Chunk Gap Collapse `p₂ - p₁ ≤ k + w - 1` [Sharp `≤ k - 2` in Balanced Ternary], & Mandatory Triple Falsification [`3x - 1`, `5x + 1`, `ℤ_{(2)}` `1/13` & `11/119`], ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify602_universal_simultaneous_two_q_adic_repulsion_and_qnaf_raw :
+    (∀ {s k a b : ℕ} {x v : ℕ → ℕ},
+      2 ≤ s → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain (2 ^ s - 1) x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 1 < x j → 2 ^ a * (2 ^ s - 1) ^ b ∣ (x j - 1) →
+      s * b + a ≤ s * k ∧ (a % s ≠ 0 → s * b + a ≤ s * k - 1)) ∧
+    (∀ {k a b : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      ∀ {j : ℕ}, j ≤ k → 2 ^ a * 3 ^ b ∣ (x j - 1) →
+      2 * b + a ≤ 2 * k ∧ (a % 2 = 1 → 2 * b + a ≤ 2 * k - 1) ∧ 4 ^ k * 2 ^ a < 4 * 9 ^ k) ∧
+    (∀ {s k a b : ℕ} {x v : ℕ → ℕ},
+      2 ≤ s → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrMinusChain (2 ^ s - 1) x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → 2 ^ a * (2 ^ s - 1) ^ b ∣ (x j + 1) →
+      s * b + a ≤ s * k ∧ (a % s ≠ 0 → s * b + a ≤ s * k - 1)) ∧
+    (∀ {q w k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ w → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → ∀ {L : List (ℕ × ℤ)}, (hne : L ≠ []) →
+      _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.IsQNAF q w 0 L → (x j : ℤ) = _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF q L →
+      (L.head hne).1 = 0 ∧ (q - 2) * 2 ^ k * q ^ (L.getLast hne).1 < 4 * q ^ (2 * k) ∧
+      (∀ L₁ L₂ : List (ℕ × ℤ), ∀ (h1 : L₁ ≠ []) (h2 : L₂ ≠ []),
+        L₁ ++ L₂ = L → 0 < _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF q L₁ → (L₂.head h2).1 - (L₁.getLast h1).1 ≤ k + w - 1)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      2 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → ∀ {j : ℕ}, j ≤ k →
+      ∀ {L L₁ L₂ : List (ℕ × ℤ)}, (hne : L ≠ []) → (h1 : L₁ ≠ []) → (h2 : L₂ ≠ []) →
+      _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.IsQNAF 3 1 0 L → (x j : ℤ) = _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF 3 L → L₁ ++ L₂ = L →
+      0 < _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF 3 L₁ → 1 ≤ (L₁.getLast h1).1 → (L₂.head h2).1 - (L₁.getLast h1).1 ≤ k - 2) :=
+  ⟨fun {_ _ _ _ _ _} hs hk hc hcyc {_} hj hgt hd => _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.mersenne_q_plus_simultaneous_two_adic_q_adic_repulsion hs hk hc hcyc hj hgt hd,
+   fun {_ _ _ _ _} hk hc hcyc hn {_} hj hd => _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.collatz_simultaneous_two_adic_three_adic_repulsion hk hc hcyc hn hj hd,
+   fun {_ _ _ _ _ _} hs hk hc hcyc {_} hj hd => _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.mersenne_q_minus_simultaneous_two_adic_q_adic_repulsion hs hk hc hcyc hj hd,
+   fun {_ _ _ _ _} hq hw hk hc hcyc {_} hj {_} hne hsp hev => _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.universal_all_odd_q_qnaf_top_and_positive_gap_collapse hq hw hk hc hcyc hj hne hsp hev,
+   fun {_ _ _} hk hc hcyc {_} hj {_ _ _} hne h1 h2 hsp hev happ hp hp1 => _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.collatz_balanced_ternary_sharp_positive_gap_collapse hk hc hcyc hj hne h1 h2 hsp hev happ hp hp1⟩
+
+#print axioms verify602_universal_simultaneous_two_q_adic_repulsion_and_qnaf_raw
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.mersenne_q_plus_simultaneous_two_adic_q_adic_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.collatz_simultaneous_two_adic_three_adic_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.mersenne_q_minus_simultaneous_two_adic_q_adic_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.universal_integral_k0_cycle_simultaneous_two_adic_q_adic_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.five_x_plus_one_simultaneous_two_adic_five_adic_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.IsQNAF
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF_append
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.evalQNAF_magnitude_band
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.universal_all_odd_q_qnaf_top_and_positive_gap_collapse
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.collatz_balanced_ternary_sharp_positive_gap_collapse
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.falsification_three_x_minus_one_double_exact_joint_equality
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.falsification_five_x_plus_one_qnaf_and_joint_repulsion
+#print axioms _root_.UniversalSimultaneousTwoAdicQAdicAndQNAFTheory.falsification_z2_rational_cycles_break_joint_two_three_adic_law
+
+
+/-!
+## 603. `UniversalZeroCensusDualMinusOneSmoothValleysOneThreeModEightExclusionsAndThreeAdicCarryLockZeroPNT` (Phase 25 Pillar 2 Wave 33: `100%` ZERO-CENSUS Pure `ℕ / ℤ / ℚ` — Dual `{2, 3}`-Smooth `(x_j - 1)` All-Valley Exclusion via `Φ(j) = min(b_j / 2, 5)` Pointwise Telescoping Potential, Complementary `{1, 3} mod 8` All-Prime `p ≥ 11` & All-Powers Composite `D ≡ 1, 3 (mod 8)` [`gcd(D, 210) = 1`] `(x_j - 1)` Kill + Universal `4 ∣ (x_j - 1)` All-Valley Kill, Exact Dual `3`-Adic `v_3(x_j - 1)` / `d_j = 1` Mod-`9` `IFF` + All-Valley `3^r ∣ (x_j ± 1)` Locks + Unified Global `3`-Adic Ultrametric Weight Bound, & 7-Witness Brutal Double Falsification [`65/47`, `211/13`, `19171/13085`, `3x - 1`, `5x + 1`], ZERO `ℝ`, ZERO Catalan, ZERO Census, ZERO PNT)
+-/
+
+theorem verify603_universal_zero_census_dual_minus_one_smooth_valleys_raw :
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33 m), ¬(∀ j : Fin m, ∃ b g : ℕ, c.x j - 1 = 2 ^ b * 3 ^ g)) ∧
+    ((∀ {m : ℕ} (c : _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33 m) {p : ℕ}, p.Prime → 11 ≤ p →
+        ¬(∀ j : Fin m, ∃ b g D : ℕ, c.x j - 1 = 2 ^ b * 3 ^ g * D ∧
+          p ∣ D ∧ (D % 8 = 1 ∨ D % 8 = 3) ∧ ¬(3 ∣ D))) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33 m) {D : ℕ}, (D % 8 = 1 ∨ D % 8 = 3) →
+        ¬(3 ∣ D) → ¬(5 ∣ D) → ¬(7 ∣ D) →
+        ¬(∀ j : Fin m, ∃ b g f : ℕ, 1 ≤ f ∧ c.x j - 1 = 2 ^ b * 3 ^ g * D ^ f)) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33 m), ¬(∀ j : Fin m, 4 ∣ c.x j - 1))) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33 m),
+      (∀ j : Fin m, 3 ^ (c.a j + _root_.UniversalZeroCensusDualMinusOneSmoothValleys.valleyV3W33 c j) ∣ 2 ^ (c.d j) * c.x (_root_.UniversalZeroCensusDualMinusOneSmoothValleys.nextIdxW33 c.hm j) + 1) ∧
+      (∀ j : Fin m, c.d j = 1 → (9 ∣ c.x (_root_.UniversalZeroCensusDualMinusOneSmoothValleys.nextIdxW33 c.hm j) - 1 ↔ c.a j = 1 ∧ _root_.UniversalZeroCensusDualMinusOneSmoothValleys.valleyV3W33 c j = 0)) ∧
+      ((∀ j : Fin m, c.d j = 1) →
+        m < 4 * (Finset.univ.filter (fun j : Fin m => c.x j % 9 = 1)).card ∧
+        ¬(∀ j : Fin m, 9 ∣ c.x j - 1)) ∧
+      (∀ r : ℕ, 1 ≤ r → (∀ j : Fin m, 3 ^ r ∣ c.x j + 1) →
+        (∀ j : Fin m, 2 * 3 ^ (r - 1) ∣ c.d j) ∧ 8 * 3 ^ (r - 1) * m < 3 * _root_.UniversalZeroCensusDualMinusOneSmoothValleys.circuitSumAW33 c) ∧
+      ((∀ j : Fin m, 9 ∣ c.x j - 1) → ∃ j : Fin m, 3 ∣ c.d j ∧ c.d j % 2 = 1)) ∧
+    ((3 ^ 4 * (65 / 47 : ℚ) + (3 ^ 4 - 2 ^ 4)) / 2 ^ (4 + 3) = 65 / 47 ∧
+      (3 ^ 5 * (211 / 13 : ℚ) + (3 ^ 5 - 2 ^ 5)) / 2 ^ (5 + 3) = 211 / 13 ∧
+      (3 ^ 9 * (19171 / 13085 : ℚ) + (3 ^ 9 - 2 ^ 9)) / 2 ^ (9 + 6) = 19171 / 13085 ∧
+      3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5) :=
+  _root_.UniversalZeroCensusDualMinusOneSmoothValleys.phase25_pillar2_wave33_zero_census_dual_minus_one_smooth_valleys_one_three_mod8_and_three_adic_locks_master
+
+#print axioms verify603_universal_zero_census_dual_minus_one_smooth_valleys_raw
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.nextIdxW33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.MCircuitW33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.circuitSumAW33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.circuitSumDW33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.valleyQuotW33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.valleyV3W33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.valleyMinusV3W33
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.universal_zero_census_dual_two_three_smooth_minus_one_valley_exclusion
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.universal_zero_census_dual_one_three_mod8_all_prime_ge11_minus_one_exclusion
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.universal_zero_census_dual_three_adic_minus_one_law_and_three_pow_r_locks
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.wave33_mandatory_double_falsification
+#print axioms _root_.UniversalZeroCensusDualMinusOneSmoothValleys.phase25_pillar2_wave33_zero_census_dual_minus_one_smooth_valleys_one_three_mod8_and_three_adic_locks_master
+
+
+/-!
+## 604. `UniversalOrdQResidueDensityShiftExcessBudgetAndDynamicRatioSandwichZeroPNT` (Phase 25 Pillar 2 Milestone Wave 37: Zero-Constant Universal `ord_q(2)` Mod-`q` Residue-Frequency Law [`(o - 1) · countModQ q 1 x k + k ≤ S`, `3^k · 2^{#{≡ 1 mod 3}} < 5^k`, `6^k < 5^k · 2^{#{≡ 2 mod 3}}`, `8^{#{≡ 1 mod 5}} ≤ 3^k` on `5x + 1`], Shift-Excess Budget + `v_max` Ceiling + Exact Mod-`4`/Mod-`8` Node-Density Laws [`6^k < 5^k · 2^{#{≡ 3 mod 4}}`, `3^k · 4^{#{≡ 5 mod 8}} < 5^k`, `3^k · 2^{v_j} < 2 · 5^k`], Universal Dynamic `x_min / x_max` Ratio Sandwich [Exact Equality on `4/5` Genuine Cycles], & Mandatory Triple Falsification [`3x - 1`, `5x + 1`, `ℤ_{(2)}` `1/13`], ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify604_universal_ord_q_residue_density_shift_budget_dynamic_ratio_raw :
+    (∀ {q o k : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 2 ≤ o → (∀ r, 1 ≤ r → r < o → 2 ^ r % q ≠ 1) → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      (∀ i < k, x (i + 1) % q = 1 → o ≤ v i) ∧ (o - 1) * _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ q 1 x k + k ≤ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k ∧
+      (∀ M : ℕ, 1 ≤ M → (∀ r ≤ k, M ≤ x r) → (2 * M) ^ k * 2 ^ ((o - 1) * _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ q 1 x k) ≤ (q * M + 1) ^ k)) ∧
+    ((∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 3 1 x k + _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 3 2 x k = k ∧
+      3 ^ k * 2 ^ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 3 1 x k < 5 ^ k ∧ 6 ^ k < 5 ^ k * 2 ^ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 3 2 x k) ∧
+     (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 5 x v k → x k = x 0 → 8 ^ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 5 1 x k ≤ 3 ^ k)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 → (∀ r ≤ k, 1 < x r) →
+      _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 4 3 x k = _root_.UniversalOrdQResidueAndDynamicRatioTheory.countEq 1 v k ∧ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 8 1 x k = _root_.UniversalOrdQResidueAndDynamicRatioTheory.countEq 2 v k ∧
+      _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 8 5 x k = _root_.UniversalOrdQResidueAndDynamicRatioTheory.countGe 3 v k ∧ 6 ^ k < 5 ^ k * 2 ^ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 4 3 x k ∧
+      3 ^ k * 4 ^ _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ 8 5 x k < 5 ^ k ∧ (∀ j < k, 3 ^ k * 2 ^ v j < 2 * 5 ^ k)) ∧
+    (∀ {q k x_min x_max i_min i_max : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain q x v k → x k = x 0 →
+      (∀ r ≤ k, x_min ≤ x r) → (∀ r ≤ k, x r ≤ x_max) →
+      (i_min ≤ k ∧ x i_min = x_min) → (i_max ≤ k ∧ x i_max = x_max) →
+      (∀ j < k, 2 ^ v j * x_min ≤ q * x_max + 1) ∧
+      (x_min < x_max → (q - 2) * 2 ^ (k - 1) * x_max < q ^ (k - 1) * ((q - 2) * x_min + 1))) ∧
+    (∀ {q k x_min x_max i_min i_max : ℕ} {x v : ℕ → ℕ},
+      3 ≤ q → 1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrMinusChain q x v k → x k = x 0 →
+      (∀ r ≤ k, x_min ≤ x r) → (∀ r ≤ k, x r ≤ x_max) →
+      (i_min ≤ k ∧ x i_min = x_min) → (i_max ≤ k ∧ x i_max = x_max) →
+      (∀ j < k, 2 ^ v j * x_min ≤ q * x_max - 1) ∧
+      (x_min < x_max → 2 ^ (k - 1) * x_max < q ^ (k - 1) * x_min)) :=
+  ⟨fun {_ _ _ _ _} hq ho hord hc hcyc => _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_ord_q_plus_residue_frequency hq ho hord hc hcyc,
+   _root_.UniversalOrdQResidueAndDynamicRatioTheory.collatz_mod3_and_five_x_mod5_residue_density_laws,
+   fun {_ _ _} hk hc hcyc hn => _root_.UniversalOrdQResidueAndDynamicRatioTheory.collatz_exact_mod4_mod8_node_density_laws hk hc hcyc hn,
+   fun {_ _ _ _ _ _ _ _} hq hk hc hcyc hge hle hmn hmx => _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_plus_dynamic_ratio_sandwich hq hk hc hcyc hge hle hmn hmx,
+   fun {_ _ _ _ _ _ _ _} hq hk hc hcyc hge hle hmn hmx => _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_minus_dynamic_ratio_sandwich hq hk hc hcyc hge hle hmn hmx⟩
+
+#print axioms verify604_universal_ord_q_residue_density_shift_budget_dynamic_ratio_raw
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.countModQ
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.countGe
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.countEq
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_ord_q_plus_residue_frequency
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.collatz_mod3_and_five_x_mod5_residue_density_laws
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_ord_q_minus_residue_frequency
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_shift_excess_and_vmax_budget
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_plus_shift_frequency_and_vmax_laws
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.collatz_exact_mod4_mod8_node_density_laws
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_minus_shift_frequency_and_vmax_laws
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_plus_dynamic_ratio_sandwich
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.universal_qx_minus_dynamic_ratio_sandwich
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.falsification_three_x_minus_one_exact_ratio_and_ord_sharpness
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.falsification_five_x_plus_one_exact_ord_and_ratio_sharpness
+#print axioms _root_.UniversalOrdQResidueAndDynamicRatioTheory.falsification_z2_rational_one_thirteenth_breaks_density_laws
+
+
+/-!
+## 605. `UniversalAffineQXPlusCCarryIsolationTwoAdicJumpConservationAndTriangularSumLawsZeroPNT` (Phase 25 Pillar 2 Milestone Wave 38: Universal Affine `q x ± c` [`∀ c ≥ 1` Odd, Covering ALL Positive `ℤ_{(2)}` Rational Cycles `r_j / c`] Common-Divisor Propagation, Zero-Constant Repulsion `twoVal((q - 2^{v₀}) x_j + c) ≤ v₀ · k` & `9/4` Repulsion from `c`, Exact Global `2`-Adic Jump-Conservation Identities for BOTH `v = 1` & `v = 2`, Exact Global Triangular & Cauchy–Schwarz Valuation-Sum Sandwich `k₁ k ≤ 2 k₂ (S_tv - k) ∧ 2 (S_tv - k) ≤ k₁ (k₁ + 1)` [Double Exact Equality on `3x - 1, 3x + 5, 3x + 7, 3x + 13`], & Mandatory Triple Falsification, ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify605_universal_affine_qx_plus_c_jump_conservation_triangular_raw :
+    (∀ {q c g k : ℕ} {x v : ℕ → ℕ},
+      c % 2 = 1 → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain q c x v k → x k = x 0 → g ∣ c →
+      ∀ {j : ℕ}, j ≤ k → g ∣ x j → ∀ i ≤ k, g ∣ x i) ∧
+    (∀ {q c v₀ k : ℕ} {x v : ℕ → ℕ},
+      q % 2 = 1 → c % 2 = 1 → 1 ≤ v₀ → 2 ^ v₀ < q → 1 ≤ k → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain q c x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((q - 2 ^ v₀) * x j + c) ≤ v₀ * k) ∧
+    (∀ {c k : ℕ} {x v : ℕ → ℕ},
+      c % 2 = 1 → 1 ≤ k → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain 3 c x v k → x k = x 0 →
+      ∀ {j : ℕ}, j ≤ k → x j ≠ c → 4 ^ k * 2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x j : ℤ) - (c : ℤ)).natAbs < 4 * (2 * c + 1) ^ 2 * 9 ^ k) ∧
+    (∀ {c k : ℕ} {x v : ℕ → ℕ},
+      c % 2 = 1 → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain 3 c x v k → x k = x 0 →
+      _root_.UniversalAffineQXPlusCAndJumpConservation.sumFn (fun j => if 2 ≤ v j then _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x (j + 1) + c) - 1 else 0) k = _root_.UniversalAffineQXPlusCAndJumpConservation.countEqLoc 1 v k) ∧
+    (∀ {c k : ℕ} {x v : ℕ → ℕ},
+      c % 2 = 1 → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain 3 c x v k → x k = x 0 → (∀ r ≤ k, x r ≠ c) →
+      let tvm : ℕ → ℕ := fun i => _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal ((x i : ℤ) - (c : ℤ)).natAbs
+      _root_.UniversalAffineQXPlusCAndJumpConservation.sumFn (fun j => if v j = 2 then 0 else tvm (j + 1)) k =
+      _root_.UniversalAffineQXPlusCAndJumpConservation.sumFn (fun j => if v j = 2 then 0 else tvm j) k + 2 * _root_.UniversalAffineQXPlusCAndJumpConservation.countEqLoc 2 v k) ∧
+    (∀ {c k : ℕ} {x v : ℕ → ℕ},
+      c % 2 = 1 → 1 ≤ k → _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain 3 c x v k → x k = x 0 →
+      let S_tv := _root_.UniversalAffineQXPlusCAndJumpConservation.sumFn (fun j => _root_.UniversalNineFourthsAndAllOddQEntropy.twoVal (x j + c)) k
+      let k₁ := _root_.UniversalAffineQXPlusCAndJumpConservation.countEqLoc 1 v k
+      let k₂ := _root_.UniversalAffineQXPlusCAndJumpConservation.countGeLoc 2 v k
+      k ≤ S_tv ∧ 1 ≤ k₂ ∧ k₁ * k ≤ 2 * k₂ * (S_tv - k) ∧ 2 * (S_tv - k) ≤ k₁ * (k₁ + 1)) :=
+  ⟨fun {_ _ _ _ _ _} hc hch hcyc hgc {_} hj hgx => _root_.UniversalAffineQXPlusCAndJumpConservation.affine_cycle_common_divisor_propagation hc hch hcyc hgc hj hgx,
+   fun {_ _ _ _ _ _} hqo hco hv h2v hk hch hcyc {_} hj => _root_.UniversalAffineQXPlusCAndJumpConservation.universal_affine_q_minus_two_pow_v_zero_constant_repulsion hqo hco hv h2v hk hch hcyc hj,
+   fun {_ _ _ _} hco hk hch hcyc {_} hj hne => _root_.UniversalAffineQXPlusCAndJumpConservation.universal_affine_three_x_plus_c_nine_fourths_repulsion hco hk hch hcyc hj hne,
+   fun {_ _ _ _} hco hch hcyc => _root_.UniversalAffineQXPlusCAndJumpConservation.exact_three_x_plus_c_v1_jump_conservation hco hch hcyc,
+   fun {_ _ _ _} hco hch hcyc hne => _root_.UniversalAffineQXPlusCAndJumpConservation.exact_three_x_plus_c_v2_jump_conservation hco hch hcyc hne,
+   fun {_ _ _ _} hco hk hch hcyc => _root_.UniversalAffineQXPlusCAndJumpConservation.universal_three_x_plus_c_triangular_valuation_sum_sandwich hco hk hch hcyc⟩
+
+#print axioms verify605_universal_affine_qx_plus_c_jump_conservation_triangular_raw
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrAffineChain
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.PosQSyrMinusAffineChain
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.sumFn
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.countEqLoc
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.countGeLoc
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.affine_cycle_common_divisor_propagation
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.universal_affine_q_minus_two_pow_v_zero_constant_repulsion
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.universal_affine_three_x_plus_c_nine_fourths_repulsion
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.exact_three_x_plus_c_v1_jump_conservation
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.exact_three_x_plus_c_v2_jump_conservation
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.exact_three_x_minus_c_v1_jump_conservation
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.universal_three_x_plus_c_triangular_valuation_sum_sandwich
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.universal_three_x_minus_c_triangular_valuation_sum_sandwich
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.falsification_three_x_minus_one_exact_triangular_sharpness
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.falsification_affine_three_x_plus_c_triple_exact_equality
+#print axioms _root_.UniversalAffineQXPlusCAndJumpConservation.falsification_five_x_plus_one_q_specificity_and_affine_sharpness
+
+
+/-!
+## 606. `WallOneFullSpaceFourierFormulaFirstWrapAntiPhaseKStepNormsAndS1ResolventSpectrum` (Phase 25 Pillar 1 Wave 23 — CROSSING `77,000` UNIQUE `#print axioms`!: GRAND EXACT POINTWISE WALL-1 `≡` WALL-2 UNIFICATION THEOREM [`syrDens (N + 1) u = (3 / 2) * Z u` Pointwise `∀ N ≥ 1`, `shellL2(N + 1) = (3 / 2) * ‖Z - fiberAvg Z‖_{L^2(ℤ_3^×)}^2` via Universal `2`-Term Telescoping], First-Principles `3`-Adic Fourier Transfer & Full-Space `2×` Wrapping Doubling [`fullSpaceW 1 = 2 * fullSpaceW 0`], Exact `‖ℒ̂_{nw}^{(TRUE)}‖_2 = 1/√2` & `k`-Step Core-to-Core `2^{-k}`, Complete Algebraic Sign-Flip Proof via First-Wrap Anti-Phase `-exp(-π i r / 3^{N+1})`, & Exact All-`N ≥ 1` `S¹`-Flat Shell Gain `1 - q(1+2q)/(1+q+q^2) < 1`)
+-/
+
+theorem verify606_wall_one_full_space_fourier_antiphase_and_wall1_eq_wall2_unification_raw :
+    (∀ (v_min N : ℕ) (f : ZMod (3 ^ N) → ℂ) (k : ZMod (3 ^ (N + 1))),
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.dft3 (N + 1) (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrStepLC v_min N f) k = _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceLHat v_min N (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.dft3 N f) k) ∧
+    (∀ (N : ℕ), 1 ≤ N → ∀ (F : ZMod (3 ^ N) → ℂ) (k : ℤ),
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceW 1 N F k = 2 * _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceW 0 N F k) ∧
+    (∀ (N m : ℕ) (r : ℤ), (∃ q : ℤ, r = 2 * q + 1) →
+      let k : ℤ := ((2 ^ m : ℕ) : ℤ) * r
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.char3 (N + 1) (-((k : ZMod (3 ^ (N + 1))) * _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.inv2Z (N + 1) ^ (m + 1))) =
+        -Complex.exp (-(Real.pi * Complex.I * (r : ℂ) / (3 ^ (N + 1) : ℂ)))) ∧
+    (∀ (N m : ℕ) (r : ℤ) (F : ZMod (3 ^ N) → ℂ),
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.firstWrapTerm 1 N m r F = 2 * _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.firstWrapTerm 0 N m r F ∧
+      ‖_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.firstWrapTerm 1 N m r F‖ ^ 2 = 4 * ‖_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.firstWrapTerm 0 N m r F‖ ^ 2) ∧
+    (∀ (v_min N : ℕ), 2 ≤ N →
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.isShellZeroC N (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Psi N 1) ∧
+      (3 ^ N : ℝ)⁻¹ * ∑ x : ZMod (3 ^ N), ‖_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Psi N 1 x‖ ^ 2 <
+        (3 ^ (N + 1) : ℝ)⁻¹ * ∑ y : ZMod (3 ^ (N + 1)), ‖_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrStepLC v_min N (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Psi N 1) y‖ ^ 2) ∧
+    (∀ (N : ℕ), 1 ≤ N →
+      let q : ℝ := (1 / 4 : ℝ) ^ (3 ^ (N - 1))
+      ((2 * 3 ^ (N - 1) : ℕ) : ℝ)⁻¹ *
+        ∑ l ∈ Finset.univ.filter (fun l : ZMod (3 ^ N) => l.val % 3 ≠ 0),
+          (15 / 16 : ℝ) * (‖1 - (1 / 4 : ℂ) * _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.char3 N l‖ ^ 2)⁻¹ =
+        1 - q * (1 + 2 * q) / (1 + q + q ^ 2) ∧
+      1 - q * (1 + 2 * q) / (1 + q + q ^ 2) < 1) ∧
+    (∀ (N : ℕ), 1 ≤ N → _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.wall2AUnifOne N (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens (N + 1)) = _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens (N + 1)) ∧
+    (∀ (N : ℕ), 1 ≤ N → ∀ (Z : ZMod (3 ^ (N + 1)) → ℂ),
+      (∀ u : ZMod (3 ^ (N + 1)), u.val % 3 = 0 → Z u = 0) →
+      _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.wall2AUnifOne N Z = Z →
+      (((2 * 3 ^ N : ℕ) : ℂ)⁻¹ *
+        ∑ u ∈ Finset.univ.filter (fun u : ZMod (3 ^ (N + 1)) => u.val % 3 ≠ 0), Z u = 1) →
+      (∀ u : ZMod (3 ^ (N + 1)), _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens (N + 1) u = (3 / 2 : ℂ) * Z u) ∧
+      ((3 ^ (N + 1) : ℝ)⁻¹ *
+          ∑ u : ZMod (3 ^ (N + 1)), ‖_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens (N + 1) u - _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens N (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.projMod N u)‖ ^ 2 =
+        (3 / 2 : ℝ) * (((2 * 3 ^ N : ℕ) : ℝ)⁻¹ *
+          ∑ u ∈ Finset.univ.filter (fun u : ZMod (3 ^ (N + 1)) => u.val % 3 ≠ 0),
+            ‖Z u - _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fiberAvg N Z (_root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.projMod N u)‖ ^ 2))) :=
+  _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.wall_one_full_space_fourier_antiphase_kstep_norms_and_s1_resolvent_master
+
+#print axioms verify606_wall_one_full_space_fourier_antiphase_and_wall1_eq_wall2_unification_raw
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Map
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.inv2Z
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.char3
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.dft3
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.idft3
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.liftEC
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.resolventFC
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrStepLC
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.isShellZeroC
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Map_orbit_bijective
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.branchEmb
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.projMod
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceLHat
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceNW
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fullSpaceW
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.centeredZMod
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.coreFreqs
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.iterCoreNW1
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.dft3_syrStepLC_eq_fullSpaceLHat
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.exact_first_principles_fourier_lhat_full_space_doubling_and_kstep_norms
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.epsCoreZMod
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.restrictedNW
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.firstWrapTerm
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.first_wrap_antiphase_identity
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.complete_algebraic_sign_flip_three_band_and_first_wrap_antiphase
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.exact_power_of_two_ray_trichotomy_and_fourier_l2_sandwich
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Pos
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Psi
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.t4Coeff
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.exact_t4_s1_resolvent_spectrum_sharp_shell_norm_and_flat_shell_gain
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.fiberAvg
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.syrDens
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.wall2AUnifOne
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.grand_exact_pointwise_wall_one_eq_wall_two_unification
+#print axioms _root_.WallOneFullSpaceFourierFirstWrapAntiPhaseKStepAndWaveletUnification.wall_one_full_space_fourier_antiphase_kstep_norms_and_s1_resolvent_master
+
+
+/-!
+## 607. `UniversalZeroCensusAllThreeCoprimeDropThreeValleyDivisibilityPrimePowersAndMasterVThreeSquareZeroPNT` (Phase 25 Pillar 2 Wave 34: `100%` ZERO-CENSUS Pure `ℕ / ℤ / ℚ` — `100%` All-`3`-Coprime Odd-`D` Bounded-Drop `d_j ≤ 3` Valley Kill + All-Prime `p ≠ 7` Varying-`D_j` & All-Exponents `D ≡ 1, 3 (mod 8)` `d_j ≤ 3` Kills, Exact Valley-Divisibility Persistence `IFF` `p ∣ x_j ∧ p ∣ x_{j+1} ↔ ord_p(3·2⁻¹) ∣ a_j` & Zero-Baker All-Prime-Power `x_j = p^{k_j}` Exclusion [`100%` Distinct-Valley `m ≥ 2`, `100%` of `p ≡ 1 mod 4`, `98.4375%` of ALL Primes Even for `m = 1`], Unified Master `v_3(x_j^2 - 1)` `3`-Adic Ultrametric Weight Bound & Universal Exponential-Drop Theorem `∀ r ≥ 2, (∀ j, 3^r ∣ x_j^2 - 1) → ∃ j, 3^{r-1} ∣ d_j`, & 7-Witness Brutal Double Falsification, ZERO `ℝ`, ZERO Baker, ZERO Census, ZERO PNT)
+-/
+
+theorem verify607_universal_zero_census_drop3_prime_powers_master_v3_sq_raw :
+    ((∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34 m) {p : ℕ}, p.Prime → 5 ≤ p → p ≠ 7 → (∀ j : Fin m, c.d j ≤ 3) →
+        ¬(∀ j : Fin m, ∃ e D : ℕ, c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ∧
+          ¬(2 ∣ D) ∧ ¬(3 ∣ D) ∧ (D = 1 ∨ p ∣ D))) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34 m) {D : ℕ}, (D % 8 = 1 ∨ D % 8 = 3) → ¬(3 ∣ D) →
+        (∀ j : Fin m, c.d j ≤ 3) →
+        ¬(∀ j : Fin m, ∃ e f : ℕ, c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ^ f)) ∧
+      (∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34 m) {D : ℕ}, D % 2 = 1 → ¬(3 ∣ D) →
+        (∀ j : Fin m, c.d j ≤ 3) →
+        ¬(∀ j : Fin m, ∃ e ε : ℕ, ε ≤ 1 ∧ c.x j + 1 = 2 ^ (c.a j) * 3 ^ e * D ^ ε))) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34 m),
+      (∀ {p : ℕ}, p.Prime → 5 ≤ p → ∀ j : Fin m, p ∣ c.x j →
+        (p ∣ c.x (_root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.nextIdxW34 c.hm j) ↔ orderOf ((3 : ZMod p) * (2 : ZMod p)⁻¹) ∣ c.a j)) ∧
+      (∀ {p : ℕ}, p.Prime → (∀ j : Fin m, ∃ k : ℕ, c.x j = p ^ k) →
+        (∀ j : Fin m, c.x j = p) ∧
+        p ∣ (3 ^ ((p + 1).factorization 2) - 2 ^ ((p + 1).factorization 2))) ∧
+      (∀ {p : ℕ}, p.Prime →
+        (p % 4 = 1 ∨ p % 8 = 3 ∨ p % 16 = 7 ∨ p % 32 = 15 ∨ p % 64 = 31 ∨ p % 128 = 63) →
+        ¬(∀ j : Fin m, ∃ k : ℕ, c.x j = p ^ k))) ∧
+    (∀ {m : ℕ} (c : _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34 m),
+      (∑ j : Fin m, (if c.d j % 2 = 0 then 2 else 1) *
+        3 ^ (min (c.a j + _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleyV3W34 c j) (_root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleySqV3W34 c (_root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.nextIdxW34 c.hm j)) - 1)) ≤ _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.circuitSumDW34 c ∧
+      (∀ r : ℕ, 2 ≤ r → (∀ j : Fin m, 3 ^ r ∣ c.x j ^ 2 - 1) →
+        (∀ j : Fin m, c.d j ≠ 2) ∧ (∃ j : Fin m, 3 ^ (r - 1) ∣ c.d j))) ∧
+    (3 ^ 4 * 17 - (3 ^ 4 - 2 ^ 4) = 2 ^ (4 + 1) * 41 ∧
+      3 ^ 3 * 41 - (3 ^ 3 - 2 ^ 3) = 2 ^ (3 + 3) * 17 ∧
+      (3 ^ 2 * (5 / 7 : ℚ) + (3 ^ 2 - 2 ^ 2)) / 2 ^ (2 + 2) = 5 / 7 ∧
+      (3 ^ 3 * (19 / 5 : ℚ) + (3 ^ 3 - 2 ^ 3)) / 2 ^ (3 + 2) = 19 / 5 ∧
+      (3 ^ 4 * (65 / 47 : ℚ) + (3 ^ 4 - 2 ^ 4)) / 2 ^ (4 + 3) = 65 / 47) :=
+  _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.phase25_pillar2_wave34_zero_census_drop_three_prime_powers_and_master_v3_square_master
+
+#print axioms verify607_universal_zero_census_drop3_prime_powers_master_v3_sq_raw
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.nextIdxW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.MCircuitW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.circuitSumAW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.circuitSumDW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.circuitGaW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleyQuotW34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleyV3W34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleyMinusV3W34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.valleySqV3W34
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.universal_zero_census_all_three_coprime_odd_D_bounded_drop_three_exclusion
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.universal_zero_census_valley_divisibility_order_lock_and_all_prime_power_exclusion
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.universal_zero_census_master_v3_square_sub_one_ultrametric_and_exponential_drop_law
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.wave34_mandatory_double_falsification
+#print axioms _root_.UniversalZeroCensusAllThreeCoprimeDropThreeAndPrimePowers.phase25_pillar2_wave34_zero_census_drop_three_prime_powers_and_master_v3_square_master
+
+
+/-!
+## 608. `UniversalPureNatHarmonicProductAMGMWeierstrassEnergyAndModQSquareMarkovBudgetZeroPNT` (Phase 25 Pillar 2 Milestone Wave 39: ZERO-`Real.log` Pure-`ℕ` Exact Cycle Products, `x_min / x_max` Exponential Sandwich, First-Principles Pure-`ℕ` AM–GM / Binomial / Weierstrass / AM–HM Harmonic & Cycle-Average Sandwiches [Exact Equality on EVERY `k = 2` Cycle], Exact Global Cycle Node-Sum Energy Conservation, Universal Exact `mod M` [`ord_M(2)`] Markov Transition-Cost Cycle Budget [`mod 9` & `mod 25` Attaining Literal Exact Equality `diff = 0` on ALL 5 Genuine Cycles + Sharp `3x + 1` Frequency Bounds `< 14.74% / 18.43% / 24.57%`], & Mandatory Triple Falsification, ZERO BSTs, ZERO Baker, ZERO `Real.log`, ZERO Sieves, ZERO PNT)
+-/
+
+theorem verify608_universal_pure_nat_harmonic_energy_mod_q_sq_budget_raw :
+    (∀ {q c k : ℕ} {x v : ℕ → ℕ},
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffinePlusCycleChain q c x v k → x k = x 0 →
+      2 ^ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k * _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.prodSeq x k = _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.prodSeq (fun j => q * x j + c) k) ∧
+    (∀ {q c k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffinePlusCycleChain q c x v k → x k = x 0 →
+      let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+      let P := _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.prodSeq x k
+      let H := _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.harmNumSeq x k
+      2 ^ S * (k * P) ^ k ≤ (q * k * P + c * H) ^ k ∧
+      q ^ k * P + c * q ^ (k - 1) * H ≤ 2 ^ S * P ∧
+      (2 ≤ k → q ^ k * P + c * q ^ (k - 1) * H + c ^ k ≤ 2 ^ S * P) ∧
+      c * k ^ 2 * q ^ (k - 1) ≤ (2 ^ S - q ^ k) * _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq x k ∧
+      (2 ≤ k → 0 < c → c * k ^ 2 * q ^ (k - 1) < (2 ^ S - q ^ k) * _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq x k)) ∧
+    (∀ {q c k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffineMinusCycleChain q c x v k → x k = x 0 →
+      let S := _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k
+      let P := _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.prodSeq x k
+      let H := _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.harmNumSeq x k
+      q ^ k * P ≤ 2 ^ S * P + c * q ^ (k - 1) * H ∧ c * H ≤ q * k * P ∧ 2 ^ S * (k * P) ^ k ≤ (q * k * P - c * H) ^ k) ∧
+    (∀ {q c k : ℕ} {x v : ℕ → ℕ},
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffinePlusCycleChain q c x v k → x k = x 0 →
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => if q < 2 ^ v j then (2 ^ v j - q) * x (j + 1) else 0) k =
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => if 2 ^ v j < q then (q - 2 ^ v j) * x (j + 1) else 0) k + k * c) ∧
+    (∀ {M o k : ℕ} {x v : ℕ → ℕ} {cost : ℕ → ℕ → ℕ},
+      3 ≤ M → M % 2 = 1 → 1 ≤ o → 2 ^ o % M = 1 → (∀ r, 1 ≤ r → r < o → 2 ^ r % M ≠ 1) →
+      (∀ j < k, 1 ≤ v j) → (∀ j < k, 1 ≤ cost (x j) (x (j + 1)) ∧ cost (x j) (x (j + 1)) ≤ o) →
+      (∀ j < k, 2 ^ v j % M = 2 ^ cost (x j) (x (j + 1)) % M) →
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => cost (x j) (x (j + 1))) k ≤ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k ∧
+      o ∣ (_root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k - _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => cost (x j) (x (j + 1))) k)) ∧
+    (∀ {k : ℕ} {x v : ℕ → ℕ},
+      1 ≤ k → _root_.UniversalNineFourthsAndAllOddQEntropy.PosQSyrChain 3 x v k → x k = x 0 →
+      _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus (x j) (x (j + 1))) k ≤ _root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k ∧
+      6 ∣ (_root_.UniversalNineFourthsAndAllOddQEntropy.qShiftSum v k - _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq (fun j => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus (x j) (x (j + 1))) k) ∧
+      ((∀ j ≤ k, 2 ≤ x j) →
+        3 ^ k * 32 ^ _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.countCostGe 6 _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus x k < 5 ^ k ∧
+        3 ^ k * 16 ^ _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.countCostGe 5 _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus x k < 5 ^ k ∧
+        3 ^ k * 8 ^ _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.countCostGe 4 _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus x k < 5 ^ k)) :=
+  ⟨fun {_ _ _ _ _} hch hcyc => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_plus_cycle_product hch hcyc,
+   fun {_ _ _ _ _} hk hch hcyc => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_plus_harmonic_amgm_and_average_sandwich hk hch hcyc,
+   fun {_ _ _ _ _} hk hch hcyc => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_minus_harmonic_weierstrass_and_amgm_sandwich hk hch hcyc,
+   fun {_ _ _ _ _} hch hcyc => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_plus_node_sum_energy_conservation hch hcyc,
+   fun {_ _ _ _ _ _} hM3 hMo ho h2o hm hv1 hcr hcm => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_mod_transition_cost_budget hM3 hMo ho h2o hm hv1 hcr hcm,
+   fun {_ _ _} hk hch hcyc => _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_collatz_mod9_transition_budget_and_frequency_laws hk hch hcyc⟩
+
+#print axioms verify608_universal_pure_nat_harmonic_energy_mod_q_sq_budget_raw
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffinePlusCycleChain
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.AffineMinusCycleChain
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.sumSeq
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.prodSeq
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.harmNumSeq
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Plus
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost9Minus
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.findMinShiftModAux
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.cost25Plus
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.countCostGe
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_plus_cycle_product
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_minus_cycle_product
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_plus_xmin_xmax_exponential_sandwich
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_minus_xmin_xmax_exponential_sandwich
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_plus_harmonic_amgm_and_average_sandwich
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_affine_minus_harmonic_weierstrass_and_amgm_sandwich
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_plus_node_sum_energy_conservation
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.exact_affine_minus_node_sum_energy_conservation
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_qx_pm_one_coprime_nodes
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_mod_transition_cost_budget
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_collatz_mod9_transition_budget_and_frequency_laws
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.universal_three_x_minus_one_mod9_and_five_x_plus_one_mod25_transition_budgets
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.falsification_three_x_minus_one_exact_mod9_energy_and_weierstrass
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.falsification_five_x_plus_one_all_three_exact_mod25_and_harmonic
+#print axioms _root_.UniversalHarmonicProductEnergyAndModQSquareTheory.falsification_affine_and_rational_cycles_exact_k2_and_mod9_separation
 
 end CollatzAudit
