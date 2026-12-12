@@ -1,0 +1,54 @@
+====================================================================================================================
+REPORT MJ (§11.352 — Phase 25 Wave 9 h_0==1 Trajectory Pivot!) — Pure 3-Pillar Theory & Falsification (#2273!)
+====================================================================================================================
+
+[MJ3A] PILLAR 3/1 — FORMAL BARRIER #55: S_{L1}-Orbit Averaging Law & Conditional Spread E[Var(S_L | U_L)]!
+--------------------------------------------------------------------------------------------------------------------
+  (1) Exact <2>-orbit averaging ||A_L(Delta_L)||_2^2 / ||Delta_L||_2^2 vs closed form (1+q)/sqrt(4*pi*q*L):
+      TRUE  g=0.50 (theo=0.579): L= 6:0.21348(sqrtL*r=0.523) | L= 9:0.17807(sqrtL*r=0.534) | L=11:0.16985(sqrtL*r=0.563)
+      TRUE  g=0.85 (theo=0.591): L= 6:0.21774(sqrtL*r=0.533) | L= 9:0.18591(sqrtL*r=0.558) | L=11:0.17527(sqrtL*r=0.581)
+      TRUE  g=1.00 (theo=0.598): L= 6:0.22866(sqrtL*r=0.560) | L= 9:0.19311(sqrtL*r=0.579) | L=11:0.17919(sqrtL*r=0.594)
+      VGE2  g=1.00 (theo=0.598): L= 6:0.26693(sqrtL*r=0.654) | L= 9:0.20185(sqrtL*r=0.606) | L=11:0.17963(sqrtL*r=0.596)
+      SHIFT g=1.00 (theo=0.598): L= 6:0.22337(sqrtL*r=0.547) | L= 9:0.19357(sqrtL*r=0.581) | L=11:0.18226(sqrtL*r=0.605)
+
+  (2) Exact conditional variance E[Var(S_L | U_L)] via exact joint (U_L, S_L) moments (L = 1..9):
+      TRUE  g=0.50: L=3:E[Var|U]=11.99(84.5%,pk=14.68) | L=6:E[Var|U]=24.47(86.2%,pk=29.18) | L=9:E[Var|U]=37.85(88.9%,pk=50.31)
+      TRUE  g=0.85: L=3:E[Var|U]=5.44(70.5%,pk=6.13) | L=6:E[Var|U]=10.59(68.7%,pk=10.39) | L=9:E[Var|U]=16.31(70.5%,pk=13.19)
+      TRUE  g=1.00: L=3:E[Var|U]=3.82(63.7%,pk=4.08) | L=6:E[Var|U]=7.15(59.6%,pk=6.03) | L=9:E[Var|U]=10.83(60.2%,pk=6.97)
+      SHIFT g=1.00: L=3:E[Var|U]=4.53(75.5%,pk=4.61) | L=6:E[Var|U]=8.14(67.8%,pk=7.62) | L=9:E[Var|U]=11.78(65.5%,pk=9.30)
+
+[MJ3B / MJ1] CROWN JEWEL — Exact 3-Line Dual-Walk First-Split Renewal Identity to L = 14 (4,782,969 States)!
+--------------------------------------------------------------------------------------------------------------------
+  Identity: E[h_L^2] == alpha_gamma * E[h_{L-1}^2] + 2 * alpha_gamma * E[h_{L-1} * (F_{L-1} - h_{L-1})], alpha = 3p/(2-p)
+  At gamma=1.00 (alpha=1): shellL2(L) == 3^L * P(X_L == X'_L mod 3^L & v_1 != v'_1) == 2 * E[h_{L-1}*(F_{L-1}-h_{L-1})]!
+  TRUE  g=0.50 (alpha=0.67203): max_err=4.84e-14 | g_12=0.67212 -> g_14=0.67211 | 3P(C_14|C_13)=1.00040 | dH_14=0.00014 (r=0.6620)
+  TRUE  g=0.85 (alpha=0.89331): max_err=2.96e-13 | g_12=0.50134 -> g_14=0.50129 | 3P(C_14|C_13)=1.02048 | dH_14=0.00477 (r=0.8270)
+  TRUE  g=1.00 (alpha=1.00000): max_err=4.41e-13 | g_12=0.46894 -> g_14=0.47025 | 3P(C_14|C_13)=1.06466 | dH_14=0.01409 (r=0.8790)
+  VGE2  g=1.00 (alpha=1.00000): max_err=7.27e-13 | g_12=0.51810 -> g_14=0.51709 | 3P(C_14|C_13)=1.06535 | dH_14=0.01703 (r=0.8735)
+  SHIFT g=1.00 (alpha=1.00000): max_err=4.32e-13 | g_12=0.38527 -> g_14=0.39839 | 3P(C_14|C_13)=1.06192 | dH_14=0.01721 (r=0.9272)
+  5x+1  g=0.45000 (SUBCRITICAL   ): alpha_gamma(5) = 5p/(2-p) = 0.85515
+  5x+1  g=0.56932 (EXACT CRITICAL): alpha_gamma(5) = 5p/(2-p) = 1.00000
+  5x+1  g=0.85000 (SUPERCRITICAL ): alpha_gamma(5) = 5p/(2-p) = 1.41000
+  5x+1  g=1.00000 (DEEP SUPER    ): alpha_gamma(5) = 5p/(2-p) = 1.66667
+
+[MJ2] PILLAR 2 — Universal qx+1 Total Power-Cycle Classification (q=3..37) & Heterogeneous All-m Product Lock!
+--------------------------------------------------------------------------------------------------------------------
+  [MJ2A] UNIVERSAL qx + 1 TOTAL k-TH-POWER ANNIHILATIONS (14/18 ODD q in [3, 37] KILLED IN 4 LINES!):
+         * Mersenne infinite family (2^t-1)x+1 (t=2..6: q=3,7,15,31,63) kills y^{2^{max(1,t-2)}} in 3 lines!
+         * 14/18 odd q in [3, 37] KILLED: 3:y^2(a=1,d>=2), 5:y^4(a=2,d>=4), 7:y^2(a=1,d>=3), 11:y^10(a=1,d>=10), 13:y^12(a=2,d>=12), 15:y^4(a=1,d>=4), 19:y^6(a=1,d>=6), 23:y^22(a=1,d>=11), 25:y^20(a=3,d>=20), 27:y^6(a=1,d>=6), 29:y^14(a=2,d>=14), 31:y^8(a=1,d>=5), 35:y^6(a=1,d>=6), 37:y^12(a=2,d>=12)
+         * Exact 4 single-step obstructions (2^{r-1+ord2} < q^r): [(9, 3, 6), (17, 4, 8), (21, 2, 6), (33, 5, 10)] | 5x-1 squares ascend (falsified!)
+
+  [MJ2B] UNIVERSAL 4-LINE HETEROGENEOUS m-VALLEY MONOTONICITY LOCK: q^{mA}*(2^A-1)^m * 2^S <= 2^{mA}*(q^A-1)^m * q^k!
+         HETEROGENEOUS m=2, all a_j >= 3: KILLS 100% of ALL k <=   9 (first survivor k =  10!)
+         HETEROGENEOUS m=2, all a_j >= 5: KILLS 100% of ALL k <=  16 (first survivor k =  17!)
+         HETEROGENEOUS m=2, all a_j >= 6: KILLS 100% of ALL k <=  28 (first survivor k =  29!)
+         HETEROGENEOUS m=2, all a_j >= 7: KILLS 100% of ALL k <=  40 (first survivor k =  41!)
+         HETEROGENEOUS m=2, all a_j >= 8: KILLS 100% of ALL k <= 146 (first survivor k = 147!)
+         HETEROGENEOUS m=3, all a_j >= 4: KILLS 100% of ALL k <=  14 (first survivor k =  15!)
+         HETEROGENEOUS m=3, all a_j >= 5: KILLS 100% of ALL k <=  16 (first survivor k =  17!)
+         HETEROGENEOUS m=3, all a_j >= 6: KILLS 100% of ALL k <=  28 (first survivor k =  29!)
+         HETEROGENEOUS m=3, all a_j >= 7: KILLS 100% of ALL k <=  40 (first survivor k =  41!)
+         HETEROGENEOUS m=3, all a_j >= 8: KILLS 100% of ALL k <=  93 (first survivor k =  94!)
+         * 4-Way Falsification verified: 5x+1 {1,3} [EQUALITY 2400==2400] & {17,43,27}, 3x-1 {17..91}, 3x+5 {23,37,29}, Z_(2) {5/7,11/7}!
+
+ALL REPORT MJ ASSERTIONS PASSED (100%, 0 warnings) in 0.52s!

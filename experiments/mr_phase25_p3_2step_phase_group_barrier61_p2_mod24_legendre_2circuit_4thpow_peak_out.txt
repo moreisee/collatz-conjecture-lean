@@ -1,0 +1,28 @@
+========================================================================================================================
+REPORT MR (§11.360 — 2/3-Step Phase-Grouped Bounds, Barrier #61, p==23 mod 24 2-Circuit Kill, & 4th-Power Peak Kill!)
+========================================================================================================================
+
+[MR3A / MR1] 100% RIGOROUS 2/3-STEP PHASE-GROUPED BOUNDS & FORMAL BARRIER #61!
+------------------------------------------------------------------------------------------------------------------------
+  (1) Bulk 2-Step Phase Cancellation on U_3(7): frac(R_2 < 0.90)=0.9616, frac(R_2 < 0.80)=0.8683, max(R_2)=0.9894!
+  (2) 100% Rigorous Iterated Upper Bounds M_2^rig(L=1..11) & M_3^rig(L=1,4,7,10) >= max_{3 nmid xi} |mu_hat_L(xi)|:
+      V>=2  g=1.00: M_2^rig(11)=0.3212 (rho_2=0.8979) | M_3^rig(10)=0.2318 (rho_3=0.8691)
+      TRUE  g=0.50: M_2^rig(11)=0.2035 (rho_2=0.8759) | M_3^rig(10)=0.1425 (rho_3=0.8385)
+      TRUE  g=0.85: M_2^rig(11)=0.3561 (rho_2=0.9261) | M_3^rig(10)=0.2741 (rho_3=0.9048)
+      TRUE  g=1.00: M_2^rig(11)=0.4249 (rho_2=0.9390) | M_3^rig(10)=0.3380 (rho_3=0.9227)
+      SHIFT g=1.00: M_2^rig(11)=0.4584 (rho_2=0.9537) | M_3^rig(10)=0.3829 (rho_3=0.9322)
+  (3) FORMAL BARRIER #61 — Wrap-Back Lyapunov Obstruction on P_2 (L = 5 -> 7):
+      Case A (left-decreasing Phi) V>=2  g=1.00: inf max (P_2 Phi_5 / Phi_7) = 1.3420 > 1 (LEFT-WALL WRAP-BACK KILL!)
+      Case A (left-decreasing Phi) TRUE  g=1.00: inf max (P_2 Phi_5 / Phi_7) = 1.1006 > 1 (LEFT-WALL WRAP-BACK KILL!)
+      Case A (left-decreasing Phi) SHIFT g=1.00: inf max (P_2 Phi_5 / Phi_7) = 1.1507 > 1 (LEFT-WALL WRAP-BACK KILL!)
+      Case C (unbounded right-increasing Psi=e^{0.4 r}) at wrap xi=3^5+2^8=499: (P_2 Psi_5 / Psi_7) = 5.2074 > 1 (RIGHT-WALL WRAP-BACK KILL!)
+
+[MR2] PILLAR 2 — Infinite p == 23 (mod 24) 2-Circuit Kill & 2-Line mod-16 4th-Power Peak Annihilation!
+------------------------------------------------------------------------------------------------------------------------
+  [MR2A] INFINITE p == 23 (mod 24) 2-CIRCUIT KILL (verified across ALL 12 primes < 500: [23, 47, 71, 167, 191, 239, 263, 311]...):
+         (3/2|p)=+1 vs (-2^{d-1}|p)=-1 ==> p|D forces ord_p(2)|(d-1) for EVERY d_0=d_1=d 2-circuit!
+         Sharp witness p=23, k=5, d=2: 23 | (2^7 - 3^5) = -115, YET all 4 splits give [19, 11, 21, 20] mod 23 (NONE 0!)
+  [MR2B] 2-LINE mod-16 4TH-POWER PEAK ANNIHILATION: w^4 == 1 (mod 16) => kills d_j >= 3 AND forces v_2(3w^4+5)=3 => a_{j+1}=0!
+         NO odd 4th power w^4 (or w^{4t}) can EVER be a peak of ANY ascending 3x+1 cycle (sharp attainment: {1} = 1^4, d=2, a'=0)!
+
+ALL REPORT MR ASSERTIONS PASSED (100%, 0 warnings) in 0.65s!

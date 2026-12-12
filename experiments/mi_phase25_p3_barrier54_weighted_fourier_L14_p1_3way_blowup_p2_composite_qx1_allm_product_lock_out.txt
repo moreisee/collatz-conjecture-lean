@@ -1,0 +1,50 @@
+====================================================================================================================
+REPORT MI (§11.351 — Phase 25 Wave 9 Weighted-Fourier Stress-Test!) — Pure 3-Pillar Theory & Falsification (#2267!)
+====================================================================================================================
+
+[MI3A] PILLAR 3/1 — FORMAL BARRIER #54: Exhaustive All-Weight Fourier No-Go Dichotomy on V_L!
+--------------------------------------------------------------------------------------------------------------------
+  CASE 1 (UNBOUNDED WEIGHTS theta^{-alpha} & (1+|xi|)^{-alpha}): Single Nyquist-Folding Spike xi_* = 2^{-r} mod 3^L!
+         g=0.50, a=0.50, r=1: L^2(theta^-a)=[1.3, 1.97, 3.24] (~0.36*3^(aL/2)) | l^1(theta^-a)=[5.3, 10.7, 26.7] | L^2((1+|xi|)^-a)=[0.91, 1.33, 2.15]
+         g=0.85, a=0.50, r=1: L^2(theta^-a)=[1.53, 2.34, 3.86] (~0.43*3^(aL/2)) | l^1(theta^-a)=[5.6, 11.6, 29.6] | L^2((1+|xi|)^-a)=[1.06, 1.56, 2.53]
+         g=1.00, a=0.50, r=1: L^2(theta^-a)=[1.63, 2.5, 4.12] (~0.46*3^(aL/2)) | l^1(theta^-a)=[5.7, 12.0, 30.7] | L^2((1+|xi|)^-a)=[1.13, 1.66, 2.7]
+         g=0.85, a=0.25, r=1: L^2(theta^-a)=[1.14, 1.3, 1.55] (~0.52*3^(aL/2)) | l^1(theta^-a)=[3.8, 4.7, 6.2] | L^2((1+|xi|)^-a)=[0.96, 1.09, 1.28]
+         g=0.85, a=0.50, r=2: L^2(theta^-a)=[1.09, 1.41, 2.11] (~0.23*3^(aL/2)) | l^1(theta^-a)=[7.1, 10.6, 21.0] | L^2((1+|xi|)^-a)=[0.61, 0.75, 1.07]
+
+  CASE 2 (BOUNDED / CAPPED WEIGHTS w_C(theta) = min(theta^{-0.5}, C)): Double Squeeze Across ALL C in [1, inf) (L0=10, g=0.85)!
+         C=  2.0: 2^k-wp r=1..3=[1.0787, 1.056, 1.046] | Nyq-spike r=1=1.0065 -> KILLED BY 2^k-WAVEPACKET (>1!)
+         C=  5.0: 2^k-wp r=1..3=[1.0232, 1.013, 1.0106] | Nyq-spike r=1=1.1527 -> KILLED BY NYQUIST SPIKE (~sqrt(C) >> 1!)
+         C= 20.0: 2^k-wp r=1..3=[0.9505, 0.95, 0.9527] | Nyq-spike r=1=1.7381 -> KILLED BY NYQUIST SPIKE (~sqrt(C) >> 1!)
+         C=100.0: 2^k-wp r=1..3=[0.9048, 0.9064, 0.9096] | Nyq-spike r=1=3.4698 -> KILLED BY NYQUIST SPIKE (~sqrt(C) >> 1!)
+
+[MI3B / MI1] ACTUAL TRAJECTORY E_w(L, alpha=0.5) TO L = 14 (4,782,969 STATES) — 3-WAY PHYSICAL BLOWUP ANATOMY!
+--------------------------------------------------------------------------------------------------------------------
+  Exact Haar integral benchmark: 2 * int_0^(1/2) theta^(-1/2) dtheta = 2*sqrt(2) = 2.828427
+  TRUE  g=0.50: L= 6:Ew=0.0618(Ew/E0=2.672) | L=10:Ew=0.0113(Ew/E0=2.767) | L=12:Ew=0.0051(Ew/E0=2.835) | L=14:Ew=0.0023(Ew/E0=2.800)
+  TRUE  g=0.85: L= 6:Ew=0.5475(Ew/E0=2.651) | L=10:Ew=0.3567(Ew/E0=2.805) | L=12:Ew=0.2893(Ew/E0=2.858) | L=14:Ew=0.2280(Ew/E0=2.825)
+  TRUE  g=1.00: L= 6:Ew=1.2333(Ew/E0=2.646) | L=10:Ew=1.3152(Ew/E0=2.814) | L=12:Ew=1.3412(Ew/E0=2.860) | L=14:Ew=1.3320(Ew/E0=2.833)
+  VGE2  g=1.00: L= 6:Ew=1.4707(Ew/E0=2.832) | L=10:Ew=1.4799(Ew/E0=2.857) | L=12:Ew=1.4703(Ew/E0=2.838) | L=14:Ew=1.4630(Ew/E0=2.829)
+  SHIFT g=1.00: L= 6:Ew=1.0777(Ew/E0=2.843) | L=10:Ew=1.4079(Ew/E0=3.745) | L=12:Ew=1.7035(Ew/E0=4.422) | L=14:Ew=2.1289(Ew/E0=5.344)
+  5x+1  g=0.45: L=5:Ew=0.386(Ew/E0=2.627) | L=6:Ew=0.347(Ew/E0=2.751) | L=7:Ew=0.298(Ew/E0=2.770) -> DECAYS (Haar)
+  5x+1  g=0.85: L=5:Ew=6.551(Ew/E0=2.688) | L=6:Ew=9.569(Ew/E0=2.782) | L=7:Ew=13.583(Ew/E0=2.800) -> POINTWISE SPIKE BLOWUP (Ew explodes, Ew/E0 ~= Haar 2.81!)
+  5x+1  g=1.00: L=5:Ew=17.018(Ew/E0=2.712) | L=6:Ew=29.210(Ew/E0=2.792) | L=7:Ew=48.938(Ew/E0=2.806) -> POINTWISE SPIKE BLOWUP (Ew explodes, Ew/E0 ~= Haar 2.81!)
+
+[MI2] PILLAR 2 — Composite k-th Powers, General qx+1 (5x+1, 7x+1) Kills, & Universal All-m Product Lock!
+--------------------------------------------------------------------------------------------------------------------
+  [MI2A] COMPOSITE ODD k-TH POWERS ON 3x+1 (100% EXACT INTEGER POTENTIALS, ALL m>=1, ZERO y_j HYPOTHESES!):
+         k=15 (mod  31, |P|=3, ord2=  5): KILLS ALL a_j<= 7 => exists j, a_j>= 8 (99.2188% killed) | phi={0: 50, 1: 50, 30: 23}
+         k=21 (mod  43, |P|=3, ord2= 14): KILLS ALL a_j<=12 => exists j, a_j>=13 (99.9756% killed) | phi={0: 50, 1: 15, 42: 28}
+         k=25 (mod 101, |P|=5, ord2=100): KILLS ALL a_j<= 7 => exists j, a_j>= 8 (99.2188% killed) | phi={0: 100, 1: 63, 10: 46, 91: 36, 100: 100}
+         k=35 (mod  71, |P|=3, ord2= 35): KILLS ALL a_j<= 6 => exists j, a_j>= 7 (98.4375% killed) | phi={0: 1, 1: 1, 70: 1}
+         k=45 (mod 297, |P|=6, ord2= 90): KILLS ALL a_j<=17 => exists j, a_j>=18 (99.9992% killed) | phi={1: 100, 55: 51, 109: 26, 188: 100, 242: 100, 296: 100}
+         * 5x+1 ALL-4th-Power m-Circuits (x_j = y_j^4 > 1): a_j == 2 & 4 | d_j (d_j >= 4) => 100% ANNIHILATED IN 4 LINES!
+         * 7x+1 ALL-Square m-Circuits (x_j = y_j^2 > 1): a_j == 1 & d_j >= 3 => 100% ANNIHILATED IN 3 LINES! (Cubes: 3 | d_j!)
+
+  [MI2B] UNIVERSAL 3-LINE ALL-m, ALL-ODD-q EXACT PRODUCT SUPER-EXPONENTIAL LOCK: prod(2^{a_j}-1)*2^S <= 2^k*prod(q^{a_j}-1)!
+         * UNCONDITIONALLY KILLS 100% of balanced m=2 (a0=a1=A) 3x+1 cycles for ALL 2 <= A <= 100 (k=4..200)!
+         * UNCONDITIONALLY KILLS 100% of balanced m=3 (a0=a1=a2=A) 3x+1 cycles for ALL 3 <= A <= 100 (k=9..300)!
+         * SHARP LITERAL EQUALITY: 3x+1 {1} (4 == 4) & 5x+1 {1, 3} (96 == 96)!
+         * 4-Way Falsification verified: 3x-1 {17..91} [exact m=2 carry-lift t_0=1: 139==139, t_1=5: 695==695],
+           5x+1 {13,33,83}/{17,43,27}, 3x+5 {23,37,29}, & Z_(2) {5/7, 11/7} [48 > 32 since 5/7 < 3]!
+
+ALL REPORT MI ASSERTIONS PASSED (100%, 0 warnings) in 3.44s!

@@ -1,0 +1,41 @@
+========================================================================================================================
+REPORT MP (§11.358 — l^{2p} Spectrum, 3-Line SHIFT Pigeonhole Garsia Collapse, & All-Prime/2-Adic Laws!) — (#2308!)
+========================================================================================================================
+
+[MP3A / MP1] FULL l^{2p} SHELL SPECTRUM (2p=2,3,4,6,8,inf), TAO PROP 1.17, & ENTROPIC DOUBLING IDENTITY!
+------------------------------------------------------------------------------------------------------------------------
+  (1) 3x+1 Exact l^{2p} Shell Ratios & M_inf(L) (L = 11 -> 12) + Exact 2-Line Entropic Doubling Check:
+      TRUE  g=0.50: r12/11={2: 0.6665, 3: 0.3677, 4: 0.2595, 6: 0.1536, 8: 0.0854, 'inf': 0.7394} | Minf=0.00206 at xi_max=2^15
+      TRUE  g=0.85: r12/11={2: 0.8925, 3: 0.5485, 4: 0.4052, 6: 0.2701, 8: 0.1779, 'inf': 0.7906} | Minf=0.01349 at xi_max=2^14
+      TRUE  g=1.00: r12/11={2: 1.0017, 3: 0.6395, 4: 0.4792, 6: 0.3353, 8: 0.2353, 'inf': 0.8283} | Minf=0.02646 at xi_max=2^14
+      V>=2  g=1.00: r12/11={2: 0.9991, 3: 0.6072, 4: 0.3948, 6: 0.21, 8: 0.1251, 'inf': 0.7805} | Minf=0.01699 at xi_max=2^17
+      SHIFT g=1.00: r12/11={2: 1.0134, 3: 0.7194, 4: 0.6336, 6: 0.5271, 8: 0.4273, 'inf': 0.8968} | Minf=0.03001 at xi_max=2^10 | 2p_c=2.0293 > 2!
+
+  (2) 5x+1 Exact l^{2p} Shell Spectrum, xi_max = 3*2^k, & Rising Critical Exponent 2p_c (L = 6 -> 7):
+      5x+1  g=0.45: r7/6={2: 0.8519, 3: 0.3842, 4: 0.2023, 6: 0.0919, 8: 0.0457, 'inf': 0.6813} | Minf=0.01404 at xi_max=3*2^11 | 2p_c=< 2 (L^2)
+      5x+1  g=0.72: r7/6={2: 1.2079, 3: 0.6375, 4: 0.3815, 6: 0.213, 8: 0.1353, 'inf': 0.7685} | Minf=0.04778 at xi_max=3*2^10 | 2p_c=2.2831
+      5x+1  g=0.85: r7/6={2: 1.4103, 3: 0.7964, 4: 0.4978, 6: 0.2892, 8: 0.1977, 'inf': 0.796} | Minf=0.08061 at xi_max=3*2^10 | 2p_c=2.5866
+      5x+1  g=1.00: r7/6={2: 1.6671, 3: 1.0127, 4: 0.6623, 6: 0.3917, 8: 0.2837, 'inf': 0.8227} | Minf=0.13473 at xi_max=3*2^9 | 2p_c=3.0269
+
+[MP3B] 3-LINE PIGEONHOLE GARSIA COLLAPSE OF SHIFT (h_G^SHIFT <= log 3!) & SINGLE-GENERATOR TAXONOMY!
+------------------------------------------------------------------------------------------------------------------------
+  (1) 100% of ALL 4 k=3 translation collisions == (c,4,0)~(c+2,1,0) & ALL 20 k=4 map collisions == (c,4,0,d)~(c+2,1,0,d+1)!
+  (2) SHIFT H_G(k)/k (k=1..7, vmax=5): [1.30453, 1.30453, 1.30453, 1.29929, 1.29122, 1.28141, 1.27152]
+      Marginal H_G(k)-H_G(k-1)       : [1.30453, 1.30453, 1.30453, 1.28358, 1.25891, 1.23235, 1.21218]  --> forced <= log 3 = 1.09861 by 3-line pigeonhole!
+  (3) Verified 1-line v_min=1 bound mu*log(mu)-(mu-1)*log(mu-1) <= mu*log 2 (eq iff mu=2), proving gamma_G(5) < gamma_Nyq(5)!
+
+[MP2] PILLAR 2 — All-Prime (p >= 5) Valuation/D-Divisibility Tower & Exact 2-Adic Valley-Peak Law!
+------------------------------------------------------------------------------------------------------------------------
+  [MP2A] ALL-PRIME (p >= 5) VALUATION TOWER (p^r | (x_j+1) ALL j => d_j >= ord_{p^r}(2) + 1, ZERO a_j >= r!):
+         p^r=5^1=  5: ord=  4 => d_min=  5 | m=1 kills ALL 1 <= a_0 <=   6 (SHARP at   7!)
+         p^r=5^2= 25: ord= 20 => d_min= 21 | m=1 kills ALL 1 <= a_0 <=  34 (SHARP at  35!)
+         p^r=7^1=  7: ord=  3 => d_min=  4 | m=1 kills ALL 1 <= a_0 <=   5 (SHARP at   6!)
+         p^r=7^2= 49: ord= 21 => d_min= 22 | m=1 kills ALL 1 <= a_0 <=  35 (SHARP at  36!)
+         p^r=11^1= 11: ord= 10 => d_min= 11 | m=1 kills ALL 1 <= a_0 <=  17 (SHARP at  18!)
+         p^r=11^2=121: ord=110 => d_min=111 | m=1 kills ALL 1 <= a_0 <= 188 (SHARP at 189!)
+         p^r=13^1= 13: ord= 12 => d_min= 13 | m=1 kills ALL 1 <= a_0 <=  20 (SHARP at  21!)
+         p^r=19^1= 19: ord= 18 => d_min= 19 | m=1 kills ALL 1 <= a_0 <=  30 (SHARP at  31!)
+  [MP2B] EXACT 2-ADIC COUPLED VALLEY-PEAK LAW: v_2(x_j+1) == a_j+1 AND v_2(y_j-1) == 2 (d_j>=3) / 3 (d_j=2, a_{j+1}>=1)!
+         Verified exact across 3x+1 neg {-5,-7} & {-17..-91}, Z_(2) {5/7,11/7}, 5x+1 {1,3}/{13,33,83}, & 3x+5 {23,37,29}!
+
+ALL REPORT MP ASSERTIONS PASSED (100%, 0 warnings) in 0.77s!

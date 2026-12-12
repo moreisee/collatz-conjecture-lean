@@ -1,0 +1,50 @@
+==================================================================================================================
+REPORT MH (§11.350 — Phase 25 Wave 9 Deep Breakthrough!) — Pure 3-Pillar Theory & Falsification (Answering #2258!)
+==================================================================================================================
+
+[MH3] PILLAR 3/1 — Exact 1-Step Bloch Duality, Formal Barrier #53 (2^k Eigenmode), & Nyquist-Drift Phase Law!
+------------------------------------------------------------------------------------------------------------------
+  [MH3A] EXACT 1-LINE BLOCH DUALITY & SELF-CLOSING RECURSION c_{L+1} = rho_L * c_L + tail_L (TRUE, L = 2..10):
+         g=0.10: c_2=-0.63682 -> c_10=-0.05415 | rho_9=0.4861 (1-q^2=0.4688) | tail_9=-0.02201 | exact err <= 2.2e-16
+         g=0.50: c_2=-0.34062 -> c_10=-0.02943 | rho_9=0.6078 (1-q^2=0.5981) | tail_9=-0.00588 | exact err <= 2.2e-16
+         g=0.85: c_2=-0.00662 -> c_10=-0.00638 | rho_9=0.7095 (1-q^2=0.7072) | tail_9=+0.00104 | exact err <= 1.1e-16
+         g=1.00: c_2=+0.14286 -> c_10=+0.00900 | rho_9=0.7488 (1-q^2=0.7500) | tail_9=+0.00171 | exact err <= 1.4e-16
+
+  [MH3B] FORMAL BARRIER #53 — r=0 Fiber Eigenvector (c == +-1) & All-r 2^k-Fourier Resonance Eigenmode (lambda_low == 1!):
+         * r=0 Exact Fiber Eigenvector G_+/G_- verified (c == +-1.000000, err < 1e-14, L=4,6, all gamma!)
+         * Exact sup_{f in V_L0} c_{L0+2}(T f) at g=0.50 (c_crit=+0.6407): L0=3,5,6,7 -> [0.4835, 0.5964, 0.6405, 0.6659] (CROSSES c_crit at L0=7!)
+         * Explicit 2^k-Fourier wavepacket (L0=10, g=0.85, c_crit=+0.2090): r=1:c=+0.5962(||T^r||^(1/r)=1.1028) | r=2:c=+0.5209(||T^r||^(1/r)=1.0729) | r=3:c=+0.4577(||T^r||^(1/r)=1.0579) (ALL >> c_crit & > 1!)
+
+[MH1 / MH3C] PILLAR 1 — Universal Nyquist-Drift Law (E[m] vs log2(q)) & mod-27 Signed-Cancellation Anatomy!
+------------------------------------------------------------------------------------------------------------------
+  TRUE  (E[m]=2.00 vs log2(3)=1.585): <k>/L=1.154 | |sum dhat(2^k)|=0.1340 | E(|xi|<M/27) L=6..12=[6.42, 7.16, 7.95, 7.79] -> SUPER-NYQUIST (HAAR ~7.41%!)
+  SHIFT (E[m]=1.00 vs log2(3)=1.585): <k>/L=0.862 | |sum dhat(2^k)|=0.1811 | E(|xi|<M/27) L=6..12=[8.32, 12.92, 15.33, 16.42] -> SUB-NYQUIST (CONDENSES!)
+  VGE2  (E[m]=3.00 vs log2(3)=1.585): <k>/L=1.339 | |sum dhat(2^k)|=0.0770 | E(|xi|<M/27) L=6..12=[8.37, 7.39, 7.65, 7.33] -> SUPER-NYQUIST (HAAR ~7.41%!)
+  5x+1  (log2(5)=2.322, exact crossing gamma_*=0.8266): g=0.45 has 1/p=3.423 (SUPER) vs g=0.85 has 1/p=2.273 (SUB-NYQUIST!)
+
+  [MH1B] EXACT mod-27 SIGNED-CANCELLATION ANATOMY (L = 11, M = 177,147):
+         TRUE  (4+/5-, max|c|=0.0575): c(7)=+0.0332, c(16)=-0.0137, c(25)=+0.0575
+         SHIFT (6+/3-, max|c|=0.5159): c(7)=+0.0057, c(16)=+0.5159, c(25)=+0.1705
+         VGE2  (3+/6-, max|c|=0.0130): c(7)=-0.0028, c(16)=+0.0002, c(25)=-0.0130
+
+[MH2] PILLAR 2 — Cyclotomic p-th-Power Exact Integer Potentials (ALL m>=1) & (A, D) r-Step Flux Conservation!
+------------------------------------------------------------------------------------------------------------------
+  [MH2A] UNIVERSAL CYCLOTOMIC / SOPHIE-GERMAIN p-TH-POWER ATLAS (100% EXACT INTEGER POTENTIALS phi, ALL m >= 1!):
+         p= 5, q= 11 (|P|= 3, ord2= 10): KILLS ALL a_j<= 5 => exists j, a_j>= 6 (96.875% killed) | phi={0: 100, 1: 39, 10: 26}
+         p= 7, q= 29 (|P|= 5, ord2= 28): KILLS ALL a_j<= 3 => exists j, a_j>= 4 (87.500% killed) | phi={0: 1, 1: 1, 12: 1, 17: 1, 28: 1}
+         p= 7, q= 43 (|P|= 7, ord2= 14): KILLS ALL a_j<= 4 => exists j, a_j>= 5 (93.750% killed) | phi=7 ints in [39, 100]
+         p=11, q= 23 (|P|= 3, ord2= 11): KILLS ALL a_j<= 6 => exists j, a_j>= 7 (98.438% killed) | phi={0: 29, 1: 50, 22: 50}
+         p=13, q= 53 (|P|= 5, ord2= 52): KILLS ALL a_j<= 5 => exists j, a_j>= 6 (96.875% killed) | phi={0: 22, 1: 25, 23: 25, 30: 17, 52: 25}
+         p=17, q=103 (|P|= 7, ord2= 51): KILLS ALL a_j<= 4 => exists j, a_j>= 5 (93.750% killed) | phi=7 ints in [39, 50]
+         p=19, q=191 (|P|=11, ord2= 95): KILLS ALL a_j<= 7 => exists j, a_j>= 8 (99.219% killed) | phi=11 ints in [1168, 10000]
+         p=23, q= 47 (|P|= 3, ord2= 23): KILLS ALL a_j<=10 => exists j, a_j>=11 (99.902% killed) | phi={0: 1000, 1: 34, 46: 209}
+         p=29, q= 59 (|P|= 3, ord2= 58): KILLS ALL a_j<=12 => exists j, a_j>=13 (99.976% killed) | phi={0: 1000, 1: 361, 58: 98}
+         p=41, q= 83 (|P|= 3, ord2= 82): KILLS ALL a_j<=12 => exists j, a_j>=13 (99.976% killed) | phi={0: 2, 1: 1, 82: 2}
+
+  [MH2B] EXACT r-STEP SLIDING-WINDOW & (A, D) VALLEY-DEPTH FLUX-CONSERVATION THEOREM (ALL A>=1, ALL ODD q>=3):
+         * 3x+1 sliding-window floors (r=1..5): exists i, sum_{t=0}^{r-1} v_{i+t} >= [2, 4, 5, 7, 8]!
+         * 3x+1 (A, D) valley-depth law (r = A flux): forall j, a_j >= A ==> exists j, d_j >= D: [(1, 2), (2, 3), (3, 3), (4, 4), (5, 4), (6, 5), (7, 6), (8, 6)]!
+         * 4-Way Sharp Falsification verified: 3x-1 {5, 7} [A=2, D=2: 2^3<9], 5x+1 {1,3}/{13,33,83}/{17,43,27}
+           [ALL 3 TIGHT at r=2,3 & (A,D)!], 3x+243 {243=3^5, a=1, d=2}, & Z_(2) {5/7, 11/7} [A=2, D=3 TIGHT]!
+
+ALL REPORT MH ASSERTIONS PASSED (100%, 0 warnings) in 1.27s!

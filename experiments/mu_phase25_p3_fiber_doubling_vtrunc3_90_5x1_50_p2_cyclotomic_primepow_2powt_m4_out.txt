@@ -1,0 +1,39 @@
+========================================================================================================================
+REPORT MU (§11.363 — Wave 9 Finale: Fiber Doubling, 0.90/0.50 Continuous-Ray Frontier, & All-r^t / 2^t Cyclotomic Kills!)
+========================================================================================================================
+
+[MU3A / MU1] CONDITIONAL FIBER ENTROPIC DOUBLING & 5x+1 L = 7 CONVOLUTION CONVERGENCE!
+------------------------------------------------------------------------------------------------------------------------
+  3x+1 TRUE  g=0.50 (L=11->12): H(X_12|X_11)=1.09829 | H(X_12+X'_12|X_11+X'_11)=1.09861 (log3=1.09861) | gap=0.00033
+  3x+1 TRUE  g=0.85 (L=11->12): H(X_12|X_11)=1.09161 | H(X_12+X'_12|X_11+X'_11)=1.09861 (log3=1.09861) | gap=0.00700
+  3x+1 TRUE  g=1.00 (L=11->12): H(X_12|X_11)=1.08029 | H(X_12+X'_12|X_11+X'_11)=1.09861 (log3=1.09861) | gap=0.01832
+  3x+1 V>=2  g=1.00 (L=11->12): H(X_12|X_11)=1.07620 | H(X_12+X'_12|X_11+X'_11)=1.09861 (log3=1.09861) | gap=0.02241
+  3x+1 SHIFT g=1.00 (L=11->12): H(X_12|X_11)=1.07843 | H(X_12+X'_12|X_11+X'_11)=1.09861 (log3=1.09861) | gap=0.02018
+  5x+1       g=0.45 (L=4..7): E2*=[1.0743, 1.0743, 1.0743, 1.0743] | H(X_7|X_6)=1.5915 vs H(X_7+X'_7|X_6+X'_6)=1.6094 (log5=1.6094)
+  5x+1       g=0.85 (L=4..7): E2*=[1.3021, 1.3083, 1.3114, 1.3129] | H(X_7|X_6)=1.4459 vs H(X_7+X'_7|X_6+X'_6)=1.6090 (log5=1.6094)
+  5x+1       g=1.00 (L=4..7): E2*=[1.5874, 1.6257, 1.6509, 1.6675] | H(X_7|X_6)=1.3350 vs H(X_7+X'_7|X_6+X'_6)=1.6060 (log5=1.6094)
+
+[MU3B] ZERO-TABLE CONTINUOUS-RAY FRONTIER (3x+1 L=2..5 & 5x+1 L=2..4 + Stage-655 vTrunc3)!
+------------------------------------------------------------------------------------------------------------------------
+  3x+1 L=2 (  6 st): EXACT gamma_GM(L) = 0.74085
+  3x+1 L=3 ( 18 st): EXACT gamma_GM(L) = 0.82892
+  3x+1 L=4 ( 54 st): EXACT gamma_GM(L) = 0.87354
+  3x+1 L=5 (162 st): EXACT gamma_GM(L) = 0.90106  <-- SHATTERS 9/10 = 0.900 CONTINUOUS-RAY!
+  5x+1 L=2 ( 20 st): EXACT gamma_GM(L) = 0.47954
+  5x+1 L=3 (100 st): EXACT gamma_GM(L) = 0.51320  <-- SHATTERS 1/2 = 0.500 CONTINUOUS-RAY!
+  5x+1 L=4 (500 st): EXACT gamma_GM(L) = 0.53510
+  Zero-Table 10-iter vTrunc3 Certifications: L=4 at g=0.87 -> lam=1.000445 > 1 | L=5 at g=0.90 -> lam=1.000092 > 1!!
+
+[MU2] PILLAR 2 — All-Prime-Power m=r^t Cyclotomic & All-2^t p==23(mod 24) Towers + m=4 Obstruction!
+------------------------------------------------------------------------------------------------------------------------
+  [MU2A] ALL-PRIME-POWER m = r^t CYCLOTOMIC D-DIVISIBILITY ANNIHILATION (p != r & p != 1 mod r):
+         m =  3^t (t>=1): kills ALL 32/60 primes < 300 (density (r-2)/(r-1) = 50.0%!)
+         m =  5^t (t>=1): kills ALL 44/60 primes < 300 (density (r-2)/(r-1) = 75.0%!)
+         m =  7^t (t>=1): kills ALL 50/60 primes < 300 (density (r-2)/(r-1) = 83.3%!)
+         m = 11^t (t>=1): kills ALL 55/60 primes < 300 (density (r-2)/(r-1) = 90.0%!)
+         m = 13^t (t>=1): kills ALL 55/60 primes < 300 (density (r-2)/(r-1) = 91.7%!)
+  [MU2B] ALL-2^t * 3^s INFINITE p == 23 (mod 24) ANNIHILATION: EVERY p == 23 (mod 24) ([23, 47, 71, 167, 191, 239]...) kills ALL balanced
+         m = 2^t * 3^s circuits (m = 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, ... TO INFINITY!) for ALL d >= 2 (p nmid 2^{d-1}-1)!
+         + Sharp unbalanced m=4 1-line identity (w=u, uv=-1 => uvw+uv+u+1 === 0) + 4-way falsification!
+
+ALL REPORT MU ASSERTIONS PASSED (100%, 0 warnings) in 0.38s!

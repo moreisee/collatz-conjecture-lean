@@ -1,0 +1,39 @@
+========================================================================================================================
+REPORT MQ (§11.359 — 1D Phase-Wall & Barrier #60, All-(q,v_min,gamma) Pigeonhole, & m-Circuit / 2-Adic Peak Laws!)
+========================================================================================================================
+
+[MQ3A / MQ1] 1D PHASE-TWISTED {2^k} WALK, BARRIER #60, & LARGE-DEVIATION TAO PROP 1.17 MECHANISM!
+------------------------------------------------------------------------------------------------------------------------
+  (1) Exact 1D Closed Phase-Twisted Walk residual (L=8->9, k=0..20): 1.43e-17 == 0!
+  (2) FORMAL BARRIER #60 — 1-Step Phase-Cancellation |phi_1(k)| at L=12 (Walls=0.36/0.39, Interior=0.9997 -> 1!):
+      SHIFT (v_min=0): left_wall(k=0)=0.3636 | interior_max=0.9997 | right_wall(k=19)=0.3870
+      TRUE  (v_min=1): left_wall(k=1)=0.3636 | interior_max=0.9997 | right_wall(k=20)=0.3870
+      V>=2  (v_min=2): left_wall(k=2)=0.3636 | interior_max=0.9997 | right_wall(k=21)=0.3870
+  (3) Exact Large-Deviation Rate rho_LD vs Observed M_inf(L=6..13) Ratios (Exponential vs SHIFT Sub-Exponential!):
+      TRUE  g=0.50: rho_LD=0.7961 | k_max(13)=16 (1.231L) | M_inf ratios(7..13)=[0.6384, 0.6239, 0.6575, 0.6899, 0.7028, 0.7394, 0.7414]
+      TRUE  g=0.85: rho_LD=0.9098 | k_max(13)=16 (1.231L) | M_inf ratios(7..13)=[0.7764, 0.7513, 0.7429, 0.7813, 0.7924, 0.7906, 0.8275]
+      TRUE  g=1.00: rho_LD=0.9465 | k_max(13)=16 (1.231L) | M_inf ratios(7..13)=[0.7894, 0.8026, 0.7887, 0.797, 0.8345, 0.8283, 0.8335]
+      V>=2  g=1.00: rho_LD=0.0000 | k_max(13)=19 (1.462L) | M_inf ratios(7..13)=[0.7164, 0.7234, 0.7289, 0.8706, 0.7808, 0.7805, 0.7738]
+      SHIFT g=1.00: rho_LD=1.0000 | k_max(13)=11 (0.846L) | M_inf ratios(7..13)=[0.7693, 0.7952, 0.8553, 0.8689, 0.8746, 0.8968, 0.9076]
+
+[MQ3B] UNIVERSAL ALL-(q, v_min, gamma) PIGEONHOLE GARSIA 3-REGIME CLASSIFICATION (q in {3,5,7}, v_min in {0,1,2})!
+------------------------------------------------------------------------------------------------------------------------
+  q=3 v_min=0 (g=1.00): E[v]=1.0, log2(q)=1.585, ub=1.0986 | Regime III (PIGEONHOLE COLLAPSE! h_G <= log3=1.0986 < H=1.3863)
+  q=3 v_min=1 (g=1.00): E[v]=2.0, log2(q)=1.585, ub=1.3863 | Regime I  (Super-Entropic, 0-Overlap)
+  q=3 v_min=2 (g=1.00): E[v]=3.0, log2(q)=1.585, ub=1.3863 | Regime I  (Super-Entropic, 0-Overlap)
+  q=5 v_min=0 (g=1.00): E[v]=1.0, log2(q)=2.322, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.8614 < 1)
+  q=5 v_min=1 (g=1.00): E[v]=2.0, log2(q)=2.322, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.8614 < 1)
+  q=5 v_min=2 (g=1.00): E[v]=3.0, log2(q)=2.322, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.8614 < 1)
+  q=7 v_min=0 (g=1.00): E[v]=1.0, log2(q)=2.807, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.7124 < 1)
+  q=7 v_min=1 (g=1.00): E[v]=2.0, log2(q)=2.807, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.7124 < 1)
+  q=7 v_min=2 (g=1.00): E[v]=3.0, log2(q)=2.807, ub=1.3863 | Regime II (SINGULAR! dim_H <= 0.7124 < 1)
+  Exact Regime-III/II crossings: 3x+1 g_S=0.58078 | 5x+1 g_S=0.47659 < g_G=0.80797 | 7x+1 g_S=0.46953 < g_G=0.62084!
+
+[MQ2] PILLAR 2 — Exact All-m Closed-Form D*(x_0 + 1) Identity & Universal All-2^t Valley-Peak Law!
+------------------------------------------------------------------------------------------------------------------------
+  [MQ2A] EXACT ALL-m IDENTITY D*(x_0+1) == sum_j 3^{sum_{i>j}(a_i+1)} * 2^{sum_{i<j}(a_i+d_i)+a_j+1} * (2^{d_j-1}-1):
+         Verified exact on {1} (2==2), {-5,-7} (4==4), 2-circuit {-17,-41} (2224==2224 & 5560==5560, 27+112=139=|D|!), Z_(2) {5/7,11/7} (12==12)!
+  [MQ2B] UNIVERSAL ALL-2^t VALLEY-PEAK LAW: v_2(3*y_j + 1 + 2^{d_j}) === d_j + a_{j+1} + 1 EXACTLY!
+         Sharp congruences: (2,1)=>25 mod 32 [-7], (2,2)=>9 mod 64 [-55], (2,>=3)=>41 mod 64, (3,1)=>29 mod 64 [11/7], (4,3)=>421 mod 512 [-91]!
+
+ALL REPORT MQ ASSERTIONS PASSED (100%, 0 warnings) in 0.29s!

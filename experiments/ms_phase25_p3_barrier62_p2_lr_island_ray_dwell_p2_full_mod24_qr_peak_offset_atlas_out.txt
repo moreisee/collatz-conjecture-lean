@@ -1,0 +1,28 @@
+========================================================================================================================
+REPORT MS (§11.361 — Barrier #62 [P_2 l^r Island-Ray], Dwell-Time, Full mod-24 QR Table, & 28/36 Peak-Offset Atlas!)
+========================================================================================================================
+
+[MS3A / MS1] FORMAL BARRIER #62 (P_2 l^r Island-Ray & v_min-Invariance) + Island Dwell-Time!
+------------------------------------------------------------------------------------------------------------------------
+  (1) EXACT v_min-INVARIANCE (L=3->5, g=1.00, err < 1e-12): SHIFT == TRUE == V>=2 = [1.9506, 1.1737, 0.9541] (l2, l4, l8)!
+      Exact ||P_2|| (L=2->4, g=1.00): l2=1.9548 (L^2=l2/3=0.6516) | l4=1.1741 | l8=0.9501 | l16=0.8954
+      Exact ||P_2|| (L=3->5, g=1.00): l2=1.9506 (L^2=l2/3=0.6502) | l4=1.1737 | l8=0.9541 | l16=0.9109
+      Exact ||P_2|| (L=4->6, g=1.00): l2=1.9510 (L^2=l2/3=0.6503) | l4=1.1737 | l8=0.9588 | l16=0.9345
+  (2) 3-Line Island-Ray Witness x_L = 1_{2^k : 0 <= k <= K_L} proving liminf ||P_2||_{l^r -> l^r} >= 1 for ALL r in [1, inf]!
+      Island-ray L=5->7 (K= 5): ||P_2 x||/||x|| = l4:0.9963 | l8:0.8535 | l16:0.8618
+      Island-ray L=7->9 (K= 9): ||P_2 x||/||x|| = l4:1.0804 | l8:0.9333 | l16:0.9375
+      Island-ray L=9->11 (K=12): ||P_2 x||/||x|| = l4:1.1086 | l8:0.9575 | l16:0.9575
+  (3) Island Dwell-Time & Excursion (L=7, TRUE 1.00): max stay-in-{R_2>=0.90}=0.6852 | max(P_2^2 1)/max(R_2)=0.8730!
+      Asymptotic bulk-hit fraction max(0, 1 - log2(3)/E[m]): V>=2=0.472 | TRUE=0.208 | SHIFT=0.000!
+
+[MS2] PILLAR 2 — Complete 8/8 mod-24 QR 2-Circuit Table & Complete 28/36 mod-36 Peak-Offset Atlas!
+------------------------------------------------------------------------------------------------------------------------
+  [MS2A] COMPLETE 8/8 mod-24 QR 2-CIRCUIT TABLE (100% verified across ALL 76 primes 5 <= p < 400!):
+         p==23: kills ALL d | p==5: kills ALL EVEN d [incl. p=5!] | p==19: kills ALL ODD d [incl. p=19!]
+         p==7: forces a_0,a_1 EVEN | p==17: forces a_0,a_1 ODD | p==11/13: forces opposite a_j == d-1 / d (mod 2)!
+         ==> Double-prime kills (7*17=119, 11*13=143, 5*19=95) + unbalanced p==23 kill (e.g. d_0=2, d_1=3 mod 23)!
+  [MS2B] COMPLETE mod-36 PEAK-OFFSET ATLAS FOR y_j = w^2 + c (28/36 = 77.8% ANNIHILATED OVER N, Z, Z_(2)!):
+         mod-4 kills (all peaks, 18/36): c == 2, 3 (mod 4) | mod-3 kills (a_j>=1, 6/36): [0, 9, 12, 21, 24, 33] [incl. pure w^2!]
+         mod-9 kills (a_j>=2, 4/36): [5, 20, 29, 32] | ONLY 8/36 survive a_j>=2: [1, 4, 8, 13, 16, 17, 25, 28] (and c==4 mod 8 kills d_j=2!)
+
+ALL REPORT MS ASSERTIONS PASSED (100%, 0 warnings) in 0.18s!

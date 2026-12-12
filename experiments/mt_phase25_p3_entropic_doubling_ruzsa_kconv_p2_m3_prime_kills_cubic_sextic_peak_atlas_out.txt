@@ -1,0 +1,29 @@
+========================================================================================================================
+REPORT MT (§11.362 — Entropic Doubling / Ruzsa / k-Conv, Unbalanced m=3 Kills, & Cubic/Sextic/9th-Power Peak Atlases!)
+========================================================================================================================
+
+[MT3 / MT1] 2-TERM ENTROPIC DOUBLING, RUZSA DISTANCE d_R, & k-FOLD CONVOLUTION (3x+1 L=12 & 5x+1 L=6)!
+------------------------------------------------------------------------------------------------------------------------
+  TRUE  g=0.50 (L=12): ddbl=0.4723 | dR=0.4869 (+0.0146) | dKL(1..4)=[0.5691, 0.0968, 0.02311, 0.00693] (dKLm=0.0822)
+  TRUE  g=0.85 (L=12): ddbl=0.7207 | dR=0.7459 (+0.0252) | dKL(1..4)=[0.8562, 0.1354, 0.03303, 0.00997] (dKLm=0.1103)
+  TRUE  g=1.00 (L=12): ddbl=0.9363 | dR=0.9680 (+0.0317) | dKL(1..4)=[1.1008, 0.1645, 0.04109, 0.01239] (dKLm=0.1328)
+  V>=2  g=1.00 (L=12): ddbl=1.0043 | dR=1.0374 (+0.0331) | dKL(1..4)=[1.1735, 0.1692, 0.04142, 0.01242] (dKLm=0.1361)
+  SHIFT g=1.00 (L=12): ddbl=0.8839 | dR=0.9154 (+0.0315) | dKL(1..4)=[1.0472, 0.1633, 0.04100, 0.01239] (dKLm=0.1318)
+
+  5x+1 Linear Divergence of Delta_dbl(L) vs Bounded D_KL(mu_L^{*2}) (L = 4, 5, 6):
+  5x+1  g=0.45: Delta_dbl(4..6)=[0.4497, 0.4807, 0.5043] (d6=+0.0236) | dKL2(6)=0.0383 | dKLm(6)=0.0359
+  5x+1  g=0.85: Delta_dbl(4..6)=[0.9325, 1.1147, 1.2870] (d6=+0.1724) | dKL2(6)=0.1439 | dKLm(6)=0.1335
+  5x+1  g=1.00: Delta_dbl(4..6)=[1.1910, 1.4724, 1.7489] (d6=+0.2765) | dKL2(6)=0.2586 | dKLm(6)=0.2349
+
+[MT2] PILLAR 2 — Unbalanced m = 3 Prime Kills & Cubic/Sextic/9th-Power Peak-Offset Atlases!
+------------------------------------------------------------------------------------------------------------------------
+  [MT2A] PURE UNBALANCED m = 3 KILLS (p|D occurs infinitely often, YET ZERO (a_0,a_1,a_2) exist!):
+         p=5 (d==3 mod 4, 2-line proof: u,v in {+-1} => uv+u+1 in {-1,1,3} != 0 mod 5; 5 | 2^11-3^5 = 1805!)
+         p=19 (d==3 mod 6, coset {5,16,17}) | p=13 (d==4 mod 6, coset {1,5,8,12})!
+         INFINITE BALANCED m = 3 KILL: ALL 39 primes p == 2 (mod 3) < 400 kill u^2+u+1 == 0 (mod p)!
+  [MT2B] HIGHER-POWER PEAK-OFFSET ATLASES OVER N, Z, Z_(2) (+ 4-way sharp falsification!):
+         Cubic w^3+c: 6/9 (66.7%) killed mod 9 (a>=2), 20/27 (74.1%) killed mod 27 (a>=3)!
+         Sextic w^6+c (all w^{6t}+c): 32/36 (88.9%!) killed mod 36 (a>=2, ONLY [8, 16, 17, 25] survive!)
+         9th-Pow w^9+c (all w^{9t}+c): 24/27 (88.9%!) killed mod 27 (a>=3, ONLY [0, 25, 26] survive!)
+
+ALL REPORT MT ASSERTIONS PASSED (100%, 0 warnings) in 0.33s!
