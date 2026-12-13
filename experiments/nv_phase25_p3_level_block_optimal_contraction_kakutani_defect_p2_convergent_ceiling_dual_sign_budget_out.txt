@@ -1,0 +1,63 @@
+==================================================================================================================================
+REPORT NV (§11.390 — Optimal Uniform 3Z-Void Contraction & Barrier #71, Kakutani Defects, Convergent Ceiling, Dual-Sign Budget)
+==================================================================================================================================
+
+[NV3A] 3-ADIC LEVEL-BLOCK DECOMPOSITION OF THE OPTIMAL UNIFORM RENYI-2 CONTRACTION (ALL 3Z-VOID LAWS)
+----------------------------------------------------------------------------------------------------------------------------------
+  TRUE_1.00:
+    m=1: ||[Q_u,E_j]||=3.5e-18 | lam(V_1)=0.809524 | lam(W_2..W_5)=0.723675, 0.796514, 0.808028, 0.809357 | theta_opt(k<=5)=0.809524
+    m=2: ||[Q_u,E_j]||=1.7e-16 | lam(V_1)=0.758724 | lam(W_2..W_5)=0.595210, 0.653480, 0.673650, 0.684347 | theta_opt(k<=5)=0.758724
+    m=3: ||[Q_u,E_j]||=1.4e-16 | lam(V_1)=0.732913 | lam(W_2..W_5)=0.525564, 0.571186, 0.598672, 0.615718 | theta_opt(k<=5)=0.732913
+  SHIFT_1.00:
+    m=1: ||[Q_u,E_j]||=3.5e-18 | lam(V_1)=0.809524 | lam(W_2..W_5)=0.723675, 0.796514, 0.808028, 0.809357 | theta_opt(k<=5)=0.809524
+    m=2: ||[Q_u,E_j]||=5.6e-17 | lam(V_1)=0.792961 | lam(W_2..W_5)=0.658867, 0.663649, 0.697247, 0.708446 | theta_opt(k<=5)=0.792961
+    m=3: ||[Q_u,E_j]||=1.7e-16 | lam(V_1)=0.762243 | lam(W_2..W_5)=0.547624, 0.568265, 0.609471, 0.625937 | theta_opt(k<=5)=0.762243
+  Deep-level blocks lam(W_j) (exact level-j Fourier operator, TRUE_1.00):
+    m=1, j=2..7: 0.7236753, 0.7965141, 0.8080281, 0.8093570, 0.8095053, 0.8095217  -> 17/21 from BELOW, gap ratios 0.152, 0.115, 0.112, 0.111, 0.111
+    m=2, j=2..8: 0.595210, 0.653480, 0.673650, 0.684347, 0.694892, 0.703854, 0.711539  (< lam(V_1)=0.758724; still rising -> OPEN whether sup_j exceeds it)
+  Barrier #71 lift floor lam_1(m) = lam(V_1) (m=1..8) -> 2/3 (Barrier #70) from ABOVE:
+    TRUE_1.00: 0.809524, 0.758724, 0.732913, 0.716553, 0.705930, 0.698482, 0.693238, 0.689385
+    VGE2_1.00: 0.809524, 0.780201, 0.766932, 0.742970, 0.732423, 0.724971, 0.718094, 0.713116
+    SHIFT_1.00: 0.809524, 0.792961, 0.762243, 0.747454, 0.736678, 0.729516, 0.723985, 0.719741
+
+  Dominance check: direct Fekete d_2 >= 1 - ln(E_L)/(L ln 3) vs the best uniform-route value 1 - log_3(lam_1(m) E_m)/m:
+    TRUE_1.00: direct(L=16) d_2 >= 0.8770 > uniform-route cap max_m<=8 0.8608 | E_L/L (L=4,8,12,16) = 0.767, 0.616, 0.567, 0.543
+    VGE2_1.00: direct(L=16) d_2 >= 0.8721 > uniform-route cap max_m<=8 0.8483 | E_L/L (L=4,8,12,16) = 0.811, 0.665, 0.616, 0.591
+    SHIFT_1.00: direct(L=16) d_2 >= 0.8842 > uniform-route cap max_m<=8 0.8656 | E_L/L (L=4,8,12,16) = 0.754, 0.566, 0.504, 0.478
+
+  Kakutani local Hellinger defects (L = 1..16):
+    TRUE_1.00 : a_16=0.68477 | -2ln a/F=0.6561 | eta^mu/(Var/8)=0.9829 | p_j (j=9..16) = 1.594, 1.647, 1.747, 1.830, 1.921, 1.997, 2.072, 2.146 | L*eta_L=0.02960
+    VGE2_1.00 : a_16=0.66919 | -2ln a/F=0.6488 | eta^mu/(Var/8)=0.9921 | p_j (j=9..16) = 1.638, 1.883, 1.895, 1.952, 2.037, 2.140, 2.210, 2.266 | L*eta_L=0.03751
+    SHIFT_1.00: a_16=0.69067 | -2ln a/F=0.6643 | eta^mu/(Var/8)=1.0141 | p_j (j=9..16) = 1.263, 1.234, 1.195, 1.158, 1.113, 1.070, 1.031, 0.993 | L*eta_L=0.04806
+    TRUE_0.90 : a_14=0.73687 | -2ln a/F=0.7420 | eta^mu/(Var/8)=0.9890 | p_j (j=7..14) = 1.964, 2.050, 2.207, 2.319, 2.489, 2.640, 2.801, 2.946 | L*eta_L=0.00958
+
+[NV2A] CONVERGENT-AMPLIFIED CERTIFICATES (CONDITIONAL ON p_i | D): CEILING THEOREM & REAL-CYCLE SHARPNESS
+----------------------------------------------------------------------------------------------------------------------------------
+  3x+1 (1009, 4621, 5521) (x_min>=3): exact K_min=288,600 (S=501,120) >= best (u,v) cert 288,372 [1/1:288,372, 3/2:760, 19/12:456, 84/53:45, 1054/665:1]
+      parametric x_min->inf (u,v) certs: 3/2:2,119, 19/12:42,967, 84/53:119,501
+  3x+1 (463, 1009, 5521) (x_min>=3): exact K_min=288,456 (S=500,976) >= best (u,v) cert 288,372 [1/1:288,372, 3/2:1,063, 19/12:91, 84/53:63, 1054/665:2]
+      parametric x_min->inf (u,v) certs: 3/2:2,966, 19/12:8,593, 84/53:167,301
+  5x+1 (463, 4621, 5521) (x_min>=1): exact K_min=138,600 (S=351,120) >= best (u,v) cert 7,898 [2/1:7,898, 65/28:626, 339/146:120, 9297/4004:4, 29384/12655:1]
+      parametric x_min->inf (u,v) certs: 65/28:330,315, 339/146:3,076,199, 9297/4004:50,256,177
+  7x+1 (3571, 4621, 5521) (x_min>=1): exact K_min=207,480 (S=587,580) >= best (u,v) cert 420 [2/1:420, 14/5:420, 306/109:20, 6718/2393:1, 248027/88349:0]
+      parametric x_min->inf (u,v) certs: 14/5:11,421, 306/109:249,036, 6718/2393:1,278,602
+  REAL-CYCLE FALSIFICATION (lattice + window must ADMIT every true cycle; exact K_min == true K):
+    5x+1 {1,3}        : D=   7, M=2, S===(K/M)*2 mod 3 OK | lattice-window K_min=2 (S=5) == true (K,S)=(2,5)  SHARP
+    5x+1 {13,33,83}   : D=   3, M=1, S===(K/M)*1 mod 2 OK | lattice-window K_min=3 (S=7) == true (K,S)=(3,7)  SHARP
+    5x+1 {17,43,27}   : D=   3, M=1, S===(K/M)*1 mod 2 OK | lattice-window K_min=3 (S=7) == true (K,S)=(3,7)  SHARP
+    3x-1 {17..91}     : D= 139, M=1, S===(K/M)*41 mod 138 OK | lattice-window K_min=7 (S=11) == true (K,S)=(7,11)  SHARP
+
+[NV2B] EXACT q-INDEPENDENT WAVE-VALUATION PAIR LAW N_k(b,A') = 2^{k-1-b-A'} & SIGN-DUAL BUDGET
+----------------------------------------------------------------------------------------------------------------------------------
+  VERIFIED k=3..14: N_k^+(b,A') == N_k^-(b,A') == 2^{k-1-b-A'} for all b+A' <= k-1 (independent of q, sign-symmetric)
+  q=3: c=log2(q)-1=0.58496 | limit P(w>0) = 0.713725, P(w<0) = 0.286275 | k=12 exact-mass fraction w>0: 0.714145 | E[w]=2(2-log2 q)=+0.8301 (classical drift heuristic)
+  q=5: c=log2(q)-1=1.32193 | limit P(w>0) = 0.330709, P(w<0) = 0.669291 | k=12 exact-mass fraction w>0: 0.330059 | E[w]=2(2-log2 q)=-0.6439 (classical drift heuristic)
+  q=7: c=log2(q)-1=1.80735 | limit P(w>0) = 0.285723, P(w<0) = 0.714277 | k=12 exact-mass fraction w>0: 0.285363 | E[w]=2(2-log2 q)=-1.6147 (classical drift heuristic)
+  Karp max/min mean weight on the exact 2^k-adic skeleton (q=3):
+    k=3: exact skeleton 4 states / 4 edges | max-mean w = +0.41504 = (k-2)-c | min-mean w = +0.41504 = 1-c(k-2) | min > 0: EVERY exact-skeleton cycle is qx-1-FORBIDDEN (only class (1,1) is exact at k=3)
+    k=4: exact skeleton 32 states / 96 edges | max-mean w = +1.41504 = (k-2)-c | min-mean w = -0.16993 = 1-c(k-2) | both signs open
+    k=5: exact skeleton 176 states / 1056 edges | max-mean w = +2.41504 = (k-2)-c | min-mean w = -0.75489 = 1-c(k-2) | both signs open
+  Realizations: 3x+1 {1} uses (b,A')=(1,1), w=+0.41504 > 0; 3x-1 {5,7} uses (1,2), w=-0.16993 < 0 (pure {r_8^+=7} EMPTY <-> {r_8^-=1} = {5,7})
+==================================================================================================================================
+REPORT NV COMPLETE: ALL ASSERTIONS PASSED (100%), elapsed = 5.98s (< 15.0s limit)
+==================================================================================================================================

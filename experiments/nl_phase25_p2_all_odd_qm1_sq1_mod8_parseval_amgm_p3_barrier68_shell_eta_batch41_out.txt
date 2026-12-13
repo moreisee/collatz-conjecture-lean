@@ -1,0 +1,66 @@
+================================================================================================================================
+REPORT NL (§11.380 — Dual qx-1 All-Odd-q & Mod-8 Kill, Barrier #68 Shell Floor, Parseval AM-GM Norm, & Batch 41!)
+================================================================================================================================
+
+[NL2B] COMPLETE DUAL qx - 1 ALL-ODD-INTEGER q >= 3 (ZERO LTE, ZERO EXCEPTIONS!) & UNIVERSAL (q mod 8, c mod 8) KILL!
+--------------------------------------------------------------------------------------------------------------------------------
+  [1] Dual qx - 1 ALL odd q in 3..99, N in 1..18 (ZERO LTE, ZERO finite exceptions!):
+      ALL Z_{(2)}^+ N'<=N waves: [(3, 2, 1, 2, 0), (3, 3, 2, 1, 1), (5, 1, 1, 1, 0), (11, 1, 2, 1, 0), (23, 1, 3, 1, 0), (47, 1, 4, 1, 0), (95, 1, 5, 1, 0)]
+      ALL N^+ hits (EMPTY for ALL odd q >= 7!): [(3, 2, 5), (3, 3, 7), (5, 1, 1)]
+      UNIFIED qx+-1 MIRACLE: q=2^t+1 (+1) & q=3*2^t-1 (-1) BOTH fix x = 1/(2^t-1) in Z_{(2)}^+ (verified t=2..12!)
+  [2] Universal 2-Line (q mod 8, c mod 8) Constant-c Kill (c ≢ s, s*q mod 8 ==> b_j in {1, 2} ==> c ∤ (2^{b_j}-1)):
+      qx + 1: q≡1:[3, 5, 7] | q≡3:[5, 7] | q≡5:[3, 7] | q≡7:[3, 5]
+      qx - 1: q≡1:[1, 3, 5] | q≡3:[1, 3] | q≡5:[1, 5] | q≡7:[3, 5]
+      Verified 100% across 23 primes p in [5..97]: q≡3<=>(-2/p)=-1, q≡5<=>(-1/p)=-1, q≡7<=>(2/p)=-1, q≡1=>3/4 kill!
+
+[NL3A / NL1] FORMAL BARRIER #68: HIGH-SHELL CARRY-DAMPING FLOOR min_{shell_k} eta_m(xi) = Theta(q^{-k}) -> 0 AT xi_* = +-2^{-vmin}!
+--------------------------------------------------------------------------------------------------------------------------------
+  [Z-CARRY DIVISIBILITY LEMMA] 2^{vmin} | (C_m - C_m') in Z: vmin=1 (18378/18378), vmin=2 (18474/18474), 0 exceptions!
+  [TRUE  p=0.50] (exact closed-form carry-hole xi_* = +-2^{-1} mod 3^k):
+    m=2: k=2:min=0.0102(xi=2),avg=0.0156 | k=3:min=0.0041(xi=2),avg=0.0156 | k=4:min=0.0015(xi=29),avg=0.0156 | k=5:min=0.0005(xi=52),avg=0.0156
+    m=3: k=2:min=0.0908(xi=4),avg=0.1040 | k=3:min=0.0642(xi=13),avg=0.0987 | k=4:min=0.0324(xi=40),avg=0.0977 | k=5:min=0.0145(xi=121),avg=0.0976
+    m=4: k=2:min=0.1676(xi=4),avg=0.1927 | k=3:min=0.1193(xi=13),avg=0.1849 | k=4:min=0.0669(xi=40),avg=0.1830 | k=5:min=0.0324(xi=121),avg=0.1826
+    m=5: k=2:min=0.2431(xi=4),avg=0.2756 | k=3:min=0.1771(xi=13),avg=0.2649 | k=4:min=0.1055(xi=40),avg=0.2622 | k=5:min=0.0569(xi=121),avg=0.2618
+    m=6: k=2:min=0.3109(xi=4),avg=0.3470 | k=3:min=0.2326(xi=13),avg=0.3349 | k=4:min=0.1478(xi=40),avg=0.3319
+  [TRUE  p=0.45] (exact closed-form carry-hole xi_* = +-2^{-1} mod 3^k):
+    m=2: k=2:min=0.0192(xi=2),avg=0.0277 | k=3:min=0.0090(xi=2),avg=0.0277 | k=4:min=0.0037(xi=29),avg=0.0277 | k=5:min=0.0015(xi=52),avg=0.0277
+    m=3: k=2:min=0.1401(xi=4),avg=0.1551 | k=3:min=0.1065(xi=13),avg=0.1476 | k=4:min=0.0599(xi=40),avg=0.1459 | k=5:min=0.0304(xi=121),avg=0.1459
+    m=4: k=2:min=0.2464(xi=4),avg=0.2739 | k=3:min=0.1896(xi=13),avg=0.2642 | k=4:min=0.1185(xi=40),avg=0.2614 | k=5:min=0.0651(xi=121),avg=0.2608
+    m=5: k=2:min=0.3448(xi=4),avg=0.3787 | k=3:min=0.2709(xi=13),avg=0.3660 | k=4:min=0.1793(xi=40),avg=0.3624 | k=5:min=0.1091(xi=121),avg=0.3617
+    m=6: k=2:min=0.4261(xi=4),avg=0.4622 | k=3:min=0.3424(xi=13),avg=0.4485 | k=4:min=0.2400(xi=40),avg=0.4448
+  [V>=2  p=0.50] (exact closed-form carry-hole xi_* = +-2^{-2} mod 3^k):
+    m=2: k=2:min=0.0102(xi=1),avg=0.0156 | k=3:min=0.0041(xi=1),avg=0.0156 | k=4:min=0.0015(xi=26),avg=0.0156 | k=5:min=0.0005(xi=26),avg=0.0156
+    m=3: k=2:min=0.1281(xi=2),avg=0.1494 | k=3:min=0.0945(xi=7),avg=0.1415 | k=4:min=0.0465(xi=20),avg=0.1387 | k=5:min=0.0211(xi=61),avg=0.1387
+    m=4: k=2:min=0.2566(xi=2),avg=0.2716 | k=3:min=0.2005(xi=7),avg=0.2514 | k=4:min=0.1174(xi=20),avg=0.2470 | k=5:min=0.0645(xi=61),avg=0.2463
+    m=5: k=2:min=0.3545(xi=2),avg=0.3602 | k=3:min=0.2972(xi=7),avg=0.3367 | k=4:min=0.2109(xi=20),avg=0.3335 | k=5:min=0.1316(xi=61),avg=0.3326
+    m=6: k=2:min=0.4124(xi=4),avg=0.4175 | k=3:min=0.3638(xi=7),avg=0.3962 | k=4:min=0.2885(xi=20),avg=0.3916
+  [SHIFT p=0.50] (exact closed-form carry-hole xi_* = +-2^{-0} mod 3^k):
+    m=2: k=2:min=0.0102(xi=4),avg=0.0156 | k=3:min=0.0041(xi=4),avg=0.0156 | k=4:min=0.0015(xi=23),avg=0.0156 | k=5:min=0.0005(xi=104),avg=0.0156
+    m=3: k=2:min=0.0999(xi=1),avg=0.1292 | k=3:min=0.0552(xi=1),avg=0.1279 | k=4:min=0.0241(xi=1),avg=0.1270 | k=5:min=0.0102(xi=1),avg=0.1269
+    m=4: k=2:min=0.1618(xi=1),avg=0.2048 | k=3:min=0.0880(xi=1),avg=0.1949 | k=4:min=0.0416(xi=1),avg=0.1940 | k=5:min=0.0184(xi=1),avg=0.1938
+    m=5: k=2:min=0.2053(xi=1),avg=0.2555 | k=3:min=0.1171(xi=1),avg=0.2452 | k=4:min=0.0580(xi=1),avg=0.2441 | k=5:min=0.0266(xi=1),avg=0.2437
+    m=6: k=2:min=0.2412(xi=1),avg=0.2968 | k=3:min=0.1403(xi=1),avg=0.2851 | k=4:min=0.0707(xi=1),avg=0.2835
+  [5x+1  p=ln2/ln5] m=3: k=2:min=0.01862(xi=12==12),avg=0.02624 | k=3:min=0.00751(xi=62==62),avg=0.02613
+  VERIFIED BARRIER #68: 2^{v_min} | (C_m - C_m') 100% exact; argmin === +-2^{-v_min} mod q^k on ALL 46 (model,m>=3) tests!
+
+[NL2A] 3-LINE UNIVERSAL PURE-Q PARSEVAL+AM-GM CYCLOTOMIC NORM THEOREM & BATCH 41 MONOTONE-BOX BLUEPRINT!
+--------------------------------------------------------------------------------------------------------------------------------
+  [1] Universal 3-Line Pure-Q Parseval+AM-GM Norm Bound (phi(n)^{phi/2} * p > (n*sum c^2 - (sum c)^2)^{phi/2}):
+      |H|= 9 (phi= 6, p=        1009): PURE-Q AM-GM kills ALL mixed n1+n2<=6 & ALL pos 1<=m<=8 [FULL 1..n-1 MANN-CONWAY LIFT!]
+      |H|=15 (phi= 8, p=        3571): PURE-Q AM-GM kills ALL mixed n1+n2<=4 & ALL pos 1<=m<=14 [FULL 1..n-1 MANN-CONWAY LIFT!]
+      |H|=21 (phi=12, p=        6217): PURE-Q AM-GM kills ALL mixed n1+n2<=2 & ALL pos 1<=m<=2
+      |H|=25 (phi=20, p=    39756701): PURE-Q AM-GM kills ALL mixed n1+n2<=4 & ALL pos 1<=m<=6
+      |H|=27 (phi=18, p=   397760329): PURE-Q AM-GM kills ALL mixed n1+n2<=6 & ALL pos 1<=m<=9
+      |H|=45 (phi=24, p=204521695561): PURE-Q AM-GM kills ALL mixed n1+n2<=4 & ALL pos 1<=m<=5
+      SHARP FALSIFICATION |H|=21 small p= 43: 3 non-Mann pos-3 sums (e.g. (5, 11)) & 10 mixed-3 sums (e.g. (1, 13))!
+      SHARP FALSIFICATION |H|=25 small p=101: 3 non-Mann pos-3 sums (e.g. (3, 10)) & 6 mixed-3 sums (e.g. (2, 23))!
+  [2] @setup-4 Batch 41 Compact Monotone-Box Zero-Table Blueprint:
+       3x+1 L=10 (4374 fib / 13122 act) [0.945, 0.950]:  2 boxes COMPLETE! | top=(0.94777, 0.95, 1.000129) bot=(0.945, 0.94777, 1.000341)
+       3x+1 L=10 (4374 fib / 13122 act) [0.945, 0.952]:  4 boxes COMPLETE! | top=(0.95065, 0.952, 1.000098) bot=(0.945, 0.9459, 1.00146)
+       3x+1 L=10 (4374 fib / 13122 act) [0.945, 0.955]: 13 boxes COMPLETE! | top=(0.95496, 0.955, 1.000051) bot=(0.945, 0.94802, 1.000189)
+       9x+1 L= 4 (  54 fib /   486 act) [0.230, 0.238]:  8 boxes COMPLETE! | top=(0.23751, 0.238, 1.000113) bot=(0.23, 0.23063, 1.002835)
+      11x+1 L= 4 ( 110 fib /  1210 act) [0.180, 0.185]:  5 boxes COMPLETE! | top=(0.18422, 0.185, 1.000163) bot=(0.18, 0.18061, 1.002313)
+
+================================================================================================================================
+REPORT NL COMPLETE: 100% ASSERTIONS PASSED | Elapsed = 1.95s (< 15.0s) | EXIT = 0
+================================================================================================================================

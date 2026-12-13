@@ -1,0 +1,51 @@
+================================================================================================================================
+REPORT NM (§11.381 — Zero-Fourier Shell Floor & #67-#68 Shift, gcd(t,t')|3 & c=1,3 mod 8 Lattice, Half-Parseval AM-GM!)
+================================================================================================================================
+
+[NM3A / NM1] EXACT 2-LINE ZERO-FOURIER SHELL-AVERAGE IDENTITY & #67-#68 2-ORBIT TRAVELING-WAVE SHIFT LAW!
+--------------------------------------------------------------------------------------------------------------------------------
+  [TRUE  1.00] (m=5,k=4): eta_bar=0.26224 >= 1-Coll_k=0.26141 >= 1-Coll_1=0.19692 (err=1.5e-15) | (m=5,k=5): eta_bar=0.26184 >= 1-Coll_k=0.26170 >= 1-Coll_1=0.19692 (err=6.1e-16)
+  [TRUE  0.90] (m=5,k=4): eta_bar=0.36237 >= 1-Coll_k=0.36086 >= 1-Coll_1=0.26691 (err=4.4e-15)
+  [V>=2  1.00] (m=5,k=4): eta_bar=0.33345 >= 1-Coll_k=0.33208 >= 1-Coll_1=0.22317 (err=5.6e-16) | (m=5,k=5): eta_bar=0.33257 >= 1-Coll_k=0.33241 >= 1-Coll_1=0.22317 (err=1.2e-15)
+  [SHIFT 1.00] (m=5,k=4): eta_bar=0.24408 >= 1-Coll_k=0.24364 >= 1-Coll_1=0.20302 (err=1.4e-15) | (m=5,k=5): eta_bar=0.24374 >= 1-Coll_k=0.24370 >= 1-Coll_1=0.20302 (err=4.4e-16)
+  [5x+1  1.00] (m=3,k=3): eta_bar=0.02613 >= 1-Coll_k=0.02613 >= 1-Coll_1=0.02561 (err=2.0e-14)
+  VERIFIED across ALL 70/70 (model, m, k) pairs: max_err = 2.03e-14 (< 3e-14) & ALL-k floor 1 - Coll_1 > 0!
+  [2-ORBIT PROFILE m=5, k=5] SHIFT 1.00 (hole at j=+0): j=-3:0.3064 j=-2:0.2511 j=-1:0.2642 j=+0:0.0266 j=+1:0.0438 j=+2:0.0699 j=+3:0.1088 j=+4:0.1617 j=+5:0.2113 j=+6:0.2635 j=+7:0.2899
+  [2-ORBIT PROFILE m=5, k=5] TRUE  1.00 (hole at j=-1): j=-3:0.2802 j=-2:0.2943 j=-1:0.0569 j=+0:0.0853 j=+1:0.1229 j=+2:0.1676 j=+3:0.2121 j=+4:0.2456 j=+5:0.2814 j=+6:0.3023 j=+7:0.2018
+  [2-ORBIT PROFILE m=5, k=5] V>=2  1.00 (hole at j=-2): j=-3:0.3265 j=-2:0.1316 j=-1:0.1773 j=+0:0.2283 j=+1:0.2829 j=+2:0.3168 j=+3:0.3368 j=+4:0.3160 j=+5:0.3633 j=+6:0.3202 j=+7:0.3579
+  #67-#68 SHIFT BOOST on positive 2-orbit (j=0, +1, +2): TRUE/SHIFT = [3.21, 2.81, 2.4]x | V>=2/SHIFT = [8.6, 6.46, 4.53]x!
+
+[NM2B] UNIVERSAL 1-LINE gcd(t_j, t_{j+1}) | 3 COPRIMALITY LAW & CONSTANT-c (c ≡ 1, 3 mod 8) 2-ADIC LATTICE FORCING!
+--------------------------------------------------------------------------------------------------------------------------------
+  [1] Universal 1-Line Coprimality Law (q in {3..11}, s in {+1,-1}): q^A t ≢ s (mod 8) => gcd(t_j, t_{j+1}) | 3 (1349/1349); q^A t ≡ s+2 (mod 4) => gcd === 1 (900/900)!
+  [2] Exhaustive Constant-c Scan (16 classes c<100 N<100 & c<=50 N<250): 0/0 transitions!
+      c=17 (mod8=1, d= 8): N_j ≡     12 (mod     64) [N_j >=     12] -> N0 fails (cof=173) => N_j >= 76!
+      c=11 (mod8=3, d=10): N_j ≡    217 (mod    256) [N_j >=    217] -> N0 fails (cof=100-digit) => N_j >= 473!
+      c=35 (mod8=3, d=12): N_j ≡    583 (mod   1024) [N_j >=    583]
+      c=43 (mod8=3, d=14): N_j ≡   1377 (mod   4096) [N_j >=   1377]
+      c=19 (mod8=3, d=18): N_j ≡  62851 (mod  65536) [N_j >=  62851]
+      c=41 (mod8=1, d=20): N_j ≡  91414 (mod 262144) [N_j >=  91414]
+      c=25 (mod8=1, d=20): N_j ≡ 230890 (mod 262144) [N_j >= 230890]
+      c=49 (mod8=1, d=21): N_j ≡ 521892 (mod 524288) [N_j >= 521892]
+
+[NM2A] EVEN-n = 2k HALF-PARSEVAL + AM-GM SHARPENING (2^{phi/2}x SHARPER!) ACROSS ALL 14 COMPOSITE ORDERS!
+--------------------------------------------------------------------------------------------------------------------------------
+  |H|= 9 (phi= 6) p=        1009 | old_tri<=3 -> NEW sum c_a^2<=6 | odd full-Parseval (n=9)
+  |H|=12 (phi= 4) p=          61 | old_tri<=2 -> NEW sum c_a^2<=5 | even half-Parseval (k=6, 2^2x)
+  |H|=14 (phi= 6) p=         463 | old_tri<=2 -> NEW sum c_a^2<=6 | even half-Parseval (k=7, 2^3x)
+  |H|=15 (phi= 8) p=        3571 | old_tri<=2 -> NEW sum c_a^2<=4 | odd full-Parseval (n=15)
+  |H|=16 (phi= 8) p=         401 | old_tri<=2 -> NEW sum c_a^2<=4 | even half-Parseval (k=8, 2^4x)
+  |H|=18 (phi= 6) p=         577 | old_tri<=2 -> NEW sum c_a^2<=5 | even half-Parseval (k=9, 2^3x)
+  |H|=20 (phi= 8) p=        4621 | old_tri<=2 -> NEW sum c_a^2<=6 | even half-Parseval (k=10, 2^4x)
+  |H|=21 (phi=12) p=        6217 | old_tri<=2 -> NEW sum c_a^2<=2 | odd full-Parseval (n=21)
+  |H|=24 (phi= 8) p=        5521 | old_tri<=2 -> NEW sum c_a^2<=5 | even half-Parseval (k=12, 2^4x)
+  |H|=25 (phi=20) p=    39756701 | old_tri<=2 -> NEW sum c_a^2<=4 | odd full-Parseval (n=25)
+  |H|=27 (phi=18) p=   397760329 | old_tri<=3 -> NEW sum c_a^2<=6 | odd full-Parseval (n=27)
+  |H|=30 (phi= 8) p=         241 | old_tri<=1 -> NEW sum c_a^2<=2 | even half-Parseval (k=15, 2^4x) [BRAND-NEW KILL!]
+  |H|=35 (phi=24) p=    18906721 | old_tri<=2 -> NEW sum c_a^2<=2 | odd full-Parseval (n=35)
+  |H|=45 (phi=24) p=204521695561 | old_tri<=2 -> NEW sum c_a^2<=4 | odd full-Parseval (n=45)
+  SHARP FALSIFICATION |H|=30 small p=31 | Phi_30(3,2): 12 non-trivial 3-term sums == 0 mod 31 (e.g. 1+r^1+r^23==0)!
+
+================================================================================================================================
+REPORT NM COMPLETE: 100% ASSERTIONS PASSED | Elapsed = 1.60s (< 15.0s) | EXIT = 0
+================================================================================================================================

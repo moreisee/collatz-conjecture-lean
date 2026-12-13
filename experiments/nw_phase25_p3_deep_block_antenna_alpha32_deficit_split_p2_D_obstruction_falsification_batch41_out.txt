@@ -1,0 +1,46 @@
+==================================================================================================================================
+REPORT NW (§11.391 — Deep 3-Adic Blocks & Antenna Modes, alpha=3/2 Deficit Split, D-Obstruction Falsification, Batch 41)
+==================================================================================================================================
+
+[NW1a] DEEP 3-ADIC BLOCKS lambda(W_j) (exact level-j Fourier operator) & 2-ORBIT ANTENNA CONCENTRATION
+----------------------------------------------------------------------------------------------------------------------------------
+  m=2: lam(W_j), j=2..9: 0.595210, 0.653480, 0.673650, 0.684347, 0.694892, 0.703854, 0.711539, 0.717287  | lam(V_1)=0.758724, theta^void=0.772719
+  m=3: lam(W_j), j=2..8: 0.525564, 0.571186, 0.598672, 0.615718, 0.634712, 0.648394, 0.661173  | lam(V_1)=0.732913, theta^void=0.756385
+  m=4: lam(W_j), j=2..7: 0.468381, 0.512744, 0.541348, 0.564346, 0.587884, 0.606555  | lam(V_1)=0.716553, theta^void=0.74438
+  Fourier mass of the top W_j eigenvector on Omega_j = {+-2^i : 2^i < 3^j} (m=2):
+    j=6: lam=0.694892 | |Omega_j|=20 of 486 units | mass on Omega_j = 0.5325 vs uniform 0.0412 (13x)
+    j=7: lam=0.703854 | |Omega_j|=24 of 1458 units | mass on Omega_j = 0.5594 vs uniform 0.0165 (34x)
+    j=8: lam=0.711539 | |Omega_j|=26 of 4374 units | mass on Omega_j = 0.5938 vs uniform 0.0059 (100x)
+  Extrapolation lam(W_j) ~ Lambda - C/j^p (includes scratch deep values j=10,11 / 9,10 / 8,9):
+    m=2: p=1: Lambda=0.7624 (maxres 1.8e-03) | p=2: Lambda=0.7349 (maxres 3.7e-03)  vs lam(V_1)=0.758724 -> OPEN
+    m=3: p=1: Lambda=0.7413 (maxres 2.1e-03) | p=2: Lambda=0.6956 (maxres 4.9e-03)  vs lam(V_1)=0.732913 -> OPEN
+    m=4: p=1: Lambda=0.7307 (maxres 1.1e-03) | p=2: Lambda=0.6717 (maxres 2.5e-03)  vs lam(V_1)=0.716553 -> OPEN
+
+[NW1b] alpha=3/2 DEFICIT DECOMPOSITION Phi(X_{k+m}) + I + C = Phi(X_m) Phi(X_k)  (I: S-mixture gap, C: carry gap)
+----------------------------------------------------------------------------------------------------------------------------------
+  TRUE_1.00 (m=2, k=1..8): i = 0.1468, 0.1842, 0.2062, 0.2216, 0.2326, 0.2409, 0.2473, 0.2524
+      carry share c/(i+c) = 0.034, 0.031, 0.030, 0.029, 0.028, 0.028, 0.028, 0.028
+      growth E(k+2)/E(k) = 1.2065, 1.1521, 1.1201, 1.0980, 1.0820, 1.0700, 1.0607, 1.0533
+  VGE2_1.00 (m=2, k=1..8): i = 0.1380, 0.1603, 0.1867, 0.2075, 0.2193, 0.2285, 0.2359, 0.2418
+      carry share c/(i+c) = 0.036, 0.035, 0.033, 0.031, 0.030, 0.030, 0.029, 0.029
+      growth E(k+2)/E(k) = 1.2095, 1.1771, 1.1392, 1.1095, 1.0924, 1.0793, 1.0685, 1.0600
+  SHIFT_1.00 (m=2, k=1..8): i = 0.1485, 0.1858, 0.2120, 0.2260, 0.2349, 0.2414, 0.2463, 0.2500
+      carry share c/(i+c) = 0.034, 0.029, 0.027, 0.027, 0.027, 0.027, 0.027, 0.027
+      growth E(k+2)/E(k) = 1.1947, 1.1415, 1.1041, 1.0837, 1.0708, 1.0614, 1.0544, 1.0490
+  I-trend over k=6..8: TRUE +0.0115 vs SHIFT +0.0086 (1.35x); growth-factor decline: TRUE -0.0167 vs SHIFT -0.0124 (1.35x)
+  CAUTION: the growth-factor LEVEL at k=8 is still lower on SHIFT (1.0490) than TRUE (1.0533); only the k-trend separates them at L <= 10.
+
+[NW2] BRUTAL FALSIFICATION OF 'UNCONDITIONAL' D-OBSTRUCTIONS
+----------------------------------------------------------------------------------------------------------------------------------
+  (a) (2/|D|)^S == (q/|D|)^K on ALL 1427 pairs (q=3,5,7; K<=60; S in window, cycle or not): TAUTOLOGY (2^S == q^K mod D by definition)
+  (b) digit-carry functionals: defined only for integer x; on all known cycles they reduce to s_b(Dx) <= s_b(D)s_b(x) (38/38 checks) -> NO obstruction
+
+[NW3] BATCH 41 ZERO-TABLE CONTINUOUS-RAY BLUEPRINT (monotone boxes, rmin > 1.00005)
+----------------------------------------------------------------------------------------------------------------------------------
+  3x+1 L=10 ( 4374 fib / 13122 act): gamma_max in [0.955, 0.9552] | [0.945,0.950]: 2 boxes (top [0.94777,0.95000] r=1.000129) | [0.950,0.953]: 3 boxes (top [0.95209,0.95300] r=1.000082)
+  5x+1 L= 8 (12500 fib / 62500 act): gamma_max in [0.5806, 0.5808] | [0.570,0.575]: 4 boxes (top [0.57378,0.57500] r=1.000147)
+  7x+1 L= 7 ( 7203 fib / 50421 act): gamma_max in [0.3514, 0.3516] | [0.340,0.345]: 3 boxes (top [0.34350,0.34500] r=1.000213)
+  (7x+1 L=6: gamma_max ~ 0.3452, so [0.340, 0.345] needs 15 boxes; L=7 is the practical choice.)
+==================================================================================================================================
+REPORT NW COMPLETE: ALL ASSERTIONS PASSED (100%), elapsed = 6.68s (< 15.0s limit)
+==================================================================================================================================

@@ -1,0 +1,41 @@
+==================================================================================================================================
+REPORT NY — PROBE B (§11.393 — Dual-Sign 2-Circuits, Structured-Family Reductions, Super-L^2 Spectrum & Batch 41)
+==================================================================================================================================
+
+[NY2a] DUAL-SIGN (-) 2-CIRCUITS, b1+b2 <= 4, ALL ODD q (rigorous envelope)
+----------------------------------------------------------------------------------------------------------------------------------
+  6 formal (-) 2-circuits (all odd q, b1+b2<=4); genuine qx-1 cycles among them:
+    q=3 (A1,b1)=(2,1) (A2,b2)=(2,1) t=(1,1) -> actual x=5
+    q=3 (A1,b1)=(4,1) (A2,b2)=(3,3) t=(1,5) -> actual x=17
+    q=3 (A1,b1)=(3,3) (A2,b2)=(4,1) t=(5,1) -> actual x=41
+    q=5 (A1,b1)=(1,1) (A2,b2)=(1,1) t=(1,1) -> actual x=1
+    q=9 (A1,b1)=(1,2) (A2,b2)=(1,2) t=(3,3) -> actual x=1
+
+[NY2b] (+) 2-CIRCUITS: q=3 up to b1+b2 <= 20, all odd q up to b1+b2 <= 10 (positivity => finite A-range)
+----------------------------------------------------------------------------------------------------------------------------------
+  57564 parameter tuples checked; 22 formal (+) 2-circuits; q=3: only doubled {1} (b1+b2 <= 20).
+  Genuine qx+1 2-circuits found: q=3 (A,b)=(1,1),(1,1) x=1; q=5 (A,b)=(1,2),(2,2) x=27; q=5 (A,b)=(2,2),(1,2) x=17; q=5 (A,b)=(2,3),(2,3) x=1; q=5 (A,b)=(3,4),(3,4) x=13; q=7 (A,b)=(1,2),(1,2) x=1; q=15 (A,b)=(1,3),(1,3) x=1; q=31 (A,b)=(1,4),(1,4) x=1; q=63 (A,b)=(1,5),(1,5) x=1
+
+[NY2c] STRUCTURED-FAMILY EXACT REDUCTIONS (q=3, + sign)
+----------------------------------------------------------------------------------------------------------------------------------
+  symmetric (A1=A2, b1=b2): t1 = (2^b-1)/(2^{b+A}-3^A) EXACTLY (doubled 1-circuit) — verified b<25, A<40
+  b1=b2=b, A1<A2 (b<=30): D | (2^b-1)(3^d-2^d) kills 24240 of 26459; all 2219 survivors verified NON-integral
+  A1=A2=A, b1!=b2 (b1+b2<=40): D | (2^|b1-b2|-1)(3^A-2^A) kills 17486 of 17486; all 0 survivors NON-integral
+  Neither divisibility closes its family for ALL parameters; the residual region is the linear-forms-in-logs regime.
+
+[NY3] SUPER-L^2 WINDOW SPECTRUM (gamma_* vs gamma_{L^2}) & BATCH 41 BOX COUNTS
+----------------------------------------------------------------------------------------------------------------------------------
+  q= 3: gamma_*=1.00000  gamma_L2=1.00000  window=DEGENERATE (equal)
+  q= 5: gamma_*=0.65092  gamma_L2=0.56932  window=SUPER-L^2
+  q= 7: gamma_*=0.37350  gamma_L2=0.43542  window=sub-L^2
+  q= 9: gamma_*=0.25811  gamma_L2=0.36907  window=sub-L^2
+  q=11: gamma_*=0.19585  gamma_L2=0.32881  window=sub-L^2
+  q=13: gamma_*=0.15721  gamma_L2=0.30144  window=sub-L^2
+  q=15: gamma_*=0.13101  gamma_L2=0.28143  window=sub-L^2
+  odd q in [5, 999] with gamma_* > gamma_L2: [5] (UNIQUE)
+  3x+1 L=10 [0.950, 0.953]: 3 boxes | [0.95209,0.95300] r=1.000082; [0.95077,0.95209] r=1.000096; [0.95000,0.95077] r=1.000571
+  5x+1 L= 8 [0.575, 0.578]: 4 boxes | [0.57742,0.57800] r=1.000096; [0.57672,0.57742] r=1.000106; [0.57587,0.57672] r=1.000118; [0.57500,0.57587] r=1.000277
+  7x+1 L= 7 [0.345, 0.348]: 3 boxes | [0.34719,0.34800] r=1.000138; [0.34620,0.34719] r=1.000158; [0.34500,0.34620] r=1.000202
+==================================================================================================================================
+REPORT NY PROBE B COMPLETE: ALL ASSERTIONS PASSED (100%), elapsed = 2.27s (< 15.0s limit)
+==================================================================================================================================

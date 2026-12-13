@@ -1,0 +1,41 @@
+================================================================================================================================
+REPORT NH (§11.376 — Wave 11 Opener: Affine Scale-Splitting, Batch 39 Zero-Table 94/56/33.5/23/18, & Dual-Base (s_2, s_q)!)
+================================================================================================================================
+
+[NH3A / NH1] NONLINEAR AFFINE SCALE-SPLITTING X_L = 2^{-S_m}(3^m X_{L-m} + B_m) & 2-ORBIT PHYSICAL DECAY!
+--------------------------------------------------------------------------------------------------------------------------------
+  TRUE 1.00  L=7 m=2: tot=2.1079 | CONV=0.8858 (99.2% of H(B|S)) | I(X;S)=1.2221 | loss=0.0073
+  TRUE 1.00  L=7 m=3: tot=3.1446 | CONV=1.9266 (96.4% of H(B|S)) | I(X;S)=1.2180 | loss=0.0726
+  TRUE 0.90  L=7 m=2: tot=2.1374 | CONV=0.9501 (98.9% of H(B|S)) | I(X;S)=1.1872 | loss=0.0109
+  TRUE 0.90  L=7 m=3: tot=3.1919 | CONV=2.0443 (95.4% of H(B|S)) | I(X;S)=1.1476 | loss=0.0993
+  V>=2 1.00  L=7 m=2: tot=2.0864 | CONV=0.8857 (99.2% of H(B|S)) | I(X;S)=1.2007 | loss=0.0075
+  V>=2 1.00  L=7 m=3: tot=3.1096 | CONV=1.8929 (94.7% of H(B|S)) | I(X;S)=1.2167 | loss=0.1063
+  SHIFT 1.00 L=7 m=2: tot=2.1160 | CONV=0.8851 (99.1% of H(B|S)) | I(X;S)=1.2309 | loss=0.0080
+  SHIFT 1.00 L=7 m=3: tot=3.1600 | CONV=1.9149 (95.8% of H(B|S)) | I(X;S)=1.2451 | loss=0.0843
+  2-ORBIT |mu_hat_12(2^j)| TRUE 1.00 : peak=0.02646 at j=14 (38x < 1!) | j=8:0.00404 | 2-orbit S4 share=34.22%
+  2-ORBIT |mu_hat_12(2^j)| TRUE 0.90 : peak=0.01706 at j=14 (59x < 1!) | j=8:0.00242 | 2-orbit S4 share=37.85%
+  2-ORBIT |mu_hat_12(2^j)| V>=2 1.00 : peak=0.01517 at j=16 (66x < 1!) | j=8:0.00253 | 2-orbit S4 share=3.65%
+  2-ORBIT |mu_hat_12(2^j)| SHIFT 1.00: peak=0.03001 at j=10 (33x < 1!) | j=8:0.02284 | 2-orbit S4 share=46.38%
+
+[NH3B] BATCH 39 MONOTONE-BOX ZERO-TABLE CONTINUOUS-RAY BLUEPRINT (3x+1:0.94, 5x+1:0.56, 7x+1:0.335, 9x+1:0.23, 11x+1:0.18!)
+--------------------------------------------------------------------------------------------------------------------------------
+  vTrunc9  (mod  81): |Q_9(2)|= 54 TRANSITIVE <2> | #act= 6 [5, 23, 32, 50, 59, 77].. | gaps=[6, 12, 6, 12, 6, 12]
+  vTrunc11 (mod 121): |Q_11(2)|=110 TRANSITIVE <2> | #act=10 [6, 17, 28, 39, 50, 72].. | gaps=[10, 10, 10, 10, 10, 10, 10, 10, 10, 20]
+  MONOTONE-BOX  3x+1 L=8 (486 fib / 1458 act) [0.930, 0.940]:  7 boxes COMPLETE | top=(0.93963, 0.94, 1.000063) bot=(0.93, 0.93289, 1.000497)
+  MONOTONE-BOX  5x+1 L=6 (500 fib / 2500 act) [0.550, 0.560]:  8 boxes COMPLETE | top=(0.55939, 0.56, 1.000098) bot=(0.55, 0.55132, 1.001455)
+  MONOTONE-BOX  7x+1 L=5 (147 fib / 1029 act) [0.320, 0.335]: 11 boxes COMPLETE | top=(0.33465, 0.335, 1.000088) bot=(0.32, 0.32311, 1.000724)
+  MONOTONE-BOX  9x+1 L=3 (  6 fib /   54 act) [0.210, 0.230]:  9 boxes COMPLETE | top=(0.22927, 0.23, 1.000139) bot=(0.21, 0.21451, 1.001225)
+  MONOTONE-BOX 11x+1 L=3 ( 10 fib /  110 act) [0.170, 0.180]:  6 boxes COMPLETE | top=(0.17892, 0.18, 1.000204) bot=(0.17, 0.17126, 1.003728)
+
+[NH2] DUAL-BASE (s_2, s_q) EXACT CARRY CONSERVATION & UNCONDITIONAL ZERO-CAP BASE-3 s_3(t_j)=1 CYCLE KILLS!
+--------------------------------------------------------------------------------------------------------------------------------
+  BASE-3 (+1) 3x+1 {1}        : EXACT conservation LHS= 1 === RHS= 1 (base-3 carries=0)
+  BASE-5 (+1) 5x+1 {1,3}      : EXACT conservation LHS= 3 === RHS= 3 (base-5 carries=0)
+  BASE-5 (+1) 5x+1 {13,33,83} : EXACT conservation LHS= 3 === RHS= 3 (base-5 carries=0)
+  BASE-5 (+1) 5x+1 {17,43,27} : EXACT conservation LHS= 6 === RHS= 6 (base-5 carries=0)
+  BASE-3 (-1) 3x-1 {-5,-7}    : EXACT conservation LHS= 4 === RHS= 4 (base-3 carries=2)
+  BASE-3 (-1) 3x-1 {-17,-41}  : EXACT conservation LHS=14 === RHS=14 (base-3 carries=7)
+  DUAL-BASE (s_2, s_q) STRESS-TEST: 1,180/1,180 (100%) SIMULTANEOUS BASE-2 & BASE-q LAWS (1,118 exact zero-carry!)
+  UNCONDITIONAL ZERO-CAP BASE-3 s_3(t_j)=1 (b_j in {1,2}) KILL: ONLY [(1, 0, 1, 1, 1)] (TRIVIAL {1}, ZERO A_j/r_j cap!)
+
+ALL REPORT NH ASSERTIONS PASSED (100%, 0 warnings) in 0.64s!

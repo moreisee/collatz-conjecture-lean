@@ -1,0 +1,36 @@
+================================================================================================================================
+REPORT NQ (§11.385 — Stage-647 Tail-Sum Thermometer & Antenna, Hypercube SOS 60/84/105, & 16-State 4-Way r_8 Lock!)
+================================================================================================================================
+
+[NQ3A / NQ1] STAGE-647 TAIL-SUM CONSERVATION, UNIVERSAL LOG-THERMOMETER (1/(2 ln 2)=0.72135), & ANTENNA DISSECTION!
+--------------------------------------------------------------------------------------------------------------------------------
+  [TRUE  1.00] concave=True | delta_{2m}=[0.16831, 0.08157, 0.04919, 0.03352, 0.02435, 0.01832, 0.01409] | tight_ratio=[1.0, 0.8428, 0.766, 0.7258, 0.6935, 0.6631, 0.6331] (vs 1/(2 ln 2)=0.7213)
+  [V>=2  1.00] concave=True | delta_{2m}=[0.14291, 0.10213, 0.06033, 0.04193, 0.03018, 0.02241, 0.01703] | tight_ratio=[1.0, 0.9031, 0.7608, 0.735, 0.6904, 0.6509, 0.6189] (vs 1/(2 ln 2)=0.7213)
+  [SHIFT 1.00] concave=True | delta_{2m}=[0.14291, 0.07321, 0.04433, 0.03158, 0.02459, 0.02018, 0.01721] | tight_ratio=[1.0, 0.8123, 0.7728, 0.7546, 0.7449, 0.7425, 0.7439] (vs 1/(2 ln 2)=0.7213)
+  [TRUE  0.90] concave=True | delta_{2m}=[0.12733, 0.04723, 0.02374, 0.01378, 0.00858, 0.00553] | tight_ratio=[1.0, 0.7891, 0.6887, 0.6276, 0.5737, 0.5237] (vs 1/(2 ln 2)=0.7213)
+  DOUBLE L=14 CROSSING: delta_14(TRUE)=0.01409 & delta_14(V>=2)=0.01703 < delta_14(SHIFT)=0.01721 | Log-Thermometer: SHIFT=0.7439 > 0.7213 > TRUE=0.6331, V>=2=0.6189!
+  [ANTENNA L=8, m=4] SHIFT 1.00: I=1.2283 | top-1% spatial=19.6% | 2-orb V2_sh=2.32% (4.23x uniform!)
+  [ANTENNA L=8, m=4] TRUE  1.00: I=1.1862 | top-1% spatial=20.9% | 2-orb V2_sh=2.11% (3.85x uniform!)
+  [ANTENNA L=8, m=4] V>=2  1.00: I=1.2097 | top-1% spatial=19.8% | 2-orb V2_sh=0.68% (1.24x uniform!)
+
+[NQ2A] UNIVERSAL HYPERCUBE-DIFFERENCE PURE-Z ZERO-MINUS-SIGN SOS TRACE THEORY (4*r1*r2, 2x2 RECTANGLE, & n=105!)
+--------------------------------------------------------------------------------------------------------------------------------
+  [1] n= 60 (2^2*3*5, k=30, s=2): k*Q - Tr === 2 * sum_{u<2}[sum(x-x)^2 + sum(y-y)^2 + S_alt^2] [EXACT!]
+  [1] n= 84 (2^2*3*7, k=42, s=2): k*Q - Tr === 2 * sum_{u<2}[sum(x-x)^2 + sum(y-y)^2 + S_alt^2] [EXACT!]
+  [1] n=120 (2^3*3*5, k=60, s=4): k*Q - Tr === 4 * sum_{u<4}[sum(x-x)^2 + sum(y-y)^2 + S_alt^2] [EXACT!]
+  [2] Universal 2x2 Rectangle Identity: Tr_{r1*r2}(|B|^2) === sum_{i<i'<r1, j<j'<r2} (B_{ij}-B_{ij'}-B_{i'j}+B_{i'j'})^2 [EXACT 3/3!]
+  [3] 3-Prime n=105 (3*5*7): (105*Q - S^2) - Tr_105 === [Tr_3+Tr_5+Tr_7] + [Tr_15+Tr_21+Tr_35] [100% ZERO-MINUS-SIGN SOS!]
+
+[NQ2B] EXACT 16-STATE (3∤x) 4-WAY (3^A t mod 8) LOCK MATRIX (112/256 = 7/16 = 43.75% FORBIDDEN!)
+--------------------------------------------------------------------------------------------------------------------------------
+  [1] Honest t mod 24 alone: 144/144 reachable; full 24-state (t mod 24, A mod 2): 216/576 (360 = 62.5% forbidden!)
+  [2] Inside the 16 valid (3∤x) states: 144/256 reachable, 112/256 (7/16 = 43.75%) UNCONDITIONALLY FORBIDDEN!
+      r_8 = (3^A t) mod 8 == 1: 16/16 valid out ( 0 forbidden) | b>=3, 3|t' <==> b even
+      r_8 = (3^A t) mod 8 == 3:  4/16 valid out (12 forbidden) | b=1, A'=1 (odd!), t'≡1 (mod 3), gcd=1 [75% forbidden!]
+      r_8 = (3^A t) mod 8 == 5:  8/16 valid out ( 8 forbidden) | b=2, 3|t', gcd|3 [50% forbidden!]
+      r_8 = (3^A t) mod 8 == 7:  8/16 valid out ( 8 forbidden) | b=1, A'>=2, 3∤t', gcd=1 [50% forbidden!]
+  [3] SHARP FALSIFICATION: 3x-1 (t=3,A=2: r_8=3 -> b=2, 3|t') & 5x+1 (t=1,A=1: r_8=5 -> t'=1, 3∤t') BREAK the lock!
+
+================================================================================================================================
+REPORT NQ COMPLETE: 100% ASSERTIONS PASSED | Elapsed = 3.25s (< 15.0s) | EXIT = 0
+================================================================================================================================
