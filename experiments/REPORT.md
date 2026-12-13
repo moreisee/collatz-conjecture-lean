@@ -10203,6 +10203,126 @@ Script: [`experiments/go_ladder_k120_d8_s67_routec186k_m62closure_dr309_189_m85_
   - **`7x+1` `L = 8`** (`2,470,629` states): `\gamma_{\max} \ge 0.35602`.
 - **Wave 11 complete (Reports `NH`–`NZ`).** `experiments/REPORT.md` is now frozen until the Wave 11 commit; Wave 12 will start at Report `OA`.
 
+### 11.395 Report OA — Phase 25 Wave 12 Kickoff: Martingale Child-Dispersion Dissection of `\Delta_L^{(3/2)}` (the spike–split decorrelation hypothesis is falsified; the bulk dispersion decays at exponent `2.14` on TRUE vs `0.90` on SHIFT), the Universal `\gcd(A_j)`-Congruence Theorem, the Odd-Order Full-Parseval Barrier (low yield), & Batch 42 Blueprints (Answering `#2517`)
+- **Script / Output**: [`oa_phase25_p3_child_dispersion_delta32_p2_gcdA_congruence_odd_parseval_barrier_batch42_probe.py`](oa_phase25_p3_child_dispersion_delta32_p2_gcdA_congruence_odd_parseval_barrier_batch42_probe.py) (`5.18s`, `EXIT=0`, `0` `-W error` & `clang -Wall -Wextra -Werror` warnings, `100%` assertions) / [`oa_phase25_p3_child_dispersion_delta32_p2_gcdA_congruence_odd_parseval_barrier_batch42_out.txt`](oa_phase25_p3_child_dispersion_delta32_p2_gcdA_congruence_odd_parseval_barrier_batch42_out.txt).
+- **`[OA1]` Child-dispersion dissection (Pillar 1; `L = 0..15`, `43.05\mathrm{M}` states at `L = 16`)**:
+  - **Exact martingale identity.** Let `r_d = h_{L+1}(y + d\,3^L)/h_L(y)`, so that `\sum_d r_d = 3`, and `g_\alpha(r) = \tfrac13\sum_d r_d^\alpha - 1`. Then `\Delta_L^{(\alpha)} = \mathbb{E}_\lambda[h_L^\alpha\, g_\alpha(r)]`. Checked against direct differences to `10^{-11}`, with `\max|\sum_d r_d - 3| \le 4\times 10^{-15}`.
+  - **Split used.** `\Delta = \mathbb{E}_\lambda[h^{3/2}]\,\mathbb{E}_\lambda[g] + \mathrm{Cov}_\lambda(h^{3/2}, g)`.
+  - **Hypothesis falsified.** The idea that TRUE's `p_L > 1` comes from weaker (or negative) spike–split correlation is wrong:
+    - `\mathrm{Corr}(h^{3/2}, g)` is **positive** in every model and **larger on TRUE** (`0.224` vs `0.164` on SHIFT at `L = 14`);
+    - the covariance share of `\Delta` is also larger on TRUE (`0.79` vs `0.67`).
+  - **The actual mechanism is the bulk.** The unweighted mean child dispersion `\mathbb{E}_\lambda[g_{3/2}]` decays with local exponent **`2.14`** on TRUE (`2.30` on `V \ge 2`) vs **`0.90`** on SHIFT. The covariance term also decays faster on TRUE (`0.92` vs `0.49`).
+  - **`\alpha = 1, 2` side by side.**
+    - `\delta_L = \mathbb{E}_\mu[g_1]` (the KL increment) is `0.0110` on TRUE vs `0.0151` on SHIFT at `L = 15`.
+    - `\mathrm{shellL2}_L = \mathbb{E}[h^2 g_2]` (the `L^2` increment) stays **flat** at `\approx 0.471` on TRUE and `0.517` on `V \ge 2` (so `\mathbb{E}[h_L^2]` grows linearly: exact `L^2` criticality). On SHIFT it **increases** (`0.380 \to 0.415`).
+  - **Exact pointwise zero-`\log` sandwich (`0` violations on `3 \times 16` levels).**
+    `\tfrac38\,\mathrm{mean}_d\big[(r_d - 1)^2/\sqrt{\max(r_d, 1)}\big] \le g_{3/2}(r) \le g_2(r)/2`, plus `g_{3/2} \ge g_1/2` (log-convexity of `\alpha \mapsto \mathrm{mean}\, r^\alpha`).
+    In aggregate, `\mathrm{Taylor}/\Delta = 0.926\text{–}0.928` and `\Delta/\mathbb{E}[h^{3/2} g_2/2] = 0.742\text{–}0.750`, both essentially constant across `L` and across models.
+- **`[OA2a]` Universal `\gcd(A_j)`-Congruence Theorem (Pillar 2; all `m`, all odd `q`, both signs)**:
+  - **Statement.** If `d \mid A_j` for all `j`, set `P_d = q^d - 2^d`, `K = \sum A_j` and `B = \sum b_j`. Then
+    `N_i \equiv 2^{K - A_i}(2^B - 1)` and `D \equiv \pm 2^K(2^B - 1) \pmod{P_d}`, hence **`P_d \mid (2^B - 1)\, x_i`** for every wave start.
+  - **Proof idea.** `q^{A_j} \equiv 2^{A_j} \pmod{P_d}`, after which the sum telescopes. This generalizes NZ2(iii) (equal `A_j`) to arbitrary unequal `A_j` sharing a common divisor.
+  - **Checks.** Verified exactly on `4,000` random unequal-`A` circuits (`q = 3..13`, `m = 2..6`, `d = 2..4`).
+  - **Falsification.** It fails when `d` does not divide some `A_j` (`q = 3`, `A = (2,3)`, `d = 2`).
+- **`[OA2b]` Odd-order Full-Parseval route (Pillar 2; for `@density-4` Wave 57) — mechanics, barrier, and low yield**:
+  - **Bound.** `|\mathrm{N}(g(\zeta_n))| \le ((nQ - S^2)/\varphi)^{\varphi/2}`, verified for `n \in \{9, 15, 21, 25, 27, 45\}`.
+  - **Exact extremum.** Over integer vectors with `\sum|c| \le m_1` and at least two nonzero entries, `\max(nQ - S^2) = n((m_1 - 1)^2 + 1) - (m_1 - 2)^2`.
+  - **Barrier.** The minimal `\ell^1`-weight of a vanishing sum is the smallest prime factor `p_{\min}(n)`.
+    - For prime powers (`9, 25, 27`), every vanishing sum has `p \mid S`.
+    - For two-prime orders (`15, 21, 45`), vanishing sums with `S = 1` exist, e.g. `2(1 + z^5 + z^{10}) - (1 + z^3 + \cdots + z^{12}) = 0`, so there is no congruence escape.
+  - **Yield (honest negative).** Take every prime with `\mathrm{ord}_p(2) = n` (`73`; `151`; `337`; `601, 1801`; `262657`; `631, 23311`).
+    - Full-Parseval kills at most `m_1 = 2`, and only for `n = 9, 27`.
+    - It kills nothing for `n = 15, 21, 25, 45`.
+- **`[OA3]` Batch 42 blueprints (Pillar 3; `r_{\min} > 1.00005`)**:
+
+  | System | Interval | Boxes |
+  | --- | --- | --- |
+  | `9x+1` `L = 5` | `[0.240, 0.245]` | `13` |
+  | `11x+1` `L = 5` | `[0.185, 0.190]` | `10` |
+  | `3x+1` `L = 10` | `[0.953, 0.955]` | `9` (edge-tight: `\gamma_{\max} \approx 0.9551`) |
+  | `3x+1` `L = 11` | `[0.955, 0.960]` | `7` |
+
+### 11.396 Report OB — Phase 25 Wave 12: Universal Hölder Barrier `#72` Across All `q \in [1, \infty]` & `h`-Stratified Bulk Dispersion (`L = 0..15`), Complete Structural Classification of Even-`2k` Half-Parseval Yield (`|H| = 4` vs Regime-1 `m_1 \le 2` Cyclotomic Ceiling Barrier) + Universal Bézout `S = 1` Barrier & `d \mid (A_j + b_j)` Falsification, & `3x + 1` `L = 11` Batch 42 Box Margins (Answering `#2520`)
+- **Script / Output**: [`ob_phase25_p3_holder_barrier72_stratified_dispersion_p2_half_parseval_yield_bezout_L11_margins_probe.py`](ob_phase25_p3_holder_barrier72_stratified_dispersion_p2_half_parseval_yield_bezout_L11_margins_probe.py) (`6.96s`, `EXIT=0`, `0` `-W error` & `clang -Wall -Wextra -Werror` warnings, `100%` assertions) / [`ob_phase25_p3_holder_barrier72_stratified_dispersion_p2_half_parseval_yield_bezout_L11_margins_out.txt`](ob_phase25_p3_holder_barrier72_stratified_dispersion_p2_half_parseval_yield_bezout_L11_margins_out.txt).
+- **`[OB1]` Universal Hölder Barrier `#72` & `h`-stratified bulk dispersion (Pillar 1; `L = 0..15`, `43.05\mathrm{M}` states at `L = 16`)**:
+  - **Full Hölder spectrum** `\Delta_L^{(3/2)} \le H(p, q) := \|h_L^{3/2}\|_p \, \|g_{3/2}\|_q` (`1/p + 1/q = 1`) across `q \in \{1, 2, 3, 4, 6, 8, \infty\}` (local exponents `p_{15}` at `L = 15`):
+
+    | Model | `\Delta` | `\|g\|_1` | `\|g\|_2` | `\|g\|_3` | `\|g\|_4` | `\|g\|_6` | `\|g\|_8` | `g_{\max}` (`L=15`) | `H(\infty,1)` | `H(2,2)` | `H(3/2,3)` | `H(4/3,4)` | `H(6/5,6)` | `H(8/7,8)` | `H(1,\infty)` |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | `TRUE 1.00` | `1.134` | `2.142` | `1.616` | `1.255` | `1.021` | `0.754` | `0.624` | `0.003` (`0.08549`) | `-6.675` | `-0.454` | `+0.303` | **`+0.380`** | `+0.316` | `+0.261` | `-0.207` |
+    | `V\ge 2\ 1.00` | `1.150` | `2.296` | `1.764` | `1.394` | `1.149` | `0.859` | `0.694` | `0.023` (`0.05960`) | `-6.523` | `-0.186` | `+0.464` | **`+0.502`** | `+0.403` | `+0.310` | `-0.208` |
+    | `SHIFT 1.00` | `0.549` | `0.900` | `0.744` | `0.625` | `0.541` | `0.435` | `0.369` | `0.012` (`0.05647`) | `-7.919` | `-1.175` | `-0.278` | `-0.087` | `-0.010` | **`-0.008`** | `-0.220` |
+
+  - **Universal Hölder Barrier `#72` (two-sided pinch killing ALL `q \in [1, \infty]`):**
+    - *Left side (`1 \le q < 4`, i.e., `3p/2 > 2`)*: **rigorous asymptotic exponential blowup** of `\|h_L^{3/2}\|_p = (\mathbb{E}[h_L^{3p/2}])^{1/p}` since `\Lambda_s > 1` for all `s > 2` (Stage 676); even at `L = 15`, `q = 1, 2` already diverge (`p_{15} < 0`) and `q = 3` only reaches `+0.303 < 1`.
+    - *Peak at the `L^2`-critical point `(p, q) = (4/3, 4)`*: `\|g\|_4` decays at `p_{15} = 1.021` on `TRUE`, while `(\mathbb{E}[h_L^2])^{3/4}` grows at `+0.641`, leaving **`+0.380 < 1`** (`+0.502` on `V \ge 2`, `-0.087` on `SHIFT`).
+    - *Right side (`q > 4`)*: for `q = 6, 8`, `\|g\|_q` **already** decays slower than `L^{-1}` (`0.754, 0.624` on `TRUE`) while `\|h^{3/2}\|_p \ge 1`.
+    - *Endpoint `q = \infty` (`p = 1`)*: for `L \ge 1`, `h_L(x) > 0 \implies x \not\equiv 0 \pmod 3`, so all three lifts are strictly positive (no `(3, 0, 0)` splits), yet the `2`-orbit fixed point `x = -1 \pmod{3^L}` maintains `r_0(-1) > 3/2` for all `L = 1..15` (`1.500086` at `L = 15`), forcing by Jensen on the other two lifts the **rigorous floor**
+      `\max_x g_{3/2}(r) \ge \tfrac13\big((3/2)^{3/2} + 2(3/4)^{3/2}\big) - 1 = \tfrac{\sqrt{6}+\sqrt{3}}{4} - 1 \approx 0.04539 > 0`
+      (empirically plateauing at `0.08549` on `TRUE`, `0.05960` on `V \ge 2`, `0.05647` on `SHIFT`), so `H(1, \infty)` **grows** (`p_{15} = -0.207 / -0.208 / -0.220`).
+    - **Structural takeaway**: Proving `\sum \Delta_L^{(3/2)} < \infty` (`\mu_{\mathrm{syr}} \in L^{3/2}`) **cannot** decouple `h_L^{3/2}` and `g_{3/2}(r)` by global Hölder at any `q \in [1, \infty]`; it must preserve the coupled `h`-weighted dispersion geometry.
+  - **`h`-stratification (`0 \mid (0, 0.5] \mid (0.5, 2] \mid > 2`) of `\mathbb{E}_\lambda[g_{3/2}]`, `\mathbb{E}_\lambda[g_2]`, and `\Delta_L^{(3/2)}` at `L = 15`**:
+    - `TRUE`: shares of `g_{3/2}` = `0 / 0.223 / 0.422 / 0.355` (`g_2` identical to `0.001`), band-mean `p_{15}` = **`2.232 / 2.219 / 1.919`** (`g_2`: `2.234 / 2.223 / 1.921`); **`> 2` (`12.7%` of states) carries `94.9%` of `\Delta_L^{(3/2)}`** (`0.4%` in `(0, 0.5]`, `4.8%` in `(0.5, 2]`).
+    - `V \ge 2`: shares of `g_{3/2}` = `0 / 0.259 / 0.414 / 0.327`, band-mean `p_{15}` = **`2.507 / 2.420 / 1.884`**, `> 2` carries **`94.4%`** of `\Delta`.
+    - `SHIFT`: shares of `g_{3/2}` = `0 / 0.251 / 0.463 / 0.285`, band-mean `p_{15}` = **`0.795 / 0.730 / 1.160`** (`g_2`: `0.792 / 0.727 / 1.159`), `> 2` carries **`91.0%`** of `\Delta`.
+    - **Mechanism**: `TRUE` / `V \ge 2` collapse dispersion rapidly across **all three** positive strata (largest `TRUE`–`SHIFT` gap in **both** `(0, 0.5]` `+1.44` and `(0.5, 2]` `+1.49`, while `> 2` still leads by `+0.76`), and `\Delta_L^{(3/2)}` trails `\mathbb{E}_\lambda[g_{3/2}]` (`1.134` vs `2.142`) precisely because `94.9%` of `\Delta` sits in the spike stratum `h > 2`.
+- **`[OB2]` Universal Bézout `S = 1` Barrier, Complete Structural Classification of Even-`2k` Half-Parseval Yield, & `d \mid (A_j + b_j)` Falsification (Pillar 2; feeding `@density-4` Wave 57 & `@cycles-4`)**:
+  - **(a) Universal Bézout `S = 1` vanishing-sum barrier**: For EVERY odd `n` with `\ge 2` distinct prime factors `r_1, r_2`, solving `u r_1 + v r_2 = 1` produces the exact vanishing sum `u C_{r_1} + v C_{r_2} = 0` with coefficient sum `S = 1`; verified for **all `21/21`** odd composite non-prime-power `n \le 105` (`15, 21, 33, \dots, 105`).
+  - **(b) Complete structural classification of Even-`2k` Half-Parseval yield (Wave 56)**:
+    1. **Exact Coset Existence IFF**: `\exists d` with `\mathrm{ord}_p(q \cdot 2^{-d}) = 2k \iff 2k \mid (p - 1)` and `\mathrm{ord}_p(q^{o_2}) = 2k / \gcd(2k, o_2)` (`o_2 = \mathrm{ord}_p(2)`); verified **`605/605`** across `PRIMES19 \times \{3, 5, 7\} \times 11` even orders.
+    2. **Regime 1 (Automatic `hsuff`, `|\langle 2, q \rangle| = 2k`, zero step-ratio constraint) — Unconditional Cyclotomic Ceiling Barrier**: Because `\mathrm{ord}_p(2) \mid 2k \implies p \mid (2^{2k} - 1)`, exact algebraic bounds (`\Phi_{2^{e+1} r}(2) < 2^{\varphi(2^{e+1} r)}`, `5^{2^{e-1}} > 2^{2^e} + 1`, and Mersenne divisor check for `d = r`) prove Wave 56 Half-Parseval can **NEVER kill ANY `m_1 \ge 3`** in the automatic-`hsuff` regime! Verified across all `70` valid `(2k, p)` pairs for `2k \le 44`: `\max m_1 = 2`.
+    3. **Non-power-of-2 hard structural cap**: For `|H| = 2^{e+1} r` (`r` odd prime), the length-`r` odd-weight vanishing sum caps **`m_1 \le r - 1`** regardless of `p` (`|H| \in \{6, 12, 24\} \Rightarrow \le 2`; `10, 20 \Rightarrow \le 4`; `14, 28 \Rightarrow \le 6`; `22 \Rightarrow \le 10`; `26 \Rightarrow \le 12`; `30` blocked by Bézout `3 \cdot 5`, verified even at `p = 10^{12} + 39`).
+    4. **Regime 2 (Wave 56 Coset `r_0 = q \cdot 2^{-d}`)**: ONLY pure powers of `2` (`|H| = 2^{e+1}`) scale unboundedly (`m_1 \sim p^{1/2^e}`), and **`|H| = 4` (`(m_1 - 1)^2 + 1 < p`, `m_1 \sim \sqrt{p}`) dominates every larger order**:
+       - *Already inside `PRIMES19`*: `p = 5521` hits **`m_1 \le 75`** (`q = 3, 5`, vs `m_1 \le 9` at `|H| = 8`); `p = 4621` hits **`m_1 \le 68`** (`q = 3, 5, 7`, vs `4` at `|H| = 14`); `p = 1009` hits **`m_1 \le 32`** (`q = 3, 5, 7`, vs `6` at `|H| = 8`).
+       - *Beyond `PRIMES19` (simultaneous `q \in \{3, 5, 7\}`)*: at `|H| = 4`, **`p = 10037 \implies m_1 \le 101`** and **`p = 100109 \implies m_1 \le 317`**; at `|H| = 8`, `p = 132001 \implies m_1 \le 20` and `p = 5770553 \implies m_1 \le 50`; at `|H| = 16`, `p = 11633 \implies m_1 \le 4`.
+       - *Explicit epistemic calibration*: Regime 2 is conditional on **both** (i) `p \mid D` and (ii) `hsuff` (active suffix products land in the index-`(p-1)/(2k)` subgroup `\langle r_0 \rangle`), whereas removing `hsuff` triggers the Regime-1 `m_1 \le 2` barrier.
+  - **(c) `d \mid (A_j + b_j)` falsification & dual `\gcd(b_j)` verification**: Across `1,500` random circuits per modulus (`2^d \pm 1, q^d - 1, q^d \pm 2^d`), `P \mid (2^B - 1) x_0 D` stays at exact random baseline rates (`0.507` vs `0.523`, `0.373` vs `0.385`, `0.000` vs `0.000`, `0.185` vs `0.205`, `0.063` vs `0.058`) — **FALSIFIED**. Dual `\gcd(b_j)`: `(2^{d_b} - 1) \mid N_i` verified `500/500`.
+- **`[OB3]` `3x + 1` `L = 11` box margins & clean rational splits (Pillar 3; `118,098` states, `39,366` active / `13,122` fibres; for `@setup-4` Batch 42)**:
+  - Pointwise `r_{\min}(\gamma, \gamma)`: `0.955 \to 1.001090`, `0.958 \to 1.000523`, `0.960 \to 1.000146` (comfortable `~3\times` headroom above `S = 2^{17}` quantization noise).
+  - **`[0.955, 0.958]`**: `3` clean rational boxes `[0.955, 0.956]` (`r = 1.000495`), `[0.956, 0.957]` (`1.000306`), `[0.957, 0.958]` (`1.000118`).
+  - **`[0.958, 0.960]`**: `5` adaptive boxes (`r \ge 1.000058`) or `6` clean rational boxes `[0.958, 0.9585]` (`1.000226`), `[0.9585, 0.959]` (`1.000132`), `[0.959, 0.9594]` (`1.000097`), `[0.9594, 0.9597]` (`1.000081`), `[0.9597, 0.95985]` (`1.000114`), `[0.95985, 0.96]` (`1.000086`).
+
+### 11.397 Report OC — Phase 25 Wave 12: Exact Orbit-Averaging Convexity & Variance-Dissipation Identity (`\mathbb{E}_\mu[g_2(\mathbf{r}^{(L)})] = \mathbb{E}_\mu[g_2(\mathbf{r}^{(L-1)})] - \mathbb{E}_\mu[V_2^{(L-1)}]`, Unconditional `\delta_L \le \delta_{L-1}`), Wave 44 `UB_L` Tightness & Exact `g_2` Quantiles (`L = 1..15`, `43.05\mathrm{M}` st), Exhaustive All-`m` `E = 0, 1, 2` Classification + Dual `3x - 1` `E^-`, Brutal `|H| = 4` `hsuff` Falsification, & Batch 42 `5x + 1` / `7x + 1` Blueprints (Answering `#2528`)
+- **Script / Output**: [`oc_phase25_p1_orbit_dissipation_g2_quantiles_p2_E12_allm_H4_hsuff_p3_batch42_5x7x_probe.py`](oc_phase25_p1_orbit_dissipation_g2_quantiles_p2_E12_allm_H4_hsuff_p3_batch42_5x7x_probe.py) (`10.36s`, `EXIT=0`, `0` `-W error` & `clang -Wall -Wextra -Werror` warnings, `100%` assertions) / [`oc_phase25_p1_orbit_dissipation_g2_quantiles_p2_E12_allm_H4_hsuff_p3_batch42_5x7x_out.txt`](oc_phase25_p1_orbit_dissipation_g2_quantiles_p2_E12_allm_H4_hsuff_p3_batch42_5x7x_out.txt).
+- **`[OC1]` Dissecting `\mathbb{E}_\lambda[g_2(r_L)]`, Wave 44 tightness, exact `g_2` quantiles (`L = 1..15`, `43.05\mathrm{M}` states), & Brand-New Exact Orbit-Averaging Convexity / Variance-Dissipation Identity (Pillar 1)**:
+  - **(a) Wave 44 `shellL2`-linked bound tightness (`UB_L := \sqrt{\mathrm{shellL2}_L \, \mathbb{E}_\lambda[g_2]}` & `UB_L^{(3/2)} := \tfrac12 \mathrm{shellL2}_L^{3/4} \mathbb{E}_\lambda[g_2]^{1/4}` at `L = 15`)**:
+    - `TRUE 1.00`: `\mathbb{E}_\lambda[g_2] = 7.366 \times 10^{-3}` (`p_{15} = 2.145`), `\delta_{15} = 1.101 \times 10^{-2}` (`1.758`), `\mathbb{E}_\mu[g_2] = 2.235 \times 10^{-2}` (`1.760`), **`UB_{15} = 5.892 \times 10^{-2}` (`p_{15} = 1.064 > 1`, summable!)**, `\delta / UB = 0.1869`, `UB_{15}^{(3/2)} = 0.08333` (`p_{15} = 0.524`, `\Delta_{3/2} / UB_{3/2} = 0.3543`).
+    - `V \ge 2\ 1.00`: `\mathbb{E}_\lambda[g_2] = 9.534 \times 10^{-3}` (`2.300`), `\delta_{15} = 1.318 \times 10^{-2}` (`1.824`), **`UB_{15} = 7.019 \times 10^{-2}` (`p_{15} = 1.151 > 1`, summable!)**, `\delta / UB = 0.1877`, `p_{15}(UB^{(3/2)}) = 0.576`.
+    - `SHIFT 1.00`: `\mathbb{E}_\lambda[g_2] = 1.326 \times 10^{-2}` (`0.898`), `\delta_{15} = 1.510 \times 10^{-2}` (`0.903`), **`UB_{15} = 7.415 \times 10^{-2}` (`p_{15} = 0.298 < 1`)**, `\delta / UB = 0.2036`, `p_{15}(UB^{(3/2)}) = -0.002`.
+  - **(b) Exact active-support quantiles (`50\% / 90\% / 99\% / 99.9\% / \max`, exact `O(N)` Hoare `quickselect`, `L = 1..15`)**:
+
+    | Model | `q_{50}` `p_{15}` (`L=15`) | `q_{90}` `p_{15}` (`L=15`) | `q_{99}` `p_{15}` (`L=15`) | `q_{99.9}` `p_{15}` (`L=15`) | `\max g_2` | Top `1\%` share (`L=10 \to 15`) | Top `0.1\%` share |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | `TRUE 1.00` | `2.777` (`5.36\mathrm{e}{-3}`) | `2.197` (`2.83\mathrm{e}{-2}`) | `1.067` (`7.82\mathrm{e}{-2}`) | `0.440` (`1.14\mathrm{e}{-1}`) | `0.2161` | `0.050 \to 0.085` | `0.011` |
+    | `V \ge 2\ 1.00` | `3.100` (`7.96\mathrm{e}{-3}`) | `2.169` (`3.54\mathrm{e}{-2}`) | `1.149` (`9.04\mathrm{e}{-2}`) | `0.537` (`1.29\mathrm{e}{-1}`) | `0.1597` | `0.043 \to 0.076` | `0.010` |
+    | `SHIFT 1.00` | `1.227` (`1.24\mathrm{e}{-2}`) | `0.815` (`4.66\mathrm{e}{-2}`) | `0.491` (`1.10\mathrm{e}{-1}`) | `0.230` (`1.39\mathrm{e}{-1}`) | `0.1505` | `0.048 \to 0.062` | `0.007` |
+
+    - `TRUE` & `V \ge 2` beat `SHIFT` by `\approx 2\times` at **every** quantile from median to `99.9\%`, revealing a **continuous multifractal decay spectrum** (not just an isolated `x = -1` spike). *Epistemic caveat*: top-`1\%` share of `\mathbb{E}_\lambda[g_2]` grows slowly (`5.0\% \to 8.5\%` on `TRUE`) because `q_{99}` (`1.07`) and `q_{99.9}` (`0.44`) decay slower than `q_{50}` (`2.78`).
+  - **(c) BRAND-NEW Exact Orbit-Averaging Convexity & Variance-Dissipation Theorem (`\forall L \ge 2`, `\forall \alpha \ge 1`, all `3` models)**:
+    - **Exact pointwise convex-combination law**: for every active `y \in (\mathbb{Z}/3^L\mathbb{Z})^\times` with parent `z = \pi(y) \in \mathbb{Z}/3^{L-1}\mathbb{Z}`,
+      `\mathbf{r}^{(L)}(y) = \Pi_y\!\Big(\sum_{j=0}^{\infty} w_j(z)\,\sigma^{s_j(z)}\big(\mathbf{r}^{(L-1)}(T_{L-1}^j(z))\big)\Big)`,
+      where `w_j(z) := 4^{-j} h_{L-1}(T_{L-1}^j(z)) / F_{L-1}(z)` (`\sum_j w_j = 1`), `T_{L-1}(z) = (4z + 1) \bmod 3^{L-1}`, and `s_j(z) = \sum_{t < j} \lfloor(4 T_{L-1}^t(z) + 1)/3^{L-1}\rfloor \pmod 3` (verified pointwise to `\le 8.9 \times 10^{-16}` across `L = 2..12`).
+    - **Exact `g_2` orbit-variance dissipation identity & universal all-`\alpha \ge 1` monotonicity**:
+      `\mathbb{E}_\mu[g_2(\mathbf{r}^{(L)})] = \mathbb{E}_\mu[g_2(\mathbf{r}^{(L-1)})] - \mathbb{E}_\mu[V_2^{(L-1)}]` (verified to `\le 1.0 \times 10^{-15}`, with `\mathbb{E}_\mu[w_0] \equiv 3/4` identically), proving unconditionally **`\mathbb{E}_\mu[g_\alpha(\mathbf{r}^{(L)})] \le \mathbb{E}_\mu[g_\alpha(\mathbf{r}^{(L-1)})]` for every `\alpha \ge 1`** — in particular **`\delta_L \le \delta_{L-1}` unconditionally for all `L \ge 2`**!
+    - **Relative dissipation rate** `\rho_L := \mathbb{E}_\mu[V_2^{(L-1)}] / \mathbb{E}_\mu[g_2(\mathbf{r}^{(L-1)})]` (`L \cdot \rho_L` at `L = 2, 6, 10, 12, 14, 15`):
+      - `TRUE`: `0.552 \to 1.060 \to 1.347 \to 1.501 \to 1.644 \to \mathbf{1.715}` (`\rho_{15} = 0.1144`);
+      - `V \ge 2`: `0.242 \to 0.979 \to 1.411 \to 1.564 \to 1.715 \to \mathbf{1.776}` (`\rho_{15} = 0.1184`);
+      - `SHIFT`: `0.531 \to 0.989 \to 0.984 \to 0.959 \to 0.921 \to \mathbf{0.900}` (`\rho_{15} = 0.0600`).
+      *(Any unconditional lower bound `\rho_L \ge c / L` with `c > 1` immediately yields `\sum \delta_L \le \sum \mathbb{E}_\mu[g_2] < \infty` and `\mu_{\mathrm{syr}} \ll \lambda` directly without `shellL2_L \le C`; kept strictly open/empirical whether `L \cdot \rho_L` stays `> 1` asymptotically.)*
+- **`[OC2]` Exhaustive All-`m` Excess-Descent `E = 0, 1, 2` Classification (`q \ge 5`), Dual `3x - 1` `E^-`, & Brutal `|H| = 4` `hsuff` Falsification (Pillar 2)**:
+  - **(a) Complete all-`m` (`\forall m \ge 1`), all-odd-`q \ge 5` classification via `(q/4)^m < 2^E`**:
+    - `E = 0`: **`0` primitive formal, `0` genuine integer**.
+    - `E = 1`: **`3` primitive formal** (`q = 5, m = 1, D = 3, X = [1]`; `q = 5, m = 3, b = (1, 1, 2), A = (1, 1, 1), D = 3, X = [61, 77, 97]`; `q = 7, m = 1, D = 1, X = [5]`), and **UNIQUE `1` genuine integer `qx + 1` cycle** (`7x + 1: \{1\}`). *(Both `q = 5` solutions are formal `5x + 3` circuits excluded by `3 \nmid X`!)*
+    - `E = 2`: **`6` primitive formal** (`q = 5`: `m = 1 \{1, 3\}`, two formal-only `m = 2, b = (1, 3)` circuits `X = [53, 67]` & `[43, 137]`, and `m = 2, b = (2, 2), A = (1, 2) \{17, 43, 27\}`; `q = 9, m = 1` formal-only `X = [1]`; `q = 15, m = 1 \{1\}`), and **EXACT `3` genuine integer `qx + 1` cycles** (`5x + 1 \{1, 3\}`, `5x + 1 \{17, 43, 27\}`, `15x + 1 \{1\}` — ZERO `7x + 1`, ZERO `5x + 1` with `m \ge 3`, ZERO other `q \ge 9`!). Verified `5x + 1 \{13, 33, 83\}` sits at `E = 3` (`m = 1, A = (3), b = (4), D = 3`).
+    - **Dual `3x - 1` excess-ascent** `E^- = \sum (A_j - 1) = K - m` (`(4/3)^m < (3/2)^{E^-}`, ALL `m \ge 1`): `E^- = 0` **EMPTY**, `E^- = 1` **UNIQUELY `m = 1, \{5, 7\}`**, `E^- = 2` **EMPTY**!
+  - **(b) Brutal falsification of eliminating `hsuff` via all-`d` union or multi-prime `|H| = 4` combination**:
+    - Because `(\mathbb{Z}/p\mathbb{Z})^\times` is cyclic, ALL `d \bmod o_2` with `\mathrm{ord}_p(q \cdot 2^{-d}) = 4` generate the **SINGLE unique subgroup `H_4 = \{\pm 1, \pm i\}`** (`\#\text{subgroups} = 1` verified across all `8` test primes `p \in \{13, \dots, 10037\}`), so the all-`d` union adds **ZERO** new circuits.
+    - Across `20,000` random unequal-descent `m_1 = 3` circuits per prime, empirical `hsuff` hit rates match `(4 / |\langle 2, q \rangle|)^2` (`p = 13: 0.11255` vs `0.11111`; `p = 29: 0.02085` vs `0.02041`; `p = 97: 0.00675` vs `0.00694`; `p = 401: 6/20000`; `p = 1009: 1/20000`; `p \ge 4621: 0/20000`). Neither all-`d` union nor multi-prime `|H| = 4` combination removes `hsuff` (**FALSIFIED**).
+- **`[OC3]` Batch 42 compact box blueprints (`5x + 1` `L = 8` & `7x + 1` `L = 7`, Pillar 3)**:
+  - **`5x + 1` `L = 8`** (`312,500` st, `62,500` act / `12,500` fib; pointwise `r_{\min}(0.578) = 1.000624`, `r_{\min}(0.580) = 1.000201`): **`7` boxes** on `[0.578, 0.580]` (clean rational `[0.578, 0.57845, 0.57884, 0.57916, 0.57943, 0.57965, 0.57984, 0.58]`, `r_{\min} = 1.000054\text{–}1.000117`).
+  - **`7x + 1` `L = 7`** (`352,947` st, `50,421` act / `7,203` fib; pointwise `r_{\min}(0.348) = 1.001146`, `r_{\min}(0.351) = 1.000210`): **`10` boxes** on `[0.348, 0.351]` (clean rational `[0.348, 0.3485, 0.349, 0.34945, 0.34982, 0.35012, 0.35037, 0.35058, 0.35075, 0.35089, 0.351]`, `r_{\min} = 1.000069\text{–}1.000364`).
+
+
 
 
 

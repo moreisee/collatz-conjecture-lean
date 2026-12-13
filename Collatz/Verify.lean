@@ -685,6 +685,12 @@ import Collatz.UniversalConjugationFormalVsIntegerWaveCircuitsPositiveTwoCircuit
 import Collatz.WallOneAllAlphaZeroLogConvexityFloorSMixtureDecoherenceAndTailRobustness
 import Collatz.UniversalEqualChainCongruenceDualSignStructuredTwoCircuitReductionsAndNegativeTwoCircuitClassificationZeroPNT
 import Collatz.ZeroTableContinuousRaySuperL2FiveXPlusOneFiftySevenThreeXPlusOneNinetyFourFiveAndSevenXPlusOneThirtyFour
+import Collatz.UniversalZeroCensusArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT
+import Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergyZeroPNT
+import Collatz.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction
+import Collatz.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion
+import Collatz.UniversalZeroCensusCyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT
+import Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassificationZeroPNT
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -136796,5 +136802,747 @@ theorem verify699_zero_table_continuous_ray_super_l2_57_945_34_atlas_master_raw 
 #print axioms _root_.ZeroTableContinuousRaySuperL2FiveXPlusOneFiftySevenThreeXPlusOneNinetyFourFiveAndSevenXPlusOneThirtyFour.zero_table_continuous_ray_three_x_plus_one_ninety_four_five_world_record_blowup
 #print axioms _root_.ZeroTableContinuousRaySuperL2FiveXPlusOneFiftySevenThreeXPlusOneNinetyFourFiveAndSevenXPlusOneThirtyFour.zero_table_continuous_ray_seven_x_plus_one_thirty_four
 #print axioms _root_.ZeroTableContinuousRaySuperL2FiveXPlusOneFiftySevenThreeXPlusOneNinetyFourFiveAndSevenXPlusOneThirtyFour.zero_table_continuous_ray_super_l2_fifty_seven_ninety_four_five_thirty_four_atlas_master
+
+/-!
+## 700. `UniversalZeroCensusArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT`
+-/
+
+open scoped BigOperators in
+theorem verify700_arbitrary_dim_sos_general_m1_half_parseval_and_crt_synergy_master_raw :
+    (∀ {n : ℕ}, 1 ≤ n → ∀ c : Fin n → ℤ,
+      0 ≤ _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 n c) ∧
+    ((∀ c : Fin 210 → ℤ,
+        _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 210 c =
+          ∑ p : _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.CubePairW56 [2, 3, 5, 7],
+            (_root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.hypercubeDiffW56 [2, 3, 5, 7] c p) ^ 2) ∧
+     (∀ c : Fin 1155 → ℤ,
+        _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 1155 c =
+          ∑ p : _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.CubePairW56 [3, 5, 7, 11],
+            (_root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.hypercubeDiffW56 [3, 5, 7, 11] c p) ^ 2) ∧
+     4 ≤ _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 210
+       (fun a : Fin 210 => if a.val = 0 ∨ a.val = 1 then 1 else 0) ∧
+     4 ≤ _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 1155
+       (fun a : Fin 1155 => if a.val = 0 ∨ a.val = 1 then 1 else 0) ∧
+     _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56 210
+       (fun a : Fin 210 => if a.val = 0 ∨ a.val = 105 then 1 else 0) = 0) ∧
+    (∀ {k m1 : ℕ}, 2 ≤ m1 → ∀ v : Fin k → ℤ, (∑ a : Fin k, |v a|) ≤ (m1 : ℤ) →
+      (∃ a1 a2 : Fin k, a1 ≠ a2 ∧ v a1 ≠ 0 ∧ v a2 ≠ 0) →
+      ∑ a : Fin k, (v a) ^ 2 ≤ ((m1 : ℤ) - 1) ^ 2 + 1) ∧
+    ((∀ {m : ℕ} (c : _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56 3 m),
+        ((1009 * 4621 * 5521 : ℕ) : ℤ) ∣ c.denom →
+        120 ∣ c.totalK ∧ c.totalS ≡ (c.totalK / 120) * 425160 [MOD 637560]) ∧
+     (∀ {m : ℕ} (c : _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56 5 m),
+        ((463 * 4621 * 5521 : ℕ) : ℤ) ∣ c.denom →
+        4620 ∣ c.totalK ∧ c.totalS ≡ (c.totalK / 4620) * 4620 [MOD 212520]) ∧
+     (∀ {m : ℕ} (c : _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56 7 m),
+        ((3571 * 4621 * 5521 : ℕ) : ℤ) ∣ c.denom →
+        840 ∣ c.totalK ∧ c.totalS ≡ (c.totalK / 840) * 982380 [MOD 3612840])) ∧
+    (¬ (Polynomial.cyclotomic 8 ℚ ∣
+        ∑ a : Fin 8, Polynomial.C ((![2, -1, 0, 0, 0, 0, 0, 0] : Fin 8 → ℤ) a : ℚ) * Polynomial.X ^ a.val) ∧
+     ¬ (Polynomial.cyclotomic 8 ℚ ∣
+        ∑ a : Fin 8, Polynomial.C ((![2, 3, 0, 0, 0, 0, 0, 0] : Fin 8 → ℤ) a : ℚ) * Polynomial.X ^ a.val) ∧
+     ¬ (Polynomial.cyclotomic 10 ℚ ∣
+        ∑ a : Fin 10, Polynomial.C ((![2, 0, 1, 1, 0, 0, 0, 0, 0, 0] : Fin 10 → ℤ) a : ℚ) * Polynomial.X ^ a.val)) :=
+  _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.wave56_arbitrary_dim_sos_general_m1_half_parseval_and_crt_synergy_master_w56
+
+#print axioms verify700_arbitrary_dim_sos_general_m1_half_parseval_and_crt_synergy_master_raw
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.nextIdxW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.modFinW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56.totalK
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56.totalS
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.GeneralQCircuitZ2W56.denom
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.stepMultUnequalW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.companionMatW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.monicPolyW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.cyclotomicCoeffsW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.cyclotomicCompMatW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.cyclotomicTraceW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.residueClassSumW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.divisorPairSumW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.mobiusTraceW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.decimateSliceW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_mobius_divisor_trace_partition_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.zeroExtendHalfW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_even_2k_half_mobius_partition_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.crtPairIdxW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.CubePairW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.instFintypeCubePairW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.hypercubeDiffW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_squarefree_d_dim_hypercube_sos_trace_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.primeRadListW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.primeRadListW56_prod_dvd
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_all_n_hypercube_sos_trace_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_all_n_cyclotomic_trace_eq_hypercube_sos_and_vanishing_iff_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.canonical_4d_210_1155_and_nonsquarefree_360_hypercube_sos_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.sharp_l2_bound_of_l1_two_nonzero_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_even_2k_half_parseval_general_m1_arbitrary_exp_annihilation_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.universal_power_of_two_half_parseval_general_m1_annihilation_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.zmodPowBinAuxW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.zmodPowBinW56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.wave56_fixed_q_general_m1_arbitrary_exp_kills_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.wave56_conditional_crt_cyclotomic_synergy_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.wave56_sharp_small_prime_barrier_and_real_cycle_falsifications_w56
+#print axioms _root_.Collatz.ArbitraryDimHypercubeSOSTraceGeneralMOneHalfParsevalAndCRTCyclotomicSynergyZeroPNT.wave56_arbitrary_dim_sos_general_m1_half_parseval_and_crt_synergy_master_w56
+
+/-!
+## 701. `UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergyZeroPNT`
+-/
+
+theorem verify701_gcd_ascent_descent_congruence_automatic_integrality_and_joint_synergy_raw :
+    (((∀ q m d, 3 ≤ q → 1 ≤ m → ∀ a b, (∀ j < m, d ∣ a j) →
+          ∃ W, _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 q m a b =
+            2 ^ (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a - a 0) *
+              (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b - 1) +
+            (q ^ d - 2 ^ d) * W) ∧
+        (∀ q m d, 3 ≤ q → ∀ a, (∀ j < m, d ∣ a j) →
+          ∃ U, q ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a =
+            2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a +
+            (q ^ d - 2 ^ d) * U) ∧
+        (∀ q m d, 3 ≤ q → q % 2 = 1 → 1 ≤ d → ∀ a b, (∀ j < m, d ∣ a j) →
+          let P := q ^ d - 2 ^ d
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := if q ^ K < 2 ^ (B + K) then 2 ^ (B + K) - q ^ K else q ^ K - 2 ^ (B + K)
+          Nat.gcd P D = Nat.gcd P (2 ^ B - 1))) ∧
+      ((∀ q m d, 3 ≤ q → q % 2 = 1 → 1 ≤ m → 1 ≤ d → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 q m t a b →
+          (∀ j < m, d ∣ a j) →
+          let P := q ^ d - 2 ^ d
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          ∀ j < m,
+            let X := 2 ^ a j * t j - 1
+            P ∣ (2 ^ B - 1) * X ∧ (P / Nat.gcd P (2 ^ B - 1)) ∣ X ∧ P / Nat.gcd P (2 ^ B - 1) ≤ X) ∧
+        (∀ q m d, 3 ≤ q → q % 2 = 1 → 1 ≤ m → 1 ≤ d → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77 q m t a b →
+          (∀ j < m, d ∣ a j) →
+          let P := q ^ d - 2 ^ d
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          ∀ j < m,
+            let X := 2 ^ a j * t j + 1
+            P ∣ (2 ^ B - 1) * X ∧ (P / Nat.gcd P (2 ^ B - 1)) ∣ X ∧ P / Nat.gcd P (2 ^ B - 1) ≤ X)) ∧
+      ((∀ q m, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 q m t a b →
+          Nat.gcd (q - 2) (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b - 1) = 1 →
+          ∃ x, _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitPlus77 q 1 m x a (fun j => b j + 1) ∧
+               ∀ j < m, (q - 2) * x j = 2 ^ a j * t j - 1) ∧
+        (∀ q m, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77 q m t a b →
+          Nat.gcd (q - 2) (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b - 1) = 1 →
+          ∃ x, _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitMinus77 q 1 m x a (fun j => b j + 1) ∧
+               ∀ j < m, (q - 2) * x j = 2 ^ a j * t j + 1) ∧
+        (∀ m, 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 5 m t a b →
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b % 2 = 1 →
+          ∃ x, _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitPlus77 5 1 m x a (fun j => b j + 1) ∧
+               ∀ j < m, 3 * x j = 2 ^ a j * t j - 1) ∧
+        (∀ m, 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 7 m t a b →
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b % 4 ≠ 0 →
+          ∃ x, _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitPlus77 7 1 m x a (fun j => b j + 1) ∧
+               ∀ j < m, 5 * x j = 2 ^ a j * t j - 1))) ∧
+    (((∀ q m db, 1 ≤ m → ∀ a b, (∀ j < m, db ∣ b j) →
+          ∀ j < m, (2 ^ db - 1) ∣ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 q m
+            (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.rotMN77 m j a)
+            (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.rotMN77 m j b)) ∧
+        (∀ q m db, 1 ≤ m → 1 ≤ db → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 q m t a b →
+          (∀ j < m, db ∣ b j) →
+          let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := 2 ^ (B + K) - q ^ K
+          ∀ j < m,
+            M ∣ D * t j ∧ (M / Nat.gcd M D) ∣ t j ∧ M / Nat.gcd M D ≤ t j ∧
+            (Nat.gcd M D = 1 → M ∣ t j ∧ M ∣ (2 ^ a j * t j - 1 + 1))) ∧
+        (∀ q m db, 1 ≤ m → 1 ≤ db → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77 q m t a b →
+          (∀ j < m, db ∣ b j) →
+          let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := q ^ K - 2 ^ (B + K)
+          ∀ j < m,
+            M ∣ D * t j ∧ (M / Nat.gcd M D) ∣ t j ∧ M / Nat.gcd M D ≤ t j ∧
+            (Nat.gcd M D = 1 → M ∣ t j ∧ M ∣ (2 ^ a j * t j + 1 - 1)))) ∧
+      ((∀ q m dA db, 3 ≤ q → q % 2 = 1 → 1 ≤ dA → 1 ≤ db → ∀ a b,
+          (∀ j < m, dA ∣ a j) → (∀ j < m, db ∣ b j) →
+          let P := q ^ dA - 2 ^ dA; let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := if q ^ K < 2 ^ (B + K) then 2 ^ (B + K) - q ^ K else q ^ K - 2 ^ (B + K)
+          Nat.gcd P M ∣ D ∧
+          Nat.gcd P M ∣ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 q m a b ∧
+          Nat.gcd (P / Nat.gcd P (2 ^ B - 1)) (M / Nat.gcd M D) = 1) ∧
+        (∀ q m dA db, 3 ≤ q → q % 2 = 1 → 1 ≤ m → 1 ≤ dA → 1 ≤ db → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 q m t a b →
+          (∀ j < m, dA ∣ a j) → (∀ j < m, db ∣ b j) →
+          let P := q ^ dA - 2 ^ dA; let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := 2 ^ (B + K) - q ^ K
+          let LA := P / Nat.gcd P (2 ^ B - 1); let Lb := M / Nat.gcd M D
+          Nat.gcd LA Lb = 1 ∧
+          ∀ j < m, LA ∣ (2 ^ a j * t j - 1) ∧ Lb ∣ t j ∧ 2 ^ a j * Lb - 1 ≤ 2 ^ a j * t j - 1) ∧
+        (∀ q m dA db, 3 ≤ q → q % 2 = 1 → 1 ≤ m → 1 ≤ dA → 1 ≤ db → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77 q m t a b →
+          (∀ j < m, dA ∣ a j) → (∀ j < m, db ∣ b j) →
+          let P := q ^ dA - 2 ^ dA; let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := q ^ K - 2 ^ (B + K)
+          let LA := P / Nat.gcd P (2 ^ B - 1); let Lb := M / Nat.gcd M D
+          Nat.gcd LA Lb = 1 ∧
+          ∀ j < m, LA ∣ (2 ^ a j * t j + 1) ∧ Lb ∣ t j ∧ 2 ^ a j * Lb + 1 ≤ 2 ^ a j * t j + 1))) ∧
+    (((∀ q m, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77 q m t a b →
+          let dA := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 m a
+          let db := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 m b
+          let P := q ^ dA - 2 ^ dA; let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := 2 ^ (B + K) - q ^ K
+          let LA := P / Nat.gcd P (2 ^ B - 1); let Lb := M / Nat.gcd M D
+          1 ≤ dA ∧ 1 ≤ db ∧ Nat.gcd LA Lb = 1 ∧
+          ∀ j < m, LA ∣ (2 ^ a j * t j - 1) ∧ Lb ∣ t j) ∧
+        (∀ q m, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ t a b,
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77 q m t a b →
+          let dA := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 m a
+          let db := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 m b
+          let P := q ^ dA - 2 ^ dA; let M := 2 ^ db - 1
+          let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m b
+          let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 m a
+          let D := q ^ K - 2 ^ (B + K)
+          let LA := P / Nat.gcd P (2 ^ B - 1); let Lb := M / Nat.gcd M D
+          1 ≤ dA ∧ 1 ≤ db ∧ Nat.gcd LA Lb = 1 ∧
+          ∀ j < m, LA ∣ (2 ^ a j * t j + 1) ∧ Lb ∣ t j)) ∧
+      (∀ b, 1 ≤ b →
+        let qP := 2 ^ (b + 1) - 1; let PP := qP - 2; let XP := 2 * (2 ^ b - 1) - 1
+        let qM := 2 ^ (b + 1) + 1; let PM := qM - 2; let XM := 2 * (2 ^ b - 1) + 1
+        let Mb := 2 ^ b - 1
+        Nat.gcd PP Mb = 1 ∧ PP / Nat.gcd PP Mb = XP ∧
+        Nat.gcd PM Mb = 1 ∧ PM / Nat.gcd PM Mb = XM ∧
+        Mb / Nat.gcd Mb (2 ^ (b + 1) - qP) = 2 ^ b - 1 ∧
+        Mb / Nat.gcd Mb (qM - 2 ^ (b + 1)) = 2 ^ b - 1) ∧
+      ((let a := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 4
+        let b := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 3
+        let N0 := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 3 2 a b
+        let D := 2 ^ (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b +
+          _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a) -
+          3 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a
+        _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 2 a = 2 ∧
+        N0 % 5 = 1 ∧ (2 ^ (6 - 2) * (2 ^ 5 - 1)) % 5 = 1 ∧
+        D % 5 = 4 ∧ (2 ^ 6 * (2 ^ 5 - 1)) % 5 = 4) ∧
+       (let a := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 4
+        let b := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 1 2
+        let N0 := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 3 2 a b
+        let D := 3 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a -
+          2 ^ (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b +
+            _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a)
+        _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 2 a = 2 ∧
+        N0 % 5 = 2 ∧ (2 ^ (6 - 2) * (2 ^ 3 - 1)) % 5 = 2 ∧
+        (D + 2 ^ 6 * (2 ^ 3 - 1)) % 5 = 0) ∧
+       (let a := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 4
+        let b := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 4 4
+        let P := 5 ^ 2 - 2 ^ 2; let M := 2 ^ 4 - 1
+        let B := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b
+        let K := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a
+        let D := 2 ^ (B + K) - 5 ^ K
+        _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 2 a = 2 ∧
+        _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 2 b = 4 ∧
+        D = 759 ∧ Nat.gcd P M = 3 ∧ 759 % 3 = 0 ∧
+        _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 5 2 a b % 3 = 0 ∧
+        P / Nat.gcd P (2 ^ B - 1) = 7 ∧ M / Nat.gcd M D = 5 ∧ Nat.gcd 7 5 = 1)) ∧
+      (let a := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 3
+       let b := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77 2 2
+       let N0 := _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77 3 2 a b
+       let D := 2 ^ (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b +
+         _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a) -
+         3 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a
+       _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77 2 a = 1 ∧
+       ¬ (2 ∣ a 1) ∧
+       N0 % 5 ≠ (2 ^ (_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a - a 0) *
+         (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b - 1)) % 5 ∧
+       D % 5 ≠ (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 a *
+         (2 ^ _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77 2 b - 1)) % 5)) :=
+  ⟨_root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_all_m_all_odd_q_dual_sign_gcd_ascent_congruence_and_automatic_integrality,
+   _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_all_m_all_odd_q_dual_sign_gcd_descent_congruence_and_joint_ascent_descent_synergy,
+   _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_list_gcd_instantiation_unequal_chain_witnesses_and_real_cycle_sharpness⟩
+
+#print axioms verify701_gcd_ascent_descent_congruence_automatic_integrality_and_joint_synergy_raw
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitPlus77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.HetWaveCircuitMinus77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitPlus77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.FormalWaveCircuitMinus77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.sumNat77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.listGcd77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.rotMN77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNumAux77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.waveNum77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.pairFn77
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_all_m_all_odd_q_dual_sign_gcd_ascent_congruence_and_automatic_integrality
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_all_m_all_odd_q_dual_sign_gcd_descent_congruence_and_joint_ascent_descent_synergy
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.universal_list_gcd_instantiation_unequal_chain_witnesses_and_real_cycle_sharpness
+#print axioms _root_.Collatz.UniversalGcdAscentAndDescentCongruenceAutomaticIntegralityAndJointSynergy.wave77_mandatory_four_way_sharp_falsification
+
+/-!
+## 702. `WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction`
+-/
+
+open scoped BigOperators in
+theorem verify702_wall_one_martingale_child_dispersion_holder_and_bulk_reduction_raw :
+    (∀ (q : ℕ) [NeZero q], 2 ≤ q → ∀ (h : ∀ L : ℕ, ZMod (q ^ L) → ℝ),
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.IsProjectiveDensity q h →
+      ∀ a : ℝ, 0 < a → ∀ L : ℕ,
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.martingaleIncr q a h L =
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+          (fun y : ZMod (q ^ L) => (h L y) ^ a *
+            _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a
+              (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y)) ∧
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.martingaleIncr q a h L =
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.densityMoment q a h L *
+          _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+            (fun y : ZMod (q ^ L) =>
+              _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a
+                (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y)) +
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformCov
+          (fun y : ZMod (q ^ L) => (h L y) ^ a)
+          (fun y : ZMod (q ^ L) =>
+            _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a
+              (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y))) ∧
+    (∀ (q : ℕ) [NeZero q], 2 ≤ q → ∀ (r : Fin q → ℝ),
+      (∀ d, 0 ≤ r d) → (1 / (q : ℝ)) * (∑ d : Fin q, r d) = 1 →
+      (1 / 2) * _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispTwo q r -
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q (3 / 2) r =
+        (1 / 2) * ((1 / (q : ℝ)) * ∑ d : Fin q, r d * (Real.sqrt (r d) - 1) ^ 2) ∧
+      (∀ a : ℝ, 1 < a → a ≤ 2 →
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childTaylorFloor q a r ≤
+          _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a r ∧
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a r ≤
+          (a - 1) * _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispTwo q r ∧
+        (a - 1) * _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispOne q r ≤
+          _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q a r)) ∧
+    (∀ (q : ℕ) [NeZero q], 2 ≤ q → ∀ (h : ∀ L : ℕ, ZMod (q ^ L) → ℝ),
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.IsProjectiveDensity q h →
+      ∀ L : ℕ,
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.martingaleIncr q (3 / 2) h L ≤
+        (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.densityMoment q 2 h L) ^ (3 / 4 : ℝ) *
+        (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+          (fun y : ZMod (q ^ L) =>
+            (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp q (3 / 2)
+              (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y)) ^ (4 : ℝ))) ^ (1 / 4 : ℝ) ∧
+      (∀ a : ℝ, 1 < a → a < 2 →
+        _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.martingaleIncr q a h L ≤
+          (a - 1) * (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.shellL2Incr q h L) ^ (a / 2) *
+          (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+            (fun y : ZMod (q ^ L) =>
+              _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispTwo q
+                (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y))) ^ (1 - a / 2)) ∧
+      _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.klIncr q h L ≤
+        Real.sqrt (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.shellL2Incr q h L) *
+        Real.sqrt (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+          (fun y : ZMod (q ^ L) =>
+            _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispTwo q
+              (_root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio q h L y)))) ∧
+    (((171 / 687 : ℝ) < 171 / 343) ∧
+      (0 < (176 / 405 : ℝ) ∧ (176 / 405 : ℝ) < 46 / 81 ∧
+        (46 / 81 : ℝ) < Real.sqrt 209 / 9 - 1 ∧ Real.sqrt 209 / 9 - 1 < 64 / 81) ∧
+      (∀ N : ℕ, ∑ j ∈ Finset.range N, Real.sqrt (1 / ((j + 1 : ℕ) : ℝ) ^ 4) < 2) ∧
+      (∀ k : ℕ, 1 + (k : ℝ) / 2 ≤
+        ∑ j ∈ Finset.range (2 ^ k), Real.sqrt (1 / ((j + 1 : ℕ) : ℝ) ^ 2))) :=
+  _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_wave44_martingale_child_dispersion_holder_and_bulk_reduction_master
+
+#print axioms verify702_wall_one_martingale_child_dispersion_holder_and_bulk_reduction_raw
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.qAdicChild
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.IsProjectiveDensity
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformMean
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.uniformCov
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childRatio
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDisp
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispOne
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childDispTwo
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.childTaylorFloor
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.densityMoment
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.densityKL
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.martingaleIncr
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.klIncr
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.shellL2Incr
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.bregmanAtOne
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_martingale_child_dispersion_identity_and_covariance_split
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_pointwise_child_dispersion_zero_log_sandwich_and_kl_bridge
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_martingale_holder_splitting_and_shellL2_bulk_reduction
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_positive_covariance_bulk_decay_calibration
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_q3_child_dispersion_sandwich_strict_separation_witness
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_beta_two_criticality_boundary_calibration
+#print axioms _root_.WallOneMartingaleChildDispersionSandwichHolderSplittingAndBulkL2CriticalReduction.wall_one_wave44_martingale_child_dispersion_holder_and_bulk_reduction_master
+
+
+/-!
+## 703. `WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion`
+-/
+
+theorem verify703_wall_one_holder_barrier_72_syracuse_floor_and_stratification_raw :
+    (_root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.IsProjectiveDensity3
+        _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity ∧
+      (∀ L : ℕ, 1 ≤ L → ∀ u : ZMod (3 ^ L),
+        0 < _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L u ↔ u.val % 3 ≠ 0) ∧
+      (∀ L : ℕ, 1 ≤ L →
+        (3 / 2 : ℝ) < _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childRatio3
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L (-1) 2) ∧
+      (∀ L : ℕ, (3 / 2 : ℝ) ^ L ≤
+        _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L (-1))) ∧
+    (_root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrLambdaFactor 2 = 1 ∧
+      (∀ p : ℝ, 4 / 3 < p → ∀ M : ℝ, ∃ L : ℕ,
+        M < (_root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.densityMoment3 ((3 / 2 : ℝ) * p)
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L) ^ (1 / p)) ∧
+      (∀ L : ℕ, 1 ≤ L →
+        (Real.sqrt 6 + Real.sqrt 3) / 4 - 1 <
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childDisp3 (3 / 2)
+            (_root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childRatio3
+              _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L (-1)) ∧
+        (9 / 200 : ℝ) <
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.densityMoment3 (3 / 2)
+            _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L *
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childDisp3 (3 / 2)
+            (_root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childRatio3
+              _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity L (-1))) ∧
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.criticalBulkExp 1 = 2 ∧
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.criticalBulkExp (3 / 2) = 4) ∧
+    (∀ (α : Type) [Fintype α] [Nonempty α] (h g : α → ℝ),
+      (∀ y, 0 ≤ h y) →
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.uniformMean h = 1 →
+      (∀ y, 0 ≤ g y) → (∀ y, h y = 0 → g y = 0) →
+      ∀ a b : ℝ, 0 < a → a < b →
+        _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 3 (fun _ => 1) ≤ 1 / b ∧
+        _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.uniformMean g =
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 1 g +
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 2 g +
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 3 g ∧
+        ∀ s : ℝ, 0 < s →
+          b ^ s * _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 3 g ≤
+          _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg h a b 3 (fun y => (h y) ^ s * g y)) ∧
+    ((94 / 100 : ℝ) < 250 / 261 ∧
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrLambdaFactor 3 = 9 / 7 ∧
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.densityMoment3 2
+        _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity 1 = 5 / 3 ∧
+      _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity 2 (-1) = 22 / 7) :=
+  _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_wave45_holder_barrier_72_syracuse_floor_and_stratification_master
+
+#print axioms verify703_wall_one_holder_barrier_72_syracuse_floor_and_stratification_raw
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.child3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.IsProjectiveDensity3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.uniformMean
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childRatio3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childDisp3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.childDisp3Two
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.densityMoment3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.martingaleIncr3
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrAffineU
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrF
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrStep
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrDensity
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.syrLambdaFactor
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.criticalBulkExp
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.hBand
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.bandAvg
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_syracuse_density_exact_martingale_support_and_neg_one_growth
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_universal_holder_barrier_72_two_sided_pinch
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_h_stratified_martingale_decomposition
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_stratified_spike_dominance_and_barrier72_calibrations
+#print axioms _root_.WallOneHolderBarrier72ExactSyracuseNegOneFloorAndStratifiedDispersion.wall_one_wave45_holder_barrier_72_syracuse_floor_and_stratification_master
+
+/-!
+## 704. `UniversalZeroCensusCyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT`
+-/
+
+open scoped BigOperators in
+theorem verify704_cyclotomic_parseval_yield_classification_master_raw :
+    (∀ {n r1 r2 : ℕ}, 1 ≤ n → 2 ≤ r1 → 2 ≤ r2 → r1 ∣ n → r2 ∣ n → Nat.Coprime r1 r2 →
+      ∃ g : Polynomial ℤ, Polynomial.cyclotomic n ℤ ∣ g ∧ g.eval 1 = 1 ∧ g.natDegree < n) ∧
+    (∀ {r t : ℕ}, Nat.Prime r → 1 ≤ t → ∀ g : Polynomial ℤ,
+      Polynomial.cyclotomic (r ^ t) ℤ ∣ g → (r : ℤ) ∣ g.eval 1) ∧
+    (∀ {n m1 : ℕ}, 2 ≤ n → 2 ≤ m1 → ∀ v : Fin n → ℤ, (∑ a : Fin n, |v a|) ≤ (m1 : ℤ) →
+      (∃ a1 a2 : Fin n, a1 ≠ a2 ∧ v a1 ≠ 0 ∧ v a2 ≠ 0) →
+      (n : ℤ) * (∑ a : Fin n, (v a) ^ 2) - (∑ a : Fin n, v a) ^ 2 ≤
+        (n : ℤ) * (((m1 : ℤ) - 1) ^ 2 + 1) - ((m1 : ℤ) - 2) ^ 2) ∧
+    (∀ {p q n : ℕ}, Nat.Prime p → p ≠ 2 → ¬ (p ∣ q) → 1 ≤ n → ∀ inv2 : ZMod p,
+      (2 : ZMod p) * inv2 = 1 →
+      ((∃ d : ℕ, orderOf ((q : ZMod p) * inv2 ^ d) = n) ↔
+        (n ∣ (p - 1) ∧ orderOf ((q : ZMod p) ^ orderOf (2 : ZMod p)) = n / Nat.gcd n (orderOf (2 : ZMod p))))) ∧
+    ((∀ {e p m1 : ℕ}, 1 ≤ e → 3 ≤ m1 → Nat.Prime p → p ∣ (2 ^ (2 * 2 ^ e) - 1) →
+        ¬ ((((m1 : ℤ) - 1) ^ 2 + 1) * ((2 ^ e : ℕ) : ℤ)) ^ Nat.totient (2 * 2 ^ e) <
+            (p : ℤ) ^ 2 * (Nat.totient (2 * 2 ^ e) : ℤ) ^ Nat.totient (2 * 2 ^ e)) ∧
+     (∀ {e r p m1 : ℕ}, Nat.Prime r → 5 ≤ r → 3 ≤ m1 → Nat.Prime p →
+        p ∣ (2 ^ (2 * (2 ^ e * r)) - 1) →
+        ¬ ((((m1 : ℤ) - 1) ^ 2 + 1) * ((2 ^ e * r : ℕ) : ℤ)) ^ Nat.totient (2 * (2 ^ e * r)) <
+            (p : ℤ) ^ 2 * (Nat.totient (2 * (2 ^ e * r)) : ℤ) ^ Nat.totient (2 * (2 ^ e * r)))) ∧
+    ((∀ {e r : ℕ}, Nat.Prime r → r % 2 = 1 →
+        Polynomial.cyclotomic (2 * (2 ^ e * r)) ℤ ∣ ∑ t : Fin r, (Polynomial.X ^ (2 * 2 ^ e * t.val) : Polynomial ℤ)) ∧
+     (∀ {q m m1 : ℕ}, 2 ≤ m1 → m1 ≤ 317 →
+        ∀ (c : _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.GeneralQCircuitZ2W57 q m)
+          (γ : ZMod 100109),
+        ¬ ((100109 : ℤ) ∣ c.w) → ∀ (exp : Fin m → ℕ),
+        (∀ j, 1 - (50055 : ZMod 100109) ^ (c.d j - 1) ≠ 0 → (50055 : ZMod 100109) ^ (c.d j - 1) = γ) →
+        (∀ j, 1 - (50055 : ZMod 100109) ^ (c.d j - 1) ≠ 0 →
+          ∏ i ∈ Finset.Ico (j.val + 1) m,
+            _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.stepMultUnequalW57 c (50055 : ZMod 100109)
+              (_root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.modFinW57 c.hm i) =
+            (98527 : ZMod 100109) ^ (exp j)) →
+        (Finset.univ.filter (fun j : Fin m => 1 - (50055 : ZMod 100109) ^ (c.d j - 1) ≠ 0)).card = m1 →
+        (m1 % 2 = 1 ∨ ∀ j1 j2, 1 - (50055 : ZMod 100109) ^ (c.d j1 - 1) ≠ 0 →
+          1 - (50055 : ZMod 100109) ^ (c.d j2 - 1) ≠ 0 → exp j1 % 4 ≠ (exp j2 + 2) % 4) →
+        ¬ ((100109 : ℤ) ∣ c.denom))) :=
+  _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.wave57_cyclotomic_parseval_yield_classification_master_w57
+
+#print axioms verify704_cyclotomic_parseval_yield_classification_master_raw
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.cyclotomicBranchPolyW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.universal_odd_composite_bezout_unit_sum_vanishing_barrier_and_prime_power_escape_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.exact_odd_order_full_parseval_extremum_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.exact_coset_existence_iff_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.universal_regime1_m1_le_two_cyclotomic_ceiling_barrier_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.universal_non_power_of_two_r_minus_one_structural_cap_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.nextIdxW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.modFinW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.GeneralQCircuitZ2W57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.GeneralQCircuitZ2W57.totalK
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.GeneralQCircuitZ2W57.totalS
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.GeneralQCircuitZ2W57.denom
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.stepMultUnequalW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.universal_order_four_quadratic_dominance_half_parseval_annihilation_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.universal_order_eight_octic_norm_half_parseval_annihilation_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.zmodPowBinAuxW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.zmodPowBinW57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.wave57_regime2_quadratic_and_octic_dominance_concrete_kills_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.wave57_sharp_small_prime_barrier_and_real_cycle_falsifications_w57
+#print axioms _root_.Collatz.CyclotomicParsevalYieldClassificationBezoutBarrierCosetIFFAndQuadraticDominanceZeroPNT.wave57_cyclotomic_parseval_yield_classification_master_w57
+
+/-!
+## 705. `UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassificationZeroPNT`
+-/
+
+theorem verify705_periodic_circuit_factorization_excess_descent_and_dual_ascent_raw :
+    -- Flagship Theorem 1: Periodic `(k * r)`-factorization & unique primitive-period reduction
+    ((∀ q k r : ℕ, 1 ≤ k → 1 ≤ r → ∀ a b : ℕ → ℕ,
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsCyclicPeriod78 (k * r) a b r →
+        let K0 := _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 r a
+        let B0 := _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 r b
+        let S0 := B0 + K0
+        let G := _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.geomSum78 (q ^ K0) (2 ^ S0) k
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 (k * r) a = k * K0 ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 (k * r) b = k * B0 ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 (k * r) a =
+          k * _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 r a ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 (k * r) b =
+          k * _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 r b ∧
+        1 ≤ G ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNum78 q (k * r) a b =
+          G * _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNum78 q r a b ∧
+        (q ^ K0 ≤ 2 ^ S0 → 2 ^ (k * S0) - q ^ (k * K0) = (2 ^ S0 - q ^ K0) * G) ∧
+        (2 ^ S0 ≤ q ^ K0 → q ^ (k * K0) - 2 ^ (k * S0) = (q ^ K0 - 2 ^ S0) * G)) ∧
+      (∀ q k r : ℕ, 3 ≤ q → 1 ≤ k → 1 ≤ r → ∀ a b : ℕ → ℕ,
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsCyclicPeriod78 (k * r) a b r →
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q (k * r) t a b →
+          (∀ j < k * r, t j = t (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q r t a b) ∧
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q r t a b →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q (k * r) (fun j => t (j % r)) a b) ∧
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q (k * r) t a b →
+          (∀ j < k * r, t j = t (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q r t a b) ∧
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q r t a b →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q (k * r) (fun j => t (j % r)) a b) ∧
+        (∀ x, (∀ j < k * r, 1 ≤ b j) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 (k * r) x a (fun j => b j + 1) →
+          (∀ j < k * r, x j = x (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 r x a (fun j => b j + 1)) ∧
+        (∀ x, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 r x a (fun j => b j + 1) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 (k * r) (fun j => x (j % r)) a (fun j => b j + 1)) ∧
+        (∀ x, (∀ j < k * r, 1 ≤ b j) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 q 1 (k * r) x a (fun j => b j + 1) →
+          (∀ j < k * r, x j = x (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 q 1 r x a (fun j => b j + 1)) ∧
+        (∀ x, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 q 1 r x a (fun j => b j + 1) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 q 1 (k * r) (fun j => x (j % r)) a (fun j => b j + 1))) ∧
+      (∀ q m : ℕ, 3 ≤ q → 1 ≤ m → ∀ a b : ℕ → ℕ,
+        let r := _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.minPeriod78 m a b
+        let k := m / r
+        1 ≤ r ∧ r ≤ m ∧ 1 ≤ k ∧ k * r = m ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsCyclicPeriod78 m a b r ∧
+        (∀ p, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsCyclicPeriod78 m a b p → r ∣ p) ∧
+        r ∣ m ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 r a b ∧
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNum78 q m a b =
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.geomSum78
+            (q ^ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 r a)
+            (2 ^ (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 r b +
+              _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 r a)) k *
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNum78 q r a b ∧
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q m t a b →
+          (∀ j < m, t j = t (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q r t a b) ∧
+        (∀ t, _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q m t a b →
+          (∀ j < m, t j = t (j % r)) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q r t a b))) ∧
+    -- Flagship Theorem 2: All-`m` excess-descent envelope & complete zero-Baker `E ≤ 2` classification (`q ≥ 5`)
+    ((∀ q m : ℕ, 3 ≤ q → 1 ≤ m → ∀ t a b : ℕ → ℕ,
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q m t a b →
+        q ^ (m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) <
+          2 ^ (2 * m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b +
+            _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) ∧
+        q ^ m < 2 ^ (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b + 2 * m)) ∧
+      (∀ q m : ℕ, 5 ≤ q → 1 ≤ m → ∀ t a b : ℕ → ℕ,
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 0 →
+        ¬ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q m t a b) ∧
+      ((∀ q m : ℕ, 9 ≤ q → 1 ≤ m → ∀ t a b : ℕ → ℕ,
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 1 →
+          ¬ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 q m t a b) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ t a b : ℕ → ℕ,
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 1 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 7 m t a b →
+          m = 1 ∧ a 0 = 1 ∧ b 0 = 2 ∧ t 0 = 3) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ t a b : ℕ → ℕ,
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 1 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 5 m t a b →
+          (m ≤ 3 ∧ ∀ j < m, a j = 1) ∧
+          ((m = 1 ∧ b 0 = 2 ∧ t 0 = 1) ∨
+           (m = 3 ∧
+             ((b 0 = 2 ∧ b 1 = 1 ∧ b 2 = 1 ∧ t 0 = 49 ∧ t 1 = 31 ∧ t 2 = 39) ∨
+              (b 0 = 1 ∧ b 1 = 2 ∧ b 2 = 1 ∧ t 0 = 39 ∧ t 1 = 49 ∧ t 2 = 31) ∨
+              (b 0 = 1 ∧ b 1 = 1 ∧ b 2 = 2 ∧ t 0 = 31 ∧ t 1 = 39 ∧ t 2 = 49))))) ∧
+       (∀ q m : ℕ, 5 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a b : ℕ → ℕ,
+          (∀ j < m, 1 ≤ b j) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 1 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 m x a (fun j => b j + 1) →
+          q = 7 ∧ m = 1 ∧ a 0 = 1 ∧ b 0 = 2 ∧ x 0 = 1)) ∧
+      (∀ q m : ℕ, 5 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a b : ℕ → ℕ,
+        (∀ j < m, 1 ≤ b j) →
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b ≤ 2 →
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 m x a (fun j => b j + 1) →
+        (q = 7 ∧ m = 1 ∧ a 0 = 1 ∧ b 0 = 2 ∧ x 0 = 1) ∨
+        (q = 5 ∧ m = 1 ∧ a 0 = 2 ∧ b 0 = 3 ∧ x 0 = 1) ∨
+        (q = 5 ∧ m = 2 ∧ a 0 = 2 ∧ a 1 = 1 ∧ b 0 = 2 ∧ b 1 = 2 ∧ x 0 = 17 ∧ x 1 = 27) ∨
+        (q = 5 ∧ m = 2 ∧ a 0 = 1 ∧ a 1 = 2 ∧ b 0 = 2 ∧ b 1 = 2 ∧ x 0 = 27 ∧ x 1 = 17) ∨
+        (q = 7 ∧ m = 2 ∧ a 0 = 1 ∧ a 1 = 1 ∧ b 0 = 2 ∧ b 1 = 2 ∧ x 0 = 1 ∧ x 1 = 1) ∨
+        (q = 15 ∧ m = 1 ∧ a 0 = 1 ∧ b 0 = 3 ∧ x 0 = 1)) ∧
+      (∀ q m : ℕ, 5 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a b : ℕ → ℕ,
+        (∀ j < m, 1 ≤ b j) →
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b ≤ 2 →
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 m a b →
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 q 1 m x a (fun j => b j + 1) →
+        (q = 7 ∧ m = 1 ∧ a 0 = 1 ∧ b 0 = 2 ∧ x 0 = 1) ∨
+        (q = 5 ∧ m = 1 ∧ a 0 = 2 ∧ b 0 = 3 ∧ x 0 = 1) ∨
+        (q = 5 ∧ m = 2 ∧ a 0 = 2 ∧ a 1 = 1 ∧ b 0 = 2 ∧ b 1 = 2 ∧ x 0 = 17 ∧ x 1 = 27) ∨
+        (q = 5 ∧ m = 2 ∧ a 0 = 1 ∧ a 1 = 2 ∧ b 0 = 2 ∧ b 1 = 2 ∧ x 0 = 27 ∧ x 1 = 17) ∨
+        (q = 15 ∧ m = 1 ∧ a 0 = 1 ∧ b 0 = 3 ∧ x 0 = 1))) ∧
+    -- Flagship Theorem 3: Dual `q x - 1` excess-ascent envelope, all-`m` `3x - 1` (`A_ex ≤ 4`) classification, & symmetry breaking
+    ((∀ q m : ℕ, 1 ≤ m → ∀ t a b : ℕ → ℕ,
+        _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 q m t a b →
+        2 ^ (2 * m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b +
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) <
+          q ^ (m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) ∧
+        4 ^ m * 2 ^ (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b +
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) <
+          q ^ (m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a) ∧
+        4 ^ m * 2 ^ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a <
+          q ^ (m + _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a)) ∧
+      ((∀ m : ℕ, 1 ≤ m → ∀ t a b : ℕ → ℕ,
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a = 0 →
+          ¬ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 3 m t a b) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ t a b : ℕ → ℕ,
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a ≤ 4 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78 3 m t a b →
+          m = _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a ∧
+          1 ≤ m ∧ m ≤ 4 ∧ ∀ j < m, a j = 2 ∧ b j = 1 ∧ t j = 1) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ x a b : ℕ → ℕ, (∀ j < m, 1 ≤ b j) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a ≤ 4 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 3 1 m x a (fun j => b j + 1) →
+          m = _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a ∧
+          1 ≤ m ∧ m ≤ 4 ∧ ∀ j < m, a j = 2 ∧ b j = 1 ∧ x j = 5) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ x a b : ℕ → ℕ, (∀ j < m, 1 ≤ b j) →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m a ≤ 4 →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 m a b →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 3 1 m x a (fun j => b j + 1) →
+          m = 1 ∧ a 0 = 2 ∧ b 0 = 1 ∧ x 0 = 5)) ∧
+      ((∀ m : ℕ, 1 ≤ m →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 3 1 m (fun _ => 1) (fun _ => 1) (fun _ => 2) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m (fun _ => 1) = 0) ∧
+       (∀ m : ℕ, 2 ≤ m →
+          let a := fun j => if j % m = 0 then 2 else 1
+          let b := fun _ => 1
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m b = 0 ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 m a b ∧
+          3 ^ _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 m a <
+            2 ^ (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 m b +
+              _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78 m a)) ∧
+       (∀ m : ℕ, 1 ≤ m →
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 5 1 m (fun _ => 1) (fun _ => 1) (fun _ => 2) ∧
+          _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 m (fun _ => 1) = 0) ∧
+       (∀ q m : ℕ, 5 ≤ q → 1 ≤ m → 4 ^ m < q ^ m)) ∧
+      (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 7 1 1 (fun _ => 1) (fun _ => 1) (fun _ => 3) ∧
+       (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78 5 3
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.tripleFn78 49 31 39)
+           (fun _ => 1)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.tripleFn78 2 1 1) ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 3
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.tripleFn78 2 1 1) = 1 ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 3
+           (fun _ => 1)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.tripleFn78 2 1 1) ∧
+         ¬ ((5 - 2) ∣ (2 ^ 1 * 49 - 1))) ∧
+       (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 5 1 1 (fun _ => 1) (fun _ => 2) (fun _ => 4) ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 1 (fun _ => 3) = 2) ∧
+       (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78 5 1 2
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 17 27)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 2 1)
+           (fun _ => 3) ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 2 (fun _ => 2) = 2 ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 2
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 2 1)
+           (fun _ => 2)) ∧
+       (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 3 1 1 (fun _ => 5) (fun _ => 2) (fun _ => 2) ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 1 (fun _ => 2) = 1) ∧
+       (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78 3 1 2
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 17 41)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 4 3)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 2 4) ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78 2
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 4 3) = 5 ∧
+         _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78 2
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 4 3)
+           (_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78 1 3)))) :=
+  ⟨_root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_periodic_circuit_factorization_and_unique_primitive_period_reduction,
+   _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_all_m_excess_descent_envelope_and_complete_zero_baker_classification,
+   _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_dual_negative_excess_ascent_envelope_three_x_minus_one_classification_and_symmetry_breaking⟩
+
+#print axioms verify705_periodic_circuit_factorization_excess_descent_and_dual_ascent_raw
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitPlus78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.HetWaveCircuitMinus78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitPlus78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.FormalWaveCircuitMinus78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.sumNat78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.excessSum78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.rotMN78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNumAux78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.waveNum78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.geomSum78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsCyclicPeriod78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.IsPrimitive78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.isCyclicPeriodBoolAux78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.isCyclicPeriodBool78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.findMinPeriodAux78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.minPeriod78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.pairFn78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.tripleFn78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.nthZ78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.toListFrom78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.genComps78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.checkFiveE2GenuineEntry78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.checkFiveE2GenuineAll78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.checkThreeMinusAexEntry78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.checkThreeMinusAexLe4All78
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_periodic_circuit_factorization_and_unique_primitive_period_reduction
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_all_m_excess_descent_envelope_and_complete_zero_baker_classification
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.universal_dual_negative_excess_ascent_envelope_three_x_minus_one_classification_and_symmetry_breaking
+#print axioms _root_.Collatz.UniversalPeriodicCircuitFactorizationExcessDescentAndDualExcessAscentClassification.wave78_mandatory_four_way_sharp_falsification
 
 end CollatzAudit

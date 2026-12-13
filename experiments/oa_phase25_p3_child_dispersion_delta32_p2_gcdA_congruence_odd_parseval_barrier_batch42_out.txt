@@ -1,0 +1,62 @@
+==================================================================================================================================
+REPORT OA (§11.395 — Child-Dispersion Dissection of Delta^{(3/2)}, gcd(A)-Congruence, Odd-Order Parseval Barrier, Batch 42)
+==================================================================================================================================
+
+[OA1] MARTINGALE CHILD-DISPERSION DISSECTION  Delta_L = E_lam[h^{3/2}]E_lam[g] + Cov_lam(h^{3/2}, g)
+----------------------------------------------------------------------------------------------------------------------------------
+  TRUE_1.00:
+    Delta_L       (L=10,12,14,15): 0.04459, 0.03755, 0.03193, 0.02953 | p_L(15) = 1.134
+    E_lam[g]      (L=10,12,14,15): 0.00609, 0.00435, 0.00318, 0.00274 | p_L(15) = 2.142
+    Cov(h^1.5,g)  (L=10,12,14,15): 0.03225, 0.02836, 0.02497, 0.02344 | p_L(15) = 0.919
+    cov share     (L=10,12,14,15): 0.723, 0.755, 0.782, 0.794 | Corr: 0.3395, 0.2767, 0.2244, 0.2016
+    E_mu[g], Delta/E[h^1.5] (L=15): 0.00831, 0.01331 | delta_L (alpha=1) = 0.01101 | shellL2 (L=10,12,14,15) = 0.4682, 0.4696, 0.4708, 0.4714
+    sandwich: Taylor/Delta = 0.928, Delta/E[h^1.5 g2/2] = 0.742 (0 pointwise violations, all L)
+  VGE2_1.00:
+    Delta_L       (L=10,12,14,15): 0.05183, 0.04350, 0.03686, 0.03405 | p_L(15) = 1.150
+    E_lam[g]      (L=10,12,14,15): 0.00843, 0.00586, 0.00417, 0.00356 | p_L(15) = 2.296
+    Cov(h^1.5,g)  (L=10,12,14,15): 0.03406, 0.03057, 0.02731, 0.02577 | p_L(15) = 0.843
+    cov share     (L=10,12,14,15): 0.657, 0.703, 0.741, 0.757 | Corr: 0.2663, 0.2293, 0.1955, 0.1794
+    E_mu[g], Delta/E[h^1.5] (L=15): 0.00991, 0.01462 | delta_L (alpha=1) = 0.01318 | shellL2 (L=10,12,14,15) = 0.5185, 0.5175, 0.5169, 0.5168
+    sandwich: Taylor/Delta = 0.928, Delta/E[h^1.5 g2/2] = 0.745 (0 pointwise violations, all L)
+  SHIFT_1.00:
+    Delta_L       (L=10,12,14,15): 0.04106, 0.03684, 0.03373, 0.03248 | p_L(15) = 0.549
+    E_lam[g]      (L=10,12,14,15): 0.00741, 0.00613, 0.00529, 0.00497 | p_L(15) = 0.900
+    Cov(h^1.5,g)  (L=10,12,14,15): 0.02666, 0.02443, 0.02264, 0.02189 | p_L(15) = 0.490
+    cov share     (L=10,12,14,15): 0.649, 0.663, 0.671, 0.674 | Corr: 0.2623, 0.2080, 0.1637, 0.1451
+    E_mu[g], Delta/E[h^1.5] (L=15): 0.01127, 0.01525 | delta_L (alpha=1) = 0.01510 | shellL2 (L=10,12,14,15) = 0.3802, 0.3914, 0.4062, 0.4148
+    sandwich: Taylor/Delta = 0.926, Delta/E[h^1.5 g2/2] = 0.750 (0 pointwise violations, all L)
+  => HYPOTHESIS (weaker/negative spike-split correlation on TRUE) FALSIFIED: Corr_TRUE=0.224 > Corr_SHIFT=0.164 > 0;
+     TRUE's faster Delta decay comes from the BULK: E_lam[g] local exponent 2.14 (TRUE) vs 0.90 (SHIFT).
+
+[OA2a] UNIVERSAL gcd(A_j)-CONGRUENCE THEOREM (d | A_j for all j, P_d = q^d - 2^d)
+----------------------------------------------------------------------------------------------------------------------------------
+  Verified EXACT on 4000 random unequal-A circuits (q in 3..13, m=2..6, d in 2..4, both signs):
+    N_i == 2^(K-A_i)(2^B-1), D == +-2^K(2^B-1) (mod q^d-2^d)  =>  (q^d - 2^d) | (2^B - 1) x_i for every wave start.
+  FALSIFIED when d does not divide some A_j: q=3, A=(2,3), b=(1,2), d=2 -> congruence fails (P=5).
+
+[OA2b] ODD-ORDER FULL-PARSEVAL MECHANICS & VANISHING-WEIGHT BARRIER
+----------------------------------------------------------------------------------------------------------------------------------
+  Full-Parseval AM-GM |Norm g(zeta_n)| <= ((nQ - S^2)/phi)^{phi/2}: verified on random vectors, n in {9,15,21,25,27,45}
+  max(nQ - S^2 | sum|c| <= m1, >= 2 nonzero) == n((m1-1)^2+1) - (m1-2)^2  (exhaustive, m1 <= 6, n in {9,15,25,45})
+  minimal vanishing l1-weight == p_min(n) for n in {9,15,21,25,27} (coset sums 1 + zeta^{n/p} + ...);
+  prime power n=9: ALL vanishing +-1 sums (weight <= 6) have 3 | S;  composite n=15: vanishing sum with S = 1 exists
+    (2(1+z^5+z^10) - (1+z^3+z^6+z^9+z^12) = 0) -> no congruence escape for two-prime orders.
+  Full-Parseval thresholds (largest m1 with bound < p), and the structural cap:
+    n= 9 (phi= 6) p=    73: Parseval kill up to m1 = 2 | structural cap: 3 does not divide S (prime power)
+    n=15 (phi= 8) p=   151: Parseval kill up to m1 = 1 | structural cap: m1 <= 2 only (two-prime order)
+    n=21 (phi=12) p=   337: Parseval kill up to m1 = 1 | structural cap: m1 <= 2 only (two-prime order)
+    n=25 (phi=20) p=   601: Parseval kill up to m1 = 1 | structural cap: m1 < 5 or 5 does not divide S
+    n=25 (phi=20) p=  1801: Parseval kill up to m1 = 1 | structural cap: m1 < 5 or 5 does not divide S
+    n=27 (phi=18) p=262657: Parseval kill up to m1 = 2 | structural cap: 3 does not divide S (prime power)
+    n=45 (phi=24) p=   631: Parseval kill up to m1 = 1 | structural cap: m1 <= 2 only (two-prime order)
+    n=45 (phi=24) p= 23311: Parseval kill up to m1 = 1 | structural cap: m1 <= 2 only (two-prime order)
+
+[OA3] BATCH 42 MONOTONE-BOX BLUEPRINTS (rmin > 1.00005)
+----------------------------------------------------------------------------------------------------------------------------------
+   9x+1 L= 5 (   486 fib) [0.240, 0.245]: 13 boxes | top [0.24492,0.24500] bot [0.24000,0.24092]
+  11x+1 L= 5 (  1210 fib) [0.185, 0.190]: 10 boxes | top [0.18982,0.19000] bot [0.18500,0.18585]
+   3x+1 L=10 (  4374 fib) [0.953, 0.955]:  9 boxes | top [0.95496,0.95500] bot [0.95300,0.95344]
+   3x+1 L=11 ( 13122 fib) [0.955, 0.960]:  7 boxes | top [0.95978,0.96000] bot [0.95500,0.95618]
+==================================================================================================================================
+REPORT OA COMPLETE: ALL ASSERTIONS PASSED (100%), elapsed = 5.18s (< 15.0s limit)
+==================================================================================================================================
