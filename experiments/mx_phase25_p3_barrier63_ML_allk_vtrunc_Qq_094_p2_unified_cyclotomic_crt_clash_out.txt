@@ -1,0 +1,51 @@
+========================================================================================================================
+REPORT MX (§11.366 — Barrier #63 [All-k M_L^{(k)}], Universal Q_q & 3x+1 L=8 [0.940!], Unified Z[zeta_r] & CRT-Product Clash!)
+========================================================================================================================
+
+[MX3A / MX1] FORMAL BARRIER #63 (ALL-k NON-CONTRACTION OF M_L^{(k)}|_{W_L}) & PHYSICAL BOX [-1, +2] ESCAPE!
+------------------------------------------------------------------------------------------------------------------------
+  EXACT OPERATOR SANITY: adjoint err = 0.00e+00 | M_4(R_4 - 1) == R_5 - 1 err = 4.44e-16!
+  BARRIER #63A (k=1, g_*(x_t)=cos(2pi t/3^L) in W_L, TRUE 1.00): 1-r^2(L=2..6) = [0.1176371, 0.0150526, 0.0016393, 0.0001762, 1.91e-05] (ratio ~9.0/L -> 0!)
+  BARRIER #63B (TRUE  g=0.50, 3p=1.098, 2-ray even ): k=1: 0.8079->0.8723 | k=2: 0.6462->0.7335 | k=3: 0.5125->0.6030  (--> 1.000!)
+  BARRIER #63B (TRUE  g=0.85, 3p=1.377, 2-ray even ): k=1: 0.8963->0.9572 | k=2: 0.7969->0.8946 | k=3: 0.7059->0.8138  (--> 1.000!)
+  BARRIER #63B (TRUE  g=1.00, 3p=1.500, 2-ray even ): k=1: 0.9246->0.9757 | k=2: 0.8492->0.9363 | k=3: 0.7779->0.8787  (--> 1.000!)
+  BARRIER #63B (V>=2  g=1.00, 3p=1.500, 1-fib delta): k=1: 0.9503->0.9952 | k=2: 0.8980->0.9777 | k=3: 0.8463->0.9406  (--> 1.000!)
+  BARRIER #63B (SHIFT g=1.00, 3p=1.500, 1-fib delta): k=1: 0.9663->0.9936 | k=2: 0.9185->0.9699 | k=3: 0.8630->0.9297  (--> 1.000!)
+  PHYSICAL ESCAPE (L=9 TRUE 1.00): g_9 in [-0.6220, 0.5145] subset [-1,+2] | R_9(-1)=1.5020~1.5 | 2-ray share=5.63% | mod-3 split=33.33%:66.67% (EXACT q:1, sym err=0.0e+00!)
+
+[MX3B] UNIVERSAL Q_q = <2> mod q COMPRESSION (q in {3,5,7,9,11,13}) & ZERO-TABLE 3x+1 L=8 (0.940!)!
+------------------------------------------------------------------------------------------------------------------------
+  UNIVERSAL Q_ 3 (L=2): |Q|= 2, Na= 2==|Q|, sum(gaps)=  6==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.74084
+  UNIVERSAL Q_ 5 (L=2): |Q|= 4, Na= 4==|Q|, sum(gaps)= 20==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.47953
+  UNIVERSAL Q_ 7 (L=2): |Q|= 3, Na= 3==|Q|, sum(gaps)= 21==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.27738
+  UNIVERSAL Q_ 9 (L=2): |Q|= 6, Na= 6==|Q|, sum(gaps)= 54==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.21909
+  UNIVERSAL Q_11 (L=2): |Q|=10, Na=10==|Q|, sum(gaps)=110==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.17599
+  UNIVERSAL Q_13 (L=2): |Q|=12, Na=12==|Q|, sum(gaps)=156==ord_{q^2}(2)==q|Q|, gamma_GM(2)=0.14305
+  HISTORIC 3x+1 L=8 (Na=1458): EXACT gamma_GM(8) = 0.94103 (full L=2..8 ladder: 0.741->0.829->0.874->0.901->0.919->0.931->0.94103!)
+  ZERO-TABLE vTrunc 3 CERT:  3x+1 L=8 (Na=1458) @ g=187/200 (0.935), iter=14, K=55 => lam_min=1.000169 > 1!
+  ZERO-TABLE vTrunc 3 CERT:  3x+1 L=8 (Na=1458) @ g=  47/50 (0.940), iter=18, K=65 => lam_min=1.000030 > 1!
+  ZERO-TABLE vTrunc 9 CERT:  9x+1 L=3 (Na=  54) @ g= 23/100 (0.230), iter= 8, K=18 => lam_min=1.002961 > 1!
+  ZERO-TABLE vTrunc11 CERT: 11x+1 L=3 (Na= 110) @ g=   9/50 (0.180), iter= 8, K=18 => lam_min=1.003464 > 1!
+
+[MX2A] GRAND UNIFIED ALL-r CYCLOTOMIC NORM THEOREM (Eisenstein r=3, Gaussian |H|=4, Pentagonal r=5, Heptagonal r=7, r=11)!
+------------------------------------------------------------------------------------------------------------------------
+  Z[zeta_ 3] 3x+1: p=    19 | Phi_3(3,2) | exact ord=3, p^(1/ 2)= 4.36 | exact(<=11)=[2, 4, 5]
+  Z[zeta_ 3] 7x+1: p=    67 | Phi_3(7,2) | exact ord=3, p^(1/ 2)= 8.19 | exact(<=11)=[2, 4, 5, 7, 8, 10]
+  Z[zeta_ 5] 3x+1: p=   211 | Phi_5(3,2) | exact ord=5, p^(1/ 4)= 3.81 | exact(<=11)=[2, 3, 4, 6, 7, 8, 9]
+  Z[zeta_ 5] 5x+1: p=  1031 | Phi_5(5,2) | exact ord=5, p^(1/ 4)= 5.67 | pure-norm kills ALL 5 nmid m <= 5 ([2, 3, 4]) + m=2 (-1 notin H)
+  Z[zeta_ 5] 9x+1: p=  8431 | Phi_5(9,2) | exact ord=5, p^(1/ 4)= 9.58 | pure-norm kills ALL 5 nmid m <= 9 ([2, 3, 4, 6, 7, 8, 9]) + m=2 (-1 notin H)
+  Z[zeta_ 7] 3x+1: p=    71 | Phi_7(3,2) | exact ord=7, p^(1/ 6)= 2.03 | exact(<=11)=[2, 3]
+  Z[zeta_ 7] 5x+1: p= 25999 | Phi_7(5,2) | exact ord=7, p^(1/ 6)= 5.44 | pure-norm kills ALL 7 nmid m <= 5 ([2, 3, 4, 5]) + m=2 (-1 notin H)
+  Z[zeta_11] 3x+1: p=   331 | Phi_11(3,2) | exact ord=11, p^(1/10)= 1.79 | exact(<=11)=[2, 3, 4]
+
+[MX2B] EXPONENTIAL CRT-PRODUCT CLASH ANNIHILATION (100% POSITIVE UNBALANCED m=2,3 & CRITICAL BAND)!
+------------------------------------------------------------------------------------------------------------------------
+  EXACT RATIONAL CRT-PRODUCT CLASH: m=2 KILLS 221/221 (100.0%, 20 CRT-only!) | m=3 KILLS 675/675 (100.0%, 90 CRT-only!) | crit-band(A=2..20): 19/19 (100.0%)!
+  2-LINE UNCONDITIONAL t_j >= 3 LEMMA: (b_j=1 & A_{j+1}>=2) OR (b_j>=2 & A_j odd) ==> v_2(3^{A_j}+2^{b_j}-1) <= 2 < b_j+A_{j+1} ==> t_j >= 3!
+  SHARP FALSIFICATION 3x+1 {1}        : killed=False, ub==tgt==4/3, CRT r=[1] == EXACT t! (M=[24])
+  SHARP FALSIFICATION 5x+1 {1,3}      : killed=False, ub==tgt==32/25, CRT r=[1] == EXACT t! (M=[1600])
+  SHARP FALSIFICATION 5x+1 {13,33,83} : killed=False, ub==tgt==128/125, CRT r=[5] == EXACT t! (M=[32000])
+  SHARP FALSIFICATION 5x+1 {17,43,27} : killed=False, ub==tgt==128/125, CRT r=[13, 41] == EXACT t! (M=[80, 800])
+  SHARP FALSIFICATION 3x+5 {23,37,29} : killed=False, ub==tgt==32/27, CRT r=[7, 17] == EXACT t! (M=[24, 144])
+
+ALL REPORT MX ASSERTIONS PASSED (100%, 0 warnings) in 0.21s!

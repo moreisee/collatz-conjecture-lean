@@ -1,0 +1,40 @@
+========================================================================================================================
+REPORT NA (§11.369 — Opening N-Series: W_L^{dbl} vs Barrier #63/#64, 2-Ray rho_L, Uncapped All-a_j & Mixed-Descent Kills!)
+========================================================================================================================
+
+[NA3A / NA1] PHYSICAL R_L - 1 vs BARRIER #64, EXACT INVARIANT W_L^{dbl}, & 2-RAY BOUNDARY LAYER rho_L!
+------------------------------------------------------------------------------------------------------------------------
+  PHYSICAL g_7=R_7-1  : k=1..3=(0.9165,0.8450,0.7834) | F_top20=13.0%, 2^k-res=10.1% | 4x+1 corr=+0.0227 | dbl_sym_err=0.00000
+  BARRIER #64 v_{K=2} : k=1..3=(0.9908,0.9612,0.9205) | F_top20= 6.9%, 2^k-res= 7.4% | 4x+1 corr=+0.1920 | dbl_sym_err=0.78576
+  EXACT INVARIANT W_L^dbl (g=0.20): 1-step L=2..5=[0.76245, 0.87993, 0.92404, 0.93861] (1-s_5^2=0.11901) | 2-step=[0.52408, 0.66624, 0.71297, 0.73903]
+  EXACT INVARIANT W_L^dbl (g=0.85): 1-step L=2..5=[0.93351, 0.97343, 0.98283, 0.98863] (1-s_5^2=0.02261) | 2-step=[0.82211, 0.90721, 0.92608, 0.94131]
+  EXACT INVARIANT W_L^dbl (g=1.00): 1-step L=2..5=[0.95474, 0.98312, 0.98935, 0.99351] (1-s_5^2=0.01294) | 2-step=[0.87007, 0.9381, 0.95216, 0.96404]
+  2-RAY BOUNDARY LAYER rho_7 = v_Bellman/h_7 (g=0.85): 6 lowest states == EXACT -2^0..-2^-5: [0.8454, 0.8516, 0.8528, 0.8591, 0.8654, 0.8718] | non-act step=1.00736 == Lam/lam=1.00736!
+
+[NA2A] UNIVERSAL UNCAPPED ALL-a_j (ARBITRARY UNBOUNDED A_j >= 1!) PURE-N MASTER SURPLUS LAW!
+------------------------------------------------------------------------------------------------------------------------
+  UNCAPPED ALL-A (1..34->inf): G_+ exact min F = 4/3 (>= 4/3) | near-crit (2^(A+b+1)>=3^A) min F = 0.51266 (> 16/33 = 0.48485)!
+  PURE-N UNCAPPED DENSITY CEILING (forall m>=1, ALL unbounded a_j>=0): 4^|G_+| * 16^|G_-| > 3^|G_+| * 33^|G_-| (|G_+|/|G_+-| >= 13/18 = 72.22% > 71.56%) KILLS ALL m >= 1!
+  4-WAY SHARP FALSIFICATION: exact prod F_j(t_j) === 1 on 3x-1 {-17,-41}, 5x+1 {17,43,27}, 7x+1 Z_(2), 3x+1 Z_(2) {5/7}!
+
+[NA2B] BREAKING EQUAL DESCENT: CONJUGATE-PAIR MIXED-DESCENT EISENSTEIN / GAUSSIAN / PENTAGONAL KILLS!
+------------------------------------------------------------------------------------------------------------------------
+  MIXED Eisenstein 3x+1 p=19 d mod o2 in (7, 13) m=2: KILLED=[(0, 2), (2, 0)] | surv=[(1, 1)]
+  MIXED Eisenstein 3x+1 p=19 d mod o2 in (7, 13) m=3: KILLED=[(1, 2), (2, 1)] | surv=[(0, 3), (3, 0)]
+  MIXED Eisenstein 3x+1 p=19 d mod o2 in (7, 13) m=4: KILLED=[(0, 4), (1, 3), (3, 1), (4, 0)] | surv=[(2, 2)]
+  MIXED Eisenstein 7x+1 p=67 d mod o2 in (23, 45) m=2: KILLED=[(0, 2), (2, 0)] | surv=[(1, 1)]
+  MIXED Eisenstein 7x+1 p=67 d mod o2 in (23, 45) m=3: KILLED=[(1, 2), (2, 1)] | surv=[(0, 3), (3, 0)]
+  MIXED Eisenstein 7x+1 p=67 d mod o2 in (23, 45) m=4: KILLED=[(0, 4), (1, 3), (3, 1), (4, 0)] | surv=[(2, 2)]
+  MIXED Eisenstein 7x+1 p=67 d mod o2 in (23, 45) m=5: KILLED=[(0, 5), (2, 3), (3, 2), (5, 0)] | surv=[(1, 4), (4, 1)]
+  MIXED Gaussian 3x+1 p=13   d mod o2 in (4, 10) m=3: 100% KILLED (4/4 mixed splits, 0 survivors!)
+  MIXED Gaussian 5x+1 p=29   d mod o2 in (8, 22) m=3: 100% KILLED (4/4 mixed splits, 0 survivors!)
+  MIXED Gaussian 5x+1 p=29   d mod o2 in (8, 22) m=5: 100% KILLED (6/6 mixed splits, 0 survivors!)
+  MIXED Gaussian 7x+1 p=53   d mod o2 in (14, 40) m=3: 100% KILLED (4/4 mixed splits, 0 survivors!)
+  MIXED Gaussian 7x+1 p=53   d mod o2 in (14, 40) m=5: 100% KILLED (6/6 mixed splits, 0 survivors!)
+  MIXED Gaussian 7x+1 p=53   d mod o2 in (14, 40) m=7: 100% KILLED (8/8 mixed splits, 0 survivors!)
+  MIXED Pentagonal 3x+1 p=211 d mod 210 in (43, 169) m=2: KILLED=[(0, 2), (2, 0)] | surv=[(1, 1)]
+  MIXED Pentagonal 3x+1 p=211 d mod 210 in (43, 169) m=3: KILLED=[(0, 3), (1, 2), (2, 1), (3, 0)] | surv=[]
+  MIXED Pentagonal 3x+1 p=211 d mod 210 in (43, 169) m=4: KILLED=[(0, 4), (1, 3), (3, 1), (4, 0)] | surv=[(2, 2)]
+  MIXED Pentagonal 3x+1 p=211 d mod 210 in (43, 169) m=5: KILLED=[(1, 4), (4, 1)] | surv=[(0, 5), (2, 3), (3, 2), (5, 0)]
+
+ALL REPORT NA ASSERTIONS PASSED (100%, 0 warnings) in 0.21s!

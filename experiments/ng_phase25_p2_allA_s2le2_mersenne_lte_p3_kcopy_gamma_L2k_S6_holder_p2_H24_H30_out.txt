@@ -1,0 +1,32 @@
+================================================================================================================================
+REPORT NG (§11.375 — All-A Mersenne LTE & A<=150 s_2<=2 DAG, General k-Copy q_c(k)=3^k & S_6 Holder, & |H|=24, 30!)
+================================================================================================================================
+
+[NG2B] 5-LINE ALL-A 1-WAVE MERSENNE LTE PROOF & EXHAUSTIVE A <= 150 (ALL r >= 1) s_2(t_j) <= 2 DAG COLLAPSE!
+--------------------------------------------------------------------------------------------------------------------------------
+  5-LINE ALL-A 1-WAVE MERSENNE LTE PROOF VERIFIED: 3^A - 1 = 2^b (2^A - 1) <==> (A, b) = (1, 1) (ZERO A cap, ZERO Baker!)
+  EXHAUSTIVE A<=150 (ALL r>=1, 3^150 ~ 3.7e71): EXACTLY 7 (s2=2) + 3 (s2=1) edges = STRICT DAG into {1}!
+  min_r s_2(t') growth (A=1..25): [1, 2, 2, 3, 3, 4, 5, 3, 5, 4, 4, 6] ... A=25->20 | FALSIFIED by 5x+1 {13,33,83} (A=3, t=5, s2=2 CYCLES!)
+
+[NG3A / NG1] GENERAL k-COPY INFINITE TOWER gamma_{L^{2k}}^{MF}(q) [q_c(k) === 3^k!] & S_4/S_6 HOLDER INTERMITTENCY!
+--------------------------------------------------------------------------------------------------------------------------------
+  k=1 (mu^{*1} in L^2, EXACT critical base q_c(1) = 3^1 =  3 @ gamma=1.0000): {3: 1.0, 5: 0.5693, 7: 0.4354, 9: 0.3691, 27: 0.2218}
+  k=2 (mu^{*2} in L^2, EXACT critical base q_c(2) = 3^2 =  9 @ gamma=1.0000): {3: 1.9148, 5: 1.299, 7: 1.1002, 9: 1.0, 27: 0.7752}
+  k=3 (mu^{*3} in L^2, EXACT critical base q_c(3) = 3^3 = 27 @ gamma=1.0000): {3: 2.3736, 5: 1.6435, 7: 1.403, 9: 1.2804, 27: 1.0}
+  k=4 (mu^{*4} in L^2, EXACT critical base q_c(4) = 3^4 = 81 @ gamma=1.0000): {3: 2.6793, 5: 1.8672, 7: 1.5964, 9: 1.4574, 27: 1.1355}
+  TRUE 1.00  (L=1..11): S6_rat tail=[0.2382, 0.2561, 0.2704, 0.2864, 0.3085] | Holder S4^2/(S2*S6)=[0.3893, 0.2855, 0.206, 0.1467, 0.1025] (multifractal decay!)
+  V>=2 1.00  (L=1..11): S6_rat tail=[0.1646, 0.1595, 0.187, 0.2479, 0.2444] | Holder S4^2/(S2*S6)=[0.5376, 0.4746, 0.3955, 0.2716, 0.1883] (multifractal decay!)
+  SHIFT 1.00 (L=1..11): S6_rat tail=[0.2387, 0.3, 0.3601, 0.4183, 0.4765] | Holder S4^2/(S2*S6)=[0.4234, 0.2983, 0.2072, 0.1462, 0.106] (multifractal decay!)
+  5x+1 1.00  (L=1.. 7): S6_rat tail=[0.25, 0.3002, 0.3252, 0.3501, 0.3917] | Holder S4^2/(S2*S6)=[0.7138, 0.6035, 0.473, 0.3495, 0.2347] (multifractal decay!)
+
+[NG2A] COMPOSITE-ORDER CYCLOTOMIC ATLAS COMPLETION: |H| = 24 (p=5521, 380881) & |H| = 30 (ZERO-SQRT PURE-N BOUND!)
+--------------------------------------------------------------------------------------------------------------------------------
+  |H|=24 (d=4, n1_max=7, Tr=8): P_24(Y)=[1, -8, 20, -16, 1] | Pure-Z sign-flip PASS!
+  |H|=30 (d=4, n1_max=9, Tr=9): P_30(Y)=[1, -9, 26, -24, 1] | Pure-Z sign-flip PASS!
+    |H|=24 3x+-1 p=   5521: exact DP (n1<=4) kills=[1, 2] | pure-N (2(n1+1)(n1+2))^4 < p certifies []!
+    |H|=24 5x+-1 p= 380881: exact DP (n1<=4) kills=[1, 2, 3, 4] | pure-N (2(n1+1)(n1+2))^4 < p certifies [1, 2]!
+    |H|=30 3x+-1 p=    241: exact DP (n1<=4) kills=[1] | pure-N (3*n1+4)^8 < 256*p [ZERO-SQRT!] certifies []!
+    |H|=30 5x+-1 p= 508771: exact DP (n1<=4) kills=[1, 2, 3, 4] | pure-N (3*n1+4)^8 < 256*p [ZERO-SQRT!] certifies [1, 2]!
+    |H|=30 7x+-1 p=7229191: exact DP (n1<=4) kills=[1, 2, 3, 4] | pure-N (3*n1+4)^8 < 256*p [ZERO-SQRT!] certifies [1, 2, 3]!
+
+ALL REPORT NG ASSERTIONS PASSED (100%, 0 warnings) in 0.38s!

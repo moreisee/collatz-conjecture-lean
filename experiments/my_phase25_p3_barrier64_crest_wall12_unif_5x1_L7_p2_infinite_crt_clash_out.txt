@@ -1,0 +1,35 @@
+========================================================================================================================
+REPORT MY (§11.367 — Barrier #64 [K=2 M_L^{(k)}], Grand Wall-1<->Wall-2 Unification & 5x+1 L=7, Infinite CRT Clash!)
+========================================================================================================================
+
+[MY3A / MY1] BOX/CREST-CONSTRAINED M_L^{(k)}|_{W_L} & FORMAL BARRIER #64!
+------------------------------------------------------------------------------------------------------------------------
+  COS-WAVE CRUSH TRUE  g=0.90 (L=5, ||g||_inf=1): k=1..5 norms = [0.99989, 0.88332, 0.78678, 0.70486, 0.63552] (k=2 crushed < 0.91!)
+  COS-WAVE CRUSH TRUE  g=1.00 (L=5, ||g||_inf=1): k=1..5 norms = [0.99991, 0.9043, 0.8236, 0.75395, 0.6942] (k=2 crushed < 0.91!)
+  COS-WAVE CRUSH V>=2  g=1.00 (L=5, ||g||_inf=1): k=1..5 norms = [0.9999, 0.88001, 0.80027, 0.73176, 0.67228] (k=2 crushed < 0.91!)
+  COS-WAVE CRUSH SHIFT g=1.00 (L=5, ||g||_inf=1): k=1..5 norms = [0.99991, 0.90466, 0.82364, 0.76119, 0.71097] (k=2 crushed < 0.91!)
+  BARRIER #64 (K=2 crest, k=2) TRUE  g=0.20: L=3..7 = [0.73853, 0.74653, 0.79131, 0.81647, 0.82646] (strictly climbing -> 1!)
+  BARRIER #64 (K=2 crest, k=2) TRUE  g=0.90: L=3..7 = [0.92163, 0.93823, 0.94608, 0.94567, 0.95473] (strictly climbing -> 1!)
+  BARRIER #64 (K=2 crest, k=2) TRUE  g=1.00: L=3..7 = [0.9407, 0.9521, 0.95508, 0.9587, 0.96411] (strictly climbing -> 1!)
+  BARRIER #64 (K=2 crest, k=2) V>=2  g=1.00: L=3..7 = [0.93426, 0.94145, 0.95596, 0.9603, 0.96195] (strictly climbing -> 1!)
+  BARRIER #64 (K=2 crest, k=2) SHIFT g=1.00: L=3..7 = [0.92956, 0.94258, 0.94745, 0.96155, 0.96266] (strictly climbing -> 1!)
+  BARRIER #64 (PURE UNIFORM h===1, p=0.5) k=2 exact SVD L=3..5: [0.91907, 0.92692, 0.94235] (climbs even with ZERO h-spikes!)
+
+[MY3B] GRAND WALL-1 <-> WALL-2 UNIFICATION, 3-LINE MEAN-FIELD CEILING gamma_*(q), 5x+1 L=7 & 3x+1 L=9!
+------------------------------------------------------------------------------------------------------------------------
+  EXACT MEAN-FIELD CEILING gamma_*(q) [2^{-g}+(q/2)^g/q=1]: 3x+1: 1.00000 | 5x+1: 0.65092 | 7x+1: 0.37350 | 9x+1: 0.25811 | 11x+1: 0.19585 | 13x+1: 0.15721
+  WALL-1 <-> WALL-2 (3x+1 L=6 g=0.85): corr(v_Bellman, h_Syr)=0.997758 | log-log slope=0.9699, R^2=0.999014 | plug-in id err=6.66e-16!
+  ZERO-ITERATION WALL-1 PLUG-IN: pure h_7 @ g=0.70 certifies min(T_GM h_7 / h_7) = 1.002548 > 1 (ZERO Bellman steps!)
+  HISTORIC L^2-WALL BREAKER: 5x+1 L=7 (Na=12500) @ 57/100 = 0.570 (> gamma_L2(5)=0.56932!) => lam_min=1.000080 > 1!
+  EXTENDED vTrunc3 CERT: 3x+1 L=9 (Na= 4374) @ g=   47/50 (0.9400) => lam_min=1.000190 > 1! (ceiling gamma_*=1.00000)
+  EXTENDED vTrunc3 CERT: 3x+1 L=9 (Na= 4374) @ g= 189/200 (0.9450) => lam_min=1.000082 > 1! (ceiling gamma_*=1.00000)
+  EXTENDED vTrunc5 CERT: 5x+1 L=6 (Na= 2500) @ g=   14/25 (0.5600) => lam_min=1.000154 > 1! (ceiling gamma_*=0.65092)
+  EXTENDED vTrunc7 CERT: 7x+1 L=5 (Na= 1029) @ g=  67/200 (0.3350) => lam_min=1.000125 > 1! (ceiling gamma_*=0.37350)
+
+[MY2] ZERO-CASE-SWEEP INFINITE PARAMETRIC CRT-PRODUCT CLASH THEOREMS (ALL m >= 1 & ALL A >= 2)!
+------------------------------------------------------------------------------------------------------------------------
+  INFINITE THM 1 (3-Line All-m Local-Factor): (2^A-1)*4 > 3^A for A in {1,2,3} (4>3, 12>9, 28>27) => ZERO positive 3x+1 m-circuits (forall m>=1) have ALL a_j in {0,1,2} & ALL d_j >= 3!
+  INFINITE THM 2 (Window Collapse, (A,1),(b,1)): D*t_0 === 5*2^b - 3 => width < (5/3)(3/4)^{A+2} < 1 (forall A>=4), kills ALL non-critical b > b_crit (forall A>=2) AND 199/199 critical b (A=2..200)!
+  INFINITE THM 3 (Pure-N Wave CRT-RHS Clash): D*r_j > RHS_j kills 221/221 (100.0%) nontrivial 3x+1 m=2, ZERO floats, 5x+1 & 3x+5 exact survival!
+
+ALL REPORT MY ASSERTIONS PASSED (100%, 0 warnings) in 1.71s!

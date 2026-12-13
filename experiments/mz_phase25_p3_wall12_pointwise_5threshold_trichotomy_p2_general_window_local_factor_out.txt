@@ -1,0 +1,38 @@
+========================================================================================================================
+REPORT MZ (§11.368 — Pointwise Wall-1->Wall-2 Plug-In, Zero-Bellman 0.800, Unique q=5 Trichotomy & General (A_1,b_1) Window!)
+========================================================================================================================
+
+[MZ3A / MZ1] EXACT POINTWISE WALL-1 -> WALL-2 PLUG-IN IDENTITY & ZERO-BELLMAN CONTINUOUS-RAY FRONTIER!
+------------------------------------------------------------------------------------------------------------------------
+  POINTWISE ID 3x+1 L=6 g=0.70: max_err=4.44e-16 | min(T_GM h/h)=0.99930 @ u=728 ==x_* | min GM_q(R_L)=0.94305
+  POINTWISE ID 3x+1 L=6 g=0.85: max_err=4.44e-16 | min(T_GM h/h)=0.92913 @ u=728 ==x_* | min GM_q(R_L)=0.90535
+  POINTWISE ID 5x+1 L=4 g=0.45: max_err=4.44e-16 | min(T_GM h/h)=0.96394 @ u=483 (x_*=208) | min GM_q(R_L)=0.92687
+  POINTWISE ID 5x+1 L=4 g=0.55: max_err=4.44e-16 | min(T_GM h/h)=0.91440 @ u=483 (x_*=208) | min GM_q(R_L)=0.89746
+  POINTWISE ID 7x+1 L=3 g=0.25: max_err=3.33e-16 | min(T_GM h/h)=0.91035 @ u=137 ==x_* | min GM_q(R_L)=0.86962
+  POINTWISE ID 7x+1 L=3 g=0.32: max_err=3.33e-16 | min(T_GM h/h)=0.84529 @ u=137 ==x_* | min GM_q(R_L)=0.82590
+  ZERO-BELLMAN 3x+1 L=3: pure h_L gamma_h=0.65205 | tilted h_L(p-0.015) @ g=4/5=0.800 => min(T_GM/h)=0.97729
+  ZERO-BELLMAN 3x+1 L=5: pure h_L gamma_h=0.69045 | tilted h_L(p-0.015) @ g=4/5=0.800 => min(T_GM/h)=0.99582
+  ZERO-BELLMAN 3x+1 L=7: pure h_L gamma_h=0.70548 | tilted h_L(p-0.015) @ g=4/5=0.800 => min(T_GM/h)=1.00329
+  ZERO-BELLMAN 3x+1 L=8: pure h_L gamma_h=0.70961 | tilted h_L(p-0.015) @ g=4/5=0.800 => min(T_GM/h)=1.00529
+  EXACT h_L^beta OBSTRUCTION: non-active ratio === Lambda_3(g)^beta * 2^(-g(1-beta)) (err < 1e-13; at g=0.85, b=0.80: 0.90677 < 1!)
+
+[MZ3A-3] EXACT 5-THRESHOLD HIERARCHY & UNIQUE q = 5 SUPER-L^2 TRICHOTOMY (q = 3, 5, 7, 9, 11, 13, ..., 99)!
+------------------------------------------------------------------------------------------------------------------------
+  q= 3: g_Linf=0.36907 | g_L2=1.00000 | g_*=1.00000 | g_G=1.40368 | g_Nyq=1.48808 | Lam(g_L2)=1.00000 | CRITICAL DEGENERACY (g_L2 === g_* === 1)
+  q= 5: g_Linf=0.13865 | g_L2=0.56932 | g_*=0.65092 | g_G=0.80797 | g_Nyq=0.82659 | Lam(g_L2)=1.01090 | UNIQUE SUPER-L^2 WINDOW (g_L2 < g_*!)
+  q= 7: g_Linf=0.07922 | g_L2=0.43542 | g_*=0.37350 | g_G=0.62084 | g_Nyq=0.69584 | Lam(g_L2)=0.98597 | SUB-L^2 REGIME (g_* < g_L2!)
+  q= 9: g_Linf=0.05361 | g_L2=0.36907 | g_*=0.25811 | g_G=0.52759 | g_Nyq=0.64742 | Lam(g_L2)=0.96785 | SUB-L^2 REGIME (g_* < g_L2!)
+  q=11: g_Linf=0.03975 | g_L2=0.32881 | g_*=0.19585 | g_G=0.47082 | g_Nyq=0.62470 | Lam(g_L2)=0.95543 | SUB-L^2 REGIME (g_* < g_L2!)
+  q=13: g_Linf=0.03121 | g_L2=0.30144 | g_*=0.15721 | g_G=0.43213 | g_Nyq=0.61270 | Lam(g_L2)=0.94668 | SUB-L^2 REGIME (g_* < g_L2!)
+  VERIFIED EXACT: q = 5 is the UNIQUE odd integer in [3, 999] with Lambda_q(g_L2) > 1 (gamma_L2 < gamma_*)!
+
+[MZ2] STRENGTHENED ALL-m LOCAL-FACTOR DENSITY CEILING & GENERAL (A_1, b_1) 2-WAVE WINDOW COLLAPSE!
+------------------------------------------------------------------------------------------------------------------------
+  SHARP LOCAL-FACTOR 3x+1: strict F_j > 1 threshold (A, b_min) = [(1, 2), (2, 2), (3, 2), (4, 3)]!
+  SHARP LOCAL-FACTOR 5x+1: strict F_j > 1 threshold (A, b_min) = [(1, 3), (2, 4), (3, 5), (4, 6)]!
+  SHARP LOCAL-FACTOR 7x+1: strict F_j > 1 threshold (A, b_min) = [(1, 3), (2, 5), (3, 6), (4, 8)]!
+  WEIGHTED-AVERAGE ALL-m DENSITY CEILING (3x+1, a_j in {0,1}): p=#{d_j>=3}, q=#{a_j=1,d_j=2} => 4^(p+q) > 3^p * 5^q (p/(p+q) >= 4/9 = 44.44% > 43.68%) KILLS ALL m >= 1!
+  GENERAL (A_1,b_1) WINDOW COLLAPSE (all 16 pairs in {1..4}^2): kills ALL non-critical b > b_crit (forall A >= A_* to inf!) AND 941/941 (100.0%) critical b (A<=60)!
+    Thresholds: (A1=1,b1=1): C= 5, A*=2, A_w=2 | (A1=1,b1=2): C= 9, A*=2, A_w=2 | (A1=2,b1=1): C=13, A*=2, A_w=3 | (A1=2,b1=2): C=21, A*=2, A_w=2 | (A1=3,b1=1): C=35, A*=3, A_w=5 | (A1=3,b1=2): C=51, A*=2, A_w=2
+
+ALL REPORT MZ ASSERTIONS PASSED (100%, 0 warnings) in 0.04s!

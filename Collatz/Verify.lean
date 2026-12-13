@@ -645,6 +645,26 @@ import Collatz.WallOneMellinBarrier57DoobHFisherParadoxBarrier58AndSuperharmonic
 import Collatz.UniversalZeroCensusGrandUnifiedMultiStepQRAdicHenselEquivalenceSignParityHigherRSeparationAndWieferichEscapeZeroPNT
 import Collatz.UniversalAllMClosedFormDIdentityCompleteModTwentyFourQRTwoCircuitAndTwoPowRAnnihilationsAndAllTwoPowTValleyPeakLawZeroPNT
 import Collatz.UniversalAllQEightClassQRCompositeMCoprimeCollapseThreeSmoothAnnihilationAndValleyQAdicTwoAdicDualityZeroPNT
+import Collatz.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay
+import Collatz.UniversalZeroCensusUnbalancedThreeFourFiveCircuitCosetKillsAndExponentialGeneralQPeakPowerAtlasesZeroPNT
+import Collatz.UniversalTwoAdicLayerTrichotomyHigherTwoPowRMultiPrimeKillsAndReducedTCircuitProductConservationZeroPNT
+import Collatz.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59
+import Collatz.UniversalGeneralPrimeRAdicLayerTrichotomyCubicQuinticKillsAndReducedTHarmonicAMGMDualityZeroPNT
+import Collatz.UniversalCompositeMMultiPrimeSafePrimeSemiBalancedBlockReductionAndThreeAdicReducedTLTELocksZeroPNT
+import Collatz.UniversalZeroCensusInfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT
+import Collatz.UniversalExponentialTwoQAdicCRTPinningSignTwinDualityOneWaveSqueezeAndCRTVsProductClashZeroPNT
+import Collatz.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit
+import Collatz.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine
+import Collatz.UniversalZeroCensusGrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndSharpEisensteinUnbalancedCircuitKillsZeroPNT
+import Collatz.UniversalModTwentyFourCRTLowerBoundTowerBernoulliSlopeBarrierAndInfiniteTwoWaveSqueezeZeroPNT
+import Collatz.UniversalUncappedMasterSurplusDensityCeilingsGeneralQMultiTierAndInfiniteThreeWaveDirectSumCollapseZeroPNT
+import Collatz.UniversalZeroCensusUnequalAndFullSubgroupMixedDescentCyclotomicNormAndRationalGramHadamardKillsZeroPNT
+import Collatz.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63
+import Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapseZeroPNT
+import Collatz.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier
+import Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquareZeroPNT
+import Collatz.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse
+import Collatz.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier
 
 /-!
 # Independent Soundness & Axiom Verification Audit
@@ -131996,5 +132016,2229 @@ theorem verify659_universal_all_q_eight_class_qr_composite_m_three_smooth_and_va
 #print axioms _root_.UniversalAllQQRCompositeMThreeSmoothAndValleyQAdicTwoAdicDuality.universal_composite_m_coprime_collapse_two_part_odd_part_and_three_smooth_annihilation
 #print axioms _root_.UniversalAllQQRCompositeMThreeSmoothAndValleyQAdicTwoAdicDuality.universal_valley_q_adic_two_adic_duality_reduced_t_recurrence_and_carry_valuation_tower
 #print axioms _root_.UniversalAllQQRCompositeMThreeSmoothAndValleyQAdicTwoAdicDuality.wave60_mandatory_four_way_sharp_falsification
+
+/-!
+## 660. `WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay` (Phase 25 Wave 124 — `@descent-4` Milestone Wave 34 / **Wave 10 Kickoff!**: `100%` Pure Wall-1 Deep Theory, `0` `Collatz/` Deps, `0` `ℂ`, `0` `MeasureTheory`, `0` Finite Tables: `[MQ3A/MQ1]` Exact `1D` Closed Phase-Twisted Walk + Formal Barrier `#60` + Exact Cramér LD Phase-Wall Separation, `[MR3A]` Rigorous `2`-Step Phase-Grouped Kernel `P_2` + Formal Barrier `#61`, `[MS3A]` Formal Barrier `#62` Exact `v_min`-Invariance & `3`-Line `ℓ^r` Island-Ray Obstruction, & `[MP3A]` Exact All-`k` Convolution Power Parseval & `ℓ^{2r}` Fourier Shell Decay)
+-/
+
+open scoped BigOperators in
+theorem verify660_wall_one_wave34_phase_twisted_walk_barriers_60_to_62_p2_and_l2p_raw :
+    (∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ (L : ℕ) (f : ZMod (3 ^ L) → ℝ) (ξ : ZMod (3 ^ (L + 1))),
+      _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charCos3 (L + 1)
+          (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.stepOp3V v_min p L f) ξ -
+          (1 - p) * _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charCos3 (L + 1)
+            (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.stepOp3V v_min p L f)
+            (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three (L + 1) * ξ) =
+        p * (Real.cos (2 * Real.pi * (((_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three (L + 1)) ^ v_min * ξ).val : ℝ) / (3 ^ (L + 1) : ℝ)) *
+              _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charCos3 L f
+                (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.projMod3 L ((_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three (L + 1)) ^ v_min * ξ)) -
+             Real.sin (2 * Real.pi * (((_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three (L + 1)) ^ v_min * ξ).val : ℝ) / (3 ^ (L + 1) : ℝ)) *
+              _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charSin3 L f
+                (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.projMod3 L ((_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three (L + 1)) ^ v_min * ξ)))) ∧
+    (∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ (ε : ℝ), 0 < ε →
+      ∃ M0 L0 : ℕ, ∀ L : ℕ, L0 ≤ L → ∀ M : ℕ, M0 ≤ M →
+        ∃ ξ ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 (L + 1),
+          1 - ε < _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phi1Amp v_min p L M ξ ∧
+          _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phi1Amp v_min p L M ξ ≤ 1) ∧
+    ((∀ (p : ℝ), 0 < p → p < 1 → ∀ (ε : ℝ), 0 < ε →
+        ∃ lam : ℝ, 0 < lam ∧ lam < 1 ∧
+          _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.cramerLDLam 2 p lam < ε) ∧
+     _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.cramerLDLam 1 (1 / 2) ((2 : ℝ) ^ (-(1 / 4 : ℝ))) < 97 / 100 ∧
+     (∀ (lam : ℝ), 0 < lam → lam ≤ 1 →
+       1 ≤ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.cramerLDLam 0 (1 / 2) lam)) ∧
+    (∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ (L : ℕ), 4 * v_min + 1 ≤ L → ∀ (S : ℕ), 1 ≤ S →
+      ∀ (Ψ : ZMod (3 ^ L) → ℝ), (∀ η, 0 ≤ Ψ η) →
+        p ^ 2 * Ψ ((2 : ZMod (3 ^ L)) ^ (L + 1)) ≤
+          _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.opP2 v_min p L S Ψ
+            (((3 ^ L + 2 ^ (L + 1 + 2 * v_min) : ℕ) : ZMod (3 ^ (L + 2))))) ∧
+    (∀ (v1 v2 : ℕ) (p : ℝ) (L : ℕ), 1 ≤ L → ∀ (S r : ℕ) (x : ZMod (3 ^ L) → ℝ),
+      ∑ ξ ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 (L + 2),
+        |_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.opP2 v2 p L S
+          (fun η => x (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.shiftU3 L v2 v1 η)) ξ| ^ r =
+      ∑ ξ ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 (L + 2),
+        |_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.opP2 v1 p L S x ξ| ^ r) ∧
+    (∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ (r : ℕ), 1 ≤ r → ∀ (ε : ℝ), 0 < ε →
+      ∃ S0 L0 K : ℕ, 1 ≤ K ∧ ∀ L : ℕ, L0 ≤ L → ∀ S : ℕ, S0 ≤ S →
+        1 - ε < (∑ ξ ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 (L + 2),
+          _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.opP2 v_min p L S
+            (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.rayInd L K) ξ ^ r) /
+          (∑ η ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 L,
+            _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.rayInd L K η ^ r)) ∧
+    (∀ (N k : ℕ), 1 ≤ k → ∀ (f : ZMod (3 ^ N) → ℝ),
+      _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.meanSq3 N
+        (_root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.convPow3 N k f) =
+      ∑ ξ : ZMod (3 ^ N),
+        _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.fMagSq3 N f ξ ^ k) ∧
+    (∀ (N r : ℕ), 1 ≤ r → ∀ (f : ZMod (3 ^ N) → ℝ) (M : ℝ),
+      (∀ ξ ∈ _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3 N,
+        _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.fMagSq3 N f ξ ≤ M) →
+      _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.shellL2r3 N r f ≤
+        M ^ (r - 1) * _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.shellL2r3 N 1 f) :=
+  _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.wall_one_wave34_phase_twisted_walk_barriers_60_to_62_p2_and_l2p_master
+
+#print axioms verify660_wall_one_wave34_phase_twisted_walk_barriers_60_to_62_p2_and_l2p_raw
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.projMod3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.proj2Mod3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.inv2Three
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.t4Map3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.t4Iter3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.unitSet3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.resolventP3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.branchEmbThree
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.liftEP3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.stepOp3V
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charCos3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.charSin3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.fMagSq3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.meanSq3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phi1Cos
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phi1Sin
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phi1Amp
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.cramerLDLam
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.exact_1d_phase_twisted_walk_formal_barrier_60_and_cramer_ld_separation
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.phaseGroupAmp
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.p2Weight
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.opP2
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.two_step_phase_grouped_kernel_p2_and_formal_barrier_61
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.shiftU3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.rayInd
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.formal_barrier_62_p2_v_min_invariance_and_lr_island_ray_obstruction
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.conv3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.convPow3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.shellL2r3
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.exact_all_k_convolution_power_parseval_and_l2r_fourier_shell_decay
+#print axioms _root_.WallOnePhaseTwistedWalkBarriers60To62TwoStepKernelP2AndL2pFourierDecay.wall_one_wave34_phase_twisted_walk_barriers_60_to_62_p2_and_l2p_master
+
+/-!
+## 661. `UniversalZeroCensusUnbalancedThreeFourFiveCircuitCosetKillsAndExponentialGeneralQPeakPowerAtlasesZeroPNT` (Phase 25 Wave 125 — `@density-4` Milestone Wave 48: `100%` Zero-Census Pure `ℕ/ℤ/ℚ`, `0` `Collatz/` Deps: General `m`-Circuit Unbalanced Coset-Sum Engine + Four Pure Unbalanced `m = 3` Prime Kills [`p ∈ {5, 13, 19, 29}`] + First-Ever Pure Unbalanced `m = 4, 5` Prime Kills [`p = 19, d ≡ 7, 13 mod 18`, Sharpening `[MU2B]`'s `-1 ∈ c² H` Dichotomy], `[MR2B/MS2B/MT2B]` `3x + 1` `mod 16` `4t`-th-Power / `28/36` Square-Offset / Cubic / Quintic / Sextic / `9`-th / `18t`-th [`104/108 = 96.3%`] Peak Atlases, Universal All-Odd-Prime `q ≥ 3`, All-Depth `r ≥ 1` Exponentially-`100%` `(1 - 1/q^r)` Peak-Offset Power Law + Sharp `mod 8` Pure-Square Classification Across ALL `q x + 1` Systems, & Multi-System Falsification)
+-/
+
+theorem verify661_unbalanced_three_four_five_circuit_and_general_q_peak_power_atlases_raw :
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 3,
+      ¬ ((5 : ℤ) ∣ c.w) → c.d % 4 = 3 → ¬ ((5 : ℤ) ∣ c.denom)) ∧
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 3,
+      ¬ ((13 : ℤ) ∣ c.w) → (c.d % 12 = 4 ∨ c.d % 12 = 7 ∨ c.d % 12 = 10) →
+        ¬ ((13 : ℤ) ∣ c.denom)) ∧
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 3,
+      ¬ ((19 : ℤ) ∣ c.w) → (c.d % 6 = 3 ∨ c.d % 6 = 5) → ¬ ((19 : ℤ) ∣ c.denom)) ∧
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 3,
+      ¬ ((29 : ℤ) ∣ c.w) → (c.d % 4 = 1 ∧ c.d % 28 ≠ 1) → ¬ ((29 : ℤ) ∣ c.denom)) ∧
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 4,
+      ¬ ((19 : ℤ) ∣ c.w) → (c.d % 18 = 7 ∨ c.d % 18 = 13) → ¬ ((19 : ℤ) ∣ c.denom)) ∧
+    (∀ c : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48 5,
+      ¬ ((19 : ℤ) ∣ c.w) → (c.d % 18 = 7 ∨ c.d % 18 = 13) → ¬ ((19 : ℤ) ∣ c.denom)) ∧
+    (∀ s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ValleyPeakStepZ2W48, 1 ≤ s.a' →
+      ∀ (u v : ℤ) {t : ℕ}, 1 ≤ t → v % 2 = 1 → s.w = v ^ (4 * t) → s.y ≠ u ^ (4 * t)) ∧
+    (∀ s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ValleyPeakStepZ2W48, s.w = 1 → 2 ≤ s.a → ∀ u c : ℤ, s.y = u ^ 2 + c →
+      c % 36 = 1 ∨ c % 36 = 4 ∨ c % 36 = 8 ∨ c % 36 = 13 ∨
+      c % 36 = 16 ∨ c % 36 = 17 ∨ c % 36 = 25 ∨ c % 36 = 28) ∧
+    (∀ s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ValleyPeakStepZ2W48, s.w = 1 → 3 ≤ s.a →
+      ∀ (u c : ℤ) {t : ℕ}, 1 ≤ t → s.y = u ^ (18 * t) + c →
+        c % 108 = 25 ∨ c % 108 = 52 ∨ c % 108 = 53 ∨ c % 108 = 80) ∧
+    (∀ {q r : ℕ}, Nat.Prime q → 3 ≤ q → 1 ≤ r →
+      (_root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.generalQSurvivorSetW48 q r).card = 4 ∧
+      (Finset.range (4 * q ^ r) \ _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.generalQSurvivorSetW48 q r).card = 4 * q ^ r - 4 ∧
+      ∀ (s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.GeneralQValleyPeakStepZ2W48 q), s.w = 1 → r ≤ s.a →
+        ∀ (u c : ℤ) {t : ℕ}, 1 ≤ t → s.y = u ^ (q ^ (r - 1) * (q - 1) * t) + c →
+          (c % ((4 * q ^ r : ℕ) : ℤ)).toNat ∈ _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.generalQSurvivorSetW48 q r) ∧
+    (∀ {q t : ℕ}, Nat.Prime q → 3 ≤ q → 1 ≤ t →
+      ∀ (s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.GeneralQValleyPeakStepZ2W48 q) (u v : ℤ),
+        v % 2 = 1 → s.w = v ^ (2 * t) →
+        (q % 4 = 1 → s.y ≠ u ^ (2 * t)) ∧
+        (q % 8 = 3 → 1 ≤ s.a → ¬ ((q : ℤ) ∣ v) → s.y ≠ u ^ (2 * t))) ∧
+    (∃ s : _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.GeneralQValleyPeakStepZ2W48 5, s.w = 1 ∧ s.a = 2 ∧ s.y = 83 ∧ s.y % 100 = 83) :=
+  _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.master_capstone_unbalanced_three_four_five_circuit_and_general_q_peak_power_atlases_w48
+
+#print axioms verify661_unbalanced_three_four_five_circuit_and_general_q_peak_power_atlases_raw
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.nextIdxW48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ValleyPeakStepZ2W48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48.totalAscent
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.ThreeXPlusWEqualDescentCircuitZ2W48.denom
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.GeneralQValleyPeakStepZ2W48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.stepMultW48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.modFinW48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.equal_descent_m_circuit_coset_sum_zero_mul_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.equal_descent_m_circuit_coset_sum_eq_zero_prime_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.four_circuit_neg_one_nonobstruction_identity_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.headline_one_unbalanced_three_four_five_circuit_coset_kills_and_dichotomy_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.headline_two_mod16_four_t_power_and_mod36_square_offset_atlas_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.headline_three_cubic_quintic_sextic_ninth_and_eighteenth_power_atlases_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.generalQSurvivorSetW48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.headline_four_universal_odd_prime_q_exponential_peak_power_law_and_mod8_squares_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.headline_five_mandatory_multi_system_falsification_and_nonvacuity_w48
+#print axioms _root_.Collatz.UnbalancedThreeFourFiveCircuitAndGeneralQPeakPowerAtlasesZeroPNT.master_capstone_unbalanced_three_four_five_circuit_and_general_q_peak_power_atlases_w48
+
+/-!
+## 662. `UniversalTwoAdicLayerTrichotomyHigherTwoPowRMultiPrimeKillsAndReducedTCircuitProductConservationZeroPNT` (Phase 25 Wave 126 — `@cycles-4` Milestone Wave 61: `100%` Zero-Census Pure `ℕ/ℤ/ℚ`, `0` `Collatz/` Deps: Exact `v_2(p - 1)` `2^i`-Layer Character Trichotomy, Higher `m = t · 2^r` All-`mod 4` Parity Laws + Infinite `3`-Smooth `p ≡ 11 mod 24` Lock + Instant Triple-Prime & Higher-`2^r` Double-Prime Annihilations, Universal Reduced `t_j`-Circuit Product Conservation + `q`-Exponentially-Sharpened `t_min`/`A_min` Bound + Extremum Strict Drift + Divisibility Theory + Unbalanced `m = 2` `D · t 0` Identity, & 4-Way Falsification)
+-/
+
+theorem verify662_two_adic_layer_trichotomy_higher_two_pow_r_and_reduced_t_circuit_raw :
+    (∀ {p k : ℕ} [Fact p.Prime], 3 ≤ p → 1 ≤ k → 2 ^ k ∣ p - 1 → ¬ (2 ^ (k + 1) ∣ p - 1) →
+      (∀ (z : ZMod p) (i : ℕ), z ≠ 0 → z ^ (2 ^ i) = -1 →
+        i < k ∧
+        (i = k - 1 → quadraticChar (ZMod p) z = -1) ∧
+        (i < k - 1 → quadraticChar (ZMod p) z = 1)) ∧
+      (∀ {q A d t i : ℕ}, ¬ (p ∣ q) →
+        p ∣ ((q ^ A) ^ t) ^ (2 ^ i) + ((2 ^ (A - 1 + d)) ^ t) ^ (2 ^ i) →
+        i < k ∧
+        (i = k - 1 →
+          quadraticChar (ZMod p) (q : ZMod p) ^ (A * t) *
+            quadraticChar (ZMod p) 2 ^ ((A - 1 + d) * t) = -1) ∧
+        (i < k - 1 →
+          quadraticChar (ZMod p) (q : ZMod p) ^ (A * t) *
+            quadraticChar (ZMod p) 2 ^ ((A - 1 + d) * t) = 1))) ∧
+    ((∀ {q c t r p A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ t → t % 2 = 1 → 1 ≤ r → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → p % 4 = 3 → ¬ (p ∣ q) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) → ¬ (p ∣ c * (2 ^ (d - 1) - 1)) →
+        (∀ j < t * 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c (t * 2 ^ r) x a dseq ∧
+            p ∣ (2 ^ (t * 2 ^ r * (A - 1 + d)) - q ^ (t * 2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c (t * 2 ^ r) x a dseq ∧
+            p ∣ (q ^ (t * 2 ^ r * A) - 2 ^ (t * 2 ^ r * (A - 1 + d))))) →
+        (p % 8 = 7 ∧ IsSquare (q : ZMod p) → False) ∧
+        (p % 8 = 3 ∧ ¬ IsSquare (q : ZMod p) → d % 2 = 0) ∧
+        (p % 8 = 7 ∧ ¬ IsSquare (q : ZMod p) → A % 2 = 1) ∧
+        (p % 8 = 3 ∧ IsSquare (q : ZMod p) → A % 2 = d % 2)) ∧
+      (∀ {r s p A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ r → 1 ≤ A → 1 ≤ d → Nat.Prime p → p % 24 = 11 → ¬ (p ∣ 2 ^ (d - 1) - 1) →
+        (∀ j < 3 ^ s * 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 3 1 (3 ^ s * 2 ^ r) x a dseq ∧
+            p ∣ (2 ^ (3 ^ s * 2 ^ r * (A - 1 + d)) - 3 ^ (3 ^ s * 2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 3 1 (3 ^ s * 2 ^ r) x a dseq ∧
+            p ∣ (3 ^ (3 ^ s * 2 ^ r * A) - 2 ^ (3 ^ s * 2 ^ r * (A - 1 + d))))) →
+        A % 2 = d % 2) ∧
+      (∀ {q c r p1 p2 p3 A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ r → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p1 → p1 % 8 = 7 → ¬ (p1 ∣ q) → ¬ IsSquare (q : ZMod p1) → ¬ (p1 ∣ c * (2 ^ (d - 1) - 1)) →
+        Nat.Prime p2 → p2 % 8 = 3 → ¬ (p2 ∣ q) → ¬ IsSquare (q : ZMod p2) → ¬ (p2 ∣ c * (2 ^ (d - 1) - 1)) →
+        Nat.Prime p3 → p3 % 8 = 3 → ¬ (p3 ∣ q) → IsSquare (q : ZMod p3) → ¬ (p3 ∣ c * (2 ^ (d - 1) - 1)) →
+        (∀ j < 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c (2 ^ r) x a dseq ∧
+            p1 * p2 * p3 ∣ (2 ^ (2 ^ r * (A - 1 + d)) - q ^ (2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c (2 ^ r) x a dseq ∧
+            p1 * p2 * p3 ∣ (q ^ (2 ^ r * A) - 2 ^ (2 ^ r * (A - 1 + d))))) →
+        False) ∧
+      (∀ {r p1 p2 p3 A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ r → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p1 → p1 % 24 = 7 → ¬ (p1 ∣ 2 ^ (d - 1) - 1) →
+        Nat.Prime p2 → p2 % 24 = 19 → ¬ (p2 ∣ 2 ^ (d - 1) - 1) →
+        Nat.Prime p3 → p3 % 24 = 11 → ¬ (p3 ∣ 2 ^ (d - 1) - 1) →
+        (∀ j < 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 3 1 (2 ^ r) x a dseq ∧
+            p1 * p2 * p3 ∣ (2 ^ (2 ^ r * (A - 1 + d)) - 3 ^ (2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 3 1 (2 ^ r) x a dseq ∧
+            p1 * p2 * p3 ∣ (3 ^ (2 ^ r * A) - 2 ^ (2 ^ r * (A - 1 + d))))) →
+        False) ∧
+      (∀ {q c t r p A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ t → t % 2 = 1 → 1 ≤ r → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → p % 8 = 1 → 2 ^ (r + 1) ∣ p - 1 → ¬ (p ∣ q) → ¬ IsSquare (q : ZMod p) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) → ¬ (p ∣ c * (2 ^ (d - 1) - 1)) →
+        (∀ j < t * 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c (t * 2 ^ r) x a dseq ∧
+            p ∣ (2 ^ (t * 2 ^ r * (A - 1 + d)) - q ^ (t * 2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c (t * 2 ^ r) x a dseq ∧
+            p ∣ (q ^ (t * 2 ^ r * A) - 2 ^ (t * 2 ^ r * (A - 1 + d))))) →
+        A % 2 = 0) ∧
+      (∀ {r p1 p2 A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ r → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p1 → p1 % 24 = 17 → 2 ^ (r + 1) ∣ p1 - 1 → ¬ (p1 ∣ 2 ^ (d - 1) - 1) →
+        Nat.Prime p2 → p2 % 24 = 7 → ¬ (p2 ∣ 2 ^ (d - 1) - 1) →
+        (∀ j < 2 ^ r, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 3 1 (2 ^ r) x a dseq ∧
+            p1 * p2 ∣ (2 ^ (2 ^ r * (A - 1 + d)) - 3 ^ (2 ^ r * A))) ∨
+         (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 3 1 (2 ^ r) x a dseq ∧
+            p1 * p2 ∣ (3 ^ (2 ^ r * A) - 2 ^ (2 ^ r * (A - 1 + d))))) →
+        False)) ∧
+    ((∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.prodPref61 (fun j => q ^ a j * t j + (2 ^ (d j - 1) - 1) * c) m =
+          2 ^ _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumPref61 (fun j => a j - 1 + d j) m *
+            _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.prodPref61 t m) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.prodPref61 (fun j => q ^ a j * t j - (2 ^ (d j - 1) - 1) * c) m =
+          2 ^ _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumPref61 (fun j => a j - 1 + d j) m *
+            _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.prodPref61 t m) ∧
+      (∀ {q c m T A B : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → 1 ≤ T → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        (∀ j < m, T ≤ t j ∧ A ≤ a j ∧ (2 ^ (d j - 1) - 1) * c ≤ B) →
+        2 ^ _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumPref61 (fun j => a j - 1 + d j) m * (q ^ A * T) ^ m ≤
+          (q ^ A * T + B) ^ m * q ^ _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumPref61 a m) ∧
+      (∀ {x a d : ℕ → ℕ},
+        _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 3 1 1 x a d → d 0 = 2 →
+        a 0 = 1 ∧ ((x 0 + 1) / 2 ^ a 0) = 1 ∧ x 0 = 1) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ c → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        (∃ j < m, (∀ i < m, t i ≤ t j) ∧ q ^ a j < 2 ^ (d j - 1 + a ((j + 1) % m))) ∧
+        (∃ j < m, (∀ i < m, t ((j + 1) % m) ≤ t i) ∧ q ^ a j < 2 ^ (d j - 1 + a ((j + 1) % m)))) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ c → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        (∀ j < m, 2 ≤ d j ∧ 1 ≤ t j) →
+        ∃ j < m, (∀ i < m, t i ≤ t ((j + 1) % m)) ∧ 2 ^ (d j - 1 + a ((j + 1) % m)) < q ^ a j) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        (∀ g, (∀ j < m, g ∣ t j) → ∀ j < m, g ∣ (2 ^ (d j - 1) - 1) * c) ∧
+        (∀ p, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) → ∀ j < m,
+          p ∣ t j → p ∣ t ((j + 1) % m) → p ∣ (2 ^ (d j - 1) - 1) * c) ∧
+        (∀ p, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) →
+          (∀ j < m, p ∣ (2 ^ (d j - 1) - 1) * c) → (p ∣ t 0 ↔ ∀ j < m, p ∣ t j))) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c m x a d →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        (∀ g, (∀ j < m, g ∣ t j) → ∀ j < m, g ∣ (2 ^ (d j - 1) - 1) * c) ∧
+        (∀ p, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) → ∀ j < m,
+          p ∣ t j → p ∣ t ((j + 1) % m) → p ∣ (2 ^ (d j - 1) - 1) * c) ∧
+        (∀ p, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) →
+          (∀ j < m, p ∣ (2 ^ (d j - 1) - 1) * c) → (p ∣ t 0 ↔ ∀ j < m, p ∣ t j))) ∧
+      (∀ {q c : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q →
+        (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61 q c 2 x a d →
+          (2 ^ (a 0 - 1 + d 0 + (a 1 - 1 + d 1)) - q ^ (a 0 + a 1)) * (((q - 2) * x 0 + c) / 2 ^ a 0) =
+            c * (q ^ a 1 * (2 ^ (d 0 - 1) - 1) + 2 ^ (a 1 + d 0 - 1) * (2 ^ (d 1 - 1) - 1))) ∧
+        (_root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61 q c 2 x a d →
+          (q ^ (a 0 + a 1) - 2 ^ (a 0 - 1 + d 0 + (a 1 - 1 + d 1))) * (((q - 2) * x 0 - c) / 2 ^ a 0) =
+            c * (q ^ a 1 * (2 ^ (d 0 - 1) - 1) + 2 ^ (a 1 + d 0 - 1) * (2 ^ (d 1 - 1) - 1))))) :=
+  ⟨fun hp3 hk h2k h2k1 => _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.exact_v2_pred_two_pow_layer_character_trichotomy hp3 hk h2k h2k1,
+   _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.universal_higher_two_pow_r_all_mod4_parity_laws_and_multi_prime_annihilations,
+   _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.universal_reduced_t_circuit_product_conservation_extremum_drift_and_divisibility_laws⟩
+
+#print axioms verify662_two_adic_layer_trichotomy_higher_two_pow_r_and_reduced_t_circuit_raw
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumPref61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.sumTail61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.prodPref61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.geomSum61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.directCarryRec61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.directCarrySum61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitPlus61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.HetWaveCircuitMinus61
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.exact_v2_pred_two_pow_layer_character_trichotomy
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.universal_higher_two_pow_r_all_mod4_parity_laws_and_multi_prime_annihilations
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.universal_reduced_t_circuit_product_conservation_extremum_drift_and_divisibility_laws
+#print axioms _root_.UniversalTwoAdicLayerTrichotomyAndReducedTCircuitProductConservation.wave61_mandatory_four_way_sharp_falsification
+
+/-!
+## 663. `ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59` (Phase 25 Wave 127 — `@setup-4` Pillar 3 Batch 35: `100%` Pure Theory, ZERO Finite Tables, ZERO Measure Theory, ZERO Calculus, ZERO `ℂ`: `[MO3B/MP3B/MQ3B]` Exact `2`-Adic IFS Separation Theorem + `1`-Line `v_min = 1` Entropy Inequality + `5x + 1`/`7x + 1` Garsia Singularity + `SHIFT` Pigeonhole Garsia Collapse, `[MP3A/MO3B(2)/MT3/MU3A]` Pure-`ℝ` DFT Convolution `L^2`-Flattening & `2`-Line Entropic Additive-Doubling / Ruzsa-Difference Reduction of Stage `647`, & `[MO3A]` Unconditional All-`r`, All-`p ∈ (0, 1)` Pure-Wavelet `L^∞` Non-Contraction Formal Barrier `#59`)
+-/
+
+open scoped BigOperators in
+theorem verify663_exact_two_adic_ifs_separation_shift_pigeonhole_garsia_entropic_doubling_and_barrier59_raw :
+    ((∀ (q k : ℕ), q % 2 = 1 → ∀ (v w : Fin k → ℕ),
+        (∀ i, 1 ≤ v i) → (∀ i, 1 ≤ w i) →
+        _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordTrans q v =
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordTrans q w → v = w) ∧
+      (∀ p : ℝ, 0 < p → p < 1 →
+        _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.geomEntropy p ≤ (1 / p) * Real.log 2) ∧
+      (∀ γ : ℝ, γ ≤ 1 →
+        Real.log 3 <
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.geomEntropy
+            (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ 3 γ)) ∧
+      (_root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.gammaLInfQ 5 <
+          _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.gammaCritQ 5 ∧
+        _root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.gammaCritQ 5 < (4 / 5 : ℝ) ∧
+        (81 / 100 : ℝ) < _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.gammaNyquistQ 5 ∧
+        (∀ γ : ℝ, (81 / 100 : ℝ) ≤ γ →
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.geomEntropy
+            (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ 5 γ) < Real.log 5)) ∧
+      (∀ q : ℕ, 5 ≤ q →
+        _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.geomEntropy
+          (_root_.WallOnePDeformedT4ResolventAllQPhaseLawPerronReconciliationAndAllGammaSandwich.pWeightQ q 1) / Real.log (q : ℝ) < 1) ∧
+      (∀ m : ℕ, ∃ S : Finset (Fin (4 * m) → ℕ), S.card = 2 ^ m ∧
+        ∃ Sm Nm : ℕ, ∀ v ∈ S,
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordSum v = Sm ∧
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordNum 3 v = Nm) ∧
+      (∀ (q k M : ℕ), 3 ≤ q → 1 ≤ k → ∀ v : Fin k → ℕ,
+        (∀ j : Fin k, _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsTailSum v j ≤ (k - 1 - j.val) + M) →
+        (q - 2) * _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordNum q v ≤ 2 ^ M * (q ^ k - 2 ^ k))) ∧
+    ((∀ (γ : ℝ) (L : ℕ), 1 ≤ L →
+        _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ L + Real.log (3 / 2) ≤
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.entropicDoubling3 γ L +
+            Real.log (1 + ∑ j ∈ Finset.Icc 1 L,
+              _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.primFourierShell4 j
+                (_root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.muZ γ j)) ∧
+        _root_.UniversalAllGammaHarnackShannonMasterSumPinskerBarriers4445AndTimeReversalQL.shannonH γ L + Real.log (3 / 2) ≤
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ruzsaDist3 γ L +
+            Real.log (1 + ∑ j ∈ Finset.Icc 1 L,
+              _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.primFourierShell4 j
+                (_root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.muZ γ j))) ∧
+      (∀ γ : ℝ, 0 ≤ γ → γ < 1 →
+        ((∃ CD : ℝ, ∀ L : ℕ, 2 ≤ L → _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.entropicDoubling3 γ L ≤ CD) ∨
+         (∃ CR : ℝ, ∀ L : ℕ, 2 ≤ L → _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ruzsaDist3 γ L ≤ CR)) →
+        (∃ C4 : ℝ, ∀ L : ℕ, 2 ≤ L → ∑ j ∈ Finset.Icc 1 L,
+          _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.primFourierShell4 j
+            (_root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.muZ γ j) ≤ C4) →
+        ∃ L : ℕ, 2 ≤ L ∧ ∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+          ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q →
+            _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+            C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - L) ≤
+              _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    (∀ (r : ℕ) (p : ℝ), 1 ≤ r → 0 < p → p < 1 →
+      ∃ L0 : ℕ, 2 ≤ L0 ∧ ∀ L : ℕ, L0 ≤ L →
+        ∃ u : ZMod (3 ^ (L + r)), u.val % 3 = 2 ∧
+          ∃ f : ZMod (3 ^ L) → ℝ,
+            _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.IsPureWavelet3 L f ∧ (∀ x, |f x| ≤ 1) ∧
+            1 + p / (2 * (2 - p)) ≤ _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.syrIterP3 1 p L r f u ∧
+            1 < _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.syrIterP3 1 p L r f u) :=
+  _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.exact_two_adic_ifs_separation_shift_pigeonhole_garsia_entropic_doubling_and_barrier59_master
+
+#print axioms verify663_exact_two_adic_ifs_separation_shift_pigeonhole_garsia_entropic_doubling_and_barrier59_raw
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordSum
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordNum
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsWordTrans
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ifsTailSum
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.geomEntropy
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.gammaLInfQ
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.gammaNyquistQ
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.gammaShiftNyquistQ
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.dftCos
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.dftSin
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.dftMagSq
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.convAdd
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.convSub
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.discEntropy
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.discKLUnif
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.muZ
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.primFourierShell4
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.entropicDoubling3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.ruzsaDist3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.indU3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.syrIterP3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.stepAdjP3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.iterAdjP3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.IsPureWavelet3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.fiberSpread3
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.exact_two_adic_ifs_separation_garsia_singularity_and_shift_pigeonhole_collapse
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.exact_entropic_doubling_ruzsa_fourier_l2_flattening_and_stage647_knockout
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.formal_barrier_59_all_r_pure_wavelet_linf_non_contraction
+#print axioms _root_.ExactTwoAdicIFSSeparationShiftPigeonholeGarsiaEntropicDoublingAndBarrier59.exact_two_adic_ifs_separation_shift_pigeonhole_garsia_entropic_doubling_and_barrier59_master
+
+/-!
+## 664. `UniversalGeneralPrimeRAdicLayerTrichotomyCubicQuinticKillsAndReducedTHarmonicAMGMDualityZeroPNT` (Phase 25 Wave 128 — `@cycles-4` Milestone Wave 62: `100%` Zero-Census Pure `ℕ/ℤ/ℚ/ZMod`, `0` `ℝ`, `0` `Collatz/` Deps: Exact General Prime `v_r(p - 1)` `r^i`-Layer Character Trichotomy, First-Ever `p ≡ 1 (mod r)` Unconditional Cubic [`p = 439, 499`, ALL `3^s`] & Quintic [`p = 431`, ALL `5^s`] Annihilations + Complete Cubic Classification & `13 · 19` Double-Prime Kill, All-`m` & Unbalanced `m = 3` Reduced `D * t 0` Identities + Pure-`ℚ` Two-Sided Harmonic / AM–GM Sandwich + Simultaneous `(2, q)`-Adic `t_j` Valuation Locks, & 4-Way Falsification)
+-/
+
+theorem verify664_general_prime_r_adic_layer_trichotomy_and_reduced_t_harmonic_amgm_raw :
+    (∀ {r p k : ℕ} [Fact p.Prime], Nat.Prime r → p ≠ r → r ^ k ∣ p - 1 → ¬ (r ^ (k + 1) ∣ p - 1) →
+      (∀ (z : ZMod p) (i : ℕ), z ≠ 0 → z ^ (r ^ (i + 1)) = 1 → z ^ (r ^ i) ≠ 1 →
+        i < k ∧
+        (1 ≤ k → i = k - 1 → z ^ ((p - 1) / r) ≠ 1 ∧ ¬ ∃ w : ZMod p, w ^ r = z) ∧
+        (i + 1 < k → z ^ ((p - 1) / r) = 1)) ∧
+      (∀ {q A d t i : ℕ}, ¬ (p ∣ 2) → ¬ (p ∣ q) →
+        p ∣ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.geomSum62 (((q ^ A) ^ t) ^ (r ^ i)) (((2 ^ (A - 1 + d)) ^ t) ^ (r ^ i)) r →
+        i < k ∧
+        (1 ≤ k → i = k - 1 →
+          (q : ZMod p) ^ ((p - 1) / r * (A * t)) ≠
+            (2 : ZMod p) ^ ((p - 1) / r * ((A - 1 + d) * t))) ∧
+        (i + 1 < k →
+          (q : ZMod p) ^ ((p - 1) / r * (A * t)) =
+            (2 : ZMod p) ^ ((p - 1) / r * ((A - 1 + d) * t))))) ∧
+    ((∀ {r q c t s p A d : ℕ} {x a dseq : ℕ → ℕ},
+        Nat.Prime r → 3 ≤ q → 1 ≤ t → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → 3 ≤ p → p ≠ r → ¬ (p ∣ q) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) →
+        (¬ (r ∣ p - 1) ∨
+          (r ∣ p - 1 ∧ ¬ (r ^ 2 ∣ p - 1) ∧
+            (q : ZMod p) ^ ((p - 1) / r) = 1 ∧ (2 : ZMod p) ^ ((p - 1) / r) = 1)) →
+        (∀ j < t * r ^ s, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c (t * r ^ s) x a dseq ∧
+            p ∣ (2 ^ (t * r ^ s * (A - 1 + d)) - q ^ (t * r ^ s * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c (t * r ^ s) x a dseq ∧
+            p ∣ (q ^ (t * r ^ s * A) - 2 ^ (t * r ^ s * (A - 1 + d))))) →
+        p ∣ c * (2 ^ (d - 1) - 1)) ∧
+      (∀ {r b c t s p A d : ℕ} {x a dseq : ℕ → ℕ},
+        Nat.Prime r → 3 ≤ b → 1 ≤ t → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → 3 ≤ p → p ≠ r → ¬ (p ∣ b) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) →
+        r ∣ p - 1 → ¬ (r ^ 2 ∣ p - 1) → (2 : ZMod p) ^ ((p - 1) / r) = 1 →
+        (∀ j < t * r ^ s, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 (b ^ r) c (t * r ^ s) x a dseq ∧
+            p ∣ (2 ^ (t * r ^ s * (A - 1 + d)) - (b ^ r) ^ (t * r ^ s * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 (b ^ r) c (t * r ^ s) x a dseq ∧
+            p ∣ ((b ^ r) ^ (t * r ^ s * A) - 2 ^ (t * r ^ s * (A - 1 + d))))) →
+        p ∣ c * (2 ^ (d - 1) - 1)) ∧
+      (∀ {q c t s p A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ t → ¬ (3 ∣ t) → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → 5 ≤ p → ¬ (p ∣ q) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) → ¬ (p ∣ c * (2 ^ (d - 1) - 1)) →
+        3 ∣ p - 1 → ¬ (9 ∣ p - 1) →
+        (∀ j < t * 3 ^ s, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c (t * 3 ^ s) x a dseq ∧
+            p ∣ (2 ^ (t * 3 ^ s * (A - 1 + d)) - q ^ (t * 3 ^ s * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c (t * 3 ^ s) x a dseq ∧
+            p ∣ (q ^ (t * 3 ^ s * A) - 2 ^ (t * 3 ^ s * (A - 1 + d))))) →
+        ((2 : ZMod p) ^ ((p - 1) / 3) = 1 ∧ (q : ZMod p) ^ ((p - 1) / 3) ≠ 1 → A % 3 ≠ 0) ∧
+        ((2 : ZMod p) ^ ((p - 1) / 3) ≠ 1 ∧ (q : ZMod p) ^ ((p - 1) / 3) = 1 → (A - 1 + d) % 3 ≠ 0) ∧
+        ((2 : ZMod p) ^ ((p - 1) / 3) = (q : ZMod p) ^ ((p - 1) / 3) ∧
+          (2 : ZMod p) ^ ((p - 1) / 3) ≠ 1 → (d - 1) % 3 ≠ 0)) ∧
+      (∀ {q c t s p A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ t → ¬ (3 ∣ t) → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → 5 ≤ p → ¬ (p ∣ q) →
+        Nat.Coprime t (p - 1) → ¬ (p ∣ t) → ¬ (p ∣ c * (2 ^ (d - 1) - 1)) →
+        3 ^ (s + 1) ∣ p - 1 →
+        (2 : ZMod p) ^ ((p - 1) / 3) = (q : ZMod p) ^ ((p - 1) / 3) →
+        (2 : ZMod p) ^ ((p - 1) / 3) ≠ 1 →
+        (∀ j < t * 3 ^ s, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c (t * 3 ^ s) x a dseq ∧
+            p ∣ (2 ^ (t * 3 ^ s * (A - 1 + d)) - q ^ (t * 3 ^ s * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c (t * 3 ^ s) x a dseq ∧
+            p ∣ (q ^ (t * 3 ^ s * A) - 2 ^ (t * 3 ^ s * (A - 1 + d))))) →
+        (d - 1) % 3 = 0) ∧
+      (∀ {A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ A → 1 ≤ d → ¬ (13 ∣ 2 ^ (d - 1) - 1) → ¬ (19 ∣ 2 ^ (d - 1) - 1) →
+        (∀ j < 3, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 3 1 3 x a dseq ∧ 13 * 19 ∣ (2 ^ (3 * (A - 1 + d)) - 3 ^ (3 * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 3 1 3 x a dseq ∧ 13 * 19 ∣ (3 ^ (3 * A) - 2 ^ (3 * (A - 1 + d))))) →
+        False) ∧
+      (∀ {s A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ A → 1 ≤ d →
+        (∀ j < 3 ^ s, a j = A ∧ dseq j = d) →
+        (((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 3 1 (3 ^ s) x a dseq ∧
+            439 ∣ (2 ^ (3 ^ s * (A - 1 + d)) - 3 ^ (3 ^ s * A))) ∨
+          (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 3 1 (3 ^ s) x a dseq ∧
+            439 ∣ (3 ^ (3 ^ s * A) - 2 ^ (3 ^ s * (A - 1 + d))))) → 439 ∣ 2 ^ (d - 1) - 1) ∧
+        (((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 3 1 (3 ^ s) x a dseq ∧
+            499 ∣ (2 ^ (3 ^ s * (A - 1 + d)) - 3 ^ (3 ^ s * A))) ∨
+          (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 3 1 (3 ^ s) x a dseq ∧
+            499 ∣ (3 ^ (3 ^ s * A) - 2 ^ (3 ^ s * (A - 1 + d))))) → 499 ∣ 2 ^ (d - 1) - 1)) ∧
+      (∀ {s A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ A → 1 ≤ d →
+        (∀ j < 5 ^ s, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 3 1 (5 ^ s) x a dseq ∧
+            431 ∣ (2 ^ (5 ^ s * (A - 1 + d)) - 3 ^ (5 ^ s * A))) ∨
+         (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 3 1 (5 ^ s) x a dseq ∧
+            431 ∣ (3 ^ (5 ^ s * A) - 2 ^ (5 ^ s * (A - 1 + d))))) →
+        431 ∣ 2 ^ (d - 1) - 1)) ∧
+    ((∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c m x a d →
+          (2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun i => a i - 1 + d i) m -
+              q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m) * (((q - 2) * x 0 + c) / 2 ^ a 0) =
+            _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedCarrySum62 q c m a d) ∧
+        (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c m x a d →
+          (q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m -
+              2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun i => a i - 1 + d i) m) * (((q - 2) * x 0 - c) / 2 ^ a 0) =
+            _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedCarrySum62 q c m a d)) ∧
+      (∀ {q c : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q →
+        (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c 3 x a d →
+          (2 ^ (a 0 - 1 + d 0 + (a 1 - 1 + d 1) + (a 2 - 1 + d 2)) - q ^ (a 0 + a 1 + a 2)) *
+              (((q - 2) * x 0 + c) / 2 ^ a 0) =
+            c * (q ^ (a 1 + a 2) * (2 ^ (d 0 - 1) - 1) +
+                 q ^ a 2 * 2 ^ (a 1 + d 0 - 1) * (2 ^ (d 1 - 1) - 1) +
+                 2 ^ (a 1 + d 0 - 1 + a 2 + d 1 - 1) * (2 ^ (d 2 - 1) - 1))) ∧
+        (_root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c 3 x a d →
+          (q ^ (a 0 + a 1 + a 2) - 2 ^ (a 0 - 1 + d 0 + (a 1 - 1 + d 1) + (a 2 - 1 + d 2))) *
+              (((q - 2) * x 0 - c) / 2 ^ a 0) =
+            c * (q ^ (a 1 + a 2) * (2 ^ (d 0 - 1) - 1) +
+                 q ^ a 2 * 2 ^ (a 1 + d 0 - 1) * (2 ^ (d 1 - 1) - 1) +
+                 2 ^ (a 1 + d 0 - 1 + a 2 + d 1 - 1) * (2 ^ (d 2 - 1) - 1)))) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ c → 1 ≤ m →
+        _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        let H := _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedHarmonicSum62 q c m a d t
+        1 + H ≤ ((2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun j => a j - 1 + d j) m : ℕ) : ℚ) / ((q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m : ℕ) : ℚ) ∧
+        ((2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun j => a j - 1 + d j) m : ℕ) : ℚ) / ((q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m : ℕ) : ℚ) ≤
+          (1 + H / (m : ℚ)) ^ m) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c m x a d →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        (∀ j < m, 1 ≤ t j) →
+        let H := _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedHarmonicSum62 q c m a d t
+        1 - H ≤ ((2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun j => a j - 1 + d j) m : ℕ) : ℚ) / ((q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m : ℕ) : ℚ) ∧
+        ((2 ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 (fun j => a j - 1 + d j) m : ℕ) : ℚ) / ((q ^ _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62 a m : ℕ) : ℚ) ≤
+          (1 - H / (m : ℚ)) ^ m) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m →
+        _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62 q c m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        (∀ j < m,
+          let j' := (j + 1) % m
+          t j % 2 = 1 ∧
+          2 ^ (d j - 1 + a j') ∣ (q ^ a j * t j + (2 ^ (d j - 1) - 1) * c) ∧
+          ¬ (2 ^ (d j - 1 + a j' + 1) ∣ (q ^ a j * t j + (2 ^ (d j - 1) - 1) * c)) ∧
+          q ^ a j ∣ (2 ^ (d j - 1 + a j') * t j' - (2 ^ (d j - 1) - 1) * c)) ∧
+        (∀ p r, Nat.Prime p → p ∣ q → ¬ (p ∣ c) → ∀ j < m, r ≤ a j →
+          (p ^ r ∣ t ((j + 1) % m) ↔ p ^ r ∣ (2 ^ (d j - 1) - 1))) ∧
+        (∀ p e, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) →
+          (∀ j < m, p ^ e ∣ (2 ^ (d j - 1) - 1) * c) → (p ^ e ∣ t 0 ↔ ∀ j < m, p ^ e ∣ t j))) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m →
+        _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62 q c m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        (∀ j < m,
+          let j' := (j + 1) % m
+          t j % 2 = 1 ∧
+          2 ^ (d j - 1 + a j') ∣ (q ^ a j * t j - (2 ^ (d j - 1) - 1) * c) ∧
+          ¬ (2 ^ (d j - 1 + a j' + 1) ∣ (q ^ a j * t j - (2 ^ (d j - 1) - 1) * c)) ∧
+          q ^ a j ∣ (2 ^ (d j - 1 + a j') * t j' + (2 ^ (d j - 1) - 1) * c)) ∧
+        (∀ p r, Nat.Prime p → p ∣ q → ¬ (p ∣ c) → ∀ j < m, r ≤ a j →
+          (p ^ r ∣ t ((j + 1) % m) ↔ p ^ r ∣ (2 ^ (d j - 1) - 1))) ∧
+        (∀ p e, Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) →
+          (∀ j < m, p ^ e ∣ (2 ^ (d j - 1) - 1) * c) → (p ^ e ∣ t 0 ↔ ∀ j < m, p ^ e ∣ t j)))) :=
+  ⟨fun hr hpr hrk hrk1 => _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.exact_vr_pred_r_pow_layer_character_trichotomy hr hpr hrk hrk1,
+   _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.universal_general_prime_r_adic_and_cubic_quintic_balanced_circuit_annihilations,
+   _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.universal_reduced_t_all_m_and_m3_D_identities_harmonic_amgm_sandwich_and_two_q_adic_locks⟩
+
+#print axioms verify664_general_prime_r_adic_layer_trichotomy_and_reduced_t_harmonic_amgm_raw
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPref62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumTail62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.prodPref62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.sumPrefQ62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.prodPrefQ62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.geomSum62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.directCarryRec62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.directCarrySum62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedCarrySum62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.reducedHarmonicSum62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitPlus62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.HetWaveCircuitMinus62
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.exact_vr_pred_r_pow_layer_character_trichotomy
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.universal_general_prime_r_adic_and_cubic_quintic_balanced_circuit_annihilations
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.universal_reduced_t_all_m_and_m3_D_identities_harmonic_amgm_sandwich_and_two_q_adic_locks
+#print axioms _root_.UniversalGeneralPrimeRAdicLayerTrichotomyAndReducedTHarmonicAMGMDuality.wave62_mandatory_four_way_sharp_falsification
+
+/-!
+## 665. `UniversalCompositeMMultiPrimeSafePrimeSemiBalancedBlockReductionAndThreeAdicReducedTLTELocksZeroPNT` (Phase 25 Wave 129 — `@cycles-4` Milestone Wave 63: `100%` Zero-Census Pure `ℕ/ℤ/ZMod`, `0` `ℝ`, `0` `Collatz/` Deps: Grand Unified All-Composite-`m` Multi-Prime Residue Annihilation + Safe-Prime `100%`-Density Family `p ∈ {23, 47, 167}` & `23 * 47 ∣ D ⇒ 23 ∣ m ∨ 517 ∣ m` + First-Ever `6`-th-Power-Residue `7x ± c` `p = 223` Kill, Exact `b`-Periodic Semi-Balanced Block Factorization & Alternating `(a_0 ≠ a_1)` `2 k`-Wave `p ≡ 23 mod 24` Annihilation, `[MV2B]` Exact `3`-Adic / `p ∣ q` Reduced `t_j` Parity & Valuation Tower + `ℤ_{(2)}` Lift, & 4-Way Falsification)
+-/
+
+theorem verify665_composite_m_safe_prime_semi_balanced_and_three_adic_reduced_t_raw :
+    ((∀ {q c m p A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) → ¬ (p ∣ m) →
+        (∀ r, Nat.Prime r → r ∣ Nat.gcd m (p - 1) →
+          ¬ (r ^ 2 ∣ p - 1) ∧ (q : ZMod p) ^ ((p - 1) / r) = 1 ∧ (2 : ZMod p) ^ ((p - 1) / r) = 1) →
+        (∀ j < m, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 q c m x a dseq ∧
+            p ∣ (2 ^ (m * (A - 1 + d)) - q ^ (m * A))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 q c m x a dseq ∧
+            p ∣ (q ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+        p ∣ c * (2 ^ (d - 1) - 1)) ∧
+      (∀ {q c m p q0 A d : ℕ} {x a dseq : ℕ → ℕ},
+        3 ≤ q → 1 ≤ m → 1 ≤ A → 1 ≤ d →
+        Nat.Prime p → Nat.Prime q0 → p = 2 * q0 + 1 → p % 8 = 7 →
+        ¬ (p ∣ q) → IsSquare (q : ZMod p) → ¬ (q0 ∣ m) → ¬ (p ∣ m) →
+        (∀ j < m, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 q c m x a dseq ∧
+            p ∣ (2 ^ (m * (A - 1 + d)) - q ^ (m * A))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 q c m x a dseq ∧
+            p ∣ (q ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+        p ∣ c * (2 ^ (d - 1) - 1)) ∧
+      (∀ {m A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ m → 1 ≤ A → 1 ≤ d → (∀ j < m, a j = A ∧ dseq j = d) →
+        ((¬ (11 ∣ m) → ¬ (23 ∣ m) →
+          ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 1 m x a dseq ∧
+              23 ∣ (2 ^ (m * (A - 1 + d)) - 3 ^ (m * A))) ∨
+           (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 1 m x a dseq ∧
+              23 ∣ (3 ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+          23 ∣ 2 ^ (d - 1) - 1) ∧
+         (¬ (23 ∣ m) → ¬ (47 ∣ m) →
+          ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 1 m x a dseq ∧
+              47 ∣ (2 ^ (m * (A - 1 + d)) - 3 ^ (m * A))) ∨
+           (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 1 m x a dseq ∧
+              47 ∣ (3 ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+          47 ∣ 2 ^ (d - 1) - 1) ∧
+         (¬ (83 ∣ m) → ¬ (167 ∣ m) →
+          ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 1 m x a dseq ∧
+              167 ∣ (2 ^ (m * (A - 1 + d)) - 3 ^ (m * A))) ∨
+           (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 1 m x a dseq ∧
+              167 ∣ (3 ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+          167 ∣ 2 ^ (d - 1) - 1))) ∧
+      (∀ {m A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ m → 1 ≤ A → 1 ≤ d → ¬ (23 ∣ 2 ^ (d - 1) - 1) → ¬ (47 ∣ 2 ^ (d - 1) - 1) →
+        (∀ j < m, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 1 m x a dseq ∧
+            23 * 47 ∣ (2 ^ (m * (A - 1 + d)) - 3 ^ (m * A))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 1 m x a dseq ∧
+            23 * 47 ∣ (3 ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+        23 ∣ m ∨ 517 ∣ m) ∧
+      (∀ {c m A d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ m → 1 ≤ A → 1 ≤ d → ¬ (37 ∣ m) → ¬ (223 ∣ m) →
+        (∀ j < m, a j = A ∧ dseq j = d) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 7 c m x a dseq ∧
+            223 ∣ (2 ^ (m * (A - 1 + d)) - 7 ^ (m * A))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 7 c m x a dseq ∧
+            223 ∣ (7 ^ (m * A) - 2 ^ (m * (A - 1 + d))))) →
+        223 ∣ c * (2 ^ (d - 1) - 1))) ∧
+    ((∀ {q c b k : ℕ} {a d : ℕ → ℕ}, 1 ≤ b →
+        (∀ j < b * k, a j = a (j % b) ∧ d j = d (j % b)) →
+        _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.directCarrySum63 q c (b * k) a d =
+          _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.directCarrySum63 q c b a d *
+            _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.geomSum63
+              (q ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 a b)
+              (2 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 (fun i => a i - 1 + d i) b) k) ∧
+      (∀ {q c b k p : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ b → 1 ≤ k →
+        Nat.Prime p → 3 ≤ p → ¬ (p ∣ q) → ¬ (p ∣ k) →
+        (∀ r, Nat.Prime r → r ∣ Nat.gcd k (p - 1) →
+          ¬ (r ^ 2 ∣ p - 1) ∧ (q : ZMod p) ^ ((p - 1) / r) = 1 ∧ (2 : ZMod p) ^ ((p - 1) / r) = 1) →
+        (∀ j < b * k, a j = a (j % b) ∧ d j = d (j % b)) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 q c (b * k) x a d ∧
+            p ∣ (2 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 (fun i => a i - 1 + d i) (b * k) -
+              q ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 a (b * k))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 q c (b * k) x a d ∧
+            p ∣ (q ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 a (b * k) -
+              2 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 (fun i => a i - 1 + d i) (b * k)))) →
+        p ∣ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.directCarrySum63 q c b a d) ∧
+      (∀ {k p d : ℕ} {x a dseq : ℕ → ℕ},
+        1 ≤ k → 1 ≤ d → Nat.Prime p → p % 24 = 23 → ¬ (p ∣ k) →
+        (∀ r, Nat.Prime r → r ∣ Nat.gcd k (p - 1) → r = 2) →
+        (∀ j < 2 * k, a j = a (j % 2) ∧ dseq j = d) →
+        ((_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 1 (2 * k) x a dseq ∧
+            p ∣ (2 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 (fun i => a i - 1 + dseq i) (2 * k) -
+              3 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 a (2 * k))) ∨
+         (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 1 (2 * k) x a dseq ∧
+            p ∣ (3 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 a (2 * k) -
+              2 ^ _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63 (fun i => a i - 1 + dseq i) (2 * k)))) →
+        p ∣ 2 ^ (d - 1) - 1)) ∧
+    ((∀ {c m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m → ¬ (3 ∣ c) →
+        _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 c m x a d →
+        ∀ j < m,
+          let j' := (j + 1) % m
+          let t := fun i => (x i + c) / 2 ^ a i
+          (d j % 2 = 0 → ¬ (3 ∣ t j') ∧
+            t j' % 3 = if (d j - 1 + a j') % 2 = 0 then c % 3 else (2 * c) % 3) ∧
+          (d j % 2 = 1 → 3 ∣ t j')) ∧
+      (∀ {c m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m → ¬ (3 ∣ c) →
+        _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 c m x a d →
+        ∀ j < m,
+          let j' := (j + 1) % m
+          let t := fun i => (x i - c) / 2 ^ a i
+          (d j % 2 = 0 → ¬ (3 ∣ t j') ∧
+            t j' % 3 = if (d j - 1 + a j') % 2 = 0 then (2 * c) % 3 else c % 3) ∧
+          (d j % 2 = 1 → 3 ∣ t j')) ∧
+      (∀ {q c m p r : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → 1 ≤ m → Nat.Prime p → p ∣ q → ¬ (p ∣ c) →
+        ∀ j < m, r + 1 ≤ a j →
+          (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 q c m x a d →
+            let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+            (p ^ r ∣ t ((j + 1) % m) ∧ ¬ (p ^ (r + 1) ∣ t ((j + 1) % m))) ↔
+              (p ^ r ∣ (2 ^ (d j - 1) - 1) ∧ ¬ (p ^ (r + 1) ∣ (2 ^ (d j - 1) - 1)))) ∧
+          (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 q c m x a d →
+            let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+            (p ^ r ∣ t ((j + 1) % m) ∧ ¬ (p ^ (r + 1) ∣ t ((j + 1) % m))) ↔
+              (p ^ r ∣ (2 ^ (d j - 1) - 1) ∧ ¬ (p ^ (r + 1) ∣ (2 ^ (d j - 1) - 1))))) ∧
+      (∀ {c m r : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m → ¬ (3 ∣ c) →
+        ∀ j < m, 1 ≤ r → r + 1 ≤ a j →
+          (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 c m x a d →
+            let t := fun i => (x i + c) / 2 ^ a i
+            (3 ^ r ∣ t ((j + 1) % m) ∧ ¬ (3 ^ (r + 1) ∣ t ((j + 1) % m))) ↔
+              (2 * 3 ^ (r - 1) ∣ (d j - 1) ∧ ¬ (2 * 3 ^ r ∣ (d j - 1)))) ∧
+          (_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63 3 c m x a d →
+            let t := fun i => (x i - c) / 2 ^ a i
+            (3 ^ r ∣ t ((j + 1) % m) ∧ ¬ (3 ^ (r + 1) ∣ t ((j + 1) % m))) ↔
+              (2 * 3 ^ (r - 1) ∣ (d j - 1) ∧ ¬ (2 * 3 ^ r ∣ (d j - 1))))) ∧
+      (∀ {c m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m → ¬ (3 ∣ c) →
+        _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63 3 c m x a d →
+        ∀ j < m,
+          let t := fun i => (x i + c) / 2 ^ a i
+          (2 ≤ a j → ((3 ∣ t ((j + 1) % m) ∧ ¬ (9 ∣ t ((j + 1) % m))) ↔ (d j % 6 = 3 ∨ d j % 6 = 5))) ∧
+          (3 ≤ a j → ((9 ∣ t ((j + 1) % m) ∧ ¬ (27 ∣ t ((j + 1) % m))) ↔ (d j % 18 = 7 ∨ d j % 18 = 13)))) ∧
+      (∀ {c w m : ℕ} {u a d : ℕ → ℕ}, 1 ≤ m → ¬ (3 ∣ c * w) →
+        _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.RatTwoAdicWaveCircuitPlus63 3 c w m u a d →
+        ∀ j < m, 2 ≤ a j →
+          let t := fun i => (u i + c * w) / 2 ^ a i
+          (3 ∣ t ((j + 1) % m) ∧ ¬ (9 ∣ t ((j + 1) % m))) ↔ (d j % 6 = 3 ∨ d j % 6 = 5))) :=
+  ⟨_root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_composite_m_multi_prime_residue_annihilation_and_safe_prime_density_law,
+   _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_semi_balanced_b_periodic_block_factorization_and_alternating_two_k_annihilation,
+   _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_mv2b_three_adic_and_general_p_div_q_reduced_t_exact_valuation_and_parity_locks⟩
+
+#print axioms verify665_composite_m_safe_prime_semi_balanced_and_three_adic_reduced_t_raw
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumPref63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.sumTail63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.geomSum63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.directCarryRec63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.directCarrySum63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitPlus63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.HetWaveCircuitMinus63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.RatTwoAdicWaveCircuitPlus63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.RatTwoAdicWaveCircuitMinus63
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_composite_m_multi_prime_residue_annihilation_and_safe_prime_density_law
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_semi_balanced_b_periodic_block_factorization_and_alternating_two_k_annihilation
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.universal_mv2b_three_adic_and_general_p_div_q_reduced_t_exact_valuation_and_parity_locks
+#print axioms _root_.UniversalCompositeMSafePrimeSemiBalancedAndThreeAdicReducedTLTELocks.wave63_mandatory_four_way_sharp_falsification
+
+/-!
+## 666. `UniversalZeroCensusInfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT` (Phase 25 Wave 130 — `@density-4` Milestone Wave 49: `100%` Zero-Census Pure `ℕ/ℤ/ℚ`, `0` `Collatz/` Deps, `0` `ℝ`/`ℂ`/`MeasureTheory`: `[MV2A + MW2A]` Universal Infinite-Prime Eisenstein [`|H| = 3`, `ℤ[ω]`] & Pentagonal [`|H| = 5`, `ℤ[ζ₅]`] Unbalanced `m`-Circuit Norm Theorems + Euclid Unbounded Infinity + Complete `3x ± 1` `p = 211` `m ∈ {2, 3, 4, 6, 7, 8, 9}` Kill + Pairwise-Coprime `3^r - 2^r` Odd-Order Infinite-Prime Family, Universal Composite-`q` & Dual-Sign `q x ± 1` Exponential `(1 - 2^(ω(q) - 1)/q^r)` Peak-Offset Law + Zero-Exception Pure `φ(q) t`-th-Power Annihilation, Sharp `mod 8` Dual `q x - 1` & Composite-`q` Pure Even-Power Classification, & Multi-System Falsification)
+-/
+
+theorem verify666_infinite_eisenstein_pentagonal_and_composite_q_dual_peak_power_laws_raw :
+    (∀ {q m p : ℕ}, Nat.Prime p → 5 ≤ p → p ∣ (q ^ 2 + 2 * q + 4) →
+      m % 3 ≠ 0 → m < p → m ^ 2 + 3 < p + 3 * m →
+      ∀ c : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49 q m,
+        ¬ ((p : ℤ) ∣ c.w) → (2 : ZMod p) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod p) ^ (3 * (c.d - 1)) = 1 → ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ M : ℕ, ∃ q p : ℕ, q % 2 = 1 ∧ 3 ≤ q ∧ Nat.Prime p ∧ 5 ≤ p ∧
+      M < p ∧ p ∣ (q ^ 2 + 2 * q + 4)) ∧
+    (∀ {q m p : ℕ}, Nat.Prime p → 7 ≤ p →
+      p ∣ (q ^ 4 + 2 * q ^ 3 + 4 * q ^ 2 + 8 * q + 16) →
+      m % 5 ≠ 0 → m < p → (2 * m ^ 2 + 5 - 5 * m) ^ 2 < 4 * p → m ^ 4 < 5 * p →
+      ∀ c : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49 q m,
+        ¬ ((p : ℤ) ∣ c.w) → (2 : ZMod p) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod p) ^ (5 * (c.d - 1)) = 1 → ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {m : ℕ}, (m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9) →
+      ∀ c : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49 3 m,
+        ¬ ((211 : ℤ) ∣ c.w) → (2 : ZMod 211) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod 211) ^ (5 * (c.d - 1)) = 1 → ¬ ((211 : ℤ) ∣ c.denom)) ∧
+    (∀ {q r : ℕ} (s : ℤ), q % 2 = 1 → 3 ≤ q → 1 ≤ r →
+      (_root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.generalQDualSurvivorSetW49 q r s).card = 2 ^ (q.primeFactors.card + 1) ∧
+      (Finset.range (4 * q ^ r) \ _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.generalQDualSurvivorSetW49 q r s).card =
+        4 * q ^ r - 2 ^ (q.primeFactors.card + 1) ∧
+      ∀ (st : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQValleyPeakStepZ2W49 q), st.w = s → r ≤ st.a →
+        ∀ (u c : ℤ) {t : ℕ}, 1 ≤ t → st.y = u ^ (Nat.totient (q ^ r) * t) + c →
+          (c % ((4 * q ^ r : ℕ) : ℤ)).toNat ∈ _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.generalQDualSurvivorSetW49 q r s) ∧
+    (∀ {q t : ℕ}, 1 ≤ t →
+      ∀ (st : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQValleyPeakStepZ2W49 q), (st.w = 1 ∨ st.w = -1) → 1 ≤ st.a →
+        ∀ u : ℤ, st.y ≠ u ^ (Nat.totient q * t)) ∧
+    (∀ {q t : ℕ} (st : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQValleyPeakStepZ2W49 q) (u v : ℤ),
+      v % 2 = 1 → st.w = -(v ^ (2 * t)) →
+      (q % 4 = 3 → st.y ≠ u ^ (2 * t)) ∧
+      (∀ p : ℕ, Nat.Prime p → p ∣ q → (p % 8 = 5 ∨ p % 8 = 7) →
+        1 ≤ st.a → ¬ ((p : ℤ) ∣ v) → st.y ≠ u ^ (2 * t))) ∧
+    (∃ st : _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQValleyPeakStepZ2W49 17, st.w = -1 ∧ st.a = 1 ∧ st.d = 3 ∧ st.y = 5 ^ 2) :=
+  _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.master_capstone_infinite_eisenstein_pentagonal_and_composite_q_dual_peak_power_laws_w49
+
+#print axioms verify666_infinite_eisenstein_pentagonal_and_composite_q_dual_peak_power_laws_raw
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.nextIdxW49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.modFinW49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49.totalAscent
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQEqualDescentCircuitZ2W49.denom
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.GeneralQValleyPeakStepZ2W49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.stepMultQW49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.general_q_equal_descent_coset_sum_eq_zero_prime_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.eisenstein_norm_sum_ne_zero_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.universal_eisenstein_unbalanced_m_circuit_kill_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.infinite_eisenstein_odd_q_primes_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.headline_one_universal_eisenstein_unbalanced_circuit_kills_and_infinity_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.pentagonal_norm_sum_ne_zero_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.universal_pentagonal_unbalanced_m_circuit_kill_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.infinite_pentagonal_odd_q_primes_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.universal_odd_order_unbalanced_two_circuit_kill_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.three_pow_sub_two_pow_coprime_of_primes_ne_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.headline_two_universal_pentagonal_unbalanced_circuit_kills_infinity_and_p211_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.idempFinsetW49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.card_idempotents_zmod_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.generalQDualSurvivorSetW49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.headline_three_universal_composite_q_dual_sign_exponential_peak_power_law_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.headline_four_sharp_mod8_dual_minus_and_composite_q_pure_square_classification_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.headline_five_mandatory_multi_system_falsification_and_nonvacuity_w49
+#print axioms _root_.Collatz.InfiniteEisensteinPentagonalAndCompositeQDualPeakPowerLawsZeroPNT.master_capstone_infinite_eisenstein_pentagonal_and_composite_q_dual_peak_power_laws_w49
+
+/-!
+## 667. `UniversalExponentialTwoQAdicCRTPinningSignTwinDualityOneWaveSqueezeAndCRTVsProductClashZeroPNT` (Phase 25 Wave 131 — `@cycles-4` Milestone Wave 64: `100%` Pure Theory, ONLY `2` Mathlib Tactic Imports, `0` `Collatz/` Deps, `0` `ℝ`, `0` `ZMod`: `[MW2B + MX2B]` Exponential `(2, q)`-Adic CRT `t_j` Pinning & Exact Sign-Twin Duality [`20,736 ∣ (t_j + 5)`, `864 ∣ (t_j + 1)`], Universal `1`-Wave Squeeze + `d`-Uniqueness + Complete `d ∈ {2, 3, 4, 5, 6}` ALL-`A` Classification for BOTH `3x ± 1`, Heterogeneous Per-Wave CRT–Product Clash + Global Sign-Twin Impossibility, & 4-Way Falsification)
+-/
+
+theorem verify667_exponential_crt_pinning_sign_twin_one_wave_squeeze_and_crt_clash_raw :
+    ((∀ {q c m j v : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        q ^ v ∣ t ((j + m - 1) % m) →
+        (∃ k, q ^ a j * t j + (2 ^ (d j - 1) - 1) * c =
+          2 ^ (d j - 1 + a ((j + 1) % m)) * (2 * k + 1)) ∧
+        q ^ (a ((j + m - 1) % m) + v) ∣
+          (2 ^ (d ((j + m - 1) % m) - 1 + a j) * t j - (2 ^ (d ((j + m - 1) % m) - 1) - 1) * c)) ∧
+      (∀ {q c m j v : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        q ^ v ∣ t ((j + m - 1) % m) →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.LocalMinusTwin64 q c m j v a d (t j)) ∧
+      (∀ {q c m j v : ℕ} {x x' a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x a d →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x' a d →
+        (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        let t' := fun i => ((q - 2) * x' i + c) / 2 ^ a i
+        q ^ v ∣ t ((j + m - 1) % m) → q ^ v ∣ t' ((j + m - 1) % m) →
+        t j % _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v =
+          t' j % _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v) ∧
+      (∀ {q c m j v : ℕ} {x x' a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 q c m x a d →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 q c m x' a d →
+        (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i - c) / 2 ^ a i
+        let t' := fun i => ((q - 2) * x' i - c) / 2 ^ a i
+        q ^ v ∣ t ((j + m - 1) % m) → q ^ v ∣ t' ((j + m - 1) % m) →
+        t j % _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v =
+          t' j % _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v) ∧
+      (∀ {q c m j v t_neg : ℕ} {x a d : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        q ^ v ∣ t ((j + m - 1) % m) →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.LocalMinusTwin64 q c m j v a d t_neg →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v ∣ (t j + t_neg) ∧
+        (1 ≤ t j → t_neg < _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v →
+          _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j v - t_neg ≤ t j)) ∧
+      (∀ {m j : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m → j < m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 3 1 m x a d → (∀ i < m, 2 ≤ d i) →
+        let j_prev := (j + m - 1) % m
+        let j_next := (j + 1) % m
+        let t := fun i => (x i + 1) / 2 ^ a i
+        ((a j_prev = 4 ∧ d j_prev = 2 ∧ a j = 3 ∧ d j = 4 ∧ a j_next = 4) →
+          20736 ∣ (t j + 5) ∧ 20731 ≤ t j ∧ 165847 ≤ x j) ∧
+        ((a j_prev = 3 ∧ d j_prev = 4 ∧ a j = 4 ∧ d j = 2 ∧ a j_next = 3) →
+          864 ∣ (t j + 1) ∧ 863 ≤ t j ∧ 13807 ≤ x j))) ∧
+    ((∀ {q : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q 1 1 x a d → 2 ≤ d 0 →
+        let A := a 0
+        let t0 := ((q - 2) * x 0 + 1) / 2 ^ A
+        2 ^ (d 0 - 1) * (2 ^ A - 1) < q ^ A ∧
+        q ^ A < 2 ^ (d 0 - 1) * 2 ^ A ∧
+        (2 ^ (A + d 0 - 1) - q ^ A) ∣ (2 ^ (d 0 - 1) - 1) ∧
+        t0 < _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d 1 0 0) ∧
+      (∀ {q : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 q 1 1 x a d → 2 ≤ d 0 →
+        let A := a 0
+        let t0 := ((q - 2) * x 0 - 1) / 2 ^ A
+        1 ≤ t0 →
+        2 ^ (d 0 - 1) * 2 ^ A < q ^ A ∧
+        q ^ A < 2 ^ (d 0 - 1) * (2 ^ A + 1) ∧
+        (q ^ A - 2 ^ (A + d 0 - 1)) ∣ (2 ^ (d 0 - 1) - 1)) ∧
+      (∀ {q A d1 d2 : ℕ}, 1 ≤ A → 2 ≤ d1 → 2 ≤ d2 →
+        ((2 ^ (d1 - 1) * (2 ^ A - 1) < q ^ A ∧ q ^ A < 2 ^ (d1 - 1) * 2 ^ A ∧
+          2 ^ (d2 - 1) * (2 ^ A - 1) < q ^ A ∧ q ^ A < 2 ^ (d2 - 1) * 2 ^ A) → d1 = d2) ∧
+        ((2 ^ (d1 - 1) * 2 ^ A < q ^ A ∧ q ^ A < 2 ^ (d1 - 1) * (2 ^ A + 1) ∧
+          2 ^ (d2 - 1) * 2 ^ A < q ^ A ∧ q ^ A < 2 ^ (d2 - 1) * (2 ^ A + 1)) → d1 = d2)) ∧
+      (∀ A ≥ 1, 2 ^ (A + 2) - 3 ^ A ≠ 1 ∧ 2 ^ (A + 2) - 3 ^ A ≠ 3) ∧
+      (∀ {x a d : ℕ → ℕ}, _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 3 1 1 x a d →
+        (d 0 = 2 → a 0 = 1 ∧ (x 0 + 1) / 2 ^ a 0 = 1 ∧ x 0 = 1) ∧
+        ((d 0 = 3 ∨ d 0 = 4 ∨ d 0 = 5 ∨ d 0 = 6) → False)) ∧
+      (∀ {x a d : ℕ → ℕ}, _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 3 1 1 x a d → 1 ≤ (x 0 - 1) / 2 ^ a 0 →
+        (d 0 = 2 → a 0 = 2 ∧ (x 0 - 1) / 2 ^ a 0 = 1 ∧ x 0 = 5) ∧
+        ((d 0 = 3 ∨ d 0 = 4 ∨ d 0 = 5 ∨ d 0 = 6) → False))) ∧
+    ((∀ {q c m : ℕ} {x a d T : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        (∀ j < m, 1 ≤ T j ∧ T j ≤ t j) →
+        2 ^ _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.sumPref64 (fun j => a j - 1 + d j) m *
+            _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.prodPref64 (fun j => q ^ a j * T j) m ≤
+          q ^ _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.sumPref64 a m *
+            _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.prodPref64 (fun j => q ^ a j * T j + (2 ^ (d j - 1) - 1) * c) m) ∧
+      (∀ {q c m : ℕ} {x a d v t_neg : ℕ → ℕ},
+        3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        let T := fun j => _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j (v j) - t_neg j
+        (∀ j < m, q ^ (v j) ∣ t ((j + m - 1) % m) ∧
+          _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.LocalMinusTwin64 q c m j (v j) a d (t_neg j) ∧
+          t_neg j < _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64 q a d m j (v j)) →
+        q ^ _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.sumPref64 a m *
+            _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.prodPref64 (fun j => q ^ a j * T j + (2 ^ (d j - 1) - 1) * c) m <
+          2 ^ _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.sumPref64 (fun j => a j - 1 + d j) m *
+            _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.prodPref64 (fun j => q ^ a j * T j) m →
+        False) ∧
+      (∀ {q c m : ℕ} {x_pos x_neg a d : ℕ → ℕ},
+        3 ≤ q → 1 ≤ c → 1 ≤ m → (∀ j < m, 2 ≤ d j) →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64 q c m x_pos a d →
+        _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64 q c m x_neg a d →
+        (∀ j < m, 1 ≤ ((q - 2) * x_neg j - c) / 2 ^ a j) →
+        False)) :=
+  ⟨_root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_exponential_two_q_adic_crt_pinning_and_sign_twin_duality,
+   _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_one_wave_squeeze_d_uniqueness_and_all_A_small_descent_eliminations,
+   _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_heterogeneous_per_wave_crt_vs_product_clash_and_global_sign_twin_impossibility⟩
+
+#print axioms verify667_exponential_crt_pinning_sign_twin_one_wave_squeeze_and_crt_clash_raw
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.sumPref64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.prodPref64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.crtMod64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitPlus64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.HetWaveCircuitMinus64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.LocalMinusTwin64
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_exponential_two_q_adic_crt_pinning_and_sign_twin_duality
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_one_wave_squeeze_d_uniqueness_and_all_A_small_descent_eliminations
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.universal_heterogeneous_per_wave_crt_vs_product_clash_and_global_sign_twin_impossibility
+#print axioms _root_.UniversalExponentialCRTPinningSignTwinOneWaveSqueezeAndCRTClash.wave64_mandatory_four_way_sharp_falsification
+
+/-!
+## 668. `WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit` (Phase 25 Wave 132 — `@descent-4` Milestone Wave 35: `100%` Pure Wall-1 Theory, `0` `Collatz/` Deps, `0` `ℂ`, `0` `MeasureTheory`, `0` Finite Tables: `[MT3 / MU3A / MV3A / MP3A]` Complete Entropic Ruzsa Calculus on `ZMod N` + All-`k` Plünnecke–Ruzsa & Fourier–Rényi-2 Bridge, Exact Conditional Fiber-Doubling Chain Rule & Quotient KL Telescoping, Exact Projective `q`-Adic Left–Right IFS & `k`-Step Garsia–Shannon Duality, `mod 3` `(4/3) log 2 - (5/9) log 5` Flatness Law, `3x + 1` vs `5x + 1` Permanent Deficit, & Exact `ZMod 9` `L^2`/`E_+`/`K` Blindness vs Strict `Δ_dbl` Separation)
+-/
+
+open scoped BigOperators in
+theorem verify668_wall_one_wave35_ruzsa_calculus_fiber_doubling_and_five_x_plus_one_deficit_raw :
+    (∀ (N : ℕ) [NeZero N] (μ ν ρ : ZMod N → ℝ),
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb μ →
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb ν →
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb ρ →
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa N μ ρ ≤
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa N μ ν +
+          _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa N ν ρ ∧
+      (1 / 2) * _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa N μ μ ≤
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub N μ ∧
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub N μ ≤
+        2 * _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa N μ μ) ∧
+    (∀ (q m L : ℕ) (h : m ≤ L) [NeZero (q ^ L)] [NeZero (q ^ m)] (μ : ZMod (q ^ L) → ℝ),
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb μ →
+      0 ≤ _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.fiberDoubDeficit q m L h μ ∧
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub (q ^ L) μ =
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub (q ^ m)
+          (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.projLawQ q m L h μ) +
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.fiberDoubDeficit q m L h μ) ∧
+    (∀ (q : ℕ) [NeZero q], 3 ≤ q → q % 2 = 1 → ∀ (v_min : ℕ) (p : ℝ), 0 < p → p < 1 → ∀ L : ℕ,
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.projLawQ q L (L + 1) (Nat.le_succ L)
+        (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min p (L + 1)) =
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min p L ∧
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condFiberEnt q L (L + 1) (Nat.le_succ L)
+        (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min p (L + 1)) =
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.finEnt
+          (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.geomFold p
+            (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrPeriodQ q (L + 1))) -
+          _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condBackStepEnt q v_min p L ∧
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condFiberEnt q L (L + 1) (Nat.le_succ L)
+        (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min p (L + 1)) <
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.geomH p) ∧
+    (∀ v_min : ℕ,
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa 3
+          (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV 3 v_min (1 / 2) 1)
+          (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV 3 v_min (1 / 2) 1) -
+          _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub 3
+            (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV 3 v_min (1 / 2) 1) =
+        (4 / 3 : ℝ) * Real.log 2 - (5 / 9 : ℝ) * Real.log 5 ∧
+      (3 / 100 : ℝ) < (4 / 3 : ℝ) * Real.log 2 - (5 / 9 : ℝ) * Real.log 5 ∧
+      (4 / 3 : ℝ) * Real.log 2 - (5 / 9 : ℝ) * Real.log 5 < (31 / 1000 : ℝ)) ∧
+    (∀ (q : ℕ) [NeZero q], 5 ≤ q → q % 2 = 1 → ∀ (v_min : ℕ) (L : ℕ), 1 ≤ L →
+      (223 / 1000 : ℝ) <
+        _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condFiberKL q (L - 1) L (Nat.sub_le L 1)
+          (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min (1 / 2) L) ∧
+      ∀ k : ℕ, 2 ≤ k →
+        (223 / 1000 : ℝ) * (L : ℝ) -
+          _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.klUnif (q ^ L)
+            (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convPowN (q ^ L) k
+              (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min (1 / 2) L)) <
+          ((k - 1 : ℕ) : ℝ) *
+            _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub (q ^ L)
+              (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV q v_min (1 / 2) L)) ∧
+    (∀ (N k : ℕ) [NeZero N], 1 ≤ k → ∀ (μ : ZMod N → ℝ),
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb μ →
+      _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.klUnif N μ ≤
+        ((k - 1 : ℕ) : ℝ) * _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub N μ +
+          Real.log (∑ ξ : ZMod N, (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.dftMagSqN N μ ξ) ^ k)) ∧
+    (let μ0 := _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV 3 0 (1 / 2) 2
+     let μ1 := _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV 3 1 (1 / 2) 2
+     _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.l2Mass 9 μ1 =
+       _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.l2Mass 9 μ0 ∧
+     _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.addEnergy 9 μ1 =
+       _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.addEnergy 9 μ0 ∧
+     _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.ruzsaK 9 μ1 =
+       _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.ruzsaK 9 μ0 ∧
+     _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entH 9
+       (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convAddN 9 μ1 μ1) =
+       _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entH 9
+         (_root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convAddN 9 μ0 μ0) ∧
+     (25 / 1000 : ℝ) <
+       _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub 9 μ1 -
+         _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub 9 μ0) :=
+  _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.wall_one_wave35_ruzsa_calculus_fiber_doubling_and_five_x_plus_one_deficit_master
+
+#print axioms verify668_wall_one_wave35_ruzsa_calculus_fiber_doubling_and_five_x_plus_one_deficit_raw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.IsProb
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.finEnt
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.pushLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.prodLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entH
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.klUnif
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.negLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convAddN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convSubN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.convPowN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entDoub
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entRuzsa
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.entropic_ruzsa_triangle_data_processing_and_k_fold_plunnecke_calculus
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.projHomQ
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.projLawQ
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condFiberEnt
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condFiberKL
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.fiberDoubDeficit
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.exact_conditional_fiber_doubling_chain_rule_and_quotient_kl_telescoping
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.geomH
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.geomFold
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.inv2Q
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrPeriodQ
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.qLiftMap
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrLawQV
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrJointStepLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condBackStepEnt
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.exact_projective_syr_walk_ifs_duality_mod3_flatness_and_five_x_plus_one_deficit
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.affStepQ
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrKStepLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.syrKStepJointLaw
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.condBackGarsiaEnt
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.dftCosN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.dftSinN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.dftMagSqN
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.l2Mass
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.addEnergy
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.ruzsaK
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.exact_k_step_garsia_fourier_renyi2_bridge_and_zmod9_entropic_separation
+#print axioms _root_.WallOneRuzsaEntropicCalculusConditionalFiberDoublingAndFiveXPlusOneDeficit.wall_one_wave35_ruzsa_calculus_fiber_doubling_and_five_x_plus_one_deficit_master
+
+/-!
+## 669. `ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine` (Phase 25 Wave 133 — `@setup-4` Pillar 3 Batch 36: `100%` Pure Theory, ZERO Finite Tables, ZERO `π_B`, ZERO `φ`, ZERO Calculus, ZERO `MeasureTheory`, ZERO `ℂ`: `[MV3B]` Unconditional Zero-Table Continuous-Ray `3x + 1` Exponential `L^q` Blowup ALL THE WAY TO `∀ γ ≤ 183/200 = 0.915` [`+0.075` Above KL 2003!] & Brand-New Universal `vTrunc5` Active-Orbit Collapse + Continuous-Ray `5x + 1` Super-Eigenvalue ALL THE WAY TO `∀ γ ≤ 53/100 = 0.530` [`+0.050` Above KL `5x + 1` `0.480`!])
+-/
+
+open scoped BigOperators in
+theorem verify669_zero_table_continuous_ray_ninety_one_five_and_fifty_three_raw :
+    ((∀ γ : ℝ, γ ≤ 183 / 200 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 6 ∧
+          ∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+            (∀ k : ℕ, L ≤ k →
+              (1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k).card : ℝ)) *
+                ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k,
+                  (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec k γ u) ^ (-s) ≤ C * (r⁻¹) ^ (k - L)) ∧
+            (∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q →
+              _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+              C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - L) ≤
+                _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+      (∀ γ : ℝ, γ ≤ 9 / 10 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 6 ∧
+          ∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+            ∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q →
+              _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+              C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - L) ≤
+                _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    ((∀ (L u : ℕ), 3 ≤ L →
+        u ∈ _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.Act5 L →
+        (∀ r < 5,
+          _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.dblDist5
+            (_root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.oddLift5 L u r) =
+          _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.liftDist5 L u) ∧
+        (∀ r < 5,
+          _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.hitLift5 L u r ∈
+            _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.Act5 L)) ∧
+      (∀ γ : ℝ, γ ≤ 1 / 2 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 3 ∧ ∃ lam : ℝ, 1 < lam ∧
+          ∃ z : ℕ → ℝ,
+            (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L, 0 < z u) ∧
+            ∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L,
+              lam * z u ≤
+                _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.bellmanOp5 L γ
+                  _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.geomMean5 z u) ∧
+      (∀ γ : ℝ, γ ≤ 53 / 100 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 4 ∧ ∃ lam : ℝ, 1 < lam ∧
+          ∃ z : ℕ → ℝ,
+            (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L, 0 < z u) ∧
+            ∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L,
+              lam * z u ≤
+                _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.bellmanOp5 L γ
+                  _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.geomMean5 z u) ∧
+      ¬ ∃ y : ℕ → ℝ,
+        (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 2, 0 < y u) ∧
+        (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 2,
+          y u ≤
+            _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.bellmanOp5 2 (3 / 5)
+              _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.geomMean5 y u)) :=
+  _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.zero_table_continuous_ray_ninety_one_five_and_fifty_three_master
+
+#print axioms verify669_zero_table_continuous_ray_ninety_one_five_and_fifty_three_raw
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.Act5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.dblDist5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.actGap5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.nextAct5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.liftDist5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.hitLift5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.targetFiber5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.vTrunc5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.zExt5
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.zero_table_continuous_ray_three_x_plus_one_ninety_one_five_blowup
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.zero_table_universal_vtrunc5_collapse_and_continuous_ray_five_x_plus_one_fifty_three
+#print axioms _root_.ZeroTableContinuousRayNinetyOneFiveThreeXPlusOneAndFiftyThreeFiveXPlusOneBellmanEngine.zero_table_continuous_ray_ninety_one_five_and_fifty_three_master
+
+/-!
+## 670. `UniversalZeroCensusGrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndSharpEisensteinUnbalancedCircuitKillsZeroPNT` (Phase 25 Wave 134 — `@density-4` Milestone Wave 50 / **Stage `670` & `78,300+` Milestone!**: `100%` Zero-Census Pure `ℕ/ℤ/ℚ`, `0` `Collatz/` Deps, `0` `ℝ`/`ℂ`/`MeasureTheory`: `[MW2A + MX2A]` Grand Unified All-Odd-Prime-`r` Cyclotomic Norm Annihilation [`AdjoinRoot (Polynomial.cyclotomic r ℚ)` + Unimodular Block-Triangularization + Leibniz Permanent] + General-`q` Pairwise Coprimality + Exact Sharp Gaussian `m < u + v` & Euclid Infinity + Exact Sharp Two-Branch Eisenstein `u + 2v / 2u + v` + Higher Odd-Order `r ∈ {7, 11, 13}` `3x ± 1` Kills [`p ∈ {29, 71, 23, 53}`], & Multi-System Falsification)
+-/
+
+theorem verify670_grand_unified_cyclotomic_norm_sharp_gaussian_eisenstein_raw :
+    (∀ {q m p u v : ℕ}, Nat.Prime p → 5 ≤ p → p = u ^ 2 + v ^ 2 → p ∣ (q ^ 2 + 4) →
+      m % 2 = 1 → m < u + v →
+      ∀ c : _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50 q m,
+        ¬ ((p : ℤ) ∣ c.w) → (2 : ZMod p) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod p) ^ (4 * (c.d - 1)) = 1 → ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ N : ℕ, ∃ q p : ℕ, q % 2 = 1 ∧ 3 ≤ q ∧ Nat.Prime p ∧ p % 4 = 1 ∧ N < p ∧ p ∣ (q ^ 2 + 4)) ∧
+    (∀ {q m p u v : ℕ}, Nat.Prime p → 5 ≤ p → 0 < v → v < u →
+      p = u ^ 2 + u * v + v ^ 2 → p ∣ (q ^ 2 + 2 * q + 4) →
+      (((m : ℤ) % 3 = ((u : ℤ) - v) % 3 ∧ m < u + 2 * v) ∨
+       ((m : ℤ) % 3 = ((v : ℤ) - u) % 3 ∧ m < 2 * u + v)) →
+      ∀ c : _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50 q m,
+        ¬ ((p : ℤ) ∣ c.w) → (2 : ZMod p) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod p) ^ (3 * (c.d - 1)) = 1 → ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {r q m p : ℕ}, Nat.Prime r → 3 ≤ r → Nat.Prime p → r < p →
+      p ∣ _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.cycGeomSumW50 q r → ¬ (r ∣ m) → m ^ (r - 1) < p →
+      ∀ c : _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50 q m,
+        ¬ ((p : ℤ) ∣ c.w) → (2 : ZMod p) ^ (c.d - 1) ≠ 1 →
+        (2 : ZMod p) ^ (r * (c.d - 1)) = 1 → ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {q r s : ℕ}, q % 2 = 1 → 3 ≤ q → Nat.Prime r → Nat.Prime s → r ≠ s →
+      Nat.Coprime
+        (_root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.cycGeomSumW50 q r)
+        (_root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.cycGeomSumW50 q s)) ∧
+    (∀ c : _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50 3 2,
+      ¬ ((23 : ℤ) ∣ c.w) → c.d % 11 ≠ 1 → ¬ ((23 : ℤ) ∣ c.denom)) ∧
+    (((25999 : ℤ) ∣ ((2 : ℤ) ^ 9293 - 5 ^ 8)) ∧ ((8431 : ℤ) ∣ ((2 : ℤ) ^ 7598 - 9 ^ 11))) :=
+  _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.master_capstone_grand_unified_cyclotomic_norm_sharp_gaussian_eisenstein_w50
+
+#print axioms verify670_grand_unified_cyclotomic_norm_sharp_gaussian_eisenstein_raw
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.nextIdxW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.modFinW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50.totalAscent
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.GeneralQEqualDescentCircuitZ2W50.denom
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.stepMultQW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.cycGeomSumW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.general_q_coset_sum_eq_zero_prime_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.prime_sum_two_sq_abs_sum_eq_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.universal_sharp_gaussian_unbalanced_m_circuit_kill_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.infinite_gaussian_odd_q_primes_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.headline_one_exact_sharp_gaussian_unbalanced_threshold_and_infinity_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.prime_eisenstein_norm_two_branch_weight_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.universal_sharp_eisenstein_two_branch_unbalanced_kill_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.headline_two_exact_sharp_eisenstein_two_branch_threshold_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.circulantMatrixW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.companionMatrixW50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.grand_unified_all_odd_prime_r_cyclotomic_norm_unbalanced_kill_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.cycGeomSum_coprime_of_primes_ne_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.headline_three_grand_unified_all_odd_prime_r_cyclotomic_norm_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.headline_four_higher_odd_order_three_x_unbalanced_kills_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.headline_five_mandatory_falsification_and_nonvacuity_w50
+#print axioms _root_.Collatz.GrandUnifiedAllPrimeCyclotomicNormSharpGaussianAndEisensteinKillsZeroPNT.master_capstone_grand_unified_cyclotomic_norm_sharp_gaussian_eisenstein_w50
+
+/-!
+## 671. `UniversalModTwentyFourCRTLowerBoundTowerBernoulliSlopeBarrierAndInfiniteTwoWaveSqueezeZeroPNT` (Phase 25 Wave 135 — `@cycles-4` Milestone Wave 65: `100%` Pure Theory, ONLY `2` Mathlib Tactic Imports, `0` `Collatz/` Deps, `0` `ℝ`, `0` `ZMod`: Complete 24-Class `mod 24` CRT Lower-Bound Tower + `t_j = 1` Rigidity & Trivial-Orbit Collapse, Pure-`ℕ` Bernoulli-Rational Per-Wave Slope Barriers [`41 b_j < 24 a_j`] + `[MY2 + MZ2]` All-`m` Weighted-Average Ceiling `4^{p+q} ≤ 3^p 5^q`, Infinite General-`(A_1, b_1)` & Critical-Band `2`-Wave Squeeze Eliminations + Complete `(d_0 - 1) + (d_1 - 1) ≤ 6` ALL-`(A_0, A_1)` Classification, & 4-Way Falsification)
+-/
+
+theorem verify671_mod24_crt_tower_bernoulli_slope_and_infinite_two_wave_squeeze_raw :
+    ((∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        ∀ j < m,
+          let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+          t j % 2 = 1 ∧ 1 ≤ t j) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → q % 2 = 1 → c % 2 = 1 → 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitMinus65 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        ∀ j < m, (((q - 2) * x j - c) / 2 ^ a j) % 2 = 1) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        (∃ j < m, x j = 1 ∨ (a j = 1 ∧ (x j + 1) / 2 ^ a j = 1)) →
+        ∀ i < m, x i = 1 ∧ a i = 1 ∧ d i = 2 ∧ (x i + 1) / 2 ^ a i = 1) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        ∀ j < m,
+          let t := fun i => (x i + 1) / 2 ^ a i
+          let r := _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.mod24CRTRes65
+                     ((d ((j + m - 1) % m) - 1) % 2) (a j % 2)
+                     (min (d j - 1) 3) (min (a ((j + 1) % m)) 2)
+          t j % 24 = r ∧ r ≤ t j) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        ∀ j < m,
+          let t := fun i => (x i + 1) / 2 ^ a i
+          (t j = 1 →
+            d j = 2 ∧ a ((j + 1) % m) = 1 ∧ a j % 2 = 1 ∧
+            (d ((j + m - 1) % m) - 1) % 2 = 1 ∧ t ((j + 1) % m) = (3 ^ a j + 1) / 4) ∧
+          ((∃ i < m, x i ≠ 1) → t j = 1 → 3 ≤ a j ∧ 7 ≤ t ((j + 1) % m)) ∧
+          ((3 ≤ d j ∨ 2 ≤ a ((j + 1) % m) ∨ a j % 2 = 0 ∨ (d ((j + m - 1) % m) - 1) % 2 = 0) →
+            3 ≤ t j) ∧
+          (d j = 2 ∧ 2 ≤ a ((j + 1) % m) → 5 ≤ t j) ∧
+          (d j = 3 ∧ (d ((j + m - 1) % m) - 1) % 2 = 0 → 15 ≤ t j) ∧
+          (4 ≤ d j ∧ (d ((j + m - 1) % m) - 1) % 2 = 1 → 17 ≤ t j) ∧
+          (d j = 2 ∧ 2 ≤ a ((j + 1) % m) ∧ a j % 2 = 0 ∧ (d ((j + m - 1) % m) - 1) % 2 = 1 →
+            23 ≤ t j)) ∧
+      (∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → q % 4 = 3 → c % 4 = 1 → 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 q c m x a d → (∀ i < m, 2 ≤ d i) →
+        ∀ j < m, 3 ≤ d j → a j % 2 = 1 →
+          (((q - 2) * x j + c) / 2 ^ a j) % 4 = 3 ∧ 3 ≤ ((q - 2) * x j + c) / 2 ^ a j)) ∧
+    ((∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 q c m x a d →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        ∃ j < m, 2 ^ (a j + (d j - 1)) * t j ≤ q ^ a j * t j + (2 ^ (d j - 1) - 1) * c) ∧
+      (∀ {q u v A0 : ℕ}, 3 ≤ q → 1 ≤ v → v ≤ 2 ^ A0 →
+        2 ^ A0 * q ^ v ≤ (2 ^ A0 - v) * 2 ^ (u + v) →
+        (∀ A ≥ A0, ∀ b ≥ 1, u * A ≤ v * b → q ^ A ≤ 2 ^ b * (2 ^ A - 1)) ∧
+        (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 q 1 m x a d →
+          (∀ i < m, 2 ≤ d i) → (∀ j < m, A0 ≤ a j ∧ u * a j ≤ v * (d j - 1)) → False)) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) → (∃ i < m, x i ≠ 1) →
+        (∃ j < m, 5 * (d j - 1) < 3 * a j) ∧
+        (∃ j < m, 17 * (d j - 1) < 10 * a j) ∧
+        (∃ j < m, 41 * (d j - 1) < 24 * a j)) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 5 1 m x a d →
+        (∀ i < m, 2 ≤ d i) → (∀ j < m, 4 ≤ a j ∧ 4 * a j ≤ 3 * (d j - 1)) → False) ∧
+      ((∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+          (∀ i < m, 2 ≤ d i) → (∃ i < m, x i ≠ 1) → (∀ j < m, d j ≤ 13) →
+          ∃ j < m, 2 ^ (a j + (d j - 1)) < 3 ^ a j) ∧
+       (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+          (∀ j < m, a j ≤ 3 ∧ 3 ≤ d j) → False) ∧
+       (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 m x a d →
+          (∀ i < m, 2 ≤ d i) → (∀ j < m, a j ≤ 2) →
+          let p := _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.sumPref65 (fun j => if 3 ≤ d j then 1 else 0) m
+          let q := _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.sumPref65 (fun j => if d j = 2 ∧ a j = 2 then 1 else 0) m
+          4 ^ (p + q) ≤ 3 ^ p * 5 ^ q) ∧
+       (∀ {x a d : ℕ → ℕ},
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 1 x a d →
+          3 ≤ d 0 → d 0 ≤ 13 → False))) ∧
+    ((∀ {q c : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ c →
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 q c 2 x a d →
+        2 ≤ d 0 → 2 ≤ d 1 →
+        let K := a 0 + a 1
+        let S := K + (d 0 - 1) + (d 1 - 1)
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        q ^ K < 2 ^ S ∧
+        (2 ^ S - q ^ K) * t 0 =
+          ((q ^ a 1 + 2 ^ (a 1 + (d 1 - 1)) - 2 ^ a 1) * 2 ^ (d 0 - 1) - q ^ a 1) * c ∧
+        (2 ^ S - q ^ K) * t 1 =
+          ((q ^ a 0 + 2 ^ (a 0 + (d 0 - 1)) - 2 ^ a 0) * 2 ^ (d 1 - 1) - q ^ a 0) * c ∧
+          (∀ r0 r1, r0 ≤ t 0 → r1 ≤ t 1 →
+            (2 ^ S - q ^ K) * r0 ≤
+              ((q ^ a 1 + 2 ^ (a 1 + (d 1 - 1)) - 2 ^ a 1) * 2 ^ (d 0 - 1) - q ^ a 1) * c ∧
+            (2 ^ S - q ^ K) * r1 ≤
+              ((q ^ a 0 + 2 ^ (a 0 + (d 0 - 1)) - 2 ^ a 0) * 2 ^ (d 1 - 1) - q ^ a 0) * c) ∧
+          (c = 1 →
+            2 * (q ^ a 1 + 2 ^ (a 1 + (d 1 - 1)) - 2 ^ a 1) ≤ 2 ^ (a 0 + a 1 + (d 1 - 1)) →
+            q ^ K < 2 ^ (K + (d 0 - 1) + (d 1 - 1) - 1) → False)) ∧
+      ((∀ {x a d : ℕ → ℕ},
+          _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 2 x a d → 2 ≤ d 0 →
+          a 1 = 1 → d 1 = 2 → (∃ i < 2, x i ≠ 1) →
+          let t0 := (x 0 + 1) / 2 ^ a 0
+          (2 ^ (a 0 + (d 0 - 1) + 2) - 3 ^ (a 0 + 1)) * t0 = 5 * 2 ^ (d 0 - 1) - 3 ∧
+          5 ≤ t0 ∧ (a 0 % 2 = 1 → 7 ≤ t0) ∧
+          2 ^ (d 0 - 1) * (2 ^ (a 0 + 2) - 1) < 3 ^ (a 0 + 1) ∧
+          3 ^ (a 0 + 1) < 2 ^ (d 0 - 1) * 2 ^ (a 0 + 2) ∧
+          t0 < _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.crtMod65 3 a d 2 0 0 ∧
+          (3 ^ (a 0 + 1) < 2 ^ (a 0 + d 0) → False) ∧
+          (d 0 ≤ 9 → False)) ∧
+       (∀ A0 b1 b2, 1 ≤ A0 → 1 ≤ b1 → 1 ≤ b2 →
+          2 ^ b1 * (2 ^ (A0 + 2) - 1) < 3 ^ (A0 + 1) → 3 ^ (A0 + 1) < 2 ^ b1 * 2 ^ (A0 + 2) →
+          2 ^ b2 * (2 ^ (A0 + 2) - 1) < 3 ^ (A0 + 1) → 3 ^ (A0 + 1) < 2 ^ b2 * 2 ^ (A0 + 2) →
+          b1 = b2)) ∧
+      (∀ {x a d : ℕ → ℕ},
+        _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65 3 1 2 x a d → 2 ≤ d 0 → 2 ≤ d 1 →
+        (d 0 - 1) + (d 1 - 1) ≤ 6 →
+        a 0 = 1 ∧ a 1 = 1 ∧ d 0 = 2 ∧ d 1 = 2 ∧ x 0 = 1 ∧ x 1 = 1)) :=
+  ⟨_root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_three_x_plus_one_mod24_crt_tower_t1_rigidity_and_trivial_orbit_collapse,
+   _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_pigeonhole_local_squeeze_bernoulli_slope_barrier_and_all_m_contraction_kills,
+   _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_two_wave_direct_sum_squeeze_infinite_critical_band_and_small_descent_classification⟩
+
+#print axioms verify671_mod24_crt_tower_bernoulli_slope_and_infinite_two_wave_squeeze_raw
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitPlus65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.HetWaveCircuitMinus65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.sumPref65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.prodPref65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.crtMod65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.mod24CRTRes65
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_three_x_plus_one_mod24_crt_tower_t1_rigidity_and_trivial_orbit_collapse
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_pigeonhole_local_squeeze_bernoulli_slope_barrier_and_all_m_contraction_kills
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.universal_two_wave_direct_sum_squeeze_infinite_critical_band_and_small_descent_classification
+#print axioms _root_.Collatz.UniversalModTwentyFourCRTLowerBoundBernoulliSlopeAndInfiniteTwoWaveSqueeze.wave65_mandatory_four_way_sharp_falsification
+
+/-!
+## 672. `UniversalUncappedMasterSurplusDensityCeilingsGeneralQMultiTierAndInfiniteThreeWaveDirectSumCollapseZeroPNT` (Phase 25 Wave 136 — `@cycles-4` Milestone Wave 66: `100%` Pure Theory, ONLY `2` Mathlib Tactic Imports, `0` `Collatz/` Deps, `0` `ℝ`, `0` `ZMod`: `[NA2A]` Grand Unified 3-Line Master Surplus Law + `t_j ≥ 3`-Sharpened Uncapped `57.14%` (`4/7`) Ceiling `12^p · 48^q ≤ 7^p · 97^q` + `4×`-Expanding Multi-Tier `56.25%` Ceiling, Universal ALL-Odd-`q ≥ 3` Uncapped `76.19%` Ceiling & Sharp `5x + 1`/`7x + 1` Local-Factor Kills, `[MY2 + MZ2]` Universal `∀ m ≥ 1` Direct-Sum CRT–RHS Clash & Infinite Parametric `3`-Wave Critical-Band Squeeze + ALL-`A_0` Kill `d_0 ∈ {2..9}`, & 4-Way Falsification)
+-/
+
+theorem verify672_uncapped_master_surplus_general_q_and_infinite_three_wave_collapse_raw :
+    ((∀ {q R M T A_min A b t : ℕ}, 1 ≤ M → 1 ≤ T → A_min ≤ A → T ≤ t →
+        M * q ^ A ≤ R * 2 ^ (A + b) →
+        (2 ^ A_min * M * T) * (q ^ A * t + (2 ^ b - 1)) <
+          (2 ^ A_min * R * T + M) * (2 ^ (A + b) * t)) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        (∀ j < m, 3 ^ a j ≤ 2 * 2 ^ (a j + (d j - 1))) →
+        let p := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                   (fun j => if 2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let q := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                   (fun j => if ¬ (3 ^ a j ≤ 2 ^ (d j - 1) * (2 ^ a j - 1)) ∧ ¬ (a j = 1 ∧ d j = 2) then 1 else 0) m
+        4 ^ p * 16 ^ q ≤ 3 ^ p * 33 ^ q ∧
+        12 ^ p * 48 ^ q ≤ 7 ^ p * 97 ^ q) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 3 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        (∀ j < m, 3 ^ a j ≤ 4 * 2 ^ (a j + (d j - 1))) →
+        let p2 := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                    (fun j => if 4 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let q2 := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                    (fun j => if ¬ (3 ^ a j ≤ 2 ^ (d j - 1) * (2 ^ a j - 1)) ∧ ¬ (a j = 1 ∧ d j = 2) then 1 else 0) m
+        3 ^ p2 * 32 ^ q2 ≤ 129 ^ q2)) ∧
+    ((∀ {q m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 q 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        (∀ j < m, q ^ a j ≤ 2 * 2 ^ (a j + (d j - 1))) →
+        let pq := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                    (fun j => if 4 * q ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let qq := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+                    (fun j => if ¬ (q ^ a j ≤ 2 ^ (d j - 1) * (2 ^ a j - 1)) then 1 else 0) m
+        4 ^ pq * 2 ^ qq ≤ 3 ^ pq * 5 ^ qq) ∧
+      (∀ {q m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 q 1 m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        (∀ j < m, 2 * q ^ a j ≤ 2 ^ (a j + (d j - 1))) → False) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 5 1 m x a d →
+        (∀ j < m, a j ≤ 4 ∧ a j + 2 ≤ d j - 1) → False) ∧
+      (∀ {m : ℕ} {x a d : ℕ → ℕ}, 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 7 1 m x a d →
+        (∀ j < m, (a j = 1 ∧ 3 ≤ d j - 1) ∨ (a j = 2 ∧ 5 ≤ d j - 1) ∨
+          (a j = 3 ∧ 6 ≤ d j - 1) ∨ (a j = 4 ∧ 8 ≤ d j - 1)) → False)) ∧
+    ((∀ {q c m : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q → 1 ≤ c → 1 ≤ m →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 q c m x a d →
+        (∀ i < m, 2 ≤ d i) →
+        let K := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66 a m
+        let S := _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66 (fun j => a j + (d j - 1)) m
+        let t0 := ((q - 2) * x 0 + c) / 2 ^ a 0
+        q ^ K < 2 ^ S ∧
+        (2 ^ S - q ^ K) * t0 =
+          _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.carryPrefix66 q c m a d m ∧
+        (∀ r0 ≤ t0,
+          (2 ^ S - q ^ K) * r0 ≤
+            _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.carryPrefix66 q c m a d m)) ∧
+      (∀ {q : ℕ} {x a d : ℕ → ℕ}, 3 ≤ q →
+        _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 q 1 3 x a d →
+        2 ≤ d 0 → 2 ≤ d 1 → 2 ≤ d 2 →
+        let K := a 0 + a 1 + a 2
+        let S := K + (d 0 - 1) + (d 1 - 1) + (d 2 - 1)
+        let t0 := ((q - 2) * x 0 + 1) / 2 ^ a 0
+        let C3 := q ^ (a 1 + a 2) + 2 ^ a 1 * q ^ a 2 * (2 ^ (d 1 - 1) - 1) +
+          2 ^ (a 1 + (d 1 - 1) + a 2) * (2 ^ (d 2 - 1) - 1)
+        (2 ^ S - q ^ K) * t0 = C3 * 2 ^ (d 0 - 1) - q ^ (a 1 + a 2) ∧
+        (2 * C3 ≤ 2 ^ (a 0 + a 1 + a 2 + (d 1 - 1) + (d 2 - 1)) →
+          q ^ K < 2 ^ (S - 1) → False)) ∧
+      ((∀ {x a d : ℕ → ℕ},
+          _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66 3 1 3 x a d → 2 ≤ d 0 →
+          a 1 = 1 → a 2 = 1 → d 1 = 2 → d 2 = 2 → (∃ i < 3, x i ≠ 1) →
+          let t0 := (x 0 + 1) / 2 ^ a 0
+          (2 ^ (a 0 + (d 0 - 1) + 4) - 3 ^ (a 0 + 2)) * t0 = 23 * 2 ^ (d 0 - 1) - 9 ∧
+          3 ≤ d 0 ∧ 5 ≤ t0 ∧ (a 0 % 2 = 1 → 7 ≤ t0) ∧
+          5 * (2 ^ (a 0 + (d 0 - 1) + 4) - 3 ^ (a 0 + 2)) < 23 * 2 ^ (d 0 - 1) ∧
+          (3 ^ (a 0 + 2) < 2 ^ (a 0 + d 0 + 2) → False) ∧
+          (d 0 ≤ 9 → False)) ∧
+       (∀ A0 b1 b2, 1 ≤ A0 → 1 ≤ b1 → 1 ≤ b2 →
+          3 ^ (A0 + 2) < 2 ^ (A0 + b1 + 4) → 5 * (2 ^ (A0 + b1 + 4) - 3 ^ (A0 + 2)) < 23 * 2 ^ b1 →
+          3 ^ (A0 + 2) < 2 ^ (A0 + b2 + 4) → 5 * (2 ^ (A0 + b2 + 4) - 3 ^ (A0 + 2)) < 23 * 2 ^ b2 →
+          b1 = b2))) :=
+  ⟨_root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_three_line_master_surplus_law_and_sharpened_uncapped_three_x_plus_one_ceilings,
+   _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_all_odd_q_uncapped_multi_tier_surplus_and_local_factor_ceilings,
+   _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_all_m_direct_sum_crt_rhs_clash_and_infinite_three_wave_window_collapse⟩
+
+#print axioms verify672_uncapped_master_surplus_general_q_and_infinite_three_wave_collapse_raw
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.HetWaveCircuitPlus66
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.sumPref66
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.prodPref66
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.carryPrefix66
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_three_line_master_surplus_law_and_sharpened_uncapped_three_x_plus_one_ceilings
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_all_odd_q_uncapped_multi_tier_surplus_and_local_factor_ceilings
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.universal_all_m_direct_sum_crt_rhs_clash_and_infinite_three_wave_window_collapse
+#print axioms _root_.Collatz.UniversalUncappedMasterSurplusGeneralQMultiTierAndInfiniteThreeWaveCollapse.wave66_mandatory_four_way_sharp_falsification
+
+/-!
+## 673. `UniversalZeroCensusUnequalAndFullSubgroupMixedDescentCyclotomicNormAndRationalGramHadamardKillsZeroPNT`
+-/
+
+open scoped BigOperators in
+theorem verify673_unequal_and_full_subgroup_mixed_descent_cyclotomic_norm_raw :
+    (∀ {q m p : ℕ}, Nat.Prime p → 3 ≤ p →
+      ∀ c : _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51 q m,
+      ¬ ((p : ℤ) ∣ c.w) → (p : ℤ) ∣ c.denom →
+      (Finset.univ.filter fun j : Fin m => (2 : ZMod p) ^ (c.d j - 1) ≠ 1).card ≠ 1) ∧
+    (∀ {q m p u v : ℕ}, Nat.Prime p → 5 ≤ p → p = u ^ 2 + v ^ 2 → p ∣ (q ^ 2 + 4) →
+      ∀ (c : _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51 q m) (e : Fin m → Fin 4),
+      (∀ j : Fin m, (2 : ZMod p) ^ (c.d j - 1) = ((q : ZMod p) * (2 : ZMod p)⁻¹) ^ (e j).val) →
+      ¬ ((p : ℤ) ∣ c.w) →
+      (Finset.univ.filter fun j : Fin m => (e j).val = 1 ∨ (e j).val = 3).card % 2 = 1 →
+      (((Finset.univ.filter fun j : Fin m => (e j).val = 1 ∨ (e j).val = 3).card +
+          (Finset.univ.filter fun j : Fin m => (e j).val = 2).card) ^ 2 +
+          (Finset.univ.filter fun j : Fin m => (e j).val = 2).card ^ 2 < p ∨
+        (Finset.univ.filter fun j : Fin m => (e j).val = 1 ∨ (e j).val = 3).card +
+          2 * (Finset.univ.filter fun j : Fin m => (e j).val = 2).card < u + v) →
+      ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {q m p : ℕ}, Nat.Prime p → 5 ≤ p → p ∣ (q ^ 2 + 2 * q + 4) →
+      ∀ (c : _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51 q m) (e : Fin m → Fin 3),
+      (∀ j : Fin m, (2 : ZMod p) ^ (c.d j - 1) = ((q : ZMod p) * (2 : ZMod p)⁻¹) ^ (e j).val) →
+      ¬ ((p : ℤ) ∣ c.w) →
+      ¬ ((3 : ℤ) ∣
+        (((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) -
+          ((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ))) →
+      3 * (((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) +
+            ((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ)) ^ 2 +
+        (((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) -
+          ((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ)) ^ 2 < 4 * (p : ℤ) →
+      ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {q m p : ℕ}, Nat.Prime p → 11 ≤ p →
+      p ∣ _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.cycGeomSumW51 q 5 →
+      ∀ (c : _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51 q m) (e : Fin m → Fin 5),
+      (∀ j : Fin m, (2 : ZMod p) ^ (c.d j - 1) = ((q : ZMod p) * (2 : ZMod p)⁻¹) ^ (e j).val) →
+      ¬ ((p : ℤ) ∣ c.w) →
+      ¬ ((5 : ℤ) ∣
+        ((((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) -
+            ((Finset.univ.filter fun j : Fin m => (e j).val = 4).card : ℤ)) +
+          2 * (((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ) -
+            ((Finset.univ.filter fun j : Fin m => (e j).val = 3).card : ℤ)))) →
+      (5 * ((((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) +
+              ((Finset.univ.filter fun j : Fin m => (e j).val = 4).card : ℤ)) +
+            2 * (((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ) +
+              ((Finset.univ.filter fun j : Fin m => (e j).val = 3).card : ℤ))) ^ 2 +
+        3 * ((((Finset.univ.filter fun j : Fin m => (e j).val = 1).card : ℤ) -
+              ((Finset.univ.filter fun j : Fin m => (e j).val = 4).card : ℤ)) +
+            2 * (((Finset.univ.filter fun j : Fin m => (e j).val = 2).card : ℤ) -
+              ((Finset.univ.filter fun j : Fin m => (e j).val = 3).card : ℤ))) ^ 2) ^ 2 <
+        64 * (p : ℤ) →
+      ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {r q m p : ℕ}, Nat.Prime r → 3 ≤ r → Nat.Prime p → r < p →
+      p ∣ _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.cycGeomSumW51 q r →
+      ∀ (c : _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51 q m) (e : Fin m → Fin r),
+      (∀ j : Fin m, (2 : ZMod p) ^ (c.d j - 1) = ((q : ZMod p) * (2 : ZMod p)⁻¹) ^ (e j).val) →
+      ¬ ((p : ℤ) ∣ c.w) →
+      ¬ ((r : ℤ) ∣ (∑ j : Fin m, _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51 r (e j))) →
+      ((∑ j : Fin m, |_root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51 r (e j)|) ^ r <
+          |∑ j : Fin m, _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51 r (e j)| * (p : ℤ) ∨
+        ((r : ℤ) * (∑ j : Fin m, |_root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51 r (e j)|) ^ 2 +
+          ((r - 2 : ℕ) : ℤ) * (∑ j : Fin m, _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51 r (e j)) ^ 2) ^ (r - 1) <
+          2 ^ (r - 1) * (r : ℤ) ^ (r - 2) * (p : ℤ) ^ 2) →
+      ¬ ((p : ℤ) ∣ c.denom)) ∧
+    (∀ {r n : ℕ} (v : Fin n → Fin r → ℚ),
+      0 ≤ (_root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.gramMatrixW51 v).det ∧
+      (_root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.gramMatrixW51 v).det ≤ ∏ i : Fin n, ∑ k : Fin r, (v i k) ^ 2) ∧
+    (((19 : ℤ) ∣ ((2 : ℤ) ^ 21 - 3 ^ 3)) ∧ ((25999 : ℤ) ∣ ((2 : ℤ) ^ 5573 - 5 ^ 2))) :=
+  _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.master_capstone_unequal_and_full_subgroup_mixed_descent_cyclotomic_norm_w51
+
+#print axioms verify673_unequal_and_full_subgroup_mixed_descent_cyclotomic_norm_raw
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.cycGeomSumW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.nextIdxW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.modFinW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51.totalK
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51.totalS
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.GeneralQCircuitZ2W51.denom
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.stepMultUnequalW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.general_q_unequal_descent_weighted_coset_sum_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_one_universal_single_defect_and_active_subset_reduction_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.gaussian_mixed_norm_sq_bound_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.universal_full_four_way_mixed_gaussian_kill_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_two_full_four_way_mixed_gaussian_annihilation_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.signed_sum_sq_le_half_M_sq_add_W_sq_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.signed_eisenstein_norm_sharp_bound_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.universal_full_three_way_mixed_eisenstein_kill_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_three_full_three_way_mixed_eisenstein_annihilation_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.universal_full_five_way_mixed_pentagonal_kill_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_four_full_five_way_mixed_pentagonal_annihilation_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.gramMatrixW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.rational_gram_hadamard_ineq_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.signedCirculantW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.signedCompanionW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.signed_companion_det_dual_bounds_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.symSignedWeightW51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.grand_unified_all_odd_prime_r_full_subgroup_mixed_descent_kill_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_five_grand_unified_all_odd_prime_r_mixed_descent_and_gram_hadamard_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.headline_six_mandatory_unequal_descent_falsification_and_nonvacuity_w51
+#print axioms _root_.Collatz.UnequalAndMixedDescentCyclotomicNormZeroPNT.master_capstone_unequal_and_full_subgroup_mixed_descent_cyclotomic_norm_w51
+
+/-!
+## 674. `WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63`
+-/
+
+open scoped BigOperators in
+theorem verify674_wall_one_chi_sq_cond_lagrange_drop_doob_h_and_barriers_63_64_raw :
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ),
+      0 ≤ _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.hellSqCond3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.hellSqCond3 p v_min L ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 p v_min L ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 p v_min (L + 1) ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min (L + 1) ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.hellSqCond3 p v_min (L + 1) ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.hellSqCond3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min L -
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min (L + 1) =
+        (1 / (3 ^ (L + 1) : ℝ)) * ∑ x : ZMod (3 ^ (L + 1)),
+          _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.syrDens3 p v_min (L + 1) x *
+            ((1 / 3 : ℝ) * ∑ s : Fin 3,
+              _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.mlVar p v_min L
+                (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.condRatio3 p v_min L)
+                (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.lift3 (L + 1) x s))) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ) (g : ZMod (3 ^ (L + 1)) → ℝ)
+        (z : ZMod (3 ^ (L + 2)) → ℝ),
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.innerL p v_min (L + 1)
+        (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyML p v_min L g) z =
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.innerL p v_min L g
+          (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyMLAdj p v_min L z) ∧
+      (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InWaveletSpace L g →
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InDoublingWaveletSpace v_min (L + 1)
+          (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyML p v_min L g))) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min : ℕ) (ε : ℝ), 0 < ε → ∃ L0 : ℕ, ∀ L : ℕ, L0 ≤ L →
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InWaveletSpace L
+        (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L) ∧
+      (∀ y : ZMod (3 ^ (L + 1)),
+        |_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L y| ≤ 1 ∧
+        |_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L y| ≤
+          2 * Real.sqrt (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.normSqL p v_min L
+            (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L))) ∧
+      (1 - ε) * _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.normSqL p v_min L
+        (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L) ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.normSqL p v_min (L + 1)
+          (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyML p v_min L
+            (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave L))) ∧
+    (∀ (p : ℝ), 1 / 3 < p → p < 1 → ∀ (v_min L : ℕ),
+      ((3 * p - 1) ^ 2 / 3) * p ^ L ≤
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min L) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ),
+      0 ≤ _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.amgmDeficit3 p v_min L ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.amgmDeficit3 p v_min L ≤
+        2 * _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 p v_min L) ∧
+    (¬ _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InDoublingSpace 1 2
+        (_root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave 2) ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 (1 / 2) 1 1 = 2 / 7 ∧
+      _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3 (1 / 2) 0 1 = 2 / 7 ∧
+      (25 / 1000 : ℝ) <
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 (1 / 2) 1 1 -
+        _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3 (1 / 2) 0 1) :=
+  _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.wall_one_wave36_chi_sq_cond_lagrange_drop_doob_h_and_barriers_63_64_master
+
+#print axioms verify674_wall_one_chi_sq_cond_lagrange_drop_doob_h_and_barriers_63_64_raw
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.proj3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.proj3Step
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.inv2_3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.qLift3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.phi3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4Iter
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4Inv
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4InvIter
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.v0Mod3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.syrFixedPt
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.res4
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.syrDens3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.syrProb3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.condRatio3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.physWavelet3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4Iter_zero_bijective
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.aff4CycleEquiv
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycleIdx
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.lift3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.shannonEnt3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaL3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.condFDiv3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.chiSqCond3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.hellSqCond3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.condFDiv3Stratum1
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.condFDiv3Stratum2
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.pure_algebra_f_divergence_sandwich_stratum_law_and_stage647_reduction
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.innerL
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.normSqL
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InWaveletSpace
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.res4Inv
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyML
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyMLAdj
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.mlWeight
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.mlVar
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.applyMLIter
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.scale_shifting_doob_h_operator_adjoint_unified_dpi_and_lagrange_drop
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.cycWave
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.deltaWavelet
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.evenWaveletMod3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InDoublingSpace
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.InDoublingWaveletSpace
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.PeakIsolatedAtFixedPt
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.formal_barriers_63_64_and_invariant_doubling_wavelet_subspace
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.fiberGM3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.amgmDeficit3
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.wall_one_amgm_chi_sq_bridge_and_zmod9_chi_sq_vs_delta_separation
+#print axioms _root_.WallOneConditionalChiSqLagrangeDropDoobHOperatorAndBarrier63.wall_one_wave36_chi_sq_cond_lagrange_drop_doob_h_and_barriers_63_64_master
+
+/-!
+## 675. `UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapseZeroPNT`
+-/
+
+theorem verify675_mod72_216_432_crt_tower_sub_fifty_percent_ceilings_and_all_m_collapse_raw :
+    ((∀ q m : ℕ, 3 ≤ q → q % 2 = 1 → 1 ≤ m →
+        ∀ x a d : ℕ → ℕ,
+          _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 q 1 m x a d →
+          (∀ j < m, 2 ≤ d j) → ∀ j < m,
+            (((q - 2) * x j + 1) / 2 ^ a j) % 8 =
+              _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod8CRTResQ67 q (a j) (d j - 1) (a ((j + 1) % m))) ∧
+      (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → ∀ j < m,
+          (d j - 1 = 2 → 5 ≤ (x j + 1) / 2 ^ a j) ∧
+          (d j - 1 = 1 → 2 ≤ a ((j + 1) % m) → 5 ≤ (x j + 1) / 2 ^ a j) ∧
+          (a j = 1 → d j - 1 = 3 → (∃ k < m, x k ≠ 1) →
+            ((x j + 1) / 2 ^ a j) % 16 = 3 ∧ 19 ≤ (x j + 1) / 2 ^ a j)) ∧
+      (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → ∀ j < m,
+          let p := (j + m - 1) % m
+          let nxt := (j + 1) % m
+          let tj := (x j + 1) / 2 ^ a j
+          (2 ≤ a p →
+            tj % 72 = _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod72CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ∧
+            _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod72CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ≤ tj) ∧
+          (3 ≤ a p →
+            tj % 216 = _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod216CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ∧
+            _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod216CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ≤ tj) ∧
+          (3 ≤ a p → 3 ≤ (d j - 1) + a nxt →
+            tj % 432 = _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod432CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ∧
+            _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod432CRTRes67 (d p - 1) (a j) (d j - 1) (a nxt) ≤ tj)) ∧
+      ((∀ r < 72, r % 2 = 1 →
+          ∃ bp aj bj an, 1 ≤ bp ∧ 1 ≤ aj ∧ 1 ≤ bj ∧ 1 ≤ an ∧
+            _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod72CRTRes67 bp aj bj an = r) ∧
+       (∀ r < 216, r % 2 = 1 →
+          ∃ bp aj bj an, 1 ≤ bp ∧ 1 ≤ aj ∧ 1 ≤ bj ∧ 1 ≤ an ∧
+            _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod216CRTRes67 bp aj bj an = r) ∧
+       _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod72CRTRes67 1 2 1 2 = 71 ∧
+       _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod216CRTRes67 1 8 1 2 = 215 ∧
+       _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod432CRTRes67 1 8 1 3 = 431) ∧
+      ((∀ r, 1 ≤ r → ∀ n, 3 ^ r ∣ (2 ^ n - 1) → 2 * 3 ^ (r - 1) ∣ n) ∧
+       (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+         _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 m x a d →
+         (∀ j < m, 2 ≤ d j) → ∀ r, 1 ≤ r → ∀ j < m,
+           let p := (j + m - 1) % m
+           let nxt := (j + 1) % m
+           r ≤ a p → d p = 2 → (x j + 1) / 2 ^ a j = 1 →
+             2 * 3 ^ (r - 1) ∣ (a j + 1) ∧ 2 * 3 ^ (r - 1) - 1 ≤ a j ∧
+               4 * ((x nxt + 1) / 2 ^ a nxt) = 3 ^ a j + 1))) ∧
+    (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+      _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 m x a d →
+      (∀ j < m, 2 ≤ d j) → (∃ k < m, x k ≠ 1) →
+      (∀ j < m, 3 ^ a j ≤ 2 * 2 ^ (a j + (d j - 1))) →
+      let gpp := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.sumPref67
+        (fun j => if 4 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+      let gp := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.sumPref67
+        (fun j => if ¬ (4 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) ∧ 2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+      let g0 := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.sumPref67
+        (fun j => if ¬ (4 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) ∧ ¬ (2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) ∧ 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+      let gm := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.sumPref67
+        (fun j => if ¬ (4 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) ∧ ¬ (2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) ∧ ¬ (3 ^ a j ≤ 2 ^ (a j + (d j - 1))) then 1 else 0) m
+      (gpp + gp + g0 + gm = m ∧
+       192 ^ m < 49 ^ gpp * 97 ^ gp * 193 ^ g0 * 385 ^ gm) ∧
+      (g0 = 0 → 192 ^ (gpp + gp + gm) < 97 ^ (gpp + gp) * 385 ^ gm) ∧
+      (gp = 0 → g0 = 0 → 192 ^ (gpp + gm) < 49 ^ gpp * 385 ^ gm) ∧
+      (gm = 0 → 192 ^ m < 49 ^ gpp * 97 ^ gp * 193 ^ g0)) ∧
+    ((∀ q m : ℕ, 3 ≤ q → 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 q 1 m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let K' := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailSum67 a (m - 1)
+        let B' := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailSum67 (fun j => d j - 1) (m - 1)
+        let b0 := d 0 - 1
+        let K := a 0 + K'
+        let S := a 0 + K' + b0 + B'
+        let Cm := _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailCarryConst67 q m a d (m - 1)
+        let t0 := ((q - 2) * x 0 + 1) / 2 ^ a 0
+        q ^ K' ≤ Cm ∧ q ^ K < 2 ^ S ∧
+        (2 ^ S - q ^ K) * t0 = Cm * 2 ^ b0 - q ^ K' ∧
+        (2 * Cm ≤ 2 ^ (a 0 + K' + B') * t0 →
+          2 ^ (S - 1) < q ^ K ∧ (2 ^ S - q ^ K) * t0 < Cm * 2 ^ b0 ∧
+          (∀ b', 2 ^ (a 0 + K' + b' + B' - 1) < q ^ K → q ^ K < 2 ^ (a 0 + K' + b' + B') →
+            b' = b0))) ∧
+      (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → (∀ j, 1 ≤ j → j < m → a j = 1 ∧ d j = 2) →
+        let b0 := d 0 - 1
+        let t0 := (x 0 + 1) / 2 ^ a 0
+        (3 ^ (m - 1) ≤ 2 * 4 ^ (m - 1) ∧
+         (2 ^ (a 0 + b0 + 2 * (m - 1)) - 3 ^ (a 0 + m - 1)) * t0 =
+           (2 * 4 ^ (m - 1) - 3 ^ (m - 1)) * 2 ^ b0 - 3 ^ (m - 1)) ∧
+        (a 0 = 1 → b0 = 1 ∧ t0 = 1 ∧ ∀ k < m, x k = 1) ∧
+        ((∃ k < m, x k ≠ 1) →
+          2 ≤ a 0 ∧
+          2 ^ (a 0 + b0 + 2 * (m - 1) - 1) < 3 ^ (a 0 + m - 1) ∧
+          3 ^ (a 0 + m - 1) < 2 ^ (a 0 + b0 + 2 * (m - 1))) ∧
+        (b0 = 1 →
+          (2 ^ (a 0 + 2 * m - 1) - 3 ^ (a 0 + m - 1)) * t0 = 4 ^ m - 3 ^ m) ∧
+        (b0 = 2 →
+          5 ≤ t0 ∧
+          5 * (2 ^ (a 0 + 2 * m) - 3 ^ (a 0 + m - 1)) < 2 * 4 ^ m - 5 * 3 ^ (m - 1))) ∧
+      (∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67 3 1 3 x a d →
+        (∀ j < 3, 2 ≤ d j) →
+        (a 1 = 1 ∨ a 1 = 2) → (a 2 = 1 ∨ a 2 = 2) →
+        (d 1 - 1 = 1 ∨ d 1 - 1 = 2) → (d 2 - 1 = 1 ∨ d 2 - 1 = 2) →
+        3 ≤ a 0 →
+        let K := a 0 + a 1 + a 2
+        let S := a 0 + a 1 + a 2 + (d 0 - 1) + (d 1 - 1) + (d 2 - 1)
+        2 ^ (S - 1) < 3 ^ K ∧ 3 ^ K < 2 ^ S)) :=
+  ⟨_root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_automatic_mod_seventy_two_two_sixteen_four_thirty_two_crt_tower_and_lte_rigidity,
+   _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_four_tier_uncapped_master_inequality_and_sub_fifty_percent_density_ceilings,
+   _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_all_m_direct_sum_window_collapse_and_critical_band_complete_elimination⟩
+
+#print axioms verify675_mod72_216_432_crt_tower_sub_fifty_percent_ceilings_and_all_m_collapse_raw
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.HetWaveCircuitPlus67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.sumPref67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.prodPref67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.carryPrefix67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailSum67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailExp67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.tailCarryConst67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod8CRTResQ67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod16CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod9CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod27CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod72CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod216CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.mod432CRTRes67
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_automatic_mod_seventy_two_two_sixteen_four_thirty_two_crt_tower_and_lte_rigidity
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_four_tier_uncapped_master_inequality_and_sub_fifty_percent_density_ceilings
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.universal_all_m_direct_sum_window_collapse_and_critical_band_complete_elimination
+#print axioms _root_.Collatz.UniversalModSeventyTwoTwoSixteenCRTTowerFourTierSubFiftyPercentCeilingsAndAllMWindowCollapse.wave67_mandatory_four_way_sharp_falsification
+
+/-!
+## 676. `UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier`
+-/
+
+open scoped BigOperators in
+theorem verify676_subspace_compression_mean_field_ceiling_and_93_55_32_frontier_raw :
+    ((∀ (q L : ℕ) (γ lam : ℝ) (v : ℕ → ℝ),
+        3 ≤ q → q % 2 = 1 → 2 ≤ L →
+        (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub q L, 0 ≤ v u) →
+        (∀ u, u ∉ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub q L → v u = 0) →
+        0 < ∑ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub q L, v u →
+        (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub q L,
+          lam * v u ≤ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub q L γ v u) →
+        lam ≤ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub q γ) ∧
+      (_root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub 3 = 1 ∧
+        _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub 3
+          (_root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub 3) = 1) ∧
+      (1 < _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub 5
+        (_root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub 5)) ∧
+      (∀ q : ℕ, 7 ≤ q →
+        _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub q
+          (_root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub q) < 1)) ∧
+    ((∀ γ : ℝ, γ ≤ 8 / 25 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 4 ∧ ∃ lam : ℝ, 1 < lam ∧
+          ∃ z : ℕ → ℝ,
+            (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Q7 L, 0 < z u) ∧
+            (∀ u, u ∉ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Q7 L → z u = 0) ∧
+            ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.U7 L,
+              lam * z u ≤ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOp7 L γ
+                _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.geomMean7 z u) ∧
+      (∀ L : ℕ, 2 ≤ L → ∀ γ : ℝ, 3 / 8 ≤ γ → γ < 1 →
+        ¬ ∃ v : ℕ → ℝ,
+          (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 7 L, 0 < v u) ∧
+          (∀ u, u ∉ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 7 L → v u = 0) ∧
+          ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 7 L,
+            v u ≤ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub 7 L γ v u)) ∧
+    (∀ γ : ℝ, γ ≤ 93 / 100 →
+      ∃ L : ℕ, 2 ≤ L ∧ L ≤ 7 ∧
+        ∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+          (∀ k : ℕ, L ≤ k →
+            (1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k).card : ℝ)) *
+              ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k,
+                (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec k γ u) ^ (-s) ≤
+              C * (r⁻¹) ^ (k - L)) ∧
+          (∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), L ≤ k → 1 < q →
+            _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k γ p →
+            C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - L) ≤
+              _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    ((∀ γ : ℝ, γ ≤ 11 / 20 →
+        ∃ L : ℕ, 2 ≤ L ∧ L ≤ 5 ∧ ∃ lam : ℝ, 1 < lam ∧
+          ∃ z : ℕ → ℝ,
+            (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L, 0 < z u) ∧
+            ∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 L,
+              lam * z u ≤ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.bellmanOp5 L γ
+                _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.geomMean5 z u) ∧
+      (∀ L : ℕ, 2 ≤ L → ∀ γ : ℝ, 163 / 250 ≤ γ → γ < 1 →
+        ¬ ∃ v : ℕ → ℝ,
+          (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 5 L, 0 < v u) ∧
+          (∀ u, u ∉ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 5 L → v u = 0) ∧
+          ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 5 L,
+            v u ≤ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub 5 L γ v u)) :=
+  _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zero_table_universal_subspace_compression_mean_field_ceiling_and_93_55_32_frontier_master
+
+#print axioms verify676_subspace_compression_mean_field_ceiling_and_93_55_32_frontier_raw
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.UqSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.inQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.ActQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.dblQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.oddLiftQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.U7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Q7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Act7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.dbl7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.oddLift7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.geomMean7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOp7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.dblDist7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.actGap7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.nextAct7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.liftDist7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.hitLift7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.targetFiber7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.vTrunc7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zExt7
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.universal_Qq_subspace_compression_mean_field_ceiling_and_unique_q5_super_l2_trichotomy
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zero_table_universal_vtrunc7_collapse_and_continuous_ray_seven_x_plus_one_thirty_two
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zero_table_continuous_ray_three_x_plus_one_ninety_three_blowup
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zero_table_continuous_ray_five_x_plus_one_fifty_five
+#print axioms _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.zero_table_universal_subspace_compression_mean_field_ceiling_and_93_55_32_frontier_master
+
+/-!
+## 677. `UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquareZeroPNT`
+-/
+
+theorem verify677_binary_popcount_conservation_sign_duality_sub_thirty_percent_and_mod_8q2_raw :
+    ((∀ q m : ℕ, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 q 1 m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i + 1) / 2 ^ a i
+        (∀ j < m,
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j) =
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + a ((j + 1) % m) ∧
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + a ((j + 1) % m) ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j) *
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) ∧
+          (t j = 1 → a ((j + 1) % m) ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j) - 1)) ∧
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j)) m =
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+            (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j)) m +
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68 a m) ∧
+      (∀ q m : ℕ, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitMinus68 q 1 m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i - 1) / 2 ^ a i
+        (∀ j < m,
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j) =
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + (d j - 1) ∧
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + (d j - 1) ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j) *
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) ∧
+          (t j = 1 → d j - 1 ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j) - 1)) ∧
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j)) m =
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+            (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j)) m +
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68 (fun j => d j - 1) m) ∧
+      ((∀ c b, 1 ≤ c → c < 2 ^ b →
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (c * (2 ^ b - 1)) = b) ∧
+       (∀ q c m : ℕ, 3 ≤ q → q % 2 = 1 → 1 ≤ c → c % 2 = 1 → 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 q c m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => ((q - 2) * x i + c) / 2 ^ a i
+        ∀ j < m,
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + (d j - 1) + a ((j + 1) % m) ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j) +
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (c * (2 ^ (d j - 1) - 1)) ∧
+          (c < 2 ^ (d j - 1) →
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) + a ((j + 1) % m) ≤
+              _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (q ^ a j * t j))))) ∧
+    (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+      _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 m x a d →
+      (∀ j < m, 2 ≤ d j) → (∃ k < m, x k ≠ 1) →
+      let t := fun i => (x i + 1) / 2 ^ a i
+      ((∀ j < m,
+          3 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (3 ^ a j * t j) ∧
+          3 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) + a j) ∧
+       3 * m ≤
+         _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+           (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j)) m +
+         _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68 a m) ∧
+      (∀ j < m, ∀ k, 1 ≤ k → 3 ^ a j * t j ≠ 2 ^ k + 1) ∧
+      (∀ j < m, a j = 1 → 5 ≤ t j) ∧
+      (∀ j < m, ¬ (a j = 1 ∧ a ((j + 1) % m) = 1 ∧
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) ≤ 2 ∧
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) ≤ 2)) ∧
+      ((∀ j < m, a j = 1) →
+        (∀ j < m,
+          2 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) ∧
+          5 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) +
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m))) ∧
+        5 * m ≤ 2 * _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j)) m ∧
+        ¬ (∀ j < m, _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t j) ≤ 2) ∧
+        (m = 1 → 3 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t 0) ∧ 7 ≤ t 0))) ∧
+    (((∀ A b, 1 ≤ A → 1 ≤ b → (3 ^ A - 1 = 2 ^ b * (2 ^ A - 1) ↔ A = 1 ∧ b = 1)) ∧
+       (∀ x a d : ℕ → ℕ,
+         _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 1 x a d →
+         (∀ j < 1, 2 ≤ d j) → (x 0 + 1) / 2 ^ a 0 = 1 → a 0 = 1 ∧ d 0 = 2 ∧ x 0 = 1)) ∧
+      ((∀ A, 1 ≤ A → 2 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (3 ^ A)) ∧
+       (∀ A, 3 ≤ A → 3 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (3 ^ A))) ∧
+      (∀ m : ℕ, 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) →
+        let t := fun i => (x i + 1) / 2 ^ a i
+        ∀ j < m, ∀ r, 1 ≤ r → 2 * 3 ^ a j ≤ 2 ^ r → t j = 2 ^ r + 1 →
+          _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (3 ^ a j) + 1 ≤
+            _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) ∧
+          3 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m)) ∧
+          (3 ≤ a j → 4 ≤ _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68 (t ((j + 1) % m))))) ∧
+    ((∀ m T : ℕ, 1 ≤ m → 2 ≤ T → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → (∀ j < m, T ≤ (x j + 1) / 2 ^ a j) →
+        (∀ j < m, 3 ^ a j ≤ 2 * 2 ^ (a j + (d j - 1))) →
+        let p := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if 2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let q := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if ¬ (2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) then 1 else 0) m
+        (4 * T) ^ p * (16 * T) ^ q < (2 * T + 1) ^ p * (32 * T + 1) ^ q) ∧
+      (∀ m T : ℕ, 1 ≤ m → 2 ≤ T → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → (∀ j < m, T ≤ (x j + 1) / 2 ^ a j) →
+        (∀ j < m, 3 ^ a j ≤ 2 * 2 ^ (a j + (d j - 1))) →
+        let p := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if 3 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let q := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if ¬ (3 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) then 1 else 0) m
+        (12 * T) ^ p * (16 * T) ^ q < (4 * T + 3) ^ p * (32 * T + 1) ^ q) ∧
+      (∀ m T : ℕ, 1 ≤ m → 2 ≤ T → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 3 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → (∀ j < m, T ≤ (x j + 1) / 2 ^ a j) →
+        (∀ j < m, 3 * 3 ^ a j ≤ 4 * 2 ^ (a j + (d j - 1))) →
+        let p := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if 2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1)) then 1 else 0) m
+        let q := _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+          (fun j => if ¬ (2 * 3 ^ a j ≤ 2 ^ (a j + (d j - 1))) then 1 else 0) m
+        (4 * T) ^ p * (48 * T) ^ q < (2 * T + 1) ^ p * (64 * T + 3) ^ q) ∧
+      (∀ q m : ℕ, 3 ≤ q → q % 2 = 1 → 1 ≤ m → ∀ x a d : ℕ → ℕ,
+        _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68 q 1 m x a d →
+        (∀ j < m, 2 ≤ d j) → ∀ j < m,
+          let p := (j + m - 1) % m
+          let nxt := (j + 1) % m
+          let tj := ((q - 2) * x j + 1) / 2 ^ a j
+          2 ≤ a p →
+            tj % 8 = _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.mod8CRTResQ68 q (a j) (d j - 1) (a nxt) ∧
+            (2 ^ ((d p - 1) + a j) * tj) % q ^ 2 = (2 ^ (d p - 1) - 1) % q ^ 2 ∧
+            (∀ r < 8 * q ^ 2,
+              r % 8 = _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.mod8CRTResQ68 q (a j) (d j - 1) (a nxt) →
+              (2 ^ ((d p - 1) + a j) * r) % q ^ 2 = (2 ^ (d p - 1) - 1) % q ^ 2 →
+                tj % (8 * q ^ 2) = r ∧ r ≤ tj))) :=
+  ⟨_root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_exact_binary_popcount_conservation_and_sign_duality,
+   _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_three_x_plus_one_binary_popcount_cycle_exclusions,
+   _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_all_A_one_wave_mersenne_peak_lte_and_non_overlap_separation,
+   _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_t_parametric_sub_thirty_percent_uncapped_ceilings_and_all_odd_q_mod_eight_qsq_crt⟩
+
+#print axioms verify677_binary_popcount_conservation_sign_duality_sub_thirty_percent_and_mod_8q2_raw
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitPlus68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.HetWaveCircuitMinus68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.sumPref68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.prodPref68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcountAux68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.popcount68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.mod8CRTResQ68
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_exact_binary_popcount_conservation_and_sign_duality
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_three_x_plus_one_binary_popcount_cycle_exclusions
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_all_A_one_wave_mersenne_peak_lte_and_non_overlap_separation
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.universal_t_parametric_sub_thirty_percent_uncapped_ceilings_and_all_odd_q_mod_eight_qsq_crt
+#print axioms _root_.Collatz.UniversalBinaryPopcountConservationSignDualitySubThirtyPercentCRTCeilingsAndAllOddQModEightQSquare.wave68_mandatory_four_way_sharp_falsification
+
+/-!
+## 678. `WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse`
+-/
+
+theorem verify678_wall_one_barriers_65_66_sixtyfour_x_plus_21_and_l1_dobrushin_collapse_raw :
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L k : ℕ) (θ : ℝ), 0 ≤ θ →
+      ((∀ g : ZMod (3 ^ (L + 2)) → ℝ,
+          _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingWaveletSpace v_min (L + 1) g →
+          _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1 + k)
+            (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLIter p v_min (L + 1) k g) ≤
+            θ * _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1) g) ↔
+        (∀ (x : ZMod (3 ^ (L + 1))) (i j : Fin 3),
+          x.val % 3 ≠ 0 → (2 ^ v_min * x.val) % 3 ≠ 1 → i ≠ j →
+          _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1 + k)
+            (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLIter p v_min (L + 1) k
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x i j)) ≤
+            θ * _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1)
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x i j)))) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ), 1 ≤ L →
+      ∃ (x0 : ZMod (3 ^ (L + 1))),
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingWaveletSpace v_min (L + 1)
+          (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x0 0 1) ∧
+        0 < _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1)
+          (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x0 0 1) ∧
+        1 - _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 2)
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyML p v_min (L + 1)
+                (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x0 0 1)) /
+            _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1)
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole L x0 0 1) ≤
+          4 * (1 - p) ^ (2 * 3 ^ L)) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min k : ℕ), 1 ≤ k → ∀ (ε : ℝ), 0 < ε →
+      ∃ L0 : ℕ, ∀ L : ℕ, L0 ≤ L →
+        ∃ d : ZMod (3 ^ (L + 2)) → ℝ,
+          _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingWaveletSpace v_min (L + 1) d ∧
+          0 < _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1) d ∧
+          (1 - ε) * _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1) d ≤
+            _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1 p v_min (L + 1 + k)
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLIter p v_min (L + 1) k d)) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ),
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingWaveletSpace v_min (L + 1)
+        (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L) ∧
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normSqL p v_min (L + 1)
+        (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L) = 1 / 2 ∧
+      (∀ u : ZMod (3 ^ (L + 2)),
+        |_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L u| ≤ 1 ∧
+        |_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L u| ≤
+          Real.sqrt 2 * Real.sqrt
+            (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normSqL p v_min (L + 1)
+              (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L))) ∧
+      (∃ u : ZMod (3 ^ (L + 2)),
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64 v_min L u = 1)) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ (v_min L : ℕ),
+      (_root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3 p v_min L) ^ 2 ≤
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.hellSqCond3 p v_min L ∧
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.hellSqCond3 p v_min L ≤
+        2 * _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3 p v_min L ∧
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.hellSqCond3 p v_min L ≤
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.klCond3 p v_min L ∧
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.klCond3 p v_min L ≤
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.chiSqCond3 p v_min L ∧
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3 p v_min (L + 1) ≤
+        _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3 p v_min L) ∧
+    (∀ (p : ℝ), 0 < p → p < 1 → ∀ v_min : ℕ,
+      _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3 p v_min 0 =
+        max (1 / 3 : ℝ) ((1 + p) / (3 * (2 - p)))) :=
+  _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wall_one_wave37_barriers_65_66_sixtyfour_x_plus_21_and_l1_dobrushin_collapse_master
+
+#print axioms verify678_wall_one_barriers_65_66_sixtyfour_x_plus_21_and_l1_dobrushin_collapse_raw
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.proj3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.proj3Step
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.inv2_3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.qLift3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.phi3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4Iter
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4Inv
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4InvIter
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.lift3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.v0Mod3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.res4
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.syrDens3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.condRatio3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.physWavelet3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normSqL
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.normL1
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyML
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.mlWeight
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLIter
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InWaveletSpace
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingSpace
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.InDoublingWaveletSpace
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4Iter_zero_bijective
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff4CycleEquiv
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.cycleIdx
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.fiberDipole
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.dblDipole
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wall_one_l1_markov_resolvent_overlap_and_extreme_point_theorems
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLTrunc
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLTail
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.applyMLTruncIter
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.PathSeq
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.pathExp
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.pathCarry
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.formal_barrier_66_superexponential_l1_dobrushin_collapse_all_k
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff64
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff64Iter
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wave64
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.aff64Iter_val_mod3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.formal_barrier_65_sixtyfour_x_plus_21_analytic_witness_and_zero_interference
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.condFDiv3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.hellSqCond3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.klCond3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.chiSqCond3
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3Stratum1
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.tvCond3Stratum2
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wall_one_four_divergence_tv_hellinger_kl_chi_sq_hierarchy
+#print axioms _root_.WallOneBarriers65And66SixtyFourXPlusTwentyOneWaveAndSuperExponentialL1DobrushinCollapse.wall_one_wave37_barriers_65_66_sixtyfour_x_plus_21_and_l1_dobrushin_collapse_master
+
+/-!
+## 679. `WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier`
+-/
+
+open scoped BigOperators in
+theorem verify679_wall_one_to_wall_two_exact_plugin_six_threshold_and_zero_bellman_frontier_raw :
+    ((∀ (q L : ℕ) (γ : ℝ) (hPrev hCurr : ℕ → ℝ),
+        3 ≤ q → q % 2 = 1 → 2 ≤ L →
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.IsWallOneDensityQSub q L
+          (_root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.pOfGammaQSub q γ) hPrev hCurr →
+        ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub q L,
+          _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub q L γ hCurr u / hCurr u =
+            _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub q γ *
+              (1 - _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.activeShareQSub q L
+                (_root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.pOfGammaQSub q γ) hPrev hCurr u *
+                (1 - _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.fiberRatioGMQSub q L hPrev hCurr u))) ∧
+      (∀ (L : ℕ) (hPrev hCurr : ℕ → ℝ), 2 ≤ L →
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.IsWallOneDensityQSub 3 L
+          (_root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.pOfGammaQSub 3 ((17 : ℝ) / 20)) hPrev hCurr →
+        ¬ ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 3 L,
+          (hCurr u) ^ ((4 : ℝ) / 5) ≤
+            _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOpQSub 3 L ((17 : ℝ) / 20)
+              (fun x => if x ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.QqSub 3 L then (hCurr x) ^ ((4 : ℝ) / 5) else 0) u)) ∧
+    ((∀ q : ℕ, 3 ≤ q → q % 2 = 1 →
+        0 < _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaLInfQSub q ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaLInfQSub q <
+          _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub q ∧
+        _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.gammaL2QSub q <
+          _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub q ∧
+        1 < _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.LambdaQSub q
+          (_root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaLInfQSub q) ∧
+        Real.log (q : ℝ) < _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.geomEntropyQSub (2 / ((q : ℝ) + 1)) ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.geomEntropyQSub (Real.log 2 / Real.log (q : ℝ)) < Real.log (q : ℝ)) ∧
+      (∀ k : ℕ, 1 ≤ k →
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub (3 ^ k) k = 1) ∧
+      (_root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub 3 <
+          _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub 3 2 ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub 5 <
+          _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub 5 2 ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub 7 <
+          _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub 7 2 ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub 9 <
+          _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub 9 2 ∧
+        _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub 9 2 = 1)) ∧
+    (∃ s : ℝ, 0 < s ∧ ∃ C : ℝ, 0 < C ∧ ∃ r : ℝ, 1 < r ∧
+      (∀ k : ℕ, 6 ≤ k →
+        (1 / ((_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k).card : ℝ)) *
+          ∑ u ∈ _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.U3 k,
+            (_root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.gVec k (21 / 25) u) ^ (-s) ≤
+          C * (r⁻¹) ^ (k - 6)) ∧
+      (∀ (k : ℕ) (q : ℝ) (p : ℕ → ℝ), 6 ≤ k → 1 < q →
+        _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.KLFeasible3 k (21 / 25) p →
+        C ^ (-(q - 1)) * (r ^ (q - 1)) ^ (k - 6) ≤
+          _root_.UniversalGrandKrasikovCollapseNonlinearBarrierAndAnalyticWallOneToWallTwoLqBridge.kappaQ k q p)) ∧
+    ((∃ z : ℕ → ℝ,
+        (∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 5, 0 < z u) ∧
+        ∀ u ∈ _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.U5 5,
+          (10005 / 10000 : ℝ) * z u ≤
+            _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.bellmanOp5 5 (101 / 200)
+              _root_.ExactZeroErrorDoobHLogSumExpPoissonBridgeBarriers4041AndNinetyThreeHundredths.geomMean5 z u) ∧
+      (∃ z : ℕ → ℝ,
+        (∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Q7 3, 0 < z u) ∧
+        (∀ u, u ∉ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.Q7 3 → z u = 0) ∧
+        ∀ u ∈ _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.U7 3,
+          (1001 / 1000 : ℝ) * z u ≤
+            _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.bellmanOp7 3 (7 / 25)
+              _root_.UniversalSubspaceCompressionMeanFieldCeilingSevenXPlusOneAndZeroTableNinetyThreeFiftyFiveFrontier.geomMean7 z u)) :=
+  _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.wall_one_to_wall_two_exact_plugin_six_threshold_and_zero_bellman_frontier_master
+
+#print axioms verify679_wall_one_to_wall_two_exact_plugin_six_threshold_and_zero_bellman_frontier_raw
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.pOfGammaQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.IsWallOneDensityQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.activeShareQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.fiberRatioGMQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaLInfQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.geomEntropyQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaNyqQSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.gammaL2kMFSub
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.exact_pointwise_wall_one_to_wall_two_plugin_power_tilt_obstruction_and_tilted_identity
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.exact_six_threshold_hierarchy_and_infinite_k_copy_critical_base_tower
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.zero_bellman_wall_one_three_x_plus_one_kl84_blowup_frontier
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.zero_bellman_wall_one_five_x_plus_one_fifty_point_five_and_seven_x_plus_one_twenty_eight
+#print axioms _root_.WallOneToWallTwoExactPointwisePlugInSixThresholdHierarchyAndZeroBellmanFrontier.wall_one_to_wall_two_exact_plugin_six_threshold_and_zero_bellman_frontier_master
 
 end CollatzAudit
